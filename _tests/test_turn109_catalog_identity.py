@@ -93,6 +93,29 @@ class CatalogIdentityTests(unittest.TestCase):
         self.assertIn("not an actual tournament hand or an ICM strategy recommendation",
                       read("poker/tournament-equity/index.html"))
 
+    def test_icm_book_introductory_example_is_exact_and_bounded(self):
+        from fractions import Fraction
+        page = read("books/index.html")
+        self.assertEqual(page, read("_source/books/index.html"))
+        examples = re.findall(r'<p id="icm-book-study-example">(.*?)</p>', page, re.S)
+        self.assertEqual(len(examples), 1)
+        example = examples[0]
+        for phrase in ("What is ICM in tournament poker?", "10,000 chips in total",
+                       "prizes of $60 and $40", "Holding 6,000 chips",
+                       "Holding 7,000 chips",
+                       "0.60 × $60 + 0.40 × $40 = <strong>$52</strong>",
+                       "0.70 × $60 + 0.30 × $40 = <strong>$54</strong>",
+                       "adds $2 of modeled prize equity",
+                       "linear in chip share", "does not establish a bubble risk premium",
+                       "not a book excerpt, actual hand, or prediction"):
+            self.assertIn(phrase, example)
+        self.assertEqual(Fraction(6, 10)*60 + Fraction(4, 10)*40, 52)
+        self.assertEqual(Fraction(7, 10)*60 + Fraction(3, 10)*40, 54)
+        self.assertEqual(re.findall(r'href="([^"]+)"', example),
+                         ["/poker/tournament-equity/#threshold"])
+        self.assertEqual(read("poker/tournament-equity/index.html").count('id="threshold"'), 1)
+        self.assertEqual(len(schema(page)["mainEntity"]["itemListElement"]), 3)
+
     def test_canonical_and_separate_essay(self):
         page = read("books/index.html")
         self.assertIn('href="/notes/keep-the-judgment/"', page)
