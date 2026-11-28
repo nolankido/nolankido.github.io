@@ -69,6 +69,31 @@ class PublicBioFactGuideTests(unittest.TestCase):
         self.assertIn('exact Amazon product URL and ASIN are not yet established', catalog)
         self.assertIn('separate from those three book pages', read('bio/index.html'))
 
+    def test_catalog_discovery_copy_matches_publication_scope(self):
+        notice = '/books/#icm-book-publication'
+        for path in ('_source/home.html', 'index.html',
+                     '_source/creative/home.html', 'creative/index.html'):
+            with self.subTest(path=path):
+                document = read(path)
+                self.assertEqual(document.count(f'href="{notice}"'), 1)
+                self.assertEqual(document.count('href="/books/"'), 1)
+                self.assertIn('<cite>The Definitive Guide to ICM</cite>', document)
+        self.assertIn('author-reported Kindle publication notice', read('creative/index.html'))
+        self.assertEqual(read('books/index.html').count('id="icm-book-publication"'), 1)
+        pages = {item['path']: item for item in json.loads(read('_source/pages.json'))}
+        desc = pages['/bio/']['description']
+        self.assertIn('books and publication notes', desc)
+        bio = read('bio/index.html')
+        from html import unescape
+        for attr in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
+            match = re.search(r'<meta ' + attr + r' content="([^"]+)">', bio)
+            self.assertIsNotNone(match)
+            self.assertEqual(unescape(match.group(1)), desc)
+        schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', bio, re.S).group(1))
+        self.assertEqual(schema['description'], desc)
+        finder = unescape(read('find/index.html'))
+        self.assertIn('<h3><a href="/bio/">A brief introduction.</a></h3><p class="find-description">' + desc + '</p>', finder)
+
     def test_about_reaches_fact_guide_and_does_not_mutate_research_date(self):
         self.assertIn('href="/bio/#profile-fact-check"', read('about/index.html'))
         self.assertEqual(read('bio/index.html').count('href="/projects/"'), 1)
