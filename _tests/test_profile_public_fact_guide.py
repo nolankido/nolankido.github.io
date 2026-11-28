@@ -56,6 +56,19 @@ class PublicBioFactGuideTests(unittest.TestCase):
             self.assertIn(text, html)
             self.assertEqual(read(f'downloads/nolan-kido-{size}-bio.txt'), text + '\n')
 
+    def test_author_profiles_link_to_reported_icm_publication_separately(self):
+        route = '/books/#icm-book-publication'
+        for path in ('_source/about.html', 'about/index.html',
+                     '_source/bio.html', 'bio/index.html'):
+            with self.subTest(path=path):
+                html = read(path)
+                self.assertEqual(html.count(f'href="{route}"'), 1)
+                self.assertIn('<cite>The Definitive Guide to ICM</cite> author-reported Kindle publication notice', html)
+        catalog = read('books/index.html')
+        self.assertEqual(catalog.count('id="icm-book-publication"'), 1)
+        self.assertIn('exact Amazon product URL and ASIN are not yet established', catalog)
+        self.assertIn('separate from those three book pages', read('bio/index.html'))
+
     def test_about_reaches_fact_guide_and_does_not_mutate_research_date(self):
         self.assertIn('href="/bio/#profile-fact-check"', read('about/index.html'))
         self.assertEqual(read('bio/index.html').count('href="/projects/"'), 1)
