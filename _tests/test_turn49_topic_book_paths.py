@@ -81,6 +81,27 @@ class TopicBookLinks(unittest.TestCase):
         self.assertIn('not universal instructions for playing a hand', book)
         self.assertIn('outside live play', book)
 
+    def test_poker_hubs_link_to_the_icm_publication_notice(self):
+        target = "/books/#icm-book-publication"
+        catalog = file("books/index.html")
+        self.assertEqual(catalog, file("_source/books/index.html"))
+        self.assertEqual(Page(catalog).ids.count("icm-book-publication"), 1)
+        self.assertIn("I reported that the Kindle edition had been published", catalog)
+        self.assertIn("exact Amazon product URL and ASIN are not yet established", catalog)
+        for source, output in (
+            ("_source/poker/home.html", "poker/index.html"),
+            ("_source/poker/study.html", "poker/study/index.html"),
+        ):
+            for path in (source, output):
+                with self.subTest(path=path):
+                    doc = file(path)
+                    self.assertEqual(Page(doc).hrefs.count(target), 1)
+                    self.assertIn(
+                        '<a href="' + target + '"><cite>The Definitive Guide to ICM</cite> publication notice</a>',
+                        doc)
+        self.assertIn("The ICM scenario is fictional, not an opponent range for an actual hand.",
+                      file("poker/study/index.html"))
+
     def test_source_and_committed_output_stay_in_sync(self):
         for slug in ("one-workflow-at-a-time", "how-to-play-no-limit-texas-holdem"):
             self.assertEqual(file("_source/books/" + slug + ".html"),
