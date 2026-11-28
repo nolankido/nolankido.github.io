@@ -47,6 +47,33 @@ class CatalogIdentityTests(unittest.TestCase):
         for field in ("isbn", "offers", "datePublished", "bookFormat", "aggregateRating", "sameAs"):
             self.assertNotIn(field, expected)
 
+    def test_author_reported_icm_publication_notice_and_study_links(self):
+        page = read("books/index.html")
+        self.assertEqual(page, read("_source/books/index.html"))
+        notices = re.findall(r'<p id="icm-book-publication">(.*?)</p>', page, re.S)
+        self.assertEqual(len(notices), 1)
+        notice = notices[0]
+        for text in ("The Definitive Guide to ICM",
+                     "Independent Chip Model: The Mathematics and Strategy of Tournament Poker",
+                     "Nolan Kido (Clear Ledger Publishing)",
+                     "author update on November 27, 2026",
+                     "Kindle edition had been published",
+                     "exact Amazon product URL and ASIN are not yet established",
+                     "not independently verified", "not verified excerpts"):
+            self.assertIn(text, notice)
+        routes = (("/poker/tournament-equity/", "toy-model"),
+                  ("/poker/10bb/", "icm-title"))
+        self.assertEqual(re.findall(r'href="([^"]+)"', notice),
+                         [route + "#" + anchor for route, anchor in routes])
+        for route, anchor in routes:
+            with self.subTest(route=route):
+                self.assertEqual(read(route.lstrip("/") + "index.html").count('id="' + anchor + '"'), 1)
+        self.assertIn("The Definitive Guide to ICM", book_pages.HUB_DESCRIPTION)
+        self.assertEqual(schema(page)["dateModified"], book_pages.UPDATED)
+        self.assertEqual(book_pages.UPDATED, "2026-11-28")
+        self.assertEqual(schema(page)["mainEntity"]["itemListElement"], book_pages.entity_list())
+        self.assertEqual(len(book_pages.BOOKS), 3)
+
     def test_canonical_and_separate_essay(self):
         page = read("books/index.html")
         self.assertIn('href="/notes/keep-the-judgment/"', page)
@@ -57,7 +84,7 @@ class CatalogIdentityTests(unittest.TestCase):
         urls = [(r.findtext("{*}loc"), r.findtext("{*}lastmod")) for r in rows]
         self.assertEqual([d for u,d in urls if u == book_pages.HUB_URL], [book_pages.UPDATED])
         self.assertEqual(len(urls), len(set(u for u,d in urls)))
-        self.assertEqual([d for u,d in urls if u == "https://nolankido.com/books/ai-works-human-decides/"], [book_pages.UPDATED])
+        self.assertEqual([d for u,d in urls if u == "https://nolankido.com/books/ai-works-human-decides/"], ["2026-11-24"])
 
     def test_registry_rejects_unverified_third_work_claims(self):
         with tempfile.TemporaryDirectory() as folder:

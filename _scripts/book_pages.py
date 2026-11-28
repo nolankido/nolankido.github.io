@@ -9,7 +9,8 @@ from xml.etree import ElementTree as ET
 
 ORIGIN = "https://nolankido.com"
 PERSON = ORIGIN + "/about/#nolan-kido"
-UPDATED = "2026-11-24"
+# Catalog revision only. Each dedicated book retains its own modified date.
+UPDATED = "2026-11-28"
 BOOKS = [
     {"slug": "one-workflow-at-a-time", "title": "One Workflow at a Time",
      "seo": "One Workflow at a Time: Practical AI Book | Nolan Kido",
@@ -35,8 +36,8 @@ HUB_URL = ORIGIN + HUB_ROUTE
 HUB_SOURCE = Path("_source/books/index.html")
 HUB_OUTPUT = Path("books/index.html")
 HUB_TITLE = "Books by Nolan Kido | Practical AI and Texas Hold’em"
-HUB_DESCRIPTION = ("Explore three books by Nolan Kido: AI Works, Human Decides; One Workflow at a Time; "
-                   "and How to Play No-Limit Texas Hold’em. Free companion exercises.")
+HUB_DESCRIPTION = ("Books by Nolan Kido: One Workflow at a Time; AI Works, Human Decides; "
+                   "How to Play No-Limit Texas Hold’em. New: The Definitive Guide to ICM. Free study resources.")
 
 
 def route(item):
