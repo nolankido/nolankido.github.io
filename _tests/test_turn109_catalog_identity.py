@@ -55,7 +55,9 @@ class CatalogIdentityTests(unittest.TestCase):
         notice = notices[0]
         for text in ("The Definitive Guide to ICM",
                      "Independent Chip Model: The Mathematics and Strategy of Tournament Poker",
-                     "Nolan Kido (Clear Ledger Publishing)",
+                     "by Nolan Kido",
+                     "proposed imprint Clear Ledger Publishing",
+                     "final retailer title and imprint have not been independently checked",
                      "author update on November 27, 2026",
                      "Kindle edition had been published",
                      "exact Amazon product URL and ASIN are not yet established",
@@ -73,6 +75,23 @@ class CatalogIdentityTests(unittest.TestCase):
         self.assertEqual(book_pages.UPDATED, "2026-11-28")
         self.assertEqual(schema(page)["mainEntity"]["itemListElement"], book_pages.entity_list())
         self.assertEqual(len(book_pages.BOOKS), 3)
+
+    def test_icm_publication_notice_is_reachable_from_related_poker_guides(self):
+        route = "/books/#icm-book-publication"
+        anchor = '<a href="' + route + '"><cite>The Definitive Guide to ICM</cite> publication notice</a>'
+        for source, output in (
+            ("_source/poker/tournament-equity.html", "poker/tournament-equity/index.html"),
+            ("_source/poker/poker-books-and-courses.html", "poker/poker-books-and-courses/index.html"),
+        ):
+            with self.subTest(output=output):
+                for path in (source, output):
+                    document = read(path)
+                    self.assertEqual(document.count('href="' + route + '"'), 1)
+                    self.assertIn(anchor, document)
+        self.assertEqual(read("books/index.html").count('id="icm-book-publication"'), 1)
+        self.assertIn("not an independent review", read("poker/poker-books-and-courses/index.html"))
+        self.assertIn("not an actual tournament hand or an ICM strategy recommendation",
+                      read("poker/tournament-equity/index.html"))
 
     def test_canonical_and_separate_essay(self):
         page = read("books/index.html")
