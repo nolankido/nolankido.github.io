@@ -94,6 +94,34 @@ class PublicBioFactGuideTests(unittest.TestCase):
         finder = unescape(read('find/index.html'))
         self.assertIn('<h3><a href="/bio/">A brief introduction.</a></h3><p class="find-description">' + desc + '</p>', finder)
 
+    def test_home_search_summary_matches_public_evidence_and_metadata(self):
+        from html import unescape
+        pages = json.loads(read('_source/pages.json'))
+        record = next(item for item in pages if item['id'] == 'home')
+        desc = record['description']
+        for phrase in ('Nolan Kido', 'practical AI projects', 'books on AI and poker',
+                       'published accounting research', 'free tournament poker guides',
+                       'AI Works, Human Decides'):
+            self.assertIn(phrase, desc)
+        self.assertLessEqual(len(desc), 160)
+        self.assertEqual(sum(item['description'] == desc for item in pages), 1)
+        html = read('index.html')
+        for attr in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
+            matches = re.findall(r'<meta ' + attr + r' content="([^"]+)">', html)
+            self.assertEqual([unescape(value) for value in matches], [desc])
+        schemas = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+        self.assertEqual(len(schemas), 1)
+        schema = json.loads(schemas[0])
+        self.assertEqual(schema['description'], desc)
+        self.assertEqual(schema['url'], 'https://nolankido.com/')
+        self.assertEqual(schema['mainEntity']['@id'], 'https://nolankido.com/about/#nolan-kido')
+        self.assertEqual(schema['dateModified'], record['updated'])
+        for route in ('/books/', '/books/#icm-book-publication',
+                      '/about/accounting-research/', '/poker/nolan-kido/',
+                      '/technology/checking-ai-website-changes/', '/poker/study-calculators/'):
+            self.assertIn('href="' + route + '"', html)
+            self.assertIn('href="' + route + '"', read('_source/home.html'))
+
     def test_about_reaches_fact_guide_and_does_not_mutate_research_date(self):
         self.assertIn('href="/bio/#profile-fact-check"', read('about/index.html'))
         self.assertEqual(read('bio/index.html').count('href="/projects/"'), 1)
