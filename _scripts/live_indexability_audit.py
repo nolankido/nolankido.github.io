@@ -16,6 +16,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from html.parser import HTMLParser
 from search_metadata_contract import crawler_field, directives
+from sitemap_contract import NS, inspect_sitemap_tree
 
 BASE = "https://nolankido.com"
 BOOK_ROUTES = ("/books/", "/books/one-workflow-at-a-time/",
@@ -53,11 +54,11 @@ def sitemap_inventory(document):
         tree = ET.fromstring(document)
     except ET.ParseError:
         return [], [["/sitemap.xml", "invalid XML"]]
-    if tree.tag != "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset":
+    if tree.tag != NS + "urlset":
         return [], [["/sitemap.xml", "expected sitemap urlset"]]
-    for node in tree.findall("{*}url"):
-        locs = node.findall("{*}loc")
-        url = locs[0].text if len(locs) == 1 else None
+    _, locations, structural_errors = inspect_sitemap_tree(tree)
+    issues.extend(["/sitemap.xml", error] for error in structural_errors)
+    for url in locations:
         if (not isinstance(url, str) or not url.startswith(BASE)
                 or not re.fullmatch(r"/(?:[a-z0-9-]+/)*", url[len(BASE):])):
             issues.append(["/sitemap.xml", "invalid or noncanonical loc"])

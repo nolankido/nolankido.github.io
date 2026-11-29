@@ -121,6 +121,36 @@ class LiveAuthorCrawlTests(unittest.TestCase):
         for raw in (b'<broken', b'<sitemapindex/>', sitemap([])):
             self.assertTrue(audit.sitemap_inventory(raw)[1])
 
+    def test_live_sitemap_uses_the_same_structural_contract_as_local_audit(self):
+        base = audit.BASE
+        good = '<url><loc>' + base + '/</loc><lastmod>2026-11-28</lastmod></url>'
+        malformed = (
+            '<wrapper><loc>' + base + '/hidden/</loc></wrapper>',
+            '<url xmlns="https://example.invalid/ns"><loc>' + base + '/foreign/</loc></url>',
+            '<url><loc xmlns="https://example.invalid/ns">' + base + '/foreign/</loc></url>',
+            '<url><loc>' + base + '/nested/<nested/></loc></url>',
+            '<url><loc>' + base + '/two/</loc><loc>' + base + '/other/</loc></url>',
+            '<url><loc>' + base + '/date/</loc><lastmod>2026-02-30</lastmod></url>',
+            '<url><loc>' + base + '/date/</loc><lastmod>2026-11-28</lastmod><lastmod>2026-11-28</lastmod></url>',
+            '<url><loc>' + base + '/field/</loc><unexpected/></url>',
+        )
+        from sitemap_contract import inspect_sitemap_tree
+        from xml.etree import ElementTree as ET
+        def wrap(body):
+            return ('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                    + body + '</urlset>').encode()
+        self.assertEqual(audit.sitemap_inventory(wrap(good)), (['/'], []))
+        for index, extra in enumerate(malformed):
+            with self.subTest(index=index):
+                raw = wrap(good + extra)
+                _, locations, errors = inspect_sitemap_tree(ET.fromstring(raw))
+                paths, issues = audit.sitemap_inventory(raw)
+                self.assertTrue(errors)
+                self.assertEqual(issues, [['/sitemap.xml', error] for error in errors])
+                self.assertEqual(paths, [url[len(base):] for url in locations])
+                if index < 5:
+                    self.assertEqual(paths, ['/'])
+
     def test_none_and_noindex_not_confused_with_image_preview(self):
         for value in ('NOINDEX, follow', 'none', 'googlebot: noindex', 'bingbot:none', 'nofollow noindex'):
             self.assertTrue(audit.blocks_indexing(row('/', x_robots=[value])), value)
