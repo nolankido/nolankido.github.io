@@ -267,7 +267,7 @@ class BookPublicationTests(unittest.TestCase):
         self.assertEqual(report["manual_book_hubs"], 2)
         self.assertEqual(report["manual_book_pages"], len(book_pages.BOOKS))
         # Includes the separately registered standalone 10 BB companion.
-        self.assertEqual(report["sitemap_urls"], 235)
+        self.assertEqual(report["sitemap_urls"], 236)
         self.assertEqual(report["errors"], [])
 
     def test_books_catalog_fails_closed_on_partial_or_altered_sources(self):

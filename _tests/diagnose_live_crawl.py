@@ -24,6 +24,7 @@ import check_live
 PRIORITY = (
     '/', '/about/', '/bio/', '/start-here/', '/technology/',
     '/technology/ai-research/', '/downloads/ai-financial-analysis-benchmark-protocol.md',
+    '/technology/ai-research/afri/', '/downloads/afri-study-register.json',
     '/technology/ai-research/afri-001-costco/', '/downloads/afri-001-costco-reference.json',
     '/downloads/afri-001-intended-prompts.md', '/downloads/afri-001-verify.py',
     '/technology/checking-ai-website-changes/',

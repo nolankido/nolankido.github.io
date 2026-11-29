@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "series": {
+    "identifier": "AFRI",
+    "name": "AI Financial Research Index (AFRI)",
+    "author": "Nolan Kido",
+    "author_id": "https://nolankido.com/about/#nolan-kido",
+    "url": "https://nolankido.com/technology/ai-research/afri/",
+    "entity_id": "https://nolankido.com/technology/ai-research/afri/#series",
+    "status": "first-party independent research series; not a market index or leaderboard",
+    "updated": "2026-11-29"
+  },
+  "divisions": [
+    {
+      "id": "A",
+      "name": "Controlled analysis",
+      "condition": "Supplied-document financial analysis; no external factual research"
+    },
+    {
+      "id": "B",
+      "name": "Independent research",
+      "condition": "Open-web financial research; native research tools"
+    },
+    {
+      "id": "C",
+      "name": "Modeling",
+      "condition": "Financial models, forecasting and sensitivity analysis"
+    }
+  ],
+  "studies": [
+    {
+      "study_id": "AFRI-001",
+      "division": "A",
+      "title": "AFRI-001: AI financial analysis of Costco FY2026",
+      "url": "https://nolankido.com/technology/ai-research/afri-001-costco/",
+      "entity_id": "https://nolankido.com/technology/ai-research/afri-001-costco/#report",
+      "version": "0.1",
+      "status": "working_report",
+      "working_summary_prepared": "2026-11-29",
+      "source_draft_date": "2026-11-26",
+      "peer_reviewed": false,
+      "independent_response_adjudication": false,
+      "raw_response_exports_in_package": false,
+      "assets": [
+        "https://nolankido.com/downloads/afri-001-intended-prompts.md",
+        "https://nolankido.com/downloads/afri-001-costco-reference.json",
+        "https://nolankido.com/downloads/afri-001-verify.py"
+      ],
+      "limitations": [
+        "Input equivalence and model settings not fully verified",
+        "Aggregate response observations transcribed from prior draft; not independently rescored",
+        "No universal model ranking"
+      ]
+    }
+  ],
+  "proposed_research": [
+    {
+      "division": "A",
+      "subject": "Broader supplied-document financial analysis"
+    },
+    {
+      "division": "A",
+      "subject": "Missing disclosures and unsupported premises"
+    },
+    {
+      "division": "B",
+      "subject": "Open-web financial research and citation verification"
+    },
+    {
+      "division": "C",
+      "subject": "Financial modeling, forecasts and sensitivity analysis"
+    }
+  ],
+  "proposed_research_status": "No study IDs, results or schedules are assigned by this register."
+}

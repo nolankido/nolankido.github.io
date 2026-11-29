@@ -364,6 +364,17 @@
     "updated": "2026-11-29"
   },
   {
+    "id": "afri-series",
+    "section": "technology",
+    "path": "/technology/ai-research/afri/",
+    "title": "AI Financial Research Index (AFRI)",
+    "seo_title": "AI Financial Research Index (AFRI) | Nolan Kido",
+    "description": "Nolan Kido’s AI Financial Research Index: controlled financial analysis, independent research and modeling, with study records, evidence standards and reproducible methods.",
+    "kicker": "Nolan Kido / Independent AI research series",
+    "source": "technology/afri-series.html",
+    "updated": "2026-11-29"
+  },
+  {
     "id": "afri-001-costco",
     "section": "technology",
     "path": "/technology/ai-research/afri-001-costco/",
