@@ -12,6 +12,7 @@ BOOKS = (
     ('one-workflow-at-a-time', 'One Workflow at a Time'),
     ('how-to-play-no-limit-texas-holdem', 'How to Play No-Limit Texas Hold’em'),
     ('ai-works-human-decides', 'AI Works, Human Decides'),
+    ('the-definitive-guide-to-icm', 'The Definitive Guide to ICM'),
 )
 NAV = re.compile(r'<nav\b[^>]*aria-label="Breadcrumb"[^>]*>.*?</nav>', re.S)
 SCHEMA = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)

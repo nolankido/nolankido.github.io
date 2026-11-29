@@ -60,6 +60,7 @@ class BookPublicationTests(unittest.TestCase):
             "one-workflow-at-a-time": "ai-time-savings.png",
             "how-to-play-no-limit-texas-holdem": "reader-poker-no-limit-holdem-guide.png",
             "ai-works-human-decides": "keep-the-judgment.png",
+            "the-definitive-guide-to-icm": "reader-poker-tournament-equity.png",
         }
         for book in book_pages.BOOKS:
             with self.subTest(slug=book["slug"]):
@@ -105,9 +106,9 @@ class BookPublicationTests(unittest.TestCase):
         self.assertIn('id="profile-books"', source)
         self.assertIn('href="#profile-books"', source)
         self.assertIn("not independent confirmation of Amazon listing status", public)
-        self.assertIn("three nonfiction book titles", unescape(finder))
+        self.assertIn("four nonfiction book titles", unescape(finder))
         books = [node for node in rich_public["@graph"] if node["@type"] == "Book"]
-        self.assertEqual(len(books), 3)
+        self.assertEqual(len(books), len(book_pages.BOOKS))
         third = next(node for node in books if node["@id"] == book_pages.THIRD_BOOK["@id"])
         self.assertEqual(third, book_pages.THIRD_BOOK)
         self.assertIn('href="/books/ai-works-human-decides/"', public)
@@ -132,12 +133,26 @@ class BookPublicationTests(unittest.TestCase):
             r'<script type="application/ld\+json">(.*?)</script>', public, re.S).group(1))
         bio = next(p for p in json.loads((ROOT / "_source/pages.json").read_text()) if p["id"] == "bio")
         self.assertEqual(meta["dateModified"], bio["updated"])
-        self.assertIn("three nonfiction book titles", meta["description"])
+        self.assertIn("four nonfiction book titles", meta["description"])
         sitemap = ElementTree.parse(ROOT / "sitemap.xml")
         bio_rows = [item for item in sitemap.findall(".//{*}url")
                     if item.findtext("{*}loc") == "https://nolankido.com/bio/"]
         self.assertEqual(len(bio_rows), 1)
         self.assertEqual(bio_rows[0].findtext("{*}lastmod"), bio["updated"])
+
+    def test_icm_book_keeps_publication_provenance_and_worked_example(self):
+        from fractions import Fraction
+        page = (ROOT / "books/the-definitive-guide-to-icm/index.html").read_text(encoding="utf-8")
+        second = Fraction(30, 100) * Fraction(50, 70) + Fraction(20, 100) * Fraction(50, 80)
+        self.assertEqual(second, Fraction(19, 56))
+        self.assertEqual(60 * Fraction(1, 2) + 40 * second, Fraction(305, 7))
+        self.assertIn("Author-confirmed Kindle eBook publication", page)
+        self.assertIn("approximately <strong>$43.57</strong>", page)
+        self.assertIn("not a verified excerpt from the book", page)
+        self.assertNotIn('href="https://www.amazon.com/', page)
+        self.assertIn('href="/poker/tournament-equity/"', page)
+        self.assertIn('/books/the-definitive-guide-to-icm/', (ROOT / "find/index.html").read_text(encoding="utf-8"))
+        self.assertIn('/books/the-definitive-guide-to-icm/', (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
 
     def test_website_audit_counts_the_two_standalone_book_canonicals(self):
         import build
@@ -197,7 +212,7 @@ class BookPublicationTests(unittest.TestCase):
         self.assertEqual(schema["about"]["@id"], book_pages.PERSON)
         self.assertEqual(schema["mainEntity"]["@type"], "ItemList")
         items = schema["mainEntity"]["itemListElement"]
-        self.assertEqual(len(items), 3)
+        self.assertEqual(len(items), len(book_pages.BOOKS))
         for order, book in enumerate(book_pages.BOOKS, start=1):
             item = items[order - 1]
             self.assertEqual(item["position"], order)
@@ -234,9 +249,9 @@ class BookPublicationTests(unittest.TestCase):
         import check_search
         report = check_search.audit(ROOT, build.public_pages(), book_pages.ORIGIN)
         self.assertEqual(report["manual_book_hubs"], 1)
-        self.assertEqual(report["manual_book_pages"], 3)
+        self.assertEqual(report["manual_book_pages"], len(book_pages.BOOKS))
         # Includes the separately registered standalone 10 BB companion.
-        self.assertEqual(report["sitemap_urls"], 231)
+        self.assertEqual(report["sitemap_urls"], 232)
         self.assertEqual(report["errors"], [])
 
     def test_books_catalog_fails_closed_on_partial_or_altered_sources(self):

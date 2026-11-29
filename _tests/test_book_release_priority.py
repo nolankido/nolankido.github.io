@@ -15,6 +15,7 @@ BOOK_PREVIEWS = {
     '/books/one-workflow-at-a-time/': '/assets/social/ai-time-savings.png',
     '/books/how-to-play-no-limit-texas-holdem/': '/assets/social/reader-poker-no-limit-holdem-guide.png',
     '/books/ai-works-human-decides/': '/assets/social/keep-the-judgment.png',
+    '/books/the-definitive-guide-to-icm/': '/assets/social/reader-poker-tournament-equity.png',
 }
 DISCOVERY_PAGES = {
     '/', '/about/', '/bio/', '/creative/', '/find/', '/notes/keep-the-judgment/',

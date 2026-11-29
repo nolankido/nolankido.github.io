@@ -34,7 +34,7 @@ class ThreeTitleIdentityTests(unittest.TestCase):
     def test_bio_search_metadata_agrees(self):
         manifest = {p["id"]: p for p in json.loads(read("_source/pages.json"))}
         desc = manifest["bio"]["description"]
-        self.assertIn("three nonfiction book titles", desc)
+        self.assertIn("four nonfiction book titles", desc)
         from html import escape
         self.assertIn(escape(desc), read("bio/index.html"))
         self.assertIn(escape(desc), read("find/index.html"))

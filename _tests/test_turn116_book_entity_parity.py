@@ -166,7 +166,7 @@ class EntityFixtureTests(unittest.TestCase):
 
     def test_entities_are_fresh_records_with_shared_identity_and_known_subtitle(self):
         records = books.entity_list()
-        self.assertEqual(len(records), 3)
+        self.assertEqual(len(records), len(books.BOOKS))
         for entry, item in zip(records, books.BOOKS):
             record = entry['item']
             self.assertEqual(record['author']['@id'], books.PERSON)
@@ -174,7 +174,7 @@ class EntityFixtureTests(unittest.TestCase):
         self.assertIn('How Small Business Owners Can Test AI', records[0]['item']['alternateName'])
         records[0]['item']['author']['@id'] = 'wrong'
         self.assertEqual(books.entity_list()[0]['item']['author']['@id'], books.PERSON)
-        self.assertEqual(books.book_entity(books.BOOKS[-1]), books.THIRD_BOOK)
+        self.assertEqual(books.book_entity(books.BOOKS[2]), books.THIRD_BOOK)
 
 
 class PublishedEntityTests(unittest.TestCase):
