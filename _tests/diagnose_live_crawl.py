@@ -23,6 +23,7 @@ import check_live
 
 PRIORITY = (
     '/', '/about/', '/bio/', '/start-here/', '/technology/',
+    '/technology/ai-research/', '/downloads/ai-financial-analysis-benchmark-protocol.md',
     '/technology/checking-ai-website-changes/',
     '/technology/ai-website-visibility/', '/technology/ai-workflow-pilot/',
     '/ai-in-real-life/', '/poker/', '/poker/free-poker-learning-path/', '/poker/10bb/', '/books/',

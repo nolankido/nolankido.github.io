@@ -353,6 +353,17 @@
     "updated": "2026-11-29"
   },
   {
+    "id": "ai-research",
+    "section": "technology",
+    "path": "/technology/ai-research/",
+    "title": "AI research by Nolan Kido",
+    "seo_title": "AI Research by Nolan Kido | Experiments, Benchmarks and Evidence",
+    "description": "Explore Nolan Kido’s AI research records, local model tests, manuscript benchmarks, verification methods and proposed AI financial analysis studies.",
+    "kicker": "Nolan Kido / Applied AI research",
+    "source": "technology/ai-research.html",
+    "updated": "2026-11-29"
+  },
+  {
     "id": "creative",
     "path": "/creative/",
     "title": "Creative Work",

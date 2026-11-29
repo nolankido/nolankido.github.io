@@ -100,6 +100,26 @@ class PrimaryBrandLanguageTests(unittest.TestCase):
         self.assertIn('content="2026-11-29"', page)
         self.assertIn('content="2026-10-11"', page)
 
+    def test_research_collection_preserves_evidence_boundaries(self):
+        route = "/technology/ai-research/"
+        public = (ROOT / "technology/ai-research/index.html").read_text(encoding="utf-8")
+        source = (ROOT / "_source/technology/ai-research.html").read_text(encoding="utf-8")
+        self.assertIn(source, public)
+        record = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', public, re.S).group(1))
+        self.assertEqual(record["@type"], "CollectionPage")
+        self.assertEqual(record["about"]["@id"], "https://nolankido.com/about/#nolan-kido")
+        self.assertEqual(record["url"], "https://nolankido.com" + route)
+        self.assertNotIn("datePublished", record)
+        for phrase in ("8/20 = 40%", "8/10 = 80%", "19.006 seconds", "zero model calls", "No benchmark results", "not a list of peer-reviewed AI papers"):
+            self.assertIn(phrase, source)
+        for route2 in ("/", "/about/", "/technology/"):
+            self.assertIn('href="' + route + '"', self.public[route2])
+        self.assertIn('href="' + route + '"', (ROOT / "find/index.html").read_text(encoding="utf-8"))
+        protocol = (ROOT / "downloads/ai-financial-analysis-benchmark-protocol.md").read_text(encoding="utf-8")
+        self.assertIn("no comparative model trials", protocol)
+        self.assertIn("insufficient information", protocol)
+        self.assertEqual((ROOT / "sitemap.xml").read_text(encoding="utf-8").count("<loc>https://nolankido.com" + route + "</loc>"), 1)
+
     def test_old_brand_variant_and_metadata_drift_are_rejected(self):
         page = self.pages["/"]
         public = self.public["/"]

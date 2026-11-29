@@ -297,7 +297,7 @@ def build_outputs() -> dict[Path, str]:
                   'description': p['description'], 'isPartOf': {'@type': 'WebSite', 'name': site['name'], 'url': site['url'] + '/'}}
         if p.get('poker_topic') or p['id'] == 'poker-topics':
             schema['@type'] = 'CollectionPage'
-        if p['id'] in {'projects', 'ai-in-real-life'}:
+        if p['id'] in {'projects', 'ai-in-real-life', 'ai-research'}:
             schema['@type'] = 'CollectionPage'
             schema['about'] = {'@id': site['url'] + '/about/#nolan-kido'}
         if p['id'] in {'home', 'about'}:
