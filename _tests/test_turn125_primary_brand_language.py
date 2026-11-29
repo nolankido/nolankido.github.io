@@ -13,10 +13,10 @@ TAGLINE = "AI Works, Human Decides"
 # Exact current reviewed dates; the Turn 125 copyedit did not itself republish pages.
 # Later bibliography and practical-AI revisions legitimately superseded older dates.
 ROUTES = {
-    "/": ("index.html", "2026-11-24"),
-    "/about/": ("about/index.html", "2026-11-24"),
-    "/technology/": ("technology/index.html", "2026-11-20"),
-    "/notes/keep-the-judgment/": ("notes/keep-the-judgment/index.html", "2026-11-06"),
+    "/": ("index.html", "2026-11-29"),
+    "/about/": ("about/index.html", "2026-11-29"),
+    "/technology/": ("technology/index.html", "2026-11-29"),
+    "/notes/keep-the-judgment/": ("notes/keep-the-judgment/index.html", "2026-11-29"),
 }
 
 
@@ -80,6 +80,25 @@ class PrimaryBrandLanguageTests(unittest.TestCase):
                 self.assertEqual(self.pages[route]["updated"], prior_date)
                 self.assertEqual(modified["https://nolankido.com" + route], prior_date)
         self.assertEqual(self.pages["/notes/keep-the-judgment/"]["date"], "2026-10-11")
+
+    def test_framework_is_an_author_attributed_citable_section(self):
+        source = (ROOT / "_source/notes/keep-the-judgment.html").read_text(encoding="utf-8")
+        page = self.public["/notes/keep-the-judgment/"]
+        anchor = "ai-works-human-decides-framework"
+        self.assertIn(source, page)
+        self.assertEqual(page.count('id="' + anchor + '"'), 1)
+        self.assertIn('href="#' + anchor + '"', page)
+        self.assertIn("AI Works, Human Decides is Nolan Kido’s practical AI framework", page)
+        for phrase in ("AI Works:", "Human Decides:", "Proof Matters:", "Decision boundaries:", "Constructed example:", "Suggested citation:"):
+            self.assertIn(phrase, source)
+        for route in ("/", "/about/", "/technology/"):
+            self.assertIn('href="/notes/keep-the-judgment/#ai-works-human-decides-framework"', self.public[route])
+        self.assertIn('href="/notes/keep-the-judgment/#ai-works-human-decides-framework"', (ROOT / "books/ai/index.html").read_text(encoding="utf-8"))
+        self.assertIn(anchor, (ROOT / "find/index.html").read_text(encoding="utf-8"))
+        self.assertIn("not a reproduced book excerpt", page)
+        self.assertIn("not an observed customer outcome", page)
+        self.assertIn('content="2026-11-29"', page)
+        self.assertIn('content="2026-10-11"', page)
 
     def test_old_brand_variant_and_metadata_drift_are_rejected(self):
         page = self.pages["/"]
