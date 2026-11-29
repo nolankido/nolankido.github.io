@@ -36,7 +36,7 @@ class BookMigrationTests(unittest.TestCase):
         graph = json.loads(read("assets/nolan-kido-identity.jsonld"))
         self.assertEqual(graph, json.loads(read("_source/person-schema.jsonld")))
         works = [n for n in graph["@graph"] if n["@type"] == "Book"]
-        self.assertEqual(len(works), 3)
+        self.assertEqual(len(works), len(book_pages.BOOKS))
         self.assertEqual([n for n in works if n["@id"] == URL + "#book"], [book_pages.THIRD_BOOK])
         self.assertNotIn("https://nolankido.com/books/#book-ai-works-human-decides", [n["@id"] for n in works])
         self.assertEqual(schema(read("creative/index.html"))["mainEntity"]["itemListElement"][2]["item"], book_pages.THIRD_BOOK)
