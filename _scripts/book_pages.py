@@ -28,6 +28,11 @@ BOOKS = [
      "description": "Explore Nolan Kido's book AI Works, Human Decides, on delegating work, checking evidence and keeping responsibility. Try a free decision-review exercise.",
      "book_description": "A book about using AI for practical tasks while retaining human judgment, verification, and responsibility.",
      "interest": "technology", "modified": "2026-11-24"},
+    {"slug": "the-definitive-guide-to-icm", "title": "The Definitive Guide to ICM",
+     "seo": "The Definitive Guide to ICM: Tournament Poker Book | Nolan Kido",
+     "description": "The Definitive Guide to ICM by Nolan Kido explains tournament prize equity and the Independent Chip Model. Explore a free worked poker example.",
+     "book_description": "A tournament poker book about the Independent Chip Model, prize equity, and the effect of payout structures on decisions.",
+     "interest": "poker", "modified": "2026-11-29"},
 ]
 
 HUB_ROUTE = "/books/"
@@ -36,7 +41,7 @@ HUB_SOURCE = Path("_source/books/index.html")
 HUB_OUTPUT = Path("books/index.html")
 HUB_TITLE = "Books by Nolan Kido | Practical AI and Texas Hold’em"
 HUB_DESCRIPTION = ("Books by Nolan Kido: AI Works, Human Decides; One Workflow at a Time; "
-                   "How to Play No-Limit Texas Hold’em; The Definitive Guide to ICM (publication update).")
+                   "How to Play No-Limit Texas Hold’em; The Definitive Guide to ICM.")
 
 
 def route(item):
@@ -72,7 +77,7 @@ def validate_identity_graph(document: dict) -> None:
 
 
 # Preserve the named third-work contract for existing callers and historical tests.
-THIRD_BOOK = book_entity(BOOKS[-1])
+THIRD_BOOK = book_entity(BOOKS[2])
 
 
 def published(root: Path) -> list[dict]:
@@ -155,7 +160,7 @@ def hub_record(root: Path) -> dict | None:
             or len(items) != len(expected)):
         raise ValueError("Books catalog must list the exact published author works")
     # Keep the original reader fragment, not a duplicate structured identity.
-    if ("mentions" in data or items[-1].get("item") != THIRD_BOOK
+    if ("mentions" in data or items[2].get("item") != THIRD_BOOK
             or html.count('id="book-ai-works-human-decides"') != 1
             or THIRD_BOOK["description"] not in html):
         raise ValueError("Books catalog third-title provenance or anchor mismatch")

@@ -127,6 +127,19 @@
       "mainEntityOfPage": {
         "@id": "https://nolankido.com/books/ai-works-human-decides/#webpage"
       }
+    },
+    {
+      "@type": "Book",
+      "@id": "https://nolankido.com/books/the-definitive-guide-to-icm/#book",
+      "name": "The Definitive Guide to ICM",
+      "url": "https://nolankido.com/books/the-definitive-guide-to-icm/",
+      "description": "A tournament poker book about the Independent Chip Model, prize equity, and the effect of payout structures on decisions.",
+      "author": {
+        "@id": "https://nolankido.com/about/#nolan-kido"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://nolankido.com/books/the-definitive-guide-to-icm/#webpage"
+      }
     }
   ]
 }
