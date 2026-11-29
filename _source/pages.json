@@ -364,6 +364,17 @@
     "updated": "2026-11-29"
   },
   {
+    "id": "afri-001-costco",
+    "section": "technology",
+    "path": "/technology/ai-research/afri-001-costco/",
+    "title": "AFRI-001: AI financial analysis of Costco FY2026",
+    "seo_title": "AI Financial Analysis Benchmark: Costco FY2026 | Nolan Kido",
+    "description": "Nolan Kido’s exploratory AFRI-001 study of five consumer AI products and 30 saved responses: financial arithmetic, document access and investment judgment.",
+    "kicker": "AI Financial Research Index / Working research report",
+    "source": "technology/afri-001-costco.html",
+    "updated": "2026-11-29"
+  },
+  {
     "id": "creative",
     "path": "/creative/",
     "title": "Creative Work",

@@ -108,7 +108,8 @@ def targets(root: Path = ROOT) -> dict[str, tuple[int, bytes]]:
     assets += ['assets/incremental-upgrade-payback.css', 'assets/incremental-upgrade-payback.js',
                'downloads/incremental-upgrade-payback-worksheet.md']
     assets += ['downloads/ai-search-visibility-monthly-worksheet.md',
-               'downloads/ai-financial-analysis-benchmark-protocol.md']
+               'downloads/ai-financial-analysis-benchmark-protocol.md',
+               'downloads/afri-001-costco-reference.json', 'downloads/afri-001-intended-prompts.md', 'downloads/afri-001-verify.py']
     assets += ['downloads/review-reply-owner-approval-checklist.md', 'downloads/review-reply-time-break-even.md']
     assets += ['downloads/ai-citation-panel-audit.py',
                'downloads/ai-citation-panel-blank.csv',

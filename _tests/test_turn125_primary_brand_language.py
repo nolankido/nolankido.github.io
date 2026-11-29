@@ -120,6 +120,22 @@ class PrimaryBrandLanguageTests(unittest.TestCase):
         self.assertIn("insufficient information", protocol)
         self.assertEqual((ROOT / "sitemap.xml").read_text(encoding="utf-8").count("<loc>https://nolankido.com" + route + "</loc>"), 1)
 
+    def test_afri_001_working_report_preserves_source_and_scope(self):
+        import subprocess
+        import sys
+        page = (ROOT / "technology/ai-research/afri-001-costco/index.html").read_text(encoding="utf-8")
+        source = (ROOT / "_source/technology/afri-001-costco.html").read_text(encoding="utf-8")
+        self.assertIn(source, page)
+        data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S).group(1))
+        self.assertEqual(data["mainEntity"]["@type"], "Report")
+        self.assertEqual(data["mainEntity"]["author"]["@id"], "https://nolankido.com/about/#nolan-kido")
+        for marker in ("144/165", "14/15", "27.35 basis points lower", "not independently rescored", "not peer reviewed"):
+            self.assertIn(marker, source)
+        result = subprocess.run([sys.executable, str(ROOT / "downloads/afri-001-verify.py")], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("PASS: reference arithmetic", result.stdout)
+        self.assertIn('href="/technology/ai-research/afri-001-costco/"', (ROOT / "technology/ai-research/index.html").read_text(encoding="utf-8"))
+
     def test_old_brand_variant_and_metadata_drift_are_rejected(self):
         page = self.pages["/"]
         public = self.public["/"]

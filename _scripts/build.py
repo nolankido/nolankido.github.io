@@ -300,6 +300,12 @@ def build_outputs() -> dict[Path, str]:
         if p['id'] in {'projects', 'ai-in-real-life', 'ai-research'}:
             schema['@type'] = 'CollectionPage'
             schema['about'] = {'@id': site['url'] + '/about/#nolan-kido'}
+        if p['id'] == 'afri-001-costco':
+            schema['about'] = {'@id': site['url'] + '/about/#nolan-kido'}
+            schema['mainEntity'] = {'@type': 'Report', '@id': canonical + '#report',
+                'name': p['title'], 'author': {'@id': site['url'] + '/about/#nolan-kido'},
+                'version': '0.1', 'description': 'First-party exploratory working summary; response counts not independently rescored.',
+                'mainEntityOfPage': {'@id': canonical + '#webpage'}}
         if p['id'] in {'home', 'about'}:
             person = {'@type': 'Person', '@id': site['url'] + '/about/#nolan-kido', 'name': site['name'], 'url': site['url'] + '/about/', 'description': site['bio_short'], 'sameAs': public_identity.same_as()}
             schema['about'] = person
