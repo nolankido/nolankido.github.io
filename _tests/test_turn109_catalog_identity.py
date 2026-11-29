@@ -138,6 +138,29 @@ class CatalogIdentityTests(unittest.TestCase):
         self.assertEqual(decoded, actual)
         self.assertEqual(decoded.count([anchor, label]), 1)
 
+    def test_catalog_discovery_covers_both_subjects_without_duplicate_cards(self):
+        import site_find
+        entries = book_pages.find_entries(ROOT)
+        catalogs = [entry for entry in entries if entry["path"] == "/books/"]
+        self.assertEqual(len(catalogs), 1)
+        record = catalogs[0]
+        self.assertEqual(record["home"], "creative")
+        self.assertEqual(record["interests"], ["creative", "technology", "poker"])
+        self.assertEqual(record["kind"], "collection")
+        self.assertIn("The Definitive Guide to ICM (Independent Chip Model) publication notice",
+                      record["description"])
+        page = read("books/index.html")
+        self.assertEqual(schema(page)["description"], record["description"])
+        rendered = site_find.render([record])
+        card = re.search(r'<li class="find-item"[^>]*>.*?</li>', rendered, re.S)
+        self.assertIsNotNone(card)
+        finder = read("find/index.html")
+        self.assertEqual(finder.count('href="/books/"'), 1)
+        self.assertIn(card.group(0), finder)
+        self.assertIn('data-interests="creative technology poker"', card.group(0))
+        self.assertIn('Creative Work · Technology · Poker', card.group(0))
+        self.assertIn('id="icm-book-discovery"', page)
+
     def test_canonical_and_separate_essay(self):
         page = read("books/index.html")
         self.assertIn('href="/notes/keep-the-judgment/"', page)

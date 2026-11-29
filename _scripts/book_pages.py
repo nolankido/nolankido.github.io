@@ -37,7 +37,7 @@ HUB_SOURCE = Path("_source/books/index.html")
 HUB_OUTPUT = Path("books/index.html")
 HUB_TITLE = "Books by Nolan Kido | Practical AI and Texas Hold’em"
 HUB_DESCRIPTION = ("Books by Nolan Kido: One Workflow at a Time; AI Works, Human Decides; "
-                   "How to Play No-Limit Texas Hold’em. New: The Definitive Guide to ICM. Free study resources.")
+                   "How to Play No-Limit Texas Hold’em; The Definitive Guide to ICM (Independent Chip Model) publication notice.")
 
 
 def route(item):
@@ -192,6 +192,6 @@ def find_entries(root: Path) -> list[dict]:
     if hub_record(root) is not None:
         entries.append({"path": HUB_ROUTE, "title": "Books by Nolan Kido",
                         "search_title": HUB_TITLE, "description": HUB_DESCRIPTION,
-                        "interests": ["creative"], "home": "creative",
+                        "interests": ["creative", "technology", "poker"], "home": "creative",
                         "kind": "collection", "date": ""})
     return entries
