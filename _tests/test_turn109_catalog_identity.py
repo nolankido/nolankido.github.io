@@ -116,6 +116,28 @@ class CatalogIdentityTests(unittest.TestCase):
         self.assertEqual(read("poker/tournament-equity/index.html").count('id="threshold"'), 1)
         self.assertEqual(len(schema(page)["mainEntity"]["itemListElement"]), 3)
 
+    def test_icm_catalog_section_is_a_native_find_destination(self):
+        from search_sections import headings
+        page = read("books/index.html")
+        anchor = "icm-book-discovery"
+        label = "The Definitive Guide to ICM: Independent Chip Model in tournament poker"
+        self.assertEqual(page, read("_source/books/index.html"))
+        self.assertEqual(page.count('id="' + anchor + '"'), 1)
+        self.assertIn('aria-labelledby="' + anchor + '"', page)
+        self.assertLess(page.index('id="' + anchor + '"'), page.index('id="icm-book-publication"'))
+        self.assertLess(page.index('id="icm-book-publication"'), page.index('id="icm-book-study-example"'))
+        actual = headings(page)
+        self.assertEqual(actual.count([anchor, label]), 1)
+        raw = re.search(r'<script type="application/json" id="find-section-data">(.*?)</script>',
+                        read("find/index.html"), re.S)
+        self.assertIsNotNone(raw)
+        packed = json.loads(raw.group(1))
+        rows = packed["pages"]["books"][""]
+        decoded = [[rows[i], packed["labels"][rows[i+1]] if isinstance(rows[i+1], int)
+                    else rows[i+1]] for i in range(0, len(rows), 2)]
+        self.assertEqual(decoded, actual)
+        self.assertEqual(decoded.count([anchor, label]), 1)
+
     def test_canonical_and_separate_essay(self):
         page = read("books/index.html")
         self.assertIn('href="/notes/keep-the-judgment/"', page)
