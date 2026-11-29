@@ -25,6 +25,12 @@ def validate_staged(root: Path, reviewed: list[tuple[Path, Path, bytes]]) -> Non
             path.write_bytes((root / relative).read_bytes())
         if book_pages.hub_record(stage) is None:
             raise ValueError('Books catalog is not staged')
+        if (stage / book_pages.AI_HUB_SOURCE).exists():
+            relative = 'technology/index.html'
+            path = stage / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((root / relative).read_bytes())
+            book_pages.ai_hub_record(stage)
 
 
 def build(root: Path, *, check: bool = False) -> int:
@@ -32,6 +38,8 @@ def build(root: Path, *, check: bool = False) -> int:
     pairs.extend((Path('_source/books') / (item['slug'] + '.html'),
                   Path('books') / item['slug'] / 'index.html')
                  for item in book_pages.BOOKS)
+    if (root / book_pages.AI_HUB_SOURCE).exists() or (root / book_pages.AI_HUB_OUTPUT).exists():
+        pairs.append((book_pages.AI_HUB_SOURCE, book_pages.AI_HUB_OUTPUT))
     # Read and decode every source before any output can be overwritten.
     # Preserve source bytes, including line endings, rather than relying on
     # read_text()'s universal-newline conversion to certify exact parity.
@@ -65,6 +73,7 @@ def build(root: Path, *, check: bool = False) -> int:
     if book_pages.hub_record(root) is None:
         print('Books catalog is not published', file=sys.stderr)
         return 1
+    book_pages.ai_hub_record(root)
     return 0
 
 

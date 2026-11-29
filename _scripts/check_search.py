@@ -139,6 +139,18 @@ def audit(root: Path, pages: list[dict], origin: str) -> dict:
         book_discovery_records.append({'url': book_hub['url'], 'title': book_pages.HUB_TITLE,
                                        'description': book_pages.HUB_DESCRIPTION, 'modified': book_hub['modified']})
     try:
+        ai_hub = book_pages.ai_hub_record(root)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        errors.append('AI books collection: ' + str(exc))
+        ai_hub = None
+    if ai_hub is not None:
+        if ai_hub['url'] in expected_indexed:
+            errors.append('AI books collection duplicates an indexed canonical')
+        expected_indexed.add(ai_hub['url'])
+        totals['manual_book_hubs'] += 1
+        book_discovery_records.append({'url': ai_hub['url'], 'title': book_pages.AI_HUB_TITLE,
+                                       'description': book_pages.AI_HUB_DESCRIPTION, 'modified': ai_hub['modified']})
+    try:
         playbook = tenbb_companion.record(root)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         errors.append('Standalone 10 BB playbook: ' + str(exc))

@@ -237,6 +237,22 @@ class BookPublicationTests(unittest.TestCase):
             self.assertIn('href="/books/"',
                           (ROOT / path).read_text(encoding="utf-8"))
 
+    def test_ai_collection_is_not_a_fifth_book_and_is_discoverable(self):
+        import check_live
+        import check_html5
+        import build
+        record = book_pages.ai_hub_record(ROOT)
+        self.assertEqual(record["url"], book_pages.AI_HUB_URL)
+        self.assertEqual(len(book_pages.BOOKS), 4)
+        expected = (ROOT / book_pages.AI_HUB_OUTPUT).read_bytes()
+        self.assertEqual((ROOT / book_pages.AI_HUB_SOURCE).read_bytes(), expected)
+        self.assertEqual(check_live.targets(ROOT)[book_pages.AI_HUB_ROUTE], (200, expected))
+        self.assertEqual(check_html5.publication_paths(ROOT, build.public_pages())[book_pages.AI_HUB_ROUTE], book_pages.AI_HUB_OUTPUT)
+        self.assertEqual(check_html5.parse_errors(expected.decode("utf-8")), [])
+        self.assertIn(book_pages.AI_HUB_ROUTE, [row["path"] for row in book_pages.find_entries(ROOT)])
+        self.assertIn("87 minutes", expected.decode("utf-8"))
+        self.assertIn("seven minutes slower", expected.decode("utf-8"))
+
     def test_books_catalog_is_a_required_release_target(self):
         import check_live
         import check_html5
@@ -248,10 +264,10 @@ class BookPublicationTests(unittest.TestCase):
         self.assertEqual(check_html5.parse_errors(expected.decode("utf-8")), [])
         import check_search
         report = check_search.audit(ROOT, build.public_pages(), book_pages.ORIGIN)
-        self.assertEqual(report["manual_book_hubs"], 1)
+        self.assertEqual(report["manual_book_hubs"], 2)
         self.assertEqual(report["manual_book_pages"], len(book_pages.BOOKS))
         # Includes the separately registered standalone 10 BB companion.
-        self.assertEqual(report["sitemap_urls"], 232)
+        self.assertEqual(report["sitemap_urls"], 233)
         self.assertEqual(report["errors"], [])
 
     def test_books_catalog_fails_closed_on_partial_or_altered_sources(self):

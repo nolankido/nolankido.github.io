@@ -26,6 +26,7 @@ PRIORITY = (
     '/technology/checking-ai-website-changes/',
     '/technology/ai-website-visibility/', '/technology/ai-workflow-pilot/',
     '/ai-in-real-life/', '/poker/', '/poker/free-poker-learning-path/', '/poker/10bb/', '/books/',
+    '/books/ai/',
     '/books/one-workflow-at-a-time/',
     '/books/how-to-play-no-limit-texas-holdem/',
     '/books/ai-works-human-decides/',

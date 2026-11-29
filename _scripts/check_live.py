@@ -78,6 +78,11 @@ def targets(root: Path = ROOT) -> dict[str, tuple[int, bytes]]:
         if hub['route'] in result:
             raise ValueError('Books catalog duplicates a manifest or manual route')
         result[hub['route']] = (200, (root / book_pages.HUB_OUTPUT).read_bytes())
+    ai_hub = book_pages.ai_hub_record(root)
+    if ai_hub is not None:
+        if ai_hub['route'] in result:
+            raise ValueError('AI books collection duplicates a manifest or manual route')
+        result[ai_hub['route']] = (200, (root / book_pages.AI_HUB_OUTPUT).read_bytes())
     approved_tenbb = tenbb_companion.record(root)
     if approved_tenbb['route'] in result:
         raise ValueError('Standalone 10 BB Playbook duplicates a manifest or manual route')

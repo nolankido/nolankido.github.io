@@ -52,6 +52,11 @@ def publication_paths(root: Path, pages: list[dict]) -> dict[str, Path]:
         if hub['route'] in paths:
             raise ValueError('Books catalog duplicates a manifest or manual HTML page')
         paths[hub['route']] = book_pages.HUB_OUTPUT
+    ai_hub = book_pages.ai_hub_record(root)
+    if ai_hub is not None:
+        if ai_hub['route'] in paths:
+            raise ValueError('AI books collection duplicates a manifest or manual HTML page')
+        paths[ai_hub['route']] = book_pages.AI_HUB_OUTPUT
     # The separately authored 10 BB guide has its own validated registration.
     # Excluding it here leaves a public sitemap page outside HTML5 checking.
     tenbb = tenbb_companion.record(root)

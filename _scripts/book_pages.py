@@ -177,6 +177,56 @@ def hub_record(root: Path) -> dict | None:
     return {"route": HUB_ROUTE, "url": HUB_URL, "modified": UPDATED}
 
 
+AI_HUB_ROUTE = "/books/ai/"
+AI_HUB_URL = ORIGIN + AI_HUB_ROUTE
+AI_HUB_SOURCE = Path("_source/books/ai.html")
+AI_HUB_OUTPUT = Path("books/ai/index.html")
+AI_HUB_HEADING = "AI books by Nolan Kido"
+AI_HUB_TITLE = "AI Books by Nolan Kido | Practical AI and Human Judgment"
+AI_HUB_DESCRIPTION = "Compare Nolan Kido’s AI books, AI Works, Human Decides and One Workflow at a Time. Learn responsible AI adoption and small-business workflow evaluation."
+AI_HUB_UPDATED = "2026-11-29"
+AI_BOOK_SLUGS = ("ai-works-human-decides", "one-workflow-at-a-time")
+
+
+def ai_hub_record(root: Path) -> dict | None:
+    """Validate the AI-only collection without registering it as another Book."""
+    source, target = root / AI_HUB_SOURCE, root / AI_HUB_OUTPUT
+    if not source.exists() and not target.exists():
+        return None
+    if not source.is_file() or not target.is_file():
+        raise ValueError("AI books collection requires source and published HTML")
+    raw = target.read_bytes()
+    if not raw or source.read_bytes() != raw:
+        raise ValueError("AI books collection published HTML differs from source")
+    html = raw.decode("utf-8")
+    if len(re.findall(r'<main\b', html)) != 1 or chr(0x2014) in html:
+        raise ValueError("AI books collection requires one main landmark")
+    schemas = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    if len(schemas) != 1:
+        raise ValueError("AI books collection requires one JSON-LD record")
+    data = json.loads(schemas[0])
+    book_metadata.validate(html, title=AI_HUB_TITLE, heading=AI_HUB_HEADING,
+                           description=AI_HUB_DESCRIPTION, url=AI_HUB_URL, schema=data)
+    book_metadata.validate_page_identity(data, url=AI_HUB_URL, origin=ORIGIN, author_id=PERSON)
+    by_slug = {item["slug"]: item for item in published(root)}
+    expected = [{"@type": "ListItem", "position": i, "item": book_entity(by_slug[slug])}
+                for i, slug in enumerate(AI_BOOK_SLUGS, 1)]
+    if (data.get("@type") != "CollectionPage" or data.get("dateModified") != AI_HUB_UPDATED
+            or data.get("about") != {"@id": PERSON}
+            or data.get("mainEntity") != {"@type": "ItemList", "@id": AI_HUB_URL + "#book-list",
+                                         "name": AI_HUB_HEADING, "itemListElement": expected}):
+        raise ValueError("AI books collection must describe only the two reviewed AI works")
+    for slug in AI_BOOK_SLUGS:
+        if html.count('href="' + route(by_slug[slug]) + '"') != 1:
+            raise ValueError("AI books collection must link each reviewed book once")
+    if 'href="' + HUB_ROUTE + '"' not in html:
+        raise ValueError("AI books collection must link back to the complete catalog")
+    for location in (HUB_OUTPUT, Path("index.html"), Path("technology/index.html")):
+        if 'href="' + AI_HUB_ROUTE + '"' not in (root / location).read_text(encoding="utf-8"):
+            raise ValueError("AI books collection requires an inbound link from " + str(location))
+    return {"route": AI_HUB_ROUTE, "url": AI_HUB_URL, "modified": AI_HUB_UPDATED}
+
+
 def add_to_sitemap(root_sitemap: ET.Element, root: Path) -> None:
     hub = hub_record(root)
     if hub is not None:
@@ -187,6 +237,11 @@ def add_to_sitemap(root_sitemap: ET.Element, root: Path) -> None:
         url = ET.SubElement(root_sitemap, "url")
         ET.SubElement(url, "loc").text = ORIGIN + route(book)
         ET.SubElement(url, "lastmod").text = book["modified"]
+    ai_hub = ai_hub_record(root)
+    if ai_hub is not None:
+        entry = ET.SubElement(root_sitemap, "url")
+        ET.SubElement(entry, "loc").text = ai_hub["url"]
+        ET.SubElement(entry, "lastmod").text = ai_hub["modified"]
 
 def find_entries(root: Path) -> list[dict]:
     entries = [{"path": route(b), "title": b["title"], "search_title": b["seo"],
@@ -197,5 +252,10 @@ def find_entries(root: Path) -> list[dict]:
         entries.append({"path": HUB_ROUTE, "title": "Books by Nolan Kido",
                         "search_title": HUB_TITLE, "description": HUB_DESCRIPTION,
                         "interests": ["creative"], "home": "creative",
+                        "kind": "collection", "date": ""})
+    if ai_hub_record(root) is not None:
+        entries.append({"path": AI_HUB_ROUTE, "title": AI_HUB_HEADING,
+                        "search_title": AI_HUB_TITLE, "description": AI_HUB_DESCRIPTION,
+                        "interests": ["technology", "creative"], "home": "technology",
                         "kind": "collection", "date": ""})
     return entries
