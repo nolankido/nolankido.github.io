@@ -12,6 +12,7 @@ import diagnose_live_crawl as live
 
 BOOK_PREVIEWS = {
     '/books/': '/assets/social/reader-creative.png',
+    '/books/ai/': '/assets/social/reader-creative.png',
     '/books/one-workflow-at-a-time/': '/assets/social/ai-time-savings.png',
     '/books/how-to-play-no-limit-texas-holdem/': '/assets/social/reader-poker-no-limit-holdem-guide.png',
     '/books/ai-works-human-decides/': '/assets/social/keep-the-judgment.png',
@@ -20,12 +21,17 @@ BOOK_PREVIEWS = {
 DISCOVERY_PAGES = {
     '/', '/about/', '/bio/', '/creative/', '/find/', '/notes/keep-the-judgment/',
     '/technology/', '/technology/ai-website-visibility/', *BOOK_PREVIEWS,
+    '/technology/ai-research/', '/technology/ai-research/afri/',
+    '/technology/ai-research/afri-001-costco/',
 }
 ASSETS = {
     *BOOK_PREVIEWS.values(), '/assets/nolan-kido-identity.jsonld', '/assets/book-reader-journey.css',
     '/downloads/one-workflow-ai-pilot-worksheet.md', '/downloads/holdem-river-call-check-worksheet.md',
     '/downloads/ai-human-decision-review-worksheet.md', '/downloads/nolan-kido-book-edition-verification.md',
     '/downloads/nolan-kido-book-edition-evidence.json',
+    '/downloads/afri-study-register.json', '/downloads/afri-001-costco-reference.json',
+    '/downloads/afri-001-intended-prompts.md', '/downloads/afri-001-verify.py',
+    '/downloads/ai-financial-analysis-benchmark-protocol.md', '/assets/social/practical-ai.png',
 }
 REQUIRED = DISCOVERY_PAGES | ASSETS
 

@@ -16,13 +16,14 @@ import sys
 
 PAGES = (
     "/books/",
+    "/books/ai/",
     "/books/how-to-play-no-limit-texas-holdem/",
     "/books/one-workflow-at-a-time/",
 )
 EVENTS = {
     "poker-book-kindle-amazon-click": ("books-catalog", "book-page-hero"),
-    "one-workflow-kindle-amazon-click": ("books-catalog", "book-page-hero"),
-    "ai-works-human-decides-kindle-amazon-click": ("books-catalog",),
+    "one-workflow-kindle-amazon-click": ("books-catalog", "book-page-hero", "ai-books-collection"),
+    "ai-works-human-decides-kindle-amazon-click": ("books-catalog", "ai-books-collection"),
 }
 BOOK_PAGE = "/books/how-to-play-no-limit-texas-holdem/"
 

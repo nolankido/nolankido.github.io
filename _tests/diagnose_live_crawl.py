@@ -37,6 +37,7 @@ PRIORITY = (
     '/books/the-definitive-guide-to-icm/',
     '/creative/', '/find/', '/notes/keep-the-judgment/',
     '/assets/social/reader-creative.png',
+    '/assets/social/practical-ai.png',
     '/assets/social/ai-time-savings.png',
     '/assets/social/reader-poker-no-limit-holdem-guide.png',
     '/assets/social/keep-the-judgment.png',
