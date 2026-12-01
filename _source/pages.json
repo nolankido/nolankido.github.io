@@ -941,9 +941,9 @@
     "source": "poker/free-poker-learning-path.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-10-16",
+    "updated": "2026-12-01",
     "poker_guide": true,
-    "revision": "Put the course start controls, six-lesson route and finish first; grouped optional practice and stabilized card-practice bookmarks."
+    "revision": "Simplified the course start and return routes, distinguished the six available lessons from the planned six-module expansion, and moved supporting references below the lesson path."
   },
   {
     "id": "poker-cash-game-study",

@@ -12,7 +12,7 @@ Updated 2026-12-01 (Pacific date). Master specification: Poker_Foundations_Maste
 | T01 branch | poker-foundations-t01-baseline-2026-12-01 |
 | Production revision | Unknown; public content retrieval is not byte-level deploy verification |
 | T01 | Audit complete with documented environment limitations; scoped static and data checks pass. Not a deployment/release certification. |
-| T02 | Ready for isolated implementation; inspect active branches before edits and require actual release gates before production merge. |
+| T02 | In progress: onboarding source candidate and regression checker committed; generated output, full local build and browser release gates pending. |
 | T03–T25 | Not started |
 | Deployment | None for T01 |
 
@@ -187,3 +187,8 @@ Main rechecked unchanged. GitHub compare result for PR #483, head e319934e4def68
 - Local `git ls-remote https://github.com/nolankido/nolankido.github.io.git HEAD` retried in T01B, exit 128: Could not resolve host: github.com. No repository checkout found in available workspace. Repository archive download attempt rejected because URL not previously viewed; subsequent web retrieval of pinned archive returned DisabledError. No complete archive acquired. Node 22 is available, but the local checkout and full data are not; do not misreport connector execution as local CLI/build or browser test. No Actions, external paid testing service, CI or scheduled job added.
 - Full deterministic build, search snapshot audit, HTML5 checker, local Python/unit suites, local Node wrapper execution, Playwright viewport/keyboard/JS-disabled/storage-disabled checks and exact live bytes remain **not run**. No measured loading performance or accessibility score. Analytics unavailable (earlier inactive GSC Wizard subscription, no authorized Umami traffic export), no zero-traffic claim. Reviewer/learner study still pending. No production deployment attempted.
 - Master T01 deliverables (inventory, route and asset migration map, risk register, storage schema, scoped static baseline, additional executable data check, test attempt log and persistent ledger) are present. T01 closed as audit with those disclosed limits. T02 can begin as isolated draft. First use the established two landing sources and course-specific stylesheet, preserve all existing IDs and native learning paths, distinguish six current lessons from planned 30, keep local progress off by default, and avoid changes to fingerprint-bound generators unless compatibility is designed first. Run required local gates on a complete checkout before any public release. No claim that the existing main branch is fully validated.
+
+
+## T02A implementation (2026-12-01)
+
+See [turn-02a-onboarding.md](turn-02a-onboarding.md). Authored landing, beginner-map partial, poker hub and course manifest updated; new scoped checker and report. Existing progress hash inputs and course content are unchanged. Six existing lessons available; six-module expansion explicitly unreleased. T02A source checks 220/220, controls 9/9. No generated output changed because the full local build cannot be run here. Do not merge or deploy until T02B completes regeneration, history compatibility, full browser and release checks. Continue from the actual branch head, not a stale receipt.
