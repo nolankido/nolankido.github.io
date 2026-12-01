@@ -21,3 +21,22 @@ Full checkout unavailable in current session: git ls-remote retry failed DNS for
 - Run existing deterministic builder on full checkout: python _scripts/build.py; python _scripts/build.py --check; run search snapshot checker/regenerate with existing documented tool if needed. Inspect generated route, changed reader metadata/outline, internal search, sitemap revision, all old anchors and actual hrefs. Run existing manual release checks including historical suites; reconcile historical exact-byte projection records against reviewed current changes without rewriting old evidence or hiding unknown changes.
 - Verify full page at desktop and mobile widths (320/390/768/1440), keyboard-only start/resume, JS disabled, local storage disabled, existing Study Desk v1 save/restore, all original practice tools, exact canonical and live-byte proof after authorized release. Current source-level checks cannot substitute for these gates.
 - No automatic landing resume, module completion dashboard or new 30-lesson course yet; T04 and T03 onward handle state and architecture. No learner traffic or outcome claims. T02 remains in progress until required build and full-page interaction gates are met. No production merge/deploy authorized by this source-only commit.
+
+
+## Additional T02A isolated browser evidence
+
+Local Chromium with Playwright tested an isolated onboarding fixture at widths 320, 390, 768 and 1440 CSS pixels, height 900, with JavaScript enabled and disabled. All eight runs passed: no horizontal overflow in the fixture; start, Study Desk and card-basics links fit the viewport with minimum 44px height; their native Tab focus order was correct; six preview items and one return link were present, and the expansion was visibly labeled unreleased. No page errors were observed. Fixture uses the five exact changed fragments and selected existing CSS rules with an illustrative page shell and fallback fonts/colors, not the complete production CSS, navigation, or page. This is not full-site browser validation.
+
+Navigation attempts to a synthetic fixture host and loopback address both returned Chromium ERR_BLOCKED_BY_ADMINISTRATOR. No successful HTTP navigation or actual start/resume activation claimed. The passing runs used Playwright set_content; JavaScript-disabled means page scripts disabled, not absence of browser automation's evaluation. No localStorage state or actual Study Desk behavior was tested.
+
+The five fixture fragments were hashed locally with Python SHA-256 and compared against fragments independently extracted and hashed from commit d347ada35139076a53bb73a54306fdb1c89f891d. All five matched (hero row normalization removes the generator's course-entry-actions class):
+
+| Fragment | SHA-256 |
+|---|---|
+| Start/resume row | e9714d2d2a13088177123adc8df6c357a9af9feb197ca774e28270fc6cbf56fb |
+| Introduction | 4af524e92d64907553a75e6100595b1dd27276a2bedb336e9925c49c04641255 |
+| Learner choices | 470bb426606a5524f0f45db017afe8c4f3b8362411c6a394ef1dc3450673e80c |
+| Section navigation | 0d9ed1f8224598787723a611a7332b90dda2e5a9bfbc68f09265c2ef095d9e83 |
+| Planned expansion preview | b6e3b31aa6b64f052203c6c75f1e36c61e4722e9bd645670856a7a5b8828ca47 |
+
+Rechecked compare against T01B: only four authored source/manifest files plus three report/checker files changed in T02A. No progress revision inputs, question bank, lesson content, public generated page, stylesheet, or script changed. Full local build, historical regression reconciliation, complete browser interaction, storage migration verification and public byte receipt remain mandatory for the production-ready exit gate. T02A implementation complete, T02 overall in progress. No main branch or live deployment change.

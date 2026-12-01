@@ -192,3 +192,7 @@ Main rechecked unchanged. GitHub compare result for PR #483, head e319934e4def68
 ## T02A implementation (2026-12-01)
 
 See [turn-02a-onboarding.md](turn-02a-onboarding.md). Authored landing, beginner-map partial, poker hub and course manifest updated; new scoped checker and report. Existing progress hash inputs and course content are unchanged. Six existing lessons available; six-module expansion explicitly unreleased. T02A source checks 220/220, controls 9/9. No generated output changed because the full local build cannot be run here. Do not merge or deploy until T02B completes regeneration, history compatibility, full browser and release checks. Continue from the actual branch head, not a stale receipt.
+
+### T02A supplemental QA
+
+Eight isolated Chromium viewport/JavaScript-mode checks passed (layout, minimum primary-link height, keyboard focus order and preview structure only). Five fixture fragment hashes matched the committed source. Actual navigation was blocked by browser policy; full generated-page/browser tests and release build remain pending. See the expanded T02A report for exact scope. T02 remains in progress; no production deployment.
