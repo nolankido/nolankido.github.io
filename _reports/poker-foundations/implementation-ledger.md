@@ -12,7 +12,7 @@ Updated 2026-12-01 (Pacific date). Master specification: Poker_Foundations_Maste
 | T01 branch | poker-foundations-t01-baseline-2026-12-01 |
 | Production revision | Unknown; public content retrieval is not byte-level deploy verification |
 | T01 | Audit complete with documented environment limitations; scoped static and data checks pass. Not a deployment/release certification. |
-| T02 | In progress: onboarding source candidate and regression checker committed; generated output, full local build and browser release gates pending. |
+| T02 | Source implementation and T02B integration guard complete; actual generated output and full local release gate OPEN (environment blocked). |
 | T03–T25 | Not started |
 | Deployment | None for T01 |
 
@@ -196,3 +196,8 @@ See [turn-02a-onboarding.md](turn-02a-onboarding.md). Authored landing, beginner
 ### T02A supplemental QA
 
 Eight isolated Chromium viewport/JavaScript-mode checks passed (layout, minimum primary-link height, keyboard focus order and preview structure only). Five fixture fragment hashes matched the committed source. Actual navigation was blocked by browser policy; full generated-page/browser tests and release build remain pending. See the expanded T02A report for exact scope. T02 remains in progress; no production deployment.
+
+
+## T02B integration validation (2026-12-01)
+
+See [turn-02b-integration.md](turn-02b-integration.md) and [check_t02b_generated.cjs](check_t02b_generated.cjs). Actual committed output correctly fails freshness checks. Full-page diagnostic projection passes 388/388 assertions and 13/13 corruption controls; projection is not generated production HTML. All 20 protected inputs/outputs unchanged. Complete local regeneration, Finder verification, historical suite and browser navigation remain blocked. Next isolated development can prepare T03, but T02 release remains blocked. Main and generated public files unchanged.
