@@ -118,7 +118,7 @@ class Turn68WorkflowPilotDiscovery(unittest.TestCase):
         by_path = {page["path"]: page for page in manifest}
         for route, public in (("/", self.home_public), ("/start-here/", self.start_public)):
             with self.subTest(route=route):
-                expected = "2026-11-24" if route == "/" else "2026-11-21"
+                expected = "2026-11-29" if route == "/" else "2026-11-21"
                 self.assertEqual(by_path[route]["updated"], expected)
                 self.assertIn('"dateModified": "' + expected + '"', public)
                 self.assertEqual(public.count('rel="canonical" href="https://nolankido.com' + route + '"'), 1)

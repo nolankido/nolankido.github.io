@@ -82,13 +82,13 @@ class HomeAiArrivalTests(unittest.TestCase):
         self.assertEqual(outputs[Path("index.html")], self.home)
         self.assertEqual(outputs[Path("technology/index.html")], self.tech)
         pages = {p["path"]: p for p in json.loads((ROOT / "_source/pages.json").read_text())}
-        # Keep the later reviewed content dates; arrival-only CSS is not a revision.
-        self.assertEqual(pages["/"]["updated"], "2026-11-24")
-        self.assertEqual(pages["/technology/"]["updated"], "2026-11-20")
+        # The November 29 content revisions supersede the older dates; arrival-only CSS is not a revision.
+        self.assertEqual(pages["/"]["updated"], "2026-11-29")
+        self.assertEqual(pages["/technology/"]["updated"], "2026-11-29")
         sitemap = ET.fromstring((ROOT / "sitemap.xml").read_text())
         dates = {node.findtext("{*}loc"): node.findtext("{*}lastmod") for node in sitemap}
-        self.assertEqual(dates["https://nolankido.com/"], "2026-11-24")
-        self.assertEqual(dates["https://nolankido.com/technology/"], "2026-11-20")
+        self.assertEqual(dates["https://nolankido.com/"], "2026-11-29")
+        self.assertEqual(dates["https://nolankido.com/technology/"], "2026-11-29")
         for page in (self.home, self.tech):
             self.assertIn('"@id": "https://nolankido.com/about/#nolan-kido"', page)
 
