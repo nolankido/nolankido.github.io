@@ -23,14 +23,14 @@ def validate_staged(root: Path, reviewed: list[tuple[Path, Path, bytes]]) -> Non
             path = stage / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes((root / relative).read_bytes())
-        if book_pages.hub_record(stage) is None:
-            raise ValueError('Books catalog is not staged')
         if (stage / book_pages.AI_HUB_SOURCE).exists():
             relative = 'technology/index.html'
             path = stage / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes((root / relative).read_bytes())
-            book_pages.ai_hub_record(stage)
+        _, hub, _ = book_pages.registry_records(stage)
+        if hub is None:
+            raise ValueError('Books catalog is not staged')
 
 
 def build(root: Path, *, check: bool = False) -> int:
@@ -69,11 +69,10 @@ def build(root: Path, *, check: bool = False) -> int:
             if not target.is_file() or target.read_bytes() != data:
                 target.write_bytes(data)
         print(('Checked ' if check else 'Built ') + str(relative))
-    book_pages.published(root)
-    if book_pages.hub_record(root) is None:
+    _, hub, _ = book_pages.registry_records(root)
+    if hub is None:
         print('Books catalog is not published', file=sys.stderr)
         return 1
-    book_pages.ai_hub_record(root)
     return 0
 
 

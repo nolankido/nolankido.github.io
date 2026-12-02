@@ -172,6 +172,10 @@ def published(root: Path) -> list[dict]:
 
 def hub_record(root: Path) -> dict | None:
     """Register an author catalog only when its full source and public page agree."""
+    return _hub_record(root)
+
+
+def _hub_record(root: Path, validated: list[dict] | None = None) -> dict | None:
     source, target = root / HUB_SOURCE, root / HUB_OUTPUT
     if not source.exists() and not target.exists():
         return None
@@ -199,7 +203,7 @@ def hub_record(root: Path) -> dict | None:
     book_metadata.validate_page_identity(data, url=HUB_URL, origin=ORIGIN, author_id=PERSON)
     collection = data.get("mainEntity", {})
     items = collection.get("itemListElement", [])
-    expected = published(root)
+    expected = published(root) if validated is None else validated
     if (len(expected) != len(BOOKS) or data.get("@type") != "CollectionPage"
             or data.get("url") != HUB_URL or data.get("@id") != HUB_URL + "#webpage"
             or data.get("description") != HUB_DESCRIPTION or data.get("dateModified") != UPDATED
@@ -257,6 +261,10 @@ def ai_hub_expected(root: Path) -> bool:
 
 def ai_hub_record(root: Path) -> dict | None:
     """Validate the AI-only collection without registering it as another Book."""
+    return _ai_hub_record(root)
+
+
+def _ai_hub_record(root: Path, validated: list[dict] | None = None) -> dict | None:
     source, target = root / AI_HUB_SOURCE, root / AI_HUB_OUTPUT
     if not ai_hub_expected(root):
         return None
@@ -275,7 +283,8 @@ def ai_hub_record(root: Path) -> dict | None:
     book_metadata.validate(html, title=AI_HUB_TITLE, heading=AI_HUB_HEADING,
                            description=AI_HUB_DESCRIPTION, url=AI_HUB_URL, schema=data)
     book_metadata.validate_page_identity(data, url=AI_HUB_URL, origin=ORIGIN, author_id=PERSON)
-    by_slug = {item["slug"]: item for item in published(root)}
+    works = published(root) if validated is None else validated
+    by_slug = {item["slug"]: item for item in works}
     expected = [{"@type": "ListItem", "position": i, "item": book_entity(by_slug[slug])}
                 for i, slug in enumerate(AI_BOOK_SLUGS, 1)]
     if (data.get("@type") != "CollectionPage" or data.get("dateModified") != AI_HUB_UPDATED
@@ -295,33 +304,43 @@ def ai_hub_record(root: Path) -> dict | None:
     return {"route": AI_HUB_ROUTE, "url": AI_HUB_URL, "modified": AI_HUB_UPDATED}
 
 
+def registry_records(root: Path) -> tuple[list[dict], dict | None, dict | None]:
+    """Validate one fresh inventory for this operation only, with no shared cache."""
+    works = published(root)
+    hub = _hub_record(root, works)
+    ai_hub = _ai_hub_record(root, works)
+    return works, hub, ai_hub
+
+
 def add_to_sitemap(root_sitemap: ET.Element, root: Path) -> None:
-    hub = hub_record(root)
+    # Validate every record before changing the caller's XML tree. In particular,
+    # a rejected AI collection must not leave a partially appended book inventory.
+    works, hub, ai_hub = registry_records(root)
     if hub is not None:
         entry = ET.SubElement(root_sitemap, "url")
         ET.SubElement(entry, "loc").text = hub["url"]
         ET.SubElement(entry, "lastmod").text = hub["modified"]
-    for book in published(root):
+    for book in works:
         url = ET.SubElement(root_sitemap, "url")
         ET.SubElement(url, "loc").text = ORIGIN + route(book)
         ET.SubElement(url, "lastmod").text = book["modified"]
-    ai_hub = ai_hub_record(root)
     if ai_hub is not None:
         entry = ET.SubElement(root_sitemap, "url")
         ET.SubElement(entry, "loc").text = ai_hub["url"]
         ET.SubElement(entry, "lastmod").text = ai_hub["modified"]
 
 def find_entries(root: Path) -> list[dict]:
+    works, hub, ai_hub = registry_records(root)
     entries = [{"path": route(b), "title": b["title"], "search_title": b["seo"],
                 "description": b["description"], "interests": [b["interest"], "creative"],
                 "home": b["interest"], "kind": "book", "date": ""}
-               for b in published(root)]
-    if hub_record(root) is not None:
+               for b in works]
+    if hub is not None:
         entries.append({"path": HUB_ROUTE, "title": "Books by Nolan Kido",
                         "search_title": HUB_TITLE, "description": HUB_DESCRIPTION,
                         "interests": ["creative"], "home": "creative",
                         "kind": "collection", "date": ""})
-    if ai_hub_record(root) is not None:
+    if ai_hub is not None:
         entries.append({"path": AI_HUB_ROUTE, "title": AI_HUB_HEADING,
                         "search_title": AI_HUB_TITLE, "description": AI_HUB_DESCRIPTION,
                         "interests": ["technology", "creative"], "home": "technology",
