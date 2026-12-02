@@ -3,6 +3,7 @@ from copy import deepcopy
 from html import escape
 from html.parser import HTMLParser
 import json
+import re
 from pathlib import Path
 import sys
 import unittest
@@ -51,8 +52,8 @@ class FoundationsV2Tests(unittest.TestCase):
         self.assertEqual([l['id'] for l in self.catalog['lessons']], [f'L{i:02}' for i in range(1, 31)])
         self.assertEqual(sum(l['estimatedMinutes'] for l in self.catalog['lessons']), 225)
         self.assertEqual(sum(l['questionQuota'] for l in self.catalog['lessons']), 300)
-        self.assertEqual([l['id'] for l in self.catalog['lessons'] if l['status'] == 'pilot'], ['L01'])
-        self.assertEqual(len(self.bank['lessons'][0]['questions']), 2)
+        self.assertEqual([l['id'] for l in self.catalog['lessons'] if l['status'] == 'pilot'], [f'L{i:02}' for i in range(1,6)])
+        self.assertEqual([len(l['questions']) for l in self.bank['lessons'][:5]], [4,6,11,9,8])
 
     def test_native_render_and_exact_legacy_retention(self):
         before = '<section class="course-first-pass" aria-labelledby="course-first-pass-title"><h2 id="course-first-pass-title">Original first pass</h2><p>Original answer.</p></section><h2 id="lesson-reference">Full reference</h2>'
@@ -64,7 +65,9 @@ class FoundationsV2Tests(unittest.TestCase):
         self.assertIn('About 4 min', after)
         self.assertIn('Ace of spades', after)
         self.assertIn('Seven of hearts', after)
-        self.assertEqual(after.count('planned, not available'), 4)
+        self.assertEqual(after.count('planned, not available'), 0)
+        self.assertIn('data-lesson-id="L02"', after)
+        self.assertIn('Optional extra practice (2 questions)', after)
         self.assertIn('Expanded-lesson completion is not saved yet.', after)
         parsed = Markup(after)
         self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
@@ -77,12 +80,43 @@ class FoundationsV2Tests(unittest.TestCase):
                 self.assertIn(link[1:], parsed.ids)
             else:
                 self.assertIn(link.split('#')[0], self.public)
-        for path in pf.LEGACY - {'/poker/first-decisions/'}:
+        for path in pf.LEGACY - {l['canonicalPath'] for l in self.catalog['lessons'] if l['status'] == 'pilot'}:
             self.assertEqual(pf.decorate({'path': path}, before, ROOT, cards), before)
         with self.assertRaises(ValueError):
             pf.decorate({'path': '/poker/first-decisions/'}, after, ROOT, cards)
         with self.assertRaises(ValueError):
             pf.decorate({'path': '/poker/first-decisions/'}, '<p>Missing marker</p>', ROOT, cards)
+
+    def test_module1_sequence_and_checkpoint_links(self):
+        pilots = self.catalog['lessons'][:5]
+        locations = [l['canonicalPath']+'#'+l['anchor'] for l in pilots]
+        self.assertEqual(locations, ['/poker/first-decisions/#pf-l01',
+                                     '/poker/first-decisions/#pf-l02',
+                                     '/poker/first-flop-decisions/#pf-l03',
+                                     '/poker/first-flop-decisions/#pf-l04',
+                                     '/poker/turn-and-river-decisions/#pf-l05'])
+        total_core, total_extra = 0, 0
+        for i,l in enumerate(pilots):
+            html = pf.render(self.catalog, self.bank['lessons'][i], cards)
+            parsed = Markup(html)
+            self.assertEqual(len(parsed.ids),len(set(parsed.ids)))
+            nav = re.search(r'<nav class="link-row pf-lesson-next"[\s\S]*?</nav>',html).group()
+            primary = re.search(r'<a class="button" href="([^"]+)"',nav).group(1)
+            self.assertEqual(primary,locations[i+1] if i<4 else pf.HOME+'#pf-dashboard')
+            self.assertIn('#course-first-pass-title',parsed.links)
+            self.assertNotIn('pf-l06',html)
+            self.assertEqual(html.count('Check your explanation'),len(l['practiceIds']))
+            core = pf.CORE_QUESTIONS[l['id']]
+            total_core += core
+            total_extra += len(l['practiceIds'])-core
+            self.assertIn(f'Optional extra practice ({len(l["practiceIds"])-core} questions)',html)
+            self.assertEqual(parsed.open_details,0)
+            self.assertEqual((parsed.scripts,parsed.forms),(0,0))
+        self.assertEqual((total_core,total_extra),(14,24))
+        last = pf.render(self.catalog,self.bank['lessons'][4],cards)
+        self.assertIn('Next module:',last)
+        self.assertIn('Understanding the Poker Table',last)
+        self.assertIn(pf.HOME+'#first-hand-practice',last)
 
     def test_reject_corrupt_records(self):
         mutations = [
@@ -91,7 +125,8 @@ class FoundationsV2Tests(unittest.TestCase):
             ('forward prerequisite', lambda c, b, p: c['lessons'][0].update(prerequisiteIds=['L02'])),
             ('duplicate skill', lambda c, b, p: c['lessons'][1].update(skillIds=['rules.objective'])),
             ('missing reference', lambda c, b, p: c['lessons'][1].update(referencePaths=['/poker/no-such-page/'])),
-            ('planned route', lambda c, b, p: c['lessons'][1].update(canonicalPath='/poker/first-decisions/')),
+            ('planned route', lambda c, b, p: c['lessons'][5].update(canonicalPath='/poker/first-decisions/')),
+            ('mismatched typed option label', lambda c, b, p: b['lessons'][1]['questions'][0]['options'][0].update(text='Unrelated label')),
             ('invalid pilot anchor', lambda c, b, p: c['lessons'][0].update(anchor='course-first-pass-title')),
             ('quota drift', lambda c, b, p: c['lessons'][0].update(questionQuota=9)),
             ('duration drift', lambda c, b, p: c['lessons'][0].update(estimatedMinutes=5)),

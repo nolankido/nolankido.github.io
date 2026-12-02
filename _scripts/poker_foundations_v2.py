@@ -5,6 +5,7 @@ from html import escape
 from pathlib import Path
 import poker_foundations_rules as rules
 import poker_foundations_components as components
+import poker_foundations_basics as basics
 
 CATALOG = '_source/poker/foundations-curriculum.json'
 PILOTS = '_source/poker/foundations-pilots.json'
@@ -15,6 +16,8 @@ LEGACY = {'/poker/' + s + '/' for s in ('first-decisions', 'starting-hand-decisi
           'betting-with-a-purpose')}
 MODULE_TOTALS = [(25, 70), (35, 60), (35, 45), (40, 45), (45, 50), (45, 30)]
 MARKER = '<section class="course-first-pass"'
+# Timed core, followed by additional native self-checks. Estimates are not measured durations.
+CORE_QUESTIONS = {'L01': 2, 'L02': 2, 'L03': 3, 'L04': 2, 'L05': 5}
 
 
 def require(condition, message):
@@ -107,6 +110,8 @@ def validate(catalog, bank, public):
             for option in q['options']:
                 exact(option, 'id text feedback')
                 require(all(plain(v) for v in option.values()), 'empty option')
+                if q['scenario']['kind'] in basics.KINDS:
+                    require(option['id'] in options and option['text'] == basics.option_label(q['scenario'], option['id']), 'option label does not match the scenario')
             require({o['id'] for o in q['options']} == options and q['expected'] == expected, 'incorrect expected answer or choice IDs')
             questions.append(q['id'])
         require(questions == lesson['practiceIds'], ident + ' missing, duplicate or reordered question content')
@@ -149,19 +154,29 @@ def render(catalog, content, card_renderer, progress_renderer=None):
     parts = [f'<section class="viewer-example pf-lesson" id="{anchor}" aria-labelledby="{anchor}-title" data-lesson-id="{lesson["id"]}">',
              f'<p class="reader-eyebrow">{escape(module["id"] + " / " + module["title"])} · {lesson["id"]} · About {lesson["estimatedMinutes"]} min</p>',
              f'<h2 id="{anchor}-title">{escape(lesson["title"])}</h2>',
-             '<p><strong>Expanded-course pilot.</strong> The existing six-stage course remains available below. This is a self-check, not a qualification.</p>',
+             '<p><strong>Expanded-course draft lesson.</strong> The estimate covers the short explanation and core questions; extra practice is optional. This is a self-check, not a qualification. ' + link('#course-first-pass-title', 'Skip to the original short lesson') + '.</p>',
              '<p><strong>Learning objective:</strong> ' + escape(lesson['objective']) + '</p>',
              '<details class="poker-details"><summary>Module lesson map (pilot and planned lessons)</summary><nav aria-label="Module lessons"><ol>' + ''.join(items) + '</ol></nav></details>',
              heading('idea', '1. Learn the idea'), paragraphs(content['teach']),
              '<section class="pf-worked">', heading('worked', '2. Worked example'), paragraphs([content['worked']['setup'], content['worked']['answer']]), '</section>',
              heading('practice', '3. Practice before opening feedback')]
-    for q in content['questions']:
+    core = min(CORE_QUESTIONS.get(lesson['id'], 2), len(content['questions']))
+    for i, q in enumerate(content['questions']):
+        if i == core:
+            extra = len(content['questions']) - core
+            parts.append(f'<details class="poker-details pf-extra-practice"><summary>Optional extra practice ({extra} questions)</summary><div>')
         qid = q['id'].replace('.', '-')
         scenario = q['scenario']
         parts.append(f'<section class="pf-attempt" id="{anchor}-{qid}"><h4>{escape(q["prompt"])}</h4>')
         parts.append(components.scenario_view(scenario, card_renderer))
         parts.append(paragraphs(q['assumptions']))
         parts.append(components.choices_feedback(q, link) + '</section>')
+    if len(content['questions']) > core:
+        parts.append('</div></details>')
+    if lesson['id'] == 'L04':
+        parts.append('<p>Build actual five-card selections in the existing ' + link(HOME + '#card-basics', 'card and hand-building practice') + '.</p>')
+    if lesson['id'] == 'L05':
+        parts.append('<p>For a second complete hand, use the ' + link(HOME + '#first-hand-practice', 'original guided hand') + ' or the ' + link('/poker/beginner-checkpoint/#course-hand', 'beginner checkpoint') + '. Explain the result before revealing feedback.</p>')
     parts += [heading('misconceptions', '4. Common misconceptions'), '<ul>' + ''.join('<li>' + escape(x) + '</li>' for x in content['misconceptions']) + '</ul>', heading('recall', '5. Self-check and next step'), paragraphs([content['recall']])]
     if content['video']:
         parts.append('<p>Optional video: ' + link(content['video']['companionPath'], 'Video companion') + ' · ' + link(content['video']['transcriptPath'], 'Transcript') + '</p>')
@@ -172,6 +187,10 @@ def render(catalog, content, card_renderer, progress_renderer=None):
     next_href = location(following) if following and following['status'] == 'pilot' else '#course-first-pass-title'
     next_label = 'Next: ' + following['title'] if following and following['status'] == 'pilot' else 'Continue to the existing short lesson'
     prev_href = location(previous) if previous and previous['status'] == 'pilot' else HOME + '#beginner-practice'
+    if following and following['moduleId'] != lesson['moduleId'] and following['status'] != 'pilot':
+        next_module = next(m for m in catalog['modules'] if m['id'] == following['moduleId'])
+        parts.append('<p><strong>Next module:</strong> ' + escape(next_module['title']) + ' is planned, not available yet. Review the current module or continue the original course.</p>')
+        next_href, next_label = HOME + '#pf-dashboard', 'Return to the learning dashboard'
     parts += [progress_renderer(lesson) if progress_renderer else '<p>Expanded-lesson completion is not saved yet. The Study Desk records the existing six-stage marks only. No answers are submitted.</p>',
               '<nav class="link-row pf-lesson-next" aria-label="Continue the expanded course">' + link(next_href, next_label, 'button') + link(prev_href, 'Previous lesson or course map') + link(DESK, 'Open Study Desk') + '</nav>',
               '<p class="editorial-note">Poker Foundations by Nolan Kido. Draft pilot, prepared with AI assistance; teaching review pending. All examples use fictional counters. Study away from play.</p></section>']

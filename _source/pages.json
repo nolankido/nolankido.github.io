@@ -943,7 +943,7 @@
     "date": "2026-10-08",
     "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Added an expanded-course dashboard and optional local progress for draft pilot lessons; original six-stage marks remain separate."
+    "revision": "Added the five draft Learning the Game lessons, an optional practice bank and a connected module checkpoint alongside the original free course."
   },
   {
     "id": "poker-cash-game-study",
@@ -1452,7 +1452,7 @@
     "date": "2026-10-14",
     "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Added the expanded-course L01 pilot alongside the existing short lesson and full reference."
+    "revision": "Added draft expanded-course lessons L01 and L02 on the objective, cards, ranks and suits; original short lesson and full reference retained."
   },
   {
     "id": "poker-starting-hand-decisions",
@@ -1478,9 +1478,9 @@
     "source": "poker/first-flop-decisions.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-10-15",
+    "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Added a short course lesson with a worked example, a changed situation to explain and a direct next lesson; the full reference remains below."
+    "revision": "Added draft expanded-course lessons L03 and L04 on hand rankings, choosing the best five and kicker comparisons; original short lesson and reference retained."
   },
   {
     "id": "poker-turn-and-river-decisions",
@@ -1492,9 +1492,9 @@
     "source": "poker/turn-and-river-decisions.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-10-15",
+    "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Added a short course lesson with a worked example, a changed situation to explain and a direct next lesson; the full reference remains below."
+    "revision": "Added draft expanded-course lesson L05 on following a full hand and the first module checkpoint; original short lesson and reference retained."
   },
   {
     "id": "poker-ranges-for-beginners",

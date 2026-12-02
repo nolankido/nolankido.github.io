@@ -1,6 +1,7 @@
 """Native HTML components for expanded lessons; reuse existing card face renderer."""
 from html import escape
 import poker_foundations_rules as rules
+import poker_foundations_basics as basics
 
 
 def amount(value):
@@ -9,7 +10,7 @@ def amount(value):
 
 def card_group(label, cards, card_renderer):
     """Caller validates the complete deal. Existing renderer supplies card names."""
-    rules.card_list(cards, {2, 3, 4, 5})
+    rules.card_list(cards, {1, 2, 3, 4, 5})
     safe = escape(label, quote=True)
     return f'<div role="group" aria-label="{safe}"><p><strong>{safe}</strong></p>{card_renderer(cards)}</div>'
 
@@ -37,6 +38,8 @@ def table_summary(seats, pot):
 def scenario_view(scenario, card_renderer):
     """Validate before rendering. No secret cards or hidden answer state."""
     rules.question_contract(scenario)
+    if scenario['kind'] in basics.KINDS:
+        return basics.scenario_view(scenario, card_renderer, card_group)
     if scenario['kind'] == 'fold-winner':
         return ('<p><strong>Pot:</strong> ' + amount(scenario['pot']) + '. <strong>Remaining:</strong> Player '
                 + scenario['remaining'].upper() + '.</p>')

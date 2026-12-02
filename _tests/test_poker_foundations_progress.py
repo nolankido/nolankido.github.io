@@ -36,7 +36,7 @@ class ExpandedProgressTests(unittest.TestCase):
     def test_configuration_uses_stable_ids_and_actual_legacy_revision_fixture(self):
         self.assertEqual(len(self.config['lessons']), 30)
         self.assertEqual(self.config['legacy'], LEGACY)
-        self.assertEqual([l['href'] for l in self.config['lessons'] if l['href']], ['/poker/first-decisions/#pf-l01'])
+        self.assertEqual([l['href'] for l in self.config['lessons'] if l['href']], ['/poker/first-decisions/#pf-l01','/poker/first-decisions/#pf-l02','/poker/first-flop-decisions/#pf-l03','/poker/first-flop-decisions/#pf-l04','/poker/turn-and-river-decisions/#pf-l05'])
         self.assertEqual([l['id'] for l in self.config['lessons']], [f'L{i:02}' for i in range(1,31)])
 
     def test_dashboard_native_links_no_unavailable_routes_or_automatic_marks(self):
@@ -45,7 +45,8 @@ class ExpandedProgressTests(unittest.TestCase):
         links = [a['href'] for t,a in elements if t=='a' and 'href' in a]
         self.assertIn('/poker/first-decisions/#pf-l01', links)
         self.assertIn(pf.DESK, links)
-        self.assertTrue(all('pf-l02' not in href for href in links))
+        self.assertTrue(all(l['href'] in links for l in self.config['lessons'] if l['href']))
+        self.assertTrue(all('pf-l06' not in href for href in links))
         self.assertEqual(len([a for t,a in elements if 'data-pf-module' in a]),6)
         self.assertTrue(all('hidden' in a for t,a in elements if 'data-pf-enhanced' in a))
         self.assertTrue(all('checked' not in a for t,a in elements if 'data-pf-remember' in a))
@@ -66,7 +67,7 @@ class ExpandedProgressTests(unittest.TestCase):
         self.assertEqual(progress.decorate_lesson({'path':'/poker/starting-hand-decisions/'}, old, ROOT, lambda v:''),old)
 
     def test_asset_scope_and_content_hashes(self):
-        for route in [pf.HOME,'/poker/first-decisions/']:
+        for route in [pf.HOME,'/poker/first-decisions/','/poker/first-flop-decisions/','/poker/turn-and-river-decisions/']:
             head=progress.head({'path':route},ROOT)
             self.assertRegex(head,r'poker-foundations-progress\.js\?v=[a-f0-9]{12}')
             self.assertRegex(head,r'poker-foundations-progress\.css\?v=[a-f0-9]{12}')
@@ -76,6 +77,6 @@ class ExpandedProgressTests(unittest.TestCase):
     def test_node_state_machine(self):
         run=subprocess.run(['node',str(ROOT/'_tests/test_poker_foundations_progress.cjs')],cwd=ROOT,capture_output=True,text=True)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
-        self.assertIn('17/17 progress tests passed',run.stdout)
+        self.assertIn('20/20 progress tests passed',run.stdout)
 
 if __name__=='__main__':unittest.main()

@@ -16,9 +16,10 @@ Updated 2026-12-02 (Pacific date). Master specification: Poker_Foundations_Maste
 | T03 | Implemented in branch; five focused tests pass, full generated-site integration and release checks outstanding. |
 | T04 | Implemented in branch; 17 focused Node scenarios, 10 Python methods, 10 isolated browser fixture cases passed. Full-site release and native-storage navigation outstanding. |
 | T05 | Shared rules and native components implemented; 10 focused Python methods and 10 isolated browser fixture cases passed. Complete site release validation pending. |
-| T06 | Ready for Module 1 lesson authoring using shared teaching components. |
-| T07–T25 | Not started |
-| Deployment | None for T01–T05; production unchanged. |
+| T06 | Module 1 source and typed question checks implemented; five draft lessons, 38 questions, 16 scoped Python tests passed. Full generated-site and updated integration suites pending. |
+| T07 | Ready for isolated Module 2 authoring, subject to unresolved production validation. |
+| T08–T25 | Not started |
+| Deployment | None for T01–T06; production unchanged. |
 
 The main HEAD commit is the November 26 SEO/GEO and book discovery release (Turns 108–141), which itself states that complete local build/browser and audit regeneration remained outstanding. Open PRs #483 (seo-geo-turn143-book-author-paths) and #484 (author-book-discovery-2026-11-29-turn1) were observed; a bounded compare of both pinned heads against main is recorded in the T01B closeout below. Do not modify, merge, rebase or deploy those branches as part of this course work. Compare their actual diffs and current HEAD before editing shared build or metadata files.
 
@@ -223,3 +224,8 @@ See [turn-04-local-progress.md](turn-04-local-progress.md). Versioned expanded p
 ## T05 shared rules and accessible components (2026-12-02)
 
 See [turn-05-shared-components.md](turn-05-shared-components.md). New pure rules/math helpers and native component renderer, integrated into the existing expanded pilot source; no new question count, progress schema, or legacy input changes. Ten focused Python methods passed (1,200 seeded oracle card pools, 500 contribution cases and 25 invalid controls among other fixtures); ten isolated keyboard/reflow browser cases passed. No full betting/reopening or award engine. Full generated-site/Finder, historical suite, native storage navigation, live bytes and deployment gates remain open. Next isolated turn T06: Module 1 (L01-L05).
+
+
+## T06 Module 1 learning content (2026-12-02)
+
+Five authored draft expanded lessons (L01-L05), 25 estimated core minutes, 38 draft questions (36 new, two original unchanged), 14 core and 24 optional, 70 allocated question slots unchanged. Typed deck/card/ranking/best-five/street/net-award proofs added; independent oracle checks, replayed pot conservation, native feedback and invalid/ambiguous input rejection. Stable legacy and expanded routes retained; L01 contentVersion raised to 2 to trigger existing review behavior. Actual focused local Python: 16/16 methods passed, including all 10 T05 methods. Tested bank and four supporting files matched Git blobs. Renderer and current-catalogue/progress test source updated, but full checkout remains unavailable; those changed integration suites were not executed in this turn. See [turn-06-module1.md](turn-06-module1.md). All release gates T02-T06 remain open; no main or generated public HTML change. T07 next: Module 2, verify authoritative current rules before all-in/reopening content.

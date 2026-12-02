@@ -177,4 +177,5 @@ def question_contract(scenario):
         if kind == 'showdown':
             return showdown(scenario['hero'], scenario['opponent'], scenario['board']), {'a', 'b', 'split'}
         return 'board', {'hero', 'board', 'all'}
-    raise ValueError('Poker Foundations rules: unsupported scenario kind')
+    from poker_foundations_basics import contract
+    return contract(scenario)
