@@ -15,9 +15,10 @@ Updated 2026-12-02 (Pacific date). Master specification: Poker_Foundations_Maste
 | T02 | Source implementation and T02B integration guard complete; actual generated output and full local release gate OPEN (environment blocked). |
 | T03 | Implemented in branch; five focused tests pass, full generated-site integration and release checks outstanding. |
 | T04 | Implemented in branch; 17 focused Node scenarios, 10 Python methods, 10 isolated browser fixture cases passed. Full-site release and native-storage navigation outstanding. |
-| T05 | Ready for isolated accessible poker components and rule/math boundary work. |
-| T06–T25 | Not started |
-| Deployment | None for T01–T04; production unchanged. |
+| T05 | Shared rules and native components implemented; 10 focused Python methods and 10 isolated browser fixture cases passed. Complete site release validation pending. |
+| T06 | Ready for Module 1 lesson authoring using shared teaching components. |
+| T07–T25 | Not started |
+| Deployment | None for T01–T05; production unchanged. |
 
 The main HEAD commit is the November 26 SEO/GEO and book discovery release (Turns 108–141), which itself states that complete local build/browser and audit regeneration remained outstanding. Open PRs #483 (seo-geo-turn143-book-author-paths) and #484 (author-book-discovery-2026-11-29-turn1) were observed; a bounded compare of both pinned heads against main is recorded in the T01B closeout below. Do not modify, merge, rebase or deploy those branches as part of this course work. Compare their actual diffs and current HEAD before editing shared build or metadata files.
 
@@ -217,3 +218,8 @@ Final T03 verification: source/test commit b5a88e3f9d474af6adc4a920428c3b74cfa26
 ## T04 local progress and dashboard (2026-12-02)
 
 See [turn-04-local-progress.md](turn-04-local-progress.md). Versioned expanded progress controller, shared landing dashboard/pilot panels, read-only v1 review, opt-in saving, reset, revision-aware review and native links. 1 authored pilot/29 planned; no mastery, account or remote tracking. Legacy data preserved and all fingerprint inputs untouched. Exact legacy fixture verified against committed Study Desk config. 17/17 Node scenarios, 10/10 focused Python methods, 8/8 responsive/JS fixture checks and 2/2 additional fixture UI flows passed. Full real site rebuild, native same-origin storage reload, complete browser, search and deployment checks not performed. T05 next; do not waive T02-T04 release gates.
+
+
+## T05 shared rules and accessible components (2026-12-02)
+
+See [turn-05-shared-components.md](turn-05-shared-components.md). New pure rules/math helpers and native component renderer, integrated into the existing expanded pilot source; no new question count, progress schema, or legacy input changes. Ten focused Python methods passed (1,200 seeded oracle card pools, 500 contribution cases and 25 invalid controls among other fixtures); ten isolated keyboard/reflow browser cases passed. No full betting/reopening or award engine. Full generated-site/Finder, historical suite, native storage navigation, live bytes and deployment gates remain open. Next isolated turn T06: Module 1 (L01-L05).

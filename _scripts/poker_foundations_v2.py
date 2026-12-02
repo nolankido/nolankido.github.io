@@ -3,6 +3,8 @@ import json
 import re
 from html import escape
 from pathlib import Path
+import poker_foundations_rules as rules
+import poker_foundations_components as components
 
 CATALOG = '_source/poker/foundations-curriculum.json'
 PILOTS = '_source/poker/foundations-pilots.json'
@@ -100,20 +102,7 @@ def validate(catalog, bank, public):
             require(plain(q['id']) and integer(q['version']) and q['primaryLessonId'] == ident and strings(q['skillIds']) and set(q['skillIds']) <= set(lesson['skillIds']), ident + ' question identity')
             require(q['type'] == 'single-choice' and q['difficulty'] in {'intro', 'standard', 'challenge'} and q['reviewStatus'] == 'draft' and q['claimType'] == 'rules', q['id'] + ' unsupported question contract')
             require(plain(q['prompt']) and plain(q['explanation']) and strings(q['assumptions']) and q['sourceOrDerivation'] in public, q['id'] + ' missing explanation, assumptions or reference')
-            scenario = q['scenario']
-            require(isinstance(scenario, dict), 'invalid scenario')
-            if scenario.get('kind') == 'fold-winner':
-                exact(scenario, 'kind pot remaining')
-                require(integer(scenario['pot']) and scenario['remaining'] in {'a', 'b'}, 'invalid fold scenario')
-                expected, options = scenario['remaining'], {'a', 'b', 'split'}
-            elif scenario.get('kind') == 'shared-cards':
-                exact(scenario, 'kind hero opponent board')
-                require(all(strings(scenario[k]) for k in ('hero', 'opponent', 'board')), 'invalid card list')
-                cards = scenario['hero'] + scenario['opponent'] + scenario['board']
-                require(len(scenario['hero']) == len(scenario['opponent']) == 2 and len(scenario['board']) in {3, 4, 5} and len(set(cards)) == len(cards) and all(re.fullmatch(r'[2-9TJQKA][cdhs]', c) for c in cards), 'invalid or duplicate physical card')
-                expected, options = 'board', {'hero', 'board', 'all'}
-            else:
-                raise ValueError('Poker Foundations: unsupported scenario kind')
+            expected, options = rules.question_contract(q['scenario'])
             require(isinstance(q['options'], list) and len(q['options']) == len(options), 'invalid options')
             for option in q['options']:
                 exact(option, 'id text feedback')
@@ -170,13 +159,9 @@ def render(catalog, content, card_renderer, progress_renderer=None):
         qid = q['id'].replace('.', '-')
         scenario = q['scenario']
         parts.append(f'<section class="pf-attempt" id="{anchor}-{qid}"><h4>{escape(q["prompt"])}</h4>')
-        if scenario['kind'] == 'fold-winner':
-            parts.append(f'<p>Pot: {scenario["pot"]} counters. Remaining: Player {scenario["remaining"].upper()}.</p>')
-        else:
-            parts.append('<div class="course-lesson-cards">' + ''.join('<div><p>' + label + '</p>' + card_renderer(scenario[key]) + '</div>' for key, label in [('hero', 'Player A'), ('opponent', 'Player B'), ('board', 'Shared board')]) + '</div>')
+        parts.append(components.scenario_view(scenario, card_renderer))
         parts.append(paragraphs(q['assumptions']))
-        parts.append('<ol>' + ''.join('<li>' + escape(o['text']) + '</li>' for o in q['options']) + '</ol><p>Choose an answer or say your reason before opening the feedback.</p>')
-        parts.append('<details class="poker-details"><summary>Check your explanation</summary><div>' + paragraphs([q['explanation']]) + '<ul>' + ''.join('<li><strong>' + escape(o['text']) + ':</strong> ' + escape(o['feedback']) + '</li>' for o in q['options']) + '</ul><p>' + link(q['sourceOrDerivation'], 'Review the reference') + '</p></div></details></section>')
+        parts.append(components.choices_feedback(q, link) + '</section>')
     parts += [heading('misconceptions', '4. Common misconceptions'), '<ul>' + ''.join('<li>' + escape(x) + '</li>' for x in content['misconceptions']) + '</ul>', heading('recall', '5. Self-check and next step'), paragraphs([content['recall']])]
     if content['video']:
         parts.append('<p>Optional video: ' + link(content['video']['companionPath'], 'Video companion') + ' · ' + link(content['video']['transcriptPath'], 'Transcript') + '</p>')
