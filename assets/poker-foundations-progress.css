@@ -1,0 +1,16 @@
+/* Scoped to the expanded course. Original Study Desk styles are unchanged. */
+.pf-progress { margin-block: 1.5rem; }
+.pf-progress [hidden] { display: none !important; }
+.pf-progress .pf-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:.75rem; }
+.pf-progress button { min-height:44px; max-width:100%; padding:.6rem .8rem; background:var(--paper-light); color:var(--basalt); border:1px solid var(--line-dark); font:600 .9rem/1.4 var(--sans); white-space:normal; overflow-wrap:anywhere; cursor:pointer; }
+.pf-progress button:focus-visible,.pf-progress input:focus-visible,.pf-progress a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+.pf-progress label { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; }
+.pf-progress input[type="checkbox"] { width:1.2rem; height:1.2rem; flex:none; }
+.pf-progress .pf-module-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.75rem; padding-left:0; list-style:none; }
+.pf-progress .pf-module-list > li { min-width:0; margin:0; padding:.8rem; border:1px solid var(--line-dark); background:var(--paper-light); overflow-wrap:anywhere; }
+.pf-progress .pf-module-list p { margin-block:.4rem; }
+.pf-progress .pf-module-list ul { padding-left:1.2rem; }
+.pf-progress [data-pf-confirm] { padding:.75rem; border:1px solid var(--line-dark); }
+.pf-progress [data-pf-status] { overflow-wrap:anywhere; }
+#pf-dashboard,.pf-lesson-progress { scroll-margin-top:160px; }
+@media print { .pf-progress [data-pf-enhanced] { display:none!important; } }

@@ -154,6 +154,7 @@ def targets(root: Path = ROOT) -> dict[str, tuple[int, bytes]]:
     assets += ['assets/poker-discovery.css']
     assets += ['assets/poker-course.css', 'assets/poker-course.js', 'assets/poker-beginner-practice.css', 'assets/poker-beginner-practice.js', 'assets/poker-hand-lab.css', 'assets/poker-hand-lab.js', 'assets/poker-round-practice.css', 'assets/poker-round-practice.js']
     assets += ['assets/poker-progress.css', 'assets/poker-progress.js']
+    assets += ['assets/poker-foundations-progress.css', 'assets/poker-foundations-progress.js']
     assets += ['downloads/reply-audit-boundary-probes.py',
                'downloads/review-reply-independent-audit.py']
     assets += ['downloads/portland-meadows-ep1-scene-claims.json',

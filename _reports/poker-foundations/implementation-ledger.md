@@ -14,9 +14,10 @@ Updated 2026-12-02 (Pacific date). Master specification: Poker_Foundations_Maste
 | T01 | Audit complete with documented environment limitations; scoped static and data checks pass. Not a deployment/release certification. |
 | T02 | Source implementation and T02B integration guard complete; actual generated output and full local release gate OPEN (environment blocked). |
 | T03 | Implemented in branch; five focused tests pass, full generated-site integration and release checks outstanding. |
-| T04 | Ready for isolated development of progress adapter and dashboard. |
-| T05–T25 | Not started |
-| Deployment | None for T01–T03; production unchanged. |
+| T04 | Implemented in branch; 17 focused Node scenarios, 10 Python methods, 10 isolated browser fixture cases passed. Full-site release and native-storage navigation outstanding. |
+| T05 | Ready for isolated accessible poker components and rule/math boundary work. |
+| T06–T25 | Not started |
+| Deployment | None for T01–T04; production unchanged. |
 
 The main HEAD commit is the November 26 SEO/GEO and book discovery release (Turns 108–141), which itself states that complete local build/browser and audit regeneration remained outstanding. Open PRs #483 (seo-geo-turn143-book-author-paths) and #484 (author-book-discovery-2026-11-29-turn1) were observed; a bounded compare of both pinned heads against main is recorded in the T01B closeout below. Do not modify, merge, rebase or deploy those branches as part of this course work. Compare their actual diffs and current HEAD before editing shared build or metadata files.
 
@@ -211,3 +212,8 @@ See [turn-03-lesson-architecture.md](turn-03-lesson-architecture.md). Recovered 
 
 
 Final T03 verification: source/test commit b5a88e3f9d474af6adc4a920428c3b74cfa269e7 is the verified branch commit. Complete pre/post Git trees confirm all 20 protected legacy lesson, progress and workbook source/output blobs unchanged, including all 13 progress fingerprint inputs. Main unchanged at b7a354a752da816b11ebf5771b25cd3417ca0f76. Four locally tested file blobs matched Git exactly. No generated public files changed. The next turn may proceed on this branch but must keep T02/T03 release gates open.
+
+
+## T04 local progress and dashboard (2026-12-02)
+
+See [turn-04-local-progress.md](turn-04-local-progress.md). Versioned expanded progress controller, shared landing dashboard/pilot panels, read-only v1 review, opt-in saving, reset, revision-aware review and native links. 1 authored pilot/29 planned; no mastery, account or remote tracking. Legacy data preserved and all fingerprint inputs untouched. Exact legacy fixture verified against committed Study Desk config. 17/17 Node scenarios, 10/10 focused Python methods, 8/8 responsive/JS fixture checks and 2/2 additional fixture UI flows passed. Full real site rebuild, native same-origin storage reload, complete browser, search and deployment checks not performed. T05 next; do not waive T02-T04 release gates.

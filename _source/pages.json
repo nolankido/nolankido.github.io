@@ -941,9 +941,9 @@
     "source": "poker/free-poker-learning-path.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-12-01",
+    "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Simplified the course start and return routes, distinguished the six available lessons from the planned six-module expansion, and moved supporting references below the lesson path."
+    "revision": "Added an expanded-course dashboard and optional local progress for draft pilot lessons; original six-stage marks remain separate."
   },
   {
     "id": "poker-cash-game-study",

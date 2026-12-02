@@ -1,0 +1,81 @@
+"""Scoped T04 render and actual Node state tests. No network, site build or private records."""
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import subprocess
+import sys
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / '_scripts'))
+import poker_foundations_v2 as pf
+import poker_foundations_progress as progress
+
+LEGACY = json.loads((ROOT / '_tests/fixtures/pf-progress-v1-config.json').read_text(encoding='utf-8'))
+
+
+class Elements(HTMLParser):
+    def __init__(self, html):
+        super().__init__(convert_charrefs=True)
+        self.elements = []
+        self.feed(html)
+    def handle_starttag(self, tag, attrs):
+        self.elements.append((tag, dict(attrs)))
+
+
+class ExpandedProgressTests(unittest.TestCase):
+    def setUp(self):
+        self.stub = patch.dict(sys.modules, {'poker_progress': SimpleNamespace(config=lambda root: LEGACY)})
+        self.stub.start()
+        self.addCleanup(self.stub.stop)
+        self.config = progress.configuration(ROOT)
+        self.catalog, self.bank = pf.load(ROOT)
+
+    def test_configuration_uses_stable_ids_and_actual_legacy_revision_fixture(self):
+        self.assertEqual(len(self.config['lessons']), 30)
+        self.assertEqual(self.config['legacy'], LEGACY)
+        self.assertEqual([l['href'] for l in self.config['lessons'] if l['href']], ['/poker/first-decisions/#pf-l01'])
+        self.assertEqual([l['id'] for l in self.config['lessons']], [f'L{i:02}' for i in range(1,31)])
+
+    def test_dashboard_native_links_no_unavailable_routes_or_automatic_marks(self):
+        html = progress.dashboard(self.config)
+        elements = Elements(html).elements
+        links = [a['href'] for t,a in elements if t=='a' and 'href' in a]
+        self.assertIn('/poker/first-decisions/#pf-l01', links)
+        self.assertIn(pf.DESK, links)
+        self.assertTrue(all('pf-l02' not in href for href in links))
+        self.assertEqual(len([a for t,a in elements if 'data-pf-module' in a]),6)
+        self.assertTrue(all('hidden' in a for t,a in elements if 'data-pf-enhanced' in a))
+        self.assertTrue(all('checked' not in a for t,a in elements if 'data-pf-remember' in a))
+        self.assertFalse(any(t in {'script','form','iframe'} for t,a in elements))
+        self.assertEqual(json.loads(next(a['data-pf-config'] for t,a in elements if 'data-pf-config' in a)), self.config)
+
+    def test_pilot_panel_retains_legacy_and_feedback_and_no_old_false_copy(self):
+        old = '<section class="course-first-pass"><h2 id="course-first-pass-title">Old lesson</h2></section>'
+        candidate = progress.decorate_lesson({'path':'/poker/first-decisions/'}, old, ROOT, lambda values:'<span>'+ ' '.join(values) + '</span>')
+        self.assertTrue(candidate.endswith(old))
+        self.assertIn('data-pf-lesson="L01"', candidate)
+        self.assertNotIn('Expanded-lesson completion is not saved yet.', candidate)
+        self.assertIn('data-pf-action="complete"', candidate)
+        self.assertIn('data-pf-confirm hidden', candidate)
+        self.assertIn(progress.DASH, candidate)
+        ids=[a['id'] for t,a in Elements(candidate).elements if 'id' in a]
+        self.assertEqual(len(ids),len(set(ids)))
+        self.assertEqual(progress.decorate_lesson({'path':'/poker/starting-hand-decisions/'}, old, ROOT, lambda v:''),old)
+
+    def test_asset_scope_and_content_hashes(self):
+        for route in [pf.HOME,'/poker/first-decisions/']:
+            head=progress.head({'path':route},ROOT)
+            self.assertRegex(head,r'poker-foundations-progress\.js\?v=[a-f0-9]{12}')
+            self.assertRegex(head,r'poker-foundations-progress\.css\?v=[a-f0-9]{12}')
+        for route in ['/poker/study/','/poker/starting-hand-decisions/','/']:
+            self.assertEqual(progress.head({'path':route},ROOT),'')
+
+    def test_node_state_machine(self):
+        run=subprocess.run(['node',str(ROOT/'_tests/test_poker_foundations_progress.cjs')],cwd=ROOT,capture_output=True,text=True)
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+        self.assertIn('17/17 progress tests passed',run.stdout)
+
+if __name__=='__main__':unittest.main()

@@ -135,7 +135,7 @@ def link(href, label, css=''):
     return '<a' + (f' class="{escape(css, quote=True)}"' if css else '') + f' href="{escape(href, quote=True)}">{escape(label)}</a>'
 
 
-def render(catalog, content, card_renderer):
+def render(catalog, content, card_renderer, progress_renderer=None):
     lesson = next(x for x in catalog['lessons'] if x['id'] == content['id'])
     module = next(x for x in catalog['modules'] if x['id'] == lesson['moduleId'])
     anchor = lesson['anchor']
@@ -187,13 +187,13 @@ def render(catalog, content, card_renderer):
     next_href = location(following) if following and following['status'] == 'pilot' else '#course-first-pass-title'
     next_label = 'Next: ' + following['title'] if following and following['status'] == 'pilot' else 'Continue to the existing short lesson'
     prev_href = location(previous) if previous and previous['status'] == 'pilot' else HOME + '#beginner-practice'
-    parts += ['<p>Expanded-lesson completion is not saved yet. The Study Desk records the existing six-stage marks only. No answers are submitted.</p>',
+    parts += [progress_renderer(lesson) if progress_renderer else '<p>Expanded-lesson completion is not saved yet. The Study Desk records the existing six-stage marks only. No answers are submitted.</p>',
               '<nav class="link-row pf-lesson-next" aria-label="Continue the expanded course">' + link(next_href, next_label, 'button') + link(prev_href, 'Previous lesson or course map') + link(DESK, 'Open Study Desk') + '</nav>',
               '<p class="editorial-note">Poker Foundations by Nolan Kido. Draft pilot, prepared with AI assistance; teaching review pending. All examples use fictional counters. Study away from play.</p></section>']
     return '\n'.join(parts)
 
 
-def decorate(page, body, root, card_renderer):
+def decorate(page, body, root, card_renderer, progress_renderer=None):
     if page['path'] not in LEGACY:
         return body
     catalog, bank = load(root)
@@ -204,4 +204,4 @@ def decorate(page, body, root, card_renderer):
     by_id = {c['id']: c for c in bank['lessons']}
     for x in selected:
         require(f'id="{x["anchor"]}"' not in body, 'duplicate pilot anchor')
-    return body.replace(MARKER, '\n'.join(render(catalog, by_id[x['id']], card_renderer) for x in selected) + '\n' + MARKER, 1)
+    return body.replace(MARKER, '\n'.join(render(catalog, by_id[x['id']], card_renderer, progress_renderer) for x in selected) + '\n' + MARKER, 1)

@@ -2,7 +2,7 @@
 from html import escape
 from hashlib import sha256
 import poker_course
-import poker_foundations_v2
+import poker_foundations_progress
 import poker_hand_lab
 import poker_round_practice
 
@@ -13,16 +13,17 @@ LESSONS = poker_course.LESSONS
 
 
 def stylesheet(page, root):
+    progress_head = poker_foundations_progress.head(page, root)
     if page['path'] not in {'/poker/' + slug + '/' for slug, _ in LESSONS}:
-        return ''
+        return progress_head
     version = sha256((root / CSS).read_bytes()).hexdigest()[:12]
-    return '\n  <link rel="stylesheet" href="/' + CSS + '?v=' + version + '">'
+    return '\n  <link rel="stylesheet" href="/' + CSS + '?v=' + version + '">' + progress_head
 
 
 def decorate(page, body, root):
     if page['path'] in {'/poker/' + slug + '/' for slug, _ in LESSONS}:
         body = poker_course.lesson_support(page, body, root)
-        return poker_foundations_v2.decorate(page, body, root, poker_course.cards)
+        return poker_foundations_progress.decorate_lesson(page, body, root, poker_course.cards)
     if page['path'] != PATH.split('#')[0]:
         return body
     anchor = '<section class="course-later" aria-labelledby="how-to-use">'
@@ -35,7 +36,8 @@ def decorate(page, body, root):
              '<li><a href="#first-hand-practice">A guided hand from deal to result</a><p>Use this when the sequence of a hand is hard to follow. Explain one scripted scene, compare the feedback, then pause or continue.</p></li>'
              '<li><a href="#betting-rehearsal">A betting round with counters</a><p>Use this when you lose track of whose turn it is or how many extra chips to add. Take the seats’ turns in one round, then return to the relevant lesson.</p></li></ul>'
              '<p><a href="#beginner-practice">Return to the six-lesson map</a> or <a href="/poker/beginner-checkpoint/#course-hand">attempt the complete-hand finish after the lessons</a>.</p></section>')
-    addition = lessons + tools + poker_hand_lab.render(root) + poker_course.guided_hand(root) + poker_round_practice.render(root)
+    dashboard = poker_foundations_progress.dashboard(poker_foundations_progress.configuration(root))
+    addition = dashboard + lessons + tools + poker_hand_lab.render(root) + poker_course.guided_hand(root) + poker_round_practice.render(root)
     return body.replace(anchor, addition + anchor, 1)
 
 

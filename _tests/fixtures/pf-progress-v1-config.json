@@ -1,0 +1,101 @@
+{
+  "revision": "93ce9518282713365b4c91e0af0469fa0e6c397b40be1506006f0acbd88b95fe",
+  "lessons": [
+    {
+      "id": "first-decisions",
+      "title": "Cards, actions and the pot"
+    },
+    {
+      "id": "starting-hand-decisions",
+      "title": "Your starting hand in context"
+    },
+    {
+      "id": "first-flop-decisions",
+      "title": "Your first decisions after the flop"
+    },
+    {
+      "id": "turn-and-river-decisions",
+      "title": "The turn, river and showdown"
+    },
+    {
+      "id": "ranges-for-beginners",
+      "title": "Your first range"
+    },
+    {
+      "id": "betting-with-a-purpose",
+      "title": "Betting with a purpose"
+    }
+  ],
+  "destinations": [
+    {
+      "id": "read:first-decisions",
+      "label": "Read lesson 1: Cards, actions and the pot",
+      "href": "/poker/first-decisions/#course-first-pass-title"
+    },
+    {
+      "id": "practice:first-decisions",
+      "label": "Practice lesson 1: Cards, actions and the pot",
+      "href": "/poker/beginner-checkpoint/#situation-one"
+    },
+    {
+      "id": "read:starting-hand-decisions",
+      "label": "Read lesson 2: Your starting hand in context",
+      "href": "/poker/starting-hand-decisions/#course-first-pass-title"
+    },
+    {
+      "id": "practice:starting-hand-decisions",
+      "label": "Practice lesson 2: Your starting hand in context",
+      "href": "/poker/beginner-checkpoint/#situation-two"
+    },
+    {
+      "id": "read:first-flop-decisions",
+      "label": "Read lesson 3: Your first decisions after the flop",
+      "href": "/poker/first-flop-decisions/#course-first-pass-title"
+    },
+    {
+      "id": "practice:first-flop-decisions",
+      "label": "Practice lesson 3: Your first decisions after the flop",
+      "href": "/poker/beginner-checkpoint/#situation-three"
+    },
+    {
+      "id": "read:turn-and-river-decisions",
+      "label": "Read lesson 4: The turn, river and showdown",
+      "href": "/poker/turn-and-river-decisions/#course-first-pass-title"
+    },
+    {
+      "id": "practice:turn-and-river-decisions",
+      "label": "Practice lesson 4: The turn, river and showdown",
+      "href": "/poker/beginner-checkpoint/#situation-four"
+    },
+    {
+      "id": "read:ranges-for-beginners",
+      "label": "Read lesson 5: Your first range",
+      "href": "/poker/ranges-for-beginners/#course-first-pass-title"
+    },
+    {
+      "id": "practice:ranges-for-beginners",
+      "label": "Practice lesson 5: Your first range",
+      "href": "/poker/beginner-checkpoint/#situation-five"
+    },
+    {
+      "id": "read:betting-with-a-purpose",
+      "label": "Read lesson 6: Betting with a purpose",
+      "href": "/poker/betting-with-a-purpose/#course-first-pass-title"
+    },
+    {
+      "id": "practice:betting-with-a-purpose",
+      "label": "Practice lesson 6: Betting with a purpose",
+      "href": "/poker/beginner-checkpoint/#situation-six"
+    },
+    {
+      "id": "foundations",
+      "label": "Open the Poker Foundations course map",
+      "href": "/poker/free-poker-learning-path/"
+    },
+    {
+      "id": "checkpoint",
+      "label": "Try the beginner checkpoint",
+      "href": "/poker/beginner-checkpoint/"
+    }
+  ]
+}
