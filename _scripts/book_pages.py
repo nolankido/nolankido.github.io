@@ -1,5 +1,6 @@
 """Source-backed public book pages for sitemap and local Find discovery."""
 from __future__ import annotations
+from collections import Counter
 from html.parser import HTMLParser
 import book_metadata
 from search_metadata_contract import SchemaDocument
@@ -80,8 +81,53 @@ def validate_identity_graph(document: dict) -> None:
 THIRD_BOOK = book_entity(BOOKS[2])
 
 
+class _NativeBookLinks(HTMLParser):
+    """Count native anchor hrefs, excluding comments and inert HTML examples."""
+    RAW_TEXT = frozenset({'title', 'textarea', 'xmp', 'iframe', 'noembed',
+                          'noframes', 'plaintext'})
+
+    def __init__(self, document):
+        super().__init__(convert_charrefs=True)
+        self.links = Counter()
+        self._templates = 0
+        self._raw_text = None
+        self.feed(document)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        if self._raw_text is not None:
+            return
+        if tag in self.RAW_TEXT:
+            self._raw_text = tag
+            return
+        if tag == 'template':
+            self._templates += 1
+            return
+        if tag != 'a' or self._templates:
+            return
+        hrefs = [value for key, value in attrs if key == 'href']
+        if len(hrefs) > 1:
+            raise ValueError('Ambiguous native link: repeated href attribute')
+        if hrefs and hrefs[0] is not None:
+            self.links[hrefs[0]] += 1
+
+    def handle_endtag(self, tag):
+        if self._raw_text is not None:
+            if tag == self._raw_text and tag != 'plaintext':
+                self._raw_text = None
+            return
+        if tag == 'template' and self._templates:
+            self._templates -= 1
+
+
+def native_links(document):
+    """Return counts of exact native destinations; no guessed URL aliases."""
+    return _NativeBookLinks(document).links
+
+
 def published(root: Path) -> list[dict]:
     items = []
+    inbound = {}
     for item in BOOKS:
         path = Path("books") / item["slug"] / "index.html"
         src = Path("_source/books") / (item["slug"] + ".html")
@@ -117,7 +163,9 @@ def published(root: Path) -> list[dict]:
         if entity != book_entity(item):
             raise ValueError("Book page differs from reviewed identity: " + item["slug"])
         for link in ("index.html", "creative/index.html"):
-            if 'href="' + route(item) + '"' not in (root / link).read_text(encoding="utf-8"):
+            if link not in inbound:
+                inbound[link] = native_links((root / link).read_text(encoding="utf-8"))
+            if route(item) not in inbound[link]:
                 raise ValueError("Book needs inbound link from " + link)
         items.append(item)
     return items
@@ -164,15 +212,16 @@ def hub_record(root: Path) -> dict | None:
             or html.count('id="book-ai-works-human-decides"') != 1
             or THIRD_BOOK["description"] not in html):
         raise ValueError("Books catalog third-title provenance or anchor mismatch")
+    links = native_links(html)
     for position, (entry, book) in enumerate(zip(items, expected), start=1):
         if (entry != {"@type": "ListItem", "position": position, "item": book_entity(book)}
-                or html.count('href="' + route(book) + '"') != 1):
+                or links[route(book)] != 1):
             raise ValueError("Books catalog contains unsupported or duplicate work data")
         book_html = (root / "books" / book["slug"] / "index.html").read_text(encoding="utf-8")
-        if 'href="' + HUB_ROUTE + '"' not in book_html:
+        if HUB_ROUTE not in native_links(book_html):
             raise ValueError("Individual book pages must link back to the author catalog")
     for location in ("index.html", "creative/index.html", "about/index.html", "bio/index.html"):
-        if 'href="' + HUB_ROUTE + '"' not in (root / location).read_text(encoding="utf-8"):
+        if HUB_ROUTE not in native_links((root / location).read_text(encoding="utf-8")):
             raise ValueError("Books catalog needs a native link from " + location)
     return {"route": HUB_ROUTE, "url": HUB_URL, "modified": UPDATED}
 
@@ -188,19 +237,6 @@ AI_HUB_UPDATED = "2026-11-29"
 AI_BOOK_SLUGS = ("ai-works-human-decides", "one-workflow-at-a-time")
 
 
-class _AICollectionLink(HTMLParser):
-    """Detect actual canonical collection links in reviewed source and output."""
-    def __init__(self, html):
-        super().__init__(convert_charrefs=True)
-        self.found = False
-        self.feed(html)
-        self.close()
-
-    def handle_starttag(self, tag, attrs):
-        if tag == 'a' and ('href', AI_HUB_ROUTE) in attrs:
-            self.found = True
-
-
 def ai_hub_expected(root: Path) -> bool:
     """A present or advertised collection must not silently disappear.
 
@@ -214,7 +250,7 @@ def ai_hub_expected(root: Path) -> bool:
                      Path('index.html'), Path('_source/technology/home.html'),
                      Path('technology/index.html')):
         page = root / relative
-        if page.is_file() and _AICollectionLink(page.read_text(encoding='utf-8')).found:
+        if page.is_file() and AI_HUB_ROUTE in native_links(page.read_text(encoding='utf-8')):
             return True
     return False
 
@@ -247,13 +283,14 @@ def ai_hub_record(root: Path) -> dict | None:
             or data.get("mainEntity") != {"@type": "ItemList", "@id": AI_HUB_URL + "#book-list",
                                          "name": AI_HUB_HEADING, "itemListElement": expected}):
         raise ValueError("AI books collection must describe only the two reviewed AI works")
+    links = native_links(html)
     for slug in AI_BOOK_SLUGS:
-        if html.count('href="' + route(by_slug[slug]) + '"') != 1:
+        if links[route(by_slug[slug])] != 1:
             raise ValueError("AI books collection must link each reviewed book once")
-    if 'href="' + HUB_ROUTE + '"' not in html:
+    if HUB_ROUTE not in links:
         raise ValueError("AI books collection must link back to the complete catalog")
     for location in (HUB_OUTPUT, Path("index.html"), Path("technology/index.html")):
-        if 'href="' + AI_HUB_ROUTE + '"' not in (root / location).read_text(encoding="utf-8"):
+        if AI_HUB_ROUTE not in native_links((root / location).read_text(encoding="utf-8")):
             raise ValueError("AI books collection requires an inbound link from " + str(location))
     return {"route": AI_HUB_ROUTE, "url": AI_HUB_URL, "modified": AI_HUB_UPDATED}
 
