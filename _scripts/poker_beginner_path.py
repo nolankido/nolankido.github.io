@@ -2,6 +2,7 @@
 from html import escape
 from hashlib import sha256
 import poker_course
+import poker_foundations_v2
 import poker_hand_lab
 import poker_round_practice
 
@@ -20,7 +21,8 @@ def stylesheet(page, root):
 
 def decorate(page, body, root):
     if page['path'] in {'/poker/' + slug + '/' for slug, _ in LESSONS}:
-        return poker_course.lesson_support(page, body, root)
+        body = poker_course.lesson_support(page, body, root)
+        return poker_foundations_v2.decorate(page, body, root, poker_course.cards)
     if page['path'] != PATH.split('#')[0]:
         return body
     anchor = '<section class="course-later" aria-labelledby="how-to-use">'

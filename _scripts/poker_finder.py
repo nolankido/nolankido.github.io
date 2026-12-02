@@ -154,7 +154,7 @@ def guide_sections(root: Path, page: dict, catalog: dict) -> list[dict]:
         elif page['path'] == poker_checkpoint.ROUTE:
             source = poker_checkpoint.decorate(page, source, root)
         elif page['path'] in {'/poker/' + slug + '/' for slug, _ in poker_course.LESSONS}:
-            source = poker_course.lesson_support(page, source, root)
+            source = poker_beginner_path.decorate(page, source, root)
     return GuideText(poker_resources.resolve_rules(source, root)).sections
 
 

@@ -1450,9 +1450,9 @@
     "source": "poker/first-decisions.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-10-15",
+    "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Added a short course lesson with a worked example, a changed situation to explain and a direct next lesson; the full reference remains below."
+    "revision": "Added the expanded-course L01 pilot alongside the existing short lesson and full reference."
   },
   {
     "id": "poker-starting-hand-decisions",

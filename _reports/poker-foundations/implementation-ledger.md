@@ -201,3 +201,8 @@ Eight isolated Chromium viewport/JavaScript-mode checks passed (layout, minimum 
 ## T02B integration validation (2026-12-01)
 
 See [turn-02b-integration.md](turn-02b-integration.md) and [check_t02b_generated.cjs](check_t02b_generated.cjs). Actual committed output correctly fails freshness checks. Full-page diagnostic projection passes 388/388 assertions and 13/13 corruption controls; projection is not generated production HTML. All 20 protected inputs/outputs unchanged. Complete local regeneration, Finder verification, historical suite and browser navigation remain blocked. Next isolated development can prepare T03, but T02 release remains blocked. Main and generated public files unchanged.
+
+
+## T03 lesson architecture (2026-12-02)
+
+See [turn-03-lesson-architecture.md](turn-03-lesson-architecture.md). Recovered by rebuilding from the master plan after confirming no prior T03 files were committed. Six modules, 30 stable IDs, 225 minutes, 300 planned bank slots; 31 registered routes verified. L01 draft pilot with two draft questions, reusable Python validation/rendering, native feedback and legacy navigation. Five focused local Python methods passed, including 18 mutation controls. Shared source build/Finder hook added; first-lesson manifest revision updated. All 13 v1 fingerprint inputs and existing lesson source bodies unchanged by scope. No generated output changed. T03 source implementation and focused tests complete; full build, search, browser, historical checks and deployment remain blocked. T04 may begin isolated state implementation without waiving either T02 or T03 release gates.
