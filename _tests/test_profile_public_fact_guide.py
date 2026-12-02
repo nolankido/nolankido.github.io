@@ -61,14 +61,18 @@ class PublicBioFactGuideTests(unittest.TestCase):
         self.assertIn('href="/projects/#projects-checks"', read('bio/index.html'))
         self.assertIn('href="/projects/#projects-apps"', read('bio/index.html'))
         pages = {item['path']: item for item in json.loads(read('_source/pages.json'))}
-        self.assertEqual(pages['/bio/']['updated'], '2026-11-13')
-        self.assertEqual(pages['/about/']['updated'], '2026-11-13')
+        # Later author bibliography revisions changed these two hubs, not the paper.
+        self.assertEqual(pages['/bio/']['updated'], '2026-11-29')
+        self.assertEqual(pages['/about/']['updated'], '2026-11-29')
         self.assertEqual(pages['/about/accounting-research/']['date'], '2026-11-13')
         sitemap = ET.fromstring(read('sitemap.xml'))
-        urls = [node for node in sitemap.findall('{*}url')
-                if node.findtext('{*}loc') == 'https://nolankido.com/bio/']
-        self.assertEqual(len(urls), 1)
-        self.assertEqual(urls[0].findtext('{*}lastmod'), '2026-11-13')
+        for route in ('/bio/', '/about/', '/about/accounting-research/'):
+            with self.subTest(route=route):
+                urls = [node for node in sitemap.findall('{*}url')
+                        if node.findtext('{*}loc') == 'https://nolankido.com' + route]
+                self.assertEqual(len(urls), 1)
+                expected = '2026-11-13' if route == '/about/accounting-research/' else '2026-11-29'
+                self.assertEqual(urls[0].findtext('{*}lastmod'), expected)
 
 
 if __name__ == '__main__':
