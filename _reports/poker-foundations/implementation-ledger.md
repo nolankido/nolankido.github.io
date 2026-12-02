@@ -1,6 +1,6 @@
 # Poker Foundations implementation ledger and T01 baseline
 
-Updated 2026-12-01 (Pacific date). Master specification: Poker_Foundations_Master_Implementation_Plan.md v1.0, supplied by owner in the project conversation. This is an audit of the existing site and repository, not a release of the new curriculum.
+Updated 2026-12-02 (Pacific date). Master specification: Poker_Foundations_Master_Implementation_Plan.md v1.0, supplied by owner in the project conversation. This is an audit of the existing site and repository, not a release of the new curriculum.
 
 ## Current implementation state
 
@@ -13,8 +13,10 @@ Updated 2026-12-01 (Pacific date). Master specification: Poker_Foundations_Maste
 | Production revision | Unknown; public content retrieval is not byte-level deploy verification |
 | T01 | Audit complete with documented environment limitations; scoped static and data checks pass. Not a deployment/release certification. |
 | T02 | Source implementation and T02B integration guard complete; actual generated output and full local release gate OPEN (environment blocked). |
-| T03–T25 | Not started |
-| Deployment | None for T01 |
+| T03 | Implemented in branch; five focused tests pass, full generated-site integration and release checks outstanding. |
+| T04 | Ready for isolated development of progress adapter and dashboard. |
+| T05–T25 | Not started |
+| Deployment | None for T01–T03; production unchanged. |
 
 The main HEAD commit is the November 26 SEO/GEO and book discovery release (Turns 108–141), which itself states that complete local build/browser and audit regeneration remained outstanding. Open PRs #483 (seo-geo-turn143-book-author-paths) and #484 (author-book-discovery-2026-11-29-turn1) were observed; a bounded compare of both pinned heads against main is recorded in the T01B closeout below. Do not modify, merge, rebase or deploy those branches as part of this course work. Compare their actual diffs and current HEAD before editing shared build or metadata files.
 
@@ -206,3 +208,6 @@ See [turn-02b-integration.md](turn-02b-integration.md) and [check_t02b_generated
 ## T03 lesson architecture (2026-12-02)
 
 See [turn-03-lesson-architecture.md](turn-03-lesson-architecture.md). Recovered by rebuilding from the master plan after confirming no prior T03 files were committed. Six modules, 30 stable IDs, 225 minutes, 300 planned bank slots; 31 registered routes verified. L01 draft pilot with two draft questions, reusable Python validation/rendering, native feedback and legacy navigation. Five focused local Python methods passed, including 18 mutation controls. Shared source build/Finder hook added; first-lesson manifest revision updated. All 13 v1 fingerprint inputs and existing lesson source bodies unchanged by scope. No generated output changed. T03 source implementation and focused tests complete; full build, search, browser, historical checks and deployment remain blocked. T04 may begin isolated state implementation without waiving either T02 or T03 release gates.
+
+
+Final T03 verification: source/test commit b5a88e3f9d474af6adc4a920428c3b74cfa269e7 is the verified branch commit. Complete pre/post Git trees confirm all 20 protected legacy lesson, progress and workbook source/output blobs unchanged, including all 13 progress fingerprint inputs. Main unchanged at b7a354a752da816b11ebf5771b25cd3417ca0f76. Four locally tested file blobs matched Git exactly. No generated public files changed. The next turn may proceed on this branch but must keep T02/T03 release gates open.
