@@ -8,7 +8,6 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from copy import deepcopy
-from html.parser import HTMLParser
 import json
 import re
 from pathlib import Path
@@ -24,44 +23,36 @@ import local_laptop_case
 import reply_audit_case
 import book_pages
 from book_discovery_audit import discovery_errors
-from search_metadata_contract import inspect_metadata, parse_schema_object
+from search_metadata_contract import inspect_metadata, SchemaDocument
 from sitemap_contract import inspect_sitemap
 from search_visibility import UTILITY_IDS, BreadcrumbLinks
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class Document(HTMLParser):
+class Document(SchemaDocument):
     def __init__(self, content: str):
-        super().__init__(convert_charrefs=True)
         self.elements = []
         self.title = ''
         self.h1 = ''
-        self.schemas = []
         self.capture = None
-        self.schema_text = ''
-        self.feed(content)
+        super().__init__(content)
 
     def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
         attrs = dict(attrs)
         self.elements.append((tag, attrs))
         if tag in {'title', 'h1'}:
             self.capture = tag
-        elif tag == 'script' and attrs.get('type') == 'application/ld+json':
-            self.capture = 'schema'
-            self.schema_text = ''
 
     def handle_data(self, data):
-        if self.capture == 'schema':
-            self.schema_text += data
-        elif self.capture in {'title', 'h1'}:
+        super().handle_data(data)
+        if self.capture in {'title', 'h1'}:
             setattr(self, self.capture, getattr(self, self.capture) + data)
 
     def handle_endtag(self, tag):
-        if tag == 'script' and self.capture == 'schema':
-            self.schemas.append(parse_schema_object(self.schema_text))
-            self.capture = None
-        elif tag == self.capture:
+        super().handle_endtag(tag)
+        if tag == self.capture:
             self.capture = None
 
     def tags(self, tag):

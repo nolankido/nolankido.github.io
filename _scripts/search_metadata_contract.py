@@ -1,5 +1,6 @@
 """Inspect generated-page metadata without losing conflicting crawl directives."""
 from collections import defaultdict
+from html.parser import HTMLParser
 import json
 import math
 import re
@@ -75,3 +76,53 @@ def parse_schema_object(raw):
     if not isinstance(data, dict):
         raise ValueError('JSON-LD must contain one connected object')
     return data
+
+
+def is_schema_type(value):
+    """Recognize the JSON-LD media type independently of HTML attribute spelling."""
+    return (value or '').split(';', 1)[0].strip().lower() == 'application/ld+json'
+
+
+class SchemaDocument(HTMLParser):
+    """Collect actual inline JSON-LD scripts, not strings resembling script tags.
+
+    Count every recognized script, including reordered attributes and media-type
+    case variants. Refuse ambiguous type attributes, external sources, and
+    self-closing or unclosed JSON-LD scripts rather than silently losing records.
+    Subclasses may collect other page metadata during the same parser pass.
+    """
+    def __init__(self, content):
+        super().__init__(convert_charrefs=True)
+        self.schemas = []
+        self._schema_parts = None
+        self.feed(content)
+        self.close()
+        if self._schema_parts is not None:
+            raise ValueError('Unclosed JSON-LD script')
+
+    def handle_starttag(self, tag, attrs):
+        if tag != 'script':
+            return
+        types = [value for key, value in attrs if key == 'type']
+        if not any(is_schema_type(value) for value in types):
+            return
+        if len(types) != 1:
+            raise ValueError('Ambiguous JSON-LD script type attributes')
+        if any(key == 'src' for key, _ in attrs):
+            raise ValueError('JSON-LD script must be inline, without src')
+        self._schema_parts = []
+
+    def handle_startendtag(self, tag, attrs):
+        if tag == 'script' and any(key == 'type' and is_schema_type(value)
+                                   for key, value in attrs):
+            raise ValueError('Self-closing JSON-LD script')
+        super().handle_startendtag(tag, attrs)
+
+    def handle_data(self, data):
+        if self._schema_parts is not None:
+            self._schema_parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == 'script' and self._schema_parts is not None:
+            self.schemas.append(parse_schema_object(''.join(self._schema_parts)))
+            self._schema_parts = None

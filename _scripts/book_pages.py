@@ -2,7 +2,7 @@
 from __future__ import annotations
 from html.parser import HTMLParser
 import book_metadata
-from search_metadata_contract import parse_schema_object
+from search_metadata_contract import SchemaDocument
 from pathlib import Path
 import re
 from xml.etree import ElementTree as ET
@@ -99,10 +99,10 @@ def published(root: Path) -> list[dict]:
             raise ValueError("Book canonical and Open Graph URL must match")
         if len(re.findall(r"<h1\b", html)) != 1 or 'content="noindex' in html.lower() or "—" in html:
             raise ValueError("Book must be indexable, accessible and free of em dashes")
-        match = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
-        if not match or len(re.findall(r'<script type="application/ld\+json">', html)) != 1:
+        schemas = SchemaDocument(html).schemas
+        if len(schemas) != 1:
             raise ValueError("Book must have one schema record")
-        schema = parse_schema_object(match.group(1))
+        schema = schemas[0]
         book_metadata.validate(html, title=item["seo"], heading=item["title"],
                                description=item["description"], url=url, schema=schema)
         book_metadata.validate_page_identity(schema, url=url, origin=ORIGIN, author_id=PERSON)
@@ -142,10 +142,10 @@ def hub_record(root: Path) -> dict | None:
     metas = re.findall(r'<meta name="description" content="([^"]+)">', html)
     if len(metas) != 1 or metas[0].replace("&#x27;", "'") != HUB_DESCRIPTION:
         raise ValueError("Books catalog description must match reviewed metadata")
-    schemas = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    schemas = SchemaDocument(html).schemas
     if len(schemas) != 1:
         raise ValueError("Books catalog requires one JSON-LD record")
-    data = parse_schema_object(schemas[0])
+    data = schemas[0]
     book_metadata.validate(html, title=HUB_TITLE, heading="Books by Nolan Kido",
                            description=HUB_DESCRIPTION, url=HUB_URL, schema=data)
     book_metadata.validate_page_identity(data, url=HUB_URL, origin=ORIGIN, author_id=PERSON)
@@ -201,10 +201,10 @@ def ai_hub_record(root: Path) -> dict | None:
     html = raw.decode("utf-8")
     if len(re.findall(r'<main\b', html)) != 1 or chr(0x2014) in html:
         raise ValueError("AI books collection requires one main landmark")
-    schemas = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    schemas = SchemaDocument(html).schemas
     if len(schemas) != 1:
         raise ValueError("AI books collection requires one JSON-LD record")
-    data = parse_schema_object(schemas[0])
+    data = schemas[0]
     book_metadata.validate(html, title=AI_HUB_TITLE, heading=AI_HUB_HEADING,
                            description=AI_HUB_DESCRIPTION, url=AI_HUB_URL, schema=data)
     book_metadata.validate_page_identity(data, url=AI_HUB_URL, origin=ORIGIN, author_id=PERSON)

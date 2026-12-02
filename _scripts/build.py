@@ -64,6 +64,7 @@ import visibility_projects
 import player_sitemap
 import tenbb_companion
 import book_pages
+from search_metadata_contract import parse_schema_object
 import local_laptop_case
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -617,7 +618,7 @@ def build_outputs() -> dict[Path, str]:
     outputs[follow.OUTPUT] = follow.combined(outputs, pages, site['url'], ROOT)
     outputs[Path('nolan-kido.vcf')] = 'BEGIN:VCARD\nVERSION:3.0\nFN:Nolan Kido\nN:Kido;Nolan;;;\nURL:https://nolankido.com/\nEND:VCARD\n'
     outputs.update(public_profile.exports(site))
-    identity_document = json.loads((SOURCE / 'person-schema.jsonld').read_text(encoding='utf-8'))
+    identity_document = parse_schema_object((SOURCE / 'person-schema.jsonld').read_text(encoding='utf-8'))
     book_pages.validate_identity_graph(identity_document)
     outputs[Path('assets/nolan-kido-identity.jsonld')] = json.dumps(identity_document, ensure_ascii=False, indent=2) + '\n'
     outputs[practical_path.WORKBOOK] = practical_path.workbook(pages, ROOT)
