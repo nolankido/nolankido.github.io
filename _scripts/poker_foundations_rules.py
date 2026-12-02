@@ -177,5 +177,8 @@ def question_contract(scenario):
         if kind == 'showdown':
             return showdown(scenario['hero'], scenario['opponent'], scenario['board']), {'a', 'b', 'split'}
         return 'board', {'hero', 'board', 'all'}
+    from poker_foundations_table import KINDS, contract as table_contract
+    if kind in KINDS:
+        return table_contract(scenario)
     from poker_foundations_basics import contract
     return contract(scenario)

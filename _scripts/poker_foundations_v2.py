@@ -6,6 +6,7 @@ from pathlib import Path
 import poker_foundations_rules as rules
 import poker_foundations_components as components
 import poker_foundations_basics as basics
+import poker_foundations_table as table
 
 CATALOG = '_source/poker/foundations-curriculum.json'
 PILOTS = '_source/poker/foundations-pilots.json'
@@ -17,7 +18,8 @@ LEGACY = {'/poker/' + s + '/' for s in ('first-decisions', 'starting-hand-decisi
 MODULE_TOTALS = [(25, 70), (35, 60), (35, 45), (40, 45), (45, 50), (45, 30)]
 MARKER = '<section class="course-first-pass"'
 # Timed core, followed by additional native self-checks. Estimates are not measured durations.
-CORE_QUESTIONS = {'L01': 2, 'L02': 2, 'L03': 3, 'L04': 2, 'L05': 5}
+CORE_QUESTIONS = {'L01': 2, 'L02': 2, 'L03': 3, 'L04': 2, 'L05': 5,
+                  'L06': 2, 'L07': 2, 'L08': 3, 'L09': 4, 'L10': 4}
 
 
 def require(condition, message):
@@ -112,6 +114,8 @@ def validate(catalog, bank, public):
                 require(all(plain(v) for v in option.values()), 'empty option')
                 if q['scenario']['kind'] in basics.KINDS:
                     require(option['id'] in options and option['text'] == basics.option_label(q['scenario'], option['id']), 'option label does not match the scenario')
+                elif q['scenario']['kind'] in table.KINDS:
+                    require(option['id'] in options and option['text'] == table.option_label(q['scenario'], option['id']), 'option label does not match the scenario')
             require({o['id'] for o in q['options']} == options and q['expected'] == expected, 'incorrect expected answer or choice IDs')
             questions.append(q['id'])
         require(questions == lesson['practiceIds'], ident + ' missing, duplicate or reordered question content')
@@ -181,16 +185,25 @@ def render(catalog, content, card_renderer, progress_renderer=None):
     if content['video']:
         parts.append('<p>Optional video: ' + link(content['video']['companionPath'], 'Video companion') + ' · ' + link(content['video']['transcriptPath'], 'Transcript') + '</p>')
     parts.append('<details class="poker-details"><summary>Optional references</summary><ul>' + ''.join('<li>' + link(p, p.rstrip('/').rsplit('/', 1)[-1].replace('-', ' ').capitalize()) + '</li>' for p in lesson['referencePaths']) + '</ul></details>')
+    if lesson['moduleId'] == 'M02':
+        parts.append('<p class="small-copy">Tournament rule reference: ' + link('https://www.pokertda.com/view-poker-tda-rules/', 'Poker TDA 2026 rules v1.1 (September 21, 2026)') + '. See rules 23, 36, 45, 49 and 60; venue procedures can differ. Examples are bounded teaching models, not live rulings.</p>')
+    if lesson['id'] in {'L08','L09'}:
+        parts.append('<p>Rehearse ordinary betting actions with counters in the ' + link(HOME + '#betting-rehearsal', 'original betting rehearsal') + '.</p>')
+    if lesson['id'] == 'L10':
+        parts.append('<p>Explain the eligibility and winning hand for each separate pot before comparing the answer. Continue practicing in the ' + link('/poker/side-pot-lab/', 'side-pot workshop') + '.</p>')
     index = catalog['lessons'].index(lesson)
     previous = catalog['lessons'][index-1] if index else None
     following = catalog['lessons'][index+1] if index+1 < len(catalog['lessons']) else None
     next_href = location(following) if following and following['status'] == 'pilot' else '#course-first-pass-title'
     next_label = 'Next: ' + following['title'] if following and following['status'] == 'pilot' else 'Continue to the existing short lesson'
     prev_href = location(previous) if previous and previous['status'] == 'pilot' else HOME + '#beginner-practice'
-    if following and following['moduleId'] != lesson['moduleId'] and following['status'] != 'pilot':
+    if following and following['moduleId'] != lesson['moduleId']:
         next_module = next(m for m in catalog['modules'] if m['id'] == following['moduleId'])
-        parts.append('<p><strong>Next module:</strong> ' + escape(next_module['title']) + ' is planned, not available yet. Review the current module or continue the original course.</p>')
-        next_href, next_label = HOME + '#pf-dashboard', 'Return to the learning dashboard'
+        if following['status'] == 'pilot':
+            parts.append('<p><strong>Next module:</strong> ' + escape(next_module['title']) + '. Continue to the next draft lesson when ready.</p>')
+        else:
+            parts.append('<p><strong>Next module:</strong> ' + escape(next_module['title']) + ' is planned, not available yet. Review the current module or continue the original course.</p>')
+            next_href, next_label = HOME + '#pf-dashboard', 'Return to the learning dashboard'
     parts += [progress_renderer(lesson) if progress_renderer else '<p>Expanded-lesson completion is not saved yet. The Study Desk records the existing six-stage marks only. No answers are submitted.</p>',
               '<nav class="link-row pf-lesson-next" aria-label="Continue the expanded course">' + link(next_href, next_label, 'button') + link(prev_href, 'Previous lesson or course map') + link(DESK, 'Open Study Desk') + '</nav>',
               '<p class="editorial-note">Poker Foundations by Nolan Kido. Draft pilot, prepared with AI assistance; teaching review pending. All examples use fictional counters. Study away from play.</p></section>']

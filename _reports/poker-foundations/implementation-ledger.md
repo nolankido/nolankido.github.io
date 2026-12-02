@@ -17,9 +17,10 @@ Updated 2026-12-02 (Pacific date). Master specification: Poker_Foundations_Maste
 | T04 | Implemented in branch; 17 focused Node scenarios, 10 Python methods, 10 isolated browser fixture cases passed. Full-site release and native-storage navigation outstanding. |
 | T05 | Shared rules and native components implemented; 10 focused Python methods and 10 isolated browser fixture cases passed. Complete site release validation pending. |
 | T06 | Module 1 source and typed question checks implemented; five draft lessons, 38 questions, 16 scoped Python tests passed. Full generated-site and updated integration suites pending. |
-| T07 | Ready for isolated Module 2 authoring, subject to unresolved production validation. |
-| T08–T25 | Not started |
-| Deployment | None for T01–T06; production unchanged. |
+| T07 | Module 2 authored in branch; 10 draft lessons total, 72 draft questions, 22 scoped Python methods passed. Updated integration and complete-site release validation pending. |
+| T08 | Ready for isolated Module 3 authoring after reviewing outstanding release requirements. |
+| T09–T25 | Not started |
+| Deployment | None for T01–T07; production unchanged. |
 
 The main HEAD commit is the November 26 SEO/GEO and book discovery release (Turns 108–141), which itself states that complete local build/browser and audit regeneration remained outstanding. Open PRs #483 (seo-geo-turn143-book-author-paths) and #484 (author-book-discovery-2026-11-29-turn1) were observed; a bounded compare of both pinned heads against main is recorded in the T01B closeout below. Do not modify, merge, rebase or deploy those branches as part of this course work. Compare their actual diffs and current HEAD before editing shared build or metadata files.
 
@@ -229,3 +230,8 @@ See [turn-05-shared-components.md](turn-05-shared-components.md). New pure rules
 ## T06 Module 1 learning content (2026-12-02)
 
 Five authored draft expanded lessons (L01-L05), 25 estimated core minutes, 38 draft questions (36 new, two original unchanged), 14 core and 24 optional, 70 allocated question slots unchanged. Typed deck/card/ranking/best-five/street/net-award proofs added; independent oracle checks, replayed pot conservation, native feedback and invalid/ambiguous input rejection. Stable legacy and expanded routes retained; L01 contentVersion raised to 2 to trigger existing review behavior. Actual focused local Python: 16/16 methods passed, including all 10 T05 methods. Tested bank and four supporting files matched Git blobs. Renderer and current-catalogue/progress test source updated, but full checkout remains unavailable; those changed integration suites were not executed in this turn. See [turn-06-module1.md](turn-06-module1.md). All release gates T02-T06 remain open; no main or generated public HTML change. T07 next: Module 2, verify authoritative current rules before all-in/reopening content.
+
+
+## T07 Module 2 table mechanics (2026-12-02)
+
+See [turn-07-module2.md](turn-07-module2.md). L06-L10 authored: 35 estimated core minutes, 34 new draft questions (15 core, 19 optional), 60 allocated slots unchanged. Combined 10 lessons, 60 core minutes, 72 draft questions. 14 typed table-mechanics kinds, including player-relative short all-in reopening under Poker TDA 2026 v1.1 rules 45 and 49. Verified official rules page on Dec 2. 22/22 scoped Python methods passed, including 536 action-order and 420 reopening cases, independent pot ledger and rank oracle, and rejection of 20 invalid scenarios. All previously authored questions and versions unchanged; tested bank and rules/components/test blobs verified. Extended catalogue, landing, native navigation and progress expectations; updated integration tests not executed here. Full deterministic build, actual browser navigation, historical tests, teaching review, search and exact public bytes outstanding; production unchanged. Next T08: first strategic decisions with explicit assumptions, no universal advice.

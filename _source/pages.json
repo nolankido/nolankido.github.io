@@ -943,7 +943,7 @@
     "date": "2026-10-08",
     "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Added the five draft Learning the Game lessons, an optional practice bank and a connected module checkpoint alongside the original free course."
+    "revision": "Added five draft Understanding the Poker Table lessons, including tournament raise reopening, side-pot eligibility and separate showdown outcomes."
   },
   {
     "id": "poker-cash-game-study",
@@ -1452,7 +1452,7 @@
     "date": "2026-10-14",
     "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Added draft expanded-course lessons L01 and L02 on the objective, cards, ranks and suits; original short lesson and full reference retained."
+    "revision": "Added draft expanded-course lessons L01, L02 and L08 on the objective, cards, ranks, suits and legal betting actions; original short lesson and full reference retained."
   },
   {
     "id": "poker-starting-hand-decisions",
@@ -1464,9 +1464,9 @@
     "source": "poker/starting-hand-decisions.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-10-16",
+    "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Added six-seat table maps and action-order comparisons to the short lesson, showing why the button and blinds act in different orders before and after the flop."
+    "revision": "Added draft expanded-course lessons L06, L07 and L09 on the button and blinds, positions and action order, full raises and short all-ins; original short lesson and reference retained."
   },
   {
     "id": "poker-first-flop-decisions",
@@ -1494,7 +1494,7 @@
     "date": "2026-10-14",
     "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Added draft expanded-course lesson L05 on following a full hand and the first module checkpoint; original short lesson and reference retained."
+    "revision": "Added draft expanded-course lessons L05 and L10 on following a full hand, pot accounting and the two module checkpoints; original short lesson and reference retained."
   },
   {
     "id": "poker-ranges-for-beginners",
