@@ -2,7 +2,7 @@
 from __future__ import annotations
 from html.parser import HTMLParser
 import book_metadata
-import json
+from search_metadata_contract import parse_schema_object
 from pathlib import Path
 import re
 from xml.etree import ElementTree as ET
@@ -102,7 +102,7 @@ def published(root: Path) -> list[dict]:
         match = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
         if not match or len(re.findall(r'<script type="application/ld\+json">', html)) != 1:
             raise ValueError("Book must have one schema record")
-        schema = json.loads(match.group(1))
+        schema = parse_schema_object(match.group(1))
         book_metadata.validate(html, title=item["seo"], heading=item["title"],
                                description=item["description"], url=url, schema=schema)
         book_metadata.validate_page_identity(schema, url=url, origin=ORIGIN, author_id=PERSON)
@@ -145,7 +145,7 @@ def hub_record(root: Path) -> dict | None:
     schemas = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
     if len(schemas) != 1:
         raise ValueError("Books catalog requires one JSON-LD record")
-    data = json.loads(schemas[0])
+    data = parse_schema_object(schemas[0])
     book_metadata.validate(html, title=HUB_TITLE, heading="Books by Nolan Kido",
                            description=HUB_DESCRIPTION, url=HUB_URL, schema=data)
     book_metadata.validate_page_identity(data, url=HUB_URL, origin=ORIGIN, author_id=PERSON)
@@ -204,7 +204,7 @@ def ai_hub_record(root: Path) -> dict | None:
     schemas = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
     if len(schemas) != 1:
         raise ValueError("AI books collection requires one JSON-LD record")
-    data = json.loads(schemas[0])
+    data = parse_schema_object(schemas[0])
     book_metadata.validate(html, title=AI_HUB_TITLE, heading=AI_HUB_HEADING,
                            description=AI_HUB_DESCRIPTION, url=AI_HUB_URL, schema=data)
     book_metadata.validate_page_identity(data, url=AI_HUB_URL, origin=ORIGIN, author_id=PERSON)

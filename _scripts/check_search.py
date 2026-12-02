@@ -24,7 +24,7 @@ import local_laptop_case
 import reply_audit_case
 import book_pages
 from book_discovery_audit import discovery_errors
-from search_metadata_contract import inspect_metadata
+from search_metadata_contract import inspect_metadata, parse_schema_object
 from sitemap_contract import inspect_sitemap
 from search_visibility import UTILITY_IDS, BreadcrumbLinks
 
@@ -59,7 +59,7 @@ class Document(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == 'script' and self.capture == 'schema':
-            self.schemas.append(json.loads(self.schema_text))
+            self.schemas.append(parse_schema_object(self.schema_text))
             self.capture = None
         elif tag == self.capture:
             self.capture = None

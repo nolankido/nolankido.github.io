@@ -266,6 +266,7 @@ def main() -> int:
         ('Minimal search audit fixtures and mandatory Playbook registration', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_search_audit_fixture.py', '-q']),
         ('Canonical sitemap document structure', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_sitemap_contract.py', '-q']),
         ('Generated search metadata and crawler directive conflicts', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_search_metadata_contract.py', '-q']),
+        ('Strict JSON-LD object integrity and ambiguous-identity controls', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn37_jsonld_integrity.py', '-q']),
         ('SEO, metadata and snapshot parity', ['_scripts/check_search.py', '--verify-snapshot', '_reports/search-audit.json']),
         ('SEO snapshot drift negative controls', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_search_audit_snapshot.py', '-q']),
         ('Private GSC/Bing/Umami scorecard evidence and zero/null safety', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_visibility_private_scorecard.py', '-q']),
