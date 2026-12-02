@@ -188,10 +188,41 @@ AI_HUB_UPDATED = "2026-11-29"
 AI_BOOK_SLUGS = ("ai-works-human-decides", "one-workflow-at-a-time")
 
 
+class _AICollectionLink(HTMLParser):
+    """Detect actual canonical collection links in reviewed source and output."""
+    def __init__(self, html):
+        super().__init__(convert_charrefs=True)
+        self.found = False
+        self.feed(html)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'a' and ('href', AI_HUB_ROUTE) in attrs:
+            self.found = True
+
+
+def ai_hub_expected(root: Path) -> bool:
+    """A present or advertised collection must not silently disappear.
+
+    Older isolated fixtures that contain neither collection file nor any of
+    the reviewed links still have no collection. Read both authored and
+    generated inbound pages so a pending source edit also triggers the guard.
+    """
+    if any((root / path).exists() for path in (AI_HUB_SOURCE, AI_HUB_OUTPUT)):
+        return True
+    for relative in (HUB_SOURCE, HUB_OUTPUT, Path('_source/home.html'),
+                     Path('index.html'), Path('_source/technology/home.html'),
+                     Path('technology/index.html')):
+        page = root / relative
+        if page.is_file() and _AICollectionLink(page.read_text(encoding='utf-8')).found:
+            return True
+    return False
+
+
 def ai_hub_record(root: Path) -> dict | None:
     """Validate the AI-only collection without registering it as another Book."""
     source, target = root / AI_HUB_SOURCE, root / AI_HUB_OUTPUT
-    if not source.exists() and not target.exists():
+    if not ai_hub_expected(root):
         return None
     if not source.is_file() or not target.is_file():
         raise ValueError("AI books collection requires source and published HTML")

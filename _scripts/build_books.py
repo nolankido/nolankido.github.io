@@ -38,7 +38,7 @@ def build(root: Path, *, check: bool = False) -> int:
     pairs.extend((Path('_source/books') / (item['slug'] + '.html'),
                   Path('books') / item['slug'] / 'index.html')
                  for item in book_pages.BOOKS)
-    if (root / book_pages.AI_HUB_SOURCE).exists() or (root / book_pages.AI_HUB_OUTPUT).exists():
+    if book_pages.ai_hub_expected(root):
         pairs.append((book_pages.AI_HUB_SOURCE, book_pages.AI_HUB_OUTPUT))
     # Read and decode every source before any output can be overwritten.
     # Preserve source bytes, including line endings, rather than relying on
