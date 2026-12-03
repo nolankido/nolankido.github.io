@@ -249,7 +249,7 @@ def render(catalog, content, card_renderer, progress_renderer=None):
         parts.append('<p>Review every missed, guessed or assisted explanation. If all eight explanations are clear, choose fresh practice. These links do not record scores or infer mastery.</p><ul>')
         for label, ident in review:
             target = next(x for x in catalog['lessons'] if x['id'] == ident)
-            parts.append('<li>' + link(location(target), label + ' — ' + target['title']) + '</li>')
+            parts.append('<li>' + link(location(target), label + ': ' + target['title']) + '</li>')
         parts.append('</ul><p>Continue with ' + link('/poker/beginner-practice/', 'free mixed practice') + ' or ' + link('/poker/beginner-checkpoint/#course-hand', 'the original changed-hand checkpoint') + '.</p>')
     index = catalog['lessons'].index(lesson)
     previous = catalog['lessons'][index-1] if index else None
