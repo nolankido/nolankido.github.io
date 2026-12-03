@@ -1,0 +1,913 @@
+{
+  "version": 1,
+  "starting": [
+    {
+      "id": "start-01",
+      "cards": [
+        "As",
+        "Ks"
+      ],
+      "pos": "UTG",
+      "actions": [],
+      "heroBB": 80,
+      "oppBB": 100,
+      "format": "cash",
+      "expected": {
+        "shape": "suited",
+        "gap": "connector",
+        "prior": "unopened",
+        "effective": 80,
+        "notation": "AKs",
+        "wheel": false
+      }
+    },
+    {
+      "id": "start-02",
+      "cards": [
+        "As",
+        "Ks"
+      ],
+      "pos": "BTN",
+      "actions": [
+        "raise",
+        "call",
+        "fold"
+      ],
+      "heroBB": 20,
+      "oppBB": 35,
+      "format": "tournament",
+      "expected": {
+        "shape": "suited",
+        "gap": "connector",
+        "prior": "raised",
+        "effective": 20,
+        "notation": "AKs",
+        "wheel": false
+      }
+    },
+    {
+      "id": "start-03",
+      "cards": [
+        "7s",
+        "7h"
+      ],
+      "pos": "HJ",
+      "actions": [
+        "fold"
+      ],
+      "heroBB": 60,
+      "oppBB": 40,
+      "format": "cash",
+      "expected": {
+        "shape": "pair",
+        "gap": "pair",
+        "prior": "unopened",
+        "effective": 40,
+        "notation": "77",
+        "wheel": false
+      }
+    },
+    {
+      "id": "start-04",
+      "cards": [
+        "8h",
+        "7h"
+      ],
+      "pos": "CO",
+      "actions": [
+        "limp",
+        "fold"
+      ],
+      "heroBB": 100,
+      "oppBB": 75,
+      "format": "cash",
+      "expected": {
+        "shape": "suited",
+        "gap": "connector",
+        "prior": "limped",
+        "effective": 75,
+        "notation": "87s",
+        "wheel": false
+      }
+    },
+    {
+      "id": "start-05",
+      "cards": [
+        "8h",
+        "7h"
+      ],
+      "pos": "BTN",
+      "actions": [
+        "raise",
+        "reraise",
+        "fold"
+      ],
+      "heroBB": 12,
+      "oppBB": 40,
+      "format": "tournament",
+      "expected": {
+        "shape": "suited",
+        "gap": "connector",
+        "prior": "reraised",
+        "effective": 12,
+        "notation": "87s",
+        "wheel": false
+      }
+    },
+    {
+      "id": "start-06",
+      "cards": [
+        "Ah",
+        "2h"
+      ],
+      "pos": "BTN",
+      "actions": [
+        "fold",
+        "fold",
+        "fold"
+      ],
+      "heroBB": 40,
+      "oppBB": 60,
+      "format": "tournament",
+      "expected": {
+        "shape": "suited",
+        "gap": "separated",
+        "prior": "unopened",
+        "effective": 40,
+        "notation": "A2s",
+        "wheel": true
+      }
+    },
+    {
+      "id": "start-07",
+      "cards": [
+        "Kc",
+        "Qd"
+      ],
+      "pos": "CO",
+      "actions": [
+        "raise",
+        "fold"
+      ],
+      "heroBB": 40,
+      "oppBB": 90,
+      "format": "cash",
+      "expected": {
+        "shape": "offsuit",
+        "gap": "connector",
+        "prior": "raised",
+        "effective": 40,
+        "notation": "KQo",
+        "wheel": false
+      }
+    },
+    {
+      "id": "start-08",
+      "cards": [
+        "Js",
+        "9s"
+      ],
+      "pos": "HJ",
+      "actions": [
+        "limp"
+      ],
+      "heroBB": 55,
+      "oppBB": 25,
+      "format": "cash",
+      "expected": {
+        "shape": "suited",
+        "gap": "one-gap",
+        "prior": "limped",
+        "effective": 25,
+        "notation": "J9s",
+        "wheel": false
+      }
+    },
+    {
+      "id": "start-09",
+      "cards": [
+        "Tc",
+        "7d"
+      ],
+      "pos": "CO",
+      "actions": [
+        "fold",
+        "limp"
+      ],
+      "heroBB": 15,
+      "oppBB": 22,
+      "format": "tournament",
+      "expected": {
+        "shape": "offsuit",
+        "gap": "two-gap",
+        "prior": "limped",
+        "effective": 15,
+        "notation": "T7o",
+        "wheel": false
+      }
+    },
+    {
+      "id": "start-10",
+      "cards": [
+        "Ac",
+        "Kd"
+      ],
+      "pos": "BTN",
+      "actions": [
+        "raise",
+        "call",
+        "reraise"
+      ],
+      "heroBB": 100,
+      "oppBB": 65,
+      "format": "cash",
+      "expected": {
+        "shape": "offsuit",
+        "gap": "connector",
+        "prior": "reraised",
+        "effective": 65,
+        "notation": "AKo",
+        "wheel": false
+      }
+    },
+    {
+      "id": "start-11",
+      "cards": [
+        "2c",
+        "2d"
+      ],
+      "pos": "UTG",
+      "actions": [],
+      "heroBB": 9,
+      "oppBB": 15,
+      "format": "tournament",
+      "expected": {
+        "shape": "pair",
+        "gap": "pair",
+        "prior": "unopened",
+        "effective": 9,
+        "notation": "22",
+        "wheel": false
+      }
+    },
+    {
+      "id": "start-12",
+      "cards": [
+        "Qs",
+        "6s"
+      ],
+      "pos": "BTN",
+      "actions": [
+        "fold",
+        "fold",
+        "limp"
+      ],
+      "heroBB": 75,
+      "oppBB": 110,
+      "format": "cash",
+      "expected": {
+        "shape": "suited",
+        "gap": "separated",
+        "prior": "limped",
+        "effective": 75,
+        "notation": "Q6s",
+        "wheel": false
+      }
+    }
+  ],
+  "boards": [
+    {
+      "id": "board-01",
+      "hero": [
+        "8h",
+        "7h"
+      ],
+      "board": [
+        "6h",
+        "5c",
+        "Kh"
+      ],
+      "candidate": [
+        "Ah",
+        "Qh"
+      ],
+      "expected": {
+        "pairing": "unpaired",
+        "maxSuit": 2,
+        "connection": "not-fits",
+        "made": 0,
+        "straight": [
+          "4c",
+          "4d",
+          "4h",
+          "4s",
+          "9c",
+          "9d",
+          "9h",
+          "9s"
+        ],
+        "flush": [
+          "2h",
+          "3h",
+          "4h",
+          "5h",
+          "9h",
+          "Th",
+          "Jh",
+          "Qh",
+          "Ah"
+        ],
+        "union": [
+          "2h",
+          "3h",
+          "4c",
+          "4d",
+          "4h",
+          "4s",
+          "5h",
+          "9c",
+          "9d",
+          "9h",
+          "9s",
+          "Th",
+          "Jh",
+          "Qh",
+          "Ah"
+        ],
+        "straightMade": false,
+        "flushMade": false,
+        "straightBackdoor": false,
+        "flushBackdoor": false,
+        "remaining": 2,
+        "candidate": "possible"
+      }
+    },
+    {
+      "id": "board-02",
+      "hero": [
+        "8s",
+        "7d"
+      ],
+      "board": [
+        "6c",
+        "5h",
+        "Ks"
+      ],
+      "candidate": [
+        "8s",
+        "Ad"
+      ],
+      "expected": {
+        "pairing": "unpaired",
+        "maxSuit": 1,
+        "connection": "not-fits",
+        "made": 0,
+        "straight": [
+          "4c",
+          "4d",
+          "4h",
+          "4s",
+          "9c",
+          "9d",
+          "9h",
+          "9s"
+        ],
+        "flush": [],
+        "union": [
+          "4c",
+          "4d",
+          "4h",
+          "4s",
+          "9c",
+          "9d",
+          "9h",
+          "9s"
+        ],
+        "straightMade": false,
+        "flushMade": false,
+        "straightBackdoor": false,
+        "flushBackdoor": false,
+        "remaining": 2,
+        "candidate": "blocked"
+      }
+    },
+    {
+      "id": "board-03",
+      "hero": [
+        "Ah",
+        "Qh"
+      ],
+      "board": [
+        "Jh",
+        "4h",
+        "9c"
+      ],
+      "candidate": [
+        "Kh",
+        "Th"
+      ],
+      "expected": {
+        "pairing": "unpaired",
+        "maxSuit": 2,
+        "connection": "not-fits",
+        "made": 0,
+        "straight": [],
+        "flush": [
+          "2h",
+          "3h",
+          "5h",
+          "6h",
+          "7h",
+          "8h",
+          "9h",
+          "Th",
+          "Kh"
+        ],
+        "union": [
+          "2h",
+          "3h",
+          "5h",
+          "6h",
+          "7h",
+          "8h",
+          "9h",
+          "Th",
+          "Kh"
+        ],
+        "straightMade": false,
+        "flushMade": false,
+        "straightBackdoor": true,
+        "flushBackdoor": false,
+        "remaining": 2,
+        "candidate": "possible"
+      }
+    },
+    {
+      "id": "board-04",
+      "hero": [
+        "Ah",
+        "7h"
+      ],
+      "board": [
+        "2h",
+        "Kd",
+        "9c"
+      ],
+      "candidate": [
+        "2h",
+        "2d"
+      ],
+      "expected": {
+        "pairing": "unpaired",
+        "maxSuit": 1,
+        "connection": "not-fits",
+        "made": 0,
+        "straight": [],
+        "flush": [],
+        "union": [],
+        "straightMade": false,
+        "flushMade": false,
+        "straightBackdoor": false,
+        "flushBackdoor": true,
+        "remaining": 2,
+        "candidate": "blocked"
+      }
+    },
+    {
+      "id": "board-05",
+      "hero": [
+        "Qs",
+        "Jd"
+      ],
+      "board": [
+        "9c",
+        "8h",
+        "As"
+      ],
+      "candidate": [
+        "Tc",
+        "Td"
+      ],
+      "expected": {
+        "pairing": "unpaired",
+        "maxSuit": 1,
+        "connection": "not-fits",
+        "made": 0,
+        "straight": [
+          "Tc",
+          "Td",
+          "Th",
+          "Ts"
+        ],
+        "flush": [],
+        "union": [
+          "Tc",
+          "Td",
+          "Th",
+          "Ts"
+        ],
+        "straightMade": false,
+        "flushMade": false,
+        "straightBackdoor": false,
+        "flushBackdoor": false,
+        "remaining": 2,
+        "candidate": "possible"
+      }
+    },
+    {
+      "id": "board-06",
+      "hero": [
+        "As",
+        "5d"
+      ],
+      "board": [
+        "2c",
+        "3h",
+        "Kd"
+      ],
+      "candidate": [
+        "4s",
+        "4d"
+      ],
+      "expected": {
+        "pairing": "unpaired",
+        "maxSuit": 1,
+        "connection": "not-fits",
+        "made": 0,
+        "straight": [
+          "4c",
+          "4d",
+          "4h",
+          "4s"
+        ],
+        "flush": [],
+        "union": [
+          "4c",
+          "4d",
+          "4h",
+          "4s"
+        ],
+        "straightMade": false,
+        "flushMade": false,
+        "straightBackdoor": false,
+        "flushBackdoor": false,
+        "remaining": 2,
+        "candidate": "possible"
+      }
+    },
+    {
+      "id": "board-07",
+      "hero": [
+        "As",
+        "Kd"
+      ],
+      "board": [
+        "9c",
+        "9d",
+        "2s"
+      ],
+      "candidate": [
+        "9h",
+        "9s"
+      ],
+      "expected": {
+        "pairing": "pair",
+        "maxSuit": 1,
+        "connection": "few-ranks",
+        "made": 1,
+        "straight": [],
+        "flush": [],
+        "union": [],
+        "straightMade": false,
+        "flushMade": false,
+        "straightBackdoor": false,
+        "flushBackdoor": false,
+        "remaining": 2,
+        "candidate": "possible"
+      }
+    },
+    {
+      "id": "board-08",
+      "hero": [
+        "9s",
+        "9h"
+      ],
+      "board": [
+        "9c",
+        "2d",
+        "2s"
+      ],
+      "candidate": [
+        "2d",
+        "Ac"
+      ],
+      "expected": {
+        "pairing": "pair",
+        "maxSuit": 1,
+        "connection": "few-ranks",
+        "made": 6,
+        "straight": [],
+        "flush": [],
+        "union": [],
+        "straightMade": false,
+        "flushMade": false,
+        "straightBackdoor": false,
+        "flushBackdoor": false,
+        "remaining": 2,
+        "candidate": "blocked"
+      }
+    },
+    {
+      "id": "board-09",
+      "hero": [
+        "Ah",
+        "Kh"
+      ],
+      "board": [
+        "Qh",
+        "Jh",
+        "Th"
+      ],
+      "candidate": [
+        "As",
+        "Ad"
+      ],
+      "expected": {
+        "pairing": "unpaired",
+        "maxSuit": 3,
+        "connection": "fits",
+        "made": 8,
+        "straight": [],
+        "flush": [],
+        "union": [],
+        "straightMade": true,
+        "flushMade": true,
+        "straightBackdoor": false,
+        "flushBackdoor": false,
+        "remaining": 2,
+        "candidate": "possible"
+      }
+    },
+    {
+      "id": "board-10",
+      "hero": [
+        "8h",
+        "7h"
+      ],
+      "board": [
+        "6h",
+        "5c",
+        "Kh",
+        "2d"
+      ],
+      "candidate": [
+        "Ah",
+        "Qh"
+      ],
+      "expected": {
+        "pairing": "unpaired",
+        "maxSuit": 2,
+        "connection": "not-fits",
+        "made": 0,
+        "straight": [
+          "4c",
+          "4d",
+          "4h",
+          "4s",
+          "9c",
+          "9d",
+          "9h",
+          "9s"
+        ],
+        "flush": [
+          "2h",
+          "3h",
+          "4h",
+          "5h",
+          "9h",
+          "Th",
+          "Jh",
+          "Qh",
+          "Ah"
+        ],
+        "union": [
+          "2h",
+          "3h",
+          "4c",
+          "4d",
+          "4h",
+          "4s",
+          "5h",
+          "9c",
+          "9d",
+          "9h",
+          "9s",
+          "Th",
+          "Jh",
+          "Qh",
+          "Ah"
+        ],
+        "straightMade": false,
+        "flushMade": false,
+        "straightBackdoor": false,
+        "flushBackdoor": false,
+        "remaining": 1,
+        "candidate": "possible"
+      }
+    },
+    {
+      "id": "board-11",
+      "hero": [
+        "Ah",
+        "7h"
+      ],
+      "board": [
+        "2h",
+        "Kd",
+        "9c",
+        "4s"
+      ],
+      "candidate": [
+        "5d",
+        "3d"
+      ],
+      "expected": {
+        "pairing": "unpaired",
+        "maxSuit": 1,
+        "connection": "not-fits",
+        "made": 0,
+        "straight": [],
+        "flush": [],
+        "union": [],
+        "straightMade": false,
+        "flushMade": false,
+        "straightBackdoor": false,
+        "flushBackdoor": false,
+        "remaining": 1,
+        "candidate": "possible"
+      }
+    },
+    {
+      "id": "board-12",
+      "hero": [
+        "As",
+        "Qd"
+      ],
+      "board": [
+        "Ah",
+        "8s",
+        "3d",
+        "2h",
+        "Jc"
+      ],
+      "candidate": [
+        "Kh",
+        "Kc"
+      ],
+      "expected": {
+        "pairing": "unpaired",
+        "maxSuit": 2,
+        "connection": "not-fits",
+        "made": 1,
+        "straight": [],
+        "flush": [],
+        "union": [],
+        "straightMade": false,
+        "flushMade": false,
+        "straightBackdoor": false,
+        "flushBackdoor": false,
+        "remaining": 0,
+        "candidate": "possible"
+      }
+    },
+    {
+      "id": "board-13",
+      "hero": [
+        "2c",
+        "3d"
+      ],
+      "board": [
+        "As",
+        "Ks",
+        "Qs",
+        "Js",
+        "Ts"
+      ],
+      "candidate": [
+        "Ah",
+        "Ad"
+      ],
+      "expected": {
+        "pairing": "unpaired",
+        "maxSuit": 5,
+        "connection": "fits",
+        "made": 8,
+        "straight": [],
+        "flush": [],
+        "union": [],
+        "straightMade": true,
+        "flushMade": true,
+        "straightBackdoor": false,
+        "flushBackdoor": false,
+        "remaining": 0,
+        "candidate": "possible"
+      }
+    },
+    {
+      "id": "board-14",
+      "hero": [
+        "Kc",
+        "Kd"
+      ],
+      "board": [
+        "Kh",
+        "Ks",
+        "3c",
+        "4d"
+      ],
+      "candidate": [
+        "Kh",
+        "Qh"
+      ],
+      "expected": {
+        "pairing": "pair",
+        "maxSuit": 1,
+        "connection": "not-fits",
+        "made": 7,
+        "straight": [],
+        "flush": [],
+        "union": [],
+        "straightMade": false,
+        "flushMade": false,
+        "straightBackdoor": false,
+        "flushBackdoor": false,
+        "remaining": 1,
+        "candidate": "blocked"
+      }
+    },
+    {
+      "id": "board-15",
+      "hero": [
+        "4s",
+        "9d"
+      ],
+      "board": [
+        "6c",
+        "6h",
+        "6d"
+      ],
+      "candidate": [
+        "6s",
+        "As"
+      ],
+      "expected": {
+        "pairing": "trips",
+        "maxSuit": 1,
+        "connection": "few-ranks",
+        "made": 3,
+        "straight": [],
+        "flush": [],
+        "union": [],
+        "straightMade": false,
+        "flushMade": false,
+        "straightBackdoor": false,
+        "flushBackdoor": false,
+        "remaining": 2,
+        "candidate": "possible"
+      }
+    },
+    {
+      "id": "board-16",
+      "hero": [
+        "Qh",
+        "8s"
+      ],
+      "board": [
+        "9c",
+        "9d",
+        "Jh",
+        "Jd",
+        "2c"
+      ],
+      "candidate": [
+        "Ah",
+        "Ad"
+      ],
+      "expected": {
+        "pairing": "two-pair",
+        "maxSuit": 2,
+        "connection": "not-fits",
+        "made": 2,
+        "straight": [],
+        "flush": [],
+        "union": [],
+        "straightMade": false,
+        "flushMade": false,
+        "straightBackdoor": false,
+        "flushBackdoor": false,
+        "remaining": 0,
+        "candidate": "possible"
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+/* T16A scoped text-first practice controls. */
+.pfctx .pfctx-case { margin-block:.75rem; }
+.pfctx .pfctx-case > summary { min-height:44px; padding-block:.55rem; }
+.pfctx fieldset { min-inline-size:0; border:1px solid currentColor; padding:.75rem; margin-block:.8rem; }
+.pfctx fieldset[hidden] { display:none !important; }
+.pfctx fieldset label { display:block; margin-block:.65rem; }
+.pfctx :is(button,input,select) { font:inherit; min-height:44px; max-inline-size:100%; }
+.pfctx :is(input,select) { display:block; inline-size:100%; }
+.pfctx .pfctx-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:.75rem; }
+.pfctx :is(button,input,select,summary):focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.pfctx [data-pfctx-status], .pfctx .pfctx-targets { overflow-wrap:anywhere; }
+.pfctx .pfctx-targets { margin-block:.4rem; }

@@ -232,10 +232,14 @@ def render(catalog, content, card_renderer, progress_renderer=None):
     if lesson['id'] == 'L10':
         parts.append('<p>Practice exact awards and refunds in the ' + link(HOME + '#pf-side-pot-simulator', 'side-pot simulator (P10)') + '.</p>')
         parts.append('<p>Explain the eligibility and winning hand for each separate pot before comparing the answer. Continue practicing in the ' + link('/poker/side-pot-lab/', 'side-pot workshop') + '.</p>')
+    if lesson['id'] in {'L11','L12','L13','L14','L15'}:
+        parts.append('<p>Compare concrete starting-hand features, prior action and effective stack in the ' + link(HOME + '#pf-starting-hand-explorer', 'starting-hand explorer (P06)') + '.</p>')
     if lesson['moduleId'] == 'M03':
         parts.append('<p class="small-copy">These exercises check hand descriptions, context and explicit arithmetic. They do not determine a universally correct fold, call or raise. No solver strategy or opponent frequency is inferred.</p>')
     if lesson['id'] == 'L15':
         parts.append('<p>For additional preflop study, compare the assumptions in the ' + link('/poker/reading-preflop-charts/', 'preflop chart guide') + ' before choosing a study task. Do not treat a chart as a universal answer.</p>')
+    if lesson['id'] in {'L16','L17','L18','L19'}:
+        parts.append('<p>Identify current hand strength, board texture and distinct target cards in the ' + link(HOME + '#pf-board-texture-trainer', 'board texture and draw trainer (P07)') + '.</p>')
     if lesson['moduleId'] == 'M04':
         parts.append('<p class="small-copy">Target-completing cards are not necessarily winning outs. Visible texture and a stated betting purpose do not establish an optimal action, a hidden holding or a winning probability.</p>')
     if lesson['id'] == 'L17':
