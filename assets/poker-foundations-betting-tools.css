@@ -1,0 +1,11 @@
+/* Text-first practice controls scoped to P05/P10. */
+.pfb .pfb-case { margin-block: .75rem; }
+.pfb .pfb-case > summary { min-height: 44px; padding-block: .55rem; }
+.pfb fieldset { min-inline-size: 0; border: 1px solid currentColor; padding: .65rem; margin-block: .75rem; }
+.pfb fieldset[hidden] { display: none !important; }
+.pfb fieldset label { display: block; margin-block: .5rem; }
+.pfb :is(button,input,select) { font: inherit; min-height: 44px; max-inline-size: 100%; }
+.pfb :is(input,select) { display: block; inline-size: 100%; }
+.pfb .pfb-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .75rem; }
+.pfb :is(button,input,select,summary):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.pfb :is([data-pfb-status],[data-pfb-ledger],[data-pfb-log]) { overflow-wrap: anywhere; }

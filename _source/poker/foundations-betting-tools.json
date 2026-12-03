@@ -1,0 +1,1079 @@
+{
+  "version": 1,
+  "betting": [
+    {
+      "id": "bet-01",
+      "title": "Big blind option after two calls",
+      "street": "preflop",
+      "button": 0,
+      "minBet": 20,
+      "stacks": [
+        200,
+        200,
+        200
+      ],
+      "earlier": [
+        0,
+        0,
+        0
+      ],
+      "line": [
+        [
+          "A",
+          "call"
+        ],
+        [
+          "B",
+          "call"
+        ],
+        [
+          "C",
+          "check"
+        ]
+      ],
+      "expected": {
+        "paid": [
+          20,
+          20,
+          20
+        ],
+        "behind": [
+          180,
+          180,
+          180
+        ],
+        "folded": [
+          false,
+          false,
+          false
+        ],
+        "pot": 60,
+        "terminal": "street complete",
+        "refund": null
+      }
+    },
+    {
+      "id": "bet-02",
+      "title": "All checks on a fresh flop",
+      "street": "flop",
+      "button": 2,
+      "minBet": 20,
+      "stacks": [
+        150,
+        150,
+        150
+      ],
+      "earlier": [
+        20,
+        20,
+        20
+      ],
+      "line": [
+        [
+          "A",
+          "check"
+        ],
+        [
+          "B",
+          "check"
+        ],
+        [
+          "C",
+          "check"
+        ]
+      ],
+      "expected": {
+        "paid": [
+          0,
+          0,
+          0
+        ],
+        "behind": [
+          150,
+          150,
+          150
+        ],
+        "folded": [
+          false,
+          false,
+          false
+        ],
+        "pot": 60,
+        "terminal": "street complete",
+        "refund": null
+      }
+    },
+    {
+      "id": "bet-03",
+      "title": "Full raise and two calls",
+      "street": "flop",
+      "button": 2,
+      "minBet": 20,
+      "stacks": [
+        200,
+        200,
+        200
+      ],
+      "earlier": [
+        20,
+        20,
+        20
+      ],
+      "line": [
+        [
+          "A",
+          "bet",
+          40
+        ],
+        [
+          "B",
+          "raise",
+          100
+        ],
+        [
+          "C",
+          "call"
+        ],
+        [
+          "A",
+          "call"
+        ]
+      ],
+      "expected": {
+        "paid": [
+          100,
+          100,
+          100
+        ],
+        "behind": [
+          100,
+          100,
+          100
+        ],
+        "folded": [
+          false,
+          false,
+          false
+        ],
+        "pot": 360,
+        "terminal": "street complete",
+        "refund": null
+      }
+    },
+    {
+      "id": "bet-04",
+      "title": "Short all-in call and uncalled return",
+      "street": "flop",
+      "button": 1,
+      "minBet": 20,
+      "stacks": [
+        200,
+        70
+      ],
+      "earlier": [
+        20,
+        20
+      ],
+      "line": [
+        [
+          "A",
+          "bet",
+          100
+        ],
+        [
+          "B",
+          "call"
+        ]
+      ],
+      "expected": {
+        "paid": [
+          70,
+          70
+        ],
+        "behind": [
+          130,
+          0
+        ],
+        "folded": [
+          false,
+          false
+        ],
+        "pot": 180,
+        "terminal": "all-in runout",
+        "refund": {
+          "seat": "A",
+          "amount": 30
+        }
+      }
+    },
+    {
+      "id": "bet-05",
+      "title": "Fold-out returns uncalled bet",
+      "street": "flop",
+      "button": 2,
+      "minBet": 20,
+      "stacks": [
+        200,
+        200,
+        200
+      ],
+      "earlier": [
+        20,
+        20,
+        20
+      ],
+      "line": [
+        [
+          "A",
+          "bet",
+          60
+        ],
+        [
+          "B",
+          "fold"
+        ],
+        [
+          "C",
+          "fold"
+        ]
+      ],
+      "expected": {
+        "paid": [
+          0,
+          0,
+          0
+        ],
+        "behind": [
+          200,
+          200,
+          200
+        ],
+        "folded": [
+          false,
+          true,
+          true
+        ],
+        "pot": 60,
+        "terminal": "fold-out",
+        "refund": {
+          "seat": "A",
+          "amount": 60
+        }
+      }
+    },
+    {
+      "id": "bet-06",
+      "title": "Single short all-in does not reopen",
+      "street": "flop",
+      "button": 3,
+      "minBet": 20,
+      "stacks": [
+        500,
+        140,
+        500,
+        500
+      ],
+      "earlier": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "line": [
+        [
+          "A",
+          "bet",
+          100
+        ],
+        [
+          "B",
+          "all-in"
+        ],
+        [
+          "C",
+          "call"
+        ],
+        [
+          "D",
+          "call"
+        ],
+        [
+          "A",
+          "call"
+        ]
+      ],
+      "expected": {
+        "paid": [
+          140,
+          140,
+          140,
+          140
+        ],
+        "behind": [
+          360,
+          0,
+          360,
+          360
+        ],
+        "folded": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "pot": 640,
+        "terminal": "street complete",
+        "refund": null
+      }
+    },
+    {
+      "id": "bet-07",
+      "title": "Cumulative short all-ins reopen",
+      "street": "flop",
+      "button": 3,
+      "minBet": 20,
+      "stacks": [
+        500,
+        140,
+        200,
+        500
+      ],
+      "earlier": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "line": [
+        [
+          "A",
+          "bet",
+          100
+        ],
+        [
+          "B",
+          "all-in"
+        ],
+        [
+          "C",
+          "all-in"
+        ],
+        [
+          "D",
+          "call"
+        ],
+        [
+          "A",
+          "raise",
+          300
+        ],
+        [
+          "D",
+          "call"
+        ]
+      ],
+      "expected": {
+        "paid": [
+          300,
+          140,
+          200,
+          300
+        ],
+        "behind": [
+          200,
+          0,
+          0,
+          200
+        ],
+        "folded": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "pot": 1020,
+        "terminal": "street complete",
+        "refund": null
+      }
+    },
+    {
+      "id": "bet-08",
+      "title": "Earlier caller faces a full increase",
+      "street": "flop",
+      "button": 3,
+      "minBet": 20,
+      "stacks": [
+        300,
+        300,
+        300,
+        300
+      ],
+      "earlier": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "line": [
+        [
+          "A",
+          "bet",
+          40
+        ],
+        [
+          "B",
+          "call"
+        ],
+        [
+          "C",
+          "raise",
+          100
+        ],
+        [
+          "D",
+          "fold"
+        ],
+        [
+          "A",
+          "call"
+        ],
+        [
+          "B",
+          "call"
+        ]
+      ],
+      "expected": {
+        "paid": [
+          100,
+          100,
+          100,
+          0
+        ],
+        "behind": [
+          200,
+          200,
+          200,
+          300
+        ],
+        "folded": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "pot": 380,
+        "terminal": "street complete",
+        "refund": null
+      }
+    },
+    {
+      "id": "bet-09",
+      "title": "Heads-up preflop short all-in increase",
+      "street": "preflop",
+      "button": 0,
+      "minBet": 20,
+      "stacks": [
+        35,
+        200
+      ],
+      "earlier": [
+        0,
+        0
+      ],
+      "line": [
+        [
+          "A",
+          "all-in"
+        ],
+        [
+          "B",
+          "call"
+        ]
+      ],
+      "expected": {
+        "paid": [
+          35,
+          35
+        ],
+        "behind": [
+          0,
+          165
+        ],
+        "folded": [
+          false,
+          false
+        ],
+        "pot": 70,
+        "terminal": "all-in runout",
+        "refund": null
+      }
+    },
+    {
+      "id": "bet-10",
+      "title": "All-in opening wager at or above minimum",
+      "street": "flop",
+      "button": 1,
+      "minBet": 20,
+      "stacks": [
+        80,
+        80
+      ],
+      "earlier": [
+        20,
+        20
+      ],
+      "line": [
+        [
+          "A",
+          "all-in"
+        ],
+        [
+          "B",
+          "call"
+        ]
+      ],
+      "expected": {
+        "paid": [
+          80,
+          80
+        ],
+        "behind": [
+          0,
+          0
+        ],
+        "folded": [
+          false,
+          false
+        ],
+        "pot": 200,
+        "terminal": "all-in runout",
+        "refund": null
+      }
+    }
+  ],
+  "settlement": [
+    {
+      "id": "pot-01",
+      "title": "Two equal contributions; one winner",
+      "paid": [
+        100,
+        100
+      ],
+      "folded": [
+        false,
+        false
+      ],
+      "button": 0,
+      "board": [
+        "Ah",
+        "8s",
+        "3d",
+        "2h",
+        "Jc"
+      ],
+      "holdings": [
+        [
+          "As",
+          "Qd"
+        ],
+        [
+          "Kh",
+          "Kc"
+        ]
+      ],
+      "expected": {
+        "awards": [
+          200,
+          0
+        ],
+        "refunds": [
+          0,
+          0
+        ],
+        "amounts": [
+          200
+        ]
+      }
+    },
+    {
+      "id": "pot-02",
+      "title": "Short stack wins the main pot; another wins the side",
+      "paid": [
+        60,
+        100,
+        100
+      ],
+      "folded": [
+        false,
+        false,
+        false
+      ],
+      "button": 0,
+      "board": [
+        "As",
+        "8d",
+        "7c",
+        "7h",
+        "2s"
+      ],
+      "holdings": [
+        [
+          "7d",
+          "6d"
+        ],
+        [
+          "Ah",
+          "Qh"
+        ],
+        [
+          "Ac",
+          "Jc"
+        ]
+      ],
+      "expected": {
+        "awards": [
+          180,
+          80,
+          0
+        ],
+        "refunds": [
+          0,
+          0,
+          0
+        ],
+        "amounts": [
+          180,
+          80
+        ]
+      }
+    },
+    {
+      "id": "pot-03",
+      "title": "Uncalled excess returned before awards",
+      "paid": [
+        100,
+        200,
+        300
+      ],
+      "folded": [
+        false,
+        false,
+        false
+      ],
+      "button": 0,
+      "board": [
+        "As",
+        "8d",
+        "7c",
+        "7h",
+        "2s"
+      ],
+      "holdings": [
+        [
+          "7d",
+          "6d"
+        ],
+        [
+          "Ah",
+          "Qh"
+        ],
+        [
+          "Ac",
+          "Jc"
+        ]
+      ],
+      "expected": {
+        "awards": [
+          300,
+          200,
+          0
+        ],
+        "refunds": [
+          0,
+          0,
+          100
+        ],
+        "amounts": [
+          300,
+          200
+        ]
+      }
+    },
+    {
+      "id": "pot-04",
+      "title": "Folded contribution stays; folded hand cannot win",
+      "paid": [
+        100,
+        100,
+        100
+      ],
+      "folded": [
+        false,
+        false,
+        true
+      ],
+      "button": 0,
+      "board": [
+        "As",
+        "8d",
+        "7c",
+        "7h",
+        "2s"
+      ],
+      "holdings": [
+        [
+          "Ah",
+          "Qh"
+        ],
+        [
+          "Ac",
+          "Jc"
+        ],
+        [
+          "7d",
+          "6d"
+        ]
+      ],
+      "expected": {
+        "awards": [
+          300,
+          0,
+          0
+        ],
+        "refunds": [
+          0,
+          0,
+          0
+        ],
+        "amounts": [
+          300
+        ]
+      }
+    },
+    {
+      "id": "pot-05",
+      "title": "Odd chip on a shared-board tie",
+      "paid": [
+        51,
+        51,
+        51
+      ],
+      "folded": [
+        false,
+        false,
+        true
+      ],
+      "button": 0,
+      "board": [
+        "As",
+        "Ks",
+        "Qs",
+        "Js",
+        "Ts"
+      ],
+      "holdings": [
+        [
+          "2h",
+          "3d"
+        ],
+        [
+          "Ah",
+          "Ad"
+        ],
+        [
+          "4h",
+          "5d"
+        ]
+      ],
+      "expected": {
+        "awards": [
+          76,
+          77,
+          0
+        ],
+        "refunds": [
+          0,
+          0,
+          0
+        ],
+        "amounts": [
+          153
+        ]
+      }
+    },
+    {
+      "id": "pot-06",
+      "title": "Separate main and side pot split",
+      "paid": [
+        31,
+        51,
+        51
+      ],
+      "folded": [
+        false,
+        false,
+        false
+      ],
+      "button": 0,
+      "board": [
+        "As",
+        "Ks",
+        "Qs",
+        "Js",
+        "Ts"
+      ],
+      "holdings": [
+        [
+          "2h",
+          "3d"
+        ],
+        [
+          "Ah",
+          "Ad"
+        ],
+        [
+          "4h",
+          "5d"
+        ]
+      ],
+      "expected": {
+        "awards": [
+          31,
+          51,
+          51
+        ],
+        "refunds": [
+          0,
+          0,
+          0
+        ],
+        "amounts": [
+          93,
+          40
+        ]
+      }
+    },
+    {
+      "id": "pot-07",
+      "title": "Folded-only threshold combines with same eligible pot",
+      "paid": [
+        50,
+        100,
+        100
+      ],
+      "folded": [
+        true,
+        false,
+        false
+      ],
+      "button": 0,
+      "board": [
+        "As",
+        "Ks",
+        "Qs",
+        "Js",
+        "Ts"
+      ],
+      "holdings": [
+        [
+          "2h",
+          "3d"
+        ],
+        [
+          "Ah",
+          "Ad"
+        ],
+        [
+          "4h",
+          "5d"
+        ]
+      ],
+      "expected": {
+        "awards": [
+          0,
+          125,
+          125
+        ],
+        "refunds": [
+          0,
+          0,
+          0
+        ],
+        "amounts": [
+          250
+        ]
+      }
+    },
+    {
+      "id": "pot-08",
+      "title": "Three distinct levels; different winners",
+      "paid": [
+        30,
+        60,
+        100,
+        100
+      ],
+      "folded": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "button": 0,
+      "board": [
+        "As",
+        "8d",
+        "7c",
+        "7h",
+        "2s"
+      ],
+      "holdings": [
+        [
+          "7d",
+          "6d"
+        ],
+        [
+          "Ah",
+          "Qh"
+        ],
+        [
+          "Ac",
+          "Jc"
+        ],
+        [
+          "Kd",
+          "Kc"
+        ]
+      ],
+      "expected": {
+        "awards": [
+          120,
+          90,
+          80,
+          0
+        ],
+        "refunds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "amounts": [
+          120,
+          90,
+          80
+        ]
+      }
+    },
+    {
+      "id": "pot-09",
+      "title": "Sole eligible hand wins matched pot; excess returned",
+      "paid": [
+        60,
+        100,
+        60
+      ],
+      "folded": [
+        true,
+        false,
+        true
+      ],
+      "button": 0,
+      "board": [
+        "As",
+        "8d",
+        "7c",
+        "7h",
+        "2s"
+      ],
+      "holdings": [
+        [
+          "7d",
+          "6d"
+        ],
+        [
+          "Ah",
+          "Qh"
+        ],
+        [
+          "Ac",
+          "Jc"
+        ]
+      ],
+      "expected": {
+        "awards": [
+          0,
+          180,
+          0
+        ],
+        "refunds": [
+          0,
+          40,
+          0
+        ],
+        "amounts": [
+          180
+        ]
+      }
+    },
+    {
+      "id": "pot-10",
+      "title": "Three-way tie with two odd counters",
+      "paid": [
+        51,
+        51,
+        51,
+        2
+      ],
+      "folded": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "button": 1,
+      "board": [
+        "As",
+        "Ks",
+        "Qs",
+        "Js",
+        "Ts"
+      ],
+      "holdings": [
+        [
+          "2h",
+          "3d"
+        ],
+        [
+          "Ah",
+          "Ad"
+        ],
+        [
+          "4h",
+          "5d"
+        ],
+        [
+          "6h",
+          "7d"
+        ]
+      ],
+      "expected": {
+        "awards": [
+          52,
+          51,
+          52,
+          0
+        ],
+        "refunds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "amounts": [
+          155
+        ]
+      }
+    }
+  ]
+}

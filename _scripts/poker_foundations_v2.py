@@ -223,8 +223,10 @@ def render(catalog, content, card_renderer, progress_renderer=None):
     if lesson['moduleId'] == 'M02':
         parts.append('<p class="small-copy">Tournament rule reference: ' + link('https://www.pokertda.com/view-poker-tda-rules/', 'Poker TDA 2026 rules v1.1 (September 21, 2026)') + '. See rules 23, 36, 45, 49 and 60; venue procedures can differ. Examples are bounded teaching models, not live rulings.</p>')
     if lesson['id'] in {'L08','L09'}:
+        parts.append('<p>Try legal stack-limited actions in the ' + link(HOME + '#pf-betting-simulator', 'betting simulator (P05)') + '.</p>')
         parts.append('<p>Rehearse ordinary betting actions with counters in the ' + link(HOME + '#betting-rehearsal', 'original betting rehearsal') + '.</p>')
     if lesson['id'] == 'L10':
+        parts.append('<p>Practice exact awards and refunds in the ' + link(HOME + '#pf-side-pot-simulator', 'side-pot simulator (P10)') + '.</p>')
         parts.append('<p>Explain the eligibility and winning hand for each separate pot before comparing the answer. Continue practicing in the ' + link('/poker/side-pot-lab/', 'side-pot workshop') + '.</p>')
     if lesson['moduleId'] == 'M03':
         parts.append('<p class="small-copy">These exercises check hand descriptions, context and explicit arithmetic. They do not determine a universally correct fold, call or raise. No solver strategy or opponent frequency is inferred.</p>')
