@@ -8,6 +8,7 @@ import poker_foundations_position_trainer as position_trainer
 import poker_foundations_betting_tools as betting_tools
 import poker_foundations_guided_replays as guided_replays
 import poker_foundations_context_tools as context_tools
+import poker_foundations_equity_tools as equity_tools
 import poker_hand_lab
 import poker_round_practice
 
@@ -18,7 +19,7 @@ LESSONS = poker_course.LESSONS
 
 
 def stylesheet(page, root):
-    progress_head = poker_foundations_progress.head(page, root) + hand_trainers.head(page, root) + position_trainer.head(page, root) + betting_tools.head(page, root) + guided_replays.head(page, root) + context_tools.head(page, root)
+    progress_head = poker_foundations_progress.head(page, root) + hand_trainers.head(page, root) + position_trainer.head(page, root) + betting_tools.head(page, root) + guided_replays.head(page, root) + context_tools.head(page, root) + equity_tools.head(page, root)
     if page['path'] not in {'/poker/' + slug + '/' for slug, _ in LESSONS}:
         return progress_head
     version = sha256((root / CSS).read_bytes()).hexdigest()[:12]
@@ -45,11 +46,13 @@ def decorate(page, body, root):
              '<li><a href="#pf-tournament-simulator">Simulated tournament (P12)</a><p>Follow three connected hands, rising blinds and eliminations with fictional counters.</p></li>'
              '<li><a href="#pf-starting-hand-explorer">Starting-hand explorer (P06)</a><p>Compare twelve card shapes, positions, prior actions and effective stacks without using a universal chart.</p></li>'
              '<li><a href="#pf-board-texture-trainer">Board texture and draw trainer (P07)</a><p>Read sixteen flop, turn and river examples, exact target cards and physically possible holdings.</p></li>'
+             '<li><a href="#pf-pot-odds-trainer">Pot odds trainer (P08)</a><p>Calculate exact call-price thresholds and conditional chip EV, with eight worked examples.</p></li>'
+             '<li><a href="#pf-equity-visualizer">Equity visualizer (P09)</a><p>Compare exact win, tie, loss and pot-share equity in ten known-hand scenarios.</p></li>'
              '<li><a href="#first-hand-practice">A guided hand from deal to result</a><p>Use this when the sequence of a hand is hard to follow. Explain one scripted scene, compare the feedback, then pause or continue.</p></li>'
              '<li><a href="#betting-rehearsal">A betting round with counters</a><p>Use this when you lose track of whose turn it is or how many extra chips to add. Take the seats’ turns in one round, then return to the relevant lesson.</p></li></ul>'
              '<p><a href="#beginner-practice">Return to the six-lesson map</a> or <a href="/poker/beginner-checkpoint/#course-hand">attempt the complete-hand finish after the lessons</a>.</p></section>')
     dashboard = poker_foundations_progress.dashboard(poker_foundations_progress.configuration(root))
-    addition = dashboard + lessons + tools + hand_trainers.render(root, poker_course.cards) + position_trainer.render(root) + betting_tools.render(root, poker_course.cards) + guided_replays.render(root, poker_course.cards) + context_tools.render(root, poker_course.cards) + poker_hand_lab.render(root) + poker_course.guided_hand(root) + poker_round_practice.render(root)
+    addition = dashboard + lessons + tools + hand_trainers.render(root, poker_course.cards) + position_trainer.render(root) + betting_tools.render(root, poker_course.cards) + guided_replays.render(root, poker_course.cards) + context_tools.render(root, poker_course.cards) + equity_tools.render(root, poker_course.cards) + poker_hand_lab.render(root) + poker_course.guided_hand(root) + poker_round_practice.render(root)
     return body.replace(anchor, addition + anchor, 1)
 
 

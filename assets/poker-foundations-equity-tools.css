@@ -1,0 +1,14 @@
+/* T16B scoped controls and native probability bars with textual equivalents. */
+.pfme .pfme-case { margin-block:.75rem; }
+.pfme .pfme-case > summary { min-height:44px; padding-block:.55rem; }
+.pfme fieldset { min-inline-size:0; border:1px solid currentColor; padding:.75rem; margin-block:.8rem; }
+.pfme fieldset[hidden] { display:none !important; }
+.pfme fieldset label { display:block; margin-block:.65rem; }
+.pfme :is(button,input,select) { font:inherit; min-height:44px; max-inline-size:100%; }
+.pfme :is(input,select) { display:block; inline-size:100%; }
+.pfme .pfme-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:.75rem; }
+.pfme :is(button,input,select,summary):focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.pfme [data-pfme-result], .pfme [data-pfme-status] { overflow-wrap:anywhere; }
+.pfme .pfme-measure { margin-block:.7rem; }
+.pfme .pfme-measure meter { display:block; inline-size:100%; max-inline-size:28rem; block-size:1.3rem; }
+.pfme .pfme-measure strong { display:block; }

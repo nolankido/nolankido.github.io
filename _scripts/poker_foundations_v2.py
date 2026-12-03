@@ -246,6 +246,10 @@ def render(catalog, content, card_renderer, progress_renderer=None):
         parts.append('<p>Review ' + link('/poker/flush-and-redraw/', 'flush and redraw examples') + ' for situations in which completing a draw does not settle the result.</p>')
     if lesson['id'] == 'L20':
         parts.append('<p><strong>Module checkpoint:</strong> Explain a river hand that improved but lost, then identify a possible betting purpose and the evidence you would need. Revisit L17 or L19 if your explanation confuses improvement with winning.</p>')
+    if lesson['id'] in {'L22','L24'}:
+        parts.append('<p>Compare exact known-hand outcome counts and expected pot share in the ' + link(HOME + '#pf-equity-visualizer', 'equity visualizer (P09)') + '.</p>')
+    if lesson['id'] in {'L23','L24'}:
+        parts.append('<p>Calculate an exact call-price threshold and optional conditional chip EV in the ' + link(HOME + '#pf-pot-odds-trainer', 'pot odds trainer (P08)') + '.</p>')
     if lesson['moduleId'] == 'M05':
         parts.append('<p class="small-copy">Exact fractions determine numeric answer choices; displayed percentages are rounded to two decimal places. A target hit is not equity. The simple call EV model measures expected chips relative to folding, not tournament payouts or a universal betting decision.</p>')
     if lesson['id'] == 'L23':

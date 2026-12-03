@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "odds": [
+    {
+      "id": "odds-01",
+      "pot": 120,
+      "call": 40,
+      "equity": "25.00",
+      "expected": {
+        "threshold": "1/4",
+        "relation": "equal",
+        "ev": "0"
+      }
+    },
+    {
+      "id": "odds-02",
+      "pot": 90,
+      "call": 30,
+      "equity": "20",
+      "expected": {
+        "threshold": "1/4",
+        "relation": "below",
+        "ev": "-6"
+      }
+    },
+    {
+      "id": "odds-03",
+      "pot": 120,
+      "call": 40,
+      "equity": "37.5",
+      "expected": {
+        "threshold": "1/4",
+        "relation": "above",
+        "ev": "20"
+      }
+    },
+    {
+      "id": "odds-04",
+      "pot": 100,
+      "call": 100,
+      "equity": "50",
+      "expected": {
+        "threshold": "1/2",
+        "relation": "equal",
+        "ev": "0"
+      }
+    },
+    {
+      "id": "odds-05",
+      "pot": 7,
+      "call": 3,
+      "equity": "33.33",
+      "expected": {
+        "threshold": "3/10",
+        "relation": "above",
+        "ev": "333/1000"
+      }
+    },
+    {
+      "id": "odds-06",
+      "pot": 100,
+      "call": 0,
+      "equity": "",
+      "expected": {
+        "threshold": "0",
+        "relation": "free",
+        "ev": null
+      }
+    },
+    {
+      "id": "odds-07",
+      "pot": 2,
+      "call": 1,
+      "equity": "33.33",
+      "expected": {
+        "threshold": "1/3",
+        "relation": "below",
+        "ev": "-1/10000"
+      }
+    },
+    {
+      "id": "odds-08",
+      "pot": 999999999,
+      "call": 999999999,
+      "equity": "100",
+      "expected": {
+        "threshold": "1/2",
+        "relation": "above",
+        "ev": "999999999"
+      }
+    }
+  ],
+  "equity": [
+    {
+      "id": "equity-01",
+      "hero": [
+        "Ah",
+        "Kh"
+      ],
+      "opponent": [
+        "9c",
+        "9d"
+      ],
+      "board": [
+        "9h",
+        "4h",
+        "2s"
+      ],
+      "title": "Flush draw against a set",
+      "expected": {
+        "win": 253,
+        "tie": 0,
+        "lose": 737
+      }
+    },
+    {
+      "id": "equity-02",
+      "hero": [
+        "As",
+        "Ks"
+      ],
+      "opponent": [
+        "Qh",
+        "Qd"
+      ],
+      "board": [
+        "Jc",
+        "7s",
+        "2h"
+      ],
+      "title": "Two overcards against a pair",
+      "expected": {
+        "win": 287,
+        "tie": 0,
+        "lose": 703
+      }
+    },
+    {
+      "id": "equity-03",
+      "hero": [
+        "8h",
+        "7h"
+      ],
+      "opponent": [
+        "Ac",
+        "Ad"
+      ],
+      "board": [
+        "6h",
+        "5c",
+        "Kh",
+        "2d"
+      ],
+      "title": "Overlapping targets against aces",
+      "expected": {
+        "win": 15,
+        "tie": 0,
+        "lose": 29
+      }
+    },
+    {
+      "id": "equity-04",
+      "hero": [
+        "As",
+        "Qd"
+      ],
+      "opponent": [
+        "Ah",
+        "Jd"
+      ],
+      "board": [
+        "Kc",
+        "Ks",
+        "2h",
+        "2c"
+      ],
+      "title": "Kicker improvement and shared-board ties",
+      "expected": {
+        "win": 5,
+        "tie": 36,
+        "lose": 3
+      }
+    },
+    {
+      "id": "equity-05",
+      "hero": [
+        "As",
+        "Kd"
+      ],
+      "opponent": [
+        "Ah",
+        "Kc"
+      ],
+      "board": [
+        "2c",
+        "3d",
+        "4h",
+        "9s"
+      ],
+      "title": "Identical ranks, different suits",
+      "expected": {
+        "win": 0,
+        "tie": 44,
+        "lose": 0
+      }
+    },
+    {
+      "id": "equity-06",
+      "hero": [
+        "As",
+        "Ad"
+      ],
+      "opponent": [
+        "Kh",
+        "Kd"
+      ],
+      "board": [
+        "Ac",
+        "Ah",
+        "2s",
+        "7c"
+      ],
+      "title": "Locked turn result",
+      "expected": {
+        "win": 44,
+        "tie": 0,
+        "lose": 0
+      }
+    },
+    {
+      "id": "equity-07",
+      "hero": [
+        "2h",
+        "3d"
+      ],
+      "opponent": [
+        "Ah",
+        "Ad"
+      ],
+      "board": [
+        "Ks",
+        "Qs",
+        "Js",
+        "Ts"
+      ],
+      "title": "River cards can force a shared-board tie",
+      "expected": {
+        "win": 0,
+        "tie": 10,
+        "lose": 34
+      }
+    },
+    {
+      "id": "equity-08",
+      "hero": [
+        "2h",
+        "3d"
+      ],
+      "opponent": [
+        "Ah",
+        "Ad"
+      ],
+      "board": [
+        "As",
+        "Ks",
+        "Qs",
+        "Js",
+        "Ts"
+      ],
+      "title": "Shared royal flush",
+      "expected": {
+        "win": 0,
+        "tie": 1,
+        "lose": 0
+      }
+    },
+    {
+      "id": "equity-09",
+      "hero": [
+        "As",
+        "Qd"
+      ],
+      "opponent": [
+        "Kh",
+        "Kc"
+      ],
+      "board": [
+        "Ah",
+        "8s",
+        "3d",
+        "2h",
+        "Jc"
+      ],
+      "title": "River showdown, no cards to come",
+      "expected": {
+        "win": 1,
+        "tie": 0,
+        "lose": 0
+      }
+    },
+    {
+      "id": "equity-10",
+      "hero": [
+        "7h",
+        "6h"
+      ],
+      "opponent": [
+        "As",
+        "Ad"
+      ],
+      "board": [
+        "Ac",
+        "Ah",
+        "2c",
+        "7c",
+        "Jd"
+      ],
+      "title": "River loss",
+      "expected": {
+        "win": 0,
+        "tie": 0,
+        "lose": 1
+      }
+    }
+  ]
+}
