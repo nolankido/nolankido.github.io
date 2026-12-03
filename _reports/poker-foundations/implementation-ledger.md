@@ -18,9 +18,10 @@ Updated 2026-12-02 (Pacific date). Master specification: Poker_Foundations_Maste
 | T05 | Shared rules and native components implemented; 10 focused Python methods and 10 isolated browser fixture cases passed. Complete site release validation pending. |
 | T06 | Module 1 source and typed question checks implemented; five draft lessons, 38 questions, 16 scoped Python tests passed. Full generated-site and updated integration suites pending. |
 | T07 | Module 2 authored in branch; 10 draft lessons total, 72 draft questions, 22 scoped Python methods passed. Updated integration and complete-site release validation pending. |
-| T08 | Ready for isolated Module 3 authoring after reviewing outstanding release requirements. |
-| T09–T25 | Not started |
-| Deployment | None for T01–T07; production unchanged. |
+| T08 | Module 3 authored in branch; 15 draft lessons total, 102 draft questions, six new scoped Python methods passed. Full integration and complete-site release validation pending. |
+| T09 | Ready for isolated Module 4 authoring after reviewing outstanding release requirements. |
+| T10–T25 | Not started |
+| Deployment | None for T01–T08; production unchanged. |
 
 The main HEAD commit is the November 26 SEO/GEO and book discovery release (Turns 108–141), which itself states that complete local build/browser and audit regeneration remained outstanding. Open PRs #483 (seo-geo-turn143-book-author-paths) and #484 (author-book-discovery-2026-11-29-turn1) were observed; a bounded compare of both pinned heads against main is recorded in the T01B closeout below. Do not modify, merge, rebase or deploy those branches as part of this course work. Compare their actual diffs and current HEAD before editing shared build or metadata files.
 
@@ -235,3 +236,8 @@ Five authored draft expanded lessons (L01-L05), 25 estimated core minutes, 38 dr
 ## T07 Module 2 table mechanics (2026-12-02)
 
 See [turn-07-module2.md](turn-07-module2.md). L06-L10 authored: 35 estimated core minutes, 34 new draft questions (15 core, 19 optional), 60 allocated slots unchanged. Combined 10 lessons, 60 core minutes, 72 draft questions. 14 typed table-mechanics kinds, including player-relative short all-in reopening under Poker TDA 2026 v1.1 rules 45 and 49. Verified official rules page on Dec 2. 22/22 scoped Python methods passed, including 536 action-order and 420 reopening cases, independent pot ledger and rank oracle, and rejection of 20 invalid scenarios. All previously authored questions and versions unchanged; tested bank and rules/components/test blobs verified. Extended catalogue, landing, native navigation and progress expectations; updated integration tests not executed here. Full deterministic build, actual browser navigation, historical tests, teaching review, search and exact public bytes outstanding; production unchanged. Next T08: first strategic decisions with explicit assumptions, no universal advice.
+
+
+## T08 Module 3 first strategic decisions (2026-12-02)
+
+See [turn-08-module3.md](turn-08-module3.md). L11-L15 authored: 35 estimated core minutes, 30 new draft questions (15 core, 15 optional), 45 allocated slots unchanged. Combined 15 lessons, 95 estimated core minutes, 102 unique draft IDs. Ten typed preflop-context kinds, with mechanics and reasoning claims distinguished. Six new scoped Python methods passed: 30 authored answers, 1,326 card pairs, 1,484 relative-order comparisons, 781 action-prefix patterns, 1,000 stack/call-price checks, invalid input/escaping. Scoped local fixture used copied shared primitives rather than complete checkout. All prior 72 question records and lesson versions preserved; tested new bank payload, module and test blobs verified. Extended source dispatcher, renderer, route metadata, navigation and progress expectations, including ten-to-fifteen persistence; updated integration tests not executed here. Full deterministic build, actual browser navigation, historical tests, teaching review, search and exact public bytes outstanding; production unchanged. Next T09: Module 4, postflop hand reading and purpose under explicit assumptions.

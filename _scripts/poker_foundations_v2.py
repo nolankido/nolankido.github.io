@@ -7,6 +7,7 @@ import poker_foundations_rules as rules
 import poker_foundations_components as components
 import poker_foundations_basics as basics
 import poker_foundations_table as table
+import poker_foundations_preflop as preflop
 
 CATALOG = '_source/poker/foundations-curriculum.json'
 PILOTS = '_source/poker/foundations-pilots.json'
@@ -19,7 +20,8 @@ MODULE_TOTALS = [(25, 70), (35, 60), (35, 45), (40, 45), (45, 50), (45, 30)]
 MARKER = '<section class="course-first-pass"'
 # Timed core, followed by additional native self-checks. Estimates are not measured durations.
 CORE_QUESTIONS = {'L01': 2, 'L02': 2, 'L03': 3, 'L04': 2, 'L05': 5,
-                  'L06': 2, 'L07': 2, 'L08': 3, 'L09': 4, 'L10': 4}
+                  'L06': 2, 'L07': 2, 'L08': 3, 'L09': 4, 'L10': 4,
+                  'L11': 3, 'L12': 3, 'L13': 3, 'L14': 3, 'L15': 3}
 
 
 def require(condition, message):
@@ -105,7 +107,10 @@ def validate(catalog, bank, public):
         for q in content['questions']:
             exact(q, 'id version primaryLessonId skillIds type difficulty reviewStatus claimType scenario prompt options expected explanation assumptions sourceOrDerivation')
             require(plain(q['id']) and integer(q['version']) and q['primaryLessonId'] == ident and strings(q['skillIds']) and set(q['skillIds']) <= set(lesson['skillIds']), ident + ' question identity')
-            require(q['type'] == 'single-choice' and q['difficulty'] in {'intro', 'standard', 'challenge'} and q['reviewStatus'] == 'draft' and q['claimType'] == 'rules', q['id'] + ' unsupported question contract')
+            scenario = q['scenario']
+            require(isinstance(scenario, dict), 'invalid scenario')
+            expected_claim = preflop.claim_type(scenario) if scenario.get('kind') in preflop.KINDS else 'rules'
+            require(q['type'] == 'single-choice' and q['difficulty'] in {'intro', 'standard', 'challenge'} and q['reviewStatus'] == 'draft' and q['claimType'] == expected_claim, q['id'] + ' unsupported question contract')
             require(plain(q['prompt']) and plain(q['explanation']) and strings(q['assumptions']) and q['sourceOrDerivation'] in public, q['id'] + ' missing explanation, assumptions or reference')
             expected, options = rules.question_contract(q['scenario'])
             require(isinstance(q['options'], list) and len(q['options']) == len(options), 'invalid options')
@@ -116,6 +121,8 @@ def validate(catalog, bank, public):
                     require(option['id'] in options and option['text'] == basics.option_label(q['scenario'], option['id']), 'option label does not match the scenario')
                 elif q['scenario']['kind'] in table.KINDS:
                     require(option['id'] in options and option['text'] == table.option_label(q['scenario'], option['id']), 'option label does not match the scenario')
+                elif q['scenario']['kind'] in preflop.KINDS:
+                    require(option['id'] in options and option['text'] == preflop.option_label(q['scenario'], option['id']), 'option label does not match the scenario')
             require({o['id'] for o in q['options']} == options and q['expected'] == expected, 'incorrect expected answer or choice IDs')
             questions.append(q['id'])
         require(questions == lesson['practiceIds'], ident + ' missing, duplicate or reordered question content')
@@ -191,6 +198,10 @@ def render(catalog, content, card_renderer, progress_renderer=None):
         parts.append('<p>Rehearse ordinary betting actions with counters in the ' + link(HOME + '#betting-rehearsal', 'original betting rehearsal') + '.</p>')
     if lesson['id'] == 'L10':
         parts.append('<p>Explain the eligibility and winning hand for each separate pot before comparing the answer. Continue practicing in the ' + link('/poker/side-pot-lab/', 'side-pot workshop') + '.</p>')
+    if lesson['moduleId'] == 'M03':
+        parts.append('<p class="small-copy">These exercises check hand descriptions, context and explicit arithmetic. They do not determine a universally correct fold, call or raise. No solver strategy or opponent frequency is inferred.</p>')
+    if lesson['id'] == 'L15':
+        parts.append('<p>For additional preflop study, compare the assumptions in the ' + link('/poker/reading-preflop-charts/', 'preflop chart guide') + ' before choosing a study task. Do not treat a chart as a universal answer.</p>')
     index = catalog['lessons'].index(lesson)
     previous = catalog['lessons'][index-1] if index else None
     following = catalog['lessons'][index+1] if index+1 < len(catalog['lessons']) else None

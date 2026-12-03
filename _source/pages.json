@@ -943,7 +943,7 @@
     "date": "2026-10-08",
     "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Added five draft Understanding the Poker Table lessons, including tournament raise reopening, side-pot eligibility and separate showdown outcomes."
+    "revision": "Added five draft Your First Strategic Decisions lessons, including starting-hand features, position, prior action, effective stacks and a preflop context checklist."
   },
   {
     "id": "poker-cash-game-study",
@@ -1466,7 +1466,7 @@
     "date": "2026-10-14",
     "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Added draft expanded-course lessons L06, L07 and L09 on the button and blinds, positions and action order, full raises and short all-ins; original short lesson and reference retained."
+    "revision": "Added expanded draft lessons on starting-hand features, relative position and effective stacks, alongside the existing table mechanics and original reference."
   },
   {
     "id": "poker-first-flop-decisions",
@@ -1506,9 +1506,9 @@
     "source": "poker/ranges-for-beginners.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-10-15",
+    "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Added a short course lesson with a worked example, a changed situation to explain and a direct next lesson; the full reference remains below."
+    "revision": "Added expanded draft lesson L13 on classifying previous voluntary actions and separating observed facts from opponent assumptions."
   },
   {
     "id": "poker-betting-with-a-purpose",
@@ -1520,9 +1520,9 @@
     "source": "poker/betting-with-a-purpose.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-10-15",
+    "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Added a short course lesson with a worked example, a changed situation to explain and a direct next lesson; the full reference remains below."
+    "revision": "Added expanded draft lesson L15 on the six-item preflop context checklist and incremental call cost; original short lesson and reference retained."
   },
   {
     "id": "poker-beginner-checkpoint",

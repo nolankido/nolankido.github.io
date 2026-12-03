@@ -48,7 +48,7 @@ with sync_playwright() as p:
             expect(page.locator('[data-pf-resume]')).to_have_attribute('href','/poker/first-decisions/#pf-l01')
             if enabled:
                 complete=page.locator('[data-pf-action="complete"]');expect(complete).to_be_visible();assert complete.bounding_box()['height']>=44
-                complete.focus();page.keyboard.press('Enter');expect(page.locator('[data-pf-summary]')).to_contain_text('1 of 10')
+                complete.focus();page.keyboard.press('Enter');expect(page.locator('[data-pf-summary]')).to_contain_text('1 of 15')
                 expect(page.locator('[data-pf-resume]')).to_contain_text('Start L02')
                 assert page.evaluate('localStorage.getItem('+json.dumps(key)+')') is None
                 expect(page.locator('[data-pf-remember]').first).not_to_be_checked()
@@ -62,13 +62,13 @@ with sync_playwright() as p:
     page.locator('[data-pf-remember]').check();page.locator('[data-pf-action="complete"]').click()
     page.evaluate('(record)=>localStorage.setItem(record.key,record.raw)',{'key':old,'raw':json.dumps(old_record)})
     page.set_content(document(dashboard))
-    expect(page.locator('[data-pf-summary]')).to_contain_text('1 of 10')
+    expect(page.locator('[data-pf-summary]')).to_contain_text('1 of 15')
     page.locator('[data-pf-action="legacy"]').click();expect(page.locator('[data-pf-legacy]')).to_contain_text('Practiced');expect(page.locator('[data-pf-legacy-next]')).to_have_attribute('href','/poker/first-decisions/#course-first-pass-title')
-    page.locator('[data-pf-action="ask-reset"]').click();page.locator('[data-pf-action="cancel-reset"]').click();expect(page.locator('[data-pf-summary]')).to_contain_text('1 of 10')
-    page.locator('[data-pf-action="ask-reset"]').click();page.locator('[data-pf-action="reset"]').click();expect(page.locator('[data-pf-summary]')).to_contain_text('0 of 10');assert page.evaluate('localStorage.getItem('+json.dumps(old)+')') is not None
+    page.locator('[data-pf-action="ask-reset"]').click();page.locator('[data-pf-action="cancel-reset"]').click();expect(page.locator('[data-pf-summary]')).to_contain_text('1 of 15')
+    page.locator('[data-pf-action="ask-reset"]').click();page.locator('[data-pf-action="reset"]').click();expect(page.locator('[data-pf-summary]')).to_contain_text('0 of 15');assert page.evaluate('localStorage.getItem('+json.dumps(old)+')') is not None
     assert page.evaluate('localStorage.getItem('+json.dumps(key)+')') is None
     context.close()
     # Opaque about:blank has unavailable native storage in this environment.
-    context=b.new_context(viewport={'width':390,'height':900});page=context.new_page();page.set_content(document(dashboard+panel,fake=False));expect(page.locator('[data-pf-remember]').first).to_be_disabled();page.locator('[data-pf-action="complete"]').click();expect(page.locator('[data-pf-summary]')).to_contain_text('1 of 10');context.close()
+    context=b.new_context(viewport={'width':390,'height':900});page=context.new_page();page.set_content(document(dashboard+panel,fake=False));expect(page.locator('[data-pf-remember]').first).to_be_disabled();page.locator('[data-pf-action="complete"]').click();expect(page.locator('[data-pf-summary]')).to_contain_text('1 of 15');context.close()
     b.close()
 print(f'{cases}/8 isolated responsive/JS-mode checks; 2/2 additional UI flows passed (mock-storage reconstruction, unavailable storage).')

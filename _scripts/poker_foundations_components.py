@@ -3,6 +3,7 @@ from html import escape
 import poker_foundations_rules as rules
 import poker_foundations_basics as basics
 import poker_foundations_table as table
+import poker_foundations_preflop as preflop
 
 
 def amount(value):
@@ -39,6 +40,8 @@ def table_summary(seats, pot):
 def scenario_view(scenario, card_renderer):
     """Validate before rendering. No secret cards or hidden answer state."""
     rules.question_contract(scenario)
+    if scenario['kind'] in preflop.KINDS:
+        return preflop.scenario_view(scenario, card_renderer, card_group)
     if scenario['kind'] in table.KINDS:
         return table.scenario_view(scenario, card_renderer, card_group)
     if scenario['kind'] in basics.KINDS:
