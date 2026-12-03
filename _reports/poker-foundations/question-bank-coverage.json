@@ -1,0 +1,517 @@
+{
+  "version": 1,
+  "course": "poker-foundations",
+  "summary": {
+    "allocated": 300,
+    "authored": 231,
+    "remaining": 69,
+    "difficulty": {
+      "intro": 82,
+      "standard": 117,
+      "challenge": 32
+    },
+    "draft": 231,
+    "retiredRecords": 0,
+    "nonDraftRecords": 0
+  },
+  "modules": [
+    {
+      "id": "M01",
+      "title": "Learning the Game",
+      "allocated": 70,
+      "authored": 70,
+      "difficulty": {
+        "intro": 27,
+        "standard": 36,
+        "challenge": 7
+      },
+      "lessons": [
+        {
+          "id": "L01",
+          "allocated": 8,
+          "authored": 8,
+          "remaining": 0,
+          "difficulty": {
+            "intro": 6,
+            "standard": 2,
+            "challenge": 0
+          },
+          "skills": [
+            "rules.objective"
+          ]
+        },
+        {
+          "id": "L02",
+          "allocated": 8,
+          "authored": 8,
+          "remaining": 0,
+          "difficulty": {
+            "intro": 8,
+            "standard": 0,
+            "challenge": 0
+          },
+          "skills": [
+            "rules.cards"
+          ]
+        },
+        {
+          "id": "L03",
+          "allocated": 24,
+          "authored": 24,
+          "remaining": 0,
+          "difficulty": {
+            "intro": 7,
+            "standard": 14,
+            "challenge": 3
+          },
+          "skills": [
+            "rules.rankings"
+          ]
+        },
+        {
+          "id": "L04",
+          "allocated": 22,
+          "authored": 22,
+          "remaining": 0,
+          "difficulty": {
+            "intro": 0,
+            "standard": 18,
+            "challenge": 4
+          },
+          "skills": [
+            "rules.best-five"
+          ]
+        },
+        {
+          "id": "L05",
+          "allocated": 8,
+          "authored": 8,
+          "remaining": 0,
+          "difficulty": {
+            "intro": 6,
+            "standard": 2,
+            "challenge": 0
+          },
+          "skills": [
+            "rules.streets"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "Understanding the Poker Table",
+      "allocated": 60,
+      "authored": 34,
+      "difficulty": {
+        "intro": 10,
+        "standard": 24,
+        "challenge": 0
+      },
+      "lessons": [
+        {
+          "id": "L06",
+          "allocated": 10,
+          "authored": 6,
+          "remaining": 4,
+          "difficulty": {
+            "intro": 2,
+            "standard": 4,
+            "challenge": 0
+          },
+          "skills": [
+            "rules.blinds"
+          ]
+        },
+        {
+          "id": "L07",
+          "allocated": 12,
+          "authored": 6,
+          "remaining": 6,
+          "difficulty": {
+            "intro": 2,
+            "standard": 4,
+            "challenge": 0
+          },
+          "skills": [
+            "rules.action-order"
+          ]
+        },
+        {
+          "id": "L08",
+          "allocated": 12,
+          "authored": 6,
+          "remaining": 6,
+          "difficulty": {
+            "intro": 2,
+            "standard": 4,
+            "challenge": 0
+          },
+          "skills": [
+            "rules.actions"
+          ]
+        },
+        {
+          "id": "L09",
+          "allocated": 13,
+          "authored": 8,
+          "remaining": 5,
+          "difficulty": {
+            "intro": 2,
+            "standard": 6,
+            "challenge": 0
+          },
+          "skills": [
+            "rules.raises"
+          ]
+        },
+        {
+          "id": "L10",
+          "allocated": 13,
+          "authored": 8,
+          "remaining": 5,
+          "difficulty": {
+            "intro": 2,
+            "standard": 6,
+            "challenge": 0
+          },
+          "skills": [
+            "rules.pots"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "Your First Strategic Decisions",
+      "allocated": 45,
+      "authored": 30,
+      "difficulty": {
+        "intro": 10,
+        "standard": 15,
+        "challenge": 5
+      },
+      "lessons": [
+        {
+          "id": "L11",
+          "allocated": 10,
+          "authored": 6,
+          "remaining": 4,
+          "difficulty": {
+            "intro": 2,
+            "standard": 3,
+            "challenge": 1
+          },
+          "skills": [
+            "strategy.starting-hands"
+          ]
+        },
+        {
+          "id": "L12",
+          "allocated": 8,
+          "authored": 6,
+          "remaining": 2,
+          "difficulty": {
+            "intro": 2,
+            "standard": 3,
+            "challenge": 1
+          },
+          "skills": [
+            "strategy.position"
+          ]
+        },
+        {
+          "id": "L13",
+          "allocated": 9,
+          "authored": 6,
+          "remaining": 3,
+          "difficulty": {
+            "intro": 2,
+            "standard": 3,
+            "challenge": 1
+          },
+          "skills": [
+            "strategy.prior-action"
+          ]
+        },
+        {
+          "id": "L14",
+          "allocated": 8,
+          "authored": 6,
+          "remaining": 2,
+          "difficulty": {
+            "intro": 2,
+            "standard": 3,
+            "challenge": 1
+          },
+          "skills": [
+            "strategy.effective-stack"
+          ]
+        },
+        {
+          "id": "L15",
+          "allocated": 10,
+          "authored": 6,
+          "remaining": 4,
+          "difficulty": {
+            "intro": 2,
+            "standard": 3,
+            "challenge": 1
+          },
+          "skills": [
+            "strategy.preflop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "Playing After the Flop",
+      "allocated": 45,
+      "authored": 32,
+      "difficulty": {
+        "intro": 15,
+        "standard": 17,
+        "challenge": 0
+      },
+      "lessons": [
+        {
+          "id": "L16",
+          "allocated": 9,
+          "authored": 6,
+          "remaining": 3,
+          "difficulty": {
+            "intro": 3,
+            "standard": 3,
+            "challenge": 0
+          },
+          "skills": [
+            "strategy.flop"
+          ]
+        },
+        {
+          "id": "L17",
+          "allocated": 12,
+          "authored": 8,
+          "remaining": 4,
+          "difficulty": {
+            "intro": 3,
+            "standard": 5,
+            "challenge": 0
+          },
+          "skills": [
+            "strategy.draws"
+          ]
+        },
+        {
+          "id": "L18",
+          "allocated": 8,
+          "authored": 6,
+          "remaining": 2,
+          "difficulty": {
+            "intro": 3,
+            "standard": 3,
+            "challenge": 0
+          },
+          "skills": [
+            "strategy.texture"
+          ]
+        },
+        {
+          "id": "L19",
+          "allocated": 8,
+          "authored": 6,
+          "remaining": 2,
+          "difficulty": {
+            "intro": 3,
+            "standard": 3,
+            "challenge": 0
+          },
+          "skills": [
+            "strategy.later-streets"
+          ]
+        },
+        {
+          "id": "L20",
+          "allocated": 8,
+          "authored": 6,
+          "remaining": 2,
+          "difficulty": {
+            "intro": 3,
+            "standard": 3,
+            "challenge": 0
+          },
+          "skills": [
+            "strategy.betting-purpose"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "title": "Poker Mathematics and Reasoning",
+      "allocated": 50,
+      "authored": 35,
+      "difficulty": {
+        "intro": 15,
+        "standard": 10,
+        "challenge": 10
+      },
+      "lessons": [
+        {
+          "id": "L21",
+          "allocated": 12,
+          "authored": 7,
+          "remaining": 5,
+          "difficulty": {
+            "intro": 3,
+            "standard": 2,
+            "challenge": 2
+          },
+          "skills": [
+            "math.outs"
+          ]
+        },
+        {
+          "id": "L22",
+          "allocated": 10,
+          "authored": 7,
+          "remaining": 3,
+          "difficulty": {
+            "intro": 3,
+            "standard": 2,
+            "challenge": 2
+          },
+          "skills": [
+            "math.probability"
+          ]
+        },
+        {
+          "id": "L23",
+          "allocated": 12,
+          "authored": 7,
+          "remaining": 5,
+          "difficulty": {
+            "intro": 3,
+            "standard": 2,
+            "challenge": 2
+          },
+          "skills": [
+            "math.pot-odds"
+          ]
+        },
+        {
+          "id": "L24",
+          "allocated": 9,
+          "authored": 7,
+          "remaining": 2,
+          "difficulty": {
+            "intro": 3,
+            "standard": 2,
+            "challenge": 2
+          },
+          "skills": [
+            "math.equity-ev"
+          ]
+        },
+        {
+          "id": "L25",
+          "allocated": 7,
+          "authored": 7,
+          "remaining": 0,
+          "difficulty": {
+            "intro": 3,
+            "standard": 2,
+            "challenge": 2
+          },
+          "skills": [
+            "math.ranges"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "title": "Putting Everything Together",
+      "allocated": 30,
+      "authored": 30,
+      "difficulty": {
+        "intro": 5,
+        "standard": 15,
+        "challenge": 10
+      },
+      "lessons": [
+        {
+          "id": "L26",
+          "allocated": 5,
+          "authored": 5,
+          "remaining": 0,
+          "difficulty": {
+            "intro": 1,
+            "standard": 3,
+            "challenge": 1
+          },
+          "skills": [
+            "play.formats"
+          ]
+        },
+        {
+          "id": "L27",
+          "allocated": 5,
+          "authored": 5,
+          "remaining": 0,
+          "difficulty": {
+            "intro": 1,
+            "standard": 3,
+            "challenge": 1
+          },
+          "skills": [
+            "play.etiquette"
+          ]
+        },
+        {
+          "id": "L28",
+          "allocated": 5,
+          "authored": 5,
+          "remaining": 0,
+          "difficulty": {
+            "intro": 1,
+            "standard": 3,
+            "challenge": 1
+          },
+          "skills": [
+            "play.responsible-study"
+          ]
+        },
+        {
+          "id": "L29",
+          "allocated": 7,
+          "authored": 7,
+          "remaining": 0,
+          "difficulty": {
+            "intro": 1,
+            "standard": 3,
+            "challenge": 3
+          },
+          "skills": [
+            "apply.simulation"
+          ]
+        },
+        {
+          "id": "L30",
+          "allocated": 8,
+          "authored": 8,
+          "remaining": 0,
+          "difficulty": {
+            "intro": 1,
+            "standard": 3,
+            "challenge": 4
+          },
+          "skills": [
+            "apply.assessment"
+          ]
+        }
+      ]
+    }
+  ]
+}

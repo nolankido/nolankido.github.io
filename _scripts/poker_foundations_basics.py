@@ -3,6 +3,7 @@
 Only deterministic standard Hold'em mechanics, not advice or a wagering engine.
 """
 from html import escape
+import re
 from poker_foundations_rules import (RANKS, require, chips, card_list, deal,
                                      five_rank, best_five)
 
@@ -14,7 +15,8 @@ SUITS = {'c':'Clubs', 'd':'Diamonds', 'h':'Hearts', 's':'Spades'}
 RANK_NAMES = dict(zip(RANKS, 'Two Three Four Five Six Seven Eight Nine Ten Jack Queen King Ace'.split()))
 STREETS = ('preflop', 'flop', 'turn', 'river', 'showdown')
 KINDS = frozenset({'net-award', 'deck-count', 'card-suit', 'rank-order', 'deal-validity',
-                   'hand-category', 'best-five-choice', 'hole-count', 'street-next', 'board-street'})
+                   'hand-category', 'best-five-choice', 'hole-count', 'street-next', 'board-street',
+                   'stack-ledger', 'card-code', 'five-rank-compare'})
 
 
 def fields(s, keys):
@@ -36,8 +38,10 @@ def card_name(card):
 def option_label(s, ident):
     """Canonical labels for mechanically derived option IDs; avoid text/ID drift."""
     k = s['kind']
-    if k == 'net-award' or k == 'deck-count' or k == 'hole-count':
+    if k in {'net-award','deck-count','hole-count','stack-ledger','card-code'}:
         return str(ident)
+    if k == 'five-rank-compare':
+        return {'a':'Hand A','b':'Hand B','split':'Equal five-card rank'}[ident]
     if k == 'card-suit':
         return SUITS[ident]
     if k == 'rank-order':
@@ -55,6 +59,26 @@ def option_label(s, ident):
 def contract(s):
     require(isinstance(s, dict), 'invalid Module 1 scenario')
     k = s.get('kind')
+    if k == 'stack-ledger':
+        fields(s,'kind start paid refund award ask choices')
+        start,paid,refund,award=chips(s['start'],1),chips(s['paid']),chips(s['refund']),chips(s['award'])
+        require(paid<=start and refund<=paid,'invalid contribution or return')
+        end=chips(start-paid+refund+award)
+        require(s['ask'] in ('change','end'),'unknown ledger output')
+        ans=str(end-start if s['ask']=='change' else end)
+        values=s['choices']
+        require(type(values) is list and all(type(v) is str and re.fullmatch(r'(?:0|-?[1-9][0-9]{0,15})',v) and abs(int(v))<=((1<<53)-1) for v in values),'invalid signed integer choices')
+        return choices(values,values,ans)
+    if k == 'card-code':
+        fields(s,'kind rank suit choices')
+        require(type(s['rank']) is str and len(s['rank'])==1 and s['rank'] in RANKS and type(s['suit']) is str and s['suit'] in SUITS,'invalid rank or suit')
+        options=card_list(s['choices'],{3})
+        return choices(s['choices'],options,s['rank']+s['suit'])
+    if k == 'five-rank-compare':
+        fields(s,'kind a b')
+        # These are separate illustrative hands, not one physical deal.
+        a,b=five_rank(s['a']),five_rank(s['b'])
+        return ('a' if a>b else 'b' if b>a else 'split'),{'a','b','split'}
     if k == 'net-award':
         fields(s, 'kind award paid choices')
         award, paid = chips(s['award'],1), chips(s['paid'])
@@ -113,6 +137,12 @@ def contract(s):
 def scenario_view(s, card_renderer, group):
     contract(s)
     k=s['kind']
+    if k=='stack-ledger':
+        return f'<p>Starting stack: {s["start"]:,}; counters paid: {s["paid"]:,}; uncalled return: {s["refund"]:,}; gross award: {s["award"]:,}.</p>'
+    if k=='card-code':
+        return '<p>Rank: '+escape(RANK_NAMES[s['rank']])+'. Suit: '+escape(SUITS[s['suit']])+'.</p>'
+    if k=='five-rank-compare':
+        return '<figure class="pf-table"><figcaption>Two independent five-card illustrations, not a single deal.</figcaption><div class="course-lesson-cards">'+group('Hand A',s['a'],card_renderer)+group('Hand B',s['b'],card_renderer)+'</div></figure>'
     if k=='deck-count':
         return '<p>Standard deck, without jokers.</p>'
     if k=='net-award':

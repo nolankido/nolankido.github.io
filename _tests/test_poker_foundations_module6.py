@@ -35,7 +35,7 @@ class CapstoneTests(unittest.TestCase):
 
     def test_exact_counts_and_prior_curriculum(self):
         self.assertEqual(len(self.bank['lessons']),30)
-        self.assertEqual(sum(len(x['questions']) for x in self.bank['lessons']),199)
+        self.assertEqual(sum(len(x['questions']) for x in self.bank['lessons']),231)
         self.assertEqual(sum(len(x['questions']) for x in self.bank['lessons'][:25]),169)
         self.assertEqual([len(x['questions']) for x in self.bank['lessons'][25:]],[5,5,5,7,8])
         self.assertEqual(sum(x['estimatedMinutes'] for x in self.catalog['lessons']),225)

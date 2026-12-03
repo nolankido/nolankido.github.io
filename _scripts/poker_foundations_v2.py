@@ -96,6 +96,7 @@ def validate(catalog, bank, public):
         require((sum(x['estimatedMinutes'] for x in group), sum(x['questionQuota'] for x in group)) == expected, 'module quota drift')
     require(isinstance(bank['lessons'], list), 'pilot content must be a list')
     found = set()
+    scenarios = set()
     for content in bank['lessons']:
         exact(content, 'id contentVersion teach worked questions misconceptions recall video')
         ident = content['id']
@@ -115,6 +116,10 @@ def validate(catalog, bank, public):
             require(plain(q['id']) and integer(q['version']) and q['primaryLessonId'] == ident and strings(q['skillIds']) and set(q['skillIds']) <= set(lesson['skillIds']), ident + ' question identity')
             scenario = q['scenario']
             require(isinstance(scenario, dict), 'invalid scenario')
+            # Detect exact reused scenario data even when the answer choices are reordered.
+            signature=json.dumps({k:v for k,v in scenario.items() if k!='choices'},sort_keys=True,separators=(',',':'))
+            require(signature not in scenarios, q['id'] + ' duplicate scenario')
+            scenarios.add(signature)
             kind = scenario.get('kind')
             if kind in capstone.KINDS:
                 expected_claim = 'reasoning'

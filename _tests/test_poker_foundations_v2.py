@@ -53,7 +53,7 @@ class FoundationsV2Tests(unittest.TestCase):
         self.assertEqual(sum(l['estimatedMinutes'] for l in self.catalog['lessons']), 225)
         self.assertEqual(sum(l['questionQuota'] for l in self.catalog['lessons']), 300)
         self.assertEqual([l['id'] for l in self.catalog['lessons'] if l['status'] == 'pilot'], [f'L{i:02}' for i in range(1,31)])
-        self.assertEqual([len(l['questions']) for l in self.bank['lessons']], [4,6,11,9,8,6,6,6,8,8,6,6,6,6,6,6,8,6,6,6,7,7,7,7,7,5,5,5,7,8])
+        self.assertEqual([len(l['questions']) for l in self.bank['lessons']], [8,8,24,22,8,6,6,6,8,8,6,6,6,6,6,6,8,6,6,6,7,7,7,7,7,5,5,5,7,8])
 
     def test_native_render_and_exact_legacy_retention(self):
         before = '<section class="course-first-pass" aria-labelledby="course-first-pass-title"><h2 id="course-first-pass-title">Original first pass</h2><p>Original answer.</p></section><h2 id="lesson-reference">Full reference</h2>'
@@ -67,7 +67,7 @@ class FoundationsV2Tests(unittest.TestCase):
         self.assertIn('Seven of hearts', after)
         self.assertEqual(after.count('planned, not available'), 0)
         self.assertIn('data-lesson-id="L02"', after)
-        self.assertIn('Optional extra practice (2 questions)', after)
+        self.assertIn('Optional extra practice (6 questions)', after)
         self.assertIn('Expanded-lesson completion is not saved yet.', after)
         parsed = Markup(after)
         self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
@@ -114,7 +114,7 @@ class FoundationsV2Tests(unittest.TestCase):
             self.assertIn(f'Optional extra practice ({len(l["practiceIds"])-core} questions)',html)
             self.assertEqual(parsed.open_details,0)
             self.assertEqual((parsed.scripts,parsed.forms),(0,0))
-        self.assertEqual((total_core,total_extra),(14,24))
+        self.assertEqual((total_core,total_extra),(14,56))
         last = pf.render(self.catalog,self.bank['lessons'][4],cards)
         self.assertIn('Next module:',last)
         self.assertIn('Understanding the Poker Table',last)
@@ -246,6 +246,8 @@ class FoundationsV2Tests(unittest.TestCase):
             ('duplicate physical card', lambda c, b, p: b['lessons'][0]['questions'][1]['scenario'].update(board=['As','7h','Js'])),
             ('bad card', lambda c, b, p: b['lessons'][0]['questions'][1]['scenario'].update(board=['Xs','7h','Js'])),
             ('missing feedback', lambda c, b, p: b['lessons'][0]['questions'][0]['options'][0].update(feedback='')),
+            ('duplicate scenario', lambda c, b, p: b['lessons'][0]['questions'][4].update(scenario=deepcopy(b['lessons'][0]['questions'][0]['scenario']))),
+
             ('missing pilot content', lambda c, b, p: b.update(lessons=[])),
             ('fake video link', lambda c, b, p: b['lessons'][0].update(video={'companionPath':'/poker/absent/','transcriptPath':'/poker/holdem-basics/'})),
             ('missing resume route', lambda c, b, p: p.pop('/poker/study/')),

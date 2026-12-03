@@ -37,8 +37,8 @@ class Module1Tests(unittest.TestCase):
 
     def test_five_lessons_and_unique_question_ids(self):
         self.assertEqual([l['id'] for l in self.bank], [f'L{i:02}' for i in range(1,6)])
-        self.assertEqual([len(l['questions']) for l in self.bank], [4,6,11,9,8])
-        self.assertEqual(len({q['id'] for q in self.qs}),38)
+        self.assertEqual([len(l['questions']) for l in self.bank], [8,8,24,22,8])
+        self.assertEqual(len({q['id'] for q in self.qs}),70)
         self.assertEqual(self.bank[0]['contentVersion'],2)
         for l in self.bank:
             self.assertEqual([q['id'] for q in l['questions']], [f'q.{l["id"].lower()}.{i:03}' for i in range(1,len(l['questions'])+1)])
@@ -65,6 +65,14 @@ class Module1Tests(unittest.TestCase):
                 if k=='hand-category':
                     expected=b.CATEGORIES[oracle(s['cards'])[0]];covered.add(expected)
                     self.assertEqual(q['expected'],expected)
+                elif k=='five-rank-compare':
+                    a=oracle(s['a']);c=oracle(s['b'])
+                    self.assertEqual(q['expected'],'a' if a>c else 'b' if c>a else 'split')
+                elif k=='stack-ledger':
+                    end=s['start']-s['paid']+s['refund']+s['award']
+                    self.assertEqual(q['expected'],str(end-s['start'] if s['ask']=='change' else end))
+                elif k=='card-code':
+                    self.assertEqual(q['expected'],s['rank']+s['suit'])
                 elif k=='showdown':
                     a=max(oracle(h) for h in combinations(s['hero']+s['board'],5))
                     c=max(oracle(h) for h in combinations(s['opponent']+s['board'],5))
@@ -92,6 +100,14 @@ class Module1Tests(unittest.TestCase):
             {'kind':'hand-category','cards':'As Ad 9c 7h 2s'.split(),'choices':['straight','flush','full-house']},
             {'kind':'card-suit','card':'Xs'},
             {'kind':'rank-order','cards':['As','As']},
+            {'kind':'stack-ledger','start':10,'paid':12,'refund':0,'award':0,'ask':'change','choices':['-12','0','12']},
+            {'kind':'stack-ledger','start':10,'paid':2,'refund':3,'award':0,'ask':'end','choices':['11','10','9']},
+            {'kind':'stack-ledger','start':10,'paid':2,'refund':0,'award':0,'ask':'change','choices':['-02','-2','0']},
+            {'kind':'stack-ledger','start':10,'paid':2,'refund':0,'award':0,'ask':'unknown','choices':['-2','0','8']},
+            {'kind':'card-code','rank':'T','suit':'x','choices':['Tc','Ts','Jc']},
+            {'kind':'card-code','rank':'T','suit':'c','choices':['Tc','Tc','Jc']},
+            {'kind':'card-code','rank':'T','suit':'c','choices':['Ts','Th','Jc']},
+            {'kind':'five-rank-compare','a':['As']*5,'b':['Ah','Kh','Qh','Jh','Th']},
             {'kind':'deal-validity','hero':['As','As'],'opponent':['2s','3s']},
             {'kind':'deck-count','unit':'unknown','choices':['13','4','52']},
             {'kind':'deck-count','unit':'cards','choices':['13','4','26']},
