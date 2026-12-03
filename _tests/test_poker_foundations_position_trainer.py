@@ -32,6 +32,7 @@ class PositionTrainerTests(unittest.TestCase):
 
     def test_all_postflop_active_masks(self):
         count=0
+        fold_count=0
         positions={2:['BTN/SB','BB'],6:['BTN','SB','BB','UTG','HJ','CO'],
                    9:['BTN','SB','BB','UTG','UTG+1','UTG+2','LJ','HJ','CO']}
         for n in (2,6,9):
@@ -49,7 +50,13 @@ class PositionTrainerTests(unittest.TestCase):
                         self.assertEqual(m['bb'],clock[1 if n==2 else 2])
                         self.assertEqual(m['positions'],dict(zip(clock,positions[n])))
                         count+=1
+                        if len(active)>=2:
+                            folded=['active' if s in active else 'folded' for s in seats]
+                            m=p.table_state(seats,b,street,folded)
+                            self.assertEqual(m['order'],[s for s in scan if s in active])
+                            fold_count+=1
         self.assertEqual(count,15000)
+        self.assertEqual(fold_count,14586)
 
     def test_preflop_rotations_and_forced_all_in_blinds(self):
         count=0
