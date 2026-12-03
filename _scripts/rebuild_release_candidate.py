@@ -17,6 +17,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+AUDIT_SNAPSHOT = '_reports/search-audit.json'
 
 
 class RebuildError(RuntimeError):
@@ -51,6 +52,29 @@ def snapshot_tree(root: Path, head: str) -> str:
     if git(root, 'rev-parse', 'HEAD', capture=True) != head:
         raise RebuildError('Unexpected commit movement during tree snapshot')
     return tree
+
+
+def require_acceptance_preserved_tree(root: Path, before: str, after: str) -> None:
+    """Only the existing regular search-audit report may change during acceptance."""
+    raw = git(root, 'diff-tree', '--no-commit-id', '--raw', '-r', '-z',
+              '--no-renames', before, after, capture=True)
+    if not raw:
+        return
+    fields = raw.split('\0')
+    if fields[-1] != '' or len(fields[:-1]) % 2:
+        raise RebuildError('Cannot identify changes during acceptance')
+    unexpected = []
+    for metadata, path in zip(fields[0:-1:2], fields[1:-1:2]):
+        parts = metadata.split()
+        # Require a content modification, not creation, deletion, file-mode
+        # change or a replacement of the report by a different file type.
+        if (path == AUDIT_SNAPSHOT and len(parts) == 5
+                and parts[0] == ':' + parts[1] and parts[1] in ('100644', '100755')
+                and parts[4] == 'M'):
+            continue
+        unexpected.append(path)
+    if unexpected:
+        raise RebuildError('Acceptance changed candidate files: ' + ', '.join(repr(p) for p in unexpected))
 
 
 def python(root: Path, *args: str) -> None:
@@ -106,6 +130,10 @@ def rebuild(root: Path, destination: Path, *, expected_head: str | None = None,
             record('step_pass', step=step)
             for command in (('_scripts/build_books.py',), ('_scripts/build.py',),
                             ('_scripts/prepare_local_release.py', '--apply')):
+                if command[0] == '_scripts/prepare_local_release.py':
+                    step = 'record pre-acceptance tree'
+                    pre_acceptance_tree = snapshot_tree(destination, head)
+                    record('acceptance_baseline', tree=pre_acceptance_tree)
                 step = ' '.join(command)
                 record('step_started', step=step)
                 python(destination, *command)
@@ -116,8 +144,11 @@ def rebuild(root: Path, destination: Path, *, expected_head: str | None = None,
             status = git(destination, 'status', '--porcelain=v1', capture=True)
             step = 'record validated tree'
             tree = snapshot_tree(destination, head)
+            step = 'verify acceptance preserved candidate tree'
+            require_acceptance_preserved_tree(destination, pre_acceptance_tree, tree)
             record('finished', status='pass', head=head, worktree_status=status,
-                   validated_tree=tree, deployment_verified=False)
+                   pre_acceptance_tree=pre_acceptance_tree, validated_tree=tree,
+                   deployment_verified=False)
         except BaseException as exc:
             record('finished', status='blocked', head=head, step=step,
                    reason=f'{type(exc).__name__}: {exc}', deployment_verified=False)

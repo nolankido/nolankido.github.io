@@ -22,10 +22,12 @@ class RebuildTests(unittest.TestCase):
         self.target = self.parent / 'candidate'
         gate.git(self.repo, 'init', '-q')
         (self.repo / '_scripts').mkdir()
+        (self.repo / '_reports').mkdir()
+        (self.repo / '_reports/search-audit.json').write_text('original audit', encoding='utf-8')
         (self.repo / 'source.txt').write_text('reviewed source', encoding='utf-8')
         self.script('build_books.py', 'from pathlib import Path\nPath("book.html").write_text("built book")\n')
         self.script('build.py', 'from pathlib import Path\nassert Path("book.html").read_text() == "built book"\nPath("site.html").write_text(Path("source.txt").read_text())\n')
-        self.script('prepare_local_release.py', 'from pathlib import Path\nimport sys\nif sys.argv[1:] != ["--apply"] or Path("site.html").read_text() != "reviewed source":\n    raise SystemExit(9)\nPath("audit.json").write_text("fixture audit")\n')
+        self.script('prepare_local_release.py', 'from pathlib import Path\nimport sys\nif sys.argv[1:] != ["--apply"] or Path("site.html").read_text() != "reviewed source":\n    raise SystemExit(9)\nPath("_reports/search-audit.json").write_text("fixture audit")\n')
         self.commit()
 
     def script(self, name, source):
@@ -43,11 +45,11 @@ class RebuildTests(unittest.TestCase):
         self.assertEqual(gate.rebuild(self.repo, self.target), self.target)
         self.assertEqual(gate.git(self.target, 'rev-parse', 'HEAD', capture=True), head)
         self.assertEqual((self.target / 'site.html').read_text(), 'reviewed source')
-        self.assertEqual((self.target / 'audit.json').read_text(), 'fixture audit')
+        self.assertEqual((self.target / '_reports/search-audit.json').read_text(), 'fixture audit')
         self.assertEqual((self.repo / 'source.txt').read_text(), 'uncommitted edit')
         self.assertEqual(gate.git(self.repo, 'status', '--porcelain', capture=True), status)
         self.assertFalse((self.repo / 'book.html').exists())
-        self.assertFalse((self.repo / 'audit.json').exists())
+        self.assertEqual((self.repo / '_reports/search-audit.json').read_text(), 'original audit')
         self.assertNotEqual(subprocess.run(['git', '-C', str(self.target), 'symbolic-ref', '-q', 'HEAD'], check=False).returncode, 0)
 
     def test_receipt_binds_completed_worktree_tree_without_staging(self):
@@ -58,7 +60,10 @@ class RebuildTests(unittest.TestCase):
         self.assertEqual(rows[0]['version'], 2)
         self.assertEqual(rows[-1]['status'], 'pass')
         self.assertFalse(rows[-1]['deployment_verified'])
+        baselines = [r['tree'] for r in rows if r['event'] == 'acceptance_baseline']
+        self.assertEqual(baselines, [rows[-1]['pre_acceptance_tree']])
         tree = rows[-1]['validated_tree']
+        self.assertNotEqual(baselines[0], tree)
         self.assertEqual(gate.git(self.target, 'write-tree', capture=True),
                          gate.git(self.repo, 'rev-parse', 'HEAD^{tree}', capture=True))
         self.assertEqual(gate.git(self.target, 'diff', '--cached', '--name-only', capture=True), '')
@@ -93,8 +98,61 @@ class RebuildTests(unittest.TestCase):
                 gate.rebuild(self.repo, self.target, receipt=receipt)
         rows = [json.loads(line) for line in receipt.read_text(encoding='utf-8').splitlines()]
         self.assertEqual(rows[-1]['status'], 'blocked')
+        self.assertEqual(rows[-1]['step'], 'record pre-acceptance tree')
+        self.assertNotIn('validated_tree', rows[-1])
+
+    def assert_acceptance_mutation_is_blocked(self, mutation):
+        original = (self.repo / '_scripts/prepare_local_release.py').read_text(encoding='utf-8')
+        self.script('prepare_local_release.py', original + mutation + '\n')
+        self.commit()
+        receipt = self.parent / 'validation.jsonl'
+        with self.assertRaisesRegex(gate.RebuildError, 'Acceptance changed candidate files'):
+            gate.rebuild(self.repo, self.target, receipt=receipt)
+        rows = [json.loads(line) for line in receipt.read_text(encoding='utf-8').splitlines()]
+        self.assertEqual(rows[-1]['status'], 'blocked')
+        self.assertNotIn('validated_tree', rows[-1])
+        self.assertEqual((self.repo / '_reports/search-audit.json').read_text(), 'original audit')
+
+    def test_acceptance_cannot_replace_a_generated_page(self):
+        self.assert_acceptance_mutation_is_blocked('Path("site.html").write_text("unchecked replacement")')
+        self.assertEqual((self.target / 'site.html').read_text(), 'unchecked replacement')
+
+    def test_acceptance_cannot_add_a_publishable_file(self):
+        self.assert_acceptance_mutation_is_blocked('Path("extra.html").write_text("unreviewed new file")')
+
+    def test_acceptance_cannot_remove_a_generated_page(self):
+        self.assert_acceptance_mutation_is_blocked('Path("site.html").unlink()')
+
+    def test_acceptance_cannot_delete_the_search_audit(self):
+        self.assert_acceptance_mutation_is_blocked('Path("_reports/search-audit.json").unlink()')
+
+    def test_final_snapshot_failure_prevents_passing_receipt(self):
+        receipt = self.parent / 'validation.jsonl'
+        snapshot = gate.snapshot_tree
+
+        def fail_after_baseline(root, head):
+            if (root / '_reports/search-audit.json').read_text() == 'fixture audit':
+                raise gate.RebuildError('snapshot failed')
+            return snapshot(root, head)
+
+        with patch.object(gate, 'snapshot_tree', side_effect=fail_after_baseline):
+            with self.assertRaisesRegex(gate.RebuildError, 'snapshot failed'):
+                gate.rebuild(self.repo, self.target, receipt=receipt)
+        rows = [json.loads(line) for line in receipt.read_text(encoding='utf-8').splitlines()]
+        self.assertEqual(rows[-1]['status'], 'blocked')
         self.assertEqual(rows[-1]['step'], 'record validated tree')
         self.assertNotIn('validated_tree', rows[-1])
+
+    def test_acceptance_ignored_test_artifacts_do_not_change_candidate_tree(self):
+        (self.repo / '.gitignore').write_text('ignored-test-cache.txt\n', encoding='utf-8')
+        original = (self.repo / '_scripts/prepare_local_release.py').read_text(encoding='utf-8')
+        self.script('prepare_local_release.py', original + 'Path("ignored-test-cache.txt").write_text("cache")\n')
+        self.commit()
+        receipt = self.parent / 'validation.jsonl'
+        self.assertEqual(gate.rebuild(self.repo, self.target, receipt=receipt), self.target)
+        self.assertTrue((self.target / 'ignored-test-cache.txt').is_file())
+        rows = [json.loads(line) for line in receipt.read_text(encoding='utf-8').splitlines()]
+        self.assertEqual(rows[-1]['status'], 'pass')
 
     def test_failed_builder_leaves_candidate_and_never_runs_release(self):
         self.script('build.py', 'raise SystemExit(7)\n')
@@ -102,7 +160,7 @@ class RebuildTests(unittest.TestCase):
         with self.assertRaisesRegex(gate.RebuildError, 'build.py'):
             gate.rebuild(self.repo, self.target)
         self.assertTrue((self.target / 'book.html').exists())
-        self.assertFalse((self.target / 'audit.json').exists())
+        self.assertEqual((self.target / '_reports/search-audit.json').read_text(), 'original audit')
         self.assertEqual(gate.git(self.repo, 'status', '--porcelain', capture=True), '')
 
     def test_failed_release_retains_generated_evidence(self):
