@@ -1,9 +1,11 @@
 """Real local Git worktree controls using synthetic build/release subprocesses."""
+import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / '_scripts'))
@@ -47,6 +49,52 @@ class RebuildTests(unittest.TestCase):
         self.assertFalse((self.repo / 'book.html').exists())
         self.assertFalse((self.repo / 'audit.json').exists())
         self.assertNotEqual(subprocess.run(['git', '-C', str(self.target), 'symbolic-ref', '-q', 'HEAD'], check=False).returncode, 0)
+
+    def test_receipt_binds_completed_worktree_tree_without_staging(self):
+        receipt = self.parent / 'validation.jsonl'
+        head = gate.git(self.repo, 'rev-parse', 'HEAD', capture=True)
+        gate.rebuild(self.repo, self.target, expected_head=head, receipt=receipt)
+        rows = [json.loads(line) for line in receipt.read_text(encoding='utf-8').splitlines()]
+        self.assertEqual(rows[0]['version'], 2)
+        self.assertEqual(rows[-1]['status'], 'pass')
+        self.assertFalse(rows[-1]['deployment_verified'])
+        tree = rows[-1]['validated_tree']
+        self.assertEqual(gate.git(self.target, 'write-tree', capture=True),
+                         gate.git(self.repo, 'rev-parse', 'HEAD^{tree}', capture=True))
+        self.assertEqual(gate.git(self.target, 'diff', '--cached', '--name-only', capture=True), '')
+        gate.git(self.target, 'add', '-A')
+        self.assertEqual(gate.git(self.target, 'write-tree', capture=True), tree)
+        self.assertEqual(gate.git(self.target, 'rev-parse', 'HEAD', capture=True), head)
+        (self.target / 'site.html').write_text('different bytes', encoding='utf-8')
+        self.assertNotEqual(gate.snapshot_tree(self.target, head), tree)
+        self.assertEqual(gate.git(self.target, 'write-tree', capture=True), tree)
+
+    def test_snapshot_includes_tracked_edits_and_unignored_new_files_only(self):
+        (self.repo / '.gitignore').write_text('ignored.txt\n', encoding='utf-8')
+        self.commit()
+        head = gate.git(self.repo, 'rev-parse', 'HEAD', capture=True)
+        original = gate.snapshot_tree(self.repo, head)
+        (self.repo / 'ignored.txt').write_text('local cache', encoding='utf-8')
+        self.assertEqual(gate.snapshot_tree(self.repo, head), original)
+        (self.repo / 'new.txt').write_text('generated output', encoding='utf-8')
+        added = gate.snapshot_tree(self.repo, head)
+        self.assertNotEqual(added, original)
+        (self.repo / 'source.txt').write_text('changed tracked file', encoding='utf-8')
+        changed = gate.snapshot_tree(self.repo, head)
+        self.assertNotEqual(changed, added)
+        (self.repo / 'source.txt').unlink()
+        self.assertNotEqual(gate.snapshot_tree(self.repo, head), changed)
+        self.assertEqual(gate.git(self.repo, 'write-tree', capture=True), original)
+
+    def test_snapshot_failure_prevents_passing_receipt(self):
+        receipt = self.parent / 'validation.jsonl'
+        with patch.object(gate, 'snapshot_tree', side_effect=gate.RebuildError('snapshot failed')):
+            with self.assertRaisesRegex(gate.RebuildError, 'snapshot failed'):
+                gate.rebuild(self.repo, self.target, receipt=receipt)
+        rows = [json.loads(line) for line in receipt.read_text(encoding='utf-8').splitlines()]
+        self.assertEqual(rows[-1]['status'], 'blocked')
+        self.assertEqual(rows[-1]['step'], 'record validated tree')
+        self.assertNotIn('validated_tree', rows[-1])
 
     def test_failed_builder_leaves_candidate_and_never_runs_release(self):
         self.script('build.py', 'raise SystemExit(7)\n')
