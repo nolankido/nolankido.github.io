@@ -8,6 +8,7 @@ import poker_foundations_components as components
 import poker_foundations_basics as basics
 import poker_foundations_table as table
 import poker_foundations_preflop as preflop
+import poker_foundations_postflop as postflop
 
 CATALOG = '_source/poker/foundations-curriculum.json'
 PILOTS = '_source/poker/foundations-pilots.json'
@@ -21,7 +22,8 @@ MARKER = '<section class="course-first-pass"'
 # Timed core, followed by additional native self-checks. Estimates are not measured durations.
 CORE_QUESTIONS = {'L01': 2, 'L02': 2, 'L03': 3, 'L04': 2, 'L05': 5,
                   'L06': 2, 'L07': 2, 'L08': 3, 'L09': 4, 'L10': 4,
-                  'L11': 3, 'L12': 3, 'L13': 3, 'L14': 3, 'L15': 3}
+                  'L11': 3, 'L12': 3, 'L13': 3, 'L14': 3, 'L15': 3,
+                  'L16': 3, 'L17': 3, 'L18': 3, 'L19': 3, 'L20': 3}
 
 
 def require(condition, message):
@@ -109,7 +111,13 @@ def validate(catalog, bank, public):
             require(plain(q['id']) and integer(q['version']) and q['primaryLessonId'] == ident and strings(q['skillIds']) and set(q['skillIds']) <= set(lesson['skillIds']), ident + ' question identity')
             scenario = q['scenario']
             require(isinstance(scenario, dict), 'invalid scenario')
-            expected_claim = preflop.claim_type(scenario) if scenario.get('kind') in preflop.KINDS else 'rules'
+            kind = scenario.get('kind')
+            if kind in postflop.KINDS:
+                expected_claim = postflop.claim_type(scenario)
+            elif kind in preflop.KINDS:
+                expected_claim = preflop.claim_type(scenario)
+            else:
+                expected_claim = 'rules'
             require(q['type'] == 'single-choice' and q['difficulty'] in {'intro', 'standard', 'challenge'} and q['reviewStatus'] == 'draft' and q['claimType'] == expected_claim, q['id'] + ' unsupported question contract')
             require(plain(q['prompt']) and plain(q['explanation']) and strings(q['assumptions']) and q['sourceOrDerivation'] in public, q['id'] + ' missing explanation, assumptions or reference')
             expected, options = rules.question_contract(q['scenario'])
@@ -123,6 +131,8 @@ def validate(catalog, bank, public):
                     require(option['id'] in options and option['text'] == table.option_label(q['scenario'], option['id']), 'option label does not match the scenario')
                 elif q['scenario']['kind'] in preflop.KINDS:
                     require(option['id'] in options and option['text'] == preflop.option_label(q['scenario'], option['id']), 'option label does not match the scenario')
+                elif q['scenario']['kind'] in postflop.KINDS:
+                    require(option['id'] in options and option['text'] == postflop.option_label(q['scenario'], option['id']), 'option label does not match the scenario')
             require({o['id'] for o in q['options']} == options and q['expected'] == expected, 'incorrect expected answer or choice IDs')
             questions.append(q['id'])
         require(questions == lesson['practiceIds'], ident + ' missing, duplicate or reordered question content')
@@ -202,6 +212,12 @@ def render(catalog, content, card_renderer, progress_renderer=None):
         parts.append('<p class="small-copy">These exercises check hand descriptions, context and explicit arithmetic. They do not determine a universally correct fold, call or raise. No solver strategy or opponent frequency is inferred.</p>')
     if lesson['id'] == 'L15':
         parts.append('<p>For additional preflop study, compare the assumptions in the ' + link('/poker/reading-preflop-charts/', 'preflop chart guide') + ' before choosing a study task. Do not treat a chart as a universal answer.</p>')
+    if lesson['moduleId'] == 'M04':
+        parts.append('<p class="small-copy">Target-completing cards are not necessarily winning outs. Visible texture and a stated betting purpose do not establish an optimal action, a hidden holding or a winning probability.</p>')
+    if lesson['id'] == 'L17':
+        parts.append('<p>Review ' + link('/poker/flush-and-redraw/', 'flush and redraw examples') + ' for situations in which completing a draw does not settle the result.</p>')
+    if lesson['id'] == 'L20':
+        parts.append('<p><strong>Module checkpoint:</strong> Explain a river hand that improved but lost, then identify a possible betting purpose and the evidence you would need. Revisit L17 or L19 if your explanation confuses improvement with winning.</p>')
     index = catalog['lessons'].index(lesson)
     previous = catalog['lessons'][index-1] if index else None
     following = catalog['lessons'][index+1] if index+1 < len(catalog['lessons']) else None

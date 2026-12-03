@@ -943,7 +943,7 @@
     "date": "2026-10-08",
     "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Added five draft Your First Strategic Decisions lessons, including starting-hand features, position, prior action, effective stacks and a preflop context checklist."
+    "revision": "Added five draft Playing After the Flop lessons, including made hands and draws, overlapping target cards, board texture, later streets and betting purpose."
   },
   {
     "id": "poker-cash-game-study",
@@ -1480,7 +1480,7 @@
     "date": "2026-10-14",
     "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Added draft expanded-course lessons L03 and L04 on hand rankings, choosing the best five and kicker comparisons; original short lesson and reference retained."
+    "revision": "Added expanded draft lessons L16 to L18 on current made hands, draws, overlapping target cards and board texture, alongside L03 and L04 and the original reference."
   },
   {
     "id": "poker-turn-and-river-decisions",
@@ -1494,7 +1494,7 @@
     "date": "2026-10-14",
     "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Added draft expanded-course lessons L05 and L10 on following a full hand, pot accounting and the two module checkpoints; original short lesson and reference retained."
+    "revision": "Added expanded draft lesson L19 on later-street hand changes and the difference between improving and winning, alongside earlier expanded lessons and the original reference."
   },
   {
     "id": "poker-ranges-for-beginners",
@@ -1522,7 +1522,7 @@
     "date": "2026-10-14",
     "updated": "2026-12-02",
     "poker_guide": true,
-    "revision": "Added expanded draft lesson L15 on the six-item preflop context checklist and incremental call cost; original short lesson and reference retained."
+    "revision": "Added expanded draft lesson L20 on value, bluff and check purposes and the limits of inference, alongside L15 and the original reference."
   },
   {
     "id": "poker-beginner-checkpoint",

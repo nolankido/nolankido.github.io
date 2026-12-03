@@ -19,9 +19,10 @@ Updated 2026-12-02 (Pacific date). Master specification: Poker_Foundations_Maste
 | T06 | Module 1 source and typed question checks implemented; five draft lessons, 38 questions, 16 scoped Python tests passed. Full generated-site and updated integration suites pending. |
 | T07 | Module 2 authored in branch; 10 draft lessons total, 72 draft questions, 22 scoped Python methods passed. Updated integration and complete-site release validation pending. |
 | T08 | Module 3 authored in branch; 15 draft lessons total, 102 draft questions, six new scoped Python methods passed. Full integration and complete-site release validation pending. |
-| T09 | Ready for isolated Module 4 authoring after reviewing outstanding release requirements. |
-| T10–T25 | Not started |
-| Deployment | None for T01–T08; production unchanged. |
+| T09 | Module 4 authored in branch; 20 draft lessons total, 134 draft questions, six new scoped Python methods passed. Full integration and complete-site release validation pending. |
+| T10 | Ready for isolated Module 5 authoring after reviewing outstanding release requirements. |
+| T11–T25 | Not started |
+| Deployment | None for T01–T09; production unchanged. |
 
 The main HEAD commit is the November 26 SEO/GEO and book discovery release (Turns 108–141), which itself states that complete local build/browser and audit regeneration remained outstanding. Open PRs #483 (seo-geo-turn143-book-author-paths) and #484 (author-book-discovery-2026-11-29-turn1) were observed; a bounded compare of both pinned heads against main is recorded in the T01B closeout below. Do not modify, merge, rebase or deploy those branches as part of this course work. Compare their actual diffs and current HEAD before editing shared build or metadata files.
 
@@ -241,3 +242,8 @@ See [turn-07-module2.md](turn-07-module2.md). L06-L10 authored: 35 estimated cor
 ## T08 Module 3 first strategic decisions (2026-12-02)
 
 See [turn-08-module3.md](turn-08-module3.md). L11-L15 authored: 35 estimated core minutes, 30 new draft questions (15 core, 15 optional), 45 allocated slots unchanged. Combined 15 lessons, 95 estimated core minutes, 102 unique draft IDs. Ten typed preflop-context kinds, with mechanics and reasoning claims distinguished. Six new scoped Python methods passed: 30 authored answers, 1,326 card pairs, 1,484 relative-order comparisons, 781 action-prefix patterns, 1,000 stack/call-price checks, invalid input/escaping. Scoped local fixture used copied shared primitives rather than complete checkout. All prior 72 question records and lesson versions preserved; tested new bank payload, module and test blobs verified. Extended source dispatcher, renderer, route metadata, navigation and progress expectations, including ten-to-fifteen persistence; updated integration tests not executed here. Full deterministic build, actual browser navigation, historical tests, teaching review, search and exact public bytes outstanding; production unchanged. Next T09: Module 4, postflop hand reading and purpose under explicit assumptions.
+
+
+## T09 Module 4 postflop learning (2026-12-02)
+
+See [turn-09-module4.md](turn-09-module4.md). L16-L20 authored: 40 estimated core minutes, 32 new draft questions (15 core, 17 optional), 45 allocated slots unchanged. Combined 20 lessons, 135 estimated core minutes, 134 unique draft IDs. Fourteen distinct typed postflop scenario kinds distinguish visible mechanics, draw targets and stated betting intentions. Six new scoped Python methods passed, including all 22,100 physical flop suit and pairing classifications, 297 independent straight-target sets, 200 flush-target sets, 1,000 later-street comparisons and 20 invalid input controls. New tested module, test and addition bytes verified against Git blobs. Existing 102 questions and content versions unchanged. Renderer, metadata, native navigation and progress expectations updated for twenty lessons; changed integration tests not executed here. Full deterministic build, historical suite, actual navigation/storage, accessibility, teaching review, search and exact production bytes outstanding. No generated HTML change or production deployment. Next T10: Module 5, exact probability, equity and EV with stated assumptions.
