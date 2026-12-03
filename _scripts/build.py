@@ -66,6 +66,7 @@ import tenbb_companion
 import book_pages
 from search_metadata_contract import parse_schema_object
 import local_laptop_case
+import afri_assets
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / '_source'
@@ -313,7 +314,7 @@ def build_outputs() -> dict[Path, str]:
                 'name': p['title'], 'alternateName': 'AFRI', 'identifier': 'AFRI', 'url': canonical,
                 'author': {'@id': site['url'] + '/about/#nolan-kido'},
                 'description': 'First-party research series on AI-assisted financial analysis, independent research and modeling.',
-                'hasPart': [{'@id': site['url'] + '/technology/ai-research/afri-001-costco/#report'}],
+                'hasPart': [{'@id': site['url'] + '/technology/ai-research/afri-001-costco/#report'}] + afri_assets.parts(p['id'], site['url']),
                 'mainEntityOfPage': {'@id': canonical + '#webpage'}}
         if p['id'] == 'afri-001-costco':
             schema['about'] = {'@id': site['url'] + '/about/#nolan-kido'}
@@ -321,6 +322,7 @@ def build_outputs() -> dict[Path, str]:
                 'name': p['title'], 'author': {'@id': site['url'] + '/about/#nolan-kido'},
                 'version': '0.1', 'description': 'First-party exploratory working summary; response counts not independently rescored.',
                 'isPartOf': {'@id': site['url'] + '/technology/ai-research/afri/#series'},
+                'hasPart': afri_assets.parts(p['id'], site['url']),
                 'mainEntityOfPage': {'@id': canonical + '#webpage'}}
         if p['id'] in {'home', 'about'}:
             person = {'@type': 'Person', '@id': site['url'] + '/about/#nolan-kido', 'name': site['name'], 'url': site['url'] + '/about/', 'description': site['bio_short'], 'sameAs': public_identity.same_as()}

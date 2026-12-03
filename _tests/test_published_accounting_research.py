@@ -168,5 +168,81 @@ class PublishedAccountingResearchTests(unittest.TestCase):
         self.assertIn('<p class="find-description">' + description + '</p>', matching[0])
 
 
+    def test_afri_download_metadata_matches_public_assets(self):
+        import sys
+        sys.path.insert(0, str(ROOT / '_scripts'))
+        import afri_assets
+        from html.parser import HTMLParser
+
+        class Downloads(HTMLParser):
+            def __init__(self, html):
+                super().__init__()
+                self.hrefs = set()
+                self.feed(html)
+
+            def handle_starttag(self, tag, attrs):
+                values = dict(attrs)
+                if tag == 'a' and 'download' in values:
+                    self.hrefs.add(values.get('href'))
+
+        origin = 'https://nolankido.com'
+        base = '/technology/ai-research/'
+        register = json.loads(read('downloads/afri-study-register.json'))
+        study = register['studies'][0]
+        self.assertEqual(study['study_id'], 'AFRI-001')
+        self.assertFalse(study['raw_response_exports_in_package'])
+        self.assertFalse(study['independent_response_adjudication'])
+        expected = {
+            'afri-series': {
+                'afri-study-register.json': 'CreativeWork',
+                'ai-financial-analysis-benchmark-protocol.md': 'CreativeWork',
+            },
+            'afri-001-costco': {
+                'afri-001-intended-prompts.md': 'CreativeWork',
+                'afri-001-costco-reference.json': 'Dataset',
+                'afri-001-verify.py': 'SoftwareSourceCode',
+            },
+        }
+        for page, slug in (('afri-series', 'afri'), ('afri-001-costco', 'afri-001-costco')):
+            with self.subTest(page=page):
+                html = read((base + slug).lstrip('/') + '/index.html')
+                schema = json.loads(re.search(
+                    r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
+                parts = schema['mainEntity']['hasPart']
+                if page == 'afri-series':
+                    self.assertEqual(parts[0], {'@id': study['entity_id']})
+                    parts = parts[1:]
+                self.assertEqual(parts, afri_assets.parts(page, origin))
+                self.assertEqual(len(parts), len(expected[page]))
+                self.assertEqual({n['url'].rsplit('/', 1)[1]: n['@type'] for n in parts},
+                                 expected[page])
+                for node in parts:
+                    self.assertEqual(node['@id'], node['url'])
+                    self.assertTrue(node['url'].startswith(origin + '/downloads/'))
+                    path = node['url'][len(origin):]
+                    self.assertIn(path, Downloads(html).hrefs)
+                    self.assertTrue((ROOT / path.lstrip('/')).is_file())
+                if page == 'afri-001-costco':
+                    self.assertEqual([n['url'] for n in parts], study['assets'])
+                    dataset = next(n for n in parts if n['@type'] == 'Dataset')
+                    self.assertEqual(dataset['version'], study['version'])
+                    self.assertEqual(dataset['distribution'], {
+                        '@type': 'DataDownload', 'contentUrl': dataset['url'],
+                        'encodingFormat': 'application/json'})
+                    self.assertIn('no raw response exports', dataset['description'])
+                    self.assertIn('independently rescored results', dataset['description'])
+                    code = next(n for n in parts if n['@type'] == 'SoftwareSourceCode')
+                    self.assertEqual(code['programmingLanguage'], 'Python')
+                    self.assertIn('no network, model calls or response grading', code['description'])
+                else:
+                    protocol = next(n for n in parts if n['url'].endswith('protocol.md'))
+                    self.assertIn('not preregistration', protocol['description'])
+                    self.assertIn('comparative model results', protocol['description'])
+        first = afri_assets.parts('afri-001-costco', origin)
+        first[1]['distribution']['contentUrl'] = 'mutated'
+        self.assertEqual(afri_assets.parts('afri-001-costco', origin)[1]['distribution']['contentUrl'],
+                         study['assets'][1])
+
+
 if __name__ == '__main__':
     unittest.main()
