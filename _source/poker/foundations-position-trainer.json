@@ -1,0 +1,542 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "position-01",
+      "seats": [
+        "A",
+        "B"
+      ],
+      "button": "A",
+      "street": "preflop",
+      "states": [
+        "active",
+        "active"
+      ],
+      "expected": {
+        "sb": "A",
+        "bb": "B",
+        "order": [
+          "A",
+          "B"
+        ]
+      }
+    },
+    {
+      "id": "position-02",
+      "seats": [
+        "A",
+        "B"
+      ],
+      "button": "B",
+      "street": "preflop",
+      "states": [
+        "active",
+        "active"
+      ],
+      "expected": {
+        "sb": "B",
+        "bb": "A",
+        "order": [
+          "B",
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "position-03",
+      "seats": [
+        "A",
+        "B"
+      ],
+      "button": "A",
+      "street": "flop",
+      "states": [
+        "active",
+        "active"
+      ],
+      "expected": {
+        "sb": "A",
+        "bb": "B",
+        "order": [
+          "B",
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "position-04",
+      "seats": [
+        "A",
+        "B"
+      ],
+      "button": "B",
+      "street": "turn",
+      "states": [
+        "active",
+        "active"
+      ],
+      "expected": {
+        "sb": "B",
+        "bb": "A",
+        "order": [
+          "A",
+          "B"
+        ]
+      }
+    },
+    {
+      "id": "position-05",
+      "seats": [
+        "A",
+        "B"
+      ],
+      "button": "A",
+      "street": "river",
+      "states": [
+        "all-in",
+        "active"
+      ],
+      "expected": {
+        "sb": "A",
+        "bb": "B",
+        "order": []
+      }
+    },
+    {
+      "id": "position-06",
+      "seats": [
+        "A",
+        "B"
+      ],
+      "button": "B",
+      "street": "river",
+      "states": [
+        "all-in",
+        "all-in"
+      ],
+      "expected": {
+        "sb": "B",
+        "bb": "A",
+        "order": []
+      }
+    },
+    {
+      "id": "position-07",
+      "seats": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "button": "A",
+      "street": "preflop",
+      "states": [
+        "active",
+        "active",
+        "active",
+        "active",
+        "active",
+        "active"
+      ],
+      "expected": {
+        "sb": "B",
+        "bb": "C",
+        "order": [
+          "D",
+          "E",
+          "F",
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "id": "position-08",
+      "seats": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "button": "E",
+      "street": "preflop",
+      "states": [
+        "active",
+        "active",
+        "active",
+        "active",
+        "active",
+        "all-in"
+      ],
+      "expected": {
+        "sb": "F",
+        "bb": "A",
+        "order": [
+          "B",
+          "C",
+          "D",
+          "E",
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "position-09",
+      "seats": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "button": "C",
+      "street": "flop",
+      "states": [
+        "active",
+        "active",
+        "active",
+        "active",
+        "active",
+        "active"
+      ],
+      "expected": {
+        "sb": "D",
+        "bb": "E",
+        "order": [
+          "D",
+          "E",
+          "F",
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "id": "position-10",
+      "seats": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "button": "F",
+      "street": "turn",
+      "states": [
+        "active",
+        "folded",
+        "active",
+        "active",
+        "all-in",
+        "active"
+      ],
+      "expected": {
+        "sb": "A",
+        "bb": "B",
+        "order": [
+          "A",
+          "C",
+          "D",
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "position-11",
+      "seats": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "button": "D",
+      "street": "river",
+      "states": [
+        "all-in",
+        "active",
+        "active",
+        "active",
+        "folded",
+        "folded"
+      ],
+      "expected": {
+        "sb": "E",
+        "bb": "F",
+        "order": [
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    },
+    {
+      "id": "position-12",
+      "seats": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "button": "B",
+      "street": "flop",
+      "states": [
+        "active",
+        "folded",
+        "all-in",
+        "folded",
+        "folded",
+        "all-in"
+      ],
+      "expected": {
+        "sb": "C",
+        "bb": "D",
+        "order": []
+      }
+    },
+    {
+      "id": "position-13",
+      "seats": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "button": "A",
+      "street": "preflop",
+      "states": [
+        "active",
+        "active",
+        "active",
+        "active",
+        "active",
+        "active",
+        "active",
+        "active",
+        "active"
+      ],
+      "expected": {
+        "sb": "B",
+        "bb": "C",
+        "order": [
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "id": "position-14",
+      "seats": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "button": "H",
+      "street": "preflop",
+      "states": [
+        "active",
+        "active",
+        "active",
+        "active",
+        "active",
+        "active",
+        "active",
+        "active",
+        "all-in"
+      ],
+      "expected": {
+        "sb": "I",
+        "bb": "A",
+        "order": [
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "position-15",
+      "seats": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "button": "E",
+      "street": "flop",
+      "states": [
+        "active",
+        "active",
+        "active",
+        "active",
+        "active",
+        "active",
+        "active",
+        "active",
+        "active"
+      ],
+      "expected": {
+        "sb": "F",
+        "bb": "G",
+        "order": [
+          "F",
+          "G",
+          "H",
+          "I",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ]
+      }
+    },
+    {
+      "id": "position-16",
+      "seats": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "button": "I",
+      "street": "turn",
+      "states": [
+        "folded",
+        "all-in",
+        "active",
+        "active",
+        "folded",
+        "active",
+        "all-in",
+        "active",
+        "active"
+      ],
+      "expected": {
+        "sb": "A",
+        "bb": "B",
+        "order": [
+          "C",
+          "D",
+          "F",
+          "H",
+          "I"
+        ]
+      }
+    },
+    {
+      "id": "position-17",
+      "seats": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "button": "D",
+      "street": "river",
+      "states": [
+        "active",
+        "all-in",
+        "active",
+        "folded",
+        "all-in",
+        "folded",
+        "active",
+        "active",
+        "folded"
+      ],
+      "expected": {
+        "sb": "E",
+        "bb": "F",
+        "order": [
+          "G",
+          "H",
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "id": "position-18",
+      "seats": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "button": "G",
+      "street": "river",
+      "states": [
+        "all-in",
+        "folded",
+        "all-in",
+        "folded",
+        "folded",
+        "folded",
+        "folded",
+        "folded",
+        "folded"
+      ],
+      "expected": {
+        "sb": "H",
+        "bb": "I",
+        "order": []
+      }
+    }
+  ]
+}

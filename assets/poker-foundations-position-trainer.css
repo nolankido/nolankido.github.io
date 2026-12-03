@@ -1,0 +1,22 @@
+/* Scoped, text-first clockwise table and native controls. */
+.pfpos .pfpos-case { margin-block: .75rem; }
+.pfpos .pfpos-case > summary { min-height: 44px; padding-block: .55rem; }
+.pfpos .pfpos-table { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: repeat(3,minmax(2.5rem,auto)); gap: .35rem; border: 1px solid currentColor; border-radius: 1.25rem; padding: .35rem; max-inline-size: 34rem; }
+.pfpos .pfpos-size-9 { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.pfpos .pfpos-seat { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 1px solid currentColor; border-radius: .4rem; padding: .15rem; font-size: .8rem; overflow-wrap: anywhere; min-inline-size: 0; }
+.pfpos .pfpos-col-1 { grid-column: 1; }
+.pfpos .pfpos-col-2 { grid-column: 2; }
+.pfpos .pfpos-col-3 { grid-column: 3; }
+.pfpos .pfpos-col-4 { grid-column: 4; }
+.pfpos .pfpos-row-1 { grid-row: 1; }
+.pfpos .pfpos-row-2 { grid-row: 2; }
+.pfpos .pfpos-row-3 { grid-row: 3; }
+.pfpos .pfpos-roster { padding-inline-start: 1.5rem; }
+.pfpos fieldset { min-inline-size: 0; padding: .65rem; border: 1px solid currentColor; }
+.pfpos fieldset[hidden] { display: none !important; }
+.pfpos fieldset label { display: block; margin-block: .45rem; }
+.pfpos select, .pfpos button { max-inline-size: 100%; min-height: 44px; font: inherit; }
+.pfpos select { display: block; inline-size: 100%; }
+.pfpos :is(button,select,summary):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.pfpos .pfpos-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .75rem; }
+.pfpos [data-pfpos-status] { overflow-wrap: anywhere; }

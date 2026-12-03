@@ -218,6 +218,8 @@ def render(catalog, content, card_renderer, progress_renderer=None):
     if content['video']:
         parts.append('<p>Optional video: ' + link(content['video']['companionPath'], 'Video companion') + ' · ' + link(content['video']['transcriptPath'], 'Transcript') + '</p>')
     parts.append('<details class="poker-details"><summary>Optional references</summary><ul>' + ''.join('<li>' + link(p, p.rstrip('/').rsplit('/', 1)[-1].replace('-', ' ').capitalize()) + '</li>' for p in lesson['referencePaths']) + '</ul></details>')
+    if lesson['id'] in {'L06', 'L07'}:
+        parts.append('<p>Apply this idea in the ' + link(HOME + '#pf-position-trainer', 'position and action-order trainer (P04)') + '.</p>')
     if lesson['moduleId'] == 'M02':
         parts.append('<p class="small-copy">Tournament rule reference: ' + link('https://www.pokertda.com/view-poker-tda-rules/', 'Poker TDA 2026 rules v1.1 (September 21, 2026)') + '. See rules 23, 36, 45, 49 and 60; venue procedures can differ. Examples are bounded teaching models, not live rulings.</p>')
     if lesson['id'] in {'L08','L09'}:
