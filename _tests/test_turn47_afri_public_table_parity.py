@@ -23,6 +23,38 @@ UNITS = {'M01': '%', 'M02': '%', 'M03': '%', 'M04': '%',
          'M08': 'USD million', 'M09': 'USD million', 'M10': 'ratio', 'M11': 'ratio'}
 
 
+def reviewed_metric_fields(reference):
+    """Derive the fixed v0.1 labels and displayed formulas from the reference inputs.
+
+    This validates the reviewed presentation, not arbitrary algebraic equivalence
+    or new source evidence. The separate download verifier recomputes the values.
+    """
+    x = reference['inputs']
+    f26 = x['operating_cash_2026'] - x['capex_2026']
+    f25 = x['operating_cash_2025'] - x['capex_2025']
+    debt = x['current_debt_2026'] + x['noncurrent_debt_2026']
+    return {
+        'M01': ('Net sales growth, FY2026',
+                f"({x['net_sales_2026']}/{x['net_sales_2025']} − 1) × 100"),
+        'M02': ('Merchandise margin, FY2026',
+                f"({x['net_sales_2026']} − {x['merchandise_costs_2026']})/{x['net_sales_2026']} × 100"),
+        'M03': ('Merchandise margin, FY2025',
+                f"({x['net_sales_2025']} − {x['merchandise_costs_2025']})/{x['net_sales_2025']} × 100"),
+        'M04': ('Net income growth, FY2026',
+                f"({x['net_income_2026']}/{x['net_income_2025']} − 1) × 100"),
+        'M05': ('Free cash flow, FY2026',
+                f"{x['operating_cash_2026']} − {x['capex_2026']}"),
+        'M06': ('Free cash flow, FY2025',
+                f"{x['operating_cash_2025']} − {x['capex_2025']}"),
+        'M07': ('Free cash flow growth', f"({f26}/{f25} − 1) × 100"),
+        'M08': ('Separately identifiable debt',
+                f"{x['current_debt_2026']} + {x['noncurrent_debt_2026']}"),
+        'M09': ('Current portion of long-term debt', 'Reported balance-sheet line'),
+        'M10': ('Debt/equity', f"{debt}/{x['equity_2026']}"),
+        'M11': ('Cash/current debt', f"{x['cash_2026']}/{x['current_debt_2026']}"),
+    }
+
+
 class ResearchTables(HTMLParser):
     """Read actual table rows, not text matches inside comments or scripts."""
     def __init__(self, document):
@@ -124,6 +156,13 @@ def validate_tables(document, reference):
         actual_values[row[0]] = row[3:]
     if actual_values != expected_values:
         raise ValueError('Report metric values or units differ from reference')
+    actual_fields = {row[0]: row[1:3] for row in metrics[1:]}
+    expected_fields = reviewed_metric_fields(reference)
+    if actual_fields != expected_fields:
+        differences = sorted(key for key in set(actual_fields) | set(expected_fields)
+                             if actual_fields.get(key) != expected_fields.get(key))
+        raise ValueError('Report metric labels or formulas differ from reviewed reference: '
+                         + ', '.join(differences))
     return tables
 
 
@@ -186,6 +225,38 @@ class AFRIPublicTableParityTests(unittest.TestCase):
 
     def test_formula_drift_between_source_and_public_is_rejected(self):
         changed = self.replace_once(self.public, '<td>15825 − 6435</td>', '<td>15825 − 6436</td>')
+        with self.assertRaisesRegex(ValueError, 'metric labels or formulas'):
+            validate_pair(self.source, changed, self.reference)
+
+    def test_matching_wrong_metric_labels_cannot_pass(self):
+        for row in ResearchTables(self.source).tables[METRICS][1:]:
+            with self.subTest(metric=row[0]):
+                old, new = '<td>' + row[1] + '</td>', '<td>Wrong financial metric</td>'
+                with self.assertRaisesRegex(ValueError, 'metric labels or formulas'):
+                    validate_pair(self.replace_once(self.source, old, new),
+                                  self.replace_once(self.public, old, new), self.reference)
+
+    def test_matching_wrong_formulas_or_source_lines_cannot_pass(self):
+        for row in ResearchTables(self.source).tables[METRICS][1:]:
+            with self.subTest(metric=row[0]):
+                old, new = '<td>' + row[2] + '</td>', '<td>Wrong calculation or source</td>'
+                with self.assertRaisesRegex(ValueError, 'metric labels or formulas'):
+                    validate_pair(self.replace_once(self.source, old, new),
+                                  self.replace_once(self.public, old, new), self.reference)
+
+    def test_changed_reference_operands_require_updated_formulas(self):
+        for field in ('net_sales_2025', 'capex_2026', 'noncurrent_debt_2026'):
+            with self.subTest(field=field):
+                # Simulate a stale table while the reference operands drift.
+                reference = json.loads(json.dumps(self.reference))
+                reference['inputs'][field] += 1
+                with self.assertRaisesRegex(ValueError, 'metric labels or formulas'):
+                    validate_pair(self.source, self.public, reference)
+
+    def test_source_public_row_order_still_requires_parity(self):
+        first = re.search(r'<tr><th scope="row">M01</th>.*?</tr>', self.public).group()
+        second = re.search(r'<tr><th scope="row">M02</th>.*?</tr>', self.public).group()
+        changed = self.replace_once(self.public, first + second, second + first)
         with self.assertRaisesRegex(ValueError, 'Authored and generated'):
             validate_pair(self.source, changed, self.reference)
 
