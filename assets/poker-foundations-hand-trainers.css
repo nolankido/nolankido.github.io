@@ -1,0 +1,14 @@
+/* Scoped native controls for expanded hand trainers. */
+.pfht .pfht-case { margin-block: .75rem; }
+.pfht .pfht-case > summary { min-height: 44px; padding-block: .55rem; }
+.pfht fieldset { min-inline-size: 0; border: 1px solid currentColor; padding: .75rem; margin-block: 1rem; }
+.pfht fieldset[hidden] { display: none !important; }
+.pfht fieldset > label { display: block; margin-block: .5rem; }
+.pfht select, .pfht button { max-inline-size: 100%; min-height: 44px; font: inherit; }
+.pfht select { display: block; inline-size: 100%; }
+.pfht .pfht-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .5rem; }
+.pfht .pfht-card { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .35rem; overflow-wrap: anywhere; border: 1px solid currentColor; }
+.pfht .pfht-card input { flex: 0 0 auto; inline-size: 1.25rem; block-size: 1.25rem; }
+.pfht .pfht-card:focus-within, .pfht :is(button,select,summary):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.pfht .pfht-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .75rem; }
+.pfht [data-pfht-status] { overflow-wrap: anywhere; }

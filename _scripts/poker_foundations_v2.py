@@ -207,7 +207,10 @@ def render(catalog, content, card_renderer, progress_renderer=None):
         parts.append(components.choices_feedback(q, link) + '</section>')
     if len(content['questions']) > core:
         parts.append('</div></details>')
+    if lesson['id'] == 'L03':
+        parts.append('<p>Compare both categories, kickers and ties in the ' + link(HOME + '#pf-hand-rankings', 'hand rankings trainer (P01)') + '.</p>')
     if lesson['id'] == 'L04':
+        parts.append('<p>Choose any equally strongest selection in the ' + link(HOME + '#pf-best-five', 'best-five card builder (P02)') + '.</p>')
         parts.append('<p>Build actual five-card selections in the existing ' + link(HOME + '#card-basics', 'card and hand-building practice') + '.</p>')
     if lesson['id'] == 'L05':
         parts.append('<p>For a second complete hand, use the ' + link(HOME + '#first-hand-practice', 'original guided hand') + ' or the ' + link('/poker/beginner-checkpoint/#course-hand', 'beginner checkpoint') + '. Explain the result before revealing feedback.</p>')
