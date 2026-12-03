@@ -189,5 +189,8 @@ def question_contract(scenario):
     from poker_foundations_math import KINDS as math_kinds, contract as math_contract
     if kind in math_kinds:
         return math_contract(scenario)
+    from poker_foundations_capstone import KINDS as capstone_kinds, contract as capstone_contract
+    if kind in capstone_kinds:
+        return capstone_contract(scenario)
     from poker_foundations_basics import contract
     return contract(scenario)

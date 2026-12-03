@@ -943,7 +943,7 @@
     "date": "2026-10-08",
     "updated": "2026-12-03",
     "poker_guide": true,
-    "revision": "Added five draft Poker Mathematics and Reasoning lessons with exact target probabilities, pot odds, split-pot equity, chip expected value and blocked range combinations."
+    "revision": "Authored Module 6 draft, with formats, etiquette, responsible play, three scripted hands and final self-assessment. All 30 expanded lesson topics are drafted; original six-stage course retained."
   },
   {
     "id": "poker-cash-game-study",
@@ -1450,9 +1450,9 @@
     "source": "poker/first-decisions.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-12-02",
+    "updated": "2026-12-03",
     "poker_guide": true,
-    "revision": "Added draft expanded-course lessons L01, L02 and L08 on the objective, cards, ranks, suits and legal betting actions; original short lesson and full reference retained."
+    "revision": "Added L26 and L27 on formats and etiquette; earlier expanded and original lessons retained."
   },
   {
     "id": "poker-starting-hand-decisions",
@@ -1494,7 +1494,7 @@
     "date": "2026-10-14",
     "updated": "2026-12-03",
     "poker_guide": true,
-    "revision": "Added expanded draft L22 on exact one-card and two-card target probabilities and shortcut limitations, alongside earlier expanded lessons and the original reference."
+    "revision": "Added L29 with three independent scripted hands and seven practice checks; earlier expanded and original lessons retained."
   },
   {
     "id": "poker-ranges-for-beginners",
@@ -1508,7 +1508,7 @@
     "date": "2026-10-14",
     "updated": "2026-12-03",
     "poker_guide": true,
-    "revision": "Added expanded draft L25 on physical combinations, blockers and normalized per-combination weights, alongside L13 and the original reference."
+    "revision": "Added L30 with eight final self-assessment questions and targeted review links; earlier expanded and original lessons retained."
   },
   {
     "id": "poker-betting-with-a-purpose",
@@ -1522,7 +1522,7 @@
     "date": "2026-10-14",
     "updated": "2026-12-03",
     "poker_guide": true,
-    "revision": "Added expanded draft L23 and L24 on pot odds, split-pot equity and simplified chip EV relative to folding, alongside earlier lessons and the original reference."
+    "revision": "Added L28 on variance, spending limits and responsible no-wager study; earlier expanded and original lessons retained."
   },
   {
     "id": "poker-beginner-checkpoint",

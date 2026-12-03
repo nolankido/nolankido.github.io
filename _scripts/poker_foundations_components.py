@@ -6,6 +6,7 @@ import poker_foundations_table as table
 import poker_foundations_preflop as preflop
 import poker_foundations_postflop as postflop
 import poker_foundations_math as math_questions
+import poker_foundations_capstone as capstone
 
 
 def amount(value):
@@ -42,6 +43,8 @@ def table_summary(seats, pot):
 def scenario_view(scenario, card_renderer):
     """Validate before rendering. No secret cards or hidden answer state."""
     rules.question_contract(scenario)
+    if scenario['kind'] in capstone.KINDS:
+        return capstone.scenario_view(scenario, card_renderer, card_group)
     if scenario['kind'] in math_questions.KINDS:
         return math_questions.scenario_view(scenario, card_renderer, card_group)
     if scenario['kind'] in postflop.KINDS:

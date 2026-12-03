@@ -10,6 +10,7 @@ import poker_foundations_table as table
 import poker_foundations_preflop as preflop
 import poker_foundations_postflop as postflop
 import poker_foundations_math as math_questions
+import poker_foundations_capstone as capstone
 
 CATALOG = '_source/poker/foundations-curriculum.json'
 PILOTS = '_source/poker/foundations-pilots.json'
@@ -25,7 +26,8 @@ CORE_QUESTIONS = {'L01': 2, 'L02': 2, 'L03': 3, 'L04': 2, 'L05': 5,
                   'L06': 2, 'L07': 2, 'L08': 3, 'L09': 4, 'L10': 4,
                   'L11': 3, 'L12': 3, 'L13': 3, 'L14': 3, 'L15': 3,
                   'L16': 3, 'L17': 3, 'L18': 3, 'L19': 3, 'L20': 3,
-                  'L21': 3, 'L22': 3, 'L23': 3, 'L24': 3, 'L25': 3}
+                  'L21': 3, 'L22': 3, 'L23': 3, 'L24': 3, 'L25': 3,
+                  'L26': 3, 'L27': 3, 'L28': 3, 'L29': 5, 'L30': 8}
 
 
 def require(condition, message):
@@ -114,7 +116,10 @@ def validate(catalog, bank, public):
             scenario = q['scenario']
             require(isinstance(scenario, dict), 'invalid scenario')
             kind = scenario.get('kind')
-            if kind in math_questions.KINDS:
+            if kind in capstone.KINDS:
+                expected_claim = 'reasoning'
+                capstone.validate_question(q)
+            elif kind in math_questions.KINDS:
                 expected_claim = math_questions.claim_type(scenario)
             elif kind in postflop.KINDS:
                 expected_claim = postflop.claim_type(scenario)
@@ -137,6 +142,8 @@ def validate(catalog, bank, public):
                     require(option['id'] in options and option['text'] == preflop.option_label(q['scenario'], option['id']), 'option label does not match the scenario')
                 elif q['scenario']['kind'] in postflop.KINDS:
                     require(option['id'] in options and option['text'] == postflop.option_label(q['scenario'], option['id']), 'option label does not match the scenario')
+                elif q['scenario']['kind'] in capstone.KINDS:
+                    require(option['id'] in options and option['text'] == capstone.option_label(q['scenario'], option['id']), 'option label does not match the capstone case')
                 elif q['scenario']['kind'] in math_questions.KINDS:
                     require(option['id'] in options and option['text'] == math_questions.option_label(q['scenario'], option['id']), 'option label does not match the scenario')
             require({o['id'] for o in q['options']} == options and q['expected'] == expected, 'incorrect expected answer or choice IDs')
@@ -230,12 +237,29 @@ def render(catalog, content, card_renderer, progress_renderer=None):
         parts.append('<p>Practice the current-pot convention in the ' + link('/poker/pot-odds-workshop/', 'pot odds workshop') + ' and check the inputs before using the ' + link('/poker/study-calculators/', 'study calculators') + '.</p>')
     if lesson['id'] == 'L25':
         parts.append('<p><strong>Module checkpoint:</strong> Count unique targets, calculate the next-card probability, derive the call threshold and simplified EV, then explain how a different assumed range could change the result. Keep the target and equity models separate.</p>')
+    if lesson['moduleId'] == 'M06':
+        parts.append('<p class="small-copy">These are fictional, bounded study exercises. Venue procedures vary; consult the dealer or applicable rules, and do not use study aids during a live hand. No wager is needed.</p>')
+    if lesson['id'] == 'L29':
+        parts.append('<p>Rehearse another complete hand in the ' + link('/poker/beginner-checkpoint/#course-hand', 'original changed-hand checkpoint') + '. Keep the session examples independent and explain each contribution before looking at results.</p>')
+    if lesson['id'] == 'L30':
+        review = [('1: best five', 'L04'), ('2: initial action order', 'L07'), ('3: effective stacks', 'L14'),
+                  ('4: draw targets', 'L17'), ('5: call price', 'L23'), ('6: range combinations', 'L25'),
+                  ('7: modeled chip EV', 'L24'), ('8: responsible review', 'L28')]
+        parts.append(heading('review-map', 'Choose a review lesson from your own answers'))
+        parts.append('<p>Review every missed, guessed or assisted explanation. If all eight explanations are clear, choose fresh practice. These links do not record scores or infer mastery.</p><ul>')
+        for label, ident in review:
+            target = next(x for x in catalog['lessons'] if x['id'] == ident)
+            parts.append('<li>' + link(location(target), label + ' — ' + target['title']) + '</li>')
+        parts.append('</ul><p>Continue with ' + link('/poker/beginner-practice/', 'free mixed practice') + ' or ' + link('/poker/beginner-checkpoint/#course-hand', 'the original changed-hand checkpoint') + '.</p>')
     index = catalog['lessons'].index(lesson)
     previous = catalog['lessons'][index-1] if index else None
     following = catalog['lessons'][index+1] if index+1 < len(catalog['lessons']) else None
     next_href = location(following) if following and following['status'] == 'pilot' else '#course-first-pass-title'
     next_label = 'Next: ' + following['title'] if following and following['status'] == 'pilot' else 'Continue to the existing short lesson'
     prev_href = location(previous) if previous and previous['status'] == 'pilot' else HOME + '#beginner-practice'
+    if following is None:
+        next_href, next_label = HOME + '#pf-dashboard', 'Return to the learning dashboard'
+        parts.append('<p>All 30 draft lesson topics have been authored. Choose a review task or stop here; there is no certificate or required purchase.</p>')
     if following and following['moduleId'] != lesson['moduleId']:
         next_module = next(m for m in catalog['modules'] if m['id'] == following['moduleId'])
         if following['status'] == 'pilot':
