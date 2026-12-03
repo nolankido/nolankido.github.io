@@ -1,0 +1,10 @@
+/* Scoped text-first guided replay, with native no-script fallback. */
+.pfgr .pfgr-case { margin-block: .75rem; }
+.pfgr .pfgr-case > summary { min-height:44px; padding-block:.55rem; }
+.pfgr .pfgr-frame { border:1px solid currentColor; border-radius:.5rem; padding:.7rem; margin-block:.75rem; min-inline-size:0; overflow-wrap:anywhere; }
+.pfgr .pfgr-frame[hidden], .pfgr [data-pfgr-controls][hidden] { display:none !important; }
+.pfgr .pfgr-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:.75rem; }
+.pfgr button { min-height:44px; max-inline-size:100%; font:inherit; }
+.pfgr :is(button,summary):focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.pfgr .pfgr-ledger { padding-inline-start:1.4rem; }
+.pfgr [data-pfgr-status] { overflow-wrap:anywhere; }

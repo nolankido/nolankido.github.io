@@ -269,3 +269,7 @@ See [turn-13-position-trainer.md](turn-13-position-trainer.md). Added P04 with 1
 ## T14 betting and side-pot simulators (2026-12-03)
 
 See [turn-14-betting-tools.md](turn-14-betting-tools.md). Added bounded P05 single-street simulator and P10 settled showdown exercises: ten fixtures each, legal action bounds, cumulative short all-in reopening, matched chips, folded eligibility, uncalled returns, separate pot splits and odd-counter policy. L08-L10 and practice-hub links. Existing 199-question bank and previous trainers unchanged. Exact JS test body and legacy evaluator in isolated V8: 1,010 completed rounds, 4,940 transitions, 2,010 settlements, 27 rejection controls, 26,832 assertions passed. Python and full-site/Node CLI/browser release checks pending. Source implementation staged; T15 next after readback.
+
+## T15 guided poker table and simulated tournament (2026-12-03)
+
+See [turn-15-guided-replays.md](turn-15-guided-replays.md). Four complete standalone hand replays and three linked tournament hands; 70 hand frames, 40 actions, deterministic legal reducer/settlement reuse, independent Python build validation and no-wager native replay navigation. Tournament conserves 180 counters across big blinds 2/4/8 with two eliminations and correct heads-up blind order. Exact connector V8 checks: seven full terminal ledgers, 309 navigation checks, 20 rejection controls, 611 assertions passed. Python/build/browser release gates pending; existing question bank unchanged. T16A next after verification.

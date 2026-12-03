@@ -1,0 +1,3615 @@
+{
+  "version": 1,
+  "hands": [
+    {
+      "id": "hand-01",
+      "title": "Win without a showdown",
+      "players": [
+        "A",
+        "B",
+        "C"
+      ],
+      "stacks": [
+        100,
+        100,
+        100
+      ],
+      "button": 0,
+      "bb": 2,
+      "holdings": [
+        [
+          "As",
+          "Qd"
+        ],
+        [
+          "Kh",
+          "Kc"
+        ],
+        [
+          "8c",
+          "7d"
+        ]
+      ],
+      "board": [
+        "Ah",
+        "8s",
+        "3d",
+        "2h",
+        "Jc"
+      ],
+      "rounds": [
+        [
+          [
+            "A",
+            "raise",
+            6
+          ],
+          [
+            "B",
+            "fold"
+          ],
+          [
+            "C",
+            "fold"
+          ]
+        ]
+      ],
+      "expected": {
+        "end": "fold-out",
+        "final": [
+          103,
+          99,
+          98
+        ],
+        "pots": [
+          5
+        ],
+        "awards": [
+          5,
+          0,
+          0
+        ],
+        "refunds": [
+          0,
+          0,
+          0
+        ]
+      },
+      "frames": [
+        {
+          "kind": "street",
+          "street": "preflop",
+          "visible": 0,
+          "action": null,
+          "behind": [
+            100,
+            99,
+            98
+          ],
+          "paid": [
+            0,
+            1,
+            2
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 3,
+          "actor": "A",
+          "legal": [
+            "fold",
+            "call",
+            "raise",
+            "all-in"
+          ],
+          "wager": 2,
+          "call": 2,
+          "minTo": 4,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "preflop",
+          "visible": 0,
+          "action": {
+            "seat": "A",
+            "type": "raise",
+            "add": 6,
+            "to": 6,
+            "increase": 4
+          },
+          "behind": [
+            94,
+            99,
+            98
+          ],
+          "paid": [
+            6,
+            1,
+            2
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 9,
+          "actor": "B",
+          "legal": [
+            "fold",
+            "call",
+            "raise",
+            "all-in"
+          ],
+          "wager": 6,
+          "call": 5,
+          "minTo": 10,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "preflop",
+          "visible": 0,
+          "action": {
+            "seat": "B",
+            "type": "fold",
+            "add": 0,
+            "to": 1,
+            "increase": 0
+          },
+          "behind": [
+            94,
+            99,
+            98
+          ],
+          "paid": [
+            6,
+            1,
+            2
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            true,
+            false
+          ],
+          "pot": 9,
+          "actor": "C",
+          "legal": [
+            "fold",
+            "call",
+            "raise",
+            "all-in"
+          ],
+          "wager": 6,
+          "call": 4,
+          "minTo": 10,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "preflop",
+          "visible": 0,
+          "action": {
+            "seat": "C",
+            "type": "fold",
+            "add": 0,
+            "to": 2,
+            "increase": 0
+          },
+          "behind": [
+            98,
+            99,
+            98
+          ],
+          "paid": [
+            2,
+            1,
+            2
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            true,
+            true
+          ],
+          "pot": 5,
+          "actor": null,
+          "legal": [],
+          "wager": 2,
+          "call": null,
+          "minTo": null,
+          "refund": {
+            "seat": "A",
+            "amount": 4
+          },
+          "terminal": "fold-out"
+        },
+        {
+          "kind": "result",
+          "street": "preflop",
+          "visible": 0,
+          "action": null,
+          "behind": [
+            103,
+            99,
+            98
+          ],
+          "paid": [
+            0,
+            0,
+            0
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            true,
+            true
+          ],
+          "pot": 0,
+          "actor": null,
+          "legal": [],
+          "wager": 0,
+          "call": null,
+          "minTo": null,
+          "refund": null,
+          "terminal": "fold-out",
+          "awards": [
+            5,
+            0,
+            0
+          ],
+          "refunds": [
+            0,
+            0,
+            0
+          ],
+          "pots": [
+            {
+              "amount": 5,
+              "eligible": [
+                "A"
+              ],
+              "winners": [
+                "A"
+              ],
+              "distribution": [
+                {
+                  "seat": "A",
+                  "amount": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hand-02",
+      "title": "Four streets and a showdown",
+      "players": [
+        "A",
+        "B"
+      ],
+      "stacks": [
+        100,
+        100
+      ],
+      "button": 0,
+      "bb": 2,
+      "holdings": [
+        [
+          "As",
+          "Qd"
+        ],
+        [
+          "Kh",
+          "Kc"
+        ]
+      ],
+      "board": [
+        "Ah",
+        "8s",
+        "3d",
+        "2h",
+        "Jc"
+      ],
+      "rounds": [
+        [
+          [
+            "A",
+            "call"
+          ],
+          [
+            "B",
+            "check"
+          ]
+        ],
+        [
+          [
+            "B",
+            "check"
+          ],
+          [
+            "A",
+            "bet",
+            6
+          ],
+          [
+            "B",
+            "call"
+          ]
+        ],
+        [
+          [
+            "B",
+            "check"
+          ],
+          [
+            "A",
+            "check"
+          ]
+        ],
+        [
+          [
+            "B",
+            "bet",
+            10
+          ],
+          [
+            "A",
+            "call"
+          ]
+        ]
+      ],
+      "expected": {
+        "end": "showdown",
+        "final": [
+          118,
+          82
+        ],
+        "pots": [
+          36
+        ],
+        "awards": [
+          36,
+          0
+        ],
+        "refunds": [
+          0,
+          0
+        ]
+      },
+      "frames": [
+        {
+          "kind": "street",
+          "street": "preflop",
+          "visible": 0,
+          "action": null,
+          "behind": [
+            99,
+            98
+          ],
+          "paid": [
+            1,
+            2
+          ],
+          "earlier": [
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false
+          ],
+          "pot": 3,
+          "actor": "A",
+          "legal": [
+            "fold",
+            "call",
+            "raise",
+            "all-in"
+          ],
+          "wager": 2,
+          "call": 1,
+          "minTo": 4,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "preflop",
+          "visible": 0,
+          "action": {
+            "seat": "A",
+            "type": "call",
+            "add": 1,
+            "to": 2,
+            "increase": 0
+          },
+          "behind": [
+            98,
+            98
+          ],
+          "paid": [
+            2,
+            2
+          ],
+          "earlier": [
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false
+          ],
+          "pot": 4,
+          "actor": "B",
+          "legal": [
+            "check",
+            "raise",
+            "all-in"
+          ],
+          "wager": 2,
+          "call": 0,
+          "minTo": 4,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "preflop",
+          "visible": 0,
+          "action": {
+            "seat": "B",
+            "type": "check",
+            "add": 0,
+            "to": 2,
+            "increase": 0
+          },
+          "behind": [
+            98,
+            98
+          ],
+          "paid": [
+            2,
+            2
+          ],
+          "earlier": [
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false
+          ],
+          "pot": 4,
+          "actor": null,
+          "legal": [],
+          "wager": 2,
+          "call": null,
+          "minTo": null,
+          "refund": null,
+          "terminal": "street complete"
+        },
+        {
+          "kind": "street",
+          "street": "flop",
+          "visible": 3,
+          "action": null,
+          "behind": [
+            98,
+            98
+          ],
+          "paid": [
+            0,
+            0
+          ],
+          "earlier": [
+            2,
+            2
+          ],
+          "folded": [
+            false,
+            false
+          ],
+          "pot": 4,
+          "actor": "B",
+          "legal": [
+            "check",
+            "bet",
+            "all-in"
+          ],
+          "wager": 0,
+          "call": 0,
+          "minTo": 2,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "flop",
+          "visible": 3,
+          "action": {
+            "seat": "B",
+            "type": "check",
+            "add": 0,
+            "to": 0,
+            "increase": 0
+          },
+          "behind": [
+            98,
+            98
+          ],
+          "paid": [
+            0,
+            0
+          ],
+          "earlier": [
+            2,
+            2
+          ],
+          "folded": [
+            false,
+            false
+          ],
+          "pot": 4,
+          "actor": "A",
+          "legal": [
+            "check",
+            "bet",
+            "all-in"
+          ],
+          "wager": 0,
+          "call": 0,
+          "minTo": 2,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "flop",
+          "visible": 3,
+          "action": {
+            "seat": "A",
+            "type": "bet",
+            "add": 6,
+            "to": 6,
+            "increase": 6
+          },
+          "behind": [
+            92,
+            98
+          ],
+          "paid": [
+            6,
+            0
+          ],
+          "earlier": [
+            2,
+            2
+          ],
+          "folded": [
+            false,
+            false
+          ],
+          "pot": 10,
+          "actor": "B",
+          "legal": [
+            "fold",
+            "call",
+            "raise",
+            "all-in"
+          ],
+          "wager": 6,
+          "call": 6,
+          "minTo": 12,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "flop",
+          "visible": 3,
+          "action": {
+            "seat": "B",
+            "type": "call",
+            "add": 6,
+            "to": 6,
+            "increase": 0
+          },
+          "behind": [
+            92,
+            92
+          ],
+          "paid": [
+            6,
+            6
+          ],
+          "earlier": [
+            2,
+            2
+          ],
+          "folded": [
+            false,
+            false
+          ],
+          "pot": 16,
+          "actor": null,
+          "legal": [],
+          "wager": 6,
+          "call": null,
+          "minTo": null,
+          "refund": null,
+          "terminal": "street complete"
+        },
+        {
+          "kind": "street",
+          "street": "turn",
+          "visible": 4,
+          "action": null,
+          "behind": [
+            92,
+            92
+          ],
+          "paid": [
+            0,
+            0
+          ],
+          "earlier": [
+            8,
+            8
+          ],
+          "folded": [
+            false,
+            false
+          ],
+          "pot": 16,
+          "actor": "B",
+          "legal": [
+            "check",
+            "bet",
+            "all-in"
+          ],
+          "wager": 0,
+          "call": 0,
+          "minTo": 2,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "turn",
+          "visible": 4,
+          "action": {
+            "seat": "B",
+            "type": "check",
+            "add": 0,
+            "to": 0,
+            "increase": 0
+          },
+          "behind": [
+            92,
+            92
+          ],
+          "paid": [
+            0,
+            0
+          ],
+          "earlier": [
+            8,
+            8
+          ],
+          "folded": [
+            false,
+            false
+          ],
+          "pot": 16,
+          "actor": "A",
+          "legal": [
+            "check",
+            "bet",
+            "all-in"
+          ],
+          "wager": 0,
+          "call": 0,
+          "minTo": 2,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "turn",
+          "visible": 4,
+          "action": {
+            "seat": "A",
+            "type": "check",
+            "add": 0,
+            "to": 0,
+            "increase": 0
+          },
+          "behind": [
+            92,
+            92
+          ],
+          "paid": [
+            0,
+            0
+          ],
+          "earlier": [
+            8,
+            8
+          ],
+          "folded": [
+            false,
+            false
+          ],
+          "pot": 16,
+          "actor": null,
+          "legal": [],
+          "wager": 0,
+          "call": null,
+          "minTo": null,
+          "refund": null,
+          "terminal": "street complete"
+        },
+        {
+          "kind": "street",
+          "street": "river",
+          "visible": 5,
+          "action": null,
+          "behind": [
+            92,
+            92
+          ],
+          "paid": [
+            0,
+            0
+          ],
+          "earlier": [
+            8,
+            8
+          ],
+          "folded": [
+            false,
+            false
+          ],
+          "pot": 16,
+          "actor": "B",
+          "legal": [
+            "check",
+            "bet",
+            "all-in"
+          ],
+          "wager": 0,
+          "call": 0,
+          "minTo": 2,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "river",
+          "visible": 5,
+          "action": {
+            "seat": "B",
+            "type": "bet",
+            "add": 10,
+            "to": 10,
+            "increase": 10
+          },
+          "behind": [
+            92,
+            82
+          ],
+          "paid": [
+            0,
+            10
+          ],
+          "earlier": [
+            8,
+            8
+          ],
+          "folded": [
+            false,
+            false
+          ],
+          "pot": 26,
+          "actor": "A",
+          "legal": [
+            "fold",
+            "call",
+            "raise",
+            "all-in"
+          ],
+          "wager": 10,
+          "call": 10,
+          "minTo": 20,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "river",
+          "visible": 5,
+          "action": {
+            "seat": "A",
+            "type": "call",
+            "add": 10,
+            "to": 10,
+            "increase": 0
+          },
+          "behind": [
+            82,
+            82
+          ],
+          "paid": [
+            10,
+            10
+          ],
+          "earlier": [
+            8,
+            8
+          ],
+          "folded": [
+            false,
+            false
+          ],
+          "pot": 36,
+          "actor": null,
+          "legal": [],
+          "wager": 10,
+          "call": null,
+          "minTo": null,
+          "refund": null,
+          "terminal": "street complete"
+        },
+        {
+          "kind": "result",
+          "street": "river",
+          "visible": 5,
+          "action": null,
+          "behind": [
+            118,
+            82
+          ],
+          "paid": [
+            0,
+            0
+          ],
+          "earlier": [
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false
+          ],
+          "pot": 0,
+          "actor": null,
+          "legal": [],
+          "wager": 0,
+          "call": null,
+          "minTo": null,
+          "refund": null,
+          "terminal": "showdown",
+          "awards": [
+            36,
+            0
+          ],
+          "refunds": [
+            0,
+            0
+          ],
+          "pots": [
+            {
+              "amount": 36,
+              "eligible": [
+                "A",
+                "B"
+              ],
+              "winners": [
+                "A"
+              ],
+              "distribution": [
+                {
+                  "seat": "A",
+                  "amount": 36
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hand-03",
+      "title": "All-in runout and side pot",
+      "players": [
+        "A",
+        "B",
+        "C"
+      ],
+      "stacks": [
+        30,
+        60,
+        100
+      ],
+      "button": 0,
+      "bb": 2,
+      "holdings": [
+        [
+          "7d",
+          "6d"
+        ],
+        [
+          "Ah",
+          "Qh"
+        ],
+        [
+          "Ac",
+          "Jc"
+        ]
+      ],
+      "board": [
+        "As",
+        "8d",
+        "7c",
+        "7h",
+        "2s"
+      ],
+      "rounds": [
+        [
+          [
+            "A",
+            "all-in"
+          ],
+          [
+            "B",
+            "all-in"
+          ],
+          [
+            "C",
+            "call"
+          ]
+        ]
+      ],
+      "expected": {
+        "end": "showdown",
+        "final": [
+          90,
+          60,
+          40
+        ],
+        "pots": [
+          90,
+          60
+        ],
+        "awards": [
+          90,
+          60,
+          0
+        ],
+        "refunds": [
+          0,
+          0,
+          0
+        ]
+      },
+      "frames": [
+        {
+          "kind": "street",
+          "street": "preflop",
+          "visible": 0,
+          "action": null,
+          "behind": [
+            30,
+            59,
+            98
+          ],
+          "paid": [
+            0,
+            1,
+            2
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 3,
+          "actor": "A",
+          "legal": [
+            "fold",
+            "call",
+            "raise",
+            "all-in"
+          ],
+          "wager": 2,
+          "call": 2,
+          "minTo": 4,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "preflop",
+          "visible": 0,
+          "action": {
+            "seat": "A",
+            "type": "all-in",
+            "add": 30,
+            "to": 30,
+            "increase": 28
+          },
+          "behind": [
+            0,
+            59,
+            98
+          ],
+          "paid": [
+            30,
+            1,
+            2
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 33,
+          "actor": "B",
+          "legal": [
+            "fold",
+            "call",
+            "raise",
+            "all-in"
+          ],
+          "wager": 30,
+          "call": 29,
+          "minTo": 58,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "preflop",
+          "visible": 0,
+          "action": {
+            "seat": "B",
+            "type": "all-in",
+            "add": 59,
+            "to": 60,
+            "increase": 30
+          },
+          "behind": [
+            0,
+            0,
+            98
+          ],
+          "paid": [
+            30,
+            60,
+            2
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 92,
+          "actor": "C",
+          "legal": [
+            "fold",
+            "call"
+          ],
+          "wager": 60,
+          "call": 58,
+          "minTo": null,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "preflop",
+          "visible": 0,
+          "action": {
+            "seat": "C",
+            "type": "call",
+            "add": 58,
+            "to": 60,
+            "increase": 0
+          },
+          "behind": [
+            0,
+            0,
+            40
+          ],
+          "paid": [
+            30,
+            60,
+            60
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 150,
+          "actor": null,
+          "legal": [],
+          "wager": 60,
+          "call": null,
+          "minTo": null,
+          "refund": null,
+          "terminal": "all-in runout"
+        },
+        {
+          "kind": "runout",
+          "street": "flop",
+          "visible": 3,
+          "action": null,
+          "behind": [
+            0,
+            0,
+            40
+          ],
+          "paid": [
+            30,
+            60,
+            60
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 150,
+          "actor": null,
+          "legal": [],
+          "wager": 60,
+          "call": null,
+          "minTo": null,
+          "refund": null,
+          "terminal": "all-in runout"
+        },
+        {
+          "kind": "runout",
+          "street": "turn",
+          "visible": 4,
+          "action": null,
+          "behind": [
+            0,
+            0,
+            40
+          ],
+          "paid": [
+            30,
+            60,
+            60
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 150,
+          "actor": null,
+          "legal": [],
+          "wager": 60,
+          "call": null,
+          "minTo": null,
+          "refund": null,
+          "terminal": "all-in runout"
+        },
+        {
+          "kind": "runout",
+          "street": "river",
+          "visible": 5,
+          "action": null,
+          "behind": [
+            0,
+            0,
+            40
+          ],
+          "paid": [
+            30,
+            60,
+            60
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 150,
+          "actor": null,
+          "legal": [],
+          "wager": 60,
+          "call": null,
+          "minTo": null,
+          "refund": null,
+          "terminal": "all-in runout"
+        },
+        {
+          "kind": "result",
+          "street": "river",
+          "visible": 5,
+          "action": null,
+          "behind": [
+            90,
+            60,
+            40
+          ],
+          "paid": [
+            0,
+            0,
+            0
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 0,
+          "actor": null,
+          "legal": [],
+          "wager": 0,
+          "call": null,
+          "minTo": null,
+          "refund": null,
+          "terminal": "showdown",
+          "awards": [
+            90,
+            60,
+            0
+          ],
+          "refunds": [
+            0,
+            0,
+            0
+          ],
+          "pots": [
+            {
+              "amount": 90,
+              "eligible": [
+                "A",
+                "B",
+                "C"
+              ],
+              "winners": [
+                "A"
+              ],
+              "distribution": [
+                {
+                  "seat": "A",
+                  "amount": 90
+                }
+              ]
+            },
+            {
+              "amount": 60,
+              "eligible": [
+                "B",
+                "C"
+              ],
+              "winners": [
+                "B"
+              ],
+              "distribution": [
+                {
+                  "seat": "B",
+                  "amount": 60
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hand-04",
+      "title": "Folded chips and a shared-board tie",
+      "players": [
+        "A",
+        "B",
+        "C"
+      ],
+      "stacks": [
+        100,
+        100,
+        100
+      ],
+      "button": 0,
+      "bb": 2,
+      "holdings": [
+        [
+          "2h",
+          "3d"
+        ],
+        [
+          "Ah",
+          "Ad"
+        ],
+        [
+          "4h",
+          "5d"
+        ]
+      ],
+      "board": [
+        "As",
+        "Ks",
+        "Qs",
+        "Js",
+        "Ts"
+      ],
+      "rounds": [
+        [
+          [
+            "A",
+            "call"
+          ],
+          [
+            "B",
+            "call"
+          ],
+          [
+            "C",
+            "check"
+          ]
+        ],
+        [
+          [
+            "B",
+            "check"
+          ],
+          [
+            "C",
+            "bet",
+            6
+          ],
+          [
+            "A",
+            "call"
+          ],
+          [
+            "B",
+            "fold"
+          ]
+        ],
+        [
+          [
+            "C",
+            "check"
+          ],
+          [
+            "A",
+            "check"
+          ]
+        ],
+        [
+          [
+            "C",
+            "check"
+          ],
+          [
+            "A",
+            "check"
+          ]
+        ]
+      ],
+      "expected": {
+        "end": "showdown",
+        "final": [
+          101,
+          98,
+          101
+        ],
+        "pots": [
+          18
+        ],
+        "awards": [
+          9,
+          0,
+          9
+        ],
+        "refunds": [
+          0,
+          0,
+          0
+        ]
+      },
+      "frames": [
+        {
+          "kind": "street",
+          "street": "preflop",
+          "visible": 0,
+          "action": null,
+          "behind": [
+            100,
+            99,
+            98
+          ],
+          "paid": [
+            0,
+            1,
+            2
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 3,
+          "actor": "A",
+          "legal": [
+            "fold",
+            "call",
+            "raise",
+            "all-in"
+          ],
+          "wager": 2,
+          "call": 2,
+          "minTo": 4,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "preflop",
+          "visible": 0,
+          "action": {
+            "seat": "A",
+            "type": "call",
+            "add": 2,
+            "to": 2,
+            "increase": 0
+          },
+          "behind": [
+            98,
+            99,
+            98
+          ],
+          "paid": [
+            2,
+            1,
+            2
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 5,
+          "actor": "B",
+          "legal": [
+            "fold",
+            "call",
+            "raise",
+            "all-in"
+          ],
+          "wager": 2,
+          "call": 1,
+          "minTo": 4,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "preflop",
+          "visible": 0,
+          "action": {
+            "seat": "B",
+            "type": "call",
+            "add": 1,
+            "to": 2,
+            "increase": 0
+          },
+          "behind": [
+            98,
+            98,
+            98
+          ],
+          "paid": [
+            2,
+            2,
+            2
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 6,
+          "actor": "C",
+          "legal": [
+            "check",
+            "raise",
+            "all-in"
+          ],
+          "wager": 2,
+          "call": 0,
+          "minTo": 4,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "preflop",
+          "visible": 0,
+          "action": {
+            "seat": "C",
+            "type": "check",
+            "add": 0,
+            "to": 2,
+            "increase": 0
+          },
+          "behind": [
+            98,
+            98,
+            98
+          ],
+          "paid": [
+            2,
+            2,
+            2
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 6,
+          "actor": null,
+          "legal": [],
+          "wager": 2,
+          "call": null,
+          "minTo": null,
+          "refund": null,
+          "terminal": "street complete"
+        },
+        {
+          "kind": "street",
+          "street": "flop",
+          "visible": 3,
+          "action": null,
+          "behind": [
+            98,
+            98,
+            98
+          ],
+          "paid": [
+            0,
+            0,
+            0
+          ],
+          "earlier": [
+            2,
+            2,
+            2
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 6,
+          "actor": "B",
+          "legal": [
+            "check",
+            "bet",
+            "all-in"
+          ],
+          "wager": 0,
+          "call": 0,
+          "minTo": 2,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "flop",
+          "visible": 3,
+          "action": {
+            "seat": "B",
+            "type": "check",
+            "add": 0,
+            "to": 0,
+            "increase": 0
+          },
+          "behind": [
+            98,
+            98,
+            98
+          ],
+          "paid": [
+            0,
+            0,
+            0
+          ],
+          "earlier": [
+            2,
+            2,
+            2
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 6,
+          "actor": "C",
+          "legal": [
+            "check",
+            "bet",
+            "all-in"
+          ],
+          "wager": 0,
+          "call": 0,
+          "minTo": 2,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "flop",
+          "visible": 3,
+          "action": {
+            "seat": "C",
+            "type": "bet",
+            "add": 6,
+            "to": 6,
+            "increase": 6
+          },
+          "behind": [
+            98,
+            98,
+            92
+          ],
+          "paid": [
+            0,
+            0,
+            6
+          ],
+          "earlier": [
+            2,
+            2,
+            2
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 12,
+          "actor": "A",
+          "legal": [
+            "fold",
+            "call",
+            "raise",
+            "all-in"
+          ],
+          "wager": 6,
+          "call": 6,
+          "minTo": 12,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "flop",
+          "visible": 3,
+          "action": {
+            "seat": "A",
+            "type": "call",
+            "add": 6,
+            "to": 6,
+            "increase": 0
+          },
+          "behind": [
+            92,
+            98,
+            92
+          ],
+          "paid": [
+            6,
+            0,
+            6
+          ],
+          "earlier": [
+            2,
+            2,
+            2
+          ],
+          "folded": [
+            false,
+            false,
+            false
+          ],
+          "pot": 18,
+          "actor": "B",
+          "legal": [
+            "fold",
+            "call",
+            "raise",
+            "all-in"
+          ],
+          "wager": 6,
+          "call": 6,
+          "minTo": 12,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "flop",
+          "visible": 3,
+          "action": {
+            "seat": "B",
+            "type": "fold",
+            "add": 0,
+            "to": 0,
+            "increase": 0
+          },
+          "behind": [
+            92,
+            98,
+            92
+          ],
+          "paid": [
+            6,
+            0,
+            6
+          ],
+          "earlier": [
+            2,
+            2,
+            2
+          ],
+          "folded": [
+            false,
+            true,
+            false
+          ],
+          "pot": 18,
+          "actor": null,
+          "legal": [],
+          "wager": 6,
+          "call": null,
+          "minTo": null,
+          "refund": null,
+          "terminal": "street complete"
+        },
+        {
+          "kind": "street",
+          "street": "turn",
+          "visible": 4,
+          "action": null,
+          "behind": [
+            92,
+            98,
+            92
+          ],
+          "paid": [
+            0,
+            0,
+            0
+          ],
+          "earlier": [
+            8,
+            2,
+            8
+          ],
+          "folded": [
+            false,
+            true,
+            false
+          ],
+          "pot": 18,
+          "actor": "C",
+          "legal": [
+            "check",
+            "bet",
+            "all-in"
+          ],
+          "wager": 0,
+          "call": 0,
+          "minTo": 2,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "turn",
+          "visible": 4,
+          "action": {
+            "seat": "C",
+            "type": "check",
+            "add": 0,
+            "to": 0,
+            "increase": 0
+          },
+          "behind": [
+            92,
+            98,
+            92
+          ],
+          "paid": [
+            0,
+            0,
+            0
+          ],
+          "earlier": [
+            8,
+            2,
+            8
+          ],
+          "folded": [
+            false,
+            true,
+            false
+          ],
+          "pot": 18,
+          "actor": "A",
+          "legal": [
+            "check",
+            "bet",
+            "all-in"
+          ],
+          "wager": 0,
+          "call": 0,
+          "minTo": 2,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "turn",
+          "visible": 4,
+          "action": {
+            "seat": "A",
+            "type": "check",
+            "add": 0,
+            "to": 0,
+            "increase": 0
+          },
+          "behind": [
+            92,
+            98,
+            92
+          ],
+          "paid": [
+            0,
+            0,
+            0
+          ],
+          "earlier": [
+            8,
+            2,
+            8
+          ],
+          "folded": [
+            false,
+            true,
+            false
+          ],
+          "pot": 18,
+          "actor": null,
+          "legal": [],
+          "wager": 0,
+          "call": null,
+          "minTo": null,
+          "refund": null,
+          "terminal": "street complete"
+        },
+        {
+          "kind": "street",
+          "street": "river",
+          "visible": 5,
+          "action": null,
+          "behind": [
+            92,
+            98,
+            92
+          ],
+          "paid": [
+            0,
+            0,
+            0
+          ],
+          "earlier": [
+            8,
+            2,
+            8
+          ],
+          "folded": [
+            false,
+            true,
+            false
+          ],
+          "pot": 18,
+          "actor": "C",
+          "legal": [
+            "check",
+            "bet",
+            "all-in"
+          ],
+          "wager": 0,
+          "call": 0,
+          "minTo": 2,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "river",
+          "visible": 5,
+          "action": {
+            "seat": "C",
+            "type": "check",
+            "add": 0,
+            "to": 0,
+            "increase": 0
+          },
+          "behind": [
+            92,
+            98,
+            92
+          ],
+          "paid": [
+            0,
+            0,
+            0
+          ],
+          "earlier": [
+            8,
+            2,
+            8
+          ],
+          "folded": [
+            false,
+            true,
+            false
+          ],
+          "pot": 18,
+          "actor": "A",
+          "legal": [
+            "check",
+            "bet",
+            "all-in"
+          ],
+          "wager": 0,
+          "call": 0,
+          "minTo": 2,
+          "refund": null,
+          "terminal": null
+        },
+        {
+          "kind": "action",
+          "street": "river",
+          "visible": 5,
+          "action": {
+            "seat": "A",
+            "type": "check",
+            "add": 0,
+            "to": 0,
+            "increase": 0
+          },
+          "behind": [
+            92,
+            98,
+            92
+          ],
+          "paid": [
+            0,
+            0,
+            0
+          ],
+          "earlier": [
+            8,
+            2,
+            8
+          ],
+          "folded": [
+            false,
+            true,
+            false
+          ],
+          "pot": 18,
+          "actor": null,
+          "legal": [],
+          "wager": 0,
+          "call": null,
+          "minTo": null,
+          "refund": null,
+          "terminal": "street complete"
+        },
+        {
+          "kind": "result",
+          "street": "river",
+          "visible": 5,
+          "action": null,
+          "behind": [
+            101,
+            98,
+            101
+          ],
+          "paid": [
+            0,
+            0,
+            0
+          ],
+          "earlier": [
+            0,
+            0,
+            0
+          ],
+          "folded": [
+            false,
+            true,
+            false
+          ],
+          "pot": 0,
+          "actor": null,
+          "legal": [],
+          "wager": 0,
+          "call": null,
+          "minTo": null,
+          "refund": null,
+          "terminal": "showdown",
+          "awards": [
+            9,
+            0,
+            9
+          ],
+          "refunds": [
+            0,
+            0,
+            0
+          ],
+          "pots": [
+            {
+              "amount": 18,
+              "eligible": [
+                "A",
+                "C"
+              ],
+              "winners": [
+                "C",
+                "A"
+              ],
+              "distribution": [
+                {
+                  "seat": "C",
+                  "amount": 9
+                },
+                {
+                  "seat": "A",
+                  "amount": 9
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tournament": {
+    "id": "mini-tournament",
+    "hands": [
+      {
+        "id": "tourney-01",
+        "title": "Level 1: win a small pot",
+        "players": [
+          "A",
+          "B",
+          "C"
+        ],
+        "stacks": [
+          60,
+          60,
+          60
+        ],
+        "button": 0,
+        "bb": 2,
+        "holdings": [
+          [
+            "As",
+            "Qd"
+          ],
+          [
+            "Kh",
+            "Kc"
+          ],
+          [
+            "8c",
+            "7d"
+          ]
+        ],
+        "board": [
+          "Ah",
+          "8s",
+          "3d",
+          "2h",
+          "Jc"
+        ],
+        "rounds": [
+          [
+            [
+              "A",
+              "raise",
+              8
+            ],
+            [
+              "B",
+              "fold"
+            ],
+            [
+              "C",
+              "call"
+            ]
+          ],
+          [
+            [
+              "C",
+              "check"
+            ],
+            [
+              "A",
+              "bet",
+              12
+            ],
+            [
+              "C",
+              "fold"
+            ]
+          ]
+        ],
+        "expected": {
+          "end": "fold-out",
+          "final": [
+            69,
+            59,
+            52
+          ],
+          "pots": [
+            17
+          ],
+          "awards": [
+            17,
+            0,
+            0
+          ],
+          "refunds": [
+            0,
+            0,
+            0
+          ]
+        },
+        "frames": [
+          {
+            "kind": "street",
+            "street": "preflop",
+            "visible": 0,
+            "action": null,
+            "behind": [
+              60,
+              59,
+              58
+            ],
+            "paid": [
+              0,
+              1,
+              2
+            ],
+            "earlier": [
+              0,
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              false,
+              false
+            ],
+            "pot": 3,
+            "actor": "A",
+            "legal": [
+              "fold",
+              "call",
+              "raise",
+              "all-in"
+            ],
+            "wager": 2,
+            "call": 2,
+            "minTo": 4,
+            "refund": null,
+            "terminal": null
+          },
+          {
+            "kind": "action",
+            "street": "preflop",
+            "visible": 0,
+            "action": {
+              "seat": "A",
+              "type": "raise",
+              "add": 8,
+              "to": 8,
+              "increase": 6
+            },
+            "behind": [
+              52,
+              59,
+              58
+            ],
+            "paid": [
+              8,
+              1,
+              2
+            ],
+            "earlier": [
+              0,
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              false,
+              false
+            ],
+            "pot": 11,
+            "actor": "B",
+            "legal": [
+              "fold",
+              "call",
+              "raise",
+              "all-in"
+            ],
+            "wager": 8,
+            "call": 7,
+            "minTo": 14,
+            "refund": null,
+            "terminal": null
+          },
+          {
+            "kind": "action",
+            "street": "preflop",
+            "visible": 0,
+            "action": {
+              "seat": "B",
+              "type": "fold",
+              "add": 0,
+              "to": 1,
+              "increase": 0
+            },
+            "behind": [
+              52,
+              59,
+              58
+            ],
+            "paid": [
+              8,
+              1,
+              2
+            ],
+            "earlier": [
+              0,
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              true,
+              false
+            ],
+            "pot": 11,
+            "actor": "C",
+            "legal": [
+              "fold",
+              "call",
+              "raise",
+              "all-in"
+            ],
+            "wager": 8,
+            "call": 6,
+            "minTo": 14,
+            "refund": null,
+            "terminal": null
+          },
+          {
+            "kind": "action",
+            "street": "preflop",
+            "visible": 0,
+            "action": {
+              "seat": "C",
+              "type": "call",
+              "add": 6,
+              "to": 8,
+              "increase": 0
+            },
+            "behind": [
+              52,
+              59,
+              52
+            ],
+            "paid": [
+              8,
+              1,
+              8
+            ],
+            "earlier": [
+              0,
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              true,
+              false
+            ],
+            "pot": 17,
+            "actor": null,
+            "legal": [],
+            "wager": 8,
+            "call": null,
+            "minTo": null,
+            "refund": null,
+            "terminal": "street complete"
+          },
+          {
+            "kind": "street",
+            "street": "flop",
+            "visible": 3,
+            "action": null,
+            "behind": [
+              52,
+              59,
+              52
+            ],
+            "paid": [
+              0,
+              0,
+              0
+            ],
+            "earlier": [
+              8,
+              1,
+              8
+            ],
+            "folded": [
+              false,
+              true,
+              false
+            ],
+            "pot": 17,
+            "actor": "C",
+            "legal": [
+              "check",
+              "bet",
+              "all-in"
+            ],
+            "wager": 0,
+            "call": 0,
+            "minTo": 2,
+            "refund": null,
+            "terminal": null
+          },
+          {
+            "kind": "action",
+            "street": "flop",
+            "visible": 3,
+            "action": {
+              "seat": "C",
+              "type": "check",
+              "add": 0,
+              "to": 0,
+              "increase": 0
+            },
+            "behind": [
+              52,
+              59,
+              52
+            ],
+            "paid": [
+              0,
+              0,
+              0
+            ],
+            "earlier": [
+              8,
+              1,
+              8
+            ],
+            "folded": [
+              false,
+              true,
+              false
+            ],
+            "pot": 17,
+            "actor": "A",
+            "legal": [
+              "check",
+              "bet",
+              "all-in"
+            ],
+            "wager": 0,
+            "call": 0,
+            "minTo": 2,
+            "refund": null,
+            "terminal": null
+          },
+          {
+            "kind": "action",
+            "street": "flop",
+            "visible": 3,
+            "action": {
+              "seat": "A",
+              "type": "bet",
+              "add": 12,
+              "to": 12,
+              "increase": 12
+            },
+            "behind": [
+              40,
+              59,
+              52
+            ],
+            "paid": [
+              12,
+              0,
+              0
+            ],
+            "earlier": [
+              8,
+              1,
+              8
+            ],
+            "folded": [
+              false,
+              true,
+              false
+            ],
+            "pot": 29,
+            "actor": "C",
+            "legal": [
+              "fold",
+              "call",
+              "raise",
+              "all-in"
+            ],
+            "wager": 12,
+            "call": 12,
+            "minTo": 24,
+            "refund": null,
+            "terminal": null
+          },
+          {
+            "kind": "action",
+            "street": "flop",
+            "visible": 3,
+            "action": {
+              "seat": "C",
+              "type": "fold",
+              "add": 0,
+              "to": 0,
+              "increase": 0
+            },
+            "behind": [
+              52,
+              59,
+              52
+            ],
+            "paid": [
+              0,
+              0,
+              0
+            ],
+            "earlier": [
+              8,
+              1,
+              8
+            ],
+            "folded": [
+              false,
+              true,
+              true
+            ],
+            "pot": 17,
+            "actor": null,
+            "legal": [],
+            "wager": 0,
+            "call": null,
+            "minTo": null,
+            "refund": {
+              "seat": "A",
+              "amount": 12
+            },
+            "terminal": "fold-out"
+          },
+          {
+            "kind": "result",
+            "street": "flop",
+            "visible": 3,
+            "action": null,
+            "behind": [
+              69,
+              59,
+              52
+            ],
+            "paid": [
+              0,
+              0,
+              0
+            ],
+            "earlier": [
+              0,
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              true,
+              true
+            ],
+            "pot": 0,
+            "actor": null,
+            "legal": [],
+            "wager": 0,
+            "call": null,
+            "minTo": null,
+            "refund": null,
+            "terminal": "fold-out",
+            "awards": [
+              17,
+              0,
+              0
+            ],
+            "refunds": [
+              0,
+              0,
+              0
+            ],
+            "pots": [
+              {
+                "amount": 17,
+                "eligible": [
+                  "A"
+                ],
+                "winners": [
+                  "A"
+                ],
+                "distribution": [
+                  {
+                    "seat": "A",
+                    "amount": 17
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tourney-02",
+        "title": "Level 2: first elimination",
+        "players": [
+          "A",
+          "B",
+          "C"
+        ],
+        "stacks": [
+          69,
+          59,
+          52
+        ],
+        "button": 1,
+        "bb": 4,
+        "holdings": [
+          [
+            "As",
+            "Qd"
+          ],
+          [
+            "8c",
+            "7d"
+          ],
+          [
+            "Kh",
+            "Kc"
+          ]
+        ],
+        "board": [
+          "Ah",
+          "8s",
+          "3d",
+          "2h",
+          "Jc"
+        ],
+        "rounds": [
+          [
+            [
+              "B",
+              "call"
+            ],
+            [
+              "C",
+              "all-in"
+            ],
+            [
+              "A",
+              "call"
+            ],
+            [
+              "B",
+              "fold"
+            ]
+          ]
+        ],
+        "expected": {
+          "end": "showdown",
+          "final": [
+            125,
+            55,
+            0
+          ],
+          "pots": [
+            108
+          ],
+          "awards": [
+            108,
+            0,
+            0
+          ],
+          "refunds": [
+            0,
+            0,
+            0
+          ]
+        },
+        "frames": [
+          {
+            "kind": "street",
+            "street": "preflop",
+            "visible": 0,
+            "action": null,
+            "behind": [
+              65,
+              59,
+              50
+            ],
+            "paid": [
+              4,
+              0,
+              2
+            ],
+            "earlier": [
+              0,
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              false,
+              false
+            ],
+            "pot": 6,
+            "actor": "B",
+            "legal": [
+              "fold",
+              "call",
+              "raise",
+              "all-in"
+            ],
+            "wager": 4,
+            "call": 4,
+            "minTo": 8,
+            "refund": null,
+            "terminal": null
+          },
+          {
+            "kind": "action",
+            "street": "preflop",
+            "visible": 0,
+            "action": {
+              "seat": "B",
+              "type": "call",
+              "add": 4,
+              "to": 4,
+              "increase": 0
+            },
+            "behind": [
+              65,
+              55,
+              50
+            ],
+            "paid": [
+              4,
+              4,
+              2
+            ],
+            "earlier": [
+              0,
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              false,
+              false
+            ],
+            "pot": 10,
+            "actor": "C",
+            "legal": [
+              "fold",
+              "call",
+              "raise",
+              "all-in"
+            ],
+            "wager": 4,
+            "call": 2,
+            "minTo": 8,
+            "refund": null,
+            "terminal": null
+          },
+          {
+            "kind": "action",
+            "street": "preflop",
+            "visible": 0,
+            "action": {
+              "seat": "C",
+              "type": "all-in",
+              "add": 50,
+              "to": 52,
+              "increase": 48
+            },
+            "behind": [
+              65,
+              55,
+              0
+            ],
+            "paid": [
+              4,
+              4,
+              52
+            ],
+            "earlier": [
+              0,
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              false,
+              false
+            ],
+            "pot": 60,
+            "actor": "A",
+            "legal": [
+              "fold",
+              "call",
+              "all-in"
+            ],
+            "wager": 52,
+            "call": 48,
+            "minTo": null,
+            "refund": null,
+            "terminal": null
+          },
+          {
+            "kind": "action",
+            "street": "preflop",
+            "visible": 0,
+            "action": {
+              "seat": "A",
+              "type": "call",
+              "add": 48,
+              "to": 52,
+              "increase": 0
+            },
+            "behind": [
+              17,
+              55,
+              0
+            ],
+            "paid": [
+              52,
+              4,
+              52
+            ],
+            "earlier": [
+              0,
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              false,
+              false
+            ],
+            "pot": 108,
+            "actor": "B",
+            "legal": [
+              "fold",
+              "call",
+              "all-in"
+            ],
+            "wager": 52,
+            "call": 48,
+            "minTo": null,
+            "refund": null,
+            "terminal": null
+          },
+          {
+            "kind": "action",
+            "street": "preflop",
+            "visible": 0,
+            "action": {
+              "seat": "B",
+              "type": "fold",
+              "add": 0,
+              "to": 4,
+              "increase": 0
+            },
+            "behind": [
+              17,
+              55,
+              0
+            ],
+            "paid": [
+              52,
+              4,
+              52
+            ],
+            "earlier": [
+              0,
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              true,
+              false
+            ],
+            "pot": 108,
+            "actor": null,
+            "legal": [],
+            "wager": 52,
+            "call": null,
+            "minTo": null,
+            "refund": null,
+            "terminal": "all-in runout"
+          },
+          {
+            "kind": "runout",
+            "street": "flop",
+            "visible": 3,
+            "action": null,
+            "behind": [
+              17,
+              55,
+              0
+            ],
+            "paid": [
+              52,
+              4,
+              52
+            ],
+            "earlier": [
+              0,
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              true,
+              false
+            ],
+            "pot": 108,
+            "actor": null,
+            "legal": [],
+            "wager": 52,
+            "call": null,
+            "minTo": null,
+            "refund": null,
+            "terminal": "all-in runout"
+          },
+          {
+            "kind": "runout",
+            "street": "turn",
+            "visible": 4,
+            "action": null,
+            "behind": [
+              17,
+              55,
+              0
+            ],
+            "paid": [
+              52,
+              4,
+              52
+            ],
+            "earlier": [
+              0,
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              true,
+              false
+            ],
+            "pot": 108,
+            "actor": null,
+            "legal": [],
+            "wager": 52,
+            "call": null,
+            "minTo": null,
+            "refund": null,
+            "terminal": "all-in runout"
+          },
+          {
+            "kind": "runout",
+            "street": "river",
+            "visible": 5,
+            "action": null,
+            "behind": [
+              17,
+              55,
+              0
+            ],
+            "paid": [
+              52,
+              4,
+              52
+            ],
+            "earlier": [
+              0,
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              true,
+              false
+            ],
+            "pot": 108,
+            "actor": null,
+            "legal": [],
+            "wager": 52,
+            "call": null,
+            "minTo": null,
+            "refund": null,
+            "terminal": "all-in runout"
+          },
+          {
+            "kind": "result",
+            "street": "river",
+            "visible": 5,
+            "action": null,
+            "behind": [
+              125,
+              55,
+              0
+            ],
+            "paid": [
+              0,
+              0,
+              0
+            ],
+            "earlier": [
+              0,
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              true,
+              false
+            ],
+            "pot": 0,
+            "actor": null,
+            "legal": [],
+            "wager": 0,
+            "call": null,
+            "minTo": null,
+            "refund": null,
+            "terminal": "showdown",
+            "awards": [
+              108,
+              0,
+              0
+            ],
+            "refunds": [
+              0,
+              0,
+              0
+            ],
+            "pots": [
+              {
+                "amount": 108,
+                "eligible": [
+                  "A",
+                  "C"
+                ],
+                "winners": [
+                  "A"
+                ],
+                "distribution": [
+                  {
+                    "seat": "A",
+                    "amount": 108
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tourney-03",
+        "title": "Level 3: heads-up finish",
+        "players": [
+          "A",
+          "B"
+        ],
+        "stacks": [
+          125,
+          55
+        ],
+        "button": 0,
+        "bb": 8,
+        "holdings": [
+          [
+            "As",
+            "Qd"
+          ],
+          [
+            "Kh",
+            "Kc"
+          ]
+        ],
+        "board": [
+          "Ah",
+          "8s",
+          "3d",
+          "2h",
+          "Jc"
+        ],
+        "rounds": [
+          [
+            [
+              "A",
+              "call"
+            ],
+            [
+              "B",
+              "check"
+            ]
+          ],
+          [
+            [
+              "B",
+              "all-in"
+            ],
+            [
+              "A",
+              "call"
+            ]
+          ]
+        ],
+        "expected": {
+          "end": "showdown",
+          "final": [
+            180,
+            0
+          ],
+          "pots": [
+            110
+          ],
+          "awards": [
+            110,
+            0
+          ],
+          "refunds": [
+            0,
+            0
+          ]
+        },
+        "frames": [
+          {
+            "kind": "street",
+            "street": "preflop",
+            "visible": 0,
+            "action": null,
+            "behind": [
+              121,
+              47
+            ],
+            "paid": [
+              4,
+              8
+            ],
+            "earlier": [
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              false
+            ],
+            "pot": 12,
+            "actor": "A",
+            "legal": [
+              "fold",
+              "call",
+              "raise",
+              "all-in"
+            ],
+            "wager": 8,
+            "call": 4,
+            "minTo": 16,
+            "refund": null,
+            "terminal": null
+          },
+          {
+            "kind": "action",
+            "street": "preflop",
+            "visible": 0,
+            "action": {
+              "seat": "A",
+              "type": "call",
+              "add": 4,
+              "to": 8,
+              "increase": 0
+            },
+            "behind": [
+              117,
+              47
+            ],
+            "paid": [
+              8,
+              8
+            ],
+            "earlier": [
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              false
+            ],
+            "pot": 16,
+            "actor": "B",
+            "legal": [
+              "check",
+              "raise",
+              "all-in"
+            ],
+            "wager": 8,
+            "call": 0,
+            "minTo": 16,
+            "refund": null,
+            "terminal": null
+          },
+          {
+            "kind": "action",
+            "street": "preflop",
+            "visible": 0,
+            "action": {
+              "seat": "B",
+              "type": "check",
+              "add": 0,
+              "to": 8,
+              "increase": 0
+            },
+            "behind": [
+              117,
+              47
+            ],
+            "paid": [
+              8,
+              8
+            ],
+            "earlier": [
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              false
+            ],
+            "pot": 16,
+            "actor": null,
+            "legal": [],
+            "wager": 8,
+            "call": null,
+            "minTo": null,
+            "refund": null,
+            "terminal": "street complete"
+          },
+          {
+            "kind": "street",
+            "street": "flop",
+            "visible": 3,
+            "action": null,
+            "behind": [
+              117,
+              47
+            ],
+            "paid": [
+              0,
+              0
+            ],
+            "earlier": [
+              8,
+              8
+            ],
+            "folded": [
+              false,
+              false
+            ],
+            "pot": 16,
+            "actor": "B",
+            "legal": [
+              "check",
+              "bet",
+              "all-in"
+            ],
+            "wager": 0,
+            "call": 0,
+            "minTo": 8,
+            "refund": null,
+            "terminal": null
+          },
+          {
+            "kind": "action",
+            "street": "flop",
+            "visible": 3,
+            "action": {
+              "seat": "B",
+              "type": "all-in",
+              "add": 47,
+              "to": 47,
+              "increase": 47
+            },
+            "behind": [
+              117,
+              0
+            ],
+            "paid": [
+              0,
+              47
+            ],
+            "earlier": [
+              8,
+              8
+            ],
+            "folded": [
+              false,
+              false
+            ],
+            "pot": 63,
+            "actor": "A",
+            "legal": [
+              "fold",
+              "call"
+            ],
+            "wager": 47,
+            "call": 47,
+            "minTo": null,
+            "refund": null,
+            "terminal": null
+          },
+          {
+            "kind": "action",
+            "street": "flop",
+            "visible": 3,
+            "action": {
+              "seat": "A",
+              "type": "call",
+              "add": 47,
+              "to": 47,
+              "increase": 0
+            },
+            "behind": [
+              70,
+              0
+            ],
+            "paid": [
+              47,
+              47
+            ],
+            "earlier": [
+              8,
+              8
+            ],
+            "folded": [
+              false,
+              false
+            ],
+            "pot": 110,
+            "actor": null,
+            "legal": [],
+            "wager": 47,
+            "call": null,
+            "minTo": null,
+            "refund": null,
+            "terminal": "all-in runout"
+          },
+          {
+            "kind": "runout",
+            "street": "turn",
+            "visible": 4,
+            "action": null,
+            "behind": [
+              70,
+              0
+            ],
+            "paid": [
+              47,
+              47
+            ],
+            "earlier": [
+              8,
+              8
+            ],
+            "folded": [
+              false,
+              false
+            ],
+            "pot": 110,
+            "actor": null,
+            "legal": [],
+            "wager": 47,
+            "call": null,
+            "minTo": null,
+            "refund": null,
+            "terminal": "all-in runout"
+          },
+          {
+            "kind": "runout",
+            "street": "river",
+            "visible": 5,
+            "action": null,
+            "behind": [
+              70,
+              0
+            ],
+            "paid": [
+              47,
+              47
+            ],
+            "earlier": [
+              8,
+              8
+            ],
+            "folded": [
+              false,
+              false
+            ],
+            "pot": 110,
+            "actor": null,
+            "legal": [],
+            "wager": 47,
+            "call": null,
+            "minTo": null,
+            "refund": null,
+            "terminal": "all-in runout"
+          },
+          {
+            "kind": "result",
+            "street": "river",
+            "visible": 5,
+            "action": null,
+            "behind": [
+              180,
+              0
+            ],
+            "paid": [
+              0,
+              0
+            ],
+            "earlier": [
+              0,
+              0
+            ],
+            "folded": [
+              false,
+              false
+            ],
+            "pot": 0,
+            "actor": null,
+            "legal": [],
+            "wager": 0,
+            "call": null,
+            "minTo": null,
+            "refund": null,
+            "terminal": "showdown",
+            "awards": [
+              110,
+              0
+            ],
+            "refunds": [
+              0,
+              0
+            ],
+            "pots": [
+              {
+                "amount": 110,
+                "eligible": [
+                  "A",
+                  "B"
+                ],
+                "winners": [
+                  "A"
+                ],
+                "distribution": [
+                  {
+                    "seat": "A",
+                    "amount": 110
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "levels": [
+      {
+        "id": "tourney-01",
+        "players": [
+          "A",
+          "B",
+          "C"
+        ],
+        "stacks": [
+          60,
+          60,
+          60
+        ],
+        "bb": 2,
+        "previousBB": null,
+        "button": "A",
+        "final": [
+          69,
+          59,
+          52
+        ],
+        "eliminated": []
+      },
+      {
+        "id": "tourney-02",
+        "players": [
+          "A",
+          "B",
+          "C"
+        ],
+        "stacks": [
+          69,
+          59,
+          52
+        ],
+        "bb": 4,
+        "previousBB": 2,
+        "button": "B",
+        "final": [
+          125,
+          55,
+          0
+        ],
+        "eliminated": [
+          "C"
+        ]
+      },
+      {
+        "id": "tourney-03",
+        "players": [
+          "A",
+          "B"
+        ],
+        "stacks": [
+          125,
+          55
+        ],
+        "bb": 8,
+        "previousBB": 4,
+        "button": "A",
+        "final": [
+          180,
+          0
+        ],
+        "eliminated": [
+          "B"
+        ]
+      }
+    ]
+  }
+}

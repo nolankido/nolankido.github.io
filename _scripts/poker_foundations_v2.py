@@ -212,6 +212,10 @@ def render(catalog, content, card_renderer, progress_renderer=None):
     if lesson['id'] == 'L04':
         parts.append('<p>Choose any equally strongest selection in the ' + link(HOME + '#pf-best-five', 'best-five card builder (P02)') + '.</p>')
         parts.append('<p>Build actual five-card selections in the existing ' + link(HOME + '#card-basics', 'card and hand-building practice') + '.</p>')
+    if lesson['id'] in {'L05','L29'}:
+        parts.append('<p>Follow the complete scripted hands in the ' + link(HOME + '#pf-guided-table', 'guided poker table (P03)') + '.</p>')
+    if lesson['id'] in {'L26','L29'}:
+        parts.append('<p>Compare stack depth and elimination in the ' + link(HOME + '#pf-tournament-simulator', 'fictional tournament simulator (P12)') + '.</p>')
     if lesson['id'] == 'L05':
         parts.append('<p>For a second complete hand, use the ' + link(HOME + '#first-hand-practice', 'original guided hand') + ' or the ' + link('/poker/beginner-checkpoint/#course-hand', 'beginner checkpoint') + '. Explain the result before revealing feedback.</p>')
     parts += [heading('misconceptions', '4. Common misconceptions'), '<ul>' + ''.join('<li>' + escape(x) + '</li>' for x in content['misconceptions']) + '</ul>', heading('recall', '5. Self-check and next step'), paragraphs([content['recall']])]
