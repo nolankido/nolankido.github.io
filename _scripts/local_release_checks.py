@@ -260,6 +260,7 @@ def main() -> int:
         ('AI collection required when advertised and standalone builder integration', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn39_ai_collection_release.py', '-q']),
         ('Native book navigation and preflight link integrity', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn40_native_book_links.py', '-q']),
         ('Fresh single-pass book inventory and atomic sitemap projection', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn41_registry_pass.py', '-q']),
+        ('AFRI-001 public reference arithmetic and per-product count integrity', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn44_afri_observation_integrity.py', '-q']),
         ('Canonical book WebPage and publisher identity', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_book_webpage_identity.py', '-q']),
         ('Turn 124 shared book catalog breadcrumb hierarchy', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn124_book_breadcrumbs.py', '-q']),
         ('Turn 49 catalog choice-to-practice handoff and Home overview deduplication', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn49_book_catalog_handoff.py', '-q']),
