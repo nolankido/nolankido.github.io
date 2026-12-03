@@ -9,6 +9,7 @@ import poker_foundations_basics as basics
 import poker_foundations_table as table
 import poker_foundations_preflop as preflop
 import poker_foundations_postflop as postflop
+import poker_foundations_math as math_questions
 
 CATALOG = '_source/poker/foundations-curriculum.json'
 PILOTS = '_source/poker/foundations-pilots.json'
@@ -23,7 +24,8 @@ MARKER = '<section class="course-first-pass"'
 CORE_QUESTIONS = {'L01': 2, 'L02': 2, 'L03': 3, 'L04': 2, 'L05': 5,
                   'L06': 2, 'L07': 2, 'L08': 3, 'L09': 4, 'L10': 4,
                   'L11': 3, 'L12': 3, 'L13': 3, 'L14': 3, 'L15': 3,
-                  'L16': 3, 'L17': 3, 'L18': 3, 'L19': 3, 'L20': 3}
+                  'L16': 3, 'L17': 3, 'L18': 3, 'L19': 3, 'L20': 3,
+                  'L21': 3, 'L22': 3, 'L23': 3, 'L24': 3, 'L25': 3}
 
 
 def require(condition, message):
@@ -112,7 +114,9 @@ def validate(catalog, bank, public):
             scenario = q['scenario']
             require(isinstance(scenario, dict), 'invalid scenario')
             kind = scenario.get('kind')
-            if kind in postflop.KINDS:
+            if kind in math_questions.KINDS:
+                expected_claim = math_questions.claim_type(scenario)
+            elif kind in postflop.KINDS:
                 expected_claim = postflop.claim_type(scenario)
             elif kind in preflop.KINDS:
                 expected_claim = preflop.claim_type(scenario)
@@ -133,6 +137,8 @@ def validate(catalog, bank, public):
                     require(option['id'] in options and option['text'] == preflop.option_label(q['scenario'], option['id']), 'option label does not match the scenario')
                 elif q['scenario']['kind'] in postflop.KINDS:
                     require(option['id'] in options and option['text'] == postflop.option_label(q['scenario'], option['id']), 'option label does not match the scenario')
+                elif q['scenario']['kind'] in math_questions.KINDS:
+                    require(option['id'] in options and option['text'] == math_questions.option_label(q['scenario'], option['id']), 'option label does not match the scenario')
             require({o['id'] for o in q['options']} == options and q['expected'] == expected, 'incorrect expected answer or choice IDs')
             questions.append(q['id'])
         require(questions == lesson['practiceIds'], ident + ' missing, duplicate or reordered question content')
@@ -218,6 +224,12 @@ def render(catalog, content, card_renderer, progress_renderer=None):
         parts.append('<p>Review ' + link('/poker/flush-and-redraw/', 'flush and redraw examples') + ' for situations in which completing a draw does not settle the result.</p>')
     if lesson['id'] == 'L20':
         parts.append('<p><strong>Module checkpoint:</strong> Explain a river hand that improved but lost, then identify a possible betting purpose and the evidence you would need. Revisit L17 or L19 if your explanation confuses improvement with winning.</p>')
+    if lesson['moduleId'] == 'M05':
+        parts.append('<p class="small-copy">Exact fractions determine numeric answer choices; displayed percentages are rounded to two decimal places. A target hit is not equity. The simple call EV model measures expected chips relative to folding, not tournament payouts or a universal betting decision.</p>')
+    if lesson['id'] == 'L23':
+        parts.append('<p>Practice the current-pot convention in the ' + link('/poker/pot-odds-workshop/', 'pot odds workshop') + ' and check the inputs before using the ' + link('/poker/study-calculators/', 'study calculators') + '.</p>')
+    if lesson['id'] == 'L25':
+        parts.append('<p><strong>Module checkpoint:</strong> Count unique targets, calculate the next-card probability, derive the call threshold and simplified EV, then explain how a different assumed range could change the result. Keep the target and equity models separate.</p>')
     index = catalog['lessons'].index(lesson)
     previous = catalog['lessons'][index-1] if index else None
     following = catalog['lessons'][index+1] if index+1 < len(catalog['lessons']) else None

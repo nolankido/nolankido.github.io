@@ -1,6 +1,6 @@
 # Poker Foundations implementation ledger and T01 baseline
 
-Updated 2026-12-02 (Pacific date). Master specification: Poker_Foundations_Master_Implementation_Plan.md v1.0, supplied by owner in the project conversation. This is an audit of the existing site and repository, not a release of the new curriculum.
+Updated 2026-12-03 (Pacific date). Master specification: Poker_Foundations_Master_Implementation_Plan.md v1.0, supplied by owner in the project conversation. This is an audit of the existing site and repository, not a release of the new curriculum.
 
 ## Current implementation state
 
@@ -20,9 +20,10 @@ Updated 2026-12-02 (Pacific date). Master specification: Poker_Foundations_Maste
 | T07 | Module 2 authored in branch; 10 draft lessons total, 72 draft questions, 22 scoped Python methods passed. Updated integration and complete-site release validation pending. |
 | T08 | Module 3 authored in branch; 15 draft lessons total, 102 draft questions, six new scoped Python methods passed. Full integration and complete-site release validation pending. |
 | T09 | Module 4 authored in branch; 20 draft lessons total, 134 draft questions, six new scoped Python methods passed. Full integration and complete-site release validation pending. |
-| T10 | Ready for isolated Module 5 authoring after reviewing outstanding release requirements. |
-| T11–T25 | Not started |
-| Deployment | None for T01–T09; production unchanged. |
+| T10 | Module 5 authored in branch; 25 draft lessons total, 169 draft questions, six scoped Python methods and 24 progress scenarios passed in isolated fixtures. Full integration and complete-site release validation pending. |
+| T11 | Ready for isolated Module 6 authoring after reviewing outstanding release requirements. |
+| T12–T25 | Not started |
+| Deployment | None for T01–T10; production unchanged. |
 
 The main HEAD commit is the November 26 SEO/GEO and book discovery release (Turns 108–141), which itself states that complete local build/browser and audit regeneration remained outstanding. Open PRs #483 (seo-geo-turn143-book-author-paths) and #484 (author-book-discovery-2026-11-29-turn1) were observed; a bounded compare of both pinned heads against main is recorded in the T01B closeout below. Do not modify, merge, rebase or deploy those branches as part of this course work. Compare their actual diffs and current HEAD before editing shared build or metadata files.
 
@@ -247,3 +248,8 @@ See [turn-08-module3.md](turn-08-module3.md). L11-L15 authored: 35 estimated cor
 ## T09 Module 4 postflop learning (2026-12-02)
 
 See [turn-09-module4.md](turn-09-module4.md). L16-L20 authored: 40 estimated core minutes, 32 new draft questions (15 core, 17 optional), 45 allocated slots unchanged. Combined 20 lessons, 135 estimated core minutes, 134 unique draft IDs. Fourteen distinct typed postflop scenario kinds distinguish visible mechanics, draw targets and stated betting intentions. Six new scoped Python methods passed, including all 22,100 physical flop suit and pairing classifications, 297 independent straight-target sets, 200 flush-target sets, 1,000 later-street comparisons and 20 invalid input controls. New tested module, test and addition bytes verified against Git blobs. Existing 102 questions and content versions unchanged. Renderer, metadata, native navigation and progress expectations updated for twenty lessons; changed integration tests not executed here. Full deterministic build, historical suite, actual navigation/storage, accessibility, teaching review, search and exact production bytes outstanding. No generated HTML change or production deployment. Next T10: Module 5, exact probability, equity and EV with stated assumptions.
+
+
+## T10 Module 5 mathematics and reasoning (2026-12-03)
+
+See [turn-10-module5.md](turn-10-module5.md). L21-L25 authored: 45 estimated core minutes, 35 new draft questions (15 core, 20 optional), 50 allocated slots unchanged. Combined 25 lessons, 180 estimated core minutes, 169 unique draft IDs. Twelve typed mathematics kinds with canonical rational answers, percentage rounding, known-opponent river outcome partitions, exact chip EV, blockers and range weights. Six scoped Python methods passed: 35 authored answers, 456 fixed-target cases, 1,056 river outcome comparisons, 169 unblocked classes, 250 blocked class cases, 500 EV checks, 26 invalid input controls. All 24 current progress scenarios executed in isolated JavaScript using pinned actual controller and staged catalog with mock storage/imports (270 assertion calls); not actual Node CLI or browser. Existing 134 questions and content versions unchanged by scope. Exact tested new module, test and addition blobs verified; dispatcher, source navigation, metadata and integration tests updated. Full checkout still blocked by DNS; prior Python suite and full current renderer/build/browser not run. Production unchanged. Next T11: final draft module on formats, etiquette, responsible play, simulated practice and assessment.

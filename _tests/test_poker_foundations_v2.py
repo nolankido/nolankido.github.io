@@ -52,8 +52,8 @@ class FoundationsV2Tests(unittest.TestCase):
         self.assertEqual([l['id'] for l in self.catalog['lessons']], [f'L{i:02}' for i in range(1, 31)])
         self.assertEqual(sum(l['estimatedMinutes'] for l in self.catalog['lessons']), 225)
         self.assertEqual(sum(l['questionQuota'] for l in self.catalog['lessons']), 300)
-        self.assertEqual([l['id'] for l in self.catalog['lessons'] if l['status'] == 'pilot'], [f'L{i:02}' for i in range(1,21)])
-        self.assertEqual([len(l['questions']) for l in self.bank['lessons'][:20]], [4,6,11,9,8,6,6,6,8,8,6,6,6,6,6,6,8,6,6,6])
+        self.assertEqual([l['id'] for l in self.catalog['lessons'] if l['status'] == 'pilot'], [f'L{i:02}' for i in range(1,26)])
+        self.assertEqual([len(l['questions']) for l in self.bank['lessons'][:25]], [4,6,11,9,8,6,6,6,8,8,6,6,6,6,6,6,8,6,6,6,7,7,7,7,7])
 
     def test_native_render_and_exact_legacy_retention(self):
         before = '<section class="course-first-pass" aria-labelledby="course-first-pass-title"><h2 id="course-first-pass-title">Original first pass</h2><p>Original answer.</p></section><h2 id="lesson-reference">Full reference</h2>'
@@ -183,8 +183,8 @@ class FoundationsV2Tests(unittest.TestCase):
             self.assertEqual(len(parsed.ids),len(set(parsed.ids)))
             nav = re.search(r'<nav class="link-row pf-lesson-next"[\s\S]*?</nav>',html).group()
             primary = re.search(r'<a class="button" href="([^"]+)"',nav).group(1)
-            self.assertEqual(primary, locations[i+1] if i<4 else pf.HOME+'#pf-dashboard')
-            self.assertNotIn('#pf-l21',html)
+            self.assertEqual(primary, locations[i+1] if i<4 else '/poker/first-flop-decisions/#pf-l21')
+            self.assertNotIn('#pf-l26',html)
             self.assertIn('Target-completing cards are not necessarily winning outs',html)
             self.assertEqual(html.count('Check your explanation'),len(l['practiceIds']))
             self.assertEqual(parsed.open_details,0)
@@ -194,6 +194,31 @@ class FoundationsV2Tests(unittest.TestCase):
         self.assertIn('Module checkpoint:',last)
         self.assertIn('Poker Mathematics and Reasoning',last)
 
+    def test_module5_sequence_and_math_boundary(self):
+        pilots = self.catalog['lessons'][20:25]
+        locations = [l['canonicalPath']+'#'+l['anchor'] for l in pilots]
+        self.assertEqual(locations, ['/poker/first-flop-decisions/#pf-l21',
+                                     '/poker/turn-and-river-decisions/#pf-l22',
+                                     '/poker/betting-with-a-purpose/#pf-l23',
+                                     '/poker/betting-with-a-purpose/#pf-l24',
+                                     '/poker/ranges-for-beginners/#pf-l25'])
+        for i,l in enumerate(pilots):
+            html = pf.render(self.catalog,self.bank['lessons'][i+20],cards)
+            parsed = Markup(html)
+            self.assertEqual(len(parsed.ids),len(set(parsed.ids)))
+            nav = re.search(r'<nav class="link-row pf-lesson-next"[\s\S]*?</nav>',html).group()
+            primary = re.search(r'<a class="button" href="([^"]+)"',nav).group(1)
+            self.assertEqual(primary, locations[i+1] if i<4 else pf.HOME+'#pf-dashboard')
+            self.assertNotIn('#pf-l26',html)
+            self.assertIn('Exact fractions determine numeric answer choices',html)
+            self.assertEqual(html.count('Check your explanation'),7)
+            self.assertEqual(parsed.open_details,0)
+            self.assertEqual((parsed.scripts,parsed.forms),(0,0))
+        self.assertEqual(sum(pf.CORE_QUESTIONS[l['id']] for l in pilots),15)
+        last = pf.render(self.catalog,self.bank['lessons'][24],cards)
+        self.assertIn('Module checkpoint:',last)
+        self.assertIn('Putting Everything Together',last)
+
     def test_reject_corrupt_records(self):
         mutations = [
             ('duplicate lesson ID', lambda c, b, p: c['lessons'][1].update(id='L01')),
@@ -201,7 +226,9 @@ class FoundationsV2Tests(unittest.TestCase):
             ('forward prerequisite', lambda c, b, p: c['lessons'][0].update(prerequisiteIds=['L02'])),
             ('duplicate skill', lambda c, b, p: c['lessons'][1].update(skillIds=['rules.objective'])),
             ('missing reference', lambda c, b, p: c['lessons'][1].update(referencePaths=['/poker/no-such-page/'])),
-            ('planned route', lambda c, b, p: c['lessons'][20].update(canonicalPath='/poker/first-decisions/')),
+            ('planned route', lambda c, b, p: c['lessons'][25].update(canonicalPath='/poker/first-decisions/')),
+            ('mismatched math option label', lambda c, b, p: b['lessons'][20]['questions'][0]['options'][0].update(text='Unrelated numeric label')),
+            ('incorrect math claim type', lambda c, b, p: b['lessons'][20]['questions'][0].update(claimType='rules')),
             ('mismatched postflop option label', lambda c, b, p: b['lessons'][15]['questions'][0]['options'][0].update(text='Unrelated category label')),
             ('incorrect postflop claim type', lambda c, b, p: b['lessons'][15]['questions'][0].update(claimType='rules')),
             ('mismatched preflop option label', lambda c, b, p: b['lessons'][10]['questions'][0]['options'][0].update(text='Unrelated hand label')),

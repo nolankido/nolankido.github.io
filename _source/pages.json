@@ -941,9 +941,9 @@
     "source": "poker/free-poker-learning-path.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-12-02",
+    "updated": "2026-12-03",
     "poker_guide": true,
-    "revision": "Added five draft Playing After the Flop lessons, including made hands and draws, overlapping target cards, board texture, later streets and betting purpose."
+    "revision": "Added five draft Poker Mathematics and Reasoning lessons with exact target probabilities, pot odds, split-pot equity, chip expected value and blocked range combinations."
   },
   {
     "id": "poker-cash-game-study",
@@ -1478,9 +1478,9 @@
     "source": "poker/first-flop-decisions.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-12-02",
+    "updated": "2026-12-03",
     "poker_guide": true,
-    "revision": "Added expanded draft lessons L16 to L18 on current made hands, draws, overlapping target cards and board texture, alongside L03 and L04 and the original reference."
+    "revision": "Added expanded draft L21 on unique draw targets, dirty and shared targets and known-opponent river outcomes, alongside earlier expanded lessons and the original reference."
   },
   {
     "id": "poker-turn-and-river-decisions",
@@ -1492,9 +1492,9 @@
     "source": "poker/turn-and-river-decisions.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-12-02",
+    "updated": "2026-12-03",
     "poker_guide": true,
-    "revision": "Added expanded draft lesson L19 on later-street hand changes and the difference between improving and winning, alongside earlier expanded lessons and the original reference."
+    "revision": "Added expanded draft L22 on exact one-card and two-card target probabilities and shortcut limitations, alongside earlier expanded lessons and the original reference."
   },
   {
     "id": "poker-ranges-for-beginners",
@@ -1506,9 +1506,9 @@
     "source": "poker/ranges-for-beginners.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-12-02",
+    "updated": "2026-12-03",
     "poker_guide": true,
-    "revision": "Added expanded draft lesson L13 on classifying previous voluntary actions and separating observed facts from opponent assumptions."
+    "revision": "Added expanded draft L25 on physical combinations, blockers and normalized per-combination weights, alongside L13 and the original reference."
   },
   {
     "id": "poker-betting-with-a-purpose",
@@ -1520,9 +1520,9 @@
     "source": "poker/betting-with-a-purpose.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-12-02",
+    "updated": "2026-12-03",
     "poker_guide": true,
-    "revision": "Added expanded draft lesson L20 on value, bluff and check purposes and the limits of inference, alongside L15 and the original reference."
+    "revision": "Added expanded draft L23 and L24 on pot odds, split-pot equity and simplified chip EV relative to folding, alongside earlier lessons and the original reference."
   },
   {
     "id": "poker-beginner-checkpoint",

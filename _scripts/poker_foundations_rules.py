@@ -186,5 +186,8 @@ def question_contract(scenario):
     from poker_foundations_postflop import KINDS as postflop_kinds, contract as postflop_contract
     if kind in postflop_kinds:
         return postflop_contract(scenario)
+    from poker_foundations_math import KINDS as math_kinds, contract as math_contract
+    if kind in math_kinds:
+        return math_contract(scenario)
     from poker_foundations_basics import contract
     return contract(scenario)
