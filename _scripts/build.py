@@ -301,6 +301,11 @@ def build_outputs() -> dict[Path, str]:
         if p['id'] in {'projects', 'ai-in-real-life', 'ai-research'}:
             schema['@type'] = 'CollectionPage'
             schema['about'] = {'@id': site['url'] + '/about/#nolan-kido'}
+        if p['id'] == 'ai-research':
+            schema['hasPart'] = [
+                {'@id': site['url'] + '/technology/ai-research/afri/#series'},
+                {'@id': site['url'] + '/technology/ai-research/afri-001-costco/#report'},
+            ]
         if p['id'] == 'afri-series':
             schema['@type'] = 'CollectionPage'
             schema['about'] = {'@id': site['url'] + '/about/#nolan-kido'}

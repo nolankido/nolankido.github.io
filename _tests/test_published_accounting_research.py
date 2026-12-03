@@ -130,5 +130,43 @@ class PublishedAccountingResearchTests(unittest.TestCase):
                 self.assertIn('rel="canonical" href="https://nolankido.com' + href + '"', read(file))
 
 
+    def test_ai_research_metadata_matches_working_report_and_find(self):
+        route = '/technology/ai-research/'
+        origin = 'https://nolankido.com'
+        pages = json.loads(read('_source/pages.json'))
+        page = next(p for p in pages if p['path'] == route)
+        title = 'AI Research by Nolan Kido | Finance and AI Benchmarks'
+        description = ('Nolan Kido’s AI research covers model tests, manuscript benchmarks, '
+                       'verification methods and AFRI-001, a provisional study of Costco FY2026 analysis.')
+        self.assertEqual(page['seo_title'], title)
+        self.assertEqual(page['description'], description)
+        html = read('technology/ai-research/index.html')
+        self.assertIn('<title>' + title + '</title>', html)
+        for attr in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
+            self.assertEqual(html.count('<meta ' + attr + ' content="' + description + '">'), 1)
+        for attr in ('property="og:title"', 'name="twitter:title"'):
+            self.assertEqual(html.count('<meta ' + attr + ' content="' + title + '">'), 1)
+        schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',
+                                      html, re.S).group(1))
+        self.assertEqual(schema['@type'], 'CollectionPage')
+        self.assertEqual(schema['name'], title)
+        self.assertEqual(schema['description'], description)
+        self.assertEqual(schema['@id'], origin + route + '#webpage')
+        self.assertEqual(schema['about'], {'@id': origin + '/about/#nolan-kido'})
+        parts = [('/technology/ai-research/afri/', '#series'),
+                 ('/technology/ai-research/afri-001-costco/', '#report')]
+        self.assertEqual(schema['hasPart'], [{'@id': origin + p + frag} for p, frag in parts])
+        for path, fragment in parts:
+            target = read(path.strip('/') + '/index.html')
+            target_schema = json.loads(re.search(
+                r'<script type="application/ld\+json">(.*?)</script>', target, re.S).group(1))
+            self.assertEqual(target_schema['mainEntity']['@id'], origin + path + fragment)
+        cards = re.findall(r'<li class="find-item"[^>]*>.*?</li>', read('find/index.html'), re.S)
+        matching = [c for c in cards if '<h3><a href="' + route + '">' in c]
+        self.assertEqual(len(matching), 1)
+        self.assertIn('data-search-title="' + title + '"', matching[0])
+        self.assertIn('<p class="find-description">' + description + '</p>', matching[0])
+
+
 if __name__ == '__main__':
     unittest.main()
