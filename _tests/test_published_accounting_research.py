@@ -196,6 +196,7 @@ class PublishedAccountingResearchTests(unittest.TestCase):
             'afri-series': {
                 'afri-study-register.json': 'CreativeWork',
                 'ai-financial-analysis-benchmark-protocol.md': 'CreativeWork',
+                'afri-citation-reproduction-guide.md': 'CreativeWork',
             },
             'afri-001-costco': {
                 'afri-001-intended-prompts.md': 'CreativeWork',
@@ -242,6 +243,40 @@ class PublishedAccountingResearchTests(unittest.TestCase):
         first[1]['distribution']['contentUrl'] = 'mutated'
         self.assertEqual(afri_assets.parts('afri-001-costco', origin)[1]['distribution']['contentUrl'],
                          study['assets'][1])
+
+
+    def test_afri_citation_guide_preserves_study_version_and_evidence(self):
+        origin = 'https://nolankido.com'
+        route = '/downloads/afri-citation-reproduction-guide.md'
+        guide = read(route.lstrip('/'))
+        register = json.loads(read('downloads/afri-study-register.json'))
+        study = register['studies'][0]
+        self.assertIn('Guide version 1.0', guide)
+        self.assertIn(study['title'], guide)
+        self.assertIn('working summary v' + study['version'], guide)
+        self.assertIn(study['url'], guide)
+        self.assertIn(register['series']['url'], guide)
+        self.assertFalse(study['peer_reviewed'])
+        self.assertFalse(study['independent_response_adjudication'])
+        self.assertFalse(study['raw_response_exports_in_package'])
+        for path in study['assets']:
+            self.assertIn(path, guide)
+            self.assertTrue((ROOT / path[len(origin):].lstrip('/')).is_file())
+        for token in ('py -3 afri-001-verify.py', 'python3 afri-001-verify.py',
+                      'coverage is not accuracy', 'Raw response exports are not in the public package',
+                      'The date of this guide is not a new study date',
+                      'not independent source validation', 'November 29, 2026'):
+            self.assertIn(token, guide)
+        for page in ('_source/technology/afri-series.html',
+                     '_source/technology/afri-001-costco.html',
+                     'technology/ai-research/afri/index.html',
+                     'technology/ai-research/afri-001-costco/index.html'):
+            html = read(page)
+            self.assertEqual(html.count('href="' + route + '" download'), 1, page)
+        report = read('technology/ai-research/afri-001-costco/index.html')
+        for fragment in ('afri-001-answer-key', 'afri-001-evidence'):
+            self.assertEqual(report.count('id="' + fragment + '"'), 1)
+            self.assertIn(study['url'] + '#' + fragment, guide)
 
 
 if __name__ == '__main__':

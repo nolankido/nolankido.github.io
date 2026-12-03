@@ -9,6 +9,9 @@ ASSETS = {
          'Proposed AI financial analysis benchmark protocol',
          'Prospective protocol with a constructed calibration example; not preregistration for AFRI-001 or comparative model results.',
          'text/markdown'),
+        ('CreativeWork', 'afri-citation-reproduction-guide.md', 'AFRI citation and reproduction guide',
+         'Study citations, reference-arithmetic instructions and evidence limits; not a new study or independent response verification.',
+         'text/markdown'),
     ),
     'afri-001-costco': (
         ('CreativeWork', 'afri-001-intended-prompts.md', 'AFRI-001 intended prompts',
