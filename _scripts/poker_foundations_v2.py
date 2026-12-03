@@ -255,6 +255,7 @@ def render(catalog, content, card_renderer, progress_renderer=None):
     if lesson['id'] == 'L23':
         parts.append('<p>Practice the current-pot convention in the ' + link('/poker/pot-odds-workshop/', 'pot odds workshop') + ' and check the inputs before using the ' + link('/poker/study-calculators/', 'study calculators') + '.</p>')
     if lesson['id'] == 'L25':
+        parts.append('<p>Explore physical combinations, known-card removal and exact hypothetical class weights in the ' + link(HOME + '#pf-range-explorer', 'range explorer (P11)') + '.</p>')
         parts.append('<p><strong>Module checkpoint:</strong> Count unique targets, calculate the next-card probability, derive the call threshold and simplified EV, then explain how a different assumed range could change the result. Keep the target and equity models separate.</p>')
     if lesson['moduleId'] == 'M06':
         parts.append('<p class="small-copy">These are fictional, bounded study exercises. Venue procedures vary; consult the dealer or applicable rules, and do not use study aids during a live hand. No wager is needed.</p>')

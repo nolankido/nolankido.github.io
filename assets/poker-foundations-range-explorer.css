@@ -1,0 +1,12 @@
+/* Scoped P11 native inputs, text equivalents and compact combination lists. */
+.pfrange .pfrange-case { margin-block:.75rem; }
+.pfrange .pfrange-case > summary { min-height:44px; padding-block:.55rem; }
+.pfrange fieldset { min-inline-size:0; border:1px solid currentColor; padding:.75rem; margin-block:.8rem; }
+.pfrange fieldset[hidden] { display:none !important; }
+.pfrange fieldset label { display:block; margin-block:.65rem; }
+.pfrange :is(input,select,button) { font:inherit; min-height:44px; max-inline-size:100%; }
+.pfrange :is(input,select) { display:block; inline-size:100%; }
+.pfrange .pfrange-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.5rem; }
+.pfrange .pfrange-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:.75rem; }
+.pfrange :is(input,select,button,summary):focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.pfrange :is([data-pfrange-result],[data-pfrange-status],[data-pfrange-list-a],[data-pfrange-list-b]) { overflow-wrap:anywhere; }

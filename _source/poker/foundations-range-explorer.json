@@ -1,0 +1,363 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "range-01",
+      "title": "Pairs and suited hands do not have equal combination counts",
+      "blocked": [],
+      "classes": [
+        "AA",
+        "AKs"
+      ],
+      "weights": [
+        "100",
+        "100"
+      ],
+      "expected": {
+        "available": 1326,
+        "counts": [
+          6,
+          4
+        ],
+        "masses": [
+          "6",
+          "4"
+        ],
+        "shares": [
+          "3/5",
+          "2/5"
+        ]
+      }
+    },
+    {
+      "id": "range-02",
+      "title": "Suited versus offsuit ace-king",
+      "blocked": [],
+      "classes": [
+        "AKs",
+        "AKo"
+      ],
+      "weights": [
+        "100",
+        "100"
+      ],
+      "expected": {
+        "available": 1326,
+        "counts": [
+          4,
+          12
+        ],
+        "masses": [
+          "4",
+          "12"
+        ],
+        "shares": [
+          "1/4",
+          "3/4"
+        ]
+      }
+    },
+    {
+      "id": "range-03",
+      "title": "One known ace removes three pocket-ace combinations",
+      "blocked": [
+        "As"
+      ],
+      "classes": [
+        "AA",
+        "AKs"
+      ],
+      "weights": [
+        "100",
+        "100"
+      ],
+      "expected": {
+        "available": 1275,
+        "counts": [
+          3,
+          3
+        ],
+        "masses": [
+          "3",
+          "3"
+        ],
+        "shares": [
+          "1/2",
+          "1/2"
+        ]
+      }
+    },
+    {
+      "id": "range-04",
+      "title": "Same-suit blockers can remove the same suited combination",
+      "blocked": [
+        "As",
+        "Ks"
+      ],
+      "classes": [
+        "AKs",
+        "AKo"
+      ],
+      "weights": [
+        "100",
+        "100"
+      ],
+      "expected": {
+        "available": 1225,
+        "counts": [
+          3,
+          6
+        ],
+        "masses": [
+          "3",
+          "6"
+        ],
+        "shares": [
+          "1/3",
+          "2/3"
+        ]
+      }
+    },
+    {
+      "id": "range-05",
+      "title": "Different-suit blockers remove different suited combinations",
+      "blocked": [
+        "As",
+        "Kh"
+      ],
+      "classes": [
+        "AKs",
+        "AKo"
+      ],
+      "weights": [
+        "100",
+        "100"
+      ],
+      "expected": {
+        "available": 1225,
+        "counts": [
+          2,
+          7
+        ],
+        "masses": [
+          "2",
+          "7"
+        ],
+        "shares": [
+          "2/9",
+          "7/9"
+        ]
+      }
+    },
+    {
+      "id": "range-06",
+      "title": "Seven known cards narrow the feasible deck",
+      "blocked": [
+        "As",
+        "Qc",
+        "Ah",
+        "7d",
+        "2c",
+        "9s",
+        "3h"
+      ],
+      "classes": [
+        "AA",
+        "KQs"
+      ],
+      "weights": [
+        "100",
+        "100"
+      ],
+      "expected": {
+        "available": 990,
+        "counts": [
+          1,
+          3
+        ],
+        "masses": [
+          "1",
+          "3"
+        ],
+        "shares": [
+          "1/4",
+          "3/4"
+        ]
+      }
+    },
+    {
+      "id": "range-07",
+      "title": "Weight each physical combination, not each class",
+      "blocked": [],
+      "classes": [
+        "AKs",
+        "AKo"
+      ],
+      "weights": [
+        "100",
+        "25"
+      ],
+      "expected": {
+        "available": 1326,
+        "counts": [
+          4,
+          12
+        ],
+        "masses": [
+          "4",
+          "3"
+        ],
+        "shares": [
+          "4/7",
+          "3/7"
+        ]
+      }
+    },
+    {
+      "id": "range-08",
+      "title": "Equal counts can have unequal hypothetical weights",
+      "blocked": [
+        "As"
+      ],
+      "classes": [
+        "AA",
+        "AKs"
+      ],
+      "weights": [
+        "50",
+        "100"
+      ],
+      "expected": {
+        "available": 1275,
+        "counts": [
+          3,
+          3
+        ],
+        "masses": [
+          "3/2",
+          "3"
+        ],
+        "shares": [
+          "1/3",
+          "2/3"
+        ]
+      }
+    },
+    {
+      "id": "range-09",
+      "title": "A physically unavailable class stays empty",
+      "blocked": [
+        "As",
+        "Ah",
+        "Ad"
+      ],
+      "classes": [
+        "AA",
+        "AKs"
+      ],
+      "weights": [
+        "100",
+        "100"
+      ],
+      "expected": {
+        "available": 1176,
+        "counts": [
+          0,
+          1
+        ],
+        "masses": [
+          "0",
+          "1"
+        ],
+        "shares": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "range-10",
+      "title": "No positive mass means no normalized distribution",
+      "blocked": [],
+      "classes": [
+        "QQ",
+        "JTs"
+      ],
+      "weights": [
+        "0",
+        "0"
+      ],
+      "expected": {
+        "available": 1326,
+        "counts": [
+          6,
+          4
+        ],
+        "masses": [
+          "0",
+          "0"
+        ],
+        "shares": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "range-11",
+      "title": "A zero weight does not make physical cards impossible",
+      "blocked": [],
+      "classes": [
+        "QQ",
+        "JTs"
+      ],
+      "weights": [
+        "0",
+        "100"
+      ],
+      "expected": {
+        "available": 1326,
+        "counts": [
+          6,
+          4
+        ],
+        "masses": [
+          "0",
+          "4"
+        ],
+        "shares": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "range-12",
+      "title": "Small fractional weights remain exact",
+      "blocked": [],
+      "classes": [
+        "AA",
+        "AKs"
+      ],
+      "weights": [
+        "33.33",
+        "12.50"
+      ],
+      "expected": {
+        "available": 1326,
+        "counts": [
+          6,
+          4
+        ],
+        "masses": [
+          "9999/5000",
+          "1/2"
+        ],
+        "shares": [
+          "9999/12499",
+          "2500/12499"
+        ]
+      }
+    }
+  ]
+}
