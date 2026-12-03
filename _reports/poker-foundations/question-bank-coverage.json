@@ -3,14 +3,14 @@
   "course": "poker-foundations",
   "summary": {
     "allocated": 300,
-    "authored": 231,
-    "remaining": 69,
+    "authored": 257,
+    "remaining": 43,
     "difficulty": {
-      "intro": 82,
-      "standard": 117,
-      "challenge": 32
+      "intro": 85,
+      "standard": 128,
+      "challenge": 44
     },
-    "draft": 231,
+    "draft": 257,
     "retiredRecords": 0,
     "nonDraftRecords": 0
   },
@@ -102,22 +102,22 @@
       "id": "M02",
       "title": "Understanding the Poker Table",
       "allocated": 60,
-      "authored": 34,
+      "authored": 60,
       "difficulty": {
-        "intro": 10,
-        "standard": 24,
-        "challenge": 0
+        "intro": 13,
+        "standard": 35,
+        "challenge": 12
       },
       "lessons": [
         {
           "id": "L06",
           "allocated": 10,
-          "authored": 6,
-          "remaining": 4,
+          "authored": 10,
+          "remaining": 0,
           "difficulty": {
-            "intro": 2,
-            "standard": 4,
-            "challenge": 0
+            "intro": 3,
+            "standard": 6,
+            "challenge": 1
           },
           "skills": [
             "rules.blinds"
@@ -126,12 +126,12 @@
         {
           "id": "L07",
           "allocated": 12,
-          "authored": 6,
-          "remaining": 6,
+          "authored": 12,
+          "remaining": 0,
           "difficulty": {
-            "intro": 2,
-            "standard": 4,
-            "challenge": 0
+            "intro": 3,
+            "standard": 8,
+            "challenge": 1
           },
           "skills": [
             "rules.action-order"
@@ -140,12 +140,12 @@
         {
           "id": "L08",
           "allocated": 12,
-          "authored": 6,
-          "remaining": 6,
+          "authored": 12,
+          "remaining": 0,
           "difficulty": {
-            "intro": 2,
-            "standard": 4,
-            "challenge": 0
+            "intro": 3,
+            "standard": 7,
+            "challenge": 2
           },
           "skills": [
             "rules.actions"
@@ -154,12 +154,12 @@
         {
           "id": "L09",
           "allocated": 13,
-          "authored": 8,
-          "remaining": 5,
+          "authored": 13,
+          "remaining": 0,
           "difficulty": {
             "intro": 2,
-            "standard": 6,
-            "challenge": 0
+            "standard": 7,
+            "challenge": 4
           },
           "skills": [
             "rules.raises"
@@ -168,12 +168,12 @@
         {
           "id": "L10",
           "allocated": 13,
-          "authored": 8,
-          "remaining": 5,
+          "authored": 13,
+          "remaining": 0,
           "difficulty": {
             "intro": 2,
-            "standard": 6,
-            "challenge": 0
+            "standard": 7,
+            "challenge": 4
           },
           "skills": [
             "rules.pots"

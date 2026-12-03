@@ -4250,6 +4250,234 @@
             "Fictional counters, acting in turn, no special house rulings, no rake or side-pot complication."
           ],
           "sourceOrDerivation": "/poker/position-and-stacks/"
+        },
+        {
+          "id": "q.l06.007",
+          "version": 1,
+          "primaryLessonId": "L06",
+          "skillIds": [
+            "rules.blinds"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "forced-post",
+            "seats": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I"
+            ],
+            "button": "A",
+            "sb": 100,
+            "bb": 200,
+            "ante": 200,
+            "anteMode": "big-blind",
+            "seat": "C",
+            "target": "pot",
+            "choices": [
+              "300",
+              "500",
+              "2100"
+            ]
+          },
+          "prompt": "Nine players use a single big-blind ante of 200. How much is in the pot before voluntary action?",
+          "options": [
+            {
+              "id": "300",
+              "text": "300 counters",
+              "feedback": "Counts the blinds but omits the ante."
+            },
+            {
+              "id": "500",
+              "text": "500 counters",
+              "feedback": "Correct: 100 + 200 + 200."
+            },
+            {
+              "id": "2100",
+              "text": "2100 counters",
+              "feedback": "This incorrectly charges the ante to every player."
+            }
+          ],
+          "expected": "500",
+          "explanation": "The small blind pays 100, the big blind pays 200 as a blind and 200 as a single table ante. The starting pot is 500.",
+          "assumptions": [
+            "Standard no-limit Hold’em, all listed seats dealt clockwise; no straddles, dealing irregularities or dead-button disputes.",
+            "All forced posts can be paid in full. A single big-blind ante is a table ante; an individual ante is posted by each player. An ante is not a live wager credit."
+          ],
+          "sourceOrDerivation": "/poker/betting-and-pots/"
+        },
+        {
+          "id": "q.l06.008",
+          "version": 1,
+          "primaryLessonId": "L06",
+          "skillIds": [
+            "rules.blinds"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "forced-post",
+            "seats": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "button": "D",
+            "sb": 50,
+            "bb": 100,
+            "ante": 100,
+            "anteMode": "big-blind",
+            "seat": "F",
+            "target": "credit",
+            "choices": [
+              "0",
+              "100",
+              "200"
+            ]
+          },
+          "prompt": "Seat F posts the big blind and table ante. How much counts toward matching the preflop wager?",
+          "options": [
+            {
+              "id": "100",
+              "text": "100 counters",
+              "feedback": "Correct. Only the blind contributes to the current wager."
+            },
+            {
+              "id": "200",
+              "text": "200 counters",
+              "feedback": "The ante adds to the pot but is not a live wager credit."
+            },
+            {
+              "id": "0",
+              "text": "0 counters",
+              "feedback": "The live big blind counts toward the wager."
+            }
+          ],
+          "expected": "100",
+          "explanation": "F pays 200 total, but only the 100 big blind credits the current preflop wager. The ante is a separate forced contribution.",
+          "assumptions": [
+            "Standard no-limit Hold’em, all listed seats dealt clockwise; no straddles, dealing irregularities or dead-button disputes.",
+            "All forced posts can be paid in full. A single big-blind ante is a table ante; an individual ante is posted by each player. An ante is not a live wager credit."
+          ],
+          "sourceOrDerivation": "/poker/betting-and-pots/"
+        },
+        {
+          "id": "q.l06.009",
+          "version": 1,
+          "primaryLessonId": "L06",
+          "skillIds": [
+            "rules.blinds"
+          ],
+          "type": "single-choice",
+          "difficulty": "intro",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "forced-post",
+            "seats": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "button": "C",
+            "sb": 25,
+            "bb": 50,
+            "ante": 10,
+            "anteMode": "individual",
+            "seat": "C",
+            "target": "payment",
+            "choices": [
+              "0",
+              "10",
+              "35"
+            ]
+          },
+          "prompt": "The button pays an individual ante. What must this seat post before voluntary action?",
+          "options": [
+            {
+              "id": "35",
+              "text": "35 counters",
+              "feedback": "The button is not the small blind at a six-handed table."
+            },
+            {
+              "id": "0",
+              "text": "0 counters",
+              "feedback": "The individual ante applies to the button as well."
+            },
+            {
+              "id": "10",
+              "text": "10 counters",
+              "feedback": "Correct. The button posts only its individual ante."
+            }
+          ],
+          "expected": "10",
+          "explanation": "C is the button and D and E are the blinds. C posts 10 as an ante and no blind.",
+          "assumptions": [
+            "Standard no-limit Hold’em, all listed seats dealt clockwise; no straddles, dealing irregularities or dead-button disputes.",
+            "All forced posts can be paid in full. A single big-blind ante is a table ante; an individual ante is posted by each player. An ante is not a live wager credit."
+          ],
+          "sourceOrDerivation": "/poker/betting-and-pots/"
+        },
+        {
+          "id": "q.l06.010",
+          "version": 1,
+          "primaryLessonId": "L06",
+          "skillIds": [
+            "rules.blinds"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "heads-up-transition",
+            "seats": [
+              "A",
+              "B",
+              "C"
+            ],
+            "button": "A",
+            "eliminated": "A",
+            "choices": [
+              "B",
+              "C"
+            ]
+          },
+          "prompt": "The three-handed button is eliminated. B posted the small blind and C the big blind. Who becomes the heads-up button and small blind?",
+          "options": [
+            {
+              "id": "C",
+              "text": "Seat C",
+              "feedback": "Correct. C becomes button/small blind and B posts the big blind."
+            },
+            {
+              "id": "B",
+              "text": "Seat B",
+              "feedback": "B takes the next big blind, not the button."
+            }
+          ],
+          "expected": "C",
+          "explanation": "The next surviving seat clockwise after the previous big blind C is B. B posts the next big blind; in heads-up the other player C is button and small blind. C avoids posting the big blind twice in succession.",
+          "assumptions": [
+            "Standard tournament transition from three dealt seats to two, no new arrivals. Use the next-big-blind rule; heads-up button is also the small blind."
+          ],
+          "sourceOrDerivation": "/poker/poker-rules-and-fair-play/"
         }
       ],
       "misconceptions": [
@@ -4616,6 +4844,351 @@
             "Standard no-limit Hold’em, all listed seats dealt in clockwise order, no straddles, no vacant or dead button."
           ],
           "sourceOrDerivation": "/poker/position-and-stacks/"
+        },
+        {
+          "id": "q.l07.007",
+          "version": 1,
+          "primaryLessonId": "L07",
+          "skillIds": [
+            "rules.action-order"
+          ],
+          "type": "single-choice",
+          "difficulty": "intro",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "first-action",
+            "seats": [
+              "A",
+              "B"
+            ],
+            "button": "B",
+            "street": "preflop",
+            "canAct": [
+              "A",
+              "B"
+            ],
+            "choices": [
+              "A",
+              "B"
+            ]
+          },
+          "prompt": "Before the flop in a hand dealt heads-up, who has the first voluntary action?",
+          "options": [
+            {
+              "id": "B",
+              "text": "Seat B",
+              "feedback": "Correct. The button is the small blind and acts first preflop."
+            },
+            {
+              "id": "A",
+              "text": "Seat A",
+              "feedback": "The big blind acts second on this initial pass."
+            }
+          ],
+          "expected": "B",
+          "explanation": "Button B posts the small blind and acts first before the flop. Postflop the big blind acts first.",
+          "assumptions": [
+            "Standard no-limit Hold’em, all listed seats dealt clockwise; no straddles, dealing irregularities or dead-button disputes."
+          ],
+          "sourceOrDerivation": "/poker/position-and-stacks/"
+        },
+        {
+          "id": "q.l07.008",
+          "version": 1,
+          "primaryLessonId": "L07",
+          "skillIds": [
+            "rules.action-order"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "position",
+            "seats": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I"
+            ],
+            "button": "H",
+            "seat": "D",
+            "choices": [
+              "UTG",
+              "UTG+2",
+              "HJ"
+            ]
+          },
+          "prompt": "Under the course’s nine-handed convention, which position is D when H is the button?",
+          "options": [
+            {
+              "id": "HJ",
+              "text": "HJ",
+              "feedback": "HJ is F, two seats before H."
+            },
+            {
+              "id": "UTG",
+              "text": "UTG",
+              "feedback": "B is UTG after the blinds."
+            },
+            {
+              "id": "UTG+2",
+              "text": "UTG+2",
+              "feedback": "Correct. B is UTG, C UTG+1, D UTG+2."
+            }
+          ],
+          "expected": "UTG+2",
+          "explanation": "Clockwise from H: H button, I SB, A BB, B UTG, C UTG+1, D UTG+2, E LJ, F HJ, G CO.",
+          "assumptions": [
+            "Standard no-limit Hold’em, all listed seats dealt clockwise; no straddles, dealing irregularities or dead-button disputes."
+          ],
+          "sourceOrDerivation": "/poker/position-and-stacks/"
+        },
+        {
+          "id": "q.l07.009",
+          "version": 1,
+          "primaryLessonId": "L07",
+          "skillIds": [
+            "rules.action-order"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "first-action",
+            "seats": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "button": "A",
+            "street": "preflop",
+            "canAct": [
+              "A",
+              "B",
+              "D",
+              "E",
+              "F"
+            ],
+            "choices": [
+              "A",
+              "B",
+              "D"
+            ]
+          },
+          "prompt": "The big blind C is all-in from its forced blind. From which seat does initial preflop action start?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Seat A",
+              "feedback": "The button does not become first because the big blind is all-in."
+            },
+            {
+              "id": "B",
+              "text": "Seat B",
+              "feedback": "The small blind is not first in this six-handed setup."
+            },
+            {
+              "id": "D",
+              "text": "Seat D",
+              "feedback": "Correct. D is clockwise after original big blind C."
+            }
+          ],
+          "expected": "D",
+          "explanation": "The original big-blind location determines initial order even if that seat cannot act. D is next clockwise.",
+          "assumptions": [
+            "Standard no-limit Hold’em, all listed seats dealt clockwise; no straddles, dealing irregularities or dead-button disputes.",
+            "The forced big blind is fully posted but C has no counters behind. At least two remaining players can act; this is only initial order."
+          ],
+          "sourceOrDerivation": "/poker/position-and-stacks/"
+        },
+        {
+          "id": "q.l07.010",
+          "version": 1,
+          "primaryLessonId": "L07",
+          "skillIds": [
+            "rules.action-order"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "first-action",
+            "seats": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "button": "A",
+            "street": "turn",
+            "canAct": [
+              "E",
+              "F"
+            ],
+            "choices": [
+              "E",
+              "F"
+            ]
+          },
+          "prompt": "Only E and F remain from an originally six-handed deal. Who acts first on the turn?",
+          "options": [
+            {
+              "id": "E",
+              "text": "Seat E",
+              "feedback": "Correct. E is the first eligible seat clockwise after the original button."
+            },
+            {
+              "id": "F",
+              "text": "Seat F",
+              "feedback": "Two remaining players do not retroactively create a hand dealt heads-up."
+            }
+          ],
+          "expected": "E",
+          "explanation": "Original button A remains the reference. A through D folded, so E acts first and F acts last on the initial pass.",
+          "assumptions": [
+            "Standard no-limit Hold’em, all listed seats dealt clockwise; no straddles, dealing irregularities or dead-button disputes.",
+            "A, B, C and D have folded; the previous street is settled."
+          ],
+          "sourceOrDerivation": "/poker/position-and-stacks/"
+        },
+        {
+          "id": "q.l07.011",
+          "version": 1,
+          "primaryLessonId": "L07",
+          "skillIds": [
+            "rules.action-order"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "last-action",
+            "seats": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I"
+            ],
+            "button": "H",
+            "street": "preflop",
+            "canAct": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I"
+            ],
+            "choices": [
+              "A",
+              "H",
+              "I"
+            ]
+          },
+          "prompt": "Who acts last on the initial preflop pass when everyone can act?",
+          "options": [
+            {
+              "id": "I",
+              "text": "Seat I",
+              "feedback": "The small blind acts before the big blind."
+            },
+            {
+              "id": "A",
+              "text": "Seat A",
+              "feedback": "Correct. The big blind is last on the initial pass."
+            },
+            {
+              "id": "H",
+              "text": "Seat H",
+              "feedback": "The button acts before both blinds on this pass."
+            }
+          ],
+          "expected": "A",
+          "explanation": "I is SB and A is BB. The initial order is B, C, D, E, F, G, H, I, A. Raises may require further decisions.",
+          "assumptions": [
+            "Standard no-limit Hold’em, all listed seats dealt clockwise; no straddles, dealing irregularities or dead-button disputes."
+          ],
+          "sourceOrDerivation": "/poker/position-and-stacks/"
+        },
+        {
+          "id": "q.l07.012",
+          "version": 1,
+          "primaryLessonId": "L07",
+          "skillIds": [
+            "rules.action-order"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "street-open",
+            "seats": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "button": "A",
+            "street": "flop",
+            "live": [
+              "C",
+              "E",
+              "F"
+            ],
+            "canAct": [
+              "E"
+            ],
+            "choices": [
+              "yes",
+              "no"
+            ]
+          },
+          "prompt": "Three players remain, but C and F are all-in. Is there a new flop betting round?",
+          "options": [
+            {
+              "id": "yes",
+              "text": "Yes, start a betting round",
+              "feedback": "E has chips but nobody else can respond to a new wager."
+            },
+            {
+              "id": "no",
+              "text": "No, continue the runout",
+              "feedback": "Correct. Fewer than two eligible players can bet."
+            }
+          ],
+          "expected": "no",
+          "explanation": "After prior obligations are settled, no new betting round is needed with just one non-all-in player. Reveal remaining cards and settle eligible pots.",
+          "assumptions": [
+            "Standard no-limit Hold’em, all listed seats dealt clockwise; no straddles, dealing irregularities or dead-button disputes.",
+            "All prior street obligations are settled; there is no unpaid call."
+          ],
+          "sourceOrDerivation": "/poker/betting-and-pots/"
         }
       ],
       "misconceptions": [
@@ -4930,6 +5503,305 @@
           "explanation": "You owe 20 but have only 12 behind; you can call for 12, not match the full wager.",
           "assumptions": [
             "Fictional counters, acting in turn, no special house rulings, no rake or side-pot complication."
+          ],
+          "sourceOrDerivation": "/poker/betting-and-pots/"
+        },
+        {
+          "id": "q.l08.007",
+          "version": 1,
+          "primaryLessonId": "L08",
+          "skillIds": [
+            "rules.actions"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "normal-actions",
+            "wager": 40,
+            "paid": 10,
+            "stack": 30,
+            "minBet": 10,
+            "lastFullIncrement": 30,
+            "choices": [
+              "check-raise",
+              "fold-call-raise",
+              "fold-call"
+            ]
+          },
+          "prompt": "You owe exactly your remaining stack. Which normal options are available?",
+          "options": [
+            {
+              "id": "fold-call",
+              "text": "Fold or call",
+              "feedback": "Correct. You may fold or make the full call all-in."
+            },
+            {
+              "id": "check-raise",
+              "text": "Check or raise",
+              "feedback": "You owe 30 and cannot check or increase the wager."
+            },
+            {
+              "id": "fold-call-raise",
+              "text": "Fold, call or raise",
+              "feedback": "There is no stack beyond the call."
+            }
+          ],
+          "expected": "fold-call",
+          "explanation": "You owe 40 minus 10 = 30, exactly your stack. The all-in is a full call, not a raise.",
+          "assumptions": [
+            "Standard no-limit tournament rules, acting in turn; all opening wagers are full. Betting is open to this player and another eligible player can respond. The stated action is intentional, not an ambiguous chip motion."
+          ],
+          "sourceOrDerivation": "/poker/betting-and-pots/"
+        },
+        {
+          "id": "q.l08.008",
+          "version": 1,
+          "primaryLessonId": "L08",
+          "skillIds": [
+            "rules.actions"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "move-kind",
+            "wager": 70,
+            "paid": 20,
+            "stack": 30,
+            "minBet": 10,
+            "lastFullIncrement": 40,
+            "add": 30,
+            "choices": [
+              "call",
+              "short-call",
+              "short-raise"
+            ]
+          },
+          "prompt": "You intentionally put your entire 30-counter stack toward this wager. What action is it?",
+          "options": [
+            {
+              "id": "call",
+              "text": "Full call (matches wager)",
+              "feedback": "Your new total is 50, below the wager of 70."
+            },
+            {
+              "id": "short-call",
+              "text": "Short all-in call",
+              "feedback": "Correct. You cannot match the wager and have no chips left."
+            },
+            {
+              "id": "short-raise",
+              "text": "Short all-in raise",
+              "feedback": "The wager does not increase."
+            }
+          ],
+          "expected": "short-call",
+          "explanation": "You owe 50 but can add only 30. Your new contribution is 50. This is a legal short all-in call; the wager remains 70.",
+          "assumptions": [
+            "Standard no-limit tournament rules, acting in turn; all opening wagers are full. Betting is open to this player and another eligible player can respond. The stated action is intentional, not an ambiguous chip motion."
+          ],
+          "sourceOrDerivation": "/poker/betting-and-pots/"
+        },
+        {
+          "id": "q.l08.009",
+          "version": 1,
+          "primaryLessonId": "L08",
+          "skillIds": [
+            "rules.actions"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "move-kind",
+            "wager": 70,
+            "paid": 20,
+            "stack": 100,
+            "minBet": 10,
+            "lastFullIncrement": 40,
+            "add": 30,
+            "choices": [
+              "call",
+              "short-call",
+              "invalid"
+            ]
+          },
+          "prompt": "You still have chips behind and propose calling for only 30 more. Is that a completed legal call in this model?",
+          "options": [
+            {
+              "id": "short-call",
+              "text": "Short all-in call",
+              "feedback": "A short call is permitted only if you use your entire remaining stack."
+            },
+            {
+              "id": "invalid",
+              "text": "Not a legal stated action",
+              "feedback": "Correct. This incomplete payment is not a valid completed action."
+            },
+            {
+              "id": "call",
+              "text": "Full call (matches wager)",
+              "feedback": "A full call would add 50."
+            }
+          ],
+          "expected": "invalid",
+          "explanation": "You owe 50. With 100 behind, adding only 30 is incomplete. Live ruling or correction procedures are excluded.",
+          "assumptions": [
+            "Standard no-limit tournament rules, acting in turn; all opening wagers are full. Betting is open to this player and another eligible player can respond. The stated action is intentional, not an ambiguous chip motion."
+          ],
+          "sourceOrDerivation": "/poker/betting-and-pots/"
+        },
+        {
+          "id": "q.l08.010",
+          "version": 1,
+          "primaryLessonId": "L08",
+          "skillIds": [
+            "rules.actions"
+          ],
+          "type": "single-choice",
+          "difficulty": "intro",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "move-kind",
+            "wager": 0,
+            "paid": 0,
+            "stack": 80,
+            "minBet": 10,
+            "lastFullIncrement": 10,
+            "add": 20,
+            "choices": [
+              "bet",
+              "raise",
+              "call"
+            ]
+          },
+          "prompt": "The flop has no wager. You intentionally put 20 counters forward. What kind of action is this?",
+          "options": [
+            {
+              "id": "call",
+              "text": "Full call (matches wager)",
+              "feedback": "There is nothing to match."
+            },
+            {
+              "id": "bet",
+              "text": "Opening bet",
+              "feedback": "Correct. You create the first wager."
+            },
+            {
+              "id": "raise",
+              "text": "Full raise",
+              "feedback": "There is no existing wager to increase."
+            }
+          ],
+          "expected": "bet",
+          "explanation": "With no wager and a minimum opening bet of 10, a 20-counter payment opens betting. It is a bet, not a raise.",
+          "assumptions": [
+            "Standard no-limit tournament rules, acting in turn; all opening wagers are full. Betting is open to this player and another eligible player can respond. The stated action is intentional, not an ambiguous chip motion."
+          ],
+          "sourceOrDerivation": "/poker/betting-and-pots/"
+        },
+        {
+          "id": "q.l08.011",
+          "version": 1,
+          "primaryLessonId": "L08",
+          "skillIds": [
+            "rules.actions"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "raise-payment",
+            "wager": 80,
+            "paid": 30,
+            "stack": 200,
+            "minBet": 10,
+            "lastFullIncrement": 50,
+            "target": 130,
+            "ask": "add",
+            "choices": [
+              "50",
+              "100",
+              "130"
+            ]
+          },
+          "prompt": "You have paid 30 and announce a raise to 130. How many more counters do you add?",
+          "options": [
+            {
+              "id": "50",
+              "text": "50 counters",
+              "feedback": "This is the increase over the current wager, not the amount you add."
+            },
+            {
+              "id": "100",
+              "text": "100 counters",
+              "feedback": "Correct. Subtract your prior street payment from the target."
+            },
+            {
+              "id": "130",
+              "text": "130 counters",
+              "feedback": "That is the new total, not the additional payment."
+            }
+          ],
+          "expected": "100",
+          "explanation": "Raise to 130 means your street total becomes 130. Add 130 minus 30 = 100. The wager itself increases by 50.",
+          "assumptions": [
+            "Standard no-limit tournament rules, acting in turn; all opening wagers are full. Betting is open to this player and another eligible player can respond. The stated action is intentional, not an ambiguous chip motion."
+          ],
+          "sourceOrDerivation": "/poker/betting-and-pots/"
+        },
+        {
+          "id": "q.l08.012",
+          "version": 1,
+          "primaryLessonId": "L08",
+          "skillIds": [
+            "rules.actions"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "no-responder",
+            "wager": 90,
+            "paid": 40,
+            "stack": 200,
+            "otherLive": 2,
+            "otherActive": 0,
+            "choices": [
+              "fold-call",
+              "fold-call-raise",
+              "check-raise"
+            ]
+          },
+          "prompt": "Both remaining opponents are all-in. You owe 50 more. What options are available?",
+          "options": [
+            {
+              "id": "fold-call-raise",
+              "text": "Fold, call or raise",
+              "feedback": "No opponent can respond to a new increase."
+            },
+            {
+              "id": "check-raise",
+              "text": "Check or raise",
+              "feedback": "You owe 50, so you cannot check."
+            },
+            {
+              "id": "fold-call",
+              "text": "Fold or call",
+              "feedback": "Correct. Fold or call the outstanding amount."
+            }
+          ],
+          "expected": "fold-call",
+          "explanation": "You must answer the outstanding wager. Every other live player is all-in, so any additional raise would be uncalled.",
+          "assumptions": [
+            "Fictional counters, no rake. This is the final pending decision; two live opponents are all-in and an outstanding wager is valid."
           ],
           "sourceOrDerivation": "/poker/betting-and-pots/"
         }
@@ -5322,6 +6194,279 @@
           "explanation": "Short increases of 30 and 40 do not replace the 80 full increment; 150 + 80 = 230.",
           "assumptions": [
             "2026 TDA tournament rules 45 and 49; full opening bet followed only by the listed short all-in increases. The player can cover a full raise and another eligible opponent can respond. No incomplete opening bet or verbal/chip-motion dispute."
+          ],
+          "sourceOrDerivation": "/poker/poker-rules-and-fair-play/"
+        },
+        {
+          "id": "q.l09.009",
+          "version": 1,
+          "primaryLessonId": "L09",
+          "skillIds": [
+            "rules.raises"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "move-kind",
+            "wager": 100,
+            "paid": 0,
+            "stack": 140,
+            "minBet": 20,
+            "lastFullIncrement": 100,
+            "add": 140,
+            "choices": [
+              "raise",
+              "short-raise",
+              "short-call"
+            ]
+          },
+          "prompt": "An unacted player announces all-in for 140 after a full bet of 100. How is the increase classified?",
+          "options": [
+            {
+              "id": "short-call",
+              "text": "Short all-in call",
+              "feedback": "The new total exceeds the current wager."
+            },
+            {
+              "id": "raise",
+              "text": "Full raise",
+              "feedback": "The increase of 40 is below the required 100."
+            },
+            {
+              "id": "short-raise",
+              "text": "Short all-in raise",
+              "feedback": "Correct. The entire stack creates a legal short all-in raise."
+            }
+          ],
+          "expected": "short-raise",
+          "explanation": "The wager increases by 40, below the full increment of 100. Using the entire stack permits a short all-in raise.",
+          "assumptions": [
+            "Standard no-limit tournament rules, acting in turn; all opening wagers are full. Betting is open to this player and another eligible player can respond. The stated action is intentional, not an ambiguous chip motion."
+          ],
+          "sourceOrDerivation": "/poker/poker-rules-and-fair-play/"
+        },
+        {
+          "id": "q.l09.010",
+          "version": 1,
+          "primaryLessonId": "L09",
+          "skillIds": [
+            "rules.raises"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "move-kind",
+            "wager": 100,
+            "paid": 0,
+            "stack": 500,
+            "minBet": 20,
+            "lastFullIncrement": 100,
+            "add": 140,
+            "choices": [
+              "raise",
+              "short-raise",
+              "invalid"
+            ]
+          },
+          "prompt": "An unacted player with 500 behind proposes raising to 140 after a full bet of 100. Is the target valid as stated?",
+          "options": [
+            {
+              "id": "raise",
+              "text": "Full raise",
+              "feedback": "The increase of 40 is below the minimum."
+            },
+            {
+              "id": "short-raise",
+              "text": "Short all-in raise",
+              "feedback": "The player is not all-in."
+            },
+            {
+              "id": "invalid",
+              "text": "Not a legal stated action",
+              "feedback": "Correct. The non-all-in raise-to must be at least 200."
+            }
+          ],
+          "expected": "invalid",
+          "explanation": "A full raise requires a 100 increase. The minimum is 200; a target of 140 with chips left is not valid as a completed action. Live correction procedures are excluded.",
+          "assumptions": [
+            "Standard no-limit tournament rules, acting in turn; all opening wagers are full. Betting is open to this player and another eligible player can respond. The stated action is intentional, not an ambiguous chip motion."
+          ],
+          "sourceOrDerivation": "/poker/poker-rules-and-fair-play/"
+        },
+        {
+          "id": "q.l09.011",
+          "version": 1,
+          "primaryLessonId": "L09",
+          "skillIds": [
+            "rules.raises"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "raise-history",
+            "opening": 50,
+            "raises": [
+              {
+                "to": 150,
+                "allIn": false
+              },
+              {
+                "to": 190,
+                "allIn": true
+              }
+            ],
+            "actedAt": null,
+            "ask": "increment",
+            "choices": [
+              "40",
+              "50",
+              "100"
+            ]
+          },
+          "prompt": "A bet of 50 is raised to 150, then a short all-in makes it 190. What is the last full raise increment?",
+          "options": [
+            {
+              "id": "50",
+              "text": "50 counters",
+              "feedback": "The full raise to 150 superseded the opening size."
+            },
+            {
+              "id": "100",
+              "text": "100 counters",
+              "feedback": "Correct. The full increase is 150 minus 50."
+            },
+            {
+              "id": "40",
+              "text": "40 counters",
+              "feedback": "The short all-in does not replace the full increment."
+            }
+          ],
+          "expected": "100",
+          "explanation": "The full raise increased the wager by 100. The next increase of 40 is short, so the full increment remains 100.",
+          "assumptions": [
+            "Standard no-limit tournament rules on reopening; the opening is full and subsequent increases follow the stated all-in status. The player can cover a full raise and another eligible player can respond. No incomplete opening or chip-motion ruling."
+          ],
+          "sourceOrDerivation": "/poker/poker-rules-and-fair-play/"
+        },
+        {
+          "id": "q.l09.012",
+          "version": 1,
+          "primaryLessonId": "L09",
+          "skillIds": [
+            "rules.raises"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "raise-history",
+            "opening": 60,
+            "raises": [
+              {
+                "to": 180,
+                "allIn": false
+              },
+              {
+                "to": 240,
+                "allIn": true
+              },
+              {
+                "to": 299,
+                "allIn": true
+              }
+            ],
+            "actedAt": 180,
+            "ask": "reopen",
+            "choices": [
+              "yes",
+              "no"
+            ]
+          },
+          "prompt": "You acted at 180. Two short all-ins take the wager to 299. Has raising reopened for you?",
+          "options": [
+            {
+              "id": "yes",
+              "text": "Yes, a full raise is permitted",
+              "feedback": "The increase since your action is 119, one short of 120."
+            },
+            {
+              "id": "no",
+              "text": "No, a full raise is not permitted",
+              "feedback": "Correct. The cumulative increase is 119, not 120."
+            }
+          ],
+          "expected": "no",
+          "explanation": "The full raise from 60 to 180 set the increment at 120. You face 299 minus 180 = 119 more, so raising has not reopened.",
+          "assumptions": [
+            "Standard no-limit tournament rules on reopening; the opening is full and subsequent increases follow the stated all-in status. The player can cover a full raise and another eligible player can respond. No incomplete opening or chip-motion ruling."
+          ],
+          "sourceOrDerivation": "/poker/poker-rules-and-fair-play/"
+        },
+        {
+          "id": "q.l09.013",
+          "version": 1,
+          "primaryLessonId": "L09",
+          "skillIds": [
+            "rules.raises"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "raise-history",
+            "opening": 40,
+            "raises": [
+              {
+                "to": 120,
+                "allIn": false
+              },
+              {
+                "to": 170,
+                "allIn": true
+              },
+              {
+                "to": 210,
+                "allIn": true
+              }
+            ],
+            "actedAt": 120,
+            "ask": "minimum",
+            "choices": [
+              "250",
+              "290",
+              "300"
+            ]
+          },
+          "prompt": "You acted at 120, then two short all-ins increased the wager to 210. What is the minimum full raise-to total now?",
+          "options": [
+            {
+              "id": "250",
+              "text": "250 counters",
+              "feedback": "This uses the last short increase rather than the last full increase."
+            },
+            {
+              "id": "290",
+              "text": "290 counters",
+              "feedback": "Correct. 90 more reopened action; the full increment remains 80."
+            },
+            {
+              "id": "300",
+              "text": "300 counters",
+              "feedback": "The cumulative 90 increase reopens action but does not replace the full 80 increment."
+            }
+          ],
+          "expected": "290",
+          "explanation": "The full raise from 40 to 120 set the increment at 80. Since 210 minus 120 = 90, action reopens. The minimum is 210 + 80 = 290.",
+          "assumptions": [
+            "Standard no-limit tournament rules on reopening; the opening is full and subsequent increases follow the stated all-in status. The player can cover a full raise and another eligible player can respond. No incomplete opening or chip-motion ruling."
           ],
           "sourceOrDerivation": "/poker/poker-rules-and-fair-play/"
         }
@@ -5827,6 +6972,336 @@
           "assumptions": [
             "Fictional counters; all required actions complete.",
             "All betting finished. These are total contributions before returning any uncalled excess. No antes, odd-chip policy or fees."
+          ],
+          "sourceOrDerivation": "/poker/side-pot-lab/"
+        },
+        {
+          "id": "q.l10.009",
+          "version": 1,
+          "primaryLessonId": "L10",
+          "skillIds": [
+            "rules.pots"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "pot-layer",
+            "contributions": {
+              "A": 30,
+              "B": 60,
+              "C": 100,
+              "D": 100
+            },
+            "folded": [],
+            "index": 2,
+            "choices": [
+              "60",
+              "80",
+              "200"
+            ]
+          },
+          "prompt": "Four players contribute 30, 60, 100 and 100. How large is the second side pot (pot 3)?",
+          "options": [
+            {
+              "id": "60",
+              "text": "60 counters",
+              "feedback": "That is a contribution level, not the matched top layer."
+            },
+            {
+              "id": "80",
+              "text": "80 counters",
+              "feedback": "Correct. C and D each paid 40 above 60."
+            },
+            {
+              "id": "200",
+              "text": "200 counters",
+              "feedback": "This counts their entire contributions again."
+            }
+          ],
+          "expected": "80",
+          "explanation": "Main pot: 30 × 4 = 120. First side pot: 30 × 3 = 90. Second side pot: 40 × 2 = 80. All 290 counters are conserved.",
+          "assumptions": [
+            "Fictional completed hand; all required action is finished. Contributions include any uncalled excess before refund. No fees or antes. Folded contributions remain in pots."
+          ],
+          "sourceOrDerivation": "/poker/side-pot-lab/"
+        },
+        {
+          "id": "q.l10.010",
+          "version": 1,
+          "primaryLessonId": "L10",
+          "skillIds": [
+            "rules.pots"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "pot-eligible",
+            "contributions": {
+              "A": 30,
+              "B": 60,
+              "C": 100,
+              "D": 100
+            },
+            "folded": [
+              "B"
+            ],
+            "index": 1,
+            "choices": [
+              "A+C+D",
+              "B+C+D",
+              "C+D"
+            ]
+          },
+          "prompt": "B folded after committing 60. Who is eligible for the side pot above the main pot?",
+          "options": [
+            {
+              "id": "B+C+D",
+              "text": "Player B and Player C and Player D",
+              "feedback": "B's chips stay, but B is ineligible."
+            },
+            {
+              "id": "C+D",
+              "text": "Player C and Player D",
+              "feedback": "Correct. Only C and D are live contributors above A's level."
+            },
+            {
+              "id": "A+C+D",
+              "text": "Player A and Player C and Player D",
+              "feedback": "A has not matched contributions above 30."
+            }
+          ],
+          "expected": "C+D",
+          "explanation": "A can win the main pot only. B's 30 above the main level stays, but B cannot win it. The upper layers have the same eligibility and combine into one side pot.",
+          "assumptions": [
+            "Fictional completed hand; all required action is finished. Contributions include any uncalled excess before refund. No fees or antes. Folded contributions remain in pots."
+          ],
+          "sourceOrDerivation": "/poker/side-pot-lab/"
+        },
+        {
+          "id": "q.l10.011",
+          "version": 1,
+          "primaryLessonId": "L10",
+          "skillIds": [
+            "rules.pots"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "pot-winner",
+            "contributions": {
+              "A": 100,
+              "B": 100,
+              "C": 100
+            },
+            "folded": [
+              "A"
+            ],
+            "index": 0,
+            "holdings": {
+              "A": [
+                "7d",
+                "6d"
+              ],
+              "B": [
+                "Ah",
+                "Qh"
+              ],
+              "C": [
+                "Ac",
+                "Jc"
+              ]
+            },
+            "board": [
+              "As",
+              "8d",
+              "7c",
+              "7h",
+              "2s"
+            ],
+            "choices": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "prompt": "A would have the strongest hand but folded earlier. Who wins the matched pot?",
+          "options": [
+            {
+              "id": "C",
+              "text": "Player C",
+              "feedback": "C has the same pairs but a jack rather than queen kicker."
+            },
+            {
+              "id": "A",
+              "text": "Player A",
+              "feedback": "A's trips cannot win after folding."
+            },
+            {
+              "id": "B",
+              "text": "Player B",
+              "feedback": "Correct. B has the higher kicker among eligible players."
+            }
+          ],
+          "expected": "B",
+          "explanation": "A's three sevens are ineligible. B and C have aces and sevens; B's queen kicker beats the jack. B receives the matched pot including A's contribution.",
+          "assumptions": [
+            "Fictional completed hand; all required action is finished. Contributions include any uncalled excess before refund. No fees or antes. Folded contributions remain in pots."
+          ],
+          "sourceOrDerivation": "/poker/side-pot-lab/"
+        },
+        {
+          "id": "q.l10.012",
+          "version": 1,
+          "primaryLessonId": "L10",
+          "skillIds": [
+            "rules.pots"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "pot-award",
+            "contributions": {
+              "A": 51,
+              "B": 51,
+              "C": 51
+            },
+            "folded": [
+              "C"
+            ],
+            "holdings": {
+              "A": [
+                "2h",
+                "3d"
+              ],
+              "B": [
+                "Ah",
+                "Ad"
+              ],
+              "C": [
+                "4h",
+                "5d"
+              ]
+            },
+            "board": [
+              "As",
+              "Ks",
+              "Qs",
+              "Js",
+              "Ts"
+            ],
+            "button": "A",
+            "seat": "B",
+            "choices": [
+              "76",
+              "77",
+              "153"
+            ]
+          },
+          "prompt": "A and B tie for a 153-counter pot. With A the button, how many counters does B receive under the stated odd-counter rule?",
+          "options": [
+            {
+              "id": "76",
+              "text": "76 counters",
+              "feedback": "Each gets 76 before the remainder; B receives the extra counter."
+            },
+            {
+              "id": "77",
+              "text": "77 counters",
+              "feedback": "Correct. B is first eligible tied winner clockwise after the button."
+            },
+            {
+              "id": "153",
+              "text": "153 counters",
+              "feedback": "The pot is shared between A and B."
+            }
+          ],
+          "expected": "77",
+          "explanation": "Each tied eligible winner receives 76. The one leftover smallest-denomination counter goes clockwise after button A to B. Folded C gets none.",
+          "assumptions": [
+            "Fictional completed hand; all required action is finished. Contributions include any uncalled excess before refund. No fees or antes. Folded contributions remain in pots.",
+            "One smallest-denomination counter is indivisible. Use the TDA-style odd-chip rule: clockwise among tied eligible winners starting after the button, separately for each pot."
+          ],
+          "sourceOrDerivation": "/poker/side-pot-lab/"
+        },
+        {
+          "id": "q.l10.013",
+          "version": 1,
+          "primaryLessonId": "L10",
+          "skillIds": [
+            "rules.pots"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "rules",
+          "scenario": {
+            "kind": "pot-award",
+            "contributions": {
+              "A": 30,
+              "B": 80,
+              "C": 100
+            },
+            "folded": [],
+            "holdings": {
+              "A": [
+                "Ac",
+                "Jc"
+              ],
+              "B": [
+                "Ah",
+                "Qh"
+              ],
+              "C": [
+                "7d",
+                "6d"
+              ]
+            },
+            "board": [
+              "As",
+              "8d",
+              "7c",
+              "7h",
+              "2s"
+            ],
+            "button": "A",
+            "seat": "C",
+            "choices": [
+              "90",
+              "190",
+              "210"
+            ]
+          },
+          "prompt": "C wins the main and side pot with three sevens. How many counters are awarded from pots, excluding C's uncalled return?",
+          "options": [
+            {
+              "id": "190",
+              "text": "190 counters",
+              "feedback": "Correct. 90 main plus 100 side; return 20 separately."
+            },
+            {
+              "id": "210",
+              "text": "210 counters",
+              "feedback": "This includes the uncalled return, not just awards."
+            },
+            {
+              "id": "90",
+              "text": "90 counters",
+              "feedback": "That is only the main pot."
+            }
+          ],
+          "expected": "190",
+          "explanation": "The main pot is 90 and the side pot is 100. C wins both, receiving 190 in awards. C's unmatched 20 is a separate refund. All 210 counters are accounted for.",
+          "assumptions": [
+            "Fictional completed hand; all required action is finished. Contributions include any uncalled excess before refund. No fees or antes. Folded contributions remain in pots.",
+            "One smallest-denomination counter is indivisible. Use the TDA-style odd-chip rule: clockwise among tied eligible winners starting after the button, separately for each pot."
           ],
           "sourceOrDerivation": "/poker/side-pot-lab/"
         }

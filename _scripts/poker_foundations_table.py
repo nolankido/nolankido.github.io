@@ -5,10 +5,11 @@ buttons, incomplete opening wagers, straddles, chip-motion rulings or ICM.
 """
 from html import escape
 import poker_foundations_rules as r
+import poker_foundations_table_extra as extra
 
 KINDS = frozenset({'blind-role','next-button','forced-total','position','first-action',
                    'last-action','call-price','normal-actions','full-raise','reopen',
-                   'raise-after-shorts','pot-amount','pot-eligible','pot-winner'})
+                   'raise-after-shorts','pot-amount','pot-eligible','pot-winner'}) | extra.KINDS
 POSITION = {2: ('BTN/SB','BB'), 6: ('BTN','SB','BB','UTG','HJ','CO'),
             9: ('BTN','SB','BB','UTG','UTG+1','UTG+2','LJ','HJ','CO')}
 ACTIONS = {'check-bet':'Check or bet', 'check-raise':'Check or raise',
@@ -41,6 +42,7 @@ def short_history(s):
 def contract(s):
     r.require(isinstance(s,dict) and s.get('kind') in KINDS,'unsupported Module 2 scenario')
     k=s['kind']; allowed=None
+    if k in extra.KINDS:return extra.contract(s)
     if k in {'blind-role','next-button','position','first-action','last-action'}:
         extras={'blind-role':'role','next-button':'','position':'seat','first-action':'street canAct','last-action':'street canAct'}[k]
         exact(s,'seats button '+extras);ids,b=seats(s);i=ids.index(b)
@@ -89,6 +91,7 @@ def contract(s):
 
 def option_label(s,ident):
     k=s['kind']
+    if k in extra.KINDS:return extra.option_label(s,ident)
     if k=='normal-actions':return ACTIONS[ident]
     if k=='reopen':return {'yes':'Yes, a full raise is permitted','no':'No, a full raise is not permitted'}[ident]
     if k in {'pot-eligible','pot-winner'}:return ' and '.join('Player '+p for p in ident.split('+'))
@@ -99,6 +102,7 @@ def option_label(s,ident):
 
 def scenario_view(s, card_renderer, group):
     contract(s);k=s['kind']
+    if k in extra.KINDS:return extra.scenario_view(s,card_renderer,group)
     if k in {'blind-role','next-button','position','first-action','last-action'}:
         info='Clockwise dealt seats: '+', '.join(s['seats'])+'. Button: '+s['button']+'.'
         if 'canAct' in s:info+=' Street: '+s['street']+'. Players able to act: '+', '.join(s['canAct'])+'.'
