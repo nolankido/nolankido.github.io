@@ -81,10 +81,53 @@ class PublishedAccountingResearchTests(unittest.TestCase):
         pages = {p['path']: p for p in json.loads(read('_source/pages.json'))}
         sitemap = ET.fromstring(read('sitemap.xml'))
         dated = {url.findtext('{*}loc'): url.findtext('{*}lastmod') for url in sitemap}
-        for route in ('/', '/about/', '/projects/'):
-            self.assertEqual(pages[route]['updated'], '2026-11-13')
-            self.assertEqual(dated['https://nolankido.com' + route], '2026-11-13')
+        # These pages received later reviewed content revisions; the original
+        # accounting explanation's publication date is a different contract.
+        reviewed = {'/': '2026-11-29', '/about/': '2026-11-29',
+                    '/projects/': '2026-11-18'}
+        for route, revision in reviewed.items():
+            with self.subTest(route=route):
+                self.assertEqual(pages[route]['updated'], revision)
+                self.assertEqual(dated['https://nolankido.com' + route], revision)
+        self.assertEqual(pages[ROUTE]['date'], '2026-11-13')
+        self.assertEqual(dated['https://nolankido.com' + ROUTE], '2026-11-13')
         self.assertNotIn('date', pages['/about/'])
+
+
+    def test_research_overview_links_to_distinct_evidence_types(self):
+        hub = '_source/technology/ai-research.html'
+        public = 'technology/ai-research/index.html'
+        targets = {
+            ROUTE: 'about/accounting-research/index.html',
+            '/technology/ai-research/afri-001-costco/#afri-001-answer-key':
+                'technology/ai-research/afri-001-costco/index.html',
+            '/downloads/afri-001-verify.py': 'downloads/afri-001-verify.py',
+        }
+        blocks = []
+        for path in (hub, public):
+            text = read(path)
+            start = text.index('id="ai-research-overview"')
+            overview = text[start:text.index('</section>', start)]
+            matches = re.findall(r'<p><strong>Choose the evidence that fits your question:</strong>.*?</p>',
+                                 overview, re.S)
+            self.assertEqual(len(matches), 1, path)
+            block = matches[0]
+            blocks.append(block)
+            for target in targets:
+                self.assertIn('href="' + target + '"', block, path)
+            for boundary in ('not an AI study', 'first-party AI financial research',
+                             'not independent scoring of the AI responses'):
+                self.assertIn(boundary, block, path)
+        self.assertEqual(blocks[0], blocks[1])
+        for href, file in targets.items():
+            self.assertTrue((ROOT / file).is_file(), href)
+            if '#' in href:
+                route, fragment = href.split('#', 1)
+                content = read(file)
+                self.assertEqual(content.count('id="' + fragment + '"'), 1)
+                self.assertIn('rel="canonical" href="https://nolankido.com' + route + '"', content)
+            elif not href.startswith('/downloads/'):
+                self.assertIn('rel="canonical" href="https://nolankido.com' + href + '"', read(file))
 
 
 if __name__ == '__main__':
