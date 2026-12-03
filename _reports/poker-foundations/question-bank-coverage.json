@@ -3,14 +3,14 @@
   "course": "poker-foundations",
   "summary": {
     "allocated": 300,
-    "authored": 257,
-    "remaining": 43,
+    "authored": 272,
+    "remaining": 28,
     "difficulty": {
-      "intro": 87,
-      "standard": 126,
-      "challenge": 44
+      "intro": 89,
+      "standard": 134,
+      "challenge": 49
     },
-    "draft": 257,
+    "draft": 272,
     "retiredRecords": 0,
     "nonDraftRecords": 0
   },
@@ -185,22 +185,22 @@
       "id": "M03",
       "title": "Your First Strategic Decisions",
       "allocated": 45,
-      "authored": 30,
+      "authored": 45,
       "difficulty": {
-        "intro": 10,
-        "standard": 15,
-        "challenge": 5
+        "intro": 12,
+        "standard": 23,
+        "challenge": 10
       },
       "lessons": [
         {
           "id": "L11",
           "allocated": 10,
-          "authored": 6,
-          "remaining": 4,
+          "authored": 10,
+          "remaining": 0,
           "difficulty": {
-            "intro": 2,
-            "standard": 3,
-            "challenge": 1
+            "intro": 3,
+            "standard": 5,
+            "challenge": 2
           },
           "skills": [
             "strategy.starting-hands"
@@ -209,12 +209,12 @@
         {
           "id": "L12",
           "allocated": 8,
-          "authored": 6,
-          "remaining": 2,
+          "authored": 8,
+          "remaining": 0,
           "difficulty": {
             "intro": 2,
-            "standard": 3,
-            "challenge": 1
+            "standard": 4,
+            "challenge": 2
           },
           "skills": [
             "strategy.position"
@@ -223,12 +223,12 @@
         {
           "id": "L13",
           "allocated": 9,
-          "authored": 6,
-          "remaining": 3,
+          "authored": 9,
+          "remaining": 0,
           "difficulty": {
-            "intro": 2,
-            "standard": 3,
-            "challenge": 1
+            "intro": 3,
+            "standard": 4,
+            "challenge": 2
           },
           "skills": [
             "strategy.prior-action"
@@ -237,12 +237,12 @@
         {
           "id": "L14",
           "allocated": 8,
-          "authored": 6,
-          "remaining": 2,
+          "authored": 8,
+          "remaining": 0,
           "difficulty": {
             "intro": 2,
-            "standard": 3,
-            "challenge": 1
+            "standard": 4,
+            "challenge": 2
           },
           "skills": [
             "strategy.effective-stack"
@@ -251,12 +251,12 @@
         {
           "id": "L15",
           "allocated": 10,
-          "authored": 6,
-          "remaining": 4,
+          "authored": 10,
+          "remaining": 0,
           "difficulty": {
             "intro": 2,
-            "standard": 3,
-            "challenge": 1
+            "standard": 6,
+            "challenge": 2
           },
           "skills": [
             "strategy.preflop"

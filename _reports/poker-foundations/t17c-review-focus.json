@@ -1,0 +1,17 @@
+{
+  "q.l11.007": "two-gap",
+  "q.l11.008": "ace-low-compatibility",
+  "q.l11.009": "ace-high-compatibility",
+  "q.l11.010": "ace-intermediate-no-wrap",
+  "q.l12.007": "rotated-button-blind-order",
+  "q.l12.008": "inactive-button-relative-last",
+  "q.l13.007": "empty-voluntary-history",
+  "q.l13.008": "limp-to-reraise",
+  "q.l13.009": "multi-raise-evidence-boundary",
+  "q.l14.007": "effective-stack-big-blind-units",
+  "q.l14.008": "fractional-spr-below-one",
+  "q.l15.007": "missing-action-checklist",
+  "q.l15.008": "short-call-stack-cap",
+  "q.l15.009": "reraise-incremental-credit",
+  "q.l15.010": "ante-not-live-credit"
+}

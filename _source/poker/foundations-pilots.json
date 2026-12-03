@@ -7584,6 +7584,182 @@
             "Both private hands are revealed only for the comparison."
           ],
           "sourceOrDerivation": "/poker/starting-hand-decisions/"
+        },
+        {
+          "id": "q.l11.007",
+          "version": 1,
+          "primaryLessonId": "L11",
+          "skillIds": [
+            "strategy.starting-hands"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "rank-gaps",
+            "cards": [
+              "9s",
+              "6d"
+            ]
+          },
+          "prompt": "In ordinary high-card rank order, how many ranks lie strictly between nine and six?",
+          "options": [
+            {
+              "id": "1",
+              "text": "One rank between them",
+              "feedback": "Both seven and eight intervene."
+            },
+            {
+              "id": "2",
+              "text": "Two ranks between them",
+              "feedback": "Correct. Seven and eight lie between six and nine."
+            },
+            {
+              "id": "0",
+              "text": "No rank between them",
+              "feedback": "Adjacent ranks would have no gap."
+            }
+          ],
+          "expected": "2",
+          "explanation": "Seven and eight lie between six and nine.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Rank description only, not a prediction of a completed hand or winning equity."
+          ],
+          "sourceOrDerivation": "/poker/starting-hand-decisions/"
+        },
+        {
+          "id": "q.l11.008",
+          "version": 1,
+          "primaryLessonId": "L11",
+          "skillIds": [
+            "strategy.starting-hands"
+          ],
+          "type": "single-choice",
+          "difficulty": "intro",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "ace-straight-fit",
+            "cards": [
+              "Ah",
+              "4c"
+            ]
+          },
+          "prompt": "Which of the two ace-containing straights includes both private-card ranks?",
+          "options": [
+            {
+              "id": "broadway",
+              "text": "Ace-high straight (T-J-Q-K-A) only",
+              "feedback": "Four is outside ten through ace."
+            },
+            {
+              "id": "neither",
+              "text": "Neither ace-containing straight",
+              "feedback": "The wheel is a valid ace-low straight."
+            },
+            {
+              "id": "wheel",
+              "text": "Ace-low straight (A-2-3-4-5) only",
+              "feedback": "Correct. Ace and four both occur in A-2-3-4-5."
+            }
+          ],
+          "expected": "wheel",
+          "explanation": "Ace and four both occur in A-2-3-4-5.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Rank description only, not a prediction of a completed hand or winning equity."
+          ],
+          "sourceOrDerivation": "/poker/starting-hand-decisions/"
+        },
+        {
+          "id": "q.l11.009",
+          "version": 1,
+          "primaryLessonId": "L11",
+          "skillIds": [
+            "strategy.starting-hands"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "ace-straight-fit",
+            "cards": [
+              "Ad",
+              "Jd"
+            ]
+          },
+          "prompt": "Which ace-containing straight can include both ranks?",
+          "options": [
+            {
+              "id": "broadway",
+              "text": "Ace-high straight (T-J-Q-K-A) only",
+              "feedback": "Correct. Ace and jack both occur in T-J-Q-K-A, called Broadway. Suits do not change this rank test."
+            },
+            {
+              "id": "wheel",
+              "text": "Ace-low straight (A-2-3-4-5) only",
+              "feedback": "Jack is outside the ace-low sequence."
+            },
+            {
+              "id": "neither",
+              "text": "Neither ace-containing straight",
+              "feedback": "Both ranks occur in Broadway."
+            }
+          ],
+          "expected": "broadway",
+          "explanation": "Ace and jack both occur in T-J-Q-K-A, called Broadway. Suits do not change this rank test.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Rank description only, not a prediction of a completed hand or winning equity."
+          ],
+          "sourceOrDerivation": "/poker/starting-hand-decisions/"
+        },
+        {
+          "id": "q.l11.010",
+          "version": 1,
+          "primaryLessonId": "L11",
+          "skillIds": [
+            "strategy.starting-hands"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "ace-straight-fit",
+            "cards": [
+              "As",
+              "9h"
+            ]
+          },
+          "prompt": "Can both ranks appear together in a five-card straight containing an ace?",
+          "options": [
+            {
+              "id": "wheel",
+              "text": "Ace-low straight (A-2-3-4-5) only",
+              "feedback": "Nine is outside the wheel."
+            },
+            {
+              "id": "neither",
+              "text": "Neither ace-containing straight",
+              "feedback": "Correct. Neither A-2-3-4-5 nor T-J-Q-K-A includes nine. The shared board could still supply a different straight."
+            },
+            {
+              "id": "broadway",
+              "text": "Ace-high straight (T-J-Q-K-A) only",
+              "feedback": "Broadway begins with ten."
+            }
+          ],
+          "expected": "neither",
+          "explanation": "Neither A-2-3-4-5 nor T-J-Q-K-A includes nine. The shared board could still supply a different straight.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Rank description only, not a prediction of a completed hand or winning equity."
+          ],
+          "sourceOrDerivation": "/poker/starting-hand-decisions/"
         }
       ],
       "misconceptions": [
@@ -7918,6 +8094,113 @@
             "Initial betting order only; standard two blinds, no straddles. Listed active players are able to act."
           ],
           "sourceOrDerivation": "/poker/starting-hand-decisions/"
+        },
+        {
+          "id": "q.l12.007",
+          "version": 1,
+          "primaryLessonId": "L12",
+          "skillIds": [
+            "strategy.position"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "relative-order",
+            "seats": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "button": "C",
+            "street": "preflop",
+            "active": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "a": "F",
+            "b": "E"
+          },
+          "prompt": "Which player acts later on the initial preflop pass?",
+          "options": [
+            {
+              "id": "b",
+              "text": "Player E",
+              "feedback": "Correct. C is button, D small blind, E big blind and F starts preflop action. E acts later."
+            },
+            {
+              "id": "a",
+              "text": "Player F",
+              "feedback": "F acts immediately after the big blind, first on this pass."
+            }
+          ],
+          "expected": "b",
+          "explanation": "C is button, D small blind, E big blind and F starts preflop action. E acts later.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Standard two blinds, no straddle; active seats can act. Compare initial order only."
+          ],
+          "sourceOrDerivation": "/poker/position-and-stacks/"
+        },
+        {
+          "id": "q.l12.008",
+          "version": 1,
+          "primaryLessonId": "L12",
+          "skillIds": [
+            "strategy.position"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "relative-order",
+            "seats": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "button": "F",
+            "street": "turn",
+            "active": [
+              "A",
+              "C",
+              "D"
+            ],
+            "a": "D",
+            "b": "A"
+          },
+          "prompt": "The button cannot act. Which compared player acts later on the initial turn pass?",
+          "options": [
+            {
+              "id": "b",
+              "text": "Player A",
+              "feedback": "A is the first able seat clockwise after F."
+            },
+            {
+              "id": "a",
+              "text": "Player D",
+              "feedback": "Correct. Start after F and skip inactive seats. The order is A, C, D."
+            }
+          ],
+          "expected": "a",
+          "explanation": "Start after F and skip inactive seats. The order is A, C, D.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Standard two blinds, no straddle; active seats can act. Compare initial order only."
+          ],
+          "sourceOrDerivation": "/poker/position-and-stacks/"
         }
       ],
       "misconceptions": [
@@ -8224,6 +8507,149 @@
           "assumptions": [
             "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
             "First-pass voluntary preflop action prefix before your turn. Forced blinds omitted. No bet sizing, short all-ins or legality inference."
+          ],
+          "sourceOrDerivation": "/poker/facing-preflop-raises/"
+        },
+        {
+          "id": "q.l13.007",
+          "version": 1,
+          "primaryLessonId": "L13",
+          "skillIds": [
+            "strategy.prior-action"
+          ],
+          "type": "single-choice",
+          "difficulty": "intro",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "prior-action",
+            "actions": []
+          },
+          "prompt": "No voluntary action has occurred. How is the situation classified?",
+          "options": [
+            {
+              "id": "limped",
+              "text": "Limped, no raise",
+              "feedback": "No voluntary call of the big blind has occurred."
+            },
+            {
+              "id": "unopened",
+              "text": "Unopened",
+              "feedback": "Correct. The blinds are forced posts, and no voluntary entry or raise has occurred."
+            },
+            {
+              "id": "reraised",
+              "text": "At least two raises",
+              "feedback": "No first or later raise is recorded."
+            },
+            {
+              "id": "raised",
+              "text": "One raise",
+              "feedback": "A forced blind is not a voluntary raise."
+            }
+          ],
+          "expected": "unopened",
+          "explanation": "The blinds are forced posts, and no voluntary entry or raise has occurred.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Earlier voluntary action prefix is given; forced posts excluded. No opposing cards or frequencies are inferred."
+          ],
+          "sourceOrDerivation": "/poker/starting-hand-decisions/"
+        },
+        {
+          "id": "q.l13.008",
+          "version": 1,
+          "primaryLessonId": "L13",
+          "skillIds": [
+            "strategy.prior-action"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "prior-action",
+            "actions": [
+              "limp",
+              "raise",
+              "fold",
+              "reraise"
+            ]
+          },
+          "prompt": "Classify the pot after a limp, a first raise, a fold, then a reraise.",
+          "options": [
+            {
+              "id": "raised",
+              "text": "One raise",
+              "feedback": "That label means exactly one voluntary raise."
+            },
+            {
+              "id": "limped",
+              "text": "Limped, no raise",
+              "feedback": "The later raises change the classification."
+            },
+            {
+              "id": "reraised",
+              "text": "At least two raises",
+              "feedback": "Correct. Two voluntary raises occurred. The initial limp and subsequent fold do not erase the raise history."
+            },
+            {
+              "id": "unopened",
+              "text": "Unopened",
+              "feedback": "Voluntary entry and raises occurred."
+            }
+          ],
+          "expected": "reraised",
+          "explanation": "Two voluntary raises occurred. The initial limp and subsequent fold do not erase the raise history.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Earlier voluntary action prefix is given; forced posts excluded. No opposing cards or frequencies are inferred."
+          ],
+          "sourceOrDerivation": "/poker/facing-preflop-raises/"
+        },
+        {
+          "id": "q.l13.009",
+          "version": 1,
+          "primaryLessonId": "L13",
+          "skillIds": [
+            "strategy.prior-action"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "reasoning",
+          "scenario": {
+            "kind": "action-evidence",
+            "actions": [
+              "raise",
+              "call",
+              "reraise",
+              "reraise"
+            ]
+          },
+          "prompt": "What is established directly by this longer recorded sequence?",
+          "options": [
+            {
+              "id": "action",
+              "text": "The recorded betting action occurred",
+              "feedback": "Correct. The sequence establishes the actions that occurred, not exact private cards or range frequencies."
+            },
+            {
+              "id": "frequency",
+              "text": "The opponent range and its frequencies are known",
+              "feedback": "One sequence does not provide repeated observations needed to estimate frequencies."
+            },
+            {
+              "id": "cards",
+              "text": "The exact private cards are known",
+              "feedback": "Different holdings can produce the same observed sequence."
+            }
+          ],
+          "expected": "action",
+          "explanation": "The sequence establishes the actions that occurred, not exact private cards or range frequencies.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Earlier voluntary action prefix is given; forced posts excluded. No opposing cards or frequencies are inferred."
           ],
           "sourceOrDerivation": "/poker/facing-preflop-raises/"
         }
@@ -8544,6 +8970,102 @@
           "assumptions": [
             "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
             "All stack amounts are remaining counters at the same instant, with no outstanding unmatched wager. No fees or later chip awards. Pairwise comparison, not a multiway pot calculation."
+          ],
+          "sourceOrDerivation": "/poker/position-and-stacks/"
+        },
+        {
+          "id": "q.l14.007",
+          "version": 1,
+          "primaryLessonId": "L14",
+          "skillIds": [
+            "strategy.effective-stack"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "stack-in-bb",
+            "hero": 1200,
+            "opponent": 850,
+            "blind": 50,
+            "choices": [
+              17,
+              24,
+              41
+            ]
+          },
+          "prompt": "At the start of this heads-up hand, what is the effective stack in big blinds?",
+          "options": [
+            {
+              "id": "24",
+              "text": "24",
+              "feedback": "That uses the deeper stack."
+            },
+            {
+              "id": "41",
+              "text": "41",
+              "feedback": "The sum of stacks is not the effective stack."
+            },
+            {
+              "id": "17",
+              "text": "17",
+              "feedback": "Correct. The smaller starting stack is 850 counters. Divide by the 50-counter big blind: 17 BB."
+            }
+          ],
+          "expected": "17",
+          "explanation": "The smaller starting stack is 850 counters. Divide by the 50-counter big blind: 17 BB.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Starting stacks before forced posts in a heads-up hand; big blind is 50 counters."
+          ],
+          "sourceOrDerivation": "/poker/position-and-stacks/"
+        },
+        {
+          "id": "q.l14.008",
+          "version": 1,
+          "primaryLessonId": "L14",
+          "skillIds": [
+            "strategy.effective-stack"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "fractional-spr",
+            "hero": 45,
+            "opponent": 80,
+            "pot": 90,
+            "choices": [
+              "1/2",
+              "2",
+              "3/2"
+            ]
+          },
+          "prompt": "At the heads-up flop start, what is the exact effective stack-to-pot ratio?",
+          "options": [
+            {
+              "id": "2",
+              "text": "2",
+              "feedback": "That reverses numerator and denominator."
+            },
+            {
+              "id": "1/2",
+              "text": "1/2",
+              "feedback": "Correct. The smaller remaining stack is 45, so SPR = 45 / 90 = 1/2."
+            },
+            {
+              "id": "3/2",
+              "text": "3/2",
+              "feedback": "Use the smaller stack, not a sum or an assumed extra contribution."
+            }
+          ],
+          "expected": "1/2",
+          "explanation": "The smaller remaining stack is 45, so SPR = 45 / 90 = 1/2.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Remaining stacks and pot at the same settled instant, no outstanding unmatched wager or fees."
           ],
           "sourceOrDerivation": "/poker/position-and-stacks/"
         }
@@ -8924,6 +9446,212 @@
           "assumptions": [
             "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
             "This exercise tests the six-item context checklist, not the optimal betting action."
+          ],
+          "sourceOrDerivation": "/poker/reading-preflop-charts/"
+        },
+        {
+          "id": "q.l15.007",
+          "version": 1,
+          "primaryLessonId": "L15",
+          "skillIds": [
+            "strategy.preflop"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "reasoning",
+          "scenario": {
+            "kind": "missing-context",
+            "known": {
+              "position": "Cutoff; button and blinds still to act.",
+              "stack": "35 counters effective against the identified opponent.",
+              "price": "An additional call costs 4 counters.",
+              "opponent": "Opponent holding and frequencies are unknown.",
+              "format": "Fictional tournament away from payout pressure, no ante."
+            }
+          },
+          "prompt": "Which one of the six checklist items is absent?",
+          "options": [
+            {
+              "id": "price",
+              "text": "Additional call price",
+              "feedback": "Already supplied: An additional call costs 4 counters."
+            },
+            {
+              "id": "opponent",
+              "text": "Opponent assumptions",
+              "feedback": "Already supplied: Opponent holding and frequencies are unknown."
+            },
+            {
+              "id": "position",
+              "text": "Position and who remains to act",
+              "feedback": "Already supplied: Cutoff; button and blinds still to act."
+            },
+            {
+              "id": "format",
+              "text": "Game format and tournament context",
+              "feedback": "Already supplied: Fictional tournament away from payout pressure, no ante."
+            },
+            {
+              "id": "action",
+              "text": "Earlier betting action",
+              "feedback": "Correct. The earlier betting sequence is not recorded. Call price alone does not establish that sequence."
+            },
+            {
+              "id": "stack",
+              "text": "Effective stacks",
+              "feedback": "Already supplied: 35 counters effective against the identified opponent."
+            }
+          ],
+          "expected": "action",
+          "explanation": "The earlier betting sequence is not recorded. Call price alone does not establish that sequence.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Tests the six-item checklist, not optimal action."
+          ],
+          "sourceOrDerivation": "/poker/starting-hand-decisions/"
+        },
+        {
+          "id": "q.l15.008",
+          "version": 1,
+          "primaryLessonId": "L15",
+          "skillIds": [
+            "strategy.preflop"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "preflop-call-price",
+            "wager": 18,
+            "paid": 3,
+            "stack": 9,
+            "choices": [
+              9,
+              15,
+              18
+            ]
+          },
+          "prompt": "You paid 3 this round, face a wager of 18 and have 9 behind. If you call, how many additional counters can you put in?",
+          "options": [
+            {
+              "id": "15",
+              "text": "15",
+              "feedback": "The full price exceeds your stack."
+            },
+            {
+              "id": "9",
+              "text": "9",
+              "feedback": "Correct. The uncapped price is 18 minus 3 = 15, but only 9 remain. The call is capped at 9."
+            },
+            {
+              "id": "18",
+              "text": "18",
+              "feedback": "The total wager is not the additional payment."
+            }
+          ],
+          "expected": "9",
+          "explanation": "The uncapped price is 18 minus 3 = 15, but only 9 remain. The call is capped at 9.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Additional payment is current live wager minus current-round credit, capped by remaining stack; ante is not live credit."
+          ],
+          "sourceOrDerivation": "/poker/reading-preflop-charts/"
+        },
+        {
+          "id": "q.l15.009",
+          "version": 1,
+          "primaryLessonId": "L15",
+          "skillIds": [
+            "strategy.preflop"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "preflop-call-price",
+            "wager": 24,
+            "paid": 8,
+            "stack": 56,
+            "choices": [
+              16,
+              24,
+              32
+            ]
+          },
+          "prompt": "Your earlier raise put 8 counters in on this round. An opponent reraises to 24. What is the additional full-call price?",
+          "options": [
+            {
+              "id": "32",
+              "text": "32",
+              "feedback": "Do not add the prior payment."
+            },
+            {
+              "id": "24",
+              "text": "24",
+              "feedback": "This ignores your current-round credit."
+            },
+            {
+              "id": "16",
+              "text": "16",
+              "feedback": "Correct. Subtract your current-round payment from the new wager: 24 minus 8 = 16."
+            }
+          ],
+          "expected": "16",
+          "explanation": "Subtract your current-round payment from the new wager: 24 minus 8 = 16.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Additional payment is current live wager minus current-round credit, capped by remaining stack; ante is not live credit."
+          ],
+          "sourceOrDerivation": "/poker/reading-preflop-charts/"
+        },
+        {
+          "id": "q.l15.010",
+          "version": 1,
+          "primaryLessonId": "L15",
+          "skillIds": [
+            "strategy.preflop"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "preflop-call-price",
+            "wager": 12,
+            "paid": 0,
+            "stack": 48,
+            "choices": [
+              10,
+              12,
+              14
+            ]
+          },
+          "prompt": "You paid a 2-counter ante but nothing toward the live preflop wager. Facing a raise to 12, what is the additional full-call price?",
+          "options": [
+            {
+              "id": "12",
+              "text": "12",
+              "feedback": "Correct. The ante is in the pot but is not live wager credit. With zero live credit, the additional call costs 12."
+            },
+            {
+              "id": "10",
+              "text": "10",
+              "feedback": "The ante cannot be subtracted as live credit."
+            },
+            {
+              "id": "14",
+              "text": "14",
+              "feedback": "The ante has already been paid; do not add it again."
+            }
+          ],
+          "expected": "12",
+          "explanation": "The ante is in the pot but is not live wager credit. With zero live credit, the additional call costs 12.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Additional payment is current live wager minus current-round credit, capped by remaining stack; ante is not live credit."
           ],
           "sourceOrDerivation": "/poker/reading-preflop-charts/"
         }

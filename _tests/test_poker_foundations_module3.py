@@ -21,12 +21,10 @@ class Module3Tests(unittest.TestCase):
         cls.qs = [q for lesson in cls.lessons for q in lesson['questions']]
 
     def test_authored_answers_independent_expected_values(self):
-        expected = ['pair','suited','offsuit','0','1','a', 'b','b','b','a','b','b',
-                    'unopened','limped','raised','reraised','action','action',
-                    '30','24','70','35','4','1', 'format','7','opponent','stack','position','price']
+        expected = ['pair','suited','offsuit','0','1','a','2','wheel','broadway','neither','b','b','b','a','b','b','b','a','unopened','limped','raised','reraised','action','action','unopened','reraised','action','30','24','70','35','4','1','17','1/2','format','7','opponent','stack','position','price','action','9','16','12']
         self.assertEqual([l['id'] for l in self.lessons],[f'L{i:02}' for i in range(11,16)])
-        self.assertEqual([len(l['questions']) for l in self.lessons],[6]*5)
-        self.assertEqual(len({q['id'] for q in self.qs}),30)
+        self.assertEqual([len(l['questions']) for l in self.lessons],[10,8,9,8,10])
+        self.assertEqual(len({q['id'] for q in self.qs}),45)
         self.assertEqual([q['expected'] for q in self.qs],expected)
         for q,answer in zip(self.qs,expected):
             with self.subTest(question=q['id']):
@@ -94,6 +92,44 @@ class Module3Tests(unittest.TestCase):
             paid=rng.randint(0,100);wager=paid+rng.randint(1,100);stack=rng.randint(1,200)
             cost=stack if paid+stack<wager else wager-paid
             self.assertEqual(p.contract({'kind':'preflop-call-price','wager':wager,'paid':paid,'stack':stack,'choices':[cost,cost+1,cost+2]})[0],str(cost))
+
+    def test_ace_fit_against_straight_windows(self):
+        for ace, other in product(['Ac','Ad','Ah','As'], [r+s for r in '23456789TJQK' for s in 'cdhs']):
+            ranks = {ace[0], other[0]}
+            expected = 'wheel' if ranks <= set('A2345') else 'broadway' if ranks <= set('TJQKA') else 'neither'
+            for cards in ([ace,other],[other,ace]):
+                self.assertEqual(p.contract({'kind':'ace-straight-fit','cards':cards})[0],expected)
+
+    def test_stack_units_and_fractional_spr(self):
+        from fractions import Fraction
+        for blind, units in product((2,5,50,100),(1,3,17,40)):
+            a = units*blind
+            self.assertEqual(p.contract({'kind':'stack-in-bb','hero':a,'opponent':a+blind,'blind':blind,
+                                         'choices':[units,units+1,units+2]})[0],str(units))
+        count = 0
+        for small, pot in product(range(1,26),range(2,26)):
+            ratio = Fraction(small,pot)
+            if ratio.denominator == 1:
+                continue
+            s = {'kind':'fractional-spr','hero':small+3,'opponent':small,'pot':pot,
+                 'choices':[str(ratio),str(ratio+1),str(ratio+2)]}
+            self.assertEqual(p.contract(s)[0],str(ratio))
+            count += 1
+        self.assertGreater(count,400)
+        bad = [
+            {'kind':'ace-straight-fit','cards':['As','Ah']},
+            {'kind':'ace-straight-fit','cards':['Ks','Qh']},
+            {'kind':'stack-in-bb','hero':50,'opponent':60,'blind':0,'choices':[1,2,3]},
+            {'kind':'stack-in-bb','hero':51,'opponent':60,'blind':2,'choices':[25,26,27]},
+            {'kind':'fractional-spr','hero':45,'opponent':80,'pot':90,'choices':['2/4','2','3/2']},
+            {'kind':'fractional-spr','hero':45,'opponent':80,'pot':90,'choices':['1/2','1/2','3/2']},
+            {'kind':'fractional-spr','hero':45,'opponent':80,'pot':0,'choices':['1/2','2','3/2']},
+            {'kind':'fractional-spr','hero':45,'opponent':80,'pot':90,'choices':['1/0','2','1/2']},
+            {'kind':'fractional-spr','hero':90,'opponent':90,'pot':90,'choices':['1','2','3']},
+        ]
+        for s in bad:
+            with self.subTest(s=s), self.assertRaises(ValueError):
+                p.contract(s)
 
     def test_invalid_scenarios_and_escaping(self):
         bad=[{'kind':'hand-shape','cards':['As','As']},{'kind':'hand-shape','cards':['Xs','As']},

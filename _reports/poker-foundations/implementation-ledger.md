@@ -297,3 +297,7 @@ See [turn-17b-question-bank.md](turn-17b-question-bank.md), [question-bank-cover
 ## T17A recovery and hardening (2026-12-03)
 
 See [turn-17a-recovery.md](turn-17a-recovery.md). Recovered T17B head without resetting. M01-specific canonical permutation duplicate guard, 70/70 unique normalized M01 cases; two optional L04 questions reclassified intro (no answer or ID changes); bank remains 257/300, all draft. 4/4 isolated Python methods passed and connector verified 70 presentation permutations. Full integration/browser/teaching/release gates still open. T17C remains next.
+
+## T17C question-bank expansion: Module 3 (2026-12-03)
+
+See [turn-17c-question-bank.md](turn-17c-question-bank.md), [question-bank-coverage.json](question-bank-coverage.json) and [t17c-review-focus.json](t17c-review-focus.json). Added 15 optional draft items; M03 45/45, bank 272/300, all 257 prior questions preserved. Three typed ace-window, BB-unit and fractional-SPR contracts; independent 45-answer reference check and regression updates. Full checkout/build/browser/teaching/release checks pending. T17D next.
