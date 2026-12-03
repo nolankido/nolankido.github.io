@@ -1,0 +1,13 @@
+# Author-discovery release: Turn 46 AFRI observation attribution
+
+Reviewed December 3, 2026. Parent candidate `40ced40a4d66d53af18d26dfcfbb891ff1cb6514`; main `b7a354a752da816b11ebf5771b25cd3417ca0f76`. Turn 45 was review only; no intervening code commit.
+
+Direct Git ls-remote failed at DNS resolution (exit 128). html5lib remains unavailable; Playwright is present, but browser acceptance was not run. The exact previous public checker, reference JSON, and existing test module were recovered from the Turn 44 release package and their Git blob hashes matched the pinned repository. The actual authored and generated AFRI-001 tables were inspected through the GitHub connection. Both tables match across those two committed documents, including all five product rows and eleven reference metrics; the recorded counts match the reference JSON.
+
+The Turn 44 checker validates per-row feasibility and aggregate sums, but feasible reattribution of observations between product labels can still pass. Python's default JSON decoder can silently overwrite a conflicting duplicate field. Four additional regression methods produced six failing cases/subtests on the original checker: swapped product labels, feasible premise-challenge redistribution, mismatched study and version labels, and two contradictory duplicate JSON field mutations.
+
+Require the fixed AFRI-001 v0.1 identity, reject duplicate JSON members at all nesting levels, and compare the five feasible product rows to the recorded public v0.1 observation mapping after the original aggregate check. Preserve row-order independence and every prior arithmetic and observation-integrity guard. The existing mandatory release suite includes the expanded test module; no checklist changes needed.
+
+Actual local execution: 17/17 test methods passed (13 retained plus four new); 17 test methods ran on the baseline and six failure/subtest records were reproduced. The reference still computes all eleven numeric metrics, -27.35 basis points, 50.55%, and aggregate (144, 165, 12, 15, 14, 15). The result establishes consistency with the recorded first-party working summary only, not independent raw response verification, input equivalence, or model ranking.
+
+Locally tested blob IDs: verifier 30e2d2829ee926ad5563d0ce73b5cf64c8a19681; expanded test 2b401f796147df72f81ec1f95254e2c3dd8c116b. Unchanged reference 110dd9dc14fe820ef3d0bf0522ce4808fa5a43f8. No public page, observed research result, date, sitemap, search-audit snapshot, main ref, workflow or live deployment changed. Full website build, acceptance and live checks remain outstanding.

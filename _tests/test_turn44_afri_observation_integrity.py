@@ -23,12 +23,12 @@ class AFRIObservationIntegrityTests(unittest.TestCase):
         cls.document = json.loads(cls.raw)
         cls.script = CHECKER.read_bytes()
 
-    def run_checker(self, document=None):
+    def run_checker(self, document=None, *, raw=None):
         with TemporaryDirectory() as temp:
             path = Path(temp)
             (path / CHECKER.name).write_bytes(self.script)
             (path / REFERENCE.name).write_bytes(
-                self.raw if document is None else json.dumps(document).encode('utf-8'))
+                raw if raw is not None else (self.raw if document is None else json.dumps(document).encode('utf-8')))
             return subprocess.run([sys.executable, str(path / CHECKER.name)], cwd=path,
                                   capture_output=True, text=True, encoding='utf-8', check=False)
 
@@ -103,6 +103,35 @@ class AFRIObservationIntegrityTests(unittest.TestCase):
         document = deepcopy(self.document)
         document['observations'][4]['numeric_slots'] -= 1
         self.reject(document, 'Unexpected descriptive aggregate')
+
+    def test_product_relabeling_cannot_pass_with_unchanged_totals(self):
+        document = deepcopy(self.document)
+        first, last = document['observations'][0], document['observations'][4]
+        first['product'], last['product'] = last['product'], first['product']
+        self.reject(document, 'recorded v0.1 observation')
+
+    def test_feasible_premise_challenge_redistribution_cannot_pass(self):
+        self.reject(self.adjust(4, 0, 'premise_challenges', 1),
+                    'recorded v0.1 observation')
+
+    def test_wrong_study_or_version_cannot_use_this_frozen_checker(self):
+        for field, value in (('study', 'AFRI-002'), ('version', '0.2')):
+            with self.subTest(field=field):
+                document = deepcopy(self.document)
+                document[field] = value
+                self.reject(document, 'AFRI-001 v0.1')
+
+    def test_conflicting_duplicate_json_members_cannot_be_silently_overwritten(self):
+        for old, replacement in (
+            (b'"product": "ChatGPT"', b'"product": "Unreviewed product", "product": "ChatGPT"'),
+            (b'"M01": "10.13"', b'"M01": "0.00", "M01": "10.13"'),
+        ):
+            with self.subTest(old=old):
+                self.assertEqual(self.raw.count(old), 1)
+                result = self.run_checker(raw=self.raw.replace(old, replacement, 1))
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertNotIn('PASS:', result.stdout)
+                self.assertIn('Duplicate JSON member', result.stderr)
 
     def test_reference_arithmetic_drift_is_still_rejected(self):
         document = deepcopy(self.document)
