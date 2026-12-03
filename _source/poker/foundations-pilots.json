@@ -3278,7 +3278,7 @@
             "rules.best-five"
           ],
           "type": "single-choice",
-          "difficulty": "standard",
+          "difficulty": "intro",
           "reviewStatus": "draft",
           "claimType": "rules",
           "scenario": {
@@ -3328,7 +3328,7 @@
             "rules.best-five"
           ],
           "type": "single-choice",
-          "difficulty": "standard",
+          "difficulty": "intro",
           "reviewStatus": "draft",
           "claimType": "rules",
           "scenario": {

@@ -1,4 +1,5 @@
 """Check versioned inventory, stable question IDs, and draft review boundary."""
+from copy import deepcopy
 import json
 import sys
 import unittest
@@ -7,6 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'_scripts'))
 import poker_foundations_v2 as pf
 import poker_foundations_bank_audit as audit
+from poker_foundations_module1_audit import scenario_key
 
 class BankAuditTests(unittest.TestCase):
     def test_report_matches_validated_bank(self):
@@ -27,5 +29,20 @@ class BankAuditTests(unittest.TestCase):
         self.assertEqual(len(btags),26);self.assertEqual(len(set(btags.values())),26)
         self.assertLessEqual(set(btags),bids)
         self.assertFalse(set(tags)&set(btags))
+
+    def test_module1_permutation_guard_and_intro_practice(self):
+        catalog, bank = pf.load(ROOT)
+        questions = [q for lesson in bank['lessons'][:5] for q in lesson['questions']]
+        self.assertEqual(len({scenario_key(q['scenario']) for q in questions}), 70)
+        self.assertEqual([q['id'] for q in bank['lessons'][3]['questions'] if q['difficulty']=='intro'],
+                         ['q.l04.019', 'q.l04.020'])
+        altered = deepcopy(bank)
+        comparison = altered['lessons'][2]['questions'][11]['scenario']
+        self.assertEqual(comparison['kind'], 'five-rank-compare')
+        changed = deepcopy(comparison)
+        changed['a'], changed['b'] = comparison['b'][::-1], comparison['a'][::-1]
+        altered['lessons'][2]['questions'][12]['scenario'] = changed
+        with self.assertRaisesRegex(ValueError, 'duplicate Module 1 scenario permutation'):
+            pf.validate(catalog, altered, pf.routes(ROOT))
 
 if __name__=='__main__':unittest.main()

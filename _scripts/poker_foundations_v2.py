@@ -6,6 +6,7 @@ from pathlib import Path
 import poker_foundations_rules as rules
 import poker_foundations_components as components
 import poker_foundations_basics as basics
+import poker_foundations_module1_audit as module1_audit
 import poker_foundations_table as table
 import poker_foundations_preflop as preflop
 import poker_foundations_postflop as postflop
@@ -97,6 +98,7 @@ def validate(catalog, bank, public):
     require(isinstance(bank['lessons'], list), 'pilot content must be a list')
     found = set()
     scenarios = set()
+    module1_scenarios = set()
     for content in bank['lessons']:
         exact(content, 'id contentVersion teach worked questions misconceptions recall video')
         ident = content['id']
@@ -135,6 +137,10 @@ def validate(catalog, bank, public):
             require(q['type'] == 'single-choice' and q['difficulty'] in {'intro', 'standard', 'challenge'} and q['reviewStatus'] == 'draft' and q['claimType'] == expected_claim, q['id'] + ' unsupported question contract')
             require(plain(q['prompt']) and plain(q['explanation']) and strings(q['assumptions']) and q['sourceOrDerivation'] in public, q['id'] + ' missing explanation, assumptions or reference')
             expected, options = rules.question_contract(q['scenario'])
+            if lesson['moduleId'] == 'M01':
+                module1_key = module1_audit.scenario_key(scenario)
+                require(module1_key not in module1_scenarios, q['id'] + ' duplicate Module 1 scenario permutation')
+                module1_scenarios.add(module1_key)
             require(isinstance(q['options'], list) and len(q['options']) == len(options), 'invalid options')
             for option in q['options']:
                 exact(option, 'id text feedback')

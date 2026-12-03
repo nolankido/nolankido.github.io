@@ -6,8 +6,8 @@
     "authored": 257,
     "remaining": 43,
     "difficulty": {
-      "intro": 85,
-      "standard": 128,
+      "intro": 87,
+      "standard": 126,
       "challenge": 44
     },
     "draft": 257,
@@ -21,8 +21,8 @@
       "allocated": 70,
       "authored": 70,
       "difficulty": {
-        "intro": 27,
-        "standard": 36,
+        "intro": 29,
+        "standard": 34,
         "challenge": 7
       },
       "lessons": [
@@ -74,8 +74,8 @@
           "authored": 22,
           "remaining": 0,
           "difficulty": {
-            "intro": 0,
-            "standard": 18,
+            "intro": 2,
+            "standard": 16,
             "challenge": 4
           },
           "skills": [
