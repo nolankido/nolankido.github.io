@@ -317,3 +317,7 @@ See [turn-17f-question-bank-quality.md](turn-17f-question-bank-quality.md) and [
 ## T17G complete individualized feedback
 
 See [turn-17g-feedback-completion.md](turn-17g-feedback-completion.md). Replaced 115 generic wrong-choice responses across the remaining 55 flagged questions. All 300 draft questions now have distinct within-question feedback after normalization. Correct answers, correct feedback, question versions, routes and T17F option order remain unchanged. Quality audit now fails on repeated feedback and includes regression coverage. Connector checked all question and option records. Full integration/build/browser/teaching/release checks remain open.
+
+## T18A integration release-test coverage
+
+See [turn-18a-integration-gate.md](turn-18a-integration-gate.md). Registered seven previously uncovered standalone course Node suites and focused course Python discovery in the existing local release checklist, preserving the progress wrapper and full-unit deduplication. New gate tests passed 5/5 in scoped local Python/Node/Git fixtures. Exact committed position trainer source, test and fixture were recovered by verified Git blob hashes; real Node execution passed 59,400 answer combinations across 18 cases, also through the gate. Direct checkout remains DNS-blocked; other suites, complete build and real browser/teaching/release checks remain open. No workflows or public changes.
