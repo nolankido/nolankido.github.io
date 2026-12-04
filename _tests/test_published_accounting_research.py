@@ -279,5 +279,78 @@ class PublishedAccountingResearchTests(unittest.TestCase):
             self.assertIn(study['url'] + '#' + fragment, guide)
 
 
+    def test_ai_research_methodology_and_editorial_boundaries(self):
+        from html.parser import HTMLParser
+
+        class Links(HTMLParser):
+            def __init__(self, markup):
+                super().__init__(convert_charrefs=True)
+                self.hrefs = []
+                self.feed(markup)
+
+            def handle_starttag(self, tag, attrs):
+                values = dict(attrs)
+                if tag == 'a' and 'href' in values:
+                    self.hrefs.append(values['href'])
+
+        def section(path, ident):
+            text = read(path)
+            start = text.index('aria-labelledby="' + ident + '"')
+            return text[start:text.index('</section>', start)]
+
+        hub = '_source/technology/ai-research.html'
+        public = 'technology/ai-research/index.html'
+        steps = (
+            'Define the question and unit of analysis.',
+            'Freeze and trace the evidence.',
+            'Record the actual execution.',
+            'Score distinct outcomes.',
+            'Check and review independently where possible.',
+            'Publish versioned, bounded claims.',
+        )
+        links = {
+            '/technology/ai-workflow-pilot/': 'technology/ai-workflow-pilot/index.html',
+            '/technology/check-ai-answers/#review-stop-rules': 'technology/check-ai-answers/index.html',
+            '/technology/ai-research/afri-001-costco/#afri-001-evidence':
+                'technology/ai-research/afri-001-costco/index.html',
+            '/technology/ai-research/afri/#afri-series-standards':
+                'technology/ai-research/afri/index.html',
+            '/downloads/afri-citation-reproduction-guide.md':
+                'downloads/afri-citation-reproduction-guide.md',
+        }
+        blocks = []
+        for path in (hub, public):
+            body = section(path, 'ai-research-standards')
+            start = body.index('<p><strong>Research methodology and editorial standards:</strong>')
+            end = body.index('<p><strong>Suggested citation for this index:</strong>')
+            block = body[start:end]
+            blocks.append(block)
+            items = re.findall(r'<li><strong>(.*?)</strong>', block)
+            self.assertEqual(tuple(items), steps, path)
+            for phrase in ('prospective standards', 'not an independent trial',
+                           'not verified delivered inputs', 'first-party or independently adjudicated',
+                           'passing an automated test is not approval',
+                           '144 of 165 expected numerical slots supplied',
+                           'not an independently measured accuracy rate',
+                           'does not independently rescore those responses',
+                           'Reserve peer-reviewed status for actual peer review'):
+                # Match the reviewed language, including its specific input-equivalence boundary.
+                if phrase == 'not verified delivered inputs':
+                    phrase = 'rather than treating intended inputs as verified delivered inputs'
+                self.assertIn(phrase, block, path)
+            for href in links:
+                self.assertEqual(Links(block).hrefs.count(href), 1, path)
+        self.assertEqual(blocks[0], blocks[1])
+        for href, file in links.items():
+            self.assertTrue((ROOT / file).is_file(), href)
+            if '#' in href:
+                fragment = href.split('#', 1)[1]
+                self.assertEqual(read(file).count('id="' + fragment + '"'), 1, href)
+        for path in ('_source/technology/afri-series.html',
+                     'technology/ai-research/afri/index.html'):
+            body = section(path, 'afri-series-standards')
+            self.assertEqual(Links(body).hrefs.count('/technology/ai-research/#ai-research-standards'), 1)
+
+
 if __name__ == '__main__':
     unittest.main()
