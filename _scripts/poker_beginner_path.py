@@ -5,6 +5,7 @@ import poker_course
 import poker_foundations_progress
 import poker_foundations_v2 as pf
 import poker_foundations_overview as expanded_overview
+import poker_foundations_legacy_nav as legacy_nav
 import poker_foundations_hand_trainers as hand_trainers
 import poker_foundations_position_trainer as position_trainer
 import poker_foundations_betting_tools as betting_tools
@@ -19,6 +20,8 @@ PATH = '/poker/free-poker-learning-path/#beginner-practice'
 DOWNLOAD = '/downloads/poker-beginner-study-card.txt'
 CSS = 'assets/poker-beginner-path.css'
 LESSONS = poker_course.LESSONS
+if tuple('/poker/' + slug + '/' for slug, _ in LESSONS) != legacy_nav.ROUTES:
+    raise ValueError('Original navigation route order must match the six-stage course')
 
 
 def stylesheet(page, root):
@@ -32,6 +35,7 @@ def stylesheet(page, root):
 def decorate(page, body, root):
     if page['path'] in {'/poker/' + slug + '/' for slug, _ in LESSONS}:
         body = poker_course.lesson_support(page, body, root)
+        body = legacy_nav.pin_lesson(body, legacy_nav.ROUTES)
         return poker_foundations_progress.decorate_lesson(page, body, root, poker_course.cards)
     if page['path'] != PATH.split('#')[0]:
         return body
@@ -40,6 +44,7 @@ def decorate(page, body, root):
         raise ValueError('Beginner route requires one original study-plan anchor')
     catalog, bank = pf.load(root)
     lessons = poker_course.overview(root, (root / '_source/poker/beginner-learning-path.html').read_text(encoding='utf-8'))
+    lessons = legacy_nav.pin_region(lessons, 'map', legacy_nav.ROUTES)
     lessons = expanded_overview.insert(lessons, catalog, bank)
     tools = ('<section class="course-tool-menu" aria-labelledby="practice-tools"><h2 id="practice-tools">Optional practice when you need it.</h2>'
              '<p>The original six-lesson path and the expanded draft course above are alternative study paths. Choose one tool below when it helps with a particular difficulty, then return to the lesson you were studying. You can use paper, a deck or counters. There is no requirement to finish all of these exercises.</p>'
@@ -62,6 +67,14 @@ def decorate(page, body, root):
     return body.replace(anchor, addition + anchor, 1)
 
 
+def entry(page, header, body):
+    """Keep the original start action distinct after moving it under the title."""
+    header, body = poker_course.entry(page, header, body)
+    if page['path'] == legacy_nav.HOME:
+        header = legacy_nav.pin_region(header, 'entry', legacy_nav.ROUTES)
+    return header, body
+
+
 def navigation(page, pages):
     routes = ['/poker/' + slug + '/' for slug, _ in LESSONS]
     if page['path'] not in routes:
@@ -74,7 +87,7 @@ def navigation(page, pages):
     for index, ((_, title), route) in enumerate(zip(LESSONS, routes)):
         label = escape(title)
         item = (f'<span aria-current="page">{label} <strong>(this lesson)</strong></span>'
-                if index == current else f'<a href="{route}">{label}</a>')
+                if index == current else f'<a href="{route}{legacy_nav.FIRST}">{label}</a>')
         items.append('<li>' + item + '</li>')
     return ('<details class="reader-outline beginner-path-nav" id="beginner-path-navigation">'
             f'<summary>Beginner practice path <span class="reader-outline-count">Lesson {current + 1} of 6</span></summary>'
