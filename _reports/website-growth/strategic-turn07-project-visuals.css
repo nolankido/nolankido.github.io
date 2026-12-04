@@ -1,0 +1,6 @@
+/* Turn 07: archived project evidence, scoped to the added figures. */
+.sg-project-visual{margin:12px 0 16px;min-width:0;max-width:100%}
+.sg-project-visual a{display:block;min-height:44px;border:1px solid #c7d4c8;border-radius:9px;background:#eef2e9;overflow:hidden}
+.sg-project-visual img{display:block;width:100%;max-width:100%;height:auto;object-fit:contain}
+.sg-project-visual figcaption{font:400 .85rem/1.5 system-ui,sans-serif;color:#425548;margin-top:8px;overflow-wrap:anywhere}
+.sg-project-visual a:focus-visible{outline:3px solid #995220;outline-offset:3px}
