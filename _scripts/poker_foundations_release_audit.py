@@ -16,9 +16,18 @@ TOOLS = ('pf-hand-rankings', 'pf-best-five', 'pf-guided-table', 'pf-position-tra
 
 
 class Markup(HTMLParser):
+    # Closed native details remain usable; only explicit unavailable contexts
+    # are tracked. This is a source check, not a browser visibility engine.
+    VOID = {'area','base','br','col','embed','hr','img','input','link','meta',
+            'param','source','track','wbr'}
+
     def __init__(self, html):
         super().__init__(convert_charrefs=True)
         self.ids = Counter()
+        self.unavailable_ids = Counter()
+        self.unavailable_recalls = 0
+        self.unavailable_assets = []
+        self.stack = []
         self.lessons = []
         self.questions = []
         self.recalls = 0
@@ -28,9 +37,17 @@ class Markup(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        unavailable = (bool(self.stack and self.stack[-1][1])
+                       or tag in {'template', 'noscript'}
+                       or 'hidden' in a or 'inert' in a
+                       or (a.get('aria-hidden') or '').strip().lower() == 'true')
+        if tag not in self.VOID:
+            self.stack.append((tag, unavailable))
         ident = a.get('id')
         if ident:
             self.ids[ident] += 1
+            if unavailable:
+                self.unavailable_ids[ident] += 1
         classes = set(a.get('class', '').split())
         if 'data-lesson-id' in a:
             self.lessons.append((a['data-lesson-id'], ident))
@@ -38,10 +55,23 @@ class Markup(HTMLParser):
             self.questions.append(ident)
         if 'pf-recall-check' in classes:
             self.recalls += 1
+            if unavailable:
+                self.unavailable_recalls += 1
+        asset = None
         if tag == 'script' and a.get('src'):
-            self.assets.append(('script', a['src'], 'defer' in a))
+            asset = ('script', a['src'], 'defer' in a)
         if tag == 'link' and a.get('rel') == 'stylesheet' and a.get('href'):
-            self.assets.append(('style', a['href'], False))
+            asset = ('style', a['href'], False)
+        if asset is not None:
+            self.assets.append(asset)
+            if unavailable:
+                self.unavailable_assets.append(asset)
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack)-1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                break
 
 
 def course_assets(root, names):
@@ -66,6 +96,8 @@ def inspect_page(html, fragments, assets, required_ids=()):
     for ident in sorted(set(expected.ids) | set(required_ids)):
         if observed.ids[ident] != 1:
             issues.append('missing or duplicate target: ' + ident)
+        if observed.unavailable_ids[ident] != expected.unavailable_ids[ident]:
+            issues.append('target unavailable in unexpected context: ' + ident)
     expected_pf_ids = {k:v for k,v in expected.ids.items() if k.startswith('pf-')}
     observed_pf_ids = {k:v for k,v in observed.ids.items() if k.startswith('pf-')}
     if observed_pf_ids != expected_pf_ids:
@@ -76,10 +108,15 @@ def inspect_page(html, fragments, assets, required_ids=()):
         issues.append('question roster/order mismatch')
     if observed.recalls != expected.recalls:
         issues.append('recall disclosure inventory mismatch')
+    if observed.unavailable_recalls != expected.unavailable_recalls:
+        issues.append('recall disclosure unavailable in unexpected context')
     actual = [a for a in observed.assets
               if urlsplit(a[1]).path.startswith('/assets/poker-foundations-')]
     if Counter(actual) != Counter(assets):
         issues.append('expanded asset inventory, version or defer mismatch')
+    if any(urlsplit(a[1]).path.startswith('/assets/poker-foundations-')
+           for a in observed.unavailable_assets):
+        issues.append('expanded asset declared in unavailable context')
     return {'status':'fail' if issues else 'pass', 'lessons':len(observed.lessons),
             'questions':len(observed.questions), 'recallGuides':observed.recalls,
             'tools':sum(observed.ids[ident]==1 for ident in TOOLS),
