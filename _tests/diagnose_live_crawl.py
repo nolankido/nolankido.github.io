@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / '_scripts'))
 import check_live
 
 PRIORITY = (
-    '/', '/about/', '/bio/', '/start-here/', '/technology/',
+    '/', '/about/', '/about/accounting-research/', '/bio/', '/start-here/', '/technology/',
     '/technology/ai-research/', '/downloads/ai-financial-analysis-benchmark-protocol.md',
     '/technology/ai-research/afri/', '/downloads/afri-study-register.json',
     '/downloads/afri-citation-reproduction-guide.md',
