@@ -37,6 +37,42 @@ class ParityTests(unittest.TestCase):
                         HTML.replace('</body>', '<p id="pf-l01-title">Duplicate</p></body>')):
             self.assertEqual(self.check(changed)['status'],'fail')
 
+    def test_intact_fragment_in_unavailable_wrapper(self):
+        for start, end in [('<div hidden>', '</div>'), ('<template>', '</template>'),
+                           ('<div inert>', '</div>'), ('<div aria-hidden="TRUE">', '</div>'),
+                           ('<noscript>', '</noscript>')]:
+            with self.subTest(wrapper=start):
+                changed = HTML.replace(FRAGMENT, start+FRAGMENT+end)
+                result = self.check(changed)
+                self.assertEqual(result['status'], 'fail')
+                self.assertIn('target unavailable in unexpected context: pf-l01', result['issues'])
+                self.assertIn('recall disclosure unavailable in unexpected context', result['issues'])
+
+    def test_authored_hidden_control_and_closed_details_are_allowed(self):
+        fragment = FRAGMENT.replace('Correct explanation</p>',
+                                    'Correct explanation</p><div hidden><input id="pf-control"></div>')
+        html = HTML.replace(FRAGMENT, fragment)
+        result = a.inspect_page(html, {'L01':fragment}, ASSETS, ['course-first-pass-title'])
+        self.assertEqual(result['status'], 'pass')
+        # A nested, unrelated hidden/void subtree does not hide following siblings.
+        html = html.replace(fragment, '<div hidden><input><br/></div>'+fragment)
+        self.assertEqual(a.inspect_page(html, {'L01':fragment}, ASSETS,
+                         ['course-first-pass-title'])['status'], 'pass')
+
+    def test_legacy_target_in_unavailable_wrapper(self):
+        html = '<div inert><p id="course-progress">Original</p></div>'
+        result = a.inspect_page(html, {}, [], ['course-progress'])
+        self.assertEqual(result['status'], 'fail')
+        self.assertIn('target unavailable in unexpected context: course-progress', result['issues'])
+
+    def test_inactive_asset_is_not_accepted(self):
+        script = '<script defer src="'+ASSETS[1][1]+'"></script>'
+        for wrapper in ('template', 'noscript'):
+            with self.subTest(wrapper=wrapper):
+                changed = HTML.replace(script, '<'+wrapper+'>'+script+'</'+wrapper+'>')
+                self.assertIn('expanded asset declared in unavailable context', self.check(changed)['issues'])
+                self.assertEqual(self.check(changed)['status'], 'fail')
+
     def test_missing_question_recall_or_original_anchor(self):
         for before,after in [('pf-attempt','old-attempt'),('pf-recall-check','old-recall'),
                              ('id="course-first-pass-title"','id="different"')]:
