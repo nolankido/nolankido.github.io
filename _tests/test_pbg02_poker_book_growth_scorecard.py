@@ -121,6 +121,10 @@ class BookBaselineTests(unittest.TestCase):
                 "one-workflow-kindle-amazon-click": "B0HRQNCP7Y",
                 "ai-works-human-decides-kindle-amazon-click": "B0HSF8K76R",
             },
+            "books/ai/index.html": {
+                "one-workflow-kindle-amazon-click": "B0HRQNCP7Y",
+                "ai-works-human-decides-kindle-amazon-click": "B0HSF8K76R",
+            },
             "books/how-to-play-no-limit-texas-holdem/index.html": {
                 "poker-book-kindle-amazon-click": "B0HSB98324",
             },

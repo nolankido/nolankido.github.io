@@ -6,8 +6,8 @@
     "seo_title": "Nolan Kido: Practical AI | AI Works, Human Decides",
     "description": "Practical AI projects for everyday life and small business, plus poker and creative work. Nolan Kido's approach: AI Works, Human Decides.",
     "source": "home.html",
-    "updated": "2026-11-24",
-    "revision": "Aligned the three-title author bibliography with the existing catalog and its author-supplied Kindle provenance; preserved the original identity and evidence boundaries."
+    "updated": "2026-11-29",
+    "revision": "Added the fourth author book page for tournament ICM, retaining the retailer evidence boundary."
   },
   {
     "id": "start-here",
@@ -47,8 +47,8 @@
     "description": "Who is Nolan Kido? Explore source-linked practical AI projects, accounting research and tournament poker. AI Works, Human Decides guides the work.",
     "kicker": "About",
     "source": "about.html",
-    "updated": "2026-11-24",
-    "revision": "Aligned the three-title author bibliography with the existing catalog and its author-supplied Kindle provenance; preserved the original identity and evidence boundaries."
+    "updated": "2026-11-29",
+    "revision": "Added the fourth author book page for tournament ICM, retaining the retailer evidence boundary."
   },
   {
     "id": "accounting-research",
@@ -120,11 +120,11 @@
     "path": "/bio/",
     "title": "A brief introduction.",
     "seo_title": "Nolan Kido | Short Biography & Public Introductions",
-    "description": "Copy Nolan Kido's biography and explore his practical AI projects, three nonfiction book titles, accounting research and NolanPoker videos with source notes.",
+    "description": "Copy Nolan Kido's biography and explore his practical AI projects, four nonfiction book titles, accounting research and NolanPoker videos with source notes.",
     "kicker": "Biography",
     "source": "bio.html",
-    "updated": "2026-11-24",
-    "revision": "Aligned the three-title author bibliography with the existing catalog and its author-supplied Kindle provenance; preserved the original identity and evidence boundaries."
+    "updated": "2026-11-29",
+    "revision": "Added the fourth author book page for tournament ICM, retaining the retailer evidence boundary."
   },
   {
     "id": "card",
@@ -350,7 +350,40 @@
     "description": "Explore Nolan Kido's practical AI work: small-business review checks, poker-vlog evidence QA, book continuity, and repeatable tools. AI Works, Human Decides.",
     "kicker": "Nolan Kido / Technology",
     "source": "technology/home.html",
-    "updated": "2026-11-20"
+    "updated": "2026-11-29"
+  },
+  {
+    "id": "ai-research",
+    "section": "technology",
+    "path": "/technology/ai-research/",
+    "title": "AI research by Nolan Kido",
+    "seo_title": "AI Research by Nolan Kido | Finance and AI Benchmarks",
+    "description": "Nolan Kido’s AI research covers model tests, manuscript benchmarks, verification methods and AFRI-001, a provisional study of Costco FY2026 analysis.",
+    "kicker": "Nolan Kido / Applied AI research",
+    "source": "technology/ai-research.html",
+    "updated": "2026-11-29"
+  },
+  {
+    "id": "afri-series",
+    "section": "technology",
+    "path": "/technology/ai-research/afri/",
+    "title": "AI Financial Research Index (AFRI)",
+    "seo_title": "AI Financial Research Index (AFRI) | Nolan Kido",
+    "description": "Nolan Kido’s AI Financial Research Index: controlled financial analysis, independent research and modeling, with study records, evidence standards and reproducible methods.",
+    "kicker": "Nolan Kido / Independent AI research series",
+    "source": "technology/afri-series.html",
+    "updated": "2026-11-29"
+  },
+  {
+    "id": "afri-001-costco",
+    "section": "technology",
+    "path": "/technology/ai-research/afri-001-costco/",
+    "title": "AFRI-001: AI financial analysis of Costco FY2026",
+    "seo_title": "AI Financial Analysis Benchmark: Costco FY2026 | Nolan Kido",
+    "description": "Nolan Kido’s exploratory AFRI-001 study of five consumer AI products and 30 saved responses: financial arithmetic, document access and investment judgment.",
+    "kicker": "AI Financial Research Index / Working research report",
+    "source": "technology/afri-001-costco.html",
+    "updated": "2026-11-29"
   },
   {
     "id": "creative",
@@ -360,7 +393,7 @@
     "description": "Nolan Kido's creative work: poker videos, illustrated explanations, AI-assisted writing, and original incremental-game design guides with free browser tools.",
     "kicker": "Nolan Kido / Creative Work",
     "source": "creative/home.html",
-    "updated": "2026-11-24"
+    "updated": "2026-11-29"
   },
   {
     "id": "incremental-game-loop",
@@ -1333,9 +1366,9 @@
     "source": "notes/keep-the-judgment.html",
     "note": true,
     "date": "2026-10-11",
-    "updated": "2026-11-06",
-    "revision": "Connected the AI Works Human Decides approach to two public project records and a practical task-brief next step.",
-    "editorial_note": "Prepared with AI assistance. This is an argument about delegation and judgment, not a report of measured results. The Saturday-afternoon scenario is fictional."
+    "updated": "2026-11-29",
+    "revision": "Added a named practical AI framework definition, three principles, four checkpoints, decision boundaries, a fictional example and a permanent citation reference; preserved the original essay and two historical case records.",
+    "editorial_note": "Prepared with AI assistance. This is a first-party framework and argument about delegation and judgment, not a report of measured results. The Saturday-afternoon scenario and delayed-order example are fictional."
   },
   {
     "id": "task-brief",

@@ -49,6 +49,8 @@ ALLOWED_ROUTES = frozenset({
     '/books/one-workflow-at-a-time/',
     '/books/how-to-play-no-limit-texas-holdem/',
     '/books/ai-works-human-decides/',
+    '/books/the-definitive-guide-to-icm/',
+    '/books/ai/',
 })
 FIND_DATA = re.compile(r'<script type="application/json" id="find-section-data">(.*?)</script>', re.S)
 SCHEMA_DATA = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)

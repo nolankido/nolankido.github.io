@@ -64,7 +64,9 @@ import visibility_projects
 import player_sitemap
 import tenbb_companion
 import book_pages
+from search_metadata_contract import parse_schema_object
 import local_laptop_case
+import afri_assets
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / '_source'
@@ -297,9 +299,31 @@ def build_outputs() -> dict[Path, str]:
                   'description': p['description'], 'isPartOf': {'@type': 'WebSite', 'name': site['name'], 'url': site['url'] + '/'}}
         if p.get('poker_topic') or p['id'] == 'poker-topics':
             schema['@type'] = 'CollectionPage'
-        if p['id'] in {'projects', 'ai-in-real-life'}:
+        if p['id'] in {'projects', 'ai-in-real-life', 'ai-research'}:
             schema['@type'] = 'CollectionPage'
             schema['about'] = {'@id': site['url'] + '/about/#nolan-kido'}
+        if p['id'] == 'ai-research':
+            schema['hasPart'] = [
+                {'@id': site['url'] + '/technology/ai-research/afri/#series'},
+                {'@id': site['url'] + '/technology/ai-research/afri-001-costco/#report'},
+            ]
+        if p['id'] == 'afri-series':
+            schema['@type'] = 'CollectionPage'
+            schema['about'] = {'@id': site['url'] + '/about/#nolan-kido'}
+            schema['mainEntity'] = {'@type': 'CreativeWorkSeries', '@id': canonical + '#series',
+                'name': p['title'], 'alternateName': 'AFRI', 'identifier': 'AFRI', 'url': canonical,
+                'author': {'@id': site['url'] + '/about/#nolan-kido'},
+                'description': 'First-party research series on AI-assisted financial analysis, independent research and modeling.',
+                'hasPart': [{'@id': site['url'] + '/technology/ai-research/afri-001-costco/#report'}] + afri_assets.parts(p['id'], site['url']),
+                'mainEntityOfPage': {'@id': canonical + '#webpage'}}
+        if p['id'] == 'afri-001-costco':
+            schema['about'] = {'@id': site['url'] + '/about/#nolan-kido'}
+            schema['mainEntity'] = {'@type': 'Report', '@id': canonical + '#report',
+                'name': p['title'], 'author': {'@id': site['url'] + '/about/#nolan-kido'},
+                'version': '0.1', 'description': 'First-party exploratory working summary; response counts not independently rescored.',
+                'isPartOf': {'@id': site['url'] + '/technology/ai-research/afri/#series'},
+                'hasPart': afri_assets.parts(p['id'], site['url']),
+                'mainEntityOfPage': {'@id': canonical + '#webpage'}}
         if p['id'] in {'home', 'about'}:
             person = {'@type': 'Person', '@id': site['url'] + '/about/#nolan-kido', 'name': site['name'], 'url': site['url'] + '/about/', 'description': site['bio_short'], 'sameAs': public_identity.same_as()}
             schema['about'] = person
@@ -601,7 +625,7 @@ def build_outputs() -> dict[Path, str]:
     outputs[follow.OUTPUT] = follow.combined(outputs, pages, site['url'], ROOT)
     outputs[Path('nolan-kido.vcf')] = 'BEGIN:VCARD\nVERSION:3.0\nFN:Nolan Kido\nN:Kido;Nolan;;;\nURL:https://nolankido.com/\nEND:VCARD\n'
     outputs.update(public_profile.exports(site))
-    identity_document = json.loads((SOURCE / 'person-schema.jsonld').read_text(encoding='utf-8'))
+    identity_document = parse_schema_object((SOURCE / 'person-schema.jsonld').read_text(encoding='utf-8'))
     book_pages.validate_identity_graph(identity_document)
     outputs[Path('assets/nolan-kido-identity.jsonld')] = json.dumps(identity_document, ensure_ascii=False, indent=2) + '\n'
     outputs[practical_path.WORKBOOK] = practical_path.workbook(pages, ROOT)

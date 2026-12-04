@@ -1,0 +1,13 @@
+# Author-discovery release: Turn 48 AFRI formula and label validation
+
+Reviewed December 3, 2026. Parent candidate `6f4bc797cd7e26437e01be3a2f3098cea868172a`; main `b7a354a752da816b11ebf5771b25cd3417ca0f76`.
+
+The current PR is still draft and mergeable. Direct Git checkout failed with exit 128 (DNS resolution); the standalone html5lib package is not installed. Current four-book navigation checks and AFRI register/series/report identity checks agree with the inspected committed content. The two committed AFRI tables remain identical and their eleven metric values, labels and formulas are correct against the current reviewed reference. No actual study-result discrepancy was found.
+
+Turn 47 compared formula and label text between authored and generated tables, but could accept the same incorrect nonempty label or formula in both copies. Recovered the exact existing verifier, parity test, reference JSON and extracted table markup from the Turn 47 package; verified the original Python and reference Git blob IDs against the pinned repository. Added four regression methods. Against the original implementation, 25 subtests failed because incorrect labels/formulas/source lines for all eleven metrics or three changed reference operands were accepted. Row-order parity remained effective.
+
+Expand the existing mandatory parity test rather than add another release task. Derive reviewed displayed formulas from the reference inputs, including computed FCF and debt operands, and compare exact v0.1 metric labels and formula/source strings for every metric. Preserve original value/unit, attribution, denominator, table structure, formatting normalization and source/public parity checks. Report the metric IDs that differ. The arithmetic verifier remains separate; this fixed-presentation contract does not establish arbitrary algebraic equivalence or new independent evidence.
+
+Actual local execution: 14/14 table-parity test methods and 31/31 combined focused AFRI methods passed (17 retained verifier methods plus 14 parity methods). The expanded parity test blob is 10b38a288ccbcdfccbd70b6858af4a39d147d5e4. Local tests used the recovered extracted two-table markup in minimal fixtures, not the complete source and public HTML documents. Full-checkout execution remains mandatory.
+
+No public HTML, study data, financial conclusions, publication dates, URLs, sitemap, search snapshot, main ref, workflow or production deployment changed. This improves reproducibility checks, not measured search rankings or independent model-response verification. The full deterministic rebuild, audit regeneration, HTML5/historical/browser acceptance, merge and live-byte verification remain outstanding.

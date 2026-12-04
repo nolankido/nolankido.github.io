@@ -115,9 +115,9 @@ class FirstScreenIdentityTests(unittest.TestCase):
 
     def test_home_and_about_keep_reviewed_bibliography_revision(self):
         pages = {p["path"]: p for p in json.loads(text("_source/pages.json"))}
-        # The pilot-route and original proof dates were superseded by Turn 108.
-        self.assertEqual(pages["/"]["updated"], "2026-11-24")
-        self.assertEqual(pages["/about/"]["updated"], "2026-11-24")
+        # The November 29 author-book and framework revisions supersede the Turn 108 dates.
+        self.assertEqual(pages["/"]["updated"], "2026-11-29")
+        self.assertEqual(pages["/about/"]["updated"], "2026-11-29")
 
     def test_existing_shared_accessible_link_style_without_custom_js(self):
         css = text("assets/site-core.css")

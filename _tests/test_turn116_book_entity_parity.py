@@ -94,6 +94,27 @@ class EntityFixtureTests(unittest.TestCase):
         self.assertEqual({row['path'] for row in books.find_entries(self.root)},
                          {books.HUB_ROUTE, *(books.route(item) for item in books.BOOKS)})
 
+    def test_alternately_formatted_second_script_cannot_hide_in_book_registry(self):
+        item = books.BOOKS[0]
+        path = self.root / books.route(item).strip('/') / 'index.html'
+        original = path.read_text(encoding='utf-8')
+        variants = (
+            '<script id="extra" type="application/ld+json">{"@type":"Book"}</script>',
+            "<SCRIPT TYPE='Application/LD+JSON'>{}</SCRIPT>",
+        )
+        for extra in variants:
+            with self.subTest(extra=extra):
+                self.book_pair(item, original.replace('</head>', extra + '</head>', 1))
+                with self.assertRaisesRegex(ValueError, 'one schema record'):
+                    books.published(self.root)
+                self.book_pair(item, original)
+                self.hub_pair(self.hub.replace('</head>', extra + '</head>', 1))
+                with self.assertRaisesRegex(ValueError, 'one JSON-LD record'):
+                    books.hub_record(self.root)
+                self.hub_pair(self.hub)
+        self.assertEqual(books.published(self.root), books.BOOKS)
+        self.assertIsNotNone(books.hub_record(self.root))
+
     def test_each_book_page_rejects_matching_source_and_output_with_wrong_description(self):
         for item in books.BOOKS:
             with self.subTest(slug=item['slug']):
@@ -166,7 +187,7 @@ class EntityFixtureTests(unittest.TestCase):
 
     def test_entities_are_fresh_records_with_shared_identity_and_known_subtitle(self):
         records = books.entity_list()
-        self.assertEqual(len(records), 3)
+        self.assertEqual(len(records), len(books.BOOKS))
         for entry, item in zip(records, books.BOOKS):
             record = entry['item']
             self.assertEqual(record['author']['@id'], books.PERSON)
@@ -174,7 +195,7 @@ class EntityFixtureTests(unittest.TestCase):
         self.assertIn('How Small Business Owners Can Test AI', records[0]['item']['alternateName'])
         records[0]['item']['author']['@id'] = 'wrong'
         self.assertEqual(books.entity_list()[0]['item']['author']['@id'], books.PERSON)
-        self.assertEqual(books.book_entity(books.BOOKS[-1]), books.THIRD_BOOK)
+        self.assertEqual(books.book_entity(books.BOOKS[2]), books.THIRD_BOOK)
 
 
 class PublishedEntityTests(unittest.TestCase):
