@@ -28,6 +28,20 @@ class QualityAuditTests(unittest.TestCase):
         invalid=deepcopy(valid);invalid['globalPositions']['3']=[0,3,2];self.assertFalse(qa.balanced(invalid))
         invalid=deepcopy(valid);invalid['lessonPositions'][0]['positions']['3']=[3,0,0];self.assertFalse(qa.balanced(invalid))
 
+    def test_feedback_repetition_is_a_quality_failure(self):
+        options=[{'feedback':'Correct. This is the answer.'},
+                 {'feedback':'Count the matched chips.'},
+                 {'feedback':'  COUNT  THE matched chips.  '}]
+        self.assertTrue(qa.repeated_feedback(options))
+        options[2]['feedback']='Exclude the uncalled chips.'
+        self.assertFalse(qa.repeated_feedback(options))
+        report={'questions':300,'structuralIssues':[],'duplicateGroups':[],
+                'repeatedFeedbackIds':[],'globalPositions':{'3':[83,83,84]},
+                'lessonPositions':[{'positions':{'3':[1,1,1]}}],'longestRun':2}
+        self.assertTrue(qa.passes_draft_quality(report))
+        report['repeatedFeedbackIds']=['q.l10.001']
+        self.assertFalse(qa.passes_draft_quality(report))
+
     def test_full_bank_report(self):
         import poker_foundations_v2 as pf
         report=qa.inspect(*pf.load(ROOT),pf.routes(ROOT))
@@ -36,6 +50,8 @@ class QualityAuditTests(unittest.TestCase):
         self.assertFalse(report['structuralIssues'])
         self.assertFalse(report['duplicateGroups'])
         self.assertTrue(qa.balanced(report))
+        self.assertFalse(report['repeatedFeedbackIds'])
+        self.assertTrue(qa.passes_draft_quality(report))
         self.assertEqual(report['globalPositions'],{'2':[14,14],'3':[83,83,84],'4':[4,4,4,4],'6':[1,1,1,1,1,1]})
 
 

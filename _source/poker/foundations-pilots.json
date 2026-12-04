@@ -2336,12 +2336,12 @@
             {
               "id": "1",
               "text": "1",
-              "feedback": "Rebuild the strongest five. The board is a royal flush and no private card improves it."
+              "feedback": "Any private deuce would replace a card from the shared ace-high straight flush and weaken the hand."
             },
             {
               "id": "2",
               "text": "2",
-              "feedback": "Rebuild the strongest five. The board is a royal flush and no private card improves it."
+              "feedback": "Hold’em does not require both private cards. Using both deuces would break the royal flush."
             }
           ],
           "expected": "0",
@@ -2381,7 +2381,7 @@
             {
               "id": "0",
               "text": "0",
-              "feedback": "Rebuild the strongest five. The ace of hearts joins four hearts on the board to make an ace-high flush. The jack is unused."
+              "feedback": "The board contains only four hearts. The private ace of hearts is needed to complete the flush."
             },
             {
               "id": "1",
@@ -2391,7 +2391,7 @@
             {
               "id": "2",
               "text": "2",
-              "feedback": "Rebuild the strongest five. The ace of hearts joins four hearts on the board to make an ace-high flush. The jack is unused."
+              "feedback": "The jack of diamonds cannot join four other hearts to form a five-card flush."
             }
           ],
           "expected": "1",
@@ -2431,12 +2431,12 @@
             {
               "id": "0",
               "text": "0",
-              "feedback": "Rebuild the strongest five. Three fives plus ace and king form the best five. Both private fives are necessary."
+              "feedback": "The board alone has five different ranks; ignoring the private fives misses three of a kind."
             },
             {
               "id": "1",
               "text": "1",
-              "feedback": "Rebuild the strongest five. Three fives plus ace and king form the best five. Both private fives are necessary."
+              "feedback": "Using just one private five produces only a pair of fives; the second private five improves that to trips."
             },
             {
               "id": "2",
@@ -3982,7 +3982,7 @@
             {
               "id": "A",
               "text": "Seat A",
-              "feedback": "Not this result. At a six-handed table, the next clockwise seat after the button posts the small blind."
+              "feedback": "A is the button at this six-handed table, not the small blind."
             },
             {
               "id": "B",
@@ -3992,7 +3992,7 @@
             {
               "id": "C",
               "text": "Seat C",
-              "feedback": "Not this result. At a six-handed table, the next clockwise seat after the button posts the small blind."
+              "feedback": "C is two clockwise seats after the button and posts the big blind."
             }
           ],
           "expected": "B",
@@ -4080,12 +4080,12 @@
             {
               "id": "F",
               "text": "Seat F",
-              "feedback": "Not this result. The small blind is A after wrapping around the table; B posts the big blind."
+              "feedback": "F holds the button; the big blind is two seats clockwise after F."
             },
             {
               "id": "A",
               "text": "Seat A",
-              "feedback": "Not this result. The small blind is A after wrapping around the table; B posts the big blind."
+              "feedback": "A is the first seat after F and posts the small blind, not the big blind."
             },
             {
               "id": "B",
@@ -4133,12 +4133,12 @@
             {
               "id": "B",
               "text": "Seat B",
-              "feedback": "Not this result. With the same dealt seats, the button advances one seat clockwise to D."
+              "feedback": "B is the previous seat in the clockwise ordering, not the next seat after C."
             },
             {
               "id": "C",
               "text": "Seat C",
-              "feedback": "Not this result. With the same dealt seats, the button advances one seat clockwise to D."
+              "feedback": "With the same dealt seats, the button does not stay at C for the next hand."
             },
             {
               "id": "D",
@@ -4182,7 +4182,7 @@
             {
               "id": "3",
               "text": "3 counters",
-              "feedback": "Not this result. Six antes contribute 6, and the two blinds contribute 3, totaling 9."
+              "feedback": "Three counts the two blinds but leaves out all six one-counter antes."
             },
             {
               "id": "9",
@@ -4192,7 +4192,7 @@
             {
               "id": "6",
               "text": "6 counters",
-              "feedback": "Not this result. Six antes contribute 6, and the two blinds contribute 3, totaling 9."
+              "feedback": "Six counts the antes but omits the small blind of one and big blind of two."
             }
           ],
           "expected": "9",
@@ -4236,12 +4236,12 @@
             {
               "id": "200",
               "text": "200 counters",
-              "feedback": "Not this result. The two forced blinds total 300. Nine players does not mean nine blinds."
+              "feedback": "This includes only the big blind; add the 100-counter small blind."
             },
             {
               "id": "900",
               "text": "900 counters",
-              "feedback": "Not this result. The two forced blinds total 300. Nine players does not mean nine blinds."
+              "feedback": "The number of dealt players does not multiply the small blind, and there are no antes in this example."
             }
           ],
           "expected": "300",
@@ -4543,12 +4543,12 @@
             {
               "id": "A",
               "text": "Seat A",
-              "feedback": "Not this result. D is immediately clockwise of big blind C."
+              "feedback": "The button does not act first preflop at a six-handed table; start after the big blind."
             },
             {
               "id": "C",
               "text": "Seat C",
-              "feedback": "Not this result. D is immediately clockwise of big blind C."
+              "feedback": "C is the big blind, which is the reference point, not the first acting seat."
             },
             {
               "id": "D",
@@ -4605,7 +4605,7 @@
             {
               "id": "A",
               "text": "Seat A",
-              "feedback": "Not this result. Start clockwise left of button A, at B."
+              "feedback": "Postflop the button acts after the other active players on the initial pass, not first."
             },
             {
               "id": "B",
@@ -4615,7 +4615,7 @@
             {
               "id": "D",
               "text": "Seat D",
-              "feedback": "Not this result. Start clockwise left of button A, at B."
+              "feedback": "D would be first preflop here, but postflop starts clockwise after button A."
             }
           ],
           "expected": "B",
@@ -4665,12 +4665,12 @@
             {
               "id": "C",
               "text": "Seat C",
-              "feedback": "Not this result. A and B cannot act. The order is C, D, E, F; F is last on this initial pass."
+              "feedback": "C is the first able seat after the inactive button and B."
             },
             {
               "id": "D",
               "text": "Seat D",
-              "feedback": "Not this result. A and B cannot act. The order is C, D, E, F; F is last on this initial pass."
+              "feedback": "D follows C, but E and F are still able to act after D."
             },
             {
               "id": "F",
@@ -4723,7 +4723,7 @@
             {
               "id": "UTG+2",
               "text": "UTG+2",
-              "feedback": "Not this result. Counting clockwise from A gives BTN, SB, BB, UTG, UTG+1, UTG+2, LJ."
+              "feedback": "UTG+2 is F in this nine-handed convention, one seat earlier than G."
             },
             {
               "id": "LJ",
@@ -4733,7 +4733,7 @@
             {
               "id": "HJ",
               "text": "HJ",
-              "feedback": "Not this result. Counting clockwise from A gives BTN, SB, BB, UTG, UTG+1, UTG+2, LJ."
+              "feedback": "The hijack is H, one clockwise seat after G."
             }
           ],
           "expected": "LJ",
@@ -4777,12 +4777,12 @@
             {
               "id": "HJ",
               "text": "HJ",
-              "feedback": "Not this result. C is immediately before the button D clockwise, so it is CO."
+              "feedback": "B is two seats before button D, which is the hijack; C is immediately before D."
             },
             {
               "id": "BTN",
               "text": "BTN",
-              "feedback": "Not this result. C is immediately before the button D clockwise, so it is CO."
+              "feedback": "D holds the button; C is the cutoff."
             },
             {
               "id": "CO",
@@ -5241,7 +5241,7 @@
             {
               "id": "fold-call-raise",
               "text": "Fold, call or raise",
-              "feedback": "Not this result. No wager exists; check or open a bet."
+              "feedback": "There is no outstanding wager to call or raise on this flop."
             },
             {
               "id": "check-bet",
@@ -5251,7 +5251,7 @@
             {
               "id": "check-raise",
               "text": "Check or raise",
-              "feedback": "Not this result. No wager exists; check or open a bet."
+              "feedback": "An opening wager is a bet, not a raise, when no one has wagered on the current street."
             }
           ],
           "expected": "check-bet",
@@ -5291,7 +5291,7 @@
             {
               "id": "check-bet",
               "text": "Check or bet",
-              "feedback": "Not this result. You owe zero but the blind is an existing wager; you can check or raise."
+              "feedback": "The live big blind is already a wager; increasing it is a raise, not an opening bet."
             },
             {
               "id": "check-raise",
@@ -5301,7 +5301,7 @@
             {
               "id": "fold-call",
               "text": "Fold or call",
-              "feedback": "Not this result. You owe zero but the blind is an existing wager; you can check or raise."
+              "feedback": "Your live blind has matched the current wager, so no additional call is due and checking is available."
             }
           ],
           "expected": "check-raise",
@@ -5341,12 +5341,12 @@
             {
               "id": "check-bet",
               "text": "Check or bet",
-              "feedback": "Not this result. You owe 10 and can afford a full raise to 20. Check is not available."
+              "feedback": "An outstanding 10-counter opening bet prevents a check; a new increase would be a raise."
             },
             {
               "id": "fold-call",
               "text": "Fold or call",
-              "feedback": "Not this result. You owe 10 and can afford a full raise to 20. Check is not available."
+              "feedback": "These two actions are available, but the stack is also sufficient for a full raise in the stated situation."
             },
             {
               "id": "fold-call-raise",
@@ -5395,12 +5395,12 @@
             {
               "id": "9",
               "text": "9 counters",
-              "feedback": "Not this result. 9 minus 2 is 7."
+              "feedback": "Nine is the total wager, not the extra amount needed after your two-counter current-street payment."
             },
             {
               "id": "11",
               "text": "11 counters",
-              "feedback": "Not this result. 9 minus 2 is 7."
+              "feedback": "Adding your two already-paid counters to nine overstates the additional cost."
             }
           ],
           "expected": "7",
@@ -5438,12 +5438,12 @@
             {
               "id": "1",
               "text": "1 counters",
-              "feedback": "Not this result. The flop contribution starts at zero; 7 minus 0 is 7."
+              "feedback": "Subtracting the six preflop counters from the flop wager mixes two different betting rounds."
             },
             {
               "id": "6",
               "text": "6 counters",
-              "feedback": "Not this result. The flop contribution starts at zero; 7 minus 0 is 7."
+              "feedback": "Six is the earlier preflop contribution, not the seven-counter current flop call."
             },
             {
               "id": "7",
@@ -5486,12 +5486,12 @@
             {
               "id": "25",
               "text": "25 counters",
-              "feedback": "Not this result. You owe 20 but have only 12 behind; you can call for 12, not match the full wager."
+              "feedback": "Twenty-five is the current total wager; you already contributed five and have only twelve behind."
             },
             {
               "id": "20",
               "text": "20 counters",
-              "feedback": "Not this result. You owe 20 but have only 12 behind; you can call for 12, not match the full wager."
+              "feedback": "Twenty would fully match the outstanding wager, but the remaining stack limits the actual call to twelve."
             },
             {
               "id": "12",
@@ -5854,7 +5854,7 @@
             {
               "id": "300",
               "text": "300 counters",
-              "feedback": "Not this result. The last full increment is 150. Add it to 250 to get 400."
+              "feedback": "A raise to 300 adds only 50 to the current 250, less than the last full increment of 150."
             },
             {
               "id": "400",
@@ -5864,7 +5864,7 @@
             {
               "id": "500",
               "text": "500 counters",
-              "feedback": "Not this result. The last full increment is 150. Add it to 250 to get 400."
+              "feedback": "A raise to 500 may be large enough if permitted, but doubling 250 is not the minimum; add 150."
             }
           ],
           "expected": "400",
@@ -5907,12 +5907,12 @@
             {
               "id": "700",
               "text": "700 counters",
-              "feedback": "Not this result. Add the largest prior full increment (200) to 600."
+              "feedback": "This adds only 100, the minimum opening bet, rather than the applicable full raise increment of 200."
             },
             {
               "id": "1200",
               "text": "1200 counters",
-              "feedback": "Not this result. Add the largest prior full increment (200) to 600."
+              "feedback": "Doubling the current wager is unnecessary; the minimum increase is the last full 200."
             }
           ],
           "expected": "800",
@@ -6127,7 +6127,7 @@
             {
               "id": "260",
               "text": "260 counters",
-              "feedback": "Not this result. The last full increment is 100, so raise to at least 200 + 100 = 300."
+              "feedback": "The most recent short increase was 60; it does not replace the last full increment of 100."
             },
             {
               "id": "300",
@@ -6137,7 +6137,7 @@
             {
               "id": "400",
               "text": "400 counters",
-              "feedback": "Not this result. The last full increment is 100, so raise to at least 200 + 100 = 300."
+              "feedback": "Doubling the current wager exceeds the minimum; the last full increment remains 100."
             }
           ],
           "expected": "300",
@@ -6177,7 +6177,7 @@
             {
               "id": "190",
               "text": "190 counters",
-              "feedback": "Not this result. Short increases of 30 and 40 do not replace the 80 full increment; 150 + 80 = 230."
+              "feedback": "This adds the last short increase of 40, which does not establish a new full-raise increment."
             },
             {
               "id": "230",
@@ -6187,7 +6187,7 @@
             {
               "id": "300",
               "text": "300 counters",
-              "feedback": "Not this result. Short increases of 30 and 40 do not replace the 80 full increment; 150 + 80 = 230."
+              "feedback": "Doubling 150 is not required; the minimum full increment remains the original 80."
             }
           ],
           "expected": "230",
@@ -6523,7 +6523,7 @@
             {
               "id": "200",
               "text": "200 counters",
-              "feedback": "Not this result. Each of the three players contributes 100 to the main pot."
+              "feedback": "That counts only two matched 100-counter contributions. All three players fund the main pot."
             },
             {
               "id": "300",
@@ -6533,7 +6533,7 @@
             {
               "id": "600",
               "text": "600 counters",
-              "feedback": "Not this result. Each of the three players contributes 100 to the main pot."
+              "feedback": "This sums all contributions, including the side pot and uncalled excess, instead of isolating the main pot."
             }
           ],
           "expected": "300",
@@ -6575,7 +6575,7 @@
             {
               "id": "100",
               "text": "100 counters",
-              "feedback": "Not this result. B and C each contribute a further matched 100."
+              "feedback": "The additional matched layer contains 100 from B and another 100 from C, not just one contribution."
             },
             {
               "id": "200",
@@ -6585,7 +6585,7 @@
             {
               "id": "300",
               "text": "300 counters",
-              "feedback": "Not this result. B and C each contribute a further matched 100."
+              "feedback": "The 300-counter amount is the main pot; it includes A's contribution and belongs to a different layer."
             }
           ],
           "expected": "200",
@@ -6632,12 +6632,12 @@
             {
               "id": "0",
               "text": "0 counters",
-              "feedback": "Not this result. C contributed 100 beyond the next-highest contribution. Return it before awarding pots."
+              "feedback": "C has contributed 300 while the next-highest total is 200, leaving 100 unmatched."
             },
             {
               "id": "200",
               "text": "200 counters",
-              "feedback": "Not this result. C contributed 100 beyond the next-highest contribution. Return it before awarding pots."
+              "feedback": "Only the amount above 200 is unmatched; C's first 200 is matched in the main and side pots."
             }
           ],
           "expected": "100",
@@ -6679,7 +6679,7 @@
             {
               "id": "A+B+C",
               "text": "Player A and Player B and Player C",
-              "feedback": "Not this result. A contributed only to the main pot. B and C are eligible for the first side pot."
+              "feedback": "A matched only the first 100 and cannot win the additional layer contested by B and C."
             },
             {
               "id": "B+C",
@@ -6689,7 +6689,7 @@
             {
               "id": "C",
               "text": "Player C",
-              "feedback": "Not this result. A contributed only to the main pot. B and C are eligible for the first side pot."
+              "feedback": "B also matched the extra 100, so C is not the sole eligible player."
             }
           ],
           "expected": "B+C",
@@ -6733,12 +6733,12 @@
             {
               "id": "100",
               "text": "100 counters",
-              "feedback": "Not this result. The first 150 and next 100 have the same eligible players B and C, so they form one 250-counter pot."
+              "feedback": "This is only the extra matched layer from B and C; it excludes the first 150 including A's folded contribution."
             },
             {
               "id": "150",
               "text": "150 counters",
-              "feedback": "Not this result. The first 150 and next 100 have the same eligible players B and C, so they form one 250-counter pot."
+              "feedback": "This counts the first 50 from each player but omits the extra 50 from each of B and C."
             },
             {
               "id": "250",
@@ -6811,12 +6811,12 @@
             {
               "id": "A",
               "text": "Player A",
-              "feedback": "Not this result. B has three sevens. Both A and C have aces and sevens; trips win."
+              "feedback": "A has aces and sevens; the queen kicker cannot make two pair outrank B's three sevens."
             },
             {
               "id": "C",
               "text": "Player C",
-              "feedback": "Not this result. B has three sevens. Both A and C have aces and sevens; trips win."
+              "feedback": "C also has two pair, aces and sevens, and loses to B's trips even though C is eligible."
             }
           ],
           "expected": "B",
@@ -6884,12 +6884,12 @@
             {
               "id": "B",
               "text": "Player B",
-              "feedback": "Not this result. B is short and ineligible. A and C have aces and sevens; A’s queen kicker beats C’s jack."
+              "feedback": "B has the strongest hand overall but has not contributed to this side pot and cannot win it."
             },
             {
               "id": "C",
               "text": "Player C",
-              "feedback": "Not this result. B is short and ineligible. A and C have aces and sevens; A’s queen kicker beats C’s jack."
+              "feedback": "C is eligible, but the jack kicker loses to A's queen kicker when both have aces and sevens."
             }
           ],
           "expected": "A",
@@ -6954,12 +6954,12 @@
             {
               "id": "C",
               "text": "Player C",
-              "feedback": "Not this result. The royal flush is on the board. A and B share the 300-counter pot, 150 each. C has folded and receives nothing."
+              "feedback": "C has folded and cannot receive an award even though the board contains the best possible hand."
             },
             {
               "id": "A+B+C",
               "text": "Player A and Player B and Player C",
-              "feedback": "Not this result. The royal flush is on the board. A and B share the 300-counter pot, 150 each. C has folded and receives nothing."
+              "feedback": "A folded player contributes to the pot but is excluded from the showdown split."
             },
             {
               "id": "A+B",
@@ -10849,12 +10849,12 @@
             {
               "id": "monotone",
               "text": "Monotone",
-              "feedback": "Count the distinct suits, not the ranks."
+              "feedback": "A monotone flop has one suit on all three cards; here the cards show clubs, diamonds and hearts."
             },
             {
               "id": "two-tone",
               "text": "Two-tone",
-              "feedback": "Count the distinct suits, not the ranks."
+              "feedback": "A two-tone flop has exactly two suits; none of the three suits is repeated here."
             },
             {
               "id": "rainbow",
@@ -10981,12 +10981,12 @@
             {
               "id": "rainbow",
               "text": "Rainbow",
-              "feedback": "Count the distinct suits, not the ranks."
+              "feedback": "A rainbow flop requires three distinct suits, but the eight and seven are both hearts."
             },
             {
               "id": "monotone",
               "text": "Monotone",
-              "feedback": "Count the distinct suits, not the ranks."
+              "feedback": "The six is a spade, so the three cards are not all hearts."
             }
           ],
           "expected": "two-tone",
@@ -11020,7 +11020,7 @@
             {
               "id": "rainbow",
               "text": "Rainbow",
-              "feedback": "Count the distinct suits, not the ranks."
+              "feedback": "The queen, nine and three share diamonds, rather than three different suits."
             },
             {
               "id": "monotone",
@@ -11030,7 +11030,7 @@
             {
               "id": "two-tone",
               "text": "Two-tone",
-              "feedback": "Count the distinct suits, not the ranks."
+              "feedback": "There is no second suit on the board; all three cards are diamonds."
             }
           ],
           "expected": "monotone",
@@ -11226,12 +11226,12 @@
             {
               "id": "rank",
               "text": "Same category, stronger five-card rank",
-              "feedback": "Compare the best five available before and after the new card; category and kickers both matter."
+              "feedback": "The second queen forms a distinct pair alongside the aces, so the category changes rather than just the kickers."
             },
             {
               "id": "same",
               "text": "Same best five-card rank",
-              "feedback": "Compare the best five available before and after the new card; category and kickers both matter."
+              "feedback": "The newly available pair of queens improves the old one-pair hand to two pair."
             },
             {
               "id": "category",
@@ -11375,12 +11375,12 @@
             {
               "id": "same",
               "text": "Same best five-card rank",
-              "feedback": "Compare the best five available before and after the new card; category and kickers both matter."
+              "feedback": "The new king replaces the two among the three kickers, so the five-card rank improves."
             },
             {
               "id": "category",
               "text": "Higher hand category",
-              "feedback": "Compare the best five available before and after the new card; category and kickers both matter."
+              "feedback": "The king does not create another pair or a higher category; the hand still contains one pair of aces."
             },
             {
               "id": "rank",
@@ -11424,7 +11424,7 @@
             {
               "id": "category",
               "text": "Higher hand category",
-              "feedback": "Compare the best five available before and after the new card; category and kickers both matter."
+              "feedback": "The deuce does not form a second pair, trips, or another stronger category."
             },
             {
               "id": "same",
@@ -11434,7 +11434,7 @@
             {
               "id": "rank",
               "text": "Same category, stronger five-card rank",
-              "feedback": "Compare the best five available before and after the new card; category and kickers both matter."
+              "feedback": "The existing kickers king, nine and four all outrank the new deuce, which is excluded from the best five."
             }
           ],
           "expected": "same",
@@ -11651,17 +11651,17 @@
             {
               "id": "unknown",
               "text": "Purpose cannot be determined",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
+              "feedback": "The intention is explicitly supplied; the actual opponent response and profitability remain unknown, not the stated purpose."
             },
             {
               "id": "bluff",
               "text": "Seek folds from better hands",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
+              "feedback": "Seeking folds from better hands is a different intention from seeking calls from worse hands."
             },
             {
               "id": "check",
               "text": "Take the offered check without adding chips",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
+              "feedback": "The player is described as betting, not taking a free check."
             },
             {
               "id": "value",
@@ -11702,17 +11702,17 @@
             {
               "id": "check",
               "text": "Take the offered check without adding chips",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
+              "feedback": "The stated action is a bet, so it is not an offered check."
             },
             {
               "id": "unknown",
               "text": "Purpose cannot be determined",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
+              "feedback": "The intention to induce better hands to fold is explicitly supplied even though success is unknown."
             },
             {
               "id": "value",
               "text": "Seek calls from worse hands",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
+              "feedback": "Seeking calls from worse hands is not the stated purpose of this bet."
             }
           ],
           "expected": "bluff",
@@ -11748,17 +11748,17 @@
             {
               "id": "unknown",
               "text": "Purpose cannot be determined",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
+              "feedback": "The player explicitly wants to avoid adding chips now, so the immediate purpose is stated."
             },
             {
               "id": "value",
               "text": "Seek calls from worse hands",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
+              "feedback": "The player does not make a bet seeking calls from worse hands."
             },
             {
               "id": "bluff",
               "text": "Seek folds from better hands",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
+              "feedback": "No wager is being used to induce folds from better hands."
             }
           ],
           "expected": "check",
@@ -11789,12 +11789,12 @@
             {
               "id": "bluff",
               "text": "Seek folds from better hands",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
+              "feedback": "The observed bet alone does not establish an intention to make better hands fold."
             },
             {
               "id": "value",
               "text": "Seek calls from worse hands",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
+              "feedback": "A bet without a supplied goal does not establish that the player seeks calls from worse hands."
             },
             {
               "id": "unknown",
@@ -11804,7 +11804,7 @@
             {
               "id": "check",
               "text": "Take the offered check without adding chips",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
+              "feedback": "A bet has added chips; the described action is not a check."
             }
           ],
           "expected": "unknown",
@@ -11835,7 +11835,7 @@
             {
               "id": "value",
               "text": "Seek calls from worse hands",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
+              "feedback": "No bet is being placed to obtain a call from a worse hand."
             },
             {
               "id": "check",
@@ -11845,12 +11845,12 @@
             {
               "id": "bluff",
               "text": "Seek folds from better hands",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
+              "feedback": "The player is checking rather than placing a wager to induce a fold."
             },
             {
               "id": "unknown",
               "text": "Purpose cannot be determined",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
+              "feedback": "The player explicitly wants to avoid adding chips now; the opponent's later action remains unknown."
             }
           ],
           "expected": "check",
@@ -15319,12 +15319,12 @@
             {
               "id": "30",
               "text": "30 counters",
-              "feedback": "Not in this stated situation. A paid 10 on an earlier street, not on the river. The river call costs 20 additional counters."
+              "feedback": "Adding the earlier ten to the current twenty confuses total invested chips with the additional river payment."
             },
             {
               "id": "10",
               "text": "10 counters",
-              "feedback": "Not in this stated situation. A paid 10 on an earlier street, not on the river. The river call costs 20 additional counters."
+              "feedback": "The earlier ten is not credit against the current river wager, so subtracting it understates the call."
             }
           ],
           "expected": "20",
@@ -15373,12 +15373,12 @@
             {
               "id": "split",
               "text": "Tie: share the pot",
-              "feedback": "Not in this stated situation. A has a pair of aces; B has a pair of kings. A wins the 60-counter matched pot."
+              "feedback": "The shared board does not equalize the hands: A pairs the ace while B has a pair of kings."
             },
             {
               "id": "b",
               "text": "Player B",
-              "feedback": "Not in this stated situation. A has a pair of aces; B has a pair of kings. A wins the 60-counter matched pot."
+              "feedback": "B's pocket kings are a lower pair than A's aces on this board."
             }
           ],
           "expected": "a",
@@ -15414,7 +15414,7 @@
             {
               "id": "60",
               "text": "60",
-              "feedback": "Not in this stated situation. The gross award is 60, less the 30 A contributed, for a net gain of 30."
+              "feedback": "Sixty is the gross award. Subtract the thirty counters already contributed to calculate the net gain."
             },
             {
               "id": "30",
@@ -15424,7 +15424,7 @@
             {
               "id": "90",
               "text": "90",
-              "feedback": "Not in this stated situation. The gross award is 60, less the 30 A contributed, for a net gain of 30."
+              "feedback": "Adding the player's contribution to the gross award double-counts chips instead of measuring the net change."
             }
           ],
           "expected": "30",
@@ -15470,12 +15470,12 @@
             {
               "id": "260",
               "text": "260 counters",
-              "feedback": "Not in this stated situation. All three matched the first 60, for 180. The remaining 40 from each of B and C forms an 80-counter side pot."
+              "feedback": "This is the combined main and side pot, not the amount matched by all three players."
             },
             {
               "id": "120",
               "text": "120 counters",
-              "feedback": "Not in this stated situation. All three matched the first 60, for 180. The remaining 40 from each of B and C forms an 80-counter side pot."
+              "feedback": "The main pot contains three 60-counter contributions, not two."
             }
           ],
           "expected": "180",
@@ -15516,12 +15516,12 @@
             {
               "id": "C",
               "text": "Player C",
-              "feedback": "Not in this stated situation. Only B and C matched the extra 40. A may win the main pot but not the side pot."
+              "feedback": "B matched the same additional 40 as C and is also eligible."
             },
             {
               "id": "A+B+C",
               "text": "Player A and Player B and Player C",
-              "feedback": "Not in this stated situation. Only B and C matched the extra 40. A may win the main pot but not the side pot."
+              "feedback": "A's contribution stops at the main-pot layer of 60; A cannot win the extra layer."
             },
             {
               "id": "B+C",
@@ -15562,7 +15562,7 @@
             {
               "id": "1/3",
               "text": "1/3 (about 33.33%)",
-              "feedback": "Not in this stated situation. The current pot already includes the 40 wager. Calling adds 40 to 120, so the threshold is 40/160 = 1/4."
+              "feedback": "This uses the current pot of 120 as the denominator, omitting the additional 40 that a call adds."
             },
             {
               "id": "1/4",
@@ -15572,7 +15572,7 @@
             {
               "id": "1/2",
               "text": "1/2 (about 50.00%)",
-              "feedback": "Not in this stated situation. The current pot already includes the 40 wager. Calling adds 40 to 120, so the threshold is 40/160 = 1/4."
+              "feedback": "The call is only 40 out of the final 160 eligible counters, not one half."
             }
           ],
           "expected": "1/4",
@@ -15609,12 +15609,12 @@
             {
               "id": "-20",
               "text": "-20 counters",
-              "feedback": "Not in this stated situation. Expected gross share is (3/8) × 160 = 60. Subtract the 40 call cost for +20 modeled counters. This is not a tournament-prize calculation."
+              "feedback": "The assumed equity of three eighths exceeds the one-quarter threshold, and the modeled chip change is positive."
             },
             {
               "id": "60",
               "text": "60 counters",
-              "feedback": "Not in this stated situation. Expected gross share is (3/8) × 160 = 60. Subtract the 40 call cost for +20 modeled counters. This is not a tournament-prize calculation."
+              "feedback": "Sixty is the expected gross pot share before subtracting the additional 40-counter call."
             },
             {
               "id": "20",
@@ -15686,7 +15686,7 @@
             {
               "id": "b",
               "text": "Player B",
-              "feedback": "Not in this stated situation. The board is an ace-high straight flush, the best possible hand. Both use all five shared cards and split the eligible pot."
+              "feedback": "B's private four and five cannot improve the ace-high straight flush already on the board."
             },
             {
               "id": "split",
@@ -15696,7 +15696,7 @@
             {
               "id": "a",
               "text": "Player A",
-              "feedback": "Not in this stated situation. The board is an ace-high straight flush, the best possible hand. Both use all five shared cards and split the eligible pot."
+              "feedback": "A's private deuce and three cannot improve the shared royal flush either."
             }
           ],
           "expected": "split",
@@ -15794,12 +15794,12 @@
             {
               "id": "75",
               "text": "75",
-              "feedback": "Not in this stated situation. The effective stack between these two players is the smaller remaining stack, 45."
+              "feedback": "Seventy-five is A's remaining stack; B can match only 45."
             },
             {
               "id": "120",
               "text": "120",
-              "feedback": "Not in this stated situation. The effective stack between these two players is the smaller remaining stack, 45."
+              "feedback": "Summing the two remaining stacks does not measure how much each can match against the other."
             }
           ],
           "expected": "45",
@@ -15847,12 +15847,12 @@
             {
               "id": "12",
               "text": "12",
-              "feedback": "Not in this stated situation. Any five or ten makes a five-card straight using the shown cards, four of each rank. These are target-completing cards, not necessarily winning outs."
+              "feedback": "There are only two completion ranks, five and ten, with four suits each; a third rank is not a straight target."
             },
             {
               "id": "4",
               "text": "4",
-              "feedback": "Not in this stated situation. Any five or ten makes a five-card straight using the shown cards, four of each rank. These are target-completing cards, not necessarily winning outs."
+              "feedback": "This counts only one end of the four consecutive ranks. Both fives and tens complete a straight."
             }
           ],
           "expected": "8",
@@ -15888,12 +15888,12 @@
             {
               "id": "1/2",
               "text": "1/2 (about 50.00%)",
-              "feedback": "Not in this stated situation. The current pot is 90 including the opponent’s matched bet. The final pot after the call is 120; 30/120 = 1/4."
+              "feedback": "A 30-counter call is one quarter of the final 120-counter pot, not half."
             },
             {
               "id": "1/3",
               "text": "1/3 (about 33.33%)",
-              "feedback": "Not in this stated situation. The current pot is 90 including the opponent’s matched bet. The final pot after the call is 120; 30/120 = 1/4."
+              "feedback": "Dividing by the current 90-counter pot leaves the new call out of the denominator."
             },
             {
               "id": "1/4",
@@ -15936,7 +15936,7 @@
             {
               "id": "4",
               "text": "4",
-              "feedback": "Not in this stated situation. Three kings remain. Choose two: 3 × 2 / 2 = 3 distinct combinations. This does not establish an opponent’s frequency."
+              "feedback": "Four is the original number of individual kings, not the remaining unordered two-card combinations."
             },
             {
               "id": "3",
@@ -15946,7 +15946,7 @@
             {
               "id": "6",
               "text": "6",
-              "feedback": "Not in this stated situation. Three kings remain. Choose two: 3 × 2 / 2 = 3 distinct combinations. This does not establish an opponent’s frequency."
+              "feedback": "Six is the unblocked pocket-pair combination count; the known king of hearts removes three combinations."
             }
           ],
           "expected": "3",
@@ -15983,12 +15983,12 @@
             {
               "id": "6",
               "text": "6 counters",
-              "feedback": "Not in this stated situation. Expected pot share is (1/5) × 120 = 24. Subtract the cost 30, leaving -6 modeled counters, under the stated assumptions."
+              "feedback": "The expected gross return of 24 is smaller than the cost of 30, so the net is negative."
             },
             {
               "id": "24",
               "text": "24 counters",
-              "feedback": "Not in this stated situation. Expected pot share is (1/5) × 120 = 24. Subtract the cost 30, leaving -6 modeled counters, under the stated assumptions."
+              "feedback": "This is the expected gross share of the final pot, not the net change after subtracting the call."
             },
             {
               "id": "-6",

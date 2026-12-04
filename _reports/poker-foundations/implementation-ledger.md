@@ -313,3 +313,7 @@ See [turn-17e-question-bank.md](turn-17e-question-bank.md), [question-bank-cover
 ## T17F draft-bank presentation and structural review
 
 See [turn-17f-question-bank-quality.md](turn-17f-question-bank-quality.md) and [question-bank-quality.json](question-bank-quality.json). All 300 draft records structurally reviewed; 74 option orders balanced (three-choice 59/103/88 to 83/83/84; no within-lesson run >2). 102 targeted feedback replacements across 51 questions. Legacy labels guarded; deterministic quality audit and tests added. 55 generic-feedback cases remain flagged, and full integration, learner difficulty and teaching review gates are open. No deployment.
+
+## T17G complete individualized feedback
+
+See [turn-17g-feedback-completion.md](turn-17g-feedback-completion.md). Replaced 115 generic wrong-choice responses across the remaining 55 flagged questions. All 300 draft questions now have distinct within-question feedback after normalization. Correct answers, correct feedback, question versions, routes and T17F option order remain unchanged. Quality audit now fails on repeated feedback and includes regression coverage. Connector checked all question and option records. Full integration/build/browser/teaching/release checks remain open.

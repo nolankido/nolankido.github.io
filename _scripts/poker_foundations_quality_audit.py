@@ -28,6 +28,15 @@ def scenario_key(scenario):
     return json.dumps(s,sort_keys=True,separators=(',',':'))
 
 
+def feedback_key(value):
+    """Normalize case and whitespace to catch cosmetic rewrites of repeated feedback."""
+    return ' '.join(value.split()).casefold()
+
+
+def repeated_feedback(options):
+    return len({feedback_key(o['feedback']) for o in options}) != len(options)
+
+
 def inspect(catalog, bank, public):
     metadata = {l['id']:l for l in catalog['lessons']}
     positions, lessons, duplicates, deals = {}, [], {}, {}
@@ -47,7 +56,7 @@ def inspect(catalog, bank, public):
             seen.add(qid); i=correct[0]; key=str(n)
             positions.setdefault(key,[0]*n)[i]+=1; local.setdefault(key,[0]*n)[i]+=1
             run=run+1 if i==previous else 1; previous=i; maximum=max(maximum,run)
-            if len({o['feedback'] for o in opts})!=n:feedback.append(qid)
+            if repeated_feedback(opts):feedback.append(qid)
             if q['sourceOrDerivation'] not in public:issues.append(qid+' reference')
             if q['sourceOrDerivation'] not in meta['referencePaths']:references.append(qid)
             if (len({o['id'] for o in opts})!=n or len({o['text'] for o in opts})!=n
@@ -73,6 +82,13 @@ def balanced(report):
     return report['longestRun']<=2 and all(max(c)-min(c)<=1 for c in groups)
 
 
+def passes_draft_quality(report):
+    """Gate the measurable draft checks; this is not a release decision."""
+    return (report['questions']==300 and not report['structuralIssues']
+            and not report['duplicateGroups'] and not report['repeatedFeedbackIds']
+            and balanced(report))
+
+
 def main():
     import poker_foundations_v2 as pf
     parser=argparse.ArgumentParser(description=__doc__)
@@ -81,8 +97,8 @@ def main():
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[1]
     report=inspect(*pf.load(root),pf.routes(root))
-    if report['questions']!=300 or report['structuralIssues'] or report['duplicateGroups'] or not balanced(report):
-        raise SystemExit('Draft question bank failed structural or presentation quality checks.')
+    if not passes_draft_quality(report):
+        raise SystemExit('Draft question bank failed structural, presentation or feedback quality checks.')
     path=root/REPORT
     if args.write:path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     elif json.loads(path.read_text(encoding='utf-8'))!=report:raise SystemExit('Draft bank quality report is stale.')
