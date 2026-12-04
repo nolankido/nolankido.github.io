@@ -1,5 +1,6 @@
 """Negative controls for generated-course parity; fixtures are not a site build."""
 from pathlib import Path
+from types import SimpleNamespace
 import sys
 import tempfile
 import unittest
@@ -105,6 +106,105 @@ class ParityTests(unittest.TestCase):
             (root/'assets/poker-foundations-progress.js').write_text('changed',encoding='utf-8')
             second=a.course_assets(root,('progress',))
             self.assertEqual(first[0],second[0]); self.assertNotEqual(first[1],second[1])
+
+
+class PreviewTests(unittest.TestCase):
+    route = '/poker/lesson/'
+    home = '/poker/map/'
+    legacy = '/poker/study/'
+    totals = {'lessons':1, 'questions':1, 'recallGuides':1, 'tools':0}
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.plan = {self.route:({'L01':FRAGMENT}, ASSETS, ('course-first-pass-title',)),
+                     self.home:({}, [], ()), self.legacy:({}, [], ('course-progress',))}
+        self.files = {self.relative(self.route):HTML,
+                      self.relative(self.home):'<a href="/poker/lesson/#pf-l01">Start</a>',
+                      self.relative(self.legacy):'<p id="course-progress">Original</p>'}
+        for name, value in [('page_plan', self.plan), ('EXPECTED_TOTALS', self.totals)]:
+            kw = {'return_value':value} if name == 'page_plan' else {'new':value}
+            handle = patch.object(a, name, **kw)
+            handle.start()
+            self.addCleanup(handle.stop)
+
+    def relative(self, route):
+        return Path(route.strip('/')) / 'index.html'
+
+    def disk(self, files):
+        for path, html in files.items():
+            dest = self.root / path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(html, encoding='utf-8')
+
+    def audit(self):
+        return a.audit(self.root, outputs=self.files)
+
+    def test_preview_pass_is_not_disk_or_publication_approval(self):
+        self.disk({self.relative(self.route):'stale on disk'})
+        result = self.audit()
+        self.assertEqual(result['status'], 'pass')
+        self.assertEqual(result['input'], 'build-preview')
+        self.assertEqual(result['courseLinksChecked'], 1)
+        self.assertFalse(result['publicationApproved'])
+        self.assertEqual((self.root / self.relative(self.route)).read_text(), 'stale on disk')
+        self.assertEqual(a.audit(self.root)['status'], 'fail')
+
+    def test_preview_missing_route_never_reads_old_disk(self):
+        self.disk(self.files)
+        self.assertEqual(a.audit(self.root)['status'], 'pass')
+        del self.files[self.relative(self.route)]
+        result = self.audit()
+        self.assertEqual(result['status'], 'fail')
+        self.assertIn('cannot read build preview HTML', result['pages'][self.route]['issues'][0])
+        self.assertIn('unresolved or unavailable course link: /poker/lesson/#pf-l01',
+                      result['pages'][self.home]['issues'])
+
+    def test_navigation_outside_exact_fragments_checked(self):
+        self.files[self.relative(self.home)] = '<a href="/poker/lesson/#pf-l99">Wrong lesson</a>'
+        result = self.audit()
+        self.assertEqual(result['status'], 'fail')
+        self.assertEqual(result['pages'][self.route]['status'], 'pass')
+        self.assertIn('unresolved or unavailable course link: /poker/lesson/#pf-l99',
+                      result['pages'][self.home]['issues'])
+
+    def test_wrong_route_even_if_anchor_exists_elsewhere(self):
+        self.files[self.relative(self.home)] = '<a href="/poker/study/#pf-l01">Wrong page</a>'
+        self.assertEqual(self.audit()['status'], 'fail')
+
+    def test_local_relative_encoded_and_legacy_links(self):
+        self.files[self.relative(self.route)] = HTML.replace('</body>',
+            '<a href="#pf%2Dl01">Local</a><a href="../study/#course-progress">Legacy</a>'
+            '<a href="https://example.org/#pf-l99">External</a></body>')
+        result = self.audit()
+        self.assertEqual(result['status'], 'pass')
+        self.assertEqual(result['courseLinksChecked'], 3)
+
+    def test_unavailable_link_target_and_duplicate_are_rejected(self):
+        for changed in (HTML.replace(FRAGMENT,'<div hidden>'+FRAGMENT+'</div>'),
+                        HTML.replace('</body>','<div id="pf-l01"></div></body>')):
+            self.files[self.relative(self.route)] = changed
+            result = self.audit()
+            self.assertIn('unresolved or unavailable course link: /poker/lesson/#pf-l01',
+                          result['pages'][self.home]['issues'])
+
+    def test_preview_calls_final_builder_once_without_writing(self):
+        calls = []
+        def build_outputs():
+            calls.append(1)
+            return self.files
+        builder = SimpleNamespace(ROOT=self.root, build_outputs=build_outputs)
+        with patch.dict(sys.modules, {'build':builder}):
+            self.assertEqual(a.preview(self.root)['status'], 'pass')
+            with self.assertRaisesRegex(ValueError, 'matching repository root'):
+                a.preview(self.root / 'other')
+        self.assertEqual(calls, [1])
+        self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_non_text_preview_never_passes(self):
+        self.files[self.relative(self.route)] = HTML.encode()
+        self.assertEqual(self.audit()['status'], 'fail')
 
 
 if __name__=='__main__':
