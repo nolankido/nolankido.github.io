@@ -70,7 +70,7 @@ class PokerCourseTests(unittest.TestCase):
     def test_six_stages_share_one_order_and_valid_specific_practice(self):
         overview = document(self.outputs[build.output_path(course.ROUTE)])
         path = next(e for e in overview.iter('section') if e.get('id') == 'beginner-practice')
-        self.assertEqual([e.get('href') for h in path.iter('h3') for e in h.iter('a')], ['/poker/' + slug + '/' for slug, _ in course.LESSONS])
+        self.assertEqual([e.get('href') for h in path.iter('h3') for e in h.iter('a')], ['/poker/' + slug + '/#course-first-pass-title' for slug, _ in course.LESSONS])
         later = next(e for e in overview.iter('section') if e.get('class') == 'course-later')
         self.assertFalse(any(e.get('id') in {'first-hand-practice', 'beginner-practice', 'return-practice'} for e in later.iter()))
         for index, lesson in enumerate(self.data['lessons']):
@@ -81,7 +81,9 @@ class PokerCourseTests(unittest.TestCase):
             ids = {e.get('id') for e in doc.iter()}
             self.assertTrue(all(a in ids for a, _ in lesson['first_pass']))
             end = next(e for e in doc.iter('aside') if e.get('class') == 'course-stage-end')
-            next_route = '/poker/' + self.data['lessons'][index + 1]['slug'] + '/' if index < 5 else '/poker/beginner-checkpoint/'
+            next_route = '/poker/' + self.data['lessons'][index + 1]['slug'] + '/#course-first-pass-title' if index < 5 else '/poker/beginner-checkpoint/'
+            short_nav = next(e for e in first.iter('nav') if e.get('class') == 'course-lesson-next')
+            self.assertEqual(next(a.get('href') for a in short_nav.iter('a') if a.get('class') == 'button'), next_route)
             self.assertEqual(next(a.get('href') for a in end.iter('a') if a.get('class') == 'button'), next_route)
             self.assertIn(lesson['recall'], ''.join(end.itertext()))
             route, anchor = lesson['practice'].split('#')
