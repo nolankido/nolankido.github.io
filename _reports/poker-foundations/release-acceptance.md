@@ -11,7 +11,7 @@ Development candidate only. No approval is implied by creating this checklist. R
 | Deterministic site rebuild | Existing book/site builders run; deterministic checks, HTML5, link/fragment checks and generated search audit pass | Not run on complete checkout |
 | Python regression | Existing full historical suite and all registered course modules pass, including recall, page batch, accessibility and parity regressions | Scoped tests only; no full-suite claim |
 | JavaScript regression | All seven standalone Node suites meet receipt floors; 33/33 progress tests run through Python wrapper | Prior scoped V8 results; complete real Node gate pending |
-| Generated-page browser | Existing browser inventory passes including actual continuity journey; desktop/mobile widths, keyboard, no-script, enlarged text, real storage and native fragment arrival | Prior isolated fixture results only; actual loopback navigation previously blocked |
+| Generated-page browser | Existing browser inventory passes including the expanded continuity and two-path navigation journeys; desktop/mobile widths, keyboard, no-script, enlarged text, real storage and native fragment arrival | Isolated fixture results only. The T19F chooser helpers passed 24 fixture cases; the actual generated-site journey remains unexecuted because loopback access is blocked in the current environment |
 | Independent teaching review | Reviewer checks each lesson, worked example, recall points and its assigned questions; resolves any material factual, clarity or answer issues | Pending; no reviewer or observed learner data claimed |
 | Publication review | Owner reviews exact regenerated diff and separate teaching and technical evidence; explicit decision to publish or retain draft | Pending |
 | Live verification after authorized publication | Fetch the exact published course routes and asset versions; confirm expected bytes/anchors and real production browser journeys | Not applicable before release |
@@ -41,5 +41,7 @@ python _scripts/poker_foundations_release_audit.py
 python _scripts/poker_foundations_bank_audit.py --check
 python _scripts/poker_foundations_quality_audit.py --check
 ```
+
+The full local release runner automatically includes `_tests/poker_foundations_paths_browser.py`. To diagnose the two learning paths independently after a real site rebuild, run `python _tests/poker_foundations_paths_browser.py`. This must use the generated checkout and actual local HTTP responses. The script checks local fragments and original-course forward/backward navigation with JavaScript enabled and disabled; an in-memory fixture pass is not a substitute.
 
 The parity audit checks rendered draft content, not teaching approval, WCAG conformance, actual browser behavior, production serving or rankings. It is not a release authorization.
