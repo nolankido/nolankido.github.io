@@ -17,6 +17,7 @@ CORE = {'L01':2, 'L02':1}
 
 def lesson(ident, route=ROUTE, status='pilot'):
     return {'id':ident, 'anchor':'pf-'+ident.lower(), 'canonicalPath':route, 'status':status,
+            'moduleId':'M01', 'title':'Topic '+ident,
             'practiceIds':[f'q.{ident.lower()}.{i:03}' for i in range(1,4)]}
 
 
@@ -38,7 +39,7 @@ def markup(meta, progress=None):
 
 class PageBatchTests(unittest.TestCase):
     def setUp(self):
-        self.catalog = {'lessons':[lesson('L01'),lesson('L02'),lesson('L03','/other/')], 'modules':[]}
+        self.catalog = {'lessons':[lesson('L01'),lesson('L02'),lesson('L03','/other/')], 'modules':[{'id':'M01','title':'Basics'}]}
         self.bank = {'lessons':[{'id':l['id']} for l in self.catalog['lessons']]}
         self.load = Mock(return_value=(self.catalog,self.bank))
         self.render = Mock(side_effect=lambda c,b,card,p: markup(next(l for l in c['lessons'] if l['id']==b['id']),p))
@@ -59,6 +60,45 @@ class PageBatchTests(unittest.TestCase):
         self.assertEqual(result.count('Check your explanation'),6)
         self.assertIn('Keep your place: L02',result)
         self.assertNotIn('pf-l03',result)
+
+    def test_index_before_lessons_with_native_exact_destinations(self):
+        from poker_foundations_release_audit import Markup
+        result = self.decorate()
+        index = batch.route_index(self.catalog, self.catalog['lessons'][:2])
+        self.assertTrue(result.startswith(index+'\n'))
+        self.assertEqual(Markup(index).links, ['#course-first-pass-title',
+            '/poker/free-poker-learning-path/#pf-dashboard','#pf-l01','#pf-l02'])
+        self.assertIn('Original six-stage course:',index)
+        self.assertIn('Expanded draft course:',index)
+        self.assertIn('Teaching review remains pending.',index)
+        self.assertEqual(Markup(result).ids['pf-page-paths'],1)
+        self.assertEqual(Markup(result).ids['pf-page-paths-title'],1)
+        self.assertNotIn('pf-l03',index)
+
+    def test_index_rejects_empty_duplicate_cross_route_and_planned(self):
+        first,second,other = self.catalog['lessons']
+        for selected in ([],[first,first],[first,other],
+                         [dict(second,status='planned')],[dict(first,moduleId='M99')]):
+            with self.subTest(selected=selected),self.assertRaises(ValueError):
+                batch.route_index(self.catalog, selected)
+
+    def test_index_escapes_catalog_labels(self):
+        selected = [dict(self.catalog['lessons'][0],title='Cards < & >')]
+        self.catalog['modules'][0]['title'] = 'A & B'
+        index = batch.route_index(self.catalog, selected)
+        self.assertIn('Cards &lt; &amp; &gt;',index)
+        self.assertIn('A &amp; B',index)
+
+    def test_index_required_in_release_parity(self):
+        from poker_foundations_release_audit import inspect_page
+        index = batch.route_index(self.catalog, self.catalog['lessons'][:2])
+        lessons = {l['id']:markup(l) for l in self.catalog['lessons'][:2]}
+        expected = {'page paths':index, **lessons}
+        valid = index+'\n'+'\n'.join(lessons.values())+'\n'+ORIGINAL
+        self.assertEqual(inspect_page(valid,expected,[],['course-first-pass-title'])['status'],'pass')
+        for invalid in (valid.replace(index,''),valid.replace('#pf-l02','#pf-l03',1),
+                        valid.replace(index,'<div hidden>'+index+'</div>')):
+            self.assertEqual(inspect_page(invalid,expected,[],['course-first-pass-title'])['status'],'fail')
 
     def test_nonlesson_and_unselected_routes_do_not_build_progress(self):
         self.assertEqual(self.decorate(route='/other/',progress_factory=self.factory),ORIGINAL)
@@ -83,7 +123,7 @@ class PageBatchTests(unittest.TestCase):
                 self.decorate(body)
 
     def test_existing_lesson_or_question_id_collision(self):
-        for anchor in ('pf-l01','pf-l02-q-l02-003'):
+        for anchor in ('pf-l01','pf-l02-q-l02-003','pf-page-paths','pf-page-paths-title'):
             with self.subTest(anchor=anchor),self.assertRaisesRegex(ValueError,'anchor'):
                 self.decorate(ORIGINAL+f"<p id='{anchor}'>Existing</p>")
 
