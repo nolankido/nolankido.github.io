@@ -1,0 +1,128 @@
+"""Keep original six-stage navigation on its own native fragment targets."""
+from html.parser import HTMLParser
+import re
+
+FIRST = '#course-first-pass-title'
+MAP = '/poker/free-poker-learning-path/#beginner-practice'
+HOME = MAP.split('#')[0]
+CHECKPOINT = '/poker/beginner-checkpoint/'
+ROUTES = tuple('/poker/' + slug + '/' for slug in (
+    'first-decisions', 'starting-hand-decisions', 'first-flop-decisions',
+    'turn-and-river-decisions', 'ranges-for-beginners', 'betting-with-a-purpose'))
+REGIONS = {
+    'entry': ('<div class="link-row course-entry-actions">', '</div>'),
+    'map': ('<section id="beginner-practice" aria-labelledby="beginner-practice-heading">', '</section>'),
+    'short': ('<nav class="course-lesson-next" aria-label="Continue from the short lesson">', '</nav>'),
+    'stage': ('<nav aria-label="Continue the six-stage course">', '</nav>'),
+    'menu': ('<nav aria-label="Beginner practice path">', '</nav>'),
+}
+HREF = re.compile(r'''(?<!\S)href\s*=\s*(["'])(.*?)\1''', re.I | re.S)
+
+
+class Anchors(HTMLParser):
+    def __init__(self, source):
+        super().__init__(convert_charrefs=True)
+        self.links, self.tags = [], []
+        self.offsets = [0]
+        for line in source.split('\n')[:-1]:
+            self.offsets.append(self.offsets[-1] + len(line) + 1)
+        self.feed(source)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        if tag != 'a':
+            return
+        values = [v for k, v in attrs if k == 'href']
+        if len(values) != 1 or values[0] is None:
+            if values:
+                raise ValueError('Ambiguous original navigation href')
+            return
+        value = values[0]
+        self.links.append(value)
+        line, col = self.getpos()
+        self.tags.append((self.offsets[line-1] + col, self.get_starttag_text(), value))
+
+
+def destination(href, routes):
+    if href in routes:
+        return href + FIRST
+    if href == HOME:
+        return MAP
+    return href
+
+
+def pin_links(source, routes):
+    """Rewrite only actual bare local anchor hrefs; preserve other HTML bytes."""
+    edits = []
+    for pos, raw, value in Anchors(source).tags:
+        target = destination(value, routes)
+        if target == value:
+            continue
+        matches = list(HREF.finditer(raw))
+        if len(matches) != 1 or matches[0].group(2) != value:
+            raise ValueError('Review unexpected original navigation attribute')
+        m = matches[0]
+        edits.append((pos+m.start(2), pos+m.end(2), target))
+    for start, end, target in reversed(edits):
+        source = source[:start] + target + source[end:]
+    return source
+
+
+def region(source, name):
+    opener, closer = REGIONS[name]
+    if source.count(opener) != 1:
+        raise ValueError('Missing or ambiguous original navigation: ' + name)
+    start = source.index(opener)
+    end = source.find(closer, start+len(opener))
+    if end < 0:
+        raise ValueError('Unclosed original navigation: ' + name)
+    return start, end+len(closer)
+
+
+def pin_region(source, name, routes):
+    start, end = region(source, name)
+    return source[:start] + pin_links(source[start:end], routes) + source[end:]
+
+
+def pin_lesson(source, routes):
+    for name in ('short', 'stage'):
+        source = pin_region(source, name, routes)
+    return source
+
+
+def issues(source, route, ordered_routes):
+    """Require the exact original navigation destinations on shared pages.
+
+    Other reference and expanded-course links remain outside this contract.
+    This source check complements real browser navigation tests.
+    """
+    expected = {}
+    if route == HOME:
+        expected['entry'] = [ordered_routes[0]+FIRST, '/poker/study/#course-progress', '#card-basics']
+    elif route in ordered_routes:
+        i = ordered_routes.index(route)
+        next_href = ordered_routes[i+1]+FIRST if i+1 < len(ordered_routes) else CHECKPOINT
+        prev_href = ordered_routes[i-1]+FIRST if i else MAP
+        expected['short'] = [next_href, '#lesson-reference']
+        expected['stage'] = [next_href, prev_href, MAP]
+        expected['menu'] = [r+FIRST for r in ordered_routes if r != route] + [
+            MAP, '/downloads/poker-beginner-study-card.txt', '/poker/study/#course-progress']
+    problems = []
+    if route == HOME:
+        try:
+            start, end = region(source, 'map')
+            links = Anchors(source[start:end]).links
+            actual = [h for h in links if h in ordered_routes or h in [r+FIRST for r in ordered_routes]]
+            if actual != [ordered_routes[0]+FIRST] + [r+FIRST for r in ordered_routes]:
+                problems.append('original navigation destination mismatch: map')
+        except ValueError as exc:
+            problems.append(str(exc))
+    for name, links in expected.items():
+        try:
+            start, end = region(source, name)
+            actual = Anchors(source[start:end]).links
+            if actual != links:
+                problems.append('original navigation destination mismatch: ' + name)
+        except ValueError as exc:
+            problems.append(str(exc))
+    return problems
