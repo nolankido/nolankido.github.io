@@ -37,3 +37,10 @@
   .pf-lesson .pf-lesson-next .button { inline-size:100%; }
 }
 @media print { .pf-lesson .pf-jump { display:none; } }
+
+/* Explicit path choice before the expanded lessons on each shared page. */
+.pf-page-paths { box-sizing:border-box; min-inline-size:0; max-inline-size:100%; overflow-wrap:anywhere; }
+.pf-page-paths a { box-sizing:border-box; display:inline-flex; align-items:center; min-block-size:44px; max-inline-size:100%; white-space:normal; overflow-wrap:anywhere; }
+.pf-page-paths li { min-inline-size:0; margin-block:.2rem; }
+.pf-page-paths :is(a,[tabindex="-1"]):focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+.pf-page-paths[id],.pf-page-paths [id] { scroll-margin-block-start:60px; }
