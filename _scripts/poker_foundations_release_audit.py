@@ -1,14 +1,17 @@
 """Read-only parity gate for the generated expanded Poker Foundations course."""
+import argparse
 from collections import Counter
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import sys
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = '/poker/free-poker-learning-path/'
+ORIGIN = 'https://nolankido.com'
+EXPECTED_TOTALS = {'lessons':30,'questions':300,'recallGuides':30,'tools':12}
 TOOLS = ('pf-hand-rankings', 'pf-best-five', 'pf-guided-table', 'pf-position-trainer',
          'pf-betting-simulator', 'pf-starting-hand-explorer', 'pf-board-texture-trainer',
          'pf-pot-odds-trainer', 'pf-equity-visualizer', 'pf-side-pot-simulator',
@@ -32,6 +35,7 @@ class Markup(HTMLParser):
         self.questions = []
         self.recalls = 0
         self.assets = []
+        self.links = []
         self.feed(html)
         self.close()
 
@@ -57,6 +61,8 @@ class Markup(HTMLParser):
             self.recalls += 1
             if unavailable:
                 self.unavailable_recalls += 1
+        if tag == 'a' and a.get('href'):
+            self.links.append(a['href'])
         asset = None
         if tag == 'script' and a.get('src'):
             asset = ('script', a['src'], 'defer' in a)
@@ -85,9 +91,9 @@ def course_assets(root, names):
     return result
 
 
-def inspect_page(html, fragments, assets, required_ids=()):
+def inspect_page(html, fragments, assets, required_ids=(), *, observed=None):
     """Compare complete generated fragments and parsed roster, not mere markers."""
-    observed = Markup(html)
+    observed = Markup(html) if observed is None else observed
     expected = Markup('\n'.join(fragments.values()))
     issues = []
     for label, fragment in fragments.items():
@@ -163,28 +169,90 @@ def page_plan(root):
     return plan
 
 
-def audit(root):
-    pages = {}
-    for route,(fragments,assets,anchors) in page_plan(root).items():
-        filename = root / route.strip('/') / 'index.html'
+def course_link_issues(documents, plan):
+    """Check expanded anchors and links to required legacy targets in the same snapshot.
+
+    Scope is the nine course routes, not the whole-site link or browser audit.
+    Closed details are valid targets; explicitly unavailable targets are not.
+    """
+    problems = {route: [] for route in plan}
+    checked = 0
+    for route, markup in documents.items():
+        # Preserve the number of link occurrences, but report a bad destination once.
+        bad = set()
+        for href in markup.links:
+            target = urlsplit(urljoin(ORIGIN + route, href))
+            if (target.scheme, target.netloc) != ('https', 'nolankido.com'):
+                continue
+            anchor = unquote(target.fragment)
+            path = target.path
+            legacy_target = path in plan and anchor in plan[path][2]
+            if not anchor or not (anchor.startswith(('pf-', 'pfht-')) or legacy_target):
+                continue
+            checked += 1
+            destination = documents.get(path)
+            if (destination is None or destination.ids[anchor] != 1
+                    or destination.unavailable_ids[anchor]):
+                bad.add(path + '#' + anchor)
+        problems[route] = ['unresolved or unavailable course link: ' + href for href in sorted(bad)]
+    return checked, problems
+
+
+def audit(root, *, outputs=None):
+    """Inspect committed/generated files, or one complete build output map.
+
+    Preview intentionally has no fallback to the old disk HTML, even for a
+    missing route. A preview pass never establishes on-disk parity.
+    """
+    root = Path(root)
+    plan = page_plan(root)
+    pages, documents = {}, {}
+    for route,(fragments,assets,anchors) in plan.items():
+        relative = Path(route.strip('/')) / 'index.html'
         try:
-            html = filename.read_text(encoding='utf-8')
-        except (OSError,UnicodeError) as exc:
-            pages[route] = {'status':'fail','issues':['cannot read generated HTML: '+str(exc)],
+            if outputs is None:
+                html = (root / relative).read_text(encoding='utf-8')
+            else:
+                html = outputs[relative]
+                if not isinstance(html, str):
+                    raise TypeError('expected generated HTML text')
+        except (OSError,UnicodeError,KeyError,TypeError) as exc:
+            kind = 'generated HTML' if outputs is None else 'build preview HTML'
+            pages[route] = {'status':'fail','issues':['cannot read '+kind+': '+str(exc)],
                             'lessons':0,'questions':0,'recallGuides':0,'tools':0,'courseAssets':0}
             continue
-        pages[route] = inspect_page(html,fragments,assets,anchors)
-    totals = {k:sum(p[k] for p in pages.values()) for k in ('lessons','questions','recallGuides','tools')}
-    passed = (all(p['status']=='pass' for p in pages.values()) and
-              totals=={'lessons':30,'questions':300,'recallGuides':30,'tools':12})
-    return {'status':'pass' if passed else 'fail','scope':'generated draft course parity only',
-            'totals':totals,'pages':pages,'publicationApproved':False}
+        observed = documents[route] = Markup(html)
+        pages[route] = inspect_page(html,fragments,assets,anchors,observed=observed)
+    checked, problems = course_link_issues(documents, plan)
+    for route, issues in problems.items():
+        if issues:
+            pages[route]['issues'].extend(issues)
+            pages[route]['status'] = 'fail'
+    totals = {k:sum(p[k] for p in pages.values()) for k in EXPECTED_TOTALS}
+    passed = (all(p['status']=='pass' for p in pages.values()) and totals==EXPECTED_TOTALS)
+    return {'status':'pass' if passed else 'fail',
+            'scope':'generated draft course parity only' if outputs is None else 'in-memory site build preview only',
+            'input':'disk' if outputs is None else 'build-preview',
+            'courseLinksChecked':checked, 'totals':totals, 'pages':pages,
+            'publicationApproved':False}
 
 
-def main():
+def preview(root):
+    """Use the final site builder output, including its post-processing, without writing it."""
+    import build
+    if Path(root).resolve() != build.ROOT.resolve():
+        raise ValueError('Build preview requires the matching repository root')
+    return audit(root, outputs=build.build_outputs())
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--preview', action='store_true',
+                        help='Audit the in-memory final site build; do not write generated pages')
+    args = parser.parse_args(argv)
     try:
-        report = audit(ROOT)
-    except (ValueError,OSError,TypeError,KeyError) as exc:
+        report = preview(ROOT) if args.preview else audit(ROOT)
+    except (ValueError,OSError,TypeError,KeyError,ImportError) as exc:
         print('Poker Foundations parity blocked: '+str(exc),file=sys.stderr)
         return 2
     print(json.dumps(report,indent=2,ensure_ascii=False))
