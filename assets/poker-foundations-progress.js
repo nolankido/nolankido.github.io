@@ -62,25 +62,30 @@
   // localStorage offers no atomic compare-and-swap; concurrent exact races remain possible.
   function controller(c,storage) {
     validateConfig(c);
-    let state=blank(),expected=null,remember=false,blocked=false,message='Marks stay on this page unless you choose to remember them.';
+    let state=blank(),expected=null,remember=false,blocked=false,cleanSaved=false,message='Marks stay on this page unless you choose to remember them.';
     const read=()=>storage.getItem(KEY);
     function suspend(text){remember=false;blocked=true;message=text;}
     function reload(){
-      try {const raw=read();expected=raw;state=raw===null?blank():parse(raw,c);remember=raw!==null;blocked=false;message=remember?'Saved expanded marks restored.':'No saved expanded marks. Remembering is off.';return true;}
+      cleanSaved=false;
+      try {const raw=read();expected=raw;state=raw===null?blank():parse(raw,c);remember=raw!==null;cleanSaved=remember;blocked=false;message=remember?'Saved expanded marks restored.':'No saved expanded marks. Remembering is off.';return true;}
       catch(_){suspend('Saved marks cannot be read or belong to a different version. They were not changed. Learn in this page, or explicitly reset expanded progress.');return false;}
     }
     function same(){if(blocked)return false;try {if(read()!==expected){suspend('Saved marks changed elsewhere. Reload the saved marks before writing again.');return false;}return true;}catch(_){suspend('Device storage unavailable. Your current marks remain on this page.');return false;}}
-    function write(){if(!same())return false;try {const raw=JSON.stringify(state);storage.setItem(KEY,raw);expected=raw;remember=true;message='Expanded marks saved in this browser.';return true;}catch(_){suspend('Saving failed. Your current marks remain on this page; any earlier saved copy was not intentionally changed.');return false;}}
+    function write(){if(!same())return false;try {const raw=JSON.stringify(state);storage.setItem(KEY,raw);expected=raw;remember=true;cleanSaved=true;message='Expanded marks saved in this browser.';return true;}catch(_){suspend('Saving failed. Your current marks remain on this page; any earlier saved copy was not intentionally changed.');return false;}}
     reload();
     return {
       snapshot:()=>({state:clone(state),remember,blocked,message,summary:summarize(state,c)}),
-      mark(id,mark){const l=c.lessons.find(x=>x.id===id&&x.href!==null);if(!l||!STATES.includes(mark))return false;state.lessons[id]={state:mark,contentVersion:l.contentVersion};state.next=id;if(remember)return write();message=blocked?message:'Mark changed on this page only. Enable remembering to keep it on this device.';return true;},
+      mark(id,mark){const l=c.lessons.find(x=>x.id===id&&x.href!==null);if(!l||!STATES.includes(mark))return false;cleanSaved=false;state.lessons[id]={state:mark,contentVersion:l.contentVersion};state.next=id;if(remember)return write();message=blocked?message:'Mark changed on this page only. Enable remembering to keep it on this device.';return true;},
       enable(){if(blocked)return false;return write();},
-      disable(){if(!same())return false;try{storage.removeItem(KEY);expected=null;remember=false;message='Saved expanded marks removed. Current page marks remain temporary.';return true;}catch(_){suspend('Could not confirm removal. Saved marks may still exist.');return false;}},
+      disable(){cleanSaved=false;if(!same())return false;try{storage.removeItem(KEY);expected=null;remember=false;message='Saved expanded marks removed. Current page marks remain temporary.';return true;}catch(_){suspend('Could not confirm removal. Saved marks may still exist.');return false;}},
       reload,
       reset(){// Explicit confirmation to clear only the v2 record, including corrupt data.
-        state=blank();remember=false;try{storage.removeItem(KEY);expected=null;blocked=false;message='Expanded marks reset. Original Study Desk marks were not changed.';return true;}catch(_){suspend('Temporary marks reset, but saved expanded marks could not be removed.');return false;}},
+        state=blank();remember=false;cleanSaved=false;try{storage.removeItem(KEY);expected=null;blocked=false;message='Expanded marks reset. Original Study Desk marks were not changed.';return true;}catch(_){suspend('Temporary marks reset, but saved expanded marks could not be removed.');return false;}},
       external(){try{if(read()!==expected)suspend('Saved marks changed in another tab. Current page marks are temporary; reload saved marks to resume.');}catch(_){suspend('Device storage unavailable.');}},
+      // A cached page may have missed changes made on a later lesson. Only a
+      // previously saved, unchanged page may rehydrate automatically. Never
+      // replace temporary marks, an explicit opt-out or a failed local save.
+      restoreFromCache(){if(cleanSaved)return reload();this.external();return false;},
       legacy(){try{const raw=storage.getItem(OLD);return raw===null?{message:'No saved six-stage marks on this device.'}:parseLegacy(raw,c);}catch(_){return {message:'Original marks could not be read. They were not changed; review them in the Study Desk.'};}}
     };
   }
@@ -122,7 +127,7 @@
     }
     win.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){ctl.external();paint();}});
     // bfcache restoration can skip ordinary initialization.
-    win.addEventListener('pageshow',e=>{if(e.persisted){ctl.external();paint();}});
+    win.addEventListener('pageshow',e=>{if(e.persisted){ctl.restoreFromCache();paint();}});
     paint();
   }
   if(typeof module!=='undefined'&&module.exports)module.exports={KEY,OLD,blank,validateConfig,parse,status,summarize,parseLegacy,controller,mount};
