@@ -259,6 +259,38 @@ class FoundationsV2Tests(unittest.TestCase):
                 with self.assertRaises((ValueError, TypeError)):
                     pf.validate(c, b, p)
 
+    def test_native_section_navigation_and_distinct_feedback_for_all_questions(self):
+        class AccessMarkup(HTMLParser):
+            def __init__(self, html):
+                super().__init__(convert_charrefs=True)
+                self.elements = []
+                self.feed(html)
+            def handle_starttag(self, tag, attrs):
+                self.elements.append((tag, dict(attrs)))
+        count = 0
+        for lesson, content in zip(self.catalog['lessons'], self.bank['lessons']):
+            with self.subTest(lesson=lesson['id']):
+                html = pf.render(self.catalog, content, cards)
+                elements = AccessMarkup(html).elements
+                ids = {a['id'] for t,a in elements if 'id' in a}
+                self.assertIn(('nav',{'class':'pf-jump','aria-label':'Jump within lesson '+lesson['id']}), elements)
+                self.assertTrue(all(a['href'][1:] in ids or a['href']=='#course-first-pass-title'
+                                    for t,a in elements if t=='a' and a['href'].startswith('#')))
+                summaries = [a['aria-labelledby'].split() for t,a in elements if t=='summary' and 'aria-labelledby' in a]
+                expected = []
+                for i,q in enumerate(content['questions'],1):
+                    anchor = lesson['anchor']+'-'+q['id'].replace('.','-')
+                    prompt = anchor+'-prompt'
+                    self.assertIn(('section',{'class':'pf-attempt','id':anchor,'tabindex':'-1'}),elements)
+                    self.assertIn(('h4',{'id':prompt}),elements)
+                    self.assertIn('Question '+str(i)+': '+escape(q['prompt']),html)
+                    expected.append([prompt+'-feedback-label',prompt])
+                self.assertEqual(summaries,expected)
+                self.assertTrue(all(v in ids for labels in summaries for v in labels))
+                self.assertEqual(html.count('Check your explanation'),len(expected))
+                count += len(summaries)
+        self.assertEqual(count,300)
+
     def test_user_text_is_escaped(self):
         c, b = deepcopy(self.catalog), deepcopy(self.bank)
         b['lessons'][0]['teach'][0] = '<script>alert(1)</script>'

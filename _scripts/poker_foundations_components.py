@@ -7,6 +7,7 @@ import poker_foundations_preflop as preflop
 import poker_foundations_postflop as postflop
 import poker_foundations_math as math_questions
 import poker_foundations_capstone as capstone
+import poker_foundations_lesson_access as lesson_access
 
 
 def amount(value):
@@ -63,11 +64,11 @@ def scenario_view(scenario, card_renderer):
             '<div class="course-lesson-cards">' + ''.join(card_group(label, scenario[key], card_renderer) for key, label in groups) + '</div></figure>')
 
 
-def choices_feedback(question, link_renderer):
+def choices_feedback(question, link_renderer, *, question_heading=None):
     """Readable answer choices and native closed disclosure; no JS or form required."""
     options = question['options']
     return ('<ol>' + ''.join('<li>' + escape(o['text']) + '</li>' for o in options) + '</ol>'
             '<p>Choose an answer or say your reason before opening the feedback.</p>'
-            '<details class="poker-details"><summary>Check your explanation</summary><div><p>' + escape(question['explanation']) + '</p><ul>'
+            '<details class="poker-details">' + lesson_access.feedback_summary(question_heading) + '<div><p>' + escape(question['explanation']) + '</p><ul>'
             + ''.join('<li><strong>' + escape(o['text']) + ':</strong> ' + escape(o['feedback']) + '</li>' for o in options)
             + '</ul><p>' + link_renderer(question['sourceOrDerivation'], 'Review the reference') + '</p></div></details>')

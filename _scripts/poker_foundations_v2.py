@@ -8,6 +8,7 @@ import poker_foundations_components as components
 import poker_foundations_basics as basics
 import poker_foundations_module1_audit as module1_audit
 import poker_foundations_page_batch as page_batch
+import poker_foundations_lesson_access as lesson_access
 import poker_foundations_table as table
 import poker_foundations_preflop as preflop
 import poker_foundations_postflop as postflop
@@ -192,7 +193,7 @@ def render(catalog, content, card_renderer, progress_renderer=None):
     module = next(x for x in catalog['modules'] if x['id'] == lesson['moduleId'])
     anchor = lesson['anchor']
     def heading(suffix, title):
-        return f'<h3 id="{anchor}-{suffix}">{escape(title)}</h3>'
+        return f'<h3 id="{anchor}-{suffix}" tabindex="-1">{escape(title)}</h3>'
     def paragraphs(items):
         return ''.join('<p>' + escape(x) + '</p>' for x in items)
     def location(x):
@@ -209,26 +210,29 @@ def render(catalog, content, card_renderer, progress_renderer=None):
         else:
             item = escape(label) + ' (planned, not available)'
         items.append('<li>' + item + '</li>')
-    parts = [f'<section class="viewer-example pf-lesson" id="{anchor}" aria-labelledby="{anchor}-title" data-lesson-id="{lesson["id"]}">',
+    core = min(CORE_QUESTIONS.get(lesson['id'], 2), len(content['questions']))
+    parts = [f'<section class="viewer-example pf-lesson" id="{anchor}" aria-labelledby="{anchor}-title" data-lesson-id="{lesson["id"]}" tabindex="-1">',
              f'<p class="reader-eyebrow">{escape(module["id"] + " / " + module["title"])} · {lesson["id"]} · About {lesson["estimatedMinutes"]} min</p>',
              f'<h2 id="{anchor}-title">{escape(lesson["title"])}</h2>',
              '<p><strong>Expanded-course draft lesson.</strong> The estimate covers the short explanation and core questions; extra practice is optional. This is a self-check, not a qualification. ' + link('#course-first-pass-title', 'Skip to the original short lesson') + '.</p>',
              '<p><strong>Learning objective:</strong> ' + escape(lesson['objective']) + '</p>',
+             lesson_access.jump_navigation(anchor, has_extra=len(content['questions'])>core,
+                                           has_progress=progress_renderer is not None),
              '<details class="poker-details"><summary>Module lesson map (pilot and planned lessons)</summary><nav aria-label="Module lessons"><ol>' + ''.join(items) + '</ol></nav></details>',
              heading('idea', '1. Learn the idea'), paragraphs(content['teach']),
              '<section class="pf-worked">', heading('worked', '2. Worked example'), paragraphs([content['worked']['setup'], content['worked']['answer']]), '</section>',
              heading('practice', '3. Practice before opening feedback')]
-    core = min(CORE_QUESTIONS.get(lesson['id'], 2), len(content['questions']))
     for i, q in enumerate(content['questions']):
         if i == core:
             extra = len(content['questions']) - core
-            parts.append(f'<details class="poker-details pf-extra-practice"><summary>Optional extra practice ({extra} questions)</summary><div>')
+            parts.append(f'<details class="poker-details pf-extra-practice"><summary id="{anchor}-extra-practice">Optional extra practice ({extra} questions)</summary><div>')
         qid = q['id'].replace('.', '-')
         scenario = q['scenario']
-        parts.append(f'<section class="pf-attempt" id="{anchor}-{qid}"><h4>{escape(q["prompt"])}</h4>')
+        attempt = f'{anchor}-{qid}'
+        parts.append(lesson_access.question_open(attempt, i+1, q['prompt']))
         parts.append(components.scenario_view(scenario, card_renderer))
         parts.append(paragraphs(q['assumptions']))
-        parts.append(components.choices_feedback(q, link) + '</section>')
+        parts.append(components.choices_feedback(q, link, question_heading=attempt+'-prompt') + '</section>')
     if len(content['questions']) > core:
         parts.append('</div></details>')
     if lesson['id'] == 'L03':

@@ -14,3 +14,26 @@
 .pf-progress [data-pf-status] { overflow-wrap:anywhere; }
 #pf-dashboard,.pf-lesson-progress { scroll-margin-top:160px; }
 @media print { .pf-progress [data-pf-enhanced] { display:none!important; } }
+
+/* Long draft lessons need their own reading layout, including at enlarged text. */
+.pf-lesson { box-sizing:border-box; min-inline-size:0; max-inline-size:100%; overflow-wrap:anywhere; }
+.pf-lesson :is(.pf-attempt,.pf-worked,.pf-table,.poker-details,.course-lesson-cards,.viewer-cards) { min-inline-size:0; max-inline-size:100%; }
+.pf-lesson .pf-table { margin-inline:0; }
+.pf-lesson .pf-attempt { border-block-start:1px solid var(--line-dark); padding-block:.9rem; }
+.pf-lesson .pf-attempt h4 { margin-block:0 .65rem; font:700 1.05rem/1.5 var(--sans); }
+.pf-lesson .pf-jump ul { display:flex; flex-wrap:wrap; gap:.25rem .75rem; padding:0; margin-block:.5rem 1rem; list-style:none; }
+.pf-lesson .pf-jump li { margin:0; min-inline-size:0; max-inline-size:100%; }
+.pf-lesson :is(.pf-jump,.pf-lesson-next,nav[aria-label="Module lessons"]) a { box-sizing:border-box; display:inline-flex; align-items:center; min-block-size:44px; max-inline-size:100%; white-space:normal; overflow-wrap:anywhere; }
+.pf-lesson summary { box-sizing:border-box; min-block-size:44px; overflow-wrap:anywhere; }
+.pf-lesson .viewer-card { box-sizing:border-box; inline-size:max(44px,2.75rem); max-inline-size:100%; min-block-size:max(62px,3.875rem); }
+.pf-lesson .viewer-cards { flex-wrap:wrap; }
+.pf-lesson .poker-details > div { padding-inline:clamp(8px,2vw,16px); }
+.pf-lesson[id],.pf-lesson [id] { scroll-margin-block-start:60px; }
+.pf-lesson :is(a,summary,button,input,[tabindex="-1"]):focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+@media(max-width:600px) {
+  .pf-lesson.viewer-example { padding-inline:clamp(8px,2.5vw,16px); }
+  .pf-lesson .poker-details summary { padding-inline:8px; }
+  .pf-lesson .poker-details > div { padding-inline:8px; }
+  .pf-lesson .pf-lesson-next .button { inline-size:100%; }
+}
+@media print { .pf-lesson .pf-jump { display:none; } }

@@ -45,7 +45,7 @@ def controls():
 
 def panel(config, lesson):
     return ('<section class="pf-progress pf-lesson-progress"' + config_attr(config) + ' data-pf-lesson="' + lesson['id'] + '">'
-            '<h3 id="' + lesson['anchor'] + '-progress">Keep your place</h3>'
+            '<h3 id="' + lesson['anchor'] + '-progress" tabindex="-1">Keep your place</h3>'
             '<p>Mark this draft lesson deliberately after studying. A completion mark is your own note, not proof of skill. '
             + pf.link(DASH, 'Open your expanded learning dashboard') + '. The original six-stage Study Desk is separate.</p>'
             '<p data-pf-fallback>Progress controls need JavaScript. You can still learn, use every answer disclosure and keep a paper note.</p>'
