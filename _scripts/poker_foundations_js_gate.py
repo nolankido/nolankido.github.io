@@ -1,26 +1,16 @@
 """Run all course JavaScript test suites locally; progress runs in its Python wrapper."""
 from __future__ import annotations
 
-import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PREFIX = 'test_poker_foundations_'
+from poker_foundations_js_evidence import PREFIX, SUITES, JSON_FIELDS, MIN_COUNTS, evidence
+
 PROGRESS = PREFIX + 'progress.cjs'
 PROGRESS_WRAPPER = PREFIX + 'progress.py'
-JSON_FIELDS = {
-    'betting_tools': {'rounds','transitions','settlements','negative'},
-    'context_tools': {'starting','boards','fields','negative','subsets','nextCards','backdoorPairs','controls'},
-    'equity_tools': {'oddsCases','runouts','evaluations','predictions','negative','dom'},
-    'guided_replays': {'hands','frames','actions','negative','navigation','tournamentSteps'},
-    'range_explorer': {'classChecks','physicalChecks','partitions','weighted','negative','workedUI'},
-}
-SUITES = tuple(sorted(PREFIX + name + '.cjs' for name in
-                      (*JSON_FIELDS, 'hand_trainers', 'position_trainer')))
 TIMEOUT = 90
 
 
@@ -49,24 +39,6 @@ def inventory(root: Path) -> tuple[str, ...]:
         if path.is_symlink() or not path.is_file():
             raise ValueError('Course test is not a regular file: ' + name)
     return SUITES
-
-
-def evidence(name: str, output: str) -> bool:
-    """A zero exit without the suite's real completion evidence is not a pass."""
-    if name not in SUITES:
-        return False
-    name = name[len(PREFIX):-4]
-    output = output.strip()
-    if name == 'hand_trainers':
-        return re.fullmatch(r'[1-9]\d* comparisons and [1-9]\d* builders passed against the unchanged legacy evaluator\.', output) is not None
-    if name == 'position_trainer':
-        return re.fullmatch(r'[1-9]\d* complete answer combinations passed across [1-9]\d* cases\.', output) is not None
-    try:
-        record = json.loads(output)
-    except ValueError:
-        return False
-    return (isinstance(record, dict) and set(record) == JSON_FIELDS[name]
-            and all(type(v) is int and v > 0 for v in record.values()))
 
 
 def run_suite(root: Path, name: str, *, timeout: int = TIMEOUT) -> bool:

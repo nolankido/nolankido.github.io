@@ -321,3 +321,7 @@ See [turn-17g-feedback-completion.md](turn-17g-feedback-completion.md). Replaced
 ## T18A integration release-test coverage
 
 See [turn-18a-integration-gate.md](turn-18a-integration-gate.md). Registered seven previously uncovered standalone course Node suites and focused course Python discovery in the existing local release checklist, preserving the progress wrapper and full-unit deduplication. New gate tests passed 5/5 in scoped local Python/Node/Git fixtures. Exact committed position trainer source, test and fixture were recovered by verified Git blob hashes; real Node execution passed 59,400 answer combinations across 18 cases, also through the gate. Direct checkout remains DNS-blocked; other suites, complete build and real browser/teaching/release checks remain open. No workflows or public changes.
+
+## T18B interactive regression evidence and receipt floors
+
+See [turn-18b-interactive-regressions.md](turn-18b-interactive-regressions.md) and [turn-18b-js-receipt.json](turn-18b-js-receipt.json). All eight exact committed JavaScript test bodies completed in isolated V8 with 259918 assertion calls and 27 hash-verified source/fixture blobs. Not real Node CLI or browser. Extracted receipt validation and require reviewed minimum coverage, rejecting positive-but-truncated counts; 4/4 isolated Python evidence tests passed. No interactive logic or question changes. Direct checkout DNS blocked; full Python/build/browser/teaching/release gates remain open. T18C next.

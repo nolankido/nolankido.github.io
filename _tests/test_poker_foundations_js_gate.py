@@ -51,7 +51,7 @@ class JavaScriptGateTests(unittest.TestCase):
 
     def test_evidence_requires_real_completion_counts(self):
         name=gate.PREFIX+'betting_tools.cjs'
-        good={k:1 for k in gate.JSON_FIELDS['betting_tools']}
+        good=gate.MIN_COUNTS['betting_tools'].copy()
         self.assertTrue(gate.evidence(name,json.dumps(good)))
         for bad in ('', '{}', json.dumps(dict(good,rounds=0)), json.dumps(dict(good,rounds=True)), 'not JSON'):
             self.assertFalse(gate.evidence(name,bad))
