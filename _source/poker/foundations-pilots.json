@@ -9978,6 +9978,157 @@
             "Standard 52-card deck; fictional study situation. No opponent holding or future action is inferred."
           ],
           "sourceOrDerivation": "/poker/first-flop-decisions/"
+        },
+        {
+          "id": "q.l16.007",
+          "version": 1,
+          "primaryLessonId": "L16",
+          "skillIds": [
+            "strategy.flop"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "made-category",
+            "hero": [
+              "9s",
+              "9d"
+            ],
+            "board": [
+              "Kc",
+              "Ks",
+              "2h"
+            ],
+            "choices": [
+              1,
+              2,
+              3
+            ]
+          },
+          "prompt": "Your private cards form a pair, and the flop also contains a pair. What is your current strongest category?",
+          "options": [
+            {
+              "id": "3",
+              "text": "Three of a kind",
+              "feedback": "Neither rank appears three times."
+            },
+            {
+              "id": "2",
+              "text": "Two pair",
+              "feedback": "Correct. Two nines and two kings form two pair, with the deuce as kicker."
+            },
+            {
+              "id": "1",
+              "text": "One pair",
+              "feedback": "Both the private pair and the distinct board pair count."
+            }
+          ],
+          "expected": "2",
+          "explanation": "Two nines and two kings form two pair, with the deuce as kicker.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Use only the private and community cards displayed; distinguish current best-five rank from future results."
+          ],
+          "sourceOrDerivation": "/poker/first-flop-decisions/"
+        },
+        {
+          "id": "q.l16.008",
+          "version": 1,
+          "primaryLessonId": "L16",
+          "skillIds": [
+            "strategy.flop"
+          ],
+          "type": "single-choice",
+          "difficulty": "intro",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "overcard-count",
+            "hero": [
+              "As",
+              "8d"
+            ],
+            "board": [
+              "Kc",
+              "Jh",
+              "3s"
+            ]
+          },
+          "prompt": "How many private-card ranks exceed every flop rank?",
+          "options": [
+            {
+              "id": "0",
+              "text": "Neither private card",
+              "feedback": "The ace exceeds even the highest board rank."
+            },
+            {
+              "id": "2",
+              "text": "Both private cards",
+              "feedback": "The eight is below the king and jack."
+            },
+            {
+              "id": "1",
+              "text": "One private card",
+              "feedback": "Correct. The ace exceeds the king, jack and three. The eight does not."
+            }
+          ],
+          "expected": "1",
+          "explanation": "The ace exceeds the king, jack and three. The eight does not.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Use only the private and community cards displayed; distinguish current best-five rank from future results."
+          ],
+          "sourceOrDerivation": "/poker/first-flop-decisions/"
+        },
+        {
+          "id": "q.l16.009",
+          "version": 1,
+          "primaryLessonId": "L16",
+          "skillIds": [
+            "strategy.flop"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "possible-holding",
+            "hero": [
+              "Qd",
+              "Jc"
+            ],
+            "board": [
+              "7h",
+              "8s",
+              "Ac"
+            ],
+            "candidate": [
+              "7h",
+              "Kd"
+            ]
+          },
+          "prompt": "Could the opponent hold both proposed physical cards in this deal?",
+          "options": [
+            {
+              "id": "blocked",
+              "text": "Impossible because a card is already visible",
+              "feedback": "Correct. The seven of hearts is already on the shared board and cannot also be in a private holding."
+            },
+            {
+              "id": "possible",
+              "text": "Physically possible",
+              "feedback": "A visible community card cannot be dealt again as a private card."
+            }
+          ],
+          "expected": "blocked",
+          "explanation": "The seven of hearts is already on the shared board and cannot also be in a private holding.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Use only the private and community cards displayed; distinguish current best-five rank from future results."
+          ],
+          "sourceOrDerivation": "/poker/reading-the-board/"
         }
       ],
       "misconceptions": [
@@ -10431,6 +10582,225 @@
             "Standard 52-card deck; fictional study situation. No opponent holding or future action is inferred."
           ],
           "sourceOrDerivation": "/poker/flush-and-redraw/"
+        },
+        {
+          "id": "q.l17.009",
+          "version": 1,
+          "primaryLessonId": "L17",
+          "skillIds": [
+            "strategy.draws"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "straight-target-count",
+            "hero": [
+              "As",
+              "2d"
+            ],
+            "board": [
+              "3h",
+              "4c",
+              "9s"
+            ],
+            "choices": [
+              0,
+              4,
+              8
+            ]
+          },
+          "prompt": "How many distinct unseen next cards complete a straight using the ace-low sequence?",
+          "options": [
+            {
+              "id": "8",
+              "text": "8",
+              "feedback": "Only fives fill this sequence; no second end rank works."
+            },
+            {
+              "id": "4",
+              "text": "4",
+              "feedback": "Correct. Any of the four fives creates A-2-3-4-5. The ace can be low."
+            },
+            {
+              "id": "0",
+              "text": "0",
+              "feedback": "The ace-low wheel is a valid straight."
+            }
+          ],
+          "expected": "4",
+          "explanation": "Any of the four fives creates A-2-3-4-5. The ace can be low.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Only the displayed private and community cards are known. Count distinct physical next-card targets, not winning outs or equity."
+          ],
+          "sourceOrDerivation": "/poker/first-flop-decisions/"
+        },
+        {
+          "id": "q.l17.010",
+          "version": 1,
+          "primaryLessonId": "L17",
+          "skillIds": [
+            "strategy.draws"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "straight-target-count",
+            "hero": [
+              "Ks",
+              "Ad"
+            ],
+            "board": [
+              "2h",
+              "3c",
+              "9s"
+            ],
+            "choices": [
+              0,
+              4,
+              8
+            ]
+          },
+          "prompt": "How many unseen next cards can make any straight from the available cards?",
+          "options": [
+            {
+              "id": "4",
+              "text": "4",
+              "feedback": "A four would not create a legal K-A-2-3-4 straight."
+            },
+            {
+              "id": "8",
+              "text": "8",
+              "feedback": "There are not two legal completion ranks."
+            },
+            {
+              "id": "0",
+              "text": "0",
+              "feedback": "Correct. There is no four-rank subset of the available ranks within a legal five-rank straight window. K-A-2-3 cannot wrap around."
+            }
+          ],
+          "expected": "0",
+          "explanation": "There is no four-rank subset of the available ranks within a legal five-rank straight window. K-A-2-3 cannot wrap around.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Only the displayed private and community cards are known. Count distinct physical next-card targets, not winning outs or equity."
+          ],
+          "sourceOrDerivation": "/poker/first-flop-decisions/"
+        },
+        {
+          "id": "q.l17.011",
+          "version": 1,
+          "primaryLessonId": "L17",
+          "skillIds": [
+            "strategy.draws"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "flush-target-count",
+            "hero": [
+              "Ad",
+              "8d"
+            ],
+            "board": [
+              "2d",
+              "Kd",
+              "7h",
+              "3c"
+            ],
+            "suit": "d",
+            "choices": [
+              8,
+              9,
+              13
+            ]
+          },
+          "prompt": "Four diamonds are visible among your cards and the turn board. How many unseen river cards complete the diamond flush?",
+          "options": [
+            {
+              "id": "13",
+              "text": "13",
+              "feedback": "Four diamonds are already visible and unavailable to appear again."
+            },
+            {
+              "id": "9",
+              "text": "9",
+              "feedback": "Correct. A standard deck contains 13 diamonds; subtract the four visible diamonds to get nine target cards."
+            },
+            {
+              "id": "8",
+              "text": "8",
+              "feedback": "Only four diamonds are known, not five."
+            }
+          ],
+          "expected": "9",
+          "explanation": "A standard deck contains 13 diamonds; subtract the four visible diamonds to get nine target cards.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Only the displayed private and community cards are known. Count distinct physical next-card targets, not winning outs or equity."
+          ],
+          "sourceOrDerivation": "/poker/flush-and-redraw/"
+        },
+        {
+          "id": "q.l17.012",
+          "version": 1,
+          "primaryLessonId": "L17",
+          "skillIds": [
+            "strategy.draws"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "combined-target-count",
+            "hero": [
+              "8h",
+              "7h"
+            ],
+            "board": [
+              "5c",
+              "4h",
+              "Kh"
+            ],
+            "suit": "h",
+            "choices": [
+              12,
+              13,
+              15
+            ]
+          },
+          "prompt": "How many distinct unseen next cards complete either a straight or a heart flush?",
+          "options": [
+            {
+              "id": "13",
+              "text": "13",
+              "feedback": "This counts the six of hearts twice."
+            },
+            {
+              "id": "15",
+              "text": "15",
+              "feedback": "Only one straight completion rank exists here; this is not an open-ended draw."
+            },
+            {
+              "id": "12",
+              "text": "12",
+              "feedback": "Correct. Four sixes complete the straight and nine hearts complete the flush. The six of hearts belongs to both sets, so 4 + 9 - 1 = 12."
+            }
+          ],
+          "expected": "12",
+          "explanation": "Four sixes complete the straight and nine hearts complete the flush. The six of hearts belongs to both sets, so 4 + 9 - 1 = 12.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Only the displayed private and community cards are known. Count distinct physical next-card targets, not winning outs or equity."
+          ],
+          "sourceOrDerivation": "/poker/flush-and-redraw/"
         }
       ],
       "misconceptions": [
@@ -10706,6 +11076,101 @@
           "explanation": "Neither the ace-high nor ace-low window includes all three of A, K and 7.",
           "assumptions": [
             "Standard 52-card deck; fictional study situation. No opponent holding or future action is inferred."
+          ],
+          "sourceOrDerivation": "/poker/reading-the-board/"
+        },
+        {
+          "id": "q.l18.007",
+          "version": 1,
+          "primaryLessonId": "L18",
+          "skillIds": [
+            "strategy.texture"
+          ],
+          "type": "single-choice",
+          "difficulty": "intro",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "flop-pairing",
+            "board": [
+              "9c",
+              "9h",
+              "9s"
+            ]
+          },
+          "prompt": "Which repeated-rank feature is present on this flop?",
+          "options": [
+            {
+              "id": "paired",
+              "text": "Exactly one pair",
+              "feedback": "Exactly one pair would leave one different rank."
+            },
+            {
+              "id": "trips",
+              "text": "Three cards of one rank",
+              "feedback": "Correct. All three community cards share rank nine, so the board has three of a kind in rank."
+            },
+            {
+              "id": "unpaired",
+              "text": "Three distinct ranks",
+              "feedback": "The three cards have the same rank."
+            }
+          ],
+          "expected": "trips",
+          "explanation": "All three community cards share rank nine, so the board has three of a kind in rank.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Describe the visible flop only; no opponent holdings or range advantage are inferred."
+          ],
+          "sourceOrDerivation": "/poker/reading-the-board/"
+        },
+        {
+          "id": "q.l18.008",
+          "version": 1,
+          "primaryLessonId": "L18",
+          "skillIds": [
+            "strategy.texture"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "flop-features",
+            "board": [
+              "Qc",
+              "Qd",
+              "8d"
+            ],
+            "choices": [
+              "paired-rainbow",
+              "paired-two-tone",
+              "unpaired-two-tone"
+            ]
+          },
+          "prompt": "Which combined rank and suit description matches this flop?",
+          "options": [
+            {
+              "id": "unpaired-two-tone",
+              "text": "Unpaired; two-tone",
+              "feedback": "The two queens make the flop paired."
+            },
+            {
+              "id": "paired-rainbow",
+              "text": "Paired; rainbow",
+              "feedback": "A rainbow flop needs three distinct suits."
+            },
+            {
+              "id": "paired-two-tone",
+              "text": "Paired; two-tone",
+              "feedback": "Correct. Two queens form a repeated rank, and clubs plus diamonds are two distinct suits."
+            }
+          ],
+          "expected": "paired-two-tone",
+          "explanation": "Two queens form a repeated rank, and clubs plus diamonds are two distinct suits.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Describe the visible flop only; no opponent holdings or range advantage are inferred."
           ],
           "sourceOrDerivation": "/poker/reading-the-board/"
         }
@@ -11032,6 +11497,115 @@
             "Standard 52-card deck; fictional study situation. No opponent holding or future action is inferred."
           ],
           "sourceOrDerivation": "/poker/turn-and-river-decisions/"
+        },
+        {
+          "id": "q.l19.007",
+          "version": 1,
+          "primaryLessonId": "L19",
+          "skillIds": [
+            "strategy.later-streets"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "visible-leader",
+            "hero": [
+              "2h",
+              "2d"
+            ],
+            "opponent": [
+              "Ah",
+              "Kd"
+            ],
+            "board": [
+              "5c",
+              "6h",
+              "7s",
+              "8d",
+              "9c"
+            ]
+          },
+          "prompt": "At this completed board, which player has the stronger best five cards?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Player A",
+              "feedback": "The pocket deuces do not improve the shared straight."
+            },
+            {
+              "id": "tie",
+              "text": "Equal current five-card rank",
+              "feedback": "Correct. Both can play the shared nine-high straight. Neither private holding produces a stronger five-card hand."
+            },
+            {
+              "id": "b",
+              "text": "Player B",
+              "feedback": "An ace or king kicker does not break a tie between identical straights."
+            }
+          ],
+          "expected": "tie",
+          "explanation": "Both can play the shared nine-high straight. Neither private holding produces a stronger five-card hand.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Both private holdings are exposed only for a fictional comparison; compare current best-five ranks, not probabilities of winning."
+          ],
+          "sourceOrDerivation": "/poker/turn-and-river-decisions/"
+        },
+        {
+          "id": "q.l19.008",
+          "version": 1,
+          "primaryLessonId": "L19",
+          "skillIds": [
+            "strategy.later-streets"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "mechanics",
+          "scenario": {
+            "kind": "leader-transition",
+            "hero": [
+              "Ah",
+              "Qd"
+            ],
+            "opponent": [
+              "Kh",
+              "Jh"
+            ],
+            "board": [
+              "Ac",
+              "7h",
+              "2h"
+            ],
+            "next": "Qh"
+          },
+          "prompt": "Player A is ahead on the flop. What happens to that current lead after the displayed turn card?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A remains ahead",
+              "feedback": "A improves, but B improves to a higher category."
+            },
+            {
+              "id": "b",
+              "text": "B moves ahead",
+              "feedback": "Correct. A improves from one pair to two pair, but B now has five hearts and a flush, which outranks two pair."
+            },
+            {
+              "id": "tie",
+              "text": "Their current five-card ranks tie",
+              "feedback": "A has two pair and B has a flush, so their ranks differ."
+            }
+          ],
+          "expected": "b",
+          "explanation": "A improves from one pair to two pair, but B now has five hearts and a flush, which outranks two pair.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Both private holdings are exposed only for a fictional comparison; compare current best-five ranks, not probabilities of winning."
+          ],
+          "sourceOrDerivation": "/poker/turn-and-river-decisions/"
         }
       ],
       "misconceptions": [
@@ -11324,6 +11898,88 @@
           "explanation": "The observed amount alone does not identify the cards or the reason for betting.",
           "assumptions": [
             "No board, positions, pot size, opponent range or goal is supplied."
+          ],
+          "sourceOrDerivation": "/poker/betting-with-a-purpose/"
+        },
+        {
+          "id": "q.l20.007",
+          "version": 1,
+          "primaryLessonId": "L20",
+          "skillIds": [
+            "strategy.betting-purpose"
+          ],
+          "type": "single-choice",
+          "difficulty": "standard",
+          "reviewStatus": "draft",
+          "claimType": "reasoning",
+          "scenario": {
+            "kind": "action-boundary",
+            "case": "check-other-player"
+          },
+          "prompt": "What follows from the stated check?",
+          "options": [
+            {
+              "id": "street-complete",
+              "text": "The street must already be complete",
+              "feedback": "Another player still has an opportunity to act."
+            },
+            {
+              "id": "may-bet",
+              "text": "Player B may still bet if betting is legal",
+              "feedback": "Correct. Checking adds no chips now. It does not remove the other player's opportunity to bet."
+            },
+            {
+              "id": "must-check",
+              "text": "Player B must also check",
+              "feedback": "A prior check does not require a later player to check."
+            }
+          ],
+          "expected": "may-bet",
+          "explanation": "Checking adds no chips now. It does not remove the other player's opportunity to bet.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Classify the stated facts or intentions only; no optimal action, profitability, or opponent response is assumed."
+          ],
+          "sourceOrDerivation": "/poker/betting-with-a-purpose/"
+        },
+        {
+          "id": "q.l20.008",
+          "version": 1,
+          "primaryLessonId": "L20",
+          "skillIds": [
+            "strategy.betting-purpose"
+          ],
+          "type": "single-choice",
+          "difficulty": "challenge",
+          "reviewStatus": "draft",
+          "claimType": "reasoning",
+          "scenario": {
+            "kind": "action-boundary",
+            "case": "stated-bet-intent"
+          },
+          "prompt": "Which statement is supported by the stated information?",
+          "options": [
+            {
+              "id": "result",
+              "text": "A worse hand actually called",
+              "feedback": "No opponent response is supplied."
+            },
+            {
+              "id": "profit",
+              "text": "The bet has been shown to have positive expected value",
+              "feedback": "Expected value requires more information about possible responses and outcomes."
+            },
+            {
+              "id": "intent",
+              "text": "The stated purpose is to obtain calls from worse hands",
+              "feedback": "Correct. The stated aim describes a value-betting intention. It does not show that a worse hand called or establish expected value."
+            }
+          ],
+          "expected": "intent",
+          "explanation": "The stated aim describes a value-betting intention. It does not show that a worse hand called or establish expected value.",
+          "assumptions": [
+            "Standard 52-card no-limit Hold’em. Fictional counters; study before or after play.",
+            "Classify the stated facts or intentions only; no optimal action, profitability, or opponent response is assumed."
           ],
           "sourceOrDerivation": "/poker/betting-with-a-purpose/"
         }

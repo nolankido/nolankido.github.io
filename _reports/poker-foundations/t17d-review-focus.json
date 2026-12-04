@@ -1,0 +1,15 @@
+{
+  "q.l16.007": "pocket-pair-plus-board-pair",
+  "q.l16.008": "exactly-one-overcard",
+  "q.l16.009": "candidate-blocked-by-board",
+  "q.l17.009": "wheel-one-rank-target",
+  "q.l17.010": "no-wraparound-zero-target",
+  "q.l17.011": "four-suit-cards-nine-targets",
+  "q.l17.012": "one-overlapping-gutshot-flush-target",
+  "q.l18.007": "board-trips-not-paired",
+  "q.l18.008": "paired-and-two-tone-coexist",
+  "q.l19.007": "river-shared-straight-tie",
+  "q.l19.008": "own-category-improves-but-lead-reverses",
+  "q.l20.007": "check-does-not-close-street",
+  "q.l20.008": "stated-purpose-is-not-observed-result"
+}

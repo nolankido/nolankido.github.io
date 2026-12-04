@@ -3,14 +3,14 @@
   "course": "poker-foundations",
   "summary": {
     "allocated": 300,
-    "authored": 272,
-    "remaining": 28,
+    "authored": 285,
+    "remaining": 15,
     "difficulty": {
-      "intro": 89,
-      "standard": 134,
-      "challenge": 49
+      "intro": 91,
+      "standard": 141,
+      "challenge": 53
     },
-    "draft": 272,
+    "draft": 285,
     "retiredRecords": 0,
     "nonDraftRecords": 0
   },
@@ -268,21 +268,21 @@
       "id": "M04",
       "title": "Playing After the Flop",
       "allocated": 45,
-      "authored": 32,
+      "authored": 45,
       "difficulty": {
-        "intro": 15,
-        "standard": 17,
-        "challenge": 0
+        "intro": 17,
+        "standard": 24,
+        "challenge": 4
       },
       "lessons": [
         {
           "id": "L16",
           "allocated": 9,
-          "authored": 6,
-          "remaining": 3,
+          "authored": 9,
+          "remaining": 0,
           "difficulty": {
-            "intro": 3,
-            "standard": 3,
+            "intro": 4,
+            "standard": 5,
             "challenge": 0
           },
           "skills": [
@@ -292,12 +292,12 @@
         {
           "id": "L17",
           "allocated": 12,
-          "authored": 8,
-          "remaining": 4,
+          "authored": 12,
+          "remaining": 0,
           "difficulty": {
             "intro": 3,
-            "standard": 5,
-            "challenge": 0
+            "standard": 7,
+            "challenge": 2
           },
           "skills": [
             "strategy.draws"
@@ -306,11 +306,11 @@
         {
           "id": "L18",
           "allocated": 8,
-          "authored": 6,
-          "remaining": 2,
+          "authored": 8,
+          "remaining": 0,
           "difficulty": {
-            "intro": 3,
-            "standard": 3,
+            "intro": 4,
+            "standard": 4,
             "challenge": 0
           },
           "skills": [
@@ -320,12 +320,12 @@
         {
           "id": "L19",
           "allocated": 8,
-          "authored": 6,
-          "remaining": 2,
+          "authored": 8,
+          "remaining": 0,
           "difficulty": {
             "intro": 3,
-            "standard": 3,
-            "challenge": 0
+            "standard": 4,
+            "challenge": 1
           },
           "skills": [
             "strategy.later-streets"
@@ -334,12 +334,12 @@
         {
           "id": "L20",
           "allocated": 8,
-          "authored": 6,
-          "remaining": 2,
+          "authored": 8,
+          "remaining": 0,
           "difficulty": {
             "intro": 3,
-            "standard": 3,
-            "challenge": 0
+            "standard": 4,
+            "challenge": 1
           },
           "skills": [
             "strategy.betting-purpose"

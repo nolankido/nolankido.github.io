@@ -301,3 +301,7 @@ See [turn-17a-recovery.md](turn-17a-recovery.md). Recovered T17B head without re
 ## T17C question-bank expansion: Module 3 (2026-12-03)
 
 See [turn-17c-question-bank.md](turn-17c-question-bank.md), [question-bank-coverage.json](question-bank-coverage.json) and [t17c-review-focus.json](t17c-review-focus.json). Added 15 optional draft items; M03 45/45, bank 272/300, all 257 prior questions preserved. Three typed ace-window, BB-unit and fractional-SPR contracts; independent 45-answer reference check and regression updates. Full checkout/build/browser/teaching/release checks pending. T17D next.
+
+## T17D question-bank expansion: Module 4 (2026-12-03)
+
+See [turn-17d-question-bank.md](turn-17d-question-bank.md), [question-bank-coverage.json](question-bank-coverage.json) and [t17d-review-focus.json](t17d-review-focus.json). Added 13 optional draft items; M04 45/45, bank 285/300, all 272 prior questions preserved. Four typed draw, texture, transition and reasoning contracts; independent 45-answer reference check and regression updates. Full checkout/build/browser/teaching/release checks pending. T17E next.

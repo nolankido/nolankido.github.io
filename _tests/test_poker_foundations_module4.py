@@ -45,10 +45,10 @@ class Module4Tests(unittest.TestCase):
         cls.qs=[q for l in cls.lessons for q in l['questions']]
 
     def test_authored_answers_and_markup(self):
-        expected=['1','2','blocked','0','3','possible','one','two','8','none','made','4','8','15','rainbow','paired','fits','two-tone','monotone','not-fits','category','b','0','rank','same','a','value','bluff','check','unknown','check','unknown']
+        expected=['1','2','blocked','0','3','possible','2','1','blocked','one','two','8','none','made','4','8','15','4','0','9','12','rainbow','paired','fits','two-tone','monotone','not-fits','trips','paired-two-tone','category','b','0','rank','same','a','tie','b','value','bluff','check','unknown','check','unknown','may-bet','intent']
         self.assertEqual([l['id'] for l in self.lessons],[f'L{i:02}' for i in range(16,21)])
-        self.assertEqual([len(l['questions']) for l in self.lessons],[6,8,6,6,6])
-        self.assertEqual(len(set(q['id'] for q in self.qs)),32)
+        self.assertEqual([len(l['questions']) for l in self.lessons],[9,12,8,8,8])
+        self.assertEqual(len(set(q['id'] for q in self.qs)),45)
         self.assertEqual([q['expected'] for q in self.qs],expected)
         for q,answer in zip(self.qs,expected):
             with self.subTest(id=q['id']):
@@ -66,6 +66,24 @@ class Module4Tests(unittest.TestCase):
                 if kind=='visible-leader':
                     a,b=[best_oracle(s[key]+s['board']) for key in ('hero','opponent')]
                     self.assertEqual('a' if a>b else 'b' if b>a else 'tie',answer)
+                if kind=='straight-target-count':
+                    pool=s['hero']+s['board']
+                    self.assertEqual(str(sum(c not in pool and has_straight(pool+[c]) for c in DECK)),answer)
+                if kind in ('flush-target-count','combined-target-count'):
+                    pool=s['hero']+s['board'];suit=s['suit']
+                    target={c for c in DECK if c not in pool and sum(x[1]==suit for x in pool+[c])>=5}
+                    if kind=='combined-target-count':
+                        target|={c for c in DECK if c not in pool and has_straight(pool+[c])}
+                    self.assertEqual(str(len(target)),answer)
+                if kind=='leader-transition':
+                    a,b=[best_oracle(s[key]+s['board']) for key in ('hero','opponent')]
+                    self.assertGreater(a,b)
+                    a,b=[best_oracle(s[key]+s['board']+[s['next']]) for key in ('hero','opponent')]
+                    self.assertEqual('a' if a>b else 'b' if b>a else 'tie',answer)
+                if kind=='flop-features':
+                    r=Counter(c[0] for c in s['board']);suits=len({c[1] for c in s['board']})
+                    expected={3:'trips',2:'paired',1:'unpaired'}[max(r.values())]+'-'+{1:'monotone',2:'two-tone',3:'rainbow'}[suits]
+                    self.assertEqual(expected,answer)
                 if kind=='later-strength':
                     a,b=best_oracle(s['hero']+s['board']),best_oracle(s['hero']+s['board']+[s['next']])
                     self.assertEqual('category' if b[0]>a[0] else 'rank' if b>a else 'same',answer)
@@ -116,6 +134,31 @@ class Module4Tests(unittest.TestCase):
                 a,b=best_oracle(pool[:n]),best_oracle(pool[:n+1]);self.assertGreaterEqual(b,a)
                 expected='category' if b[0]>a[0] else 'rank' if b>a else 'same'
                 self.assertEqual(p.contract({'kind':'later-strength','hero':h,'board':pool[2:n],'next':pool[n]})[0],expected)
+
+    def test_extended_contracts_and_negative_controls(self):
+        transition={'kind':'leader-transition','hero':['Ah','Qd'],'opponent':['Kh','Jh'],
+                    'board':['Ac','7h','2h'],'next':'Qh'}
+        self.assertEqual(p.contract(transition)[0],'b')
+        self.assertEqual(p.contract(dict(transition,next='Qs'))[0],'a')
+        # Swapping private holdings violates the declared initial-leader contract.
+        bad=[dict(transition,hero=transition['opponent'],opponent=transition['hero']),
+             dict(transition,next='Kh'),dict(transition,board=['Ac','7h','2h','3s','4c']),
+             {'kind':'flush-target-count','hero':['Ad','8d'],'board':['2d','Kc','7h'],'suit':'d','choices':[8,9,13]},
+             {'kind':'flop-features','board':['Qc','Qd','8d'],'choices':['paired-rainbow','unpaired-rainbow','unpaired-monotone']},
+             {'kind':'flop-features','board':['Qc','Qd','8d'],'choices':['paired-two-tone','paired-two-tone','paired-rainbow']},
+             {'kind':'action-boundary','case':'unknown'},
+             {'kind':'action-boundary','case':'check-other-player','extra':True}]
+        for s in bad:
+            with self.subTest(s=s),self.assertRaises(ValueError):p.contract(s)
+        # Every physically possible combined texture has a bounded valid question.
+        samples={'trips-rainbow':['9c','9h','9s'],'paired-rainbow':['9c','9h','2s'],
+                 'paired-two-tone':['9c','9h','2h'],'unpaired-rainbow':['9c','8h','2s'],
+                 'unpaired-two-tone':['9c','8h','2h'],'unpaired-monotone':['9h','8h','2h']}
+        for expected,cards in samples.items():
+            choices=[expected]+[k for k in samples if k!=expected][:2]
+            self.assertEqual(p.contract({'kind':'flop-features','board':cards,'choices':choices})[0],expected)
+        self.assertEqual(p.contract({'kind':'action-boundary','case':'check-other-player'})[0],'may-bet')
+        self.assertEqual(p.contract({'kind':'action-boundary','case':'stated-bet-intent'})[0],'intent')
 
     def test_invalid_and_unsupported_scenarios(self):
         bad=[{'kind':'made-category','hero':['As','As'],'board':['2c','3h','4s'],'choices':[0,1,2]},

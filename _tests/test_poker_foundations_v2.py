@@ -53,7 +53,7 @@ class FoundationsV2Tests(unittest.TestCase):
         self.assertEqual(sum(l['estimatedMinutes'] for l in self.catalog['lessons']), 225)
         self.assertEqual(sum(l['questionQuota'] for l in self.catalog['lessons']), 300)
         self.assertEqual([l['id'] for l in self.catalog['lessons'] if l['status'] == 'pilot'], [f'L{i:02}' for i in range(1,31)])
-        self.assertEqual([len(l['questions']) for l in self.bank['lessons']], [8,8,24,22,8,10,12,12,13,13,10,8,9,8,10,6,8,6,6,6,7,7,7,7,7,5,5,5,7,8])
+        self.assertEqual([len(l['questions']) for l in self.bank['lessons']], [8,8,24,22,8,10,12,12,13,13,10,8,9,8,10,9,12,8,8,8,7,7,7,7,7,5,5,5,7,8])
 
     def test_native_render_and_exact_legacy_retention(self):
         before = '<section class="course-first-pass" aria-labelledby="course-first-pass-title"><h2 id="course-first-pass-title">Original first pass</h2><p>Original answer.</p></section><h2 id="lesson-reference">Full reference</h2>'
