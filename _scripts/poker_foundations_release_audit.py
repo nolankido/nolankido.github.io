@@ -160,10 +160,12 @@ def page_plan(root):
         ('pf-dashboard', *TOOLS, 'beginner-practice','card-basics','first-hand-practice','betting-rehearsal','practice-tools'))
     by_id = {l['id']:l for l in bank['lessons']}
     for route in sorted(pf.LEGACY):
-        fragments = {l['id']:pf.render(catalog,by_id[l['id']],cards,lambda lesson:progress.panel(config,lesson))
-                     for l in lessons if l['canonicalPath']==route}
-        if not fragments:
+        selected = [l for l in lessons if l['canonicalPath']==route]
+        if not selected:
             raise ValueError('Missing expanded lesson route: '+route)
+        fragments = {'page paths':pf.page_batch.route_index(catalog, selected)}
+        fragments.update({l['id']:pf.render(catalog,by_id[l['id']],cards,lambda lesson:progress.panel(config,lesson))
+                          for l in selected})
         plan[route] = (fragments,course_assets(root,('progress',)),('course-first-pass-title',))
     # Original Study Desk and checkpoint must not acquire expanded panels/assets.
     plan['/poker/study/'] = ({},[],('course-progress',))
