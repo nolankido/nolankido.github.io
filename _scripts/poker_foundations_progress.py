@@ -11,11 +11,12 @@ DASH = pf.HOME + '#pf-dashboard'
 MARKER = '<section id="beginner-practice" aria-labelledby="beginner-practice-heading">'
 
 
-def configuration(root):
+def configuration(root, *, catalog=None):
     # Reuse the actual legacy config, including its exact material fingerprint.
     # The old browser record is never copied into the new lesson marks.
     import poker_progress
-    catalog, _ = pf.load(root)
+    if catalog is None:
+        catalog, _ = pf.load(root)
     legacy = poker_progress.config(root)
     return {'modules': catalog['modules'],
             'lessons': [{'id': l['id'], 'moduleId': l['moduleId'], 'title': l['title'],
@@ -78,10 +79,12 @@ def dashboard(config):
 
 
 def decorate_lesson(page, body, root, card_renderer):
-    # No config or storage dependencies for legacy pages without a pilot.
-    def progress(lesson):
-        return panel(configuration(root), lesson)
-    return pf.decorate(page, body, root, card_renderer, progress)
+    # Use the same validated catalog for every panel on this page. No persistent cache.
+    # The factory is invoked only when the page has selected pilot lessons.
+    def factory(catalog):
+        config = configuration(root, catalog=catalog)
+        return lambda lesson: panel(config, lesson)
+    return pf.decorate(page, body, root, card_renderer, progress_factory=factory)
 
 
 def head(page, root):

@@ -73,6 +73,31 @@ class ExpandedProgressTests(unittest.TestCase):
         self.assertTrue(candidate2.endswith(old))
         self.assertTrue(all(f'data-pf-lesson="{ident}"' in candidate2 for ident in ['L06','L07','L09']))
 
+    def test_all_six_page_batches_use_one_validated_snapshot_each(self):
+        old = '<section class="course-first-pass"><h2 id="course-first-pass-title">Old lesson</h2></section>'
+        lesson_ids, question_count = [], 0
+        for route in sorted(pf.LEGACY):
+            with self.subTest(route=route):
+                selected = [l for l in self.catalog['lessons'] if l['canonicalPath']==route and l['status']=='pilot']
+                with patch.object(pf,'load',wraps=pf.load) as load, patch.object(progress,'configuration',wraps=progress.configuration) as config:
+                    candidate = progress.decorate_lesson({'path':route},old,ROOT,lambda v:'<span>'+' '.join(v)+'</span>')
+                    load.assert_called_once_with(ROOT)
+                    config.assert_called_once()
+                    self.assertEqual(config.call_args.kwargs['catalog'],self.catalog)
+                self.assertTrue(candidate.endswith(old))
+                elements = Elements(candidate).elements
+                panels = [a for t,a in elements if 'data-pf-lesson' in a]
+                expected = [l['id'] for l in selected]
+                self.assertEqual([a['data-pf-lesson'] for a in panels],expected)
+                self.assertTrue(all(json.loads(a['data-pf-config'])==self.config for a in panels))
+                self.assertEqual(candidate.count('Check your explanation'),sum(len(l['practiceIds']) for l in selected))
+                ids = [a['id'] for t,a in elements if 'id' in a]
+                self.assertEqual(len(ids),len(set(ids)))
+                lesson_ids.extend(expected)
+                question_count += candidate.count('Check your explanation')
+        self.assertEqual(sorted(lesson_ids),[f'L{i:02}' for i in range(1,31)])
+        self.assertEqual(question_count,300)
+
     def test_asset_scope_and_content_hashes(self):
         for route in [pf.HOME,*sorted(pf.LEGACY)]: 
             head=progress.head({'path':route},ROOT)

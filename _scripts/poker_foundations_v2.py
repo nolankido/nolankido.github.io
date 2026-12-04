@@ -7,6 +7,7 @@ import poker_foundations_rules as rules
 import poker_foundations_components as components
 import poker_foundations_basics as basics
 import poker_foundations_module1_audit as module1_audit
+import poker_foundations_page_batch as page_batch
 import poker_foundations_table as table
 import poker_foundations_preflop as preflop
 import poker_foundations_postflop as postflop
@@ -316,15 +317,8 @@ def render(catalog, content, card_renderer, progress_renderer=None):
     return '\n'.join(parts)
 
 
-def decorate(page, body, root, card_renderer, progress_renderer=None):
-    if page['path'] not in LEGACY:
-        return body
-    catalog, bank = load(root)
-    selected = [x for x in catalog['lessons'] if x['status'] == 'pilot' and x['canonicalPath'] == page['path']]
-    if not selected:
-        return body
-    require(body.count(MARKER) == 1 and 'id="course-first-pass-title"' in body, 'missing legacy first-pass insertion point')
-    by_id = {c['id']: c for c in bank['lessons']}
-    for x in selected:
-        require(f'id="{x["anchor"]}"' not in body, 'duplicate pilot anchor')
-    return body.replace(MARKER, '\n'.join(render(catalog, by_id[x['id']], card_renderer, progress_renderer) for x in selected) + '\n' + MARKER, 1)
+def decorate(page, body, root, card_renderer, progress_renderer=None, *, progress_factory=None):
+    return page_batch.decorate_page(page, body, root, card_renderer, legacy_routes=LEGACY,
+                                    marker=MARKER, core_questions=CORE_QUESTIONS, load=load,
+                                    render=render, progress_renderer=progress_renderer,
+                                    progress_factory=progress_factory)

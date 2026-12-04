@@ -325,3 +325,7 @@ See [turn-18a-integration-gate.md](turn-18a-integration-gate.md). Registered sev
 ## T18B interactive regression evidence and receipt floors
 
 See [turn-18b-interactive-regressions.md](turn-18b-interactive-regressions.md) and [turn-18b-js-receipt.json](turn-18b-js-receipt.json). All eight exact committed JavaScript test bodies completed in isolated V8 with 259918 assertion calls and 27 hash-verified source/fixture blobs. Not real Node CLI or browser. Extracted receipt validation and require reviewed minimum coverage, rejecting positive-but-truncated counts; 4/4 isolated Python evidence tests passed. No interactive logic or question changes. Direct checkout DNS blocked; full Python/build/browser/teaching/release gates remain open. T18C next.
+
+## T18C native lesson-page integration and batch validation
+
+See [turn-18c-native-page-integration.md](turn-18c-native-page-integration.md). Actual isolated Python execution of hash-verified existing evidence/gate modules passed 9/9; new page-batch helper passed 8/8 local fixture tests. Reused one validated curriculum and progress config per selected lesson page (36 to 6 pf.load calls, 30 to 6 progress configs across six pages, structural counts not measured build timing). Guard exact lesson/question roster, optional boundaries, anchor collisions and closed native feedback. Full six-page/300-question regression added but not executed in a complete checkout. Direct checkout DNS blocked; full build, browser, teaching and release checks pending. No question data changes or deployment.
