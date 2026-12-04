@@ -288,6 +288,7 @@ def main() -> int:
         ('HTML5 parsing including standalone pages', ['_tests/check_html5.py']),
     ]
     tasks.append(('Poker evidence regressions', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_visibility_poker_player*.py', '-q']))
+    tasks.append(('Poker Foundations generated-course parity', ['_scripts/poker_foundations_release_audit.py']))
     tasks.append(('Poker Foundations JavaScript integration gate', ['_scripts/poker_foundations_js_gate.py']))
     tasks.append(('Poker Foundations Python regressions', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_poker_foundations*.py', '-q']))
     if args.full:

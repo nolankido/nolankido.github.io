@@ -341,3 +341,7 @@ See [turn-18e-lesson-access.md](turn-18e-lesson-access.md). Added native section
 ## T18F instructional clarity and recall feedback
 
 See [turn-18f-instructional-quality.md](turn-18f-instructional-quality.md). Added 30 optional native recall answer guides (89 comparison points), clarified terminology and calculation prerequisites, corrected L10 odd-counter scope and bumped only L10 contentVersion. All 300 question records preserved. Standalone recall helper tests passed 4/4 locally; full-bank render tests authored but unexecuted. Direct checkout DNS blocked; independent teaching review, whole-site validation and deployment pending. All 300 questions remain draft.
+
+## T19A generated-course parity and release acceptance
+
+See [turn-19a-release-preparation.md](turn-19a-release-preparation.md) and [release-acceptance.md](release-acceptance.md). Confirmed the committed map and six lesson pages still contain no expanded output. Added read-only nine-route parity gate and registered it with local release checks; eight isolated Python controls passed. Clarified original/expanded alternative study paths in the source menu. Full checkout, actual generated outputs, full technical/browser and independent teaching evidence remain outstanding. No merge, deployment or question changes.
