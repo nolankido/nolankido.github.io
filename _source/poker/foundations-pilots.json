@@ -416,7 +416,12 @@
         "Gross award is not profit; subtract your contribution to the pot."
       ],
       "recall": "Name both ways to win a pot and explain what you subtract from an award to find the net gain.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "Win when all other eligible players fold, or at showdown with the strongest eligible best five. Equal strongest hands share the pot.",
+        "For a 24-counter gross award after a 10-counter matched contribution, net change is +14. Account for any returned excess separately, without counting it twice.",
+        "Each player may use their own two hole cards and the shared board, never another player's private cards."
+      ]
     },
     {
       "id": "L02",
@@ -789,14 +794,18 @@
         "An ace does not wrap a straight around the top and bottom of the deck."
       ],
       "recall": "Name the four suits, count the cards in one suit and explain why two identical card codes are an error.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "The four suits are clubs, diamonds, hearts and spades; each contains 13 ranks, for 52 physical cards in total.",
+        "A card is identified by rank and suit together. Qh means queen of hearts; Qc is a different queen. Seeing Qh twice in the same deal is impossible."
+      ]
     },
     {
       "id": "L03",
       "contentVersion": 1,
       "teach": [
         "A poker hand is exactly five cards. From weakest to strongest: high card, one pair, two pair, three of a kind, straight, flush, full house, four of a kind, straight flush. A royal flush is the ace-high straight flush, not an additional mechanical rank.",
-        "High card has no higher pattern. A pair has two cards of one rank; two pair has two different pairs; three of a kind has three matching ranks. A straight contains five consecutive ranks (including the five-high wheel); a flush contains five cards of one suit. A full house combines three of a kind with a pair; four of a kind has four cards of one rank. A straight flush has both a straight and a flush in the same five cards.",
+        "High card has no higher pattern. A pair has two cards of one rank; two pair has two different pairs; three of a kind has three cards of one rank (also called trips). A straight contains five consecutive ranks (including the five-high straight A-2-3-4-5, called the wheel); a flush contains five cards of one suit. A full house combines three of a kind with a pair; four of a kind has four cards of one rank. A straight flush has both a straight and a flush in the same five cards.",
         "Compare category first. Within a category compare its relevant ranks and then side cards, called kickers, where applicable. For example, a flush beats any ordinary straight, regardless of the straight's highest card. A full house beats any three of a kind. Suits never break equal hand ranks."
       ],
       "worked": {
@@ -2067,13 +2076,18 @@
         "Four cards of one suit are not a flush, and a royal flush is the highest straight flush."
       ],
       "recall": "Recite the nine categories from weak to strong, then name which wins: a flush or a straight; a full house or trips.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "From weakest to strongest: high card, one pair, two pair, three of a kind, straight, flush, full house, four of a kind, straight flush.",
+        "A flush beats a straight; a full house beats three of a kind (trips). A royal flush is the highest straight flush.",
+        "Compare category first. Within equal categories compare the ranks that define the hand and any applicable kickers, never suits."
+      ]
     },
     {
       "id": "L04",
       "contentVersion": 1,
       "teach": [
-        "At showdown you have seven available cards: your two private cards and the five shared board cards. Compare all five-card combinations conceptually and keep the strongest five. On the flop you have exactly five cards available; on the turn six. The remaining cards are not extra kickers.",
+        "At a complete-board showdown you have seven available cards: your two private cards and the five shared board cards. Compare all five-card combinations conceptually and keep the strongest five. On the flop you have exactly five cards available; on the turn six. The remaining cards are not extra kickers.",
         "Zero, one or two private cards may appear in the best five. For example, a royal flush entirely on the board cannot be improved. With two pair on the board, a private card may replace the board's low fifth card as a kicker. With a private pair and one matching board card, using both hole cards may be best.",
         "Compare category first and the ranks that define that category next. When two players have the same pair, compare the highest remaining kicker, then the next, then the last. If all five ranking values match, the eligible players tie. Cards of equal rank but different suits can give equally strong physical selections. Do not break ties with a sixth card or suit."
       ],
@@ -3523,7 +3537,12 @@
         "Equal best-five ranks tie even if the unused private cards differ."
       ],
       "recall": "With the board face up, name your strongest five cards and explain how many of your own private cards are used. Then compare the five ranks, not the unused cards.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "Using the worked example, A-A-K-K-T is the strongest five. It uses one private ten; either physical ten is equally good.",
+        "Only five cards determine rank. If the other player's best five are A-A-K-K-Q, the queen kicker wins. An equal best-five rank splits the eligible pot.",
+        "There is no requirement to use both private cards in Hold'em; the board may supply all five."
+      ]
     },
     {
       "id": "L05",
@@ -3933,7 +3952,12 @@
         "A fold can end a hand earlier; no additional board cards are needed."
       ],
       "recall": "Retell the worked hand with the board sizes and pot amounts at each street. Before opening feedback, name the winning best five. Then use the original guided-hand exercise or continue to the module roadmap.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "Preflop: no community cards and pot 4 after the call and check. Flop: J-7-2, pot 10 after the three-counter bet and call.",
+        "Turn: add the nine; river: add the four. Both streets check through, so the pot stays 10.",
+        "A wins with J-J-A-9-7 rather than B's J-J-K-9-7. Final stacks 25 and 15 still sum to 40."
+      ]
     },
     {
       "id": "L06",
@@ -4486,14 +4510,19 @@
         "An ante is not automatically a contribution toward the amount to call."
       ],
       "recall": "Name the blind seats and first actor in a six-handed hand, then repeat for a hand dealt heads-up.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "With seats A through F clockwise and button A, B is small blind, C big blind and D acts first preflop if all can act.",
+        "In a hand dealt heads-up with button A, A posts the small blind and acts first preflop; B posts the big blind and acts first after the flop.",
+        "Antes are forced contributions but are not live blind payments toward the amount to call."
+      ]
     },
     {
       "id": "L07",
       "contentVersion": 1,
       "teach": [
-        "Position is your place relative to the button. Common six-handed labels clockwise are BTN, SB, BB, UTG, HJ and CO. A common nine-handed convention adds UTG+1, UTG+2 and LJ before HJ and CO. Names vary between charts, so confirm which seat a label represents.",
-        "Before the flop, start clockwise after the big blind (button first if dealt heads-up). After the flop, start clockwise left of the button. Skip folded and all-in players. A raise may require another pass; initial order alone does not determine the final action.",
+        "Position is your place relative to the button. Common six-handed labels clockwise are button (BTN), small blind (SB), big blind (BB), under the gun (UTG), hijack (HJ) and cutoff (CO). A common nine-handed convention adds UTG+1, UTG+2 and lojack (LJ) before HJ and CO. Names vary between charts, so confirm which seat a label represents.",
+        "Before the flop, start clockwise after the big blind (button first if dealt heads-up). After the flop, start clockwise left of the button. Skip folded and all-in players. At the start of a later street, if fewer than two remaining players can act, there is no new betting round. A raise may require another pass; initial order alone does not determine the final action.",
         "Acting later can give you information about earlier actions. The button is usually last in initial postflop order when still able to act. Position is an informational advantage, not a promise that a particular hand is profitable."
       ],
       "worked": {
@@ -5197,7 +5226,12 @@
         "A raise can send the action around again."
       ],
       "recall": "Write the initial order on both streets for six seats and for two seats.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "For six seats A-F with button A and everyone able to act, preflop order is D, E, F, A, B, C; postflop is B, C, D, E, F, A.",
+        "For a hand dealt heads-up with button A, preflop order is A then B and postflop is B then A.",
+        "Skip players who cannot act. A new postflop betting round requires at least two remaining players able to act; later raises can require another pass."
+      ]
     },
     {
       "id": "L08",
@@ -5812,7 +5846,12 @@
         "Calling all-in for less does not make you eligible for every pot."
       ],
       "recall": "Explain the current amount owed, your remaining stack and ordinary action options before choosing any action.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "In the worked example, 9 is the outstanding total, 2 is your current-street payment and 30 remains behind. The additional full call is 7.",
+        "With a live wager outstanding and 7 owed, a check is unavailable. Ordinary options are fold, call or raise if the other legal conditions permit it.",
+        "A full call is capped by the chips remaining; payments from earlier streets do not reduce the current-street amount owed."
+      ]
     },
     {
       "id": "L09",
@@ -6477,15 +6516,20 @@
         "Reopening is player-relative, not a global flag."
       ],
       "recall": "Explain the difference between the current total, the full increment and the amount faced since your last action.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "In the worked example the current wager is 200 and the last full increment is 100. A full raise must reach at least 300.",
+        "A last acted at 100 and now faces 100 more; C last acted at 140 and faces 60 more if A only calls.",
+        "Short all-in increases can cumulatively reopen action for one player but not another. They do not by themselves replace the last full increment."
+      ]
     },
     {
       "id": "L10",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "teach": [
         "An all-in player can win only the pot portions covered by their contributions, plus matching or otherwise eligible committed chips from other players. Folded contributions remain in the pot but folded players cannot win it. An unmatched excess is returned rather than contested.",
         "To build a contribution ledger in this simplified no-ante/no-rake model, start with the smallest positive contribution and match it across contributors. Then form the next layer from remaining matched contributions. Combine layers that have the same eligible players. A sole-contributor top layer is uncalled excess. Track eligibility separately from who has the strongest hand.",
-        "Compare the best five cards only among eligible live hands for each pot. Equal strongest hands share that pot; a main-pot winner may be different from a side-pot winner. We do not decide odd-chip awards or house procedures. TDA 2026 rule 23 treats side pots separately. Check the venue rules for complex cases."
+        "Compare the best five cards only among eligible live hands for each pot. Equal strongest hands share that pot; a main-pot winner may be different from a side-pot winner. In the optional odd-counter exercise, first divide the pot equally in whole smallest-denomination counters. Allocate any remainder clockwise among tied eligible winners starting after the button, under the stated exercise convention. TDA 2026 rule 23 treats side pots separately. The course does not determine a live venue ruling; check its applicable procedures."
       ],
       "worked": {
         "setup": "A, B and C commit 100, 200 and 300 counters; no one folds. All betting is finished and C has 100 uncalled.",
@@ -7312,7 +7356,12 @@
         "The main pot and side pot can have different winners."
       ],
       "recall": "Construct the layers, identify eligible players, compare each eligible hand and reconcile every counter.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "From 100, 200 and 300 committed, return the unmatched 100 to C. Main pot 300 is contested by A, B and C; side pot 200 by B and C.",
+        "The best eligible five cards win each pot independently. Equal best hands split that pot; folded players cannot win even if their cards would be strongest.",
+        "The ledger balances: 300 + 200 + 100 = 600. If a split leaves an odd counter, use the stated exercise rule rather than inventing a venue ruling."
+      ]
     },
     {
       "id": "L11",
@@ -7768,7 +7817,12 @@
         "Starting-hand descriptions are not a universal chart."
       ],
       "recall": "Describe 9♥ 8♥, A♣ J♦ and 7♠ 7♦ without claiming a guaranteed winner.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "9h 8h is suited and adjacent in rank (a suited connector); Ac Jd is offsuit and contains two high ranks; 7s 7d is a pocket pair.",
+        "Matching suits and nearby ranks can help make future hands. A pocket pair is already one pair, but none of these descriptions guarantees a win.",
+        "Position, price, stack depth and opposing holdings change the context."
+      ]
     },
     {
       "id": "L12",
@@ -8209,7 +8263,12 @@
         "Position is useful information, not a guaranteed profitable move."
       ],
       "recall": "With the same two players, explain why the heads-up button acts first preflop and second on the flop.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "When A is the button in a hand dealt heads-up, A posts the small blind and acts first before the flop.",
+        "On the flop B acts first and A acts second if both can act. This follows the dealt heads-up button rule, not the order from a larger table that later becomes two-handed.",
+        "Later initial action provides information about earlier actions, but a raise can send action around again."
+      ]
     },
     {
       "id": "L13",
@@ -8660,14 +8719,19 @@
         "A betting pattern does not reveal a private hand."
       ],
       "recall": "Explain the difference between unopened, limped, raised and reraised, then name one opponent assumption you would not treat as fact.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "Unopened: no earlier voluntary entry. Limped: at least one voluntary call of the big blind with no raise.",
+        "Raised: one voluntary raise has occurred. Reraised: a later raise increased the earlier raise. Calling a raise does not erase it.",
+        "An observed raise tells you an action happened, not the exact cards or the frequency with which a player takes that action."
+      ]
     },
     {
       "id": "L14",
       "contentVersion": 1,
       "teach": [
         "At the beginning of a heads-up hand, effective stack is the smaller of the two starting stacks. A deeper player cannot win more from the shorter player than that player can contribute. At the start of a new street, after previous contributions are settled, the smaller remaining stack bounds additional chips both can match, not the total already invested.",
-        "In multiway hands, compare your stack with each opponent separately. The shortest stack limits the pot that player can contest, not the extra chips two deeper players can contest in a side pot. Use the same unit, preferably big blinds when comparing starting stacks across blind levels.",
+        "In multiway hands, compare your stack with each opponent separately. The shortest stack limits the pot that player can contest, not the extra chips two deeper players can contest in a side pot. Use the same unit, preferably big blinds when comparing starting stacks across blind levels. For example, with 2-counter big blinds, 60 counters is 30 big blinds (30 BB): divide the stack by the big blind.",
         "Stack-to-pot ratio (SPR) on the flop is the effective remaining stack divided by the pot at the same moment. It describes how large future contributions can be relative to the pot; a particular ratio does not prove an all-in is correct. Distinguish initial stacks, current round contributions and remaining stacks."
       ],
       "worked": {
@@ -9076,7 +9140,12 @@
         "SPR is not a universal commitment threshold."
       ],
       "recall": "If you have 60 behind and opponents have 25 and 100, name each pairwise effective remaining stack. Then explain what a 20-counter pot would mean in the heads-up 60-vs-100 case.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "With 60 behind against 25 and 100, the pairwise effective remaining stacks are 25 and 60, respectively.",
+        "Heads-up with 60 versus 100 behind and a 20-counter pot, effective SPR is 60/20 = 3.",
+        "These quantities describe how much can be matched; they do not determine a correct action."
+      ]
     },
     {
       "id": "L15",
@@ -9084,7 +9153,7 @@
       "teach": [
         "Build a short preflop record before judging your two cards: position and who remains to act; earlier voluntary action; opponent-specific effective stacks; incremental price to call; assumptions about opponents; game format and tournament situation. Keep chip amounts in the same units. This checklist is a starting point for reasoning, not a complete solver input.",
         "The price of a call is the current wager minus what you have paid on this round, capped by your remaining stack. Money or chips already paid are not a reason to continue. Compare legal actions with the situation and name the uncertainty rather than inventing an opponent range.",
-        "Tournament situations differ from cash play. Payout structure, stack distribution and elimination risk may change the value of chip outcomes; ICM is a later subject. Do not treat a single chart as universally valid. In this course, explain the available information and identify what is missing. Use fictional counters and study away from play."
+        "Tournament situations differ from cash play. Payout structure, stack distribution and elimination risk may change the value of chip outcomes; the Independent Chip Model (ICM), a way to model tournament prize equity from stacks and payouts under assumptions, is a later subject. Do not treat a single chart as universally valid. In this course, explain the available information and identify what is missing. Use fictional counters and study away from play."
       ],
       "worked": {
         "setup": "You hold A♣ J♦ on the button. A player raises to 6 before you. You have paid nothing this round, with 40 counters behind. Both blinds still act. No evidence establishes the raiser’s range; the format and opponent stack are not stated.",
@@ -9662,7 +9731,12 @@
         "A single observed action does not establish opponent frequencies."
       ],
       "recall": "Write a six-item record for an unfamiliar preflop hand, identify two missing facts or assumptions and explain why a solver-free lesson cannot establish the optimal bet.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "Record position, earlier action, effective stack, additional call price, opponent assumptions and format or tournament context.",
+        "For the worked example the call costs 6, but opponent stack, opponent range assumption and format are missing. Record them as unknown rather than guessing.",
+        "A checklist frames a decision; without a sufficiently specified model and evidence it does not establish a universally optimal bet."
+      ]
     },
     {
       "id": "L16",
@@ -9670,7 +9744,7 @@
       "teach": [
         "The flop is the first three shared cards. Combine your two hole cards with those three cards and identify your current five-card hand. Later streets may improve the best available five. Do not confuse a good starting hand with a made hand.",
         "Name the category first, then the ranks that matter. A pair of aces with a queen kicker is different from a pair of aces with a ten kicker. A paired board can give every remaining player at least a pair; your own private cards can improve it.",
-        "With unpaired hole cards, an overcard is a private rank higher than every flop rank. Overcards may improve later but are not already a pair. A possible opposing holding must use physical cards that are not already visible. Possibility is not probability.",
+        "With unpaired hole cards, an overcard is a private rank higher than every flop rank. Overcards may pair later, but the presence of an overcard does not itself make a pair of that rank. A possible opposing holding must use physical cards that are not already visible. Possibility is not probability.",
         "Before choosing an action, state your current category, the visible board features, possible opposing hands, and what remains unknown. A current category alone does not establish the best bet."
       ],
       "worked": {
@@ -10137,7 +10211,12 @@
         "A physically possible holding is not a measured range."
       ],
       "recall": "Name your current five-card category, then name one possible opposing holding without claiming that the opponent has it.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "For the worked example, As Qd on Ac 7h 2s gives a pair of aces with queen, seven and two kickers.",
+        "Ad Kc is physically possible because neither card is visible in your hand or on the board; its king kicker would beat the queen in the displayed comparison.",
+        "A possible holding is not a confirmed holding or an estimate of its probability."
+      ]
     },
     {
       "id": "L17",
@@ -10809,7 +10888,12 @@
         "A completed straight or flush can still lose."
       ],
       "recall": "Explain an open-ended draw, a gutshot, and a backdoor draw. Count distinct next-card targets rather than adding overlapping counts.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "An open-ended draw has four consecutive ranks with two valid end ranks; a gutshot needs one missing interior rank. A backdoor draw needs help on both remaining streets.",
+        "In the worked example, four nines and four fours make a straight, and nine hearts make a flush. The four and nine of hearts overlap: 8 + 9 - 2 = 15 distinct targets.",
+        "A target completion is not necessarily a winning out. Recompute when known cards or opponent assumptions change."
+      ]
     },
     {
       "id": "L18",
@@ -11180,8 +11264,13 @@
         "Paired and two-tone describe different features.",
         "Connectivity is a board feature, not a proof of strategy."
       ],
-      "recall": "Describe the suits, repeated ranks, and straight-window feature of a new flop without assigning a certain opponent range.",
-      "video": null
+      "recall": "Describe Q♣ Q♦ 7♦: suits, repeated ranks and whether all three distinct flop ranks fit in a five-rank straight window. Do not assign a certain opponent range.",
+      "video": null,
+      "recallCheck": [
+        "For a changed example, Qc Qd 7d is paired and two-tone: one pair of queens, two diamonds and one club.",
+        "It does not satisfy the lesson's three-distinct-rank straight-window definition because only two ranks are present.",
+        "These visible features constrain possible hands; they do not establish a particular opponent range or an advantage."
+      ]
     },
     {
       "id": "L19",
@@ -11614,7 +11703,12 @@
         "A missed river draw has no future board card."
       ],
       "recall": "Explain the difference between improved category and improved chance to win; name the last community card.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "Adding a board card cannot weaken your best available five because the previous five remain available. The opponent may improve more than you do.",
+        "In the worked example the river 4h makes your eight-high straight while the known opposing Ah Qh makes an ace-high flush, so your improved hand loses.",
+        "The river is the fifth and final community card."
+      ]
     },
     {
       "id": "L20",
@@ -11990,7 +12084,12 @@
         "Checking does not guarantee that no opponent bets."
       ],
       "recall": "Given an observed bet, state what evidence is missing before calling it value or bluff. Explain one purpose of checking.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "An observed bet alone does not reveal whether the player intends worse hands to call or better hands to fold. You need a stated goal or a model of holdings and responses.",
+        "Checking passes the action without adding chips at that moment. It can keep the pot smaller now, but another player may bet.",
+        "A stated purpose is not proof of profit or optimal play."
+      ]
     },
     {
       "id": "L21",
@@ -12722,7 +12821,12 @@
         "A tie is not a full win, and a target hit is not showdown equity."
       ],
       "recall": "Name a target, remove known cards, form the union and explain how an opposing holding could change the winning outcomes.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "With 8h 7h on 6h 5c Kh, 15 distinct straight-or-flush targets remain before additional known cards are considered.",
+        "Now suppose the turn is 2d and the other holding is Ah Qh. Remove those known cards; only 13 of the original 15 target cards remain. A heart completion gives the opponent a higher flush.",
+        "Six non-heart fours or nines win as straights, and six non-heart sevens or eights win as pairs against that specified holding. The 12 winning rivers are not the same set as the 13 remaining target cards."
+      ]
     },
     {
       "id": "L22",
@@ -12730,7 +12834,7 @@
       "teach": [
         "If n unseen cards contain k fixed targets, the next-card hit chance is k/n. With only your two cards and the flop known, n is 47; on the turn it is 46. Exclude any additional actually known dead cards.",
         "Two cards sampled without replacement: the chance of at least one fixed target is 1 - ((n-k)/n) × ((n-k-1)/(n-1)). This counts both one-hit and two-hit runouts once. Equivalently, subtract the count of two-card misses from all two-card choices.",
-        "Nine fixed targets on the flop give 378/1081, about 34.97% by the river. On the turn, nine of 46 is about 19.57%. The rule of 2 and 4 gives rough 18% and 36% estimates; the approximation error grows for large target sets.",
+        "Nine fixed targets on the flop give 378/1081, about 34.97% by the river. On the turn, nine of 46 is about 19.57%. For a rough percentage estimate, multiply the target count by 2 for one card to come or by 4 for two cards to come. With nine targets that gives 18% or 36%, respectively; the two-card shortcut can substantially overestimate large target sets.",
         "These calculations assume a fixed set and uniform sampling; they are not the chance of winning. If targets change after the turn, redraws matter, a new call may be needed, or opponents are known, recompute the relevant model."
       ],
       "worked": {
@@ -13213,14 +13317,19 @@
         "Two-card probability is not the price of seeing only one card."
       ],
       "recall": "Compute the next-card and two-card probabilities for nine targets. State what changes if an opponent’s cards are known.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "With two private cards and a flop known, there are 47 unseen cards. Nine fixed targets give 9/47 (about 19.15%) on the next card.",
+        "For two cards, subtract the chance both miss: 1 - (38/47)(37/46) = 378/1081, about 34.97%. On the turn, nine of 46 is about 19.57%.",
+        "If the opponent's two cards are also known, the unseen count decreases by two; remove any targets among those cards as well. Do not assume nine targets still remain."
+      ]
     },
     {
       "id": "L23",
       "contentVersion": 1,
       "teach": [
         "The additional call cost C is what you must put in now, not everything you contributed earlier. Let P be the pot currently available to you, including the matched opponent wager but before your call. Exclude uncalled excess, pots you cannot win, and any fees from this simplified model.",
-        "If calling ends all betting, the final eligible pot is P + C. Break-even equity is C/(P+C). If equity is greater than this fraction, calling has positive expected chip value relative to folding in this model. At equality the two have equal expected chip value.",
+        "If calling ends all betting, the final eligible pot is P + C. Equity is your expected share of that pot, including any fractional share from tied outcomes (see L24). Break-even equity, the share needed for zero expected chip change relative to folding, is C/(P+C). If equity is greater than this fraction, calling has positive expected chip value relative to folding in this model. At equality the two have equal expected chip value.",
         "A pot of 100 followed by a 50 bet gives P=150 and C=50, so the threshold is 50/200=25%. The ratio 150:50 is 3:1; it is the same price expressed differently. Calling 50 into a pot already containing 100 instead requires 50/150, not 25%.",
         "A draw completing is not necessarily a win. More betting, unequal eligibility, rake, implied or reverse implied odds and tournament payout effects can invalidate the simple comparison. Learn the arithmetic before attempting an actual strategy recommendation."
       ],
@@ -13780,7 +13889,12 @@
         "A positive chip expectation is not a guarantee of winning or positive tournament payout EV."
       ],
       "recall": "For a current eligible pot of 150 and cost 50, compute the break-even fraction, then say which assumptions are needed.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "The 150-counter eligible pot already includes the opponent's wager. Calling adds another 50, so final pot is 200.",
+        "The break-even equity is 50/200 = 1/4, or 25%. The current pot-to-call ratio is 3:1, not the fraction of the final pot that must be earned.",
+        "Assume no fees, no further betting, one eligible pot and a supplied expected pot share. This is a chip calculation, not a tournament-payout calculation."
+      ]
     },
     {
       "id": "L24",
@@ -13788,7 +13902,7 @@
       "teach": [
         "Equity is expected share of the eligible pot, not simply the probability of winning outright. Heads-up with equal shares on a tie, equity = win probability + half of tie probability. In multiway pots, the split fractions and eligibility can differ.",
         "For an equally likely set of outcomes with W wins, T ties and L losses, heads-up equity is (W+T/2)/(W+T+L). Unknown ranges and nonuniform weights require a different calculation. Equity is conditional on the model, not a property of the private cards alone.",
-        "For the single-pot, no-fee, no-future-action call model, folding is the comparison baseline with zero further change. Calling costs C now and has expected gross return E × (P+C). Thus EV(call relative to fold) = E × (P+C) - C.",
+        "For the single-pot, no-fee, no-future-action call model, folding is the comparison baseline with zero further change. Let P be the eligible pot including the matched opposing wager before your call, C the additional call cost and E your modeled equity as a fraction. Calling has expected gross return E × (P+C). Thus expected value (EV) of calling relative to folding = E × (P+C) - C.",
         "A positive expected chip change can still produce a losing individual hand; a negative expected chip change can win once. This is chip EV, not dollar profit or tournament payout EV. If further betting is possible, one must model subsequent decisions rather than use this formula as a universal action rule."
       ],
       "worked": {
@@ -14227,8 +14341,13 @@
         "The gross expected share is not net EV.",
         "Do not equate a chip-EV result with tournament prize equity or realized profit."
       ],
-      "recall": "Compute equity from 30 wins, 20 ties and 50 losses, then calculate the simplified call EV for a specified pot and price.",
-      "video": null
+      "recall": "Compute equity from 30 wins, 20 ties and 50 losses among equally likely heads-up outcomes. Using that equity, calculate the simplified call EV with an eligible current pot of 150 and an additional call of 50.",
+      "video": null,
+      "recallCheck": [
+        "Equally likely outcomes: 30 wins plus half of 20 ties gives 40 expected full-pot shares per 100 outcomes, or equity 2/5.",
+        "For an additional call of 50 into an eligible current pot of 150, using 2/5 equity gives (2/5) × 200 - 50 = +30 modeled counters relative to folding.",
+        "That expected chip change is an average under the assumptions, not the outcome of any one hand or a monetary prize."
+      ]
     },
     {
       "id": "L25",
@@ -14601,7 +14720,12 @@
         "After removing blockers, normalize the remaining masses, not the original totals."
       ],
       "recall": "List the remaining AA combinations with one ace blocked and explain the difference between an assumed weighted range and a confirmed hand.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "If As is unavailable, the three remaining aces are Ac, Ad and Ah. The pairs are Ac-Ad, Ac-Ah and Ad-Ah: three unordered combinations.",
+        "A range is a set of possible private holdings with optional assumed weights. Remove blocked physical combinations before normalizing weights.",
+        "Neither counting nor weighting confirms the opponent's actual holding."
+      ]
     },
     {
       "id": "L26",
@@ -14824,7 +14948,12 @@
         "Re-entry is not a requirement or a reason to spend more."
       ],
       "recall": "Explain how two identical chip counts can represent different stack depths and why they do not establish the same monetary value.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "At 1/2 blinds an 80-counter stack is 40 big blinds. At 2/4 it is 20 big blinds, although the number of counters is unchanged.",
+        "Cash chips normally represent a game denomination. Tournament counters are not redeemable at a constant rate; outcomes depend on rules, finishing position and payouts.",
+        "Learning these differences does not require entering either format."
+      ]
     },
     {
       "id": "L27",
@@ -15047,7 +15176,12 @@
         "A learning example is not a floor ruling."
       ],
       "recall": "Describe what to do when action or a chip amount is unclear, including whom to ask before acting.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "Wait until the action reaches you and keep your live cards identifiable and protected.",
+        "Ask the dealer to confirm an unclear action and amount before declaring or moving chips. If a ruling remains disputed, request the floor through the dealer.",
+        "Do not alter another player's chips, coach a live hand or treat a course example as overriding the venue's rules."
+      ]
     },
     {
       "id": "L28",
@@ -15270,7 +15404,12 @@
         "A loss is not a reason to extend the session or increase stakes."
       ],
       "recall": "Explain how you would separate the quality of a decision from its outcome, and state one reason to stop.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "Record facts and assumptions available before the decision, then the action and later outcome separately.",
+        "A single winning or losing hand does not establish decision quality or a reliable win rate.",
+        "Reaching a preset limit, feeling pressure to recover losses or losing focus is a reason to stop or take a break. Free study is sufficient."
+      ]
     },
     {
       "id": "L29",
@@ -15636,7 +15775,12 @@
         "Do not infer equity from the winning showdown in Hand A or transfer it into Hand C."
       ],
       "recall": "Without looking at the answers, reconstruct Hand A’s contributions, Hand B’s two layers and Hand C’s call threshold. Explain which information is still hypothetical.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "Hand A: each contributes 10 before the flop and 20 on the river if A calls; 60 is awarded, with 70 behind each. A winning the pot ends 130 to 70.",
+        "Hand B: three matched contributions of 60 form a 180-counter main pot. B and C each add 40 for an 80-counter side pot.",
+        "Hand C: current pot 80 + 40 = 120, final pot 160, threshold 40/160 = 1/4. The 3/8 equity is a supplied assumption, not evidence from Hand A."
+      ]
     },
     {
       "id": "L30",
@@ -16050,7 +16194,12 @@
         "A favorable EV in a restricted model does not prove a real betting strategy."
       ],
       "recall": "Choose one skill to revisit, one changed practice problem and one date to review privately. Explain why a completion mark is not a qualification.",
-      "video": null
+      "video": null,
+      "recallCheck": [
+        "A useful personal plan names a missed or guessed skill, a specific earlier lesson, a different practice problem and a date for another attempt.",
+        "For example, if the draw-target explanation was unclear, revisit L17, then count targets on a different fictional flop without opening the feedback first.",
+        "A completion mark records your own study activity, not an independently assessed skill level. No wager, score submission or credential is required."
+      ]
     }
   ]
 }

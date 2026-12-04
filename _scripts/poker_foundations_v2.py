@@ -9,6 +9,7 @@ import poker_foundations_basics as basics
 import poker_foundations_module1_audit as module1_audit
 import poker_foundations_page_batch as page_batch
 import poker_foundations_lesson_access as lesson_access
+import poker_foundations_recall as recall_support
 import poker_foundations_table as table
 import poker_foundations_preflop as preflop
 import poker_foundations_postflop as postflop
@@ -102,7 +103,8 @@ def validate(catalog, bank, public):
     scenarios = set()
     module1_scenarios = set()
     for content in bank['lessons']:
-        exact(content, 'id contentVersion teach worked questions misconceptions recall video')
+        exact(content, 'id contentVersion teach worked questions misconceptions recall video recallCheck')
+        recall_support.validate(content['recallCheck'])
         ident = content['id']
         require(ident in authored and ident not in found, 'unknown or duplicate pilot content')
         lesson = by_id[ident]
@@ -246,7 +248,7 @@ def render(catalog, content, card_renderer, progress_renderer=None):
         parts.append('<p>Compare stack depth and elimination in the ' + link(HOME + '#pf-tournament-simulator', 'fictional tournament simulator (P12)') + '.</p>')
     if lesson['id'] == 'L05':
         parts.append('<p>For a second complete hand, use the ' + link(HOME + '#first-hand-practice', 'original guided hand') + ' or the ' + link('/poker/beginner-checkpoint/#course-hand', 'beginner checkpoint') + '. Explain the result before revealing feedback.</p>')
-    parts += [heading('misconceptions', '4. Common misconceptions'), '<ul>' + ''.join('<li>' + escape(x) + '</li>' for x in content['misconceptions']) + '</ul>', heading('recall', '5. Self-check and next step'), paragraphs([content['recall']])]
+    parts += [heading('misconceptions', '4. Common misconceptions'), '<ul>' + ''.join('<li>' + escape(x) + '</li>' for x in content['misconceptions']) + '</ul>', heading('recall', '5. Self-check and next step'), paragraphs([content['recall']]), recall_support.render(content['recallCheck'])]
     if content['video']:
         parts.append('<p>Optional video: ' + link(content['video']['companionPath'], 'Video companion') + ' · ' + link(content['video']['transcriptPath'], 'Transcript') + '</p>')
     parts.append('<details class="poker-details"><summary>Optional references</summary><ul>' + ''.join('<li>' + link(p, p.rstrip('/').rsplit('/', 1)[-1].replace('-', ' ').capitalize()) + '</li>' for p in lesson['referencePaths']) + '</ul></details>')

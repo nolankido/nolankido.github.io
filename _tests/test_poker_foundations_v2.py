@@ -246,6 +246,9 @@ class FoundationsV2Tests(unittest.TestCase):
             ('duplicate physical card', lambda c, b, p: b['lessons'][0]['questions'][1]['scenario'].update(board=['As','7h','Js'])),
             ('bad card', lambda c, b, p: b['lessons'][0]['questions'][1]['scenario'].update(board=['Xs','7h','Js'])),
             ('missing feedback', lambda c, b, p: b['lessons'][0]['questions'][0]['options'][0].update(feedback='')),
+            ('missing recall feedback', lambda c, b, p: b['lessons'][0].pop('recallCheck')),
+            ('blank recall feedback', lambda c, b, p: b['lessons'][0].update(recallCheck=['First point',' '])),
+            ('duplicate recall feedback', lambda c, b, p: b['lessons'][0].update(recallCheck=['First point','FIRST  POINT'])),
             ('duplicate scenario', lambda c, b, p: b['lessons'][0]['questions'][4].update(scenario=deepcopy(b['lessons'][0]['questions'][0]['scenario']))),
 
             ('missing pilot content', lambda c, b, p: b.update(lessons=[])),
@@ -290,6 +293,21 @@ class FoundationsV2Tests(unittest.TestCase):
                 self.assertEqual(html.count('Check your explanation'),len(expected))
                 count += len(summaries)
         self.assertEqual(count,300)
+
+    def test_each_lesson_has_closed_recall_feedback_without_question_count_drift(self):
+        total = 0
+        for lesson, content in zip(self.catalog['lessons'], self.bank['lessons']):
+            with self.subTest(lesson=lesson['id']):
+                html = pf.render(self.catalog, content, cards)
+                self.assertEqual(html.count('class="poker-details pf-recall-check"'),1)
+                self.assertEqual(html.count('Compare your recall'),1)
+                self.assertEqual(Markup(html).open_details,0)
+                self.assertEqual(html.count('Check your explanation'),len(lesson['practiceIds']))
+                self.assertTrue(all(escape(point) in html for point in content['recallCheck']))
+                total += len(lesson['practiceIds'])
+        self.assertEqual(total,300)
+        self.assertEqual(self.catalog['lessons'][9]['contentVersion'],2)
+        self.assertEqual(self.bank['lessons'][9]['contentVersion'],2)
 
     def test_user_text_is_escaped(self):
         c, b = deepcopy(self.catalog), deepcopy(self.bank)

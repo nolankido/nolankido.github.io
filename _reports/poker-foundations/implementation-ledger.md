@@ -337,3 +337,7 @@ See [turn-18d-progress-continuity.md](turn-18d-progress-continuity.md). Fixed st
 ## Turn 18E: Mobile lesson access and accessibility
 
 See [turn-18e-lesson-access.md](turn-18e-lesson-access.md). Added native section jumps, focusable section targets and numbered question headings with distinguishable feedback accessible names. Scoped mobile reflow and focus styles to expanded lessons. Actual local tests: 5/5 isolated Python; 12/12 representative Chromium fixture cases, including JavaScript disabled and 200% root text with increased spacing. At 320px stressed optional question fixture, overflow reduced 61px to 0 and figure width increased 131px to 259px. Full-bank renderer test added but unexecuted; complete generated-site/browser and teaching/release validation remain blocked by checkout. No question data or public output changes.
+
+## T18F instructional clarity and recall feedback
+
+See [turn-18f-instructional-quality.md](turn-18f-instructional-quality.md). Added 30 optional native recall answer guides (89 comparison points), clarified terminology and calculation prerequisites, corrected L10 odd-counter scope and bumped only L10 contentVersion. All 300 question records preserved. Standalone recall helper tests passed 4/4 locally; full-bank render tests authored but unexecuted. Direct checkout DNS blocked; independent teaching review, whole-site validation and deployment pending. All 300 questions remain draft.
