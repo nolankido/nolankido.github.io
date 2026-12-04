@@ -8,9 +8,11 @@ import poker_foundations_rules as r
 
 KINDS = {'math-target-union', 'math-river-count', 'math-target-result', 'math-hit',
          'math-approximation', 'math-pot-odds', 'math-call-threshold', 'math-equity',
-         'math-call-ev', 'math-combo-count', 'math-range-weight', 'math-range-evidence'}
+         'math-call-ev', 'math-combo-count', 'math-range-weight', 'math-range-evidence',
+         'math-approx-comparison', 'math-pot-odds-from-bet', 'math-eligible-pot-odds'}
 DECK = tuple(x+y for x in r.RANKS for y in 'cdhs')
 RELATION = {'below':'Below break-even equity', 'equal':'Exactly break-even', 'above':'Above break-even equity'}
+APPROX_RELATION = {"under":"Shortcut underestimates the exact chance","equal":"Shortcut equals the exact chance","over":"Shortcut overestimates the exact chance"}
 OUTCOMES = {'win':'Wins outright', 'tie':'Splits the pot', 'lose':'Loses'}
 EVIDENCE = {'possible':'A possible holding, not a known holding', 'certain':'A confirmed holding', 'impossible':'An impossible holding'}
 
@@ -92,6 +94,12 @@ def evaluate(s):
         exact(s,'hero opponent board river');hands,shared=r.deal([s['hero'],s['opponent']],s['board']);r.require(len(shared)==4,'need turn')
         r.card_list([s['river']],{1});r.require(s['river'] not in hands[0]+hands[1]+shared,'known river')
         result=r.showdown(s['hero'],s['opponent'],list(shared)+[s['river']]);return {'a':'win','split':'tie','b':'lose'}[result],OUTCOMES
+    if k=='math-approx-comparison':
+        exact(s,'unseen outs draws')
+        actual=r.fixed_outs(s['unseen'],s['outs'],s['draws'])
+        r.require((s['unseen'],s['draws']) in {(47,2),(47,1),(46,1)} and s['outs']<=20,'unsupported approximation')
+        approx=Fraction(s['outs']*s['draws']*2,100)
+        return ('over' if approx>actual else 'under' if approx<actual else 'equal'),APPROX_RELATION
     if k in {'math-hit','math-approximation'}:
         exact(s,'unseen outs draws choices')
         actual=r.fixed_outs(s['unseen'],s['outs'],s['draws'])
@@ -101,6 +109,17 @@ def evaluate(s):
             r.require((s['unseen'],s['draws']) in {(47,2),(47,1),(46,1)} and s['outs']<=20,'unsupported approximation')
             actual=Fraction(s['outs']*s['draws']*2,100)
         return numeric(s,actual,'probability')
+    if k=='math-pot-odds-from-bet':
+        exact(s,'potBefore bet stack choices')
+        before,bet,stack=(r.chips(s[x],1) for x in ('potBefore','bet','stack'))
+        matched=min(bet,stack)
+        return numeric(s,r.pot_odds(r.chips(before+matched,1),matched),'probability')
+    if k=='math-eligible-pot-odds':
+        exact(s,'eligible excluded call choices')
+        eligible,excluded,call=(r.chips(s[x],1) for x in ('eligible','excluded','call'))
+        r.chips(eligible+excluded+call,1)
+        r.require(call<=eligible,'matched call cannot exceed eligible pot')
+        return numeric(s,r.pot_odds(eligible,call),'probability')
     if k in {'math-pot-odds','math-call-threshold','math-call-ev'}:
         exact(s,'pot call choices' if k=='math-pot-odds' else 'pot call equity' if k=='math-call-threshold' else 'pot call equity choices')
         pot=r.chips(s['pot'],1);call=r.chips(s['call'],1);r.require(call<=pot,'matched call cannot exceed included pot')
@@ -152,8 +171,13 @@ def scenario_view(s, card_renderer, card_group):
         for key,label in [('known','Visible cards'),('groupA','First target set'),('groupB','Second target set')]:
             # The shared renderer supports groups of at most five cards.
             parts.append('<div role="group" aria-label="'+label+'">'+line(label,' '.join(s[key]))+''.join(card_renderer(s[key][i:i+5]) for i in range(0,len(s[key]),5))+'</div>')
-    elif k in {'math-hit','math-approximation'}:
+    elif k in {'math-hit','math-approximation','math-approx-comparison'}:
         for label,key in [('Unseen cards','unseen'),('Fixed target cards','outs'),('Cards to come','draws')]:parts.append(line(label,s[key]))
+    elif k=='math-pot-odds-from-bet':
+        parts.extend([line('Pot before opponent bet',s['potBefore']),line('Opponent bet',s['bet']),line('Your remaining stack',s['stack'])])
+        parts.append('<p>Heads-up, no other outstanding action or additional payments; any uncalled excess is returned.</p>')
+    elif k=='math-eligible-pot-odds':
+        parts.extend([line('Eligible pot now (includes matched opponent wager)',s['eligible']),line('Separate ineligible pot',s['excluded']),line('Additional matched call',s['call'])])
     elif k in {'math-pot-odds','math-call-threshold','math-call-ev'}:
         parts.extend([line('Pot now (includes opponent wager)',s['pot']),line('Additional call cost',s['call'])])
         if 'equity' in s:parts.append(line('Assumed equity',percent(prob(s['equity']))))

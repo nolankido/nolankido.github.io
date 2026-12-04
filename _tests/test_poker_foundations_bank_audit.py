@@ -16,10 +16,10 @@ class BankAuditTests(unittest.TestCase):
         report=audit.coverage(catalog,bank)
         self.assertEqual(report,json.loads((ROOT/audit.REPORT).read_text(encoding='utf-8')))
         self.assertEqual(report['summary']['allocated'],300)
-        self.assertEqual(report['summary']['authored'],285)
-        self.assertEqual(report['summary']['draft'],285)
+        self.assertEqual(report['summary']['authored'],300)
+        self.assertEqual(report['summary']['draft'],300)
         self.assertEqual(report['summary']['nonDraftRecords'],0)
-        self.assertEqual([m['authored'] for m in report['modules']],[70,60,45,45,35,30])
+        self.assertEqual([m['authored'] for m in report['modules']],[70,60,45,45,50,30])
         tags=json.loads((ROOT/'_reports/poker-foundations/t17a-review-focus.json').read_text(encoding='utf-8'))
         ids={q['id'] for l in bank['lessons'][:5] for q in l['questions']}
         self.assertEqual(len(tags),32);self.assertEqual(len(set(tags.values())),32)
@@ -39,6 +39,13 @@ class BankAuditTests(unittest.TestCase):
         self.assertEqual(len(dtags),13);self.assertEqual(len(set(dtags.values())),13)
         self.assertLessEqual(set(dtags),dids)
         self.assertFalse(set(dtags)&(set(tags)|set(btags)|set(ctags)))
+        etags=json.loads((ROOT/'_reports/poker-foundations/t17e-review-focus.json').read_text(encoding='utf-8'))
+        eids={q['id'] for l in bank['lessons'][20:25] for q in l['questions']}
+        self.assertEqual(len(etags),15);self.assertEqual(len(set(etags.values())),15)
+        self.assertLessEqual(set(etags),eids)
+        self.assertFalse(set(etags)&(set(tags)|set(btags)|set(ctags)|set(dtags)))
+        self.assertEqual(report['summary']['remaining'],0)
+        self.assertTrue(all(l['remaining']==0 for mod in report['modules'] for l in mod['lessons']))
 
     def test_module1_permutation_guard_and_intro_practice(self):
         catalog, bank = pf.load(ROOT)

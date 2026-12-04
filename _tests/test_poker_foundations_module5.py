@@ -50,6 +50,14 @@ def independent(s):
     if k=='math-hit':
         n,o,d=s['unseen'],s['outs'],s['draws'];hits=sum(any(c<o for c in sample) for sample in combinations(range(n),d));total=sum(1 for _ in combinations(range(n),d));return str(F(hits,total))
     if k=='math-approximation':return str(F(s['outs']*s['draws'],50))
+    if k=='math-approx-comparison':
+        exact=F(independent(dict(s,kind='math-hit')))
+        approx=F(s['outs']*s['draws'],50)
+        return 'over' if approx>exact else 'under' if approx<exact else 'equal'
+    if k=='math-pot-odds-from-bet':
+        call=min(s['bet'],s['stack'])
+        return str(F(call,s['potBefore']+2*call))
+    if k=='math-eligible-pot-odds':return str(F(s['call'],s['eligible']+s['call']))
     if k=='math-pot-odds':return str(F(s['call'],s['pot']+s['call']))
     if k=='math-call-threshold':
         net=F(s['equity'])*(s['pot']+s['call'])-s['call'];return 'above' if net>0 else 'below' if net<0 else 'equal'
@@ -82,8 +90,8 @@ class Module5Tests(unittest.TestCase):
 
     def test_inventory_and_independent_answer_labels(self):
         self.assertEqual([l['id'] for l in self.lessons],[f'L{i:02}' for i in range(21,26)])
-        self.assertEqual([len(l['questions']) for l in self.lessons],[7]*5)
-        self.assertEqual(len({q['id'] for q in self.qs}),35)
+        self.assertEqual([len(l['questions']) for l in self.lessons],[12,10,12,9,7])
+        self.assertEqual(len({q['id'] for q in self.qs}),50)
         for q in self.qs:
             with self.subTest(q=q['id']):
                 a,ids=m.contract(q['scenario']);self.assertEqual(a,q['expected']);self.assertEqual(a,independent(q['scenario']))
@@ -133,6 +141,31 @@ class Module5Tests(unittest.TestCase):
             self.assertEqual(m.r.call_ev(threshold,pot,call),0)
             self.assertEqual((expected>0)-(expected<0),(equity>threshold)-(equity<threshold))
         self.assertEqual(m.r.pot_odds(150,50),F(1,4));self.assertEqual(m.r.call_ev(F(3,10),150,50),10)
+
+    def test_extended_math_contracts(self):
+        for n,d in ((47,1),(47,2),(46,1)):
+            for outs in range(21):
+                s={'kind':'math-approx-comparison','unseen':n,'outs':outs,'draws':d}
+                self.assertEqual(m.contract(s)[0],independent(s))
+        for before,bet,stack in product((1,20,100),(1,10,80),(1,10,30,100)):
+            cost=min(bet,stack)
+            actual=str(F(cost,before+2*cost))
+            choices=[actual]+[x for x in ('0','1/2','1') if x!=actual][:2]
+            s={'kind':'math-pot-odds-from-bet','potBefore':before,'bet':bet,'stack':stack,'choices':choices}
+            self.assertEqual(m.contract(s)[0],independent(s))
+        for excluded in (1,70,1000):
+            s={'kind':'math-eligible-pot-odds','eligible':90,'excluded':excluded,'call':30,'choices':['3/19','1/3','1/4']}
+            self.assertEqual(m.contract(s)[0],'1/4')
+        self.assertEqual(m.river_counts(['Ks','2d'],['Qh','3c'],['Ac','Ad','Ah','As']),{'win':41,'tie':3,'lose':0})
+        self.assertEqual(m.river_counts(['2c','2d'],['As','Ah'],['Ac','Ad','7h','Ks']),{'win':0,'tie':0,'lose':44})
+        valid={'kind':'math-pot-odds-from-bet','potBefore':100,'bet':80,'stack':30,'choices':['3/16','1/7','3/13']}
+        eligible={'kind':'math-eligible-pot-odds','eligible':90,'excluded':70,'call':30,'choices':['3/19','1/3','1/4']}
+        approx={'kind':'math-approx-comparison','unseen':47,'outs':20,'draws':2}
+        bad=[dict(valid,potBefore=0),dict(valid,stack=0),dict(valid,bet=True),dict(valid,choices=['1/7','1/3','3/13']),
+             dict(eligible,call=100),dict(eligible,excluded=0),dict(eligible,eligible=m.r.MAX_CHIPS),
+             dict(approx,outs=21),dict(approx,unseen=44),dict(approx,draws=3)]
+        for s in bad:
+            with self.subTest(s=s),self.assertRaises(ValueError):m.contract(s)
 
     def test_invalid_and_ambiguous_inputs_fail_closed(self):
         valid=[q['scenario'] for q in self.qs];find=lambda k:next(s.copy() for s in valid if s['kind']==k)

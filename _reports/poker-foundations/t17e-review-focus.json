@@ -1,0 +1,17 @@
+{
+  "q.l21.008": "disjoint-target-sets",
+  "q.l21.009": "board-quads-tie-rivers",
+  "q.l21.010": "dirty-trip-target",
+  "q.l21.011": "zero-clean-winning-rivers",
+  "q.l21.012": "straight-flush-over-nut-flush",
+  "q.l22.008": "known-dead-card-denominator",
+  "q.l22.009": "two-card-gutshot-exact",
+  "q.l22.010": "large-target-shortcut-overestimate",
+  "q.l23.008": "pre-bet-pot-vs-included-wager",
+  "q.l23.009": "small-call-large-pot",
+  "q.l23.010": "exclude-ineligible-pot",
+  "q.l23.011": "rounded-equity-near-threshold",
+  "q.l23.012": "short-stack-exclude-uncalled-excess",
+  "q.l24.008": "partial-ties-exact-pot-share",
+  "q.l24.009": "fractional-negative-chip-ev"
+}

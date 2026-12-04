@@ -305,3 +305,7 @@ See [turn-17c-question-bank.md](turn-17c-question-bank.md), [question-bank-cover
 ## T17D question-bank expansion: Module 4 (2026-12-03)
 
 See [turn-17d-question-bank.md](turn-17d-question-bank.md), [question-bank-coverage.json](question-bank-coverage.json) and [t17d-review-focus.json](t17d-review-focus.json). Added 13 optional draft items; M04 45/45, bank 285/300, all 272 prior questions preserved. Four typed draw, texture, transition and reasoning contracts; independent 45-answer reference check and regression updates. Full checkout/build/browser/teaching/release checks pending. T17E next.
+
+## T17E question-bank expansion: Module 5 (2026-12-03)
+
+See [turn-17e-question-bank.md](turn-17e-question-bank.md), [question-bank-coverage.json](question-bank-coverage.json) and [t17e-review-focus.json](t17e-review-focus.json). Added 15 optional draft items; M05 50/50, bank 300/300, every lesson quota filled and all 285 earlier questions preserved. Three exact-math contracts, independent 50-answer reference checks and regression updates. All questions remain drafts; full checkout/build/browser/teaching/release checks pending. T17F next.

@@ -3,14 +3,14 @@
   "course": "poker-foundations",
   "summary": {
     "allocated": 300,
-    "authored": 285,
-    "remaining": 15,
+    "authored": 300,
+    "remaining": 0,
     "difficulty": {
-      "intro": 91,
-      "standard": 141,
-      "challenge": 53
+      "intro": 92,
+      "standard": 146,
+      "challenge": 62
     },
-    "draft": 285,
+    "draft": 300,
     "retiredRecords": 0,
     "nonDraftRecords": 0
   },
@@ -351,22 +351,22 @@
       "id": "M05",
       "title": "Poker Mathematics and Reasoning",
       "allocated": 50,
-      "authored": 35,
+      "authored": 50,
       "difficulty": {
-        "intro": 15,
-        "standard": 10,
-        "challenge": 10
+        "intro": 16,
+        "standard": 15,
+        "challenge": 19
       },
       "lessons": [
         {
           "id": "L21",
           "allocated": 12,
-          "authored": 7,
-          "remaining": 5,
+          "authored": 12,
+          "remaining": 0,
           "difficulty": {
             "intro": 3,
-            "standard": 2,
-            "challenge": 2
+            "standard": 4,
+            "challenge": 5
           },
           "skills": [
             "math.outs"
@@ -375,12 +375,12 @@
         {
           "id": "L22",
           "allocated": 10,
-          "authored": 7,
-          "remaining": 3,
+          "authored": 10,
+          "remaining": 0,
           "difficulty": {
             "intro": 3,
-            "standard": 2,
-            "challenge": 2
+            "standard": 4,
+            "challenge": 3
           },
           "skills": [
             "math.probability"
@@ -389,12 +389,12 @@
         {
           "id": "L23",
           "allocated": 12,
-          "authored": 7,
-          "remaining": 5,
+          "authored": 12,
+          "remaining": 0,
           "difficulty": {
-            "intro": 3,
-            "standard": 2,
-            "challenge": 2
+            "intro": 4,
+            "standard": 3,
+            "challenge": 5
           },
           "skills": [
             "math.pot-odds"
@@ -403,12 +403,12 @@
         {
           "id": "L24",
           "allocated": 9,
-          "authored": 7,
-          "remaining": 2,
+          "authored": 9,
+          "remaining": 0,
           "difficulty": {
             "intro": 3,
             "standard": 2,
-            "challenge": 2
+            "challenge": 4
           },
           "skills": [
             "math.equity-ev"
