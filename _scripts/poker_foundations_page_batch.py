@@ -1,5 +1,6 @@
 """Render one validated lesson-page batch and guard the native question contract."""
 from collections import Counter
+from html import escape
 from html.parser import HTMLParser
 
 
@@ -99,6 +100,30 @@ def validate_fragment(fragment, original_ids, selected, core_questions):
             'each expanded question requires one closed native answer disclosure')
 
 
+def route_index(catalog, selected):
+    """A visible native entry point for the two learning paths on a shared page."""
+    require(bool(selected), 'page index needs an expanded lesson')
+    modules = {m['id']: m['title'] for m in catalog['modules']}
+    require(len({l['anchor'] for l in selected}) == len(selected), 'duplicate page index lesson')
+    require(all(l['status'] == 'pilot' and l['moduleId'] in modules for l in selected),
+            'invalid page index lesson')
+    require(len({l['canonicalPath'] for l in selected}) == 1, 'page index spans multiple routes')
+    rows = []
+    for lesson in selected:
+        target = escape(lesson['anchor'], quote=True)
+        label = escape(lesson['id'] + ': ' + lesson['title'])
+        module = escape(modules[lesson['moduleId']])
+        rows.append(f'<li><a href="#{target}">{label}</a> <span class="small-copy">({module})</span></li>')
+    return ('<nav class="viewer-example pf-page-paths" id="pf-page-paths" aria-labelledby="pf-page-paths-title">'
+            '<h2 id="pf-page-paths-title" tabindex="-1">Choose your learning path on this page</h2>'
+            '<p><strong>Original six-stage course:</strong> <a href="#course-first-pass-title">Jump to the original short lesson</a>. '
+            'This is the shorter route through the basics.</p>'
+            '<p><strong>Expanded draft course:</strong> Choose a lesson below, or '
+            '<a href="/poker/free-poker-learning-path/#pf-dashboard">open the full learning dashboard</a> '
+            'to follow the expanded lessons in order. Teaching review remains pending.</p>'
+            '<ul>' + ''.join(rows) + '</ul></nav>')
+
+
 def decorate_page(page, body, root, card_renderer, *, legacy_routes, marker, core_questions,
                   load, render, progress_renderer=None, progress_factory=None):
     """One validated snapshot per page, with optional progress factory built once."""
@@ -116,6 +141,7 @@ def decorate_page(page, body, root, card_renderer, *, legacy_routes, marker, cor
     if progress_factory is not None:
         progress_renderer = progress_factory(catalog)
     by_id = {c['id']:c for c in bank['lessons']}
-    fragment = '\n'.join(render(catalog, by_id[l['id']], card_renderer, progress_renderer) for l in selected)
+    fragment = route_index(catalog, selected) + '\n' + '\n'.join(
+        render(catalog, by_id[l['id']], card_renderer, progress_renderer) for l in selected)
     validate_fragment(fragment, original_ids, selected, core_questions)
     return body.replace(marker, fragment+'\n'+marker, 1)
