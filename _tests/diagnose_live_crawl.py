@@ -26,6 +26,7 @@ PRIORITY = (
     '/technology/ai-research/', '/downloads/ai-financial-analysis-benchmark-protocol.md',
     '/technology/ai-research/afri/', '/downloads/afri-study-register.json',
     '/downloads/afri-citation-reproduction-guide.md',
+    '/downloads/ai-research-evidence-matrix.json',
     '/technology/ai-research/afri-001-costco/', '/downloads/afri-001-costco-reference.json',
     '/downloads/afri-001-intended-prompts.md', '/downloads/afri-001-verify.py',
     '/technology/checking-ai-website-changes/',

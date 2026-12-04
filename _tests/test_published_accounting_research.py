@@ -352,5 +352,91 @@ class PublishedAccountingResearchTests(unittest.TestCase):
             self.assertEqual(Links(body).hrefs.count('/technology/ai-research/#ai-research-standards'), 1)
 
 
+    def test_research_evidence_matrix_matches_download_and_targets(self):
+        from html.parser import HTMLParser
+
+        class Matrix(HTMLParser):
+            def __init__(self, markup):
+                super().__init__(convert_charrefs=True)
+                self.in_matrix = False
+                self.row = None
+                self.cell = None
+                self.rows = {}
+                self.feed(markup)
+
+            def handle_starttag(self, tag, attrs):
+                values = dict(attrs)
+                if tag == 'table' and values.get('id') == 'ai-research-evidence-matrix':
+                    self.in_matrix = True
+                if not self.in_matrix:
+                    return
+                if tag == 'tr' and 'data-evidence-key' in values:
+                    self.row = values['data-evidence-key']
+                    if self.row in self.rows:
+                        raise ValueError('Duplicate matrix key')
+                    self.rows[self.row] = {'cells': [], 'links': []}
+                elif self.row is not None and tag in ('th', 'td'):
+                    self.cell = []
+                elif self.row is not None and tag == 'a':
+                    self.rows[self.row]['links'].append(values['href'])
+
+            def handle_data(self, data):
+                if self.cell is not None:
+                    self.cell.append(data)
+
+            def handle_endtag(self, tag):
+                if not self.in_matrix:
+                    return
+                if tag in ('td', 'th') and self.cell is not None:
+                    self.rows[self.row]['cells'].append(' '.join(''.join(self.cell).split()))
+                    self.cell = None
+                elif tag == 'tr':
+                    self.row = None
+                elif tag == 'table':
+                    self.in_matrix = False
+
+        path = 'downloads/ai-research-evidence-matrix.json'
+        data = json.loads(read(path))
+        self.assertEqual(data['schema_version'], 1)
+        self.assertEqual(data['version'], '1.0')
+        self.assertEqual(data['origin'], 'https://nolankido.com')
+        self.assertIn('not quality rankings', data['scope'])
+        records = data['records']
+        keys = [r['key'] for r in records]
+        self.assertEqual(keys, ['accounting-publication', 'preflight', 'local-gemma',
+                                'reply-template', 'website-repair', 'AFRI-001',
+                                'workflow-pilot', 'local-hosted', 'financial-protocol', 'answer-review'])
+        self.assertEqual(len(keys), len(set(keys)))
+        for filename in ('_source/technology/ai-research.html', 'technology/ai-research/index.html'):
+            html = read(filename)
+            self.assertEqual(html.count('id="ai-research-evidence-matrix"'), 1)
+            self.assertEqual(html.count('href="/' + path + '" download'), 1)
+            matrix = Matrix(html).rows
+            self.assertEqual(list(matrix), keys)
+            for row in records:
+                actual = matrix[row['key']]
+                self.assertEqual(actual['cells'], [
+                    row['title'], row['kind'], row['material'] + '. ' + row['asset']['label'], row['limit']])
+                self.assertEqual(actual['links'], [row['route'], row['asset']['url']])
+        for row in records:
+            for url in (row['route'], row['asset']['url']):
+                route, _, fragment = url.partition('#')
+                self.assertTrue(route.startswith('/') and not route.startswith('//'))
+                target = ROOT / route.lstrip('/')
+                if route.endswith('/'):
+                    target = target / 'index.html'
+                self.assertTrue(target.is_file(), url)
+                if fragment:
+                    self.assertEqual(target.read_text(encoding='utf-8').count('id="' + fragment + '"'), 1, url)
+        by_key = {row['key']: row for row in records}
+        for key, boundary in [('accounting-publication', 'not an AI study'),
+                              ('reply-template', 'Zero model calls'),
+                              ('AFRI-001', 'not independently rescored'),
+                              ('workflow-pilot', 'Fictional example'),
+                              ('local-hosted', 'No matched comparative trials'),
+                              ('financial-protocol', 'No comparative model results')]:
+            self.assertIn(boundary, by_key[key]['limit'])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -31,6 +31,7 @@ ASSETS = {
     '/downloads/nolan-kido-book-edition-evidence.json',
     '/downloads/afri-study-register.json', '/downloads/afri-001-costco-reference.json',
     '/downloads/afri-citation-reproduction-guide.md',
+    '/downloads/ai-research-evidence-matrix.json',
     '/downloads/afri-001-intended-prompts.md', '/downloads/afri-001-verify.py',
     '/downloads/ai-financial-analysis-benchmark-protocol.md', '/assets/social/practical-ai.png',
 }
