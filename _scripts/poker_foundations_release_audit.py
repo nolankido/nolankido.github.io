@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import sys
 from urllib.parse import unquote, urljoin, urlsplit
+import poker_foundations_legacy_nav as legacy_nav
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = '/poker/free-poker-learning-path/'
@@ -225,6 +226,10 @@ def audit(root, *, outputs=None):
             continue
         observed = documents[route] = Markup(html)
         pages[route] = inspect_page(html,fragments,assets,anchors,observed=observed)
+        navigation = legacy_nav.issues(html, route, legacy_nav.ROUTES)
+        if navigation:
+            pages[route]['issues'].extend(navigation)
+            pages[route]['status'] = 'fail'
     checked, problems = course_link_issues(documents, plan)
     for route, issues in problems.items():
         if issues:
