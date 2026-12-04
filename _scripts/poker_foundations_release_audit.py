@@ -133,6 +133,7 @@ def page_plan(root):
     """Render expected fragments with the same validated, current source inputs."""
     import poker_foundations_v2 as pf
     import poker_foundations_progress as progress
+    import poker_foundations_overview as overview
     import poker_beginner_path as path
     import poker_course
 
@@ -145,6 +146,7 @@ def page_plan(root):
     cards = poker_course.cards
     plan = {}
     home_fragments = {'dashboard':progress.dashboard(config),
+                      'course overview':overview.render(catalog, bank),
                       'hand trainers':path.hand_trainers.render(root,cards),
                       'position trainer':path.position_trainer.render(root),
                       'betting tools':path.betting_tools.render(root,cards),
