@@ -309,3 +309,7 @@ See [turn-17d-question-bank.md](turn-17d-question-bank.md), [question-bank-cover
 ## T17E question-bank expansion: Module 5 (2026-12-03)
 
 See [turn-17e-question-bank.md](turn-17e-question-bank.md), [question-bank-coverage.json](question-bank-coverage.json) and [t17e-review-focus.json](t17e-review-focus.json). Added 15 optional draft items; M05 50/50, bank 300/300, every lesson quota filled and all 285 earlier questions preserved. Three exact-math contracts, independent 50-answer reference checks and regression updates. All questions remain drafts; full checkout/build/browser/teaching/release checks pending. T17F next.
+
+## T17F draft-bank presentation and structural review
+
+See [turn-17f-question-bank-quality.md](turn-17f-question-bank-quality.md) and [question-bank-quality.json](question-bank-quality.json). All 300 draft records structurally reviewed; 74 option orders balanced (three-choice 59/103/88 to 83/83/84; no within-lesson run >2). 102 targeted feedback replacements across 51 questions. Legacy labels guarded; deterministic quality audit and tests added. 55 generic-feedback cases remain flagged, and full integration, learner difficulty and teaching review gates are open. No deployment.

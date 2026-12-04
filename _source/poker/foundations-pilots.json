@@ -674,14 +674,14 @@
           "prompt": "Could these private hands be dealt together?",
           "options": [
             {
-              "id": "duplicate",
-              "text": "Impossible: repeated physical card",
-              "feedback": "Matching ranks alone are not duplicates."
-            },
-            {
               "id": "possible",
               "text": "Possible in one standard deck",
               "feedback": "Correct: the two aces are different physical cards."
+            },
+            {
+              "id": "duplicate",
+              "text": "Impossible: repeated physical card",
+              "feedback": "Matching ranks alone are not duplicates."
             }
           ],
           "expected": "possible",
@@ -719,14 +719,14 @@
               "feedback": "That is the entire deck."
             },
             {
-              "id": "4",
-              "text": "4",
-              "feedback": "Correct: one queen in each suit."
-            },
-            {
               "id": "13",
               "text": "13",
               "feedback": "There are thirteen ranks, not thirteen queens."
+            },
+            {
+              "id": "4",
+              "text": "4",
+              "feedback": "Correct: one queen in each suit."
             }
           ],
           "expected": "4",
@@ -838,14 +838,14 @@
               "feedback": "No rank repeats."
             },
             {
-              "id": "high-card",
-              "text": "High card",
-              "feedback": "Correct: ace-high."
-            },
-            {
               "id": "straight",
               "text": "Straight",
               "feedback": "Five consecutive ranks are required."
+            },
+            {
+              "id": "high-card",
+              "text": "High card",
+              "feedback": "Correct: ace-high."
             }
           ],
           "expected": "high-card",
@@ -1879,9 +1879,9 @@
           "prompt": "Does the pair of aces outweigh a higher trip rank?",
           "options": [
             {
-              "id": "split",
-              "text": "Equal five-card rank",
-              "feedback": "The trip ranks differ."
+              "id": "b",
+              "text": "Hand B",
+              "feedback": "Correct. Three nines outranks three eights."
             },
             {
               "id": "a",
@@ -1889,9 +1889,9 @@
               "feedback": "Aces are only the pair; compare trips first."
             },
             {
-              "id": "b",
-              "text": "Hand B",
-              "feedback": "Correct. Three nines outranks three eights."
+              "id": "split",
+              "text": "Equal five-card rank",
+              "feedback": "The trip ranks differ."
             }
           ],
           "expected": "b",
@@ -1932,9 +1932,9 @@
           "prompt": "Compare the two four-of-a-kind illustrations.",
           "options": [
             {
-              "id": "a",
-              "text": "Hand A",
-              "feedback": "Correct. With equal quads, the ace kicker wins."
+              "id": "split",
+              "text": "Equal five-card rank",
+              "feedback": "The fifth card matters for equal quads."
             },
             {
               "id": "b",
@@ -1942,9 +1942,9 @@
               "feedback": "The king kicker is lower."
             },
             {
-              "id": "split",
-              "text": "Equal five-card rank",
-              "feedback": "The fifth card matters for equal quads."
+              "id": "a",
+              "text": "Hand A",
+              "feedback": "Correct. With equal quads, the ace kicker wins."
             }
           ],
           "expected": "a",
@@ -2038,9 +2038,9 @@
           "prompt": "Which non-royal straight flush is stronger?",
           "options": [
             {
-              "id": "split",
-              "text": "Equal five-card rank",
-              "feedback": "The straight-flush high cards differ."
+              "id": "b",
+              "text": "Hand B",
+              "feedback": "Correct. Eight-high beats seven-high."
             },
             {
               "id": "a",
@@ -2048,9 +2048,9 @@
               "feedback": "The suit is irrelevant; seven-high is lower."
             },
             {
-              "id": "b",
-              "text": "Hand B",
-              "feedback": "Correct. Eight-high beats seven-high."
+              "id": "split",
+              "text": "Equal five-card rank",
+              "feedback": "The straight-flush high cards differ."
             }
           ],
           "expected": "b",
@@ -3494,14 +3494,14 @@
           "prompt": "You can form Broadway or a flush. Which selection wins by category?",
           "options": [
             {
-              "id": "b",
-              "text": "Ace of spades, King of spades, Queen of spades, Jack of spades, Nine of spades",
-              "feedback": "Correct. Five spades make a stronger category."
-            },
-            {
               "id": "c",
               "text": "King of spades, Queen of spades, Jack of spades, Nine of spades, Ten of clubs",
               "feedback": "This is a king-high straight, weaker than the flush."
+            },
+            {
+              "id": "b",
+              "text": "Ace of spades, King of spades, Queen of spades, Jack of spades, Nine of spades",
+              "feedback": "Correct. Five spades make a stronger category."
             },
             {
               "id": "a",
@@ -3854,14 +3854,14 @@
           "prompt": "Module 1 checkpoint: who wins the complete replayed hand?",
           "options": [
             {
-              "id": "b",
-              "text": "Player B",
-              "feedback": "The king kicker loses to the ace."
-            },
-            {
               "id": "a",
               "text": "Player A",
               "feedback": "Correct: J-J-A-9-7 beats J-J-K-9-7."
+            },
+            {
+              "id": "b",
+              "text": "Player B",
+              "feedback": "The king kicker loses to the ace."
             },
             {
               "id": "split",
@@ -4185,14 +4185,14 @@
               "feedback": "Not this result. Six antes contribute 6, and the two blinds contribute 3, totaling 9."
             },
             {
-              "id": "6",
-              "text": "6 counters",
-              "feedback": "Not this result. Six antes contribute 6, and the two blinds contribute 3, totaling 9."
-            },
-            {
               "id": "9",
               "text": "9 counters",
               "feedback": "Correct. Six antes contribute 6, and the two blinds contribute 3, totaling 9."
+            },
+            {
+              "id": "6",
+              "text": "6 counters",
+              "feedback": "Not this result. Six antes contribute 6, and the two blinds contribute 3, totaling 9."
             }
           ],
           "expected": "9",
@@ -4229,14 +4229,14 @@
           "prompt": "What is the starting pot with no antes?",
           "options": [
             {
-              "id": "200",
-              "text": "200 counters",
-              "feedback": "Not this result. The two forced blinds total 300. Nine players does not mean nine blinds."
-            },
-            {
               "id": "300",
               "text": "300 counters",
               "feedback": "Correct. The two forced blinds total 300. Nine players does not mean nine blinds."
+            },
+            {
+              "id": "200",
+              "text": "200 counters",
+              "feedback": "Not this result. The two forced blinds total 300. Nine players does not mean nine blinds."
             },
             {
               "id": "900",
@@ -4780,14 +4780,14 @@
               "feedback": "Not this result. C is immediately before the button D clockwise, so it is CO."
             },
             {
-              "id": "CO",
-              "text": "CO",
-              "feedback": "Correct. C is immediately before the button D clockwise, so it is CO."
-            },
-            {
               "id": "BTN",
               "text": "BTN",
               "feedback": "Not this result. C is immediately before the button D clockwise, so it is CO."
+            },
+            {
+              "id": "CO",
+              "text": "CO",
+              "feedback": "Correct. C is immediately before the button D clockwise, so it is CO."
             }
           ],
           "expected": "CO",
@@ -4928,9 +4928,9 @@
           "prompt": "Under the course’s nine-handed convention, which position is D when H is the button?",
           "options": [
             {
-              "id": "HJ",
-              "text": "HJ",
-              "feedback": "HJ is F, two seats before H."
+              "id": "UTG+2",
+              "text": "UTG+2",
+              "feedback": "Correct. B is UTG, C UTG+1, D UTG+2."
             },
             {
               "id": "UTG",
@@ -4938,9 +4938,9 @@
               "feedback": "B is UTG after the blinds."
             },
             {
-              "id": "UTG+2",
-              "text": "UTG+2",
-              "feedback": "Correct. B is UTG, C UTG+1, D UTG+2."
+              "id": "HJ",
+              "text": "HJ",
+              "feedback": "HJ is F, two seats before H."
             }
           ],
           "expected": "UTG+2",
@@ -4994,14 +4994,14 @@
               "feedback": "The button does not become first because the big blind is all-in."
             },
             {
-              "id": "B",
-              "text": "Seat B",
-              "feedback": "The small blind is not first in this six-handed setup."
-            },
-            {
               "id": "D",
               "text": "Seat D",
               "feedback": "Correct. D is clockwise after original big blind C."
+            },
+            {
+              "id": "B",
+              "text": "Seat B",
+              "feedback": "The small blind is not first in this six-handed setup."
             }
           ],
           "expected": "D",
@@ -5111,14 +5111,14 @@
           "prompt": "Who acts last on the initial preflop pass when everyone can act?",
           "options": [
             {
-              "id": "I",
-              "text": "Seat I",
-              "feedback": "The small blind acts before the big blind."
-            },
-            {
               "id": "A",
               "text": "Seat A",
               "feedback": "Correct. The big blind is last on the initial pass."
+            },
+            {
+              "id": "I",
+              "text": "Seat I",
+              "feedback": "The small blind acts before the big blind."
             },
             {
               "id": "H",
@@ -5484,9 +5484,9 @@
           "prompt": "How many more counters can you call all-in?",
           "options": [
             {
-              "id": "12",
-              "text": "12 counters",
-              "feedback": "Correct. You owe 20 but have only 12 behind; you can call for 12, not match the full wager."
+              "id": "25",
+              "text": "25 counters",
+              "feedback": "Not this result. You owe 20 but have only 12 behind; you can call for 12, not match the full wager."
             },
             {
               "id": "20",
@@ -5494,9 +5494,9 @@
               "feedback": "Not this result. You owe 20 but have only 12 behind; you can call for 12, not match the full wager."
             },
             {
-              "id": "25",
-              "text": "25 counters",
-              "feedback": "Not this result. You owe 20 but have only 12 behind; you can call for 12, not match the full wager."
+              "id": "12",
+              "text": "12 counters",
+              "feedback": "Correct. You owe 20 but have only 12 behind; you can call for 12, not match the full wager."
             }
           ],
           "expected": "12",
@@ -5688,14 +5688,14 @@
               "feedback": "There is nothing to match."
             },
             {
-              "id": "bet",
-              "text": "Opening bet",
-              "feedback": "Correct. You create the first wager."
-            },
-            {
               "id": "raise",
               "text": "Full raise",
               "feedback": "There is no existing wager to increase."
+            },
+            {
+              "id": "bet",
+              "text": "Opening bet",
+              "feedback": "Correct. You create the first wager."
             }
           ],
           "expected": "bet",
@@ -5734,14 +5734,14 @@
           "prompt": "You have paid 30 and announce a raise to 130. How many more counters do you add?",
           "options": [
             {
-              "id": "50",
-              "text": "50 counters",
-              "feedback": "This is the increase over the current wager, not the amount you add."
-            },
-            {
               "id": "100",
               "text": "100 counters",
               "feedback": "Correct. Subtract your prior street payment from the target."
+            },
+            {
+              "id": "50",
+              "text": "50 counters",
+              "feedback": "This is the increase over the current wager, not the amount you add."
             },
             {
               "id": "130",
@@ -5783,9 +5783,9 @@
           "prompt": "Both remaining opponents are all-in. You owe 50 more. What options are available?",
           "options": [
             {
-              "id": "fold-call-raise",
-              "text": "Fold, call or raise",
-              "feedback": "No opponent can respond to a new increase."
+              "id": "fold-call",
+              "text": "Fold or call",
+              "feedback": "Correct. Fold or call the outstanding amount."
             },
             {
               "id": "check-raise",
@@ -5793,9 +5793,9 @@
               "feedback": "You owe 50, so you cannot check."
             },
             {
-              "id": "fold-call",
-              "text": "Fold or call",
-              "feedback": "Correct. Fold or call the outstanding amount."
+              "id": "fold-call-raise",
+              "text": "Fold, call or raise",
+              "feedback": "No opponent can respond to a new increase."
             }
           ],
           "expected": "fold-call",
@@ -5900,14 +5900,14 @@
           "prompt": "What is the minimum full raise-to total?",
           "options": [
             {
-              "id": "700",
-              "text": "700 counters",
-              "feedback": "Not this result. Add the largest prior full increment (200) to 600."
-            },
-            {
               "id": "800",
               "text": "800 counters",
               "feedback": "Correct. Add the largest prior full increment (200) to 600."
+            },
+            {
+              "id": "700",
+              "text": "700 counters",
+              "feedback": "Not this result. Add the largest prior full increment (200) to 600."
             },
             {
               "id": "1200",
@@ -6332,14 +6332,14 @@
           "prompt": "A bet of 50 is raised to 150, then a short all-in makes it 190. What is the last full raise increment?",
           "options": [
             {
-              "id": "50",
-              "text": "50 counters",
-              "feedback": "The full raise to 150 superseded the opening size."
-            },
-            {
               "id": "100",
               "text": "100 counters",
               "feedback": "Correct. The full increase is 150 minus 50."
+            },
+            {
+              "id": "50",
+              "text": "50 counters",
+              "feedback": "The full raise to 150 superseded the opening size."
             },
             {
               "id": "40",
@@ -6448,14 +6448,14 @@
           "prompt": "You acted at 120, then two short all-ins increased the wager to 210. What is the minimum full raise-to total now?",
           "options": [
             {
-              "id": "250",
-              "text": "250 counters",
-              "feedback": "This uses the last short increase rather than the last full increase."
-            },
-            {
               "id": "290",
               "text": "290 counters",
               "feedback": "Correct. 90 more reopened action; the full increment remains 80."
+            },
+            {
+              "id": "250",
+              "text": "250 counters",
+              "feedback": "This uses the last short increase rather than the last full increase."
             },
             {
               "id": "300",
@@ -6625,14 +6625,14 @@
           "prompt": "What is returned as uncalled excess?",
           "options": [
             {
-              "id": "0",
-              "text": "0 counters",
-              "feedback": "Not this result. C contributed 100 beyond the next-highest contribution. Return it before awarding pots."
-            },
-            {
               "id": "100",
               "text": "100 counters",
               "feedback": "Correct. C contributed 100 beyond the next-highest contribution. Return it before awarding pots."
+            },
+            {
+              "id": "0",
+              "text": "0 counters",
+              "feedback": "Not this result. C contributed 100 beyond the next-highest contribution. Return it before awarding pots."
             },
             {
               "id": "200",
@@ -6804,14 +6804,14 @@
           "prompt": "Who wins the main pot?",
           "options": [
             {
-              "id": "A",
-              "text": "Player A",
-              "feedback": "Not this result. B has three sevens. Both A and C have aces and sevens; trips win."
-            },
-            {
               "id": "B",
               "text": "Player B",
               "feedback": "Correct. B has three sevens. Both A and C have aces and sevens; trips win."
+            },
+            {
+              "id": "A",
+              "text": "Player A",
+              "feedback": "Not this result. B has three sevens. Both A and C have aces and sevens; trips win."
             },
             {
               "id": "C",
@@ -6952,9 +6952,9 @@
           "prompt": "Which eligible players share the pot?",
           "options": [
             {
-              "id": "A+B",
-              "text": "Player A and Player B",
-              "feedback": "Correct. The royal flush is on the board. A and B share the 300-counter pot, 150 each. C has folded and receives nothing."
+              "id": "C",
+              "text": "Player C",
+              "feedback": "Not this result. The royal flush is on the board. A and B share the 300-counter pot, 150 each. C has folded and receives nothing."
             },
             {
               "id": "A+B+C",
@@ -6962,9 +6962,9 @@
               "feedback": "Not this result. The royal flush is on the board. A and B share the 300-counter pot, 150 each. C has folded and receives nothing."
             },
             {
-              "id": "C",
-              "text": "Player C",
-              "feedback": "Not this result. The royal flush is on the board. A and B share the 300-counter pot, 150 each. C has folded and receives nothing."
+              "id": "A+B",
+              "text": "Player A and Player B",
+              "feedback": "Correct. The royal flush is on the board. A and B share the 300-counter pot, 150 each. C has folded and receives nothing."
             }
           ],
           "expected": "A+B",
@@ -7064,14 +7064,14 @@
               "feedback": "B's chips stay, but B is ineligible."
             },
             {
-              "id": "C+D",
-              "text": "Player C and Player D",
-              "feedback": "Correct. Only C and D are live contributors above A's level."
-            },
-            {
               "id": "A+C+D",
               "text": "Player A and Player C and Player D",
               "feedback": "A has not matched contributions above 30."
+            },
+            {
+              "id": "C+D",
+              "text": "Player C and Player D",
+              "feedback": "Correct. Only C and D are live contributors above A's level."
             }
           ],
           "expected": "C+D",
@@ -7439,14 +7439,14 @@
               "feedback": "Ace and nine have different ranks."
             },
             {
-              "id": "suited",
-              "text": "Suited non-pair",
-              "feedback": "Clubs and diamonds are different suits."
-            },
-            {
               "id": "offsuit",
               "text": "Offsuit non-pair",
               "feedback": "Correct. Different ranks and different suits form an offsuit non-pair."
+            },
+            {
+              "id": "suited",
+              "text": "Suited non-pair",
+              "feedback": "Clubs and diamonds are different suits."
             }
           ],
           "expected": "offsuit",
@@ -7520,9 +7520,9 @@
           "prompt": "How many ranks lie strictly between these two?",
           "options": [
             {
-              "id": "2",
-              "text": "Two ranks between them",
-              "feedback": "Only nine lies between them."
+              "id": "1",
+              "text": "One rank between them",
+              "feedback": "Correct. Nine is the only rank between eight and ten. Suitedness is a separate property."
             },
             {
               "id": "0",
@@ -7530,9 +7530,9 @@
               "feedback": "Eight and ten are not adjacent."
             },
             {
-              "id": "1",
-              "text": "One rank between them",
-              "feedback": "Correct. Nine is the only rank between eight and ten. Suitedness is a separate property."
+              "id": "2",
+              "text": "Two ranks between them",
+              "feedback": "Only nine lies between them."
             }
           ],
           "expected": "1",
@@ -7650,9 +7650,9 @@
           "prompt": "Which of the two ace-containing straights includes both private-card ranks?",
           "options": [
             {
-              "id": "broadway",
-              "text": "Ace-high straight (T-J-Q-K-A) only",
-              "feedback": "Four is outside ten through ace."
+              "id": "wheel",
+              "text": "Ace-low straight (A-2-3-4-5) only",
+              "feedback": "Correct. Ace and four both occur in A-2-3-4-5."
             },
             {
               "id": "neither",
@@ -7660,9 +7660,9 @@
               "feedback": "The wheel is a valid ace-low straight."
             },
             {
-              "id": "wheel",
-              "text": "Ace-low straight (A-2-3-4-5) only",
-              "feedback": "Correct. Ace and four both occur in A-2-3-4-5."
+              "id": "broadway",
+              "text": "Ace-high straight (T-J-Q-K-A) only",
+              "feedback": "Four is outside ten through ace."
             }
           ],
           "expected": "wheel",
@@ -8021,14 +8021,14 @@
           "prompt": "Which of the two compared players has the later initial turn on the stated street?",
           "options": [
             {
-              "id": "b",
-              "text": "Player F",
-              "feedback": "Correct. Skip folded or all-in seats. The first pass goes C, E, F."
-            },
-            {
               "id": "a",
               "text": "Player C",
               "feedback": "Follow the initial order from the correct starting seat, skipping players unable to act."
+            },
+            {
+              "id": "b",
+              "text": "Player F",
+              "feedback": "Correct. Skip folded or all-in seats. The first pass goes C, E, F."
             }
           ],
           "expected": "b",
@@ -8350,9 +8350,9 @@
               "feedback": "Calling a raise is not a further raise."
             },
             {
-              "id": "unopened",
-              "text": "Unopened",
-              "feedback": "The limp and raise are voluntary entries."
+              "id": "raised",
+              "text": "One raise",
+              "feedback": "Correct. There is one raise; the later call does not reset it."
             },
             {
               "id": "limped",
@@ -8360,9 +8360,9 @@
               "feedback": "A raise has superseded the unraised limp."
             },
             {
-              "id": "raised",
-              "text": "One raise",
-              "feedback": "Correct. There is one raise; the later call does not reset it."
+              "id": "unopened",
+              "text": "Unopened",
+              "feedback": "The limp and raise are voluntary entries."
             }
           ],
           "expected": "raised",
@@ -8405,14 +8405,14 @@
               "feedback": "This is not a no-raise situation."
             },
             {
-              "id": "raised",
-              "text": "One raise",
-              "feedback": "A reraise has increased the wager again."
-            },
-            {
               "id": "reraised",
               "text": "At least two raises",
               "feedback": "Correct. There are two voluntary increases of the wager, a raise and a reraise."
+            },
+            {
+              "id": "raised",
+              "text": "One raise",
+              "feedback": "A reraise has increased the wager again."
             }
           ],
           "expected": "reraised",
@@ -8579,9 +8579,9 @@
           "prompt": "Classify the pot after a limp, a first raise, a fold, then a reraise.",
           "options": [
             {
-              "id": "raised",
-              "text": "One raise",
-              "feedback": "That label means exactly one voluntary raise."
+              "id": "reraised",
+              "text": "At least two raises",
+              "feedback": "Correct. Two voluntary raises occurred. The initial limp and subsequent fold do not erase the raise history."
             },
             {
               "id": "limped",
@@ -8589,9 +8589,9 @@
               "feedback": "The later raises change the classification."
             },
             {
-              "id": "reraised",
-              "text": "At least two raises",
-              "feedback": "Correct. Two voluntary raises occurred. The initial limp and subsequent fold do not erase the raise history."
+              "id": "raised",
+              "text": "One raise",
+              "feedback": "That label means exactly one voluntary raise."
             },
             {
               "id": "unopened",
@@ -8630,9 +8630,9 @@
           "prompt": "What is established directly by this longer recorded sequence?",
           "options": [
             {
-              "id": "action",
-              "text": "The recorded betting action occurred",
-              "feedback": "Correct. The sequence establishes the actions that occurred, not exact private cards or range frequencies."
+              "id": "cards",
+              "text": "The exact private cards are known",
+              "feedback": "Different holdings can produce the same observed sequence."
             },
             {
               "id": "frequency",
@@ -8640,9 +8640,9 @@
               "feedback": "One sequence does not provide repeated observations needed to estimate frequencies."
             },
             {
-              "id": "cards",
-              "text": "The exact private cards are known",
-              "feedback": "Different holdings can produce the same observed sequence."
+              "id": "action",
+              "text": "The recorded betting action occurred",
+              "feedback": "Correct. The sequence establishes the actions that occurred, not exact private cards or range frequencies."
             }
           ],
           "expected": "action",
@@ -8757,14 +8757,14 @@
               "feedback": "Adding the stacks overstates the paired contribution."
             },
             {
-              "id": "24",
-              "text": "24",
-              "feedback": "Correct. Player A has only 24, so that is the matched maximum."
-            },
-            {
               "id": "75",
               "text": "75",
               "feedback": "B cannot match 75 against A’s 24."
+            },
+            {
+              "id": "24",
+              "text": "24",
+              "feedback": "Correct. Player A has only 24, so that is the matched maximum."
             }
           ],
           "expected": "24",
@@ -9003,14 +9003,14 @@
               "feedback": "That uses the deeper stack."
             },
             {
-              "id": "41",
-              "text": "41",
-              "feedback": "The sum of stacks is not the effective stack."
-            },
-            {
               "id": "17",
               "text": "17",
               "feedback": "Correct. The smaller starting stack is 850 counters. Divide by the 50-counter big blind: 17 BB."
+            },
+            {
+              "id": "41",
+              "text": "41",
+              "feedback": "The sum of stacks is not the effective stack."
             }
           ],
           "expected": "17",
@@ -9046,14 +9046,14 @@
           "prompt": "At the heads-up flop start, what is the exact effective stack-to-pot ratio?",
           "options": [
             {
-              "id": "2",
-              "text": "2",
-              "feedback": "That reverses numerator and denominator."
-            },
-            {
               "id": "1/2",
               "text": "1/2",
               "feedback": "Correct. The smaller remaining stack is 45, so SPR = 45 / 90 = 1/2."
+            },
+            {
+              "id": "2",
+              "text": "2",
+              "feedback": "That reverses numerator and denominator."
             },
             {
               "id": "3/2",
@@ -9178,14 +9178,14 @@
           "prompt": "You posted 2 on this round and face a raise to 9. How many additional counters does a full call require?",
           "options": [
             {
-              "id": "11",
-              "text": "11",
-              "feedback": "Do not add the prior payment to the new total."
-            },
-            {
               "id": "7",
               "text": "7",
               "feedback": "Correct. The incremental cost is 9 - 2 = 7, not the total wager."
+            },
+            {
+              "id": "11",
+              "text": "11",
+              "feedback": "Do not add the prior payment to the new total."
             },
             {
               "id": "9",
@@ -9307,14 +9307,14 @@
               "feedback": "That item is already supplied. Earlier betting action: Earlier players folded except one raise to 6 counters."
             },
             {
-              "id": "stack",
-              "text": "Effective stacks",
-              "feedback": "Correct. Opponent-specific effective stack is missing. Price alone does not tell us how much can still be contested."
-            },
-            {
               "id": "price",
               "text": "Additional call price",
               "feedback": "That item is already supplied. Additional call price: You have paid 2; current total is 6; additional full call is 4."
+            },
+            {
+              "id": "stack",
+              "text": "Effective stacks",
+              "feedback": "Correct. Opponent-specific effective stack is missing. Price alone does not tell us how much can still be contested."
             }
           ],
           "expected": "stack",
@@ -9354,14 +9354,14 @@
               "feedback": "That item is already supplied. Game format and tournament context: Fictional tournament, not a bubble; no ante in this exercise."
             },
             {
-              "id": "position",
-              "text": "Position and who remains to act",
-              "feedback": "Correct. The seat and players still to act are missing. Earlier action does not determine your relative position."
-            },
-            {
               "id": "action",
               "text": "Earlier betting action",
               "feedback": "That item is already supplied. Earlier betting action: Two players limped before your turn, no voluntary raise."
+            },
+            {
+              "id": "position",
+              "text": "Position and who remains to act",
+              "feedback": "Correct. The seat and players still to act are missing. Earlier action does not determine your relative position."
             },
             {
               "id": "stack",
@@ -9473,9 +9473,9 @@
           "prompt": "Which one of the six checklist items is absent?",
           "options": [
             {
-              "id": "price",
-              "text": "Additional call price",
-              "feedback": "Already supplied: An additional call costs 4 counters."
+              "id": "action",
+              "text": "Earlier betting action",
+              "feedback": "Correct. The earlier betting sequence is not recorded. Call price alone does not establish that sequence."
             },
             {
               "id": "opponent",
@@ -9493,9 +9493,9 @@
               "feedback": "Already supplied: Fictional tournament away from payout pressure, no ante."
             },
             {
-              "id": "action",
-              "text": "Earlier betting action",
-              "feedback": "Correct. The earlier betting sequence is not recorded. Call price alone does not establish that sequence."
+              "id": "price",
+              "text": "Additional call price",
+              "feedback": "Already supplied: An additional call costs 4 counters."
             },
             {
               "id": "stack",
@@ -9536,14 +9536,14 @@
           "prompt": "You paid 3 this round, face a wager of 18 and have 9 behind. If you call, how many additional counters can you put in?",
           "options": [
             {
-              "id": "15",
-              "text": "15",
-              "feedback": "The full price exceeds your stack."
-            },
-            {
               "id": "9",
               "text": "9",
               "feedback": "Correct. The uncapped price is 18 minus 3 = 15, but only 9 remain. The call is capped at 9."
+            },
+            {
+              "id": "15",
+              "text": "15",
+              "feedback": "The full price exceeds your stack."
             },
             {
               "id": "18",
@@ -9632,14 +9632,14 @@
           "prompt": "You paid a 2-counter ante but nothing toward the live preflop wager. Facing a raise to 12, what is the additional full-call price?",
           "options": [
             {
-              "id": "12",
-              "text": "12",
-              "feedback": "Correct. The ante is in the pot but is not live wager credit. With zero live credit, the additional call costs 12."
-            },
-            {
               "id": "10",
               "text": "10",
               "feedback": "The ante cannot be subtracted as live credit."
+            },
+            {
+              "id": "12",
+              "text": "12",
+              "feedback": "Correct. The ante is in the pot but is not live wager credit. With zero live credit, the additional call costs 12."
             },
             {
               "id": "14",
@@ -9910,14 +9910,14 @@
           "prompt": "What is the strongest current category on this paired flop?",
           "options": [
             {
-              "id": "3",
-              "text": "Three of a kind",
-              "feedback": "Correct. Your private seven plus the two board sevens make three of a kind."
-            },
-            {
               "id": "1",
               "text": "One pair",
               "feedback": "Three sevens improve the shared pair."
+            },
+            {
+              "id": "3",
+              "text": "Three of a kind",
+              "feedback": "Correct. Your private seven plus the two board sevens make three of a kind."
             },
             {
               "id": "2",
@@ -9962,14 +9962,14 @@
           "prompt": "Is this exact opposing holding physically possible?",
           "options": [
             {
-              "id": "blocked",
-              "text": "Impossible because a card is already visible",
-              "feedback": "An ace of another suit is a distinct physical card."
-            },
-            {
               "id": "possible",
               "text": "Physically possible",
               "feedback": "Correct. The ace of diamonds and king of clubs are both unexposed. This does not establish their likelihood."
+            },
+            {
+              "id": "blocked",
+              "text": "Impossible because a card is already visible",
+              "feedback": "An ace of another suit is a distinct physical card."
             }
           ],
           "expected": "possible",
@@ -10234,9 +10234,9 @@
           "prompt": "For the named suit, what is needed to reach a five-card flush?",
           "options": [
             {
-              "id": "two",
-              "text": "Two more cards of that suit needed",
-              "feedback": "Correct. Three spades are visible on the flop; both turn and river must be spades."
+              "id": "one",
+              "text": "One more card of that suit needed",
+              "feedback": "Count the visible cards of that suit and remaining streets."
             },
             {
               "id": "none",
@@ -10249,9 +10249,9 @@
               "feedback": "You have not established five cards of the named suit."
             },
             {
-              "id": "one",
-              "text": "One more card of that suit needed",
-              "feedback": "Count the visible cards of that suit and remaining streets."
+              "id": "two",
+              "text": "Two more cards of that suit needed",
+              "feedback": "Correct. Three spades are visible on the flop; both turn and river must be spades."
             }
           ],
           "expected": "two",
@@ -10352,14 +10352,14 @@
               "feedback": "Count the visible cards of that suit and remaining streets."
             },
             {
-              "id": "two",
-              "text": "Two more cards of that suit needed",
-              "feedback": "Check whether two more community cards are still possible."
-            },
-            {
               "id": "none",
               "text": "Cannot reach five by the river",
               "feedback": "Correct. Only three spades are visible and only the river remains; at most four spades are possible."
+            },
+            {
+              "id": "two",
+              "text": "Two more cards of that suit needed",
+              "feedback": "Check whether two more community cards are still possible."
             }
           ],
           "expected": "none",
@@ -10507,9 +10507,9 @@
           "prompt": "How many next cards make a straight with either of the two inside gaps filled?",
           "options": [
             {
-              "id": "12",
-              "text": "12",
-              "feedback": "Only those two ranks complete a straight."
+              "id": "8",
+              "text": "8",
+              "feedback": "Correct. A six makes 5-6-7-8-9; a ten makes 7-8-9-T-J. Four of each rank remain."
             },
             {
               "id": "4",
@@ -10517,9 +10517,9 @@
               "feedback": "Either a six or a ten completes a different sequence."
             },
             {
-              "id": "8",
-              "text": "8",
-              "feedback": "Correct. A six makes 5-6-7-8-9; a ten makes 7-8-9-T-J. Four of each rank remain."
+              "id": "12",
+              "text": "12",
+              "feedback": "Only those two ranks complete a straight."
             }
           ],
           "expected": "8",
@@ -10566,14 +10566,14 @@
               "feedback": "Subtract only the two shared physical cards from 17."
             },
             {
-              "id": "15",
-              "text": "15",
-              "feedback": "Correct. Eight straight targets and nine heart targets overlap at 4♥ and 9♥, leaving 15 unique cards."
-            },
-            {
               "id": "17",
               "text": "17",
               "feedback": "This counts the two shared hearts twice."
+            },
+            {
+              "id": "15",
+              "text": "15",
+              "feedback": "Correct. Eight straight targets and nine heart targets overlap at 4♥ and 9♥, leaving 15 unique cards."
             }
           ],
           "expected": "15",
@@ -11062,14 +11062,14 @@
           "prompt": "Can all three ranks fit in one five-rank straight window?",
           "options": [
             {
-              "id": "not-fits",
-              "text": "No five-rank straight window contains all three",
-              "feedback": "Correct. Neither the ace-high nor ace-low window includes all three of A, K and 7."
-            },
-            {
               "id": "fits",
               "text": "All three ranks fit in one five-rank straight window",
               "feedback": "No legal five consecutive ranks contain all three."
+            },
+            {
+              "id": "not-fits",
+              "text": "No five-rank straight window contains all three",
+              "feedback": "Correct. Neither the ace-high nor ace-low window includes all three of A, K and 7."
             }
           ],
           "expected": "not-fits",
@@ -11101,14 +11101,14 @@
           "prompt": "Which repeated-rank feature is present on this flop?",
           "options": [
             {
-              "id": "paired",
-              "text": "Exactly one pair",
-              "feedback": "Exactly one pair would leave one different rank."
-            },
-            {
               "id": "trips",
               "text": "Three cards of one rank",
               "feedback": "Correct. All three community cards share rank nine, so the board has three of a kind in rank."
+            },
+            {
+              "id": "paired",
+              "text": "Exactly one pair",
+              "feedback": "Exactly one pair would leave one different rank."
             },
             {
               "id": "unpaired",
@@ -11427,14 +11427,14 @@
               "feedback": "Compare the best five available before and after the new card; category and kickers both matter."
             },
             {
-              "id": "rank",
-              "text": "Same category, stronger five-card rank",
-              "feedback": "Compare the best five available before and after the new card; category and kickers both matter."
-            },
-            {
               "id": "same",
               "text": "Same best five-card rank",
               "feedback": "Correct. Aces with king, nine and four remain the best five. The two is not used."
+            },
+            {
+              "id": "rank",
+              "text": "Same category, stronger five-card rank",
+              "feedback": "Compare the best five available before and after the new card; category and kickers both matter."
             }
           ],
           "expected": "same",
@@ -11476,9 +11476,9 @@
           "prompt": "At the completed board, which player has the stronger hand?",
           "options": [
             {
-              "id": "b",
-              "text": "Player B",
-              "feedback": "Three kings lose to a flush."
+              "id": "a",
+              "text": "Player A",
+              "feedback": "Correct. Player A has five hearts, a flush; Player B has three kings. A flush outranks trips."
             },
             {
               "id": "tie",
@@ -11486,9 +11486,9 @@
               "feedback": "The available categories differ."
             },
             {
-              "id": "a",
-              "text": "Player A",
-              "feedback": "Correct. Player A has five hearts, a flush; Player B has three kings. A flush outranks trips."
+              "id": "b",
+              "text": "Player B",
+              "feedback": "Three kings lose to a flush."
             }
           ],
           "expected": "a",
@@ -11584,14 +11584,14 @@
           "prompt": "Player A is ahead on the flop. What happens to that current lead after the displayed turn card?",
           "options": [
             {
-              "id": "a",
-              "text": "A remains ahead",
-              "feedback": "A improves, but B improves to a higher category."
-            },
-            {
               "id": "b",
               "text": "B moves ahead",
               "feedback": "Correct. A improves from one pair to two pair, but B now has five hearts and a flush, which outranks two pair."
+            },
+            {
+              "id": "a",
+              "text": "A remains ahead",
+              "feedback": "A improves, but B improves to a higher category."
             },
             {
               "id": "tie",
@@ -11649,9 +11649,9 @@
           "prompt": "Which purpose can be identified from the stated information?",
           "options": [
             {
-              "id": "value",
-              "text": "Seek calls from worse hands",
-              "feedback": "Correct. The supplied intention is to receive calls from worse hands, a value purpose."
+              "id": "unknown",
+              "text": "Purpose cannot be determined",
+              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
             },
             {
               "id": "bluff",
@@ -11664,9 +11664,9 @@
               "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
             },
             {
-              "id": "unknown",
-              "text": "Purpose cannot be determined",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
+              "id": "value",
+              "text": "Seek calls from worse hands",
+              "feedback": "Correct. The supplied intention is to receive calls from worse hands, a value purpose."
             }
           ],
           "expected": "value",
@@ -11787,9 +11787,9 @@
           "prompt": "Which purpose can be identified from the stated information?",
           "options": [
             {
-              "id": "unknown",
-              "text": "Purpose cannot be determined",
-              "feedback": "Correct. The observed bet has no supplied goal or range. You cannot infer value or bluff solely from the action."
+              "id": "bluff",
+              "text": "Seek folds from better hands",
+              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
             },
             {
               "id": "value",
@@ -11797,9 +11797,9 @@
               "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
             },
             {
-              "id": "bluff",
-              "text": "Seek folds from better hands",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
+              "id": "unknown",
+              "text": "Purpose cannot be determined",
+              "feedback": "Correct. The observed bet has no supplied goal or range. You cannot infer value or bluff solely from the action."
             },
             {
               "id": "check",
@@ -11838,14 +11838,14 @@
               "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
             },
             {
-              "id": "bluff",
-              "text": "Seek folds from better hands",
-              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
-            },
-            {
               "id": "check",
               "text": "Take the offered check without adding chips",
               "feedback": "Correct. Checking on the river adds no chips immediately. The opponent may still bet, so the final pot is not fixed."
+            },
+            {
+              "id": "bluff",
+              "text": "Seek folds from better hands",
+              "feedback": "Use only the supplied action and intention. No optimality or hidden cards are established."
             },
             {
               "id": "unknown",
@@ -11919,14 +11919,14 @@
           "prompt": "What follows from the stated check?",
           "options": [
             {
-              "id": "street-complete",
-              "text": "The street must already be complete",
-              "feedback": "Another player still has an opportunity to act."
-            },
-            {
               "id": "may-bet",
               "text": "Player B may still bet if betting is legal",
               "feedback": "Correct. Checking adds no chips now. It does not remove the other player's opportunity to bet."
+            },
+            {
+              "id": "street-complete",
+              "text": "The street must already be complete",
+              "feedback": "Another player still has an opportunity to act."
             },
             {
               "id": "must-check",
@@ -12063,12 +12063,12 @@
             {
               "id": "13",
               "text": "13",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. There are eight straight targets and nine flush targets. 4h and 9h overlap; 8 + 9 - 2 = 15."
+              "feedback": "Thirteen would subtract four cards from the combined count; only two physical cards are shared by the two target sets."
             },
             {
               "id": "17",
               "text": "17",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. There are eight straight targets and nine flush targets. 4h and 9h overlap; 8 + 9 - 2 = 15."
+              "feedback": "Adding eight and nine counts the four and nine of hearts twice."
             }
           ],
           "expected": "15",
@@ -12110,19 +12110,19 @@
           "prompt": "Your flush arrives. What happens at showdown?",
           "options": [
             {
-              "id": "lose",
-              "text": "Loses",
-              "feedback": "Correct. Both players make a heart flush. The opponent has the ace-high flush, so your completed target loses."
+              "id": "tie",
+              "text": "Splits the pot",
+              "feedback": "The players' highest heart ranks differ, so the flushes do not tie."
             },
             {
               "id": "win",
               "text": "Wins outright",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Both players make a heart flush. The opponent has the ace-high flush, so your completed target loses."
+              "feedback": "Completing a flush does not guarantee the pot: the opponent's ace-high flush outranks yours."
             },
             {
-              "id": "tie",
-              "text": "Splits the pot",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Both players make a heart flush. The opponent has the ace-high flush, so your completed target loses."
+              "id": "lose",
+              "text": "Loses",
+              "feedback": "Correct. Both players make a heart flush. The opponent has the ace-high flush, so your completed target loses."
             }
           ],
           "expected": "lose",
@@ -12176,12 +12176,12 @@
             {
               "id": "4",
               "text": "4",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Only Kc and Kh give the kings a winning set. There are 44 eligible river cards, not 46."
+              "feedback": "Two kings are already in your private hand; only two kings can still arrive."
             },
             {
               "id": "6",
               "text": "6",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Only Kc and Kh give the kings a winning set. There are 44 eligible river cards, not 46."
+              "feedback": "Only a remaining king makes a hand that beats the displayed aces; other river cards do not."
             }
           ],
           "expected": "2",
@@ -12230,7 +12230,7 @@
             {
               "id": "42",
               "text": "42",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Both players have identical rank holdings. No one can complete a flush on this board with one river, so all 44 rivers tie."
+              "feedback": "Neither player can make a superior rank on either of the remaining two rivers that this count would omit."
             },
             {
               "id": "44",
@@ -12240,7 +12240,7 @@
             {
               "id": "22",
               "text": "22",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Both players have identical rank holdings. No one can complete a flush on this board with one river, so all 44 rivers tie."
+              "feedback": "A tie returns half the pot, but this question counts tie outcomes, not half the number of outcomes."
             }
           ],
           "expected": "44",
@@ -12284,7 +12284,7 @@
             {
               "id": "lose",
               "text": "Loses",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. The four of clubs completes an eight-high straight. The opponent has no flush or stronger hand."
+              "feedback": "The four of clubs does not complete the opponent's heart flush, and your straight is stronger."
             },
             {
               "id": "win",
@@ -12294,7 +12294,7 @@
             {
               "id": "tie",
               "text": "Splits the pot",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. The four of clubs completes an eight-high straight. The opponent has no flush or stronger hand."
+              "feedback": "The private seven and eight improve your best five beyond the opponent's."
             }
           ],
           "expected": "win",
@@ -12336,19 +12336,19 @@
           "prompt": "What is the result if the board completes a royal flush?",
           "options": [
             {
-              "id": "win",
-              "text": "Wins outright",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. The five board cards make the same ace-high straight flush for both players. The pot is split."
-            },
-            {
               "id": "tie",
               "text": "Splits the pot",
               "feedback": "Correct. The five board cards make the same ace-high straight flush for both players. The pot is split."
             },
             {
+              "id": "win",
+              "text": "Wins outright",
+              "feedback": "Your private cards cannot improve the royal flush on the board."
+            },
+            {
               "id": "lose",
               "text": "Loses",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. The five board cards make the same ace-high straight flush for both players. The pot is split."
+              "feedback": "The opponent's private cards also cannot improve the shared royal flush."
             }
           ],
           "expected": "tie",
@@ -12402,12 +12402,12 @@
             {
               "id": "15",
               "text": "15",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Six non-heart fours or nines make a winning straight; six non-heart sevens or eights make a winning pair. The remaining hearts make the opponent’s higher flush. 12 rivers win."
+              "feedback": "Some apparent draw completions lose to the opponent's higher flush; enumerate actual showdown winners."
             },
             {
               "id": "6",
               "text": "6",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Six non-heart fours or nines make a winning straight; six non-heart sevens or eights make a winning pair. The remaining hearts make the opponent’s higher flush. 12 rivers win."
+              "feedback": "Counting only six non-heart straight completions misses six additional winning pair rivers."
             }
           ],
           "expected": "12",
@@ -12765,12 +12765,12 @@
             {
               "id": "9/46",
               "text": "9/46 (about 19.57%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Nine of the 47 unseen cards hit the fixed target."
+              "feedback": "That is the usual turn denominator; on the flop with only five cards known, 47 remain unseen."
             },
             {
               "id": "9/25",
               "text": "9/25 (about 36.00%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Nine of the 47 unseen cards hit the fixed target."
+              "feedback": "That is the rule-of-four approximation for two cards, not the exact next-card chance."
             },
             {
               "id": "9/47",
@@ -12812,12 +12812,12 @@
             {
               "id": "9/25",
               "text": "9/25 (about 36.00%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 1 - (38/47)(37/46) = 378/1081, approximately 34.97%. The shortcut 36% is not exact."
+              "feedback": "That is the approximate rule-of-four result, rather than the exact probability."
             },
             {
               "id": "18/47",
               "text": "18/47 (about 38.30%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 1 - (38/47)(37/46) = 378/1081, approximately 34.97%. The shortcut 36% is not exact."
+              "feedback": "Doubling the next-card probability counts some two-hit sequences twice."
             },
             {
               "id": "378/1081",
@@ -12859,7 +12859,7 @@
             {
               "id": "9/47",
               "text": "9/47 (about 19.15%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Nine of 46 unseen cards are fixed targets, about 19.57%."
+              "feedback": "That uses the flop denominator instead of 46 unseen cards on the turn."
             },
             {
               "id": "9/46",
@@ -12869,7 +12869,7 @@
             {
               "id": "9/50",
               "text": "9/50 (about 18.00%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Nine of 46 unseen cards are fixed targets, about 19.57%."
+              "feedback": "That is the 18% rule-of-two estimate, not the exact fraction."
             }
           ],
           "expected": "9/46",
@@ -12906,12 +12906,12 @@
             {
               "id": "378/1081",
               "text": "378/1081 (about 34.97%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 9 × 4% = 36% = 9/25. This is an approximation, not the exact 34.97%."
+              "feedback": "That is the exact two-card hit probability; this question specifically asks for the shortcut."
             },
             {
               "id": "9/50",
               "text": "9/50 (about 18.00%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 9 × 4% = 36% = 9/25. This is an approximation, not the exact 34.97%."
+              "feedback": "That applies the rule of two to a single remaining card."
             },
             {
               "id": "9/25",
@@ -12953,7 +12953,7 @@
             {
               "id": "30/47",
               "text": "30/47 (about 63.83%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 1 - (32/47)(31/46) = 585/1081, about 54.12%. The 60% shortcut overestimates this case."
+              "feedback": "Doubling the one-card fraction counts runouts with two targets twice."
             },
             {
               "id": "585/1081",
@@ -12963,7 +12963,7 @@
             {
               "id": "3/5",
               "text": "3/5 (about 60.00%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 1 - (32/47)(31/46) = 585/1081, about 54.12%. The 60% shortcut overestimates this case."
+              "feedback": "The 60% rule-of-four result is an approximation and overstates the exact chance here."
             }
           ],
           "expected": "585/1081",
@@ -13005,12 +13005,12 @@
             {
               "id": "1/23",
               "text": "1/23 (about 4.35%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. The eight known cards leave 44. Two of 44 is 1/22."
+              "feedback": "That is 2/46 and ignores the two known opponent cards."
             },
             {
               "id": "1/47",
               "text": "1/47 (about 2.13%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. The eight known cards leave 44. Two of 44 is 1/22."
+              "feedback": "There are two targets among 44 unseen cards, not one target among 47."
             }
           ],
           "expected": "1/22",
@@ -13047,12 +13047,12 @@
             {
               "id": "9/46",
               "text": "9/46 (about 19.57%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 9 × 2% = 18% = 9/50. The exact chance is 9/46, about 19.57%."
+              "feedback": "This is the exact next-card probability; the question asks for the rule-of-two estimate."
             },
             {
               "id": "9/25",
               "text": "9/25 (about 36.00%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 9 × 2% = 18% = 9/50. The exact chance is 9/46, about 19.57%."
+              "feedback": "That is the two-card rule-of-four estimate, not the one-card shortcut."
             },
             {
               "id": "9/50",
@@ -13140,9 +13140,9 @@
           "prompt": "Four fixed targets remain on the flop. What is the exact chance of at least one hit in two cards?",
           "options": [
             {
-              "id": "8/47",
-              "text": "8/47 (about 17.02%)",
-              "feedback": "Doubling the one-card chance double-counts runouts that hit twice."
+              "id": "178/1081",
+              "text": "178/1081 (about 16.47%)",
+              "feedback": "Correct. There are 1,081 two-card combinations and 903 contain no target. The remaining 178 combinations contain at least one target."
             },
             {
               "id": "4/47",
@@ -13150,9 +13150,9 @@
               "feedback": "That is the one-card chance, not the two-card chance."
             },
             {
-              "id": "178/1081",
-              "text": "178/1081 (about 16.47%)",
-              "feedback": "Correct. There are 1,081 two-card combinations and 903 contain no target. The remaining 178 combinations contain at least one target."
+              "id": "8/47",
+              "text": "8/47 (about 17.02%)",
+              "feedback": "Doubling the one-card chance double-counts runouts that hit twice."
             }
           ],
           "expected": "178/1081",
@@ -13183,14 +13183,14 @@
           "prompt": "For 20 fixed flop targets, how does the rule-of-4 estimate compare with the exact two-card hit chance?",
           "options": [
             {
-              "id": "under",
-              "text": "Shortcut underestimates the exact chance",
-              "feedback": "The exact two-card chance is below, not above, 80%."
-            },
-            {
               "id": "over",
               "text": "Shortcut overestimates the exact chance",
               "feedback": "Correct. The shortcut gives 80%, but the exact chance is 730/1081 (about 67.53%). The shortcut overestimates the chance for this large target set."
+            },
+            {
+              "id": "under",
+              "text": "Shortcut underestimates the exact chance",
+              "feedback": "The exact two-card chance is below, not above, 80%."
             },
             {
               "id": "equal",
@@ -13255,12 +13255,12 @@
             {
               "id": "1/3",
               "text": "1/3 (about 33.33%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 50/(150+50)=1/4, or 25%."
+              "feedback": "Dividing 50 by the current pot of 150 omits the additional call from the final pot."
             },
             {
               "id": "1/2",
               "text": "1/2 (about 50.00%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 50/(150+50)=1/4, or 25%."
+              "feedback": "The call is one quarter of the 200-counter final pot, not half."
             },
             {
               "id": "1/4",
@@ -13301,12 +13301,12 @@
             {
               "id": "1/2",
               "text": "1/2 (about 50.00%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 50/(100+50)=1/3, or about 33.33%. The pot convention changes the denominator."
+              "feedback": "Dividing 50 by the current pot of 100 omits the call from the final pot."
             },
             {
               "id": "1/4",
               "text": "1/4 (about 25.00%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 50/(100+50)=1/3, or about 33.33%. The pot convention changes the denominator."
+              "feedback": "That would apply to a 150-counter pre-call pot; the current pot here is only 100."
             },
             {
               "id": "1/3",
@@ -13347,7 +13347,7 @@
             {
               "id": "1/4",
               "text": "1/4 (about 25.00%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 60/300=1/5. The current pot is four times the call, or 4:1."
+              "feedback": "The 4:1 current-pot-to-call ratio is not a 25% break-even share; the final pot is five times the call."
             },
             {
               "id": "1/5",
@@ -13357,7 +13357,7 @@
             {
               "id": "1/6",
               "text": "1/6 (about 16.67%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 60/300=1/5. The current pot is four times the call, or 4:1."
+              "feedback": "The final pot is 300, exactly five times the call, not six times."
             }
           ],
           "expected": "1/5",
@@ -13387,19 +13387,19 @@
           "prompt": "How does the assumed equity compare with the call threshold?",
           "options": [
             {
-              "id": "equal",
-              "text": "Exactly break-even",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 3/10 is greater than 1/4. This is above the break-even share, under the stated model only."
-            },
-            {
               "id": "above",
               "text": "Above break-even equity",
               "feedback": "Correct. 3/10 is greater than 1/4. This is above the break-even share, under the stated model only."
             },
             {
+              "id": "equal",
+              "text": "Exactly break-even",
+              "feedback": "Thirty percent is greater than the exact 25% threshold."
+            },
+            {
               "id": "below",
               "text": "Below break-even equity",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 3/10 is greater than 1/4. This is above the break-even share, under the stated model only."
+              "feedback": "Three tenths exceeds one quarter; compare the exact fractions."
             }
           ],
           "expected": "above",
@@ -13431,7 +13431,7 @@
             {
               "id": "above",
               "text": "Above break-even equity",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. The required share is 100/300=1/3; 1/4 is below it."
+              "feedback": "One quarter is less than one third, the threshold from 100/300."
             },
             {
               "id": "below",
@@ -13441,7 +13441,7 @@
             {
               "id": "equal",
               "text": "Exactly break-even",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. The required share is 100/300=1/3; 1/4 is below it."
+              "feedback": "The stated equity is 25%, not the roughly 33.33% required."
             }
           ],
           "expected": "below",
@@ -13473,7 +13473,7 @@
             {
               "id": "below",
               "text": "Below break-even equity",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 100/400=1/4, exactly the assumed equity. The expected chip change relative to folding is zero."
+              "feedback": "The assumed and required fractions both equal one quarter."
             },
             {
               "id": "equal",
@@ -13483,7 +13483,7 @@
             {
               "id": "above",
               "text": "Above break-even equity",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 100/400=1/4, exactly the assumed equity. The expected chip change relative to folding is zero."
+              "feedback": "The assumed equity does not exceed the threshold; they are exactly equal."
             }
           ],
           "expected": "equal",
@@ -13524,12 +13524,12 @@
             {
               "id": "2/3",
               "text": "2/3 (about 66.67%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. The eligible final pot is 200 and the additional cost is 100, giving 50%."
+              "feedback": "The matched call is 100 of the final 200 counters, not two thirds."
             },
             {
               "id": "1/3",
               "text": "1/3 (about 33.33%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. The eligible final pot is 200 and the additional cost is 100, giving 50%."
+              "feedback": "A one-third threshold would require a final pot of 300 for this call size."
             }
           ],
           "expected": "1/2",
@@ -13611,9 +13611,9 @@
           "prompt": "The current eligible pot contains 180 counters including the matched opponent wager. An additional call costs 20. What is the break-even equity?",
           "options": [
             {
-              "id": "1/9",
-              "text": "1/9 (about 11.11%)",
-              "feedback": "That divides by the current pot without adding the call."
+              "id": "1/10",
+              "text": "1/10 (about 10.00%)",
+              "feedback": "Correct. The final pot is 200, and the call costs 20. The threshold is 20/200 = 1/10."
             },
             {
               "id": "1/5",
@@ -13621,9 +13621,9 @@
               "feedback": "That is twice the required share of the final pot."
             },
             {
-              "id": "1/10",
-              "text": "1/10 (about 10.00%)",
-              "feedback": "Correct. The final pot is 200, and the call costs 20. The threshold is 20/200 = 1/10."
+              "id": "1/9",
+              "text": "1/9 (about 11.11%)",
+              "feedback": "That divides by the current pot without adding the call."
             }
           ],
           "expected": "1/10",
@@ -13659,14 +13659,14 @@
           "prompt": "The accounting snapshot separates 90 counters in the pot you may win and 70 in another pot you cannot win. The matched additional call is 30. What is your break-even equity in the eligible pot?",
           "options": [
             {
-              "id": "3/19",
-              "text": "3/19 (about 15.79%)",
-              "feedback": "That includes the 70 counters you cannot win."
-            },
-            {
               "id": "1/4",
               "text": "1/4 (about 25.00%)",
               "feedback": "Correct. Only 90 eligible counters plus the 30-counter call enter the denominator. The threshold is 30/120 = 1/4."
+            },
+            {
+              "id": "3/19",
+              "text": "3/19 (about 15.79%)",
+              "feedback": "That includes the 70 counters you cannot win."
             },
             {
               "id": "1/3",
@@ -13755,14 +13755,14 @@
               "feedback": "That includes all 80 of the bet even though 50 is uncalled excess."
             },
             {
-              "id": "3/16",
-              "text": "3/16 (about 18.75%)",
-              "feedback": "Correct. Only 30 of the opposing bet can be matched; 50 is returned. The eligible final pot is 100 + 30 + 30 = 160, so the threshold is 30/160 = 3/16."
-            },
-            {
               "id": "3/13",
               "text": "3/13 (about 23.08%)",
               "feedback": "That divides by the eligible pre-call pot instead of the final pot."
+            },
+            {
+              "id": "3/16",
+              "text": "3/16 (about 18.75%)",
+              "feedback": "Correct. Only 30 of the opposing bet can be matched; 50 is returned. The eligible final pot is 100 + 30 + 30 = 160, so the threshold is 30/160 = 3/16."
             }
           ],
           "expected": "3/16",
@@ -13828,12 +13828,12 @@
             {
               "id": "1/2",
               "text": "1/2 (about 50.00%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. (30+20/2)/100=40/100=2/5. Outright win probability is only 30%."
+              "feedback": "This counts every tie as a full win; a heads-up tie awards only half the pot."
             },
             {
               "id": "3/10",
               "text": "3/10 (about 30.00%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. (30+20/2)/100=40/100=2/5. Outright win probability is only 30%."
+              "feedback": "This counts outright wins only and omits the share contributed by tied outcomes."
             }
           ],
           "expected": "2/5",
@@ -13870,12 +13870,12 @@
             {
               "id": "1",
               "text": "1 (about 100.00%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Every outcome returns one-half of the eligible pot, so equity is 1/2 despite no outright wins."
+              "feedback": "Every outcome is a split, not an outright win; the returned share is one half."
             },
             {
               "id": "0",
               "text": "0 (about 0.00%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Every outcome returns one-half of the eligible pot, so equity is 1/2 despite no outright wins."
+              "feedback": "Zero outright wins is not zero equity when every outcome splits the pot."
             },
             {
               "id": "1/2",
@@ -13922,12 +13922,12 @@
             {
               "id": "4/11",
               "text": "4/11 (about 36.36%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. There are 44 outcomes and eight wins, so 8/44=2/11."
+              "feedback": "Eight full wins in 44 outcomes cannot be doubled when there are no tied outcomes."
             },
             {
               "id": "8/45",
               "text": "8/45 (about 17.78%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. There are 44 outcomes and eight wins, so 8/44=2/11."
+              "feedback": "The stated outcomes total 8 + 0 + 36 = 44, not 45."
             }
           ],
           "expected": "2/11",
@@ -13969,12 +13969,12 @@
             {
               "id": "-10",
               "text": "-10 counters",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. (3/10) × 200 - 50 = +10 counters. The 60 counters are gross expected return, not net EV."
+              "feedback": "The assumed equity exceeds the 25% break-even threshold, so the modeled net is positive."
             },
             {
               "id": "60",
               "text": "60 counters",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. (3/10) × 200 - 50 = +10 counters. The 60 counters are gross expected return, not net EV."
+              "feedback": "This is the gross expected pot return; subtract the 50-counter call."
             }
           ],
           "expected": "10",
@@ -14011,7 +14011,7 @@
             {
               "id": "40",
               "text": "40 counters",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. (1/5) × 200 - 50 = -10 counters."
+              "feedback": "Forty is the expected gross return before subtracting the additional call."
             },
             {
               "id": "-10",
@@ -14021,7 +14021,7 @@
             {
               "id": "10",
               "text": "10 counters",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. (1/5) × 200 - 50 = -10 counters."
+              "feedback": "The gross return of 40 is smaller than the cost of 50, so the sign must be negative."
             }
           ],
           "expected": "-10",
@@ -14056,19 +14056,19 @@
           "prompt": "What is the exact modeled expected chip change?",
           "options": [
             {
+              "id": "0",
+              "text": "0 counters",
+              "feedback": "One third exceeds the required one-quarter share; modeled chip EV is not zero."
+            },
+            {
               "id": "25/3",
               "text": "25/3 counters",
               "feedback": "Correct. 100/3 - 25 = 25/3 counters. Expectations can be fractional even when actual chip amounts are integers."
             },
             {
-              "id": "0",
-              "text": "0 counters",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 100/3 - 25 = 25/3 counters. Expectations can be fractional even when actual chip amounts are integers."
-            },
-            {
               "id": "100/3",
               "text": "100/3 counters",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. 100/3 - 25 = 25/3 counters. Expectations can be fractional even when actual chip amounts are integers."
+              "feedback": "This is the gross expected return; subtract the 25-counter call."
             }
           ],
           "expected": "25/3",
@@ -14105,12 +14105,12 @@
             {
               "id": "100",
               "text": "100 counters",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. One-quarter of 400 is 100, equal to the cost, so relative EV is zero."
+              "feedback": "The 100-counter expected gross return merely repays the 100-counter additional cost."
             },
             {
               "id": "-100",
               "text": "-100 counters",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. One-quarter of 400 is 100, equal to the cost, so relative EV is zero."
+              "feedback": "The modeled pot return is not zero; it equals the call cost."
             },
             {
               "id": "0",
@@ -14203,14 +14203,14 @@
               "feedback": "The expected gross return is less than the call cost, so the net is negative."
             },
             {
-              "id": "160/9",
-              "text": "160/9 counters",
-              "feedback": "That is gross expected return before subtracting the call."
-            },
-            {
               "id": "-20/9",
               "text": "-20/9 counters",
               "feedback": "Correct. The expected gross return is (2/9) × 80 = 160/9 counters. Subtract the 20-counter call: 160/9 - 180/9 = -20/9."
+            },
+            {
+              "id": "160/9",
+              "text": "160/9 counters",
+              "feedback": "That is gross expected return before subtracting the call."
             }
           ],
           "expected": "-20/9",
@@ -14275,12 +14275,12 @@
             {
               "id": "12",
               "text": "12",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Choose two of four aces: 4 × 3 / 2 = 6."
+              "feedback": "Counting ordered ace pairs counts each physical holding twice."
             },
             {
               "id": "4",
               "text": "4",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Choose two of four aces: 4 × 3 / 2 = 6."
+              "feedback": "Four is the number of individual aces; the exercise counts unordered pairs of those cards."
             }
           ],
           "expected": "6",
@@ -14316,7 +14316,7 @@
             {
               "id": "12",
               "text": "12",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Each of four suits offers one ace-king pair, so four combinations."
+              "feedback": "Twelve is the unblocked offsuit ace-king count; the question requires matching suits."
             },
             {
               "id": "4",
@@ -14326,7 +14326,7 @@
             {
               "id": "6",
               "text": "6",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Each of four suits offers one ace-king pair, so four combinations."
+              "feedback": "Six is the unblocked pocket-pair count, not the number of suited ace-king combinations."
             }
           ],
           "expected": "4",
@@ -14370,12 +14370,12 @@
             {
               "id": "9",
               "text": "9",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Three aces times three kings is nine. Two same-suit combinations remain, so the offsuit count is seven."
+              "feedback": "Nine counts all remaining ace-king combinations, including two suited holdings."
             },
             {
               "id": "12",
               "text": "12",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Three aces times three kings is nine. Two same-suit combinations remain, so the offsuit count is seven."
+              "feedback": "Twelve is the unblocked offsuit count; both visible cards remove combinations."
             }
           ],
           "expected": "7",
@@ -14414,12 +14414,12 @@
             {
               "id": "2",
               "text": "2",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Only Ah and As remain; there is exactly one unordered pair."
+              "feedback": "Two individual aces remain, but together they make only one unordered holding."
             },
             {
               "id": "3",
               "text": "3",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Only Ah and As remain; there is exactly one unordered pair."
+              "feedback": "Three combinations would remain if only one of the four aces were blocked."
             },
             {
               "id": "1",
@@ -14468,7 +14468,7 @@
             {
               "id": "3/5",
               "text": "3/5 (about 60.00%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Six AA combos at weight 1/2 give mass 3; four AKs combos at weight 1 give mass 4. Normalize to 3/7."
+              "feedback": "Three fifths would be the unweighted class share; the AA combinations each carry half weight here."
             },
             {
               "id": "3/7",
@@ -14478,7 +14478,7 @@
             {
               "id": "1/2",
               "text": "1/2 (about 50.00%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Six AA combos at weight 1/2 give mass 3; four AKs combos at weight 1 give mass 4. Normalize to 3/7."
+              "feedback": "There are two classes, but their total weighted masses are different: three and four."
             }
           ],
           "expected": "3/7",
@@ -14529,12 +14529,12 @@
             {
               "id": "3/5",
               "text": "3/5 (about 60.00%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Three aces produce three AA combos. AKs has three suit matches. The AA share is 3/(3+3)=1/2."
+              "feedback": "That is the unblocked equal-weight share of AA; the known ace reduces both class counts."
             },
             {
               "id": "3/7",
               "text": "3/7 (about 42.86%)",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Three aces produce three AA combos. AKs has three suit matches. The AA share is 3/(3+3)=1/2."
+              "feedback": "This is the result of a different weighting model; here three combinations remain in each class with equal weight."
             }
           ],
           "expected": "1/2",
@@ -14574,12 +14574,12 @@
             {
               "id": "certain",
               "text": "A confirmed holding",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Neither candidate card is blocked. The holding is physically possible, but it is not confirmed or assigned any probability by these facts."
+              "feedback": "Physical possibility does not establish that the opponent actually has those two cards."
             },
             {
               "id": "impossible",
               "text": "An impossible holding",
-              "feedback": "Use the stated model, not an assumed opponent or a different denominator. Neither candidate card is blocked. The holding is physically possible, but it is not confirmed or assigned any probability by these facts."
+              "feedback": "Neither proposed heart appears among the known blocked cards."
             },
             {
               "id": "possible",
@@ -14642,12 +14642,12 @@
             {
               "id": "c",
               "text": "Tournament chips always have more cash value.",
-              "feedback": "Not in this stated situation. Cash chips ordinarily represent the game’s denomination. Tournament payouts depend on the structure and finishing result, not a constant rate per chip."
+              "feedback": "There is no general cash-value comparison per tournament counter."
             },
             {
               "id": "a",
               "text": "Both formats use counters with an identical cash redemption value.",
-              "feedback": "Not in this stated situation. Cash chips ordinarily represent the game’s denomination. Tournament payouts depend on the structure and finishing result, not a constant rate per chip."
+              "feedback": "Cash chips and tournament counters serve different purposes; a fixed cash redemption value does not apply to tournament counters."
             }
           ],
           "expected": "b",
@@ -14677,7 +14677,7 @@
             {
               "id": "c",
               "text": "A change in the chip color alone.",
-              "feedback": "Not in this stated situation. Big blinds measure stack divided by the current big blind. Increasing that denominator reduces depth if the stack stays constant."
+              "feedback": "Changing a chip color without changing its value or the blind does not change stack depth."
             },
             {
               "id": "a",
@@ -14687,7 +14687,7 @@
             {
               "id": "b",
               "text": "The rank of the private cards.",
-              "feedback": "Not in this stated situation. Big blinds measure stack divided by the current big blind. Increasing that denominator reduces depth if the stack stays constant."
+              "feedback": "Private-card ranks do not change the stack measured in big blinds."
             }
           ],
           "expected": "a",
@@ -14717,12 +14717,12 @@
             {
               "id": "a",
               "text": "A second entry is required to complete the original entry.",
-              "feedback": "Not in this stated situation. A permitted re-entry is optional, has a cost and cannot override a spending limit. You may stop."
+              "feedback": "Completing one entry does not require purchasing another entry."
             },
             {
               "id": "b",
               "text": "Elimination is impossible during registration.",
-              "feedback": "Not in this stated situation. A permitted re-entry is optional, has a cost and cannot override a spending limit. You may stop."
+              "feedback": "Registration does not prevent an entrant from being eliminated."
             },
             {
               "id": "c",
@@ -14757,12 +14757,12 @@
             {
               "id": "b",
               "text": "Assume all chips can be converted into a tournament prize.",
-              "feedback": "Not in this stated situation. Cash-game exit and cash-out procedures depend on the venue; they are different from tournament elimination and prizes."
+              "feedback": "Cash-out is not conversion into a tournament prize."
             },
             {
               "id": "c",
               "text": "Wait until every opponent has been eliminated.",
-              "feedback": "Not in this stated situation. Cash-game exit and cash-out procedures depend on the venue; they are different from tournament elimination and prizes."
+              "feedback": "Cash-game players do not have to wait for everyone else to be eliminated."
             },
             {
               "id": "a",
@@ -14795,19 +14795,19 @@
           "prompt": "Which next step is sufficient to learn the shared hand rules?",
           "options": [
             {
-              "id": "c",
-              "text": "Play cash until a winning session occurs.",
-              "feedback": "Not in this stated situation. No-wager practice can teach shared hand rules without monetary exposure. No paid entry is needed."
+              "id": "b",
+              "text": "Practice fictional hands without a wager.",
+              "feedback": "Correct. No-wager practice can teach shared hand rules without monetary exposure. No paid entry is needed."
             },
             {
               "id": "a",
               "text": "Choose a tournament with the largest prize pool.",
-              "feedback": "Not in this stated situation. No-wager practice can teach shared hand rules without monetary exposure. No paid entry is needed."
+              "feedback": "Prize-pool size is unrelated to learning the shared hand rules."
             },
             {
-              "id": "b",
-              "text": "Practice fictional hands without a wager.",
-              "feedback": "Correct. No-wager practice can teach shared hand rules without monetary exposure. No paid entry is needed."
+              "id": "c",
+              "text": "Play cash until a winning session occurs.",
+              "feedback": "A winning cash session is unnecessary for learning or demonstrating the hand rules."
             }
           ],
           "expected": "b",
@@ -14865,12 +14865,12 @@
             {
               "id": "c",
               "text": "Ask someone behind you what they plan to do.",
-              "feedback": "Not in this stated situation. Acting in turn prevents confusion and avoids disclosing information that could influence a prior decision."
+              "feedback": "Soliciting a later player's plan reveals information before the proper action order."
             },
             {
               "id": "a",
               "text": "Declare your own intended action immediately.",
-              "feedback": "Not in this stated situation. Acting in turn prevents confusion and avoids disclosing information that could influence a prior decision."
+              "feedback": "Declaring an action early can influence the player who is still deciding."
             }
           ],
           "expected": "b",
@@ -14900,7 +14900,7 @@
             {
               "id": "c",
               "text": "Push in your own chips to force a ruling.",
-              "feedback": "Not in this stated situation. Clarify the current action and amount before committing chips. The dealer and applicable house procedure resolve ambiguity."
+              "feedback": "Adding your own chips before clarification can create a second ambiguous action."
             },
             {
               "id": "a",
@@ -14910,7 +14910,7 @@
             {
               "id": "b",
               "text": "Assume it is a minimum raise.",
-              "feedback": "Not in this stated situation. Clarify the current action and amount before committing chips. The dealer and applicable house procedure resolve ambiguity."
+              "feedback": "An unconfirmed chip movement does not establish that a minimum raise occurred."
             }
           ],
           "expected": "a",
@@ -14940,12 +14940,12 @@
             {
               "id": "a",
               "text": "Place them in the discard pile temporarily.",
-              "feedback": "Not in this stated situation. Protect your live hand and avoid revealing or interfering with cards. Ask the dealer if uncertain."
+              "feedback": "Putting live cards in the discard area risks losing their identity as a live hand."
             },
             {
               "id": "b",
               "text": "Show their ranks to a neighbor.",
-              "feedback": "Not in this stated situation. Protect your live hand and avoid revealing or interfering with cards. Ask the dealer if uncertain."
+              "feedback": "Revealing private ranks to a neighbor risks exposing information and affecting play."
             },
             {
               "id": "c",
@@ -14980,12 +14980,12 @@
             {
               "id": "b",
               "text": "Give the answer if the friend is a beginner.",
-              "feedback": "Not in this stated situation. Outside assistance during play may violate rules and fairness. This course is for study away from live decisions."
+              "feedback": "A beginner is not exempt from rules about outside assistance during a live hand."
             },
             {
               "id": "c",
               "text": "Use the tool silently so nobody notices.",
-              "feedback": "Not in this stated situation. Outside assistance during play may violate rules and fairness. This course is for study away from live decisions."
+              "feedback": "Concealment does not make unauthorized assistance appropriate."
             },
             {
               "id": "a",
@@ -15018,19 +15018,19 @@
           "prompt": "What should you do?",
           "options": [
             {
-              "id": "c",
-              "text": "Insist the example in this course overrides the venue.",
-              "feedback": "Not in this stated situation. The dealer and floor apply the event or venue rules. Do not alter the game state yourself."
+              "id": "b",
+              "text": "Request clarification through the dealer and, if needed, a floor ruling.",
+              "feedback": "Correct. The dealer and floor apply the event or venue rules. Do not alter the game state yourself."
             },
             {
               "id": "a",
               "text": "Move another player’s chips to correct the pot.",
-              "feedback": "Not in this stated situation. The dealer and floor apply the event or venue rules. Do not alter the game state yourself."
+              "feedback": "Moving another player's chips risks interfering with the table state."
             },
             {
-              "id": "b",
-              "text": "Request clarification through the dealer and, if needed, a floor ruling.",
-              "feedback": "Correct. The dealer and floor apply the event or venue rules. Do not alter the game state yourself."
+              "id": "c",
+              "text": "Insist the example in this course overrides the venue.",
+              "feedback": "A course example cannot override the applicable event or venue rules."
             }
           ],
           "expected": "b",
@@ -15083,7 +15083,7 @@
             {
               "id": "b",
               "text": "It proves the decision was optimal.",
-              "feedback": "Not in this stated situation. Evaluate the assumptions and available information. A single outcome does not settle whether the earlier decision was well reasoned."
+              "feedback": "A loss does not establish optimality either; evaluate the decision independently of the result."
             },
             {
               "id": "c",
@@ -15093,7 +15093,7 @@
             {
               "id": "a",
               "text": "It proves the decision was wrong.",
-              "feedback": "Not in this stated situation. Evaluate the assumptions and available information. A single outcome does not settle whether the earlier decision was well reasoned."
+              "feedback": "A losing outcome can follow a reasonable decision; review the information available at the time."
             }
           ],
           "expected": "c",
@@ -15123,7 +15123,7 @@
             {
               "id": "c",
               "text": "Borrow a small amount and re-enter.",
-              "feedback": "Not in this stated situation. A prior limit only protects you if you honor it. Do not borrow or chase losses. No-wager study remains available."
+              "feedback": "Borrowing to continue after reaching the limit adds financial exposure."
             },
             {
               "id": "a",
@@ -15133,7 +15133,7 @@
             {
               "id": "b",
               "text": "Increase the limit until losses are recovered.",
-              "feedback": "Not in this stated situation. A prior limit only protects you if you honor it. Do not borrow or chase losses. No-wager study remains available."
+              "feedback": "Raising a limit to recover losses defeats the pre-set boundary."
             }
           ],
           "expected": "a",
@@ -15161,19 +15161,19 @@
           "prompt": "Which is an appropriate choice?",
           "options": [
             {
-              "id": "a",
-              "text": "Risk the bill money only in a small game.",
-              "feedback": "Not in this stated situation. Essential expenses and borrowed funds should not be used for gambling. Free practice meets this course’s objectives."
-            },
-            {
               "id": "b",
               "text": "Keep essential funds untouched and use free practice.",
               "feedback": "Correct. Essential expenses and borrowed funds should not be used for gambling. Free practice meets this course’s objectives."
             },
             {
+              "id": "a",
+              "text": "Risk the bill money only in a small game.",
+              "feedback": "Reducing the wager does not make essential bill money available for entertainment."
+            },
+            {
               "id": "c",
               "text": "Use a short-term loan for a larger tournament.",
-              "feedback": "Not in this stated situation. Essential expenses and borrowed funds should not be used for gambling. Free practice meets this course’s objectives."
+              "feedback": "Borrowing creates an additional obligation and is not an appropriate way to fund play."
             }
           ],
           "expected": "b",
@@ -15201,19 +15201,19 @@
           "prompt": "Which is a useful response?",
           "options": [
             {
-              "id": "b",
-              "text": "Continue until the next winning hand.",
-              "feedback": "Not in this stated situation. Fatigue and pressure to recover results are reasons to stop or take a break, not to escalate play."
-            },
-            {
               "id": "c",
               "text": "Take a break or stop the session.",
               "feedback": "Correct. Fatigue and pressure to recover results are reasons to stop or take a break, not to escalate play."
             },
             {
+              "id": "b",
+              "text": "Continue until the next winning hand.",
+              "feedback": "Waiting for a win makes the stopping point depend on an unpredictable result."
+            },
+            {
               "id": "a",
               "text": "Increase the pace of decisions.",
-              "feedback": "Not in this stated situation. Fatigue and pressure to recover results are reasons to stop or take a break, not to escalate play."
+              "feedback": "Faster decisions can compound errors when attention is already impaired."
             }
           ],
           "expected": "c",
@@ -15243,17 +15243,17 @@
             {
               "id": "c",
               "text": "Only whether you won or lost.",
-              "feedback": "Not in this stated situation. A useful review distinguishes what was known, what was modeled and what happened afterward."
+              "feedback": "The result alone cannot distinguish a well-reasoned decision from a poorly reasoned one."
+            },
+            {
+              "id": "b",
+              "text": "Only the size of the final pot.",
+              "feedback": "Final pot size alone omits information and assumptions at the decision point."
             },
             {
               "id": "a",
               "text": "Known facts and assumptions at decision time from later information and result.",
               "feedback": "Correct. A useful review distinguishes what was known, what was modeled and what happened afterward."
-            },
-            {
-              "id": "b",
-              "text": "Only the size of the final pot.",
-              "feedback": "Not in this stated situation. A useful review distinguishes what was known, what was modeled and what happened afterward."
             }
           ],
           "expected": "a",
@@ -15366,14 +15366,14 @@
           "prompt": "Hand A: after the call, which player has the winning best five?",
           "options": [
             {
-              "id": "split",
-              "text": "Tie: share the pot",
-              "feedback": "Not in this stated situation. A has a pair of aces; B has a pair of kings. A wins the 60-counter matched pot."
-            },
-            {
               "id": "a",
               "text": "Player A",
               "feedback": "Correct. A has a pair of aces; B has a pair of kings. A wins the 60-counter matched pot."
+            },
+            {
+              "id": "split",
+              "text": "Tie: share the pot",
+              "feedback": "Not in this stated situation. A has a pair of aces; B has a pair of kings. A wins the 60-counter matched pot."
             },
             {
               "id": "b",
@@ -15934,14 +15934,14 @@
           "prompt": "Check 6 (L25): how many physical KK combinations remain with Kh unavailable?",
           "options": [
             {
-              "id": "3",
-              "text": "3",
-              "feedback": "Correct. Three kings remain. Choose two: 3 × 2 / 2 = 3 distinct combinations. This does not establish an opponent’s frequency."
-            },
-            {
               "id": "4",
               "text": "4",
               "feedback": "Not in this stated situation. Three kings remain. Choose two: 3 × 2 / 2 = 3 distinct combinations. This does not establish an opponent’s frequency."
+            },
+            {
+              "id": "3",
+              "text": "3",
+              "feedback": "Correct. Three kings remain. Choose two: 3 × 2 / 2 = 3 distinct combinations. This does not establish an opponent’s frequency."
             },
             {
               "id": "6",
@@ -16023,12 +16023,12 @@
             {
               "id": "c",
               "text": "Treat the course completion mark as proof of profitable play.",
-              "feedback": "Not in this stated situation. Review the specific misconception with a fresh exercise, and do not risk money or chase losses to test yourself."
+              "feedback": "A completion mark records study progress; it does not demonstrate profitable play."
             },
             {
               "id": "a",
               "text": "Enter a tournament to verify mastery.",
-              "feedback": "Not in this stated situation. Review the specific misconception with a fresh exercise, and do not risk money or chase losses to test yourself."
+              "feedback": "A paid tournament is unnecessary to revisit a missed learning objective."
             },
             {
               "id": "b",

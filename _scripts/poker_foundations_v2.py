@@ -157,6 +157,18 @@ def validate(catalog, bank, public):
                     require(option['id'] in options and option['text'] == capstone.option_label(q['scenario'], option['id']), 'option label does not match the capstone case')
                 elif q['scenario']['kind'] in math_questions.KINDS:
                     require(option['id'] in options and option['text'] == math_questions.option_label(q['scenario'], option['id']), 'option label does not match the scenario')
+                else:
+                    legacy_labels = {'fold-winner': {'a':'Player A','b':'Player B','split':'Both players share the pot'},
+                                     'showdown': {'a':'Player A','b':'Player B','split':'Tie: share the pot'}}
+                    if kind == 'shared-cards':
+                        size = len(scenario['board'])
+                        street, words, total = {3:('flop','three','seven'),4:('turn','four','eight'),5:('river','five','nine')}[size]
+                        labels = {'hero':"Player A's two private cards",
+                                  'board':f'The {words} community cards on the {street}',
+                                  'all':f'All {total} displayed cards'}
+                    else:
+                        labels = legacy_labels.get(kind, {})
+                    require(option['id'] in labels and option['text'] == labels[option['id']], 'legacy option label does not match the scenario')
             require({o['id'] for o in q['options']} == options and q['expected'] == expected, 'incorrect expected answer or choice IDs')
             questions.append(q['id'])
         require(questions == lesson['practiceIds'], ident + ' missing, duplicate or reordered question content')
