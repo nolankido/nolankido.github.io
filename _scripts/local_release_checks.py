@@ -67,6 +67,8 @@ def main() -> int:
     tasks = [
         ('Deterministic build', ['_scripts/build.py', '--check']),
         ('Book pages source/output build', ['_scripts/build_books.py', '--check']),
+        ('Reconciled generated content parity', ['_scripts/strategic_generated_parity.py']),
+        ('Reconciled parity negative controls', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_strategic_generated_parity.py', '-q']),
         ('Player profile build', ['_scripts/build_player_profile.py', '--check']),
         ('Portland video companion build', ['_scripts/build_poker_episode.py', '--check']),
         ('Stand Off video companion build', ['_scripts/build_standoff_episode.py', '--check']),
