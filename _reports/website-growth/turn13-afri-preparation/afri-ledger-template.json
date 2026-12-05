@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "plan_id": "",
+  "plan_sha256": "",
+  "runs": [
+    {
+      "run_id": "R1",
+      "retry_of": null,
+      "task_id": "T1",
+      "configuration_id": "C1",
+      "repeat": 1,
+      "status": "not_started",
+      "actual_model_label": "unknown",
+      "actual_settings": "unknown",
+      "actual_plan_or_api": "unknown",
+      "deviation_notes": "none recorded",
+      "fresh_session": "not_started",
+      "observed_tools": [],
+      "started_at": null,
+      "ended_at": null,
+      "source_access": [
+        {
+          "source_id": "S1",
+          "state": "not_started",
+          "evidence_note": "Run not started"
+        }
+      ],
+      "raw_reference": null,
+      "raw_sha256": null
+    }
+  ],
+  "scores": [
+    {
+      "run_id": "R1",
+      "item_id": "I1",
+      "dimension": "numerical",
+      "state": "missing",
+      "rubric_version": "",
+      "rationale": "Run not started",
+      "response_location": null,
+      "final_reviewer_id": null,
+      "reviews": []
+    }
+  ],
+  "coverage": [
+    {
+      "run_id": "R1",
+      "item_id": "I1",
+      "state": "not_supplied",
+      "note": "Run not started",
+      "response_location": null
+    }
+  ],
+  "review_notes": [],
+  "amendments": [],
+  "corrections": [],
+  "release_notes": []
+}

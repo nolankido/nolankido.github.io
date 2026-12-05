@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-04",
+  "status": "staged_read_only_preflight_not_merge_authorization",
+  "refs": {
+    "main": "b7a354a752da816b11ebf5771b25cd3417ca0f76",
+    "pr483": "e319934e4def688120695ad5f659898822078490",
+    "pr484": "195c2a44f444bed90461bf6256fb552455e2d62c",
+    "pr485": "03dd51cf3edbfab02c3458b3fbc372bc526e0a39"
+  },
+  "overlap_count": 33,
+  "overlaps": {
+    "shared_builders": [
+      "_scripts/book_pages.py",
+      "_scripts/build.py",
+      "_scripts/live_indexability_audit.py"
+    ],
+    "authored_source": [
+      "_source/about.html",
+      "_source/about/accounting-research.html",
+      "_source/bio.html",
+      "_source/books/ai-works-human-decides.html",
+      "_source/books/index.html",
+      "_source/creative/home.html",
+      "_source/home.html",
+      "_source/notes/keep-the-judgment.html",
+      "_source/pages.json",
+      "_source/person-schema.jsonld",
+      "_source/technology/home.html"
+    ],
+    "tests": [
+      "_tests/test_book_pages.py",
+      "_tests/test_profile_public_fact_guide.py",
+      "_tests/test_published_accounting_research.py",
+      "_tests/test_turn109_catalog_identity.py",
+      "_tests/test_turn111_book_migration.py",
+      "_tests/test_turn118_live_author_crawl.py",
+      "_tests/test_turn48_book_reader_journeys.py"
+    ],
+    "generated_or_public": [
+      "about/accounting-research/index.html",
+      "about/index.html",
+      "assets/nolan-kido-identity.jsonld",
+      "bio/index.html",
+      "books/ai-works-human-decides/index.html",
+      "books/index.html",
+      "creative/index.html",
+      "find/index.html",
+      "index.html",
+      "notes/keep-the-judgment/index.html",
+      "sitemap.xml",
+      "technology/index.html"
+    ]
+  },
+  "pr485_overlap_with_other_drafts": [],
+  "replace_targets": [
+    {
+      "target": "_source/home.html",
+      "output": "index.html",
+      "kind": "shared_builder",
+      "note": "Reconcile both versions. Preserve PR483 description in pages.json pending copy decision.",
+      "variants": [
+        {
+          "base": "pr483",
+          "expected_destination_blob": "00340c5d49d680c750956ab12df1f62894cb1d1a",
+          "candidate": "_reports/website-growth/strategic-turn05-home-pr483-candidate.html",
+          "candidate_blob": "5defb2954f33e0e6546d05ff567b220dac90b962",
+          "verification": "reverified_turn14"
+        },
+        {
+          "base": "pr484",
+          "expected_destination_blob": "b1511ef8d0f88cfb1c9051010e43916e788c1f1c",
+          "candidate": "_reports/website-growth/strategic-turn05-home-pr484-candidate.html",
+          "candidate_blob": "9e61ae235a546666e9a0b5ca2a2aa8e5da3c2337",
+          "verification": "reverified_turn14"
+        }
+      ]
+    },
+    {
+      "target": "_source/about.html",
+      "output": "about/index.html",
+      "kind": "shared_builder",
+      "note": "Reconcile both; preserve citations and author identity.",
+      "variants": [
+        {
+          "base": "pr483",
+          "expected_destination_blob": "ecf3768c2568917df0f6804d42db9cd597be4083",
+          "candidate": "_reports/website-growth/strategic-turn06-about-pr483-candidate.html",
+          "candidate_blob": "5447b396276b121fc5ac5b9412ab7112e482e0e4",
+          "verification": "prior_turn_report"
+        },
+        {
+          "base": "pr484",
+          "expected_destination_blob": "dbfd35418190cb974420060556ed2751e340bee3",
+          "candidate": "_reports/website-growth/strategic-turn06-about-pr484-candidate.html",
+          "candidate_blob": "4ed1f6e7a5e8977a7fdde0410f56fefcad1d3f11",
+          "verification": "prior_turn_report"
+        }
+      ]
+    },
+    {
+      "target": "_source/projects.html",
+      "output": "projects/index.html",
+      "kind": "shared_builder",
+      "note": "Prefer PR483 variant if reconciled source matches; preserve its unique source changes.",
+      "variants": [
+        {
+          "base": "pr483",
+          "expected_destination_blob": "3c5b4be03d7328c9b873dbcdd22aa0dea717a6b5",
+          "candidate": "_reports/website-growth/strategic-turn07-projects-pr483-candidate.html",
+          "candidate_blob": "6eb55607f161f1139207a59d3df4160a4b8bed56",
+          "verification": "prior_turn_report"
+        },
+        {
+          "base": "pr484",
+          "expected_destination_blob": "6894c8383fba667b61addf7c4c7287f42bb16e81",
+          "candidate": "_reports/website-growth/strategic-turn07-projects-main-and-pr484-candidate.html",
+          "candidate_blob": "a68c218364db756a3f84d9750bf3456fdf64f756",
+          "verification": "prior_turn_report"
+        }
+      ]
+    },
+    {
+      "target": "_source/books/index.html",
+      "output": "books/index.html",
+      "kind": "standalone_book",
+      "note": "Reconcile both: preserve four-title registry and PR483 reader pathways.",
+      "variants": [
+        {
+          "base": "pr483",
+          "expected_destination_blob": "407772dc5c19dbfeb5396da0478c5aa4efb74c87",
+          "candidate": "_reports/website-growth/strategic-turn09-books-pr483-candidate.html",
+          "candidate_blob": "7b0c18f9d31b10ce6fcfb00e6bc38594218c4ce6",
+          "verification": "prior_turn_report"
+        },
+        {
+          "base": "pr484",
+          "expected_destination_blob": "2237d37755f3a5f598c708d2cbc3de2b4287a71c",
+          "candidate": "_reports/website-growth/strategic-turn09-books-pr484-candidate.html",
+          "candidate_blob": "ed9e044c4fdb2c94fc38b64b26b15f5b8a94926b",
+          "verification": "prior_turn_report"
+        }
+      ]
+    },
+    {
+      "target": "_source/books/ai-works-human-decides.html",
+      "output": "books/ai-works-human-decides/index.html",
+      "kind": "standalone_book",
+      "note": "Reconcile both; retain exact retail and identity evidence.",
+      "variants": [
+        {
+          "base": "pr483",
+          "expected_destination_blob": "6ae190ef82c1d89a791a9b45b5be134a588cbcf9",
+          "candidate": "_reports/website-growth/turn10-book-landings/ai-works-human-decides-pr483-candidate.html",
+          "candidate_blob": "bf8fcc27b65d5037180e7b901c1eb4f754a5d2d9",
+          "verification": "prior_turn_report"
+        },
+        {
+          "base": "pr484",
+          "expected_destination_blob": "60116cb92715fd6a79ff8c4cd0b3690a17966a79",
+          "candidate": "_reports/website-growth/turn10-book-landings/ai-works-human-decides-pr484-candidate.html",
+          "candidate_blob": "d13cbffd45243fa1fbe8da78b47370d8306e76e5",
+          "verification": "prior_turn_report"
+        }
+      ]
+    },
+    {
+      "target": "_source/books/one-workflow-at-a-time.html",
+      "output": "books/one-workflow-at-a-time/index.html",
+      "kind": "standalone_book",
+      "note": "Prefer PR483 variant if exact reconciled source matches.",
+      "variants": [
+        {
+          "base": "pr483",
+          "expected_destination_blob": "693a4a1e236a6635dace11eba1aa9a821592b7ed",
+          "candidate": "_reports/website-growth/turn10-book-landings/one-workflow-at-a-time-pr483-candidate.html",
+          "candidate_blob": "f0295383a2c7600f3e5c5abe76465fbb2068b018",
+          "verification": "prior_turn_report"
+        },
+        {
+          "base": "pr484",
+          "expected_destination_blob": "2c0dc711450205c5916b57f155dad62f46abd310",
+          "candidate": "_reports/website-growth/turn10-book-landings/one-workflow-at-a-time-main-candidate.html",
+          "candidate_blob": "d8bc1758f9504e18aa0b4c2e201e674bce3b94ae",
+          "verification": "prior_turn_report"
+        }
+      ]
+    },
+    {
+      "target": "_source/books/how-to-play-no-limit-texas-holdem.html",
+      "output": "books/how-to-play-no-limit-texas-holdem/index.html",
+      "kind": "standalone_book",
+      "note": "Prefer PR483 variant if exact reconciled source matches.",
+      "variants": [
+        {
+          "base": "pr483",
+          "expected_destination_blob": "f064b40c0c0ba091ab37bec35f733c68d5fd73ba",
+          "candidate": "_reports/website-growth/turn10-book-landings/how-to-play-no-limit-texas-holdem-pr483-candidate.html",
+          "candidate_blob": "60fac9012b2fbec440e4ca69ba6ba0addadcf18f",
+          "verification": "prior_turn_report"
+        },
+        {
+          "base": "pr484",
+          "expected_destination_blob": "0d0e12a904fcb72c8113ac71f7ec514b427d7e0c",
+          "candidate": "_reports/website-growth/turn10-book-landings/how-to-play-no-limit-texas-holdem-main-candidate.html",
+          "candidate_blob": "79f464f04e950be8d083339e50fcebda71cbb636",
+          "verification": "prior_turn_report"
+        }
+      ]
+    },
+    {
+      "target": "_source/books/the-definitive-guide-to-icm.html",
+      "output": "books/the-definitive-guide-to-icm/index.html",
+      "kind": "standalone_book",
+      "note": "PR484 only; retain absence of unverified retailer CTA.",
+      "variants": [
+        {
+          "base": "pr484",
+          "expected_destination_blob": "7519aa60c269183e6835cc5d9aab08224c2c4310",
+          "candidate": "_reports/website-growth/turn10-book-landings/the-definitive-guide-to-icm-pr484-candidate.html",
+          "candidate_blob": "8e32fe561e6124a40aaf0ff6c845e6430b1ec85c",
+          "verification": "prior_turn_report"
+        }
+      ]
+    },
+    {
+      "target": "_source/technology/ai-research.html",
+      "output": "technology/ai-research/index.html",
+      "kind": "shared_builder",
+      "note": "PR484 only; qualify route before enabling strategic links.",
+      "variants": [
+        {
+          "base": "pr484",
+          "expected_destination_blob": "04dfe136563fff6283dd61dd3d589754a3cef5d9",
+          "candidate": "_reports/website-growth/turn11-afri-entry/ai-research-pr484-candidate.html",
+          "candidate_blob": "e9ffba8ba465215ceae54e4359a563676e20f329",
+          "verification": "prior_turn_report"
+        }
+      ]
+    },
+    {
+      "target": "_source/technology/afri-series.html",
+      "output": "technology/ai-research/afri/index.html",
+      "kind": "shared_builder",
+      "note": "PR484 only; latest candidate supersedes Turn11/12 complete variants.",
+      "variants": [
+        {
+          "base": "pr484",
+          "expected_destination_blob": "dc42ff34251572d53f90ae1e7bc056cf9ae73f64",
+          "candidate": "_reports/website-growth/turn13-afri-preparation/afri-series-pr484-candidate.html",
+          "candidate_blob": "7ed8cde52a494d7b0fa445af55db55215aad780a",
+          "verification": "reverified_turn14"
+        }
+      ]
+    },
+    {
+      "target": "downloads/ai-financial-analysis-benchmark-protocol.md",
+      "output": null,
+      "kind": "download",
+      "note": "PR484 only; retain access to historic protocol, prospective revision.",
+      "variants": [
+        {
+          "base": "pr484",
+          "expected_destination_blob": "d07ad5498d814f852f52bd5e7c8fee71b3f3156f",
+          "candidate": "_reports/website-growth/turn12-afri-methodology/benchmark-protocol-candidate.md",
+          "candidate_blob": "b780be6aa0c00c242f61f3a90c21b413655b9392",
+          "verification": "prior_turn_report"
+        }
+      ]
+    }
+  ],
+  "new_assets": [
+    {
+      "source": "_reports/website-growth/strategic-turn05-home-front.css",
+      "target": "assets/strategic-home-front.css",
+      "blob": "947b131a003414ad14b899ca1b2ca2084d2464aa",
+      "page_ids": [
+        "home"
+      ],
+      "method": "versioned shared builder",
+      "verification": "prior_turn_report",
+      "require_absent_or_identical": true
+    },
+    {
+      "source": "_reports/website-growth/strategic-turn06-about-overview.css",
+      "target": "assets/strategic-about-overview.css",
+      "blob": "32ad35ca366e49ed221373767600119bcf5cd109",
+      "page_ids": [
+        "about"
+      ],
+      "method": "versioned shared builder",
+      "verification": "prior_turn_report",
+      "require_absent_or_identical": true
+    },
+    {
+      "source": "_reports/website-growth/strategic-turn07-project-visuals.css",
+      "target": "assets/strategic-project-visuals.css",
+      "blob": "8d92469413cdc95b3a134f6393313f38a7c72248",
+      "page_ids": [
+        "projects"
+      ],
+      "method": "versioned shared builder",
+      "verification": "prior_turn_report",
+      "require_absent_or_identical": true
+    },
+    {
+      "source": "_reports/website-growth/strategic-turn09-book-catalog.css",
+      "target": "assets/strategic-book-catalog.css",
+      "blob": "22c59cfecddba1728ff4bec5d49a28965ffe6a21",
+      "page_ids": [
+        "books"
+      ],
+      "method": "existing versioned standalone link",
+      "verification": "prior_turn_report",
+      "require_absent_or_identical": true
+    },
+    {
+      "source": "_reports/website-growth/turn10-book-landings/strategic-book-landing.css",
+      "target": "assets/strategic-book-landing.css",
+      "blob": "8ff7aaa1f1b109735b0356ce7bfe2920401dbabb",
+      "page_ids": [
+        "four book detail pages"
+      ],
+      "method": "existing versioned standalone link",
+      "verification": "prior_turn_report",
+      "require_absent_or_identical": true
+    },
+    {
+      "source": "_reports/website-growth/turn11-afri-entry/strategic-afri-entry.css",
+      "target": "assets/strategic-afri-entry.css",
+      "blob": "eaab376c02853a2283a416f394dd79a8add1a838",
+      "page_ids": [
+        "ai-research",
+        "afri-series"
+      ],
+      "method": "versioned shared builder",
+      "verification": "prior_turn_report",
+      "require_absent_or_identical": true
+    },
+    {
+      "source": "_reports/website-growth/turn13-afri-preparation/afri-plan-template.json",
+      "target": "downloads/afri-plan-template.json",
+      "blob": "4ff8395d0e7cbde1519f988fb78c3647c420c5d5",
+      "page_ids": [
+        "afri-series"
+      ],
+      "method": "blank or synthetic public asset only",
+      "verification": "prior_turn_report",
+      "require_absent_or_identical": true
+    },
+    {
+      "source": "_reports/website-growth/turn13-afri-preparation/afri-ledger-template.json",
+      "target": "downloads/afri-ledger-template.json",
+      "blob": "67bb2a12fddfe34ffabf1dbfb38f9c012d38aff9",
+      "page_ids": [
+        "afri-series"
+      ],
+      "method": "blank or synthetic public asset only",
+      "verification": "prior_turn_report",
+      "require_absent_or_identical": true
+    },
+    {
+      "source": "_reports/website-growth/turn13-afri-preparation/afri-validate.mjs",
+      "target": "downloads/afri-validate.mjs",
+      "blob": "f30618efe59c6477b9305db9212681c2b7d96edc",
+      "page_ids": [
+        "afri-series"
+      ],
+      "method": "blank or synthetic public asset only",
+      "verification": "prior_turn_report",
+      "require_absent_or_identical": true
+    },
+    {
+      "source": "_reports/website-growth/turn13-afri-preparation/afri-study-preparation-kit.md",
+      "target": "downloads/afri-study-preparation-kit.md",
+      "blob": "b21066e1bea5ee881982031d95a3d059db4b83a2",
+      "page_ids": [
+        "afri-series"
+      ],
+      "method": "blank or synthetic public asset only",
+      "verification": "prior_turn_report",
+      "require_absent_or_identical": true
+    }
+  ],
+  "manual_work": [
+    {
+      "paths": [
+        "_source/site.json",
+        "_source/pages.json",
+        "_source/person-schema.jsonld"
+      ],
+      "reason": "Review Turn03 proposed copy against both prior branches; preserve Person ID, evidence and PR483 home description until editorial decision."
+    },
+    {
+      "paths": [
+        "_source/layout.html",
+        "_scripts/build.py",
+        "_scripts/book_pages.py",
+        "_scripts/build_books.py"
+      ],
+      "reason": "Reconcile shell, standalone book navigation, CSS inclusion and registry. Turn04 reference is not production integration. Accounting research remains nav target until new research routes verified serving."
+    },
+    {
+      "paths": [
+        "_scripts/live_indexability_audit.py",
+        "_scripts/sitemap_contract.py",
+        "_scripts/afri_assets.py",
+        "_scripts/local_release_checks.py"
+      ],
+      "reason": "Preserve both audit contracts, five candidate routes and AFRI evidence status; review download metadata and registered tests."
+    },
+    {
+      "paths": [
+        "index.html",
+        "find/index.html",
+        "sitemap.xml",
+        "assets/nolan-kido-identity.jsonld",
+        "_reports/search-audit.json"
+      ],
+      "reason": "Regenerate via existing pipeline; do not resolve generated conflicts by choosing arbitrary branch copies."
+    }
+  ],
+  "gates": [
+    "Reconcile PR483/484 in isolated nonproduction branch; preserve both unique sets and review all 33 overlaps.",
+    "Exact matching variant only after semantic reconciliation; mismatch or already-applied candidate requires review; never fallback to stale bytes.",
+    "Stage versioned CSS; keep standalone links and check no duplicate styles.",
+    "Use existing builders, actual search audit regeneration, full local tests and browser checks; verify live bytes only after explicit release decision."
+  ]
+}
