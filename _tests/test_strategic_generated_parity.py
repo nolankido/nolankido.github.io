@@ -1,8 +1,10 @@
 """Negative controls for the read-only generated artifact gate, using synthetic files."""
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "_scripts"))
 from strategic_generated_parity import BOOK_PAIRS, LINKS, Elements, META, inspect
 
 
