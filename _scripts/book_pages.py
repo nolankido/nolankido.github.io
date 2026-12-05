@@ -338,7 +338,7 @@ def find_entries(root: Path) -> list[dict]:
     if hub is not None:
         entries.append({"path": HUB_ROUTE, "title": "Books by Nolan Kido",
                         "search_title": HUB_TITLE, "description": HUB_DESCRIPTION,
-                        "interests": ["creative"], "home": "creative",
+                        "interests": ["creative", "technology", "poker"], "home": "creative",
                         "kind": "collection", "date": ""})
     if ai_hub is not None:
         entries.append({"path": AI_HUB_ROUTE, "title": AI_HUB_HEADING,
