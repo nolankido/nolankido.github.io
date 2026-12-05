@@ -73,7 +73,7 @@ class FoundationsV2Tests(unittest.TestCase):
         self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
         self.assertEqual((parsed.scripts, parsed.forms, parsed.open_details), (0, 0, 0))
         self.assertIn('#course-first-pass-title', parsed.links)
-        self.assertIn(pf.HOME + '#beginner-practice', parsed.links)
+        self.assertIn(pf.HOME + '#pf-dashboard', parsed.links)
         self.assertIn(pf.DESK, parsed.links)
         for link in parsed.links:
             if link.startswith('#'):
@@ -88,6 +88,24 @@ class FoundationsV2Tests(unittest.TestCase):
             pf.decorate({'path': '/poker/first-decisions/'}, after, ROOT, cards)
         with self.assertRaises(ValueError):
             pf.decorate({'path': '/poker/first-decisions/'}, '<p>Missing marker</p>', ROOT, cards)
+
+    def test_bidirectional_expanded_sequence_and_explicit_original_handoff(self):
+        lessons = self.catalog['lessons']
+        locations = [l['canonicalPath']+'#'+l['anchor'] for l in lessons]
+        dashboard = pf.HOME + '#pf-dashboard'
+        for i, (lesson, content) in enumerate(zip(lessons, self.bank['lessons'])):
+            with self.subTest(lesson=lesson['id']):
+                html = pf.render(self.catalog, content, cards)
+                nav = re.search(r'<nav class="link-row pf-lesson-next"[\s\S]*?</nav>', html).group()
+                next_href = locations[i+1] if i+1 < len(lessons) else dashboard
+                prev_href = locations[i-1] if i else dashboard
+                self.assertEqual(Markup(nav).links, [next_href, prev_href, pf.DESK])
+                previous_label = ('Previous: '+lessons[i-1]['id']+' '+lessons[i-1]['title']
+                                  if i else 'Return to expanded learning dashboard')
+                self.assertIn(escape(previous_label), nav)
+                self.assertIn('Open original six-stage Study Desk', nav)
+                self.assertNotIn('Previous lesson or course map', nav)
+                self.assertIn('#course-first-pass-title', Markup(html).links)
 
     def test_module1_sequence_and_checkpoint_links(self):
         pilots = self.catalog['lessons'][:5]
