@@ -68,6 +68,23 @@ def pin_links(source, routes):
     return source
 
 
+def pin_card_basics(source, routes):
+    """Pin the three original lesson-start controls without altering exercises."""
+    first = routes[0]
+    label = 'Begin lesson 1</a>'
+    starts = [(pos, raw, value) for pos, raw, value in Anchors(source).tags
+              if value in routes or value == HOME]
+    if (len(starts) != 3 or source.count('>'+label) != 3
+            or any(value != first or not source.startswith(label, pos+len(raw))
+                   for pos, raw, value in starts)):
+        raise ValueError('Unexpected original card-basics start links')
+    for pos, raw, _ in reversed(starts):
+        end = pos + len(raw) + len(label)
+        source = (source[:pos] + pin_links(raw, routes) + 'Begin original lesson 1</a>'
+                  + source[end:])
+    return source
+
+
 def region(source, name):
     opener, closer = REGIONS[name]
     if source.count(opener) != 1:

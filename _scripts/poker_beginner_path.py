@@ -63,7 +63,7 @@ def decorate(page, body, root):
              '<li><a href="#betting-rehearsal">A betting round with counters</a><p>Use this when you lose track of whose turn it is or how many extra chips to add. Take the seats’ turns in one round, then return to the relevant lesson.</p></li></ul>'
              '<p><a href="#beginner-practice">Return to the six-lesson map</a> or <a href="/poker/beginner-checkpoint/#course-hand">attempt the complete-hand finish after the lessons</a>.</p></section>')
     dashboard = poker_foundations_progress.dashboard(poker_foundations_progress.configuration(root, catalog=catalog))
-    addition = dashboard + lessons + tools + hand_trainers.render(root, poker_course.cards) + position_trainer.render(root) + betting_tools.render(root, poker_course.cards) + guided_replays.render(root, poker_course.cards) + context_tools.render(root, poker_course.cards) + equity_tools.render(root, poker_course.cards) + range_explorer.render(root) + poker_hand_lab.render(root) + poker_course.guided_hand(root) + poker_round_practice.render(root)
+    addition = dashboard + lessons + tools + hand_trainers.render(root, poker_course.cards) + position_trainer.render(root) + betting_tools.render(root, poker_course.cards) + guided_replays.render(root, poker_course.cards) + context_tools.render(root, poker_course.cards) + equity_tools.render(root, poker_course.cards) + range_explorer.render(root) + legacy_nav.pin_card_basics(poker_hand_lab.render(root), legacy_nav.ROUTES) + poker_course.guided_hand(root) + poker_round_practice.render(root)
     return body.replace(anchor, addition + anchor, 1)
 
 

@@ -61,7 +61,11 @@ class CourseRouteTests(unittest.TestCase):
         ids=Counter(e.get('id') for e in self.doc.iter() if e.get('id'))
         self.assertEqual(check_menu(choices,ids),MENU_HREFS)
         ready=next(e for e in self.doc.iter('p') if e.get('class')=='hand-basics-ready')
-        self.assertEqual(next(ready.iter('a')).get('href'),'/poker/first-decisions/')
+        self.assertEqual(next(ready.iter('a')).get('href'),'/poker/first-decisions/#course-first-pass-title')
+        card_basics=next(e for e in self.doc.iter('section') if e.get('id')=='card-basics')
+        starts=[a for a in card_basics.iter('a') if ''.join(a.itertext())=='Begin original lesson 1']
+        self.assertEqual([a.get('href') for a in starts],['/poker/first-decisions/#course-first-pass-title']*3)
+        self.assertFalse(any(a.get('href')=='/poker/first-decisions/' for a in card_basics.iter('a')))
         self.assertIn('optional',' '.join(ready.itertext()))
         for name in ['hand-foundations-next','course-practice-return']:
             return_link=next(e for e in self.doc.iter('p') if e.get('class')==name)

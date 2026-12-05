@@ -180,7 +180,8 @@ def page_plan(root):
                       'guided replays':path.guided_replays.render(root,cards),
                       'context tools':path.context_tools.render(root,cards),
                       'equity tools':path.equity_tools.render(root,cards),
-                      'range explorer':path.range_explorer.render(root)}
+                      'range explorer':path.range_explorer.render(root),
+                      'original card basics':legacy_nav.pin_card_basics(path.poker_hand_lab.render(root), legacy_nav.ROUTES)}
     plan[HOME] = (home_fragments, course_assets(root, ('progress','hand-trainers',
         'position-trainer','betting-tools','guided-replays','context-tools','equity-tools','range-explorer')),
         ('pf-dashboard', *TOOLS, 'beginner-practice','card-basics','first-hand-practice','betting-rehearsal','practice-tools',

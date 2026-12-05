@@ -12,6 +12,7 @@ from field_guide_browser import QuietHandler, ROOT
 ROUTE = '/poker/free-poker-learning-path/'
 LESSONS = ['first-decisions', 'starting-hand-decisions', 'first-flop-decisions', 'turn-and-river-decisions', 'ranges-for-beginners', 'betting-with-a-purpose']
 CHECKS = ['cards', 'starting', 'flop', 'river', 'ranges', 'purpose']
+FIRST = '#course-first-pass-title'
 SPACING = '* {line-height:1.5 !important;letter-spacing:.12em !important;word-spacing:.16em !important} p {margin-bottom:2em !important}'
 
 
@@ -53,9 +54,16 @@ def course_route(page,origin,report,shots=None,width=390):
         expect(page.locator(heading)).to_be_in_viewport()
         report['optional_arrivals']+=1
         if target=='#card-basics':
-            enter(page,page.locator('.hand-basics-ready a'))
-            expect(page).to_have_url(origin+'/poker/first-decisions/')
-            page.wait_for_load_state('domcontentloaded')
+            for i in range(3):
+                page.goto(origin+ROUTE+'#card-basics')
+                starts = page.locator('#card-basics').get_by_role('link', name='Begin original lesson 1', exact=True)
+                expect(starts).to_have_count(3)
+                expect(starts.nth(i)).to_have_attribute('href','/poker/first-decisions/'+FIRST)
+                enter(page,starts.nth(i))
+                expect(page).to_have_url(origin+'/poker/first-decisions/'+FIRST)
+                page.wait_for_load_state('domcontentloaded')
+                expect(page.locator(FIRST)).to_be_in_viewport()
+                report['card_basics_arrivals']+=1
             page.goto(origin+ROUTE)
             page.evaluate('()=>document.fonts.ready.then(()=>true)')
         elif target=='#first-hand-practice':
@@ -81,7 +89,7 @@ def main():
     origin = 'http://127.0.0.1:' + str(server.server_port)
     shots = Path(os.environ['SCREENSHOT_DIR']) if os.environ.get('SCREENSHOT_DIR') else None
     if shots: shots.mkdir(parents=True, exist_ok=True)
-    report = {'viewport_checks': 0, 'keyboard_answers': 0, 'path_menus': 0, 'lesson_arrivals': 0, 'return_arrivals': 0, 'course_entries':0,'optional_arrivals':0,'axe': []}
+    report = {'viewport_checks': 0, 'keyboard_answers': 0, 'path_menus': 0, 'lesson_arrivals': 0, 'return_arrivals': 0, 'course_entries':0,'optional_arrivals':0,'card_basics_arrivals':0,'axe': []}
     errors = []
     try:
         with sync_playwright() as pw:
@@ -132,6 +140,7 @@ def main():
                     expect(menu).to_contain_text('Lesson ' + str(index) + ' of 6')
                     expect(menu.locator('span[aria-current="page"]')).to_have_count(1)
                     expect(menu.locator('a[href="/poker/' + slug + '/"]')).to_have_count(0)
+                    expect(menu.locator('a[href="/poker/' + slug + '/'+FIRST+'"]')).to_have_count(0)
                     report['path_menus'] += 1
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
                     page.add_style_tag(content=SPACING)
@@ -148,9 +157,10 @@ def main():
             expect(page).to_have_url(origin + ROUTE + '#beginner-practice')
             for slug in LESSONS:
                 page.goto(origin + ROUTE)
-                link = page.locator('#beginner-practice li h3 a[href="/poker/' + slug + '/"]')
+                link = page.locator('#beginner-practice li h3 a[href="/poker/' + slug + '/'+FIRST+'"]')
                 link.focus(); page.keyboard.press('Enter')
-                expect(page).to_have_url(origin + '/poker/' + slug + '/')
+                expect(page).to_have_url(origin + '/poker/' + slug + '/'+FIRST)
+                expect(page.locator(FIRST)).to_be_in_viewport()
                 report['lesson_arrivals'] += 1
                 menu = page.locator('#beginner-path-navigation')
                 menu.locator('summary').focus(); page.keyboard.press('Enter')
@@ -160,8 +170,9 @@ def main():
             for slug in LESSONS[1:]:
                 page.goto(origin + '/poker/first-decisions/')
                 page.locator('#beginner-path-navigation summary').click()
-                page.locator('#beginner-path-navigation a[href="/poker/' + slug + '/"]').click()
-                expect(page).to_have_url(origin + '/poker/' + slug + '/')
+                page.locator('#beginner-path-navigation a[href="/poker/' + slug + '/'+FIRST+'"]').click()
+                expect(page).to_have_url(origin + '/poker/' + slug + '/'+FIRST)
+                expect(page.locator(FIRST)).to_be_in_viewport()
                 report['lesson_arrivals'] += 1
             page.goto(origin + ROUTE)
             with page.expect_download() as event:
@@ -182,7 +193,8 @@ def main():
             static.locator('#path-check-flop summary').focus(); static.keyboard.press('Enter')
             expect(static.locator('#path-check-flop div')).to_contain_text('9-9-A-6-2')
             static.locator('#path-flop h3 a').focus(); static.keyboard.press('Enter')
-            expect(static).to_have_url(origin + '/poker/first-flop-decisions/')
+            expect(static).to_have_url(origin + '/poker/first-flop-decisions/'+FIRST)
+            expect(static.locator(FIRST)).to_be_in_viewport()
             static.locator('#beginner-path-navigation summary').focus(); static.keyboard.press('Enter')
             expect(static.locator('#beginner-path-navigation nav')).to_be_visible()
             static.locator('#beginner-path-navigation a[href="' + ROUTE + '#beginner-practice"]').focus(); static.keyboard.press('Enter')
