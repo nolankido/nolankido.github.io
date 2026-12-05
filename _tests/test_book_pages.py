@@ -106,7 +106,10 @@ class BookPublicationTests(unittest.TestCase):
         self.assertIn('id="profile-books"', source)
         self.assertIn('href="#profile-books"', source)
         self.assertIn("not independent confirmation of Amazon listing status", public)
-        self.assertIn("four nonfiction book titles", unescape(finder))
+        bio = next(p for p in json.loads((ROOT / "_source/pages.json").read_text()) if p["id"] == "bio")
+        bio_card = re.search(r'<a href="/bio/">[^<]+</a></h3><p class="find-description">(.*?)</p>', finder, re.S)
+        self.assertIsNotNone(bio_card)
+        self.assertEqual(unescape(bio_card.group(1)), bio["description"])
         books = [node for node in rich_public["@graph"] if node["@type"] == "Book"]
         self.assertEqual(len(books), len(book_pages.BOOKS))
         third = next(node for node in books if node["@id"] == book_pages.THIRD_BOOK["@id"])
@@ -131,9 +134,11 @@ class BookPublicationTests(unittest.TestCase):
                     self.assertNotIn(unverified, node)
         meta = json.loads(re.search(
             r'<script type="application/ld\+json">(.*?)</script>', public, re.S).group(1))
-        bio = next(p for p in json.loads((ROOT / "_source/pages.json").read_text()) if p["id"] == "bio")
         self.assertEqual(meta["dateModified"], bio["updated"])
-        self.assertIn("four nonfiction book titles", meta["description"])
+        self.assertEqual(meta["description"], bio["description"])
+        self.assertIn("books and publication notes", meta["description"])
+        self.assertNotIn("three nonfiction book titles", meta["description"])
+        self.assertEqual(len(books), 4)
         sitemap = ElementTree.parse(ROOT / "sitemap.xml")
         bio_rows = [item for item in sitemap.findall(".//{*}url")
                     if item.findtext("{*}loc") == "https://nolankido.com/bio/"]
