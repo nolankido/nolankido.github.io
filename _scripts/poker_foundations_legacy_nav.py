@@ -98,7 +98,8 @@ def issues(source, route, ordered_routes):
     """
     expected = {}
     if route == HOME:
-        expected['entry'] = [ordered_routes[0]+FIRST, '/poker/study/#course-progress', '#card-basics']
+        expected['entry'] = [ordered_routes[0]+'#pf-l01', ordered_routes[0]+FIRST,
+                             '#pf-dashboard', '/poker/study/#course-progress', '#card-basics']
     elif route in ordered_routes:
         i = ordered_routes.index(route)
         next_href = ordered_routes[i+1]+FIRST if i+1 < len(ordered_routes) else CHECKPOINT
