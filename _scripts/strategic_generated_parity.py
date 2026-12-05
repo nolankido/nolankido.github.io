@@ -8,6 +8,7 @@ import argparse
 from html import unescape
 from html.parser import HTMLParser
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -92,7 +93,14 @@ def strict_json(raw):
     def reject_constant(value):
         raise ValueError('nonfinite JSON constant: ' + value)
 
-    return json.loads(raw, object_pairs_hook=object_unique, parse_constant=reject_constant)
+    def finite_float(value):
+        number = float(value)
+        if not math.isfinite(number):
+            raise ValueError('nonfinite JSON number: ' + value)
+        return number
+
+    return json.loads(raw, object_pairs_hook=object_unique,
+                      parse_constant=reject_constant, parse_float=finite_float)
 
 
 def inspect(root: Path):
