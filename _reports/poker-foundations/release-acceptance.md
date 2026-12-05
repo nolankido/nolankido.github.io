@@ -30,7 +30,7 @@ Do not upgrade review status or claim independent approval based only on an AI r
 
 ## Local execution sequence
 
-Current substantive candidate: `d14494c5a80074fb0dffd2876b554a9c7f2dbba3`. The [T19J launcher](poker_foundations_release_launcher_t19j.py) supersedes T19I, requiring the complete ordered receipt and verifying the actual detached candidate worktree. See [T19J receipt verification](turn-19j-release-receipt-verification.md). The substantive candidate and independent-review worksheet remain pinned to the T19I correction. All 13 local launcher regression tests passed; no actual site build pass is claimed.
+Current substantive candidate: `99e77a9d09460ccdbc6687830ff23d4deb6abb55`. Use the [T19K launcher](poker_foundations_release_launcher_t19k.py), which retains the T19J complete-receipt and worktree checks with a new pin for the expanded reverse navigation correction. See [T19K verification](turn-19k-expanded-reverse-navigation.md). The independent-review worksheet's pinned source records remain valid because both curriculum and question-bank blobs are unchanged. The 13 T19J launcher fixture tests passed; the T19K helper's eight scoped tests passed. Full generated-site forward/reverse browser traversal and actual build remain pending.
 
 From a complete checkout of the intended course development branch, verify the current revision with `git rev-parse HEAD`. Install the existing test requirements and local Chromium where needed. Use the repository's existing isolated rebuild:
 
