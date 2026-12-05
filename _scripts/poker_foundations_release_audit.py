@@ -183,7 +183,8 @@ def page_plan(root):
                       'range explorer':path.range_explorer.render(root)}
     plan[HOME] = (home_fragments, course_assets(root, ('progress','hand-trainers',
         'position-trainer','betting-tools','guided-replays','context-tools','equity-tools','range-explorer')),
-        ('pf-dashboard', *TOOLS, 'beginner-practice','card-basics','first-hand-practice','betting-rehearsal','practice-tools'))
+        ('pf-dashboard', *TOOLS, 'beginner-practice','card-basics','first-hand-practice','betting-rehearsal','practice-tools',
+         'beginner-next-step','beginner-next-step-heading','return-practice','return-practice-title'))
     by_id = {l['id']:l for l in bank['lessons']}
     for route in sorted(pf.LEGACY):
         selected = [l for l in lessons if l['canonicalPath']==route]
