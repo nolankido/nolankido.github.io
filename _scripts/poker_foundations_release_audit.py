@@ -29,6 +29,9 @@ class Markup(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids = Counter()
         self.unavailable_ids = Counter()
+        self.disclosure_ids = Counter()
+        self.first_pass_sections = 0
+        self.first_pass_titles = 0
         self.unavailable_recalls = 0
         self.unavailable_assets = []
         self.stack = []
@@ -46,14 +49,23 @@ class Markup(HTMLParser):
                        or tag in {'template', 'noscript'}
                        or 'hidden' in a or 'inert' in a
                        or (a.get('aria-hidden') or '').strip().lower() == 'true')
+        classes = set(a.get('class', '').split())
+        in_disclosure = tag == 'details' or bool(self.stack and self.stack[-1][2])
+        first_pass = tag == 'section' and 'course-first-pass' in classes
+        in_first_pass = first_pass or bool(self.stack and self.stack[-1][3])
+        if first_pass:
+            self.first_pass_sections += 1
         if tag not in self.VOID:
-            self.stack.append((tag, unavailable))
+            self.stack.append((tag, unavailable, in_disclosure, in_first_pass))
         ident = a.get('id')
         if ident:
             self.ids[ident] += 1
             if unavailable:
                 self.unavailable_ids[ident] += 1
-        classes = set(a.get('class', '').split())
+            if in_disclosure:
+                self.disclosure_ids[ident] += 1
+            if tag == 'h2' and ident == 'course-first-pass-title' and in_first_pass:
+                self.first_pass_titles += 1
         if 'data-lesson-id' in a:
             self.lessons.append((a['data-lesson-id'], ident))
         if 'pf-attempt' in classes:
@@ -100,6 +112,20 @@ def inspect_page(html, fragments, assets, required_ids=(), *, observed=None):
     for label, fragment in fragments.items():
         if not fragment or html.count(fragment) != 1:
             issues.append('missing, stale or repeated fragment: ' + label)
+    if 'page paths' in fragments:
+        # Match the actual page-batch insertion contract, not just membership.
+        # The chooser and every expanded lesson are contiguous before the
+        # original section. Only question-level disclosures may enclose targets.
+        assembled = '\n'.join(fragments.values()) + '\n<section class="course-first-pass"'
+        if html.count(assembled) != 1:
+            issues.append('shared lesson batch placement mismatch')
+        if observed.first_pass_sections != 1 or observed.first_pass_titles != 1:
+            issues.append('original short-lesson heading/section mismatch')
+        primary = {'pf-page-paths', 'pf-page-paths-title', 'course-first-pass-title'}
+        primary.update(ident for _, ident in expected.lessons if ident)
+        for ident in sorted(primary):
+            if observed.disclosure_ids[ident]:
+                issues.append('primary learning target inside disclosure: ' + ident)
     for ident in sorted(set(expected.ids) | set(required_ids)):
         if observed.ids[ident] != 1:
             issues.append('missing or duplicate target: ' + ident)
