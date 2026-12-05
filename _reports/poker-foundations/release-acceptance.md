@@ -12,11 +12,13 @@ Development candidate only. No approval is implied by creating this checklist. R
 | Python regression | Existing full historical suite and all registered course modules pass, including recall, page batch, accessibility and parity regressions | Scoped tests only; no full-suite claim |
 | JavaScript regression | All seven standalone Node suites meet receipt floors; 33/33 progress tests run through Python wrapper | Prior scoped V8 results; complete real Node gate pending |
 | Generated-page browser | Existing browser inventory passes including the expanded continuity and two-path navigation journeys; desktop/mobile widths, keyboard, no-script, enlarged text, real storage and native fragment arrival | Isolated fixture results only. The T19F chooser helpers passed 24 fixture cases; the actual generated-site journey remains unexecuted because loopback access is blocked in the current environment |
-| Independent teaching review | Reviewer checks each lesson, worked example, recall points and its assigned questions; resolves any material factual, clarity or answer issues | Pending; no reviewer or observed learner data claimed |
+| Independent teaching review | Reviewer checks each lesson, worked example, recall points and its assigned questions; resolves any material factual, clarity or answer issues | [Source-linked blank worksheet ready](independent-teaching-review-worksheet.md); all 330 lesson/question dispositions remain NOT REVIEWED; no reviewer or learner outcomes claimed |
 | Publication review | Owner reviews exact regenerated diff and separate teaching and technical evidence; explicit decision to publish or retain draft | Pending |
 | Live verification after authorized publication | Fetch the exact published course routes and asset versions; confirm expected bytes/anchors and real production browser journeys | Not applicable before release |
 
 ## Reviewer record (blank)
+
+Use the [T19H source-bound review worksheet](independent-teaching-review-worksheet.md) for the 30 lessons and 300 questions. Copy it to private storage before completing it. Its links pin the substantive technical candidate; if source changes, review the changed records at the new revision. The [T19H verification report](turn-19h-teaching-review-handoff.md) records the separate structural source checks, not approval.
 
 Candidate revision: [not recorded]
 
