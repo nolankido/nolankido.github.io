@@ -1,4 +1,5 @@
 """A visible course sequence, optional repair tools and the exact predecessor."""
+from collections import Counter
 from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
@@ -9,6 +10,7 @@ import html5lib
 from test_site import ROOT, build
 import poker_course
 import course_route_history as history
+from course_home_contract import HOME_ORDER, MENU_HREFS, expected_home_ids, check_menu
 
 
 class CourseRouteTests(unittest.TestCase):
@@ -37,11 +39,8 @@ class CourseRouteTests(unittest.TestCase):
 
     def test_entrance_and_map_expose_the_course_before_all_supporting_tools(self):
         ids=[e.get('id') for e in self.doc.iter() if e.get('id')]
-        ordered=['beginner-practice','course-finish','practice-tools','card-basics','first-hand-practice','betting-rehearsal','how-to-use']
-        self.assertEqual(sorted(ordered,key=ids.index),ordered)
-        for ident in self.baseline['course_anchors']:
-            self.assertEqual(ids.count(ident),1,ident)
-        self.assertEqual(set(ids)-set(self.baseline['course_anchors']),{'practice-tools'})
+        self.assertEqual(Counter(ids),expected_home_ids(self.baseline['course_anchors']))
+        self.assertEqual(sorted(HOME_ORDER,key=ids.index),list(HOME_ORDER))
         intro=next(e for e in self.doc.iter('div') if 'course-entry-actions' in e.get('class','').split())
         self.assertLess(self.html.index('course-entry-actions'),self.html.index('class="reader-meta"'))
         primary=next(a for a in intro.iter('a') if a.get('class')=='button')
@@ -52,14 +51,15 @@ class CourseRouteTests(unittest.TestCase):
                           '#pf-dashboard','/poker/study/#course-progress','#card-basics'])
         course=next(e for e in self.doc.iter('section') if e.get('id')=='beginner-practice')
         self.assertEqual([a.get('href') for h in course.iter('h3') for a in h.iter('a')],['/poker/'+slug+'/#course-first-pass-title' for slug,_ in poker_course.LESSONS])
-        self.assertLess(len(re.sub('<[^>]+>',' ',self.html.split('id="beginner-practice"')[0]).split()),1000)
+        # The expanded dashboard is now the first course map. Keep the original
+        # introduction budget before the first learning path, not both maps.
+        self.assertLess(len(re.sub('<[^>]+>',' ',self.html.split('id="pf-dashboard"')[0]).split()),1000)
 
     def test_optional_menu_and_card_basics_provide_real_continuations(self):
         menu=next(e for e in self.doc.iter('section') if e.get('class')=='course-tool-menu')
         choices=next(menu.iter('ul'))
-        self.assertEqual([next(li.iter('a')).get('href') for li in choices],['#card-basics','#first-hand-practice','#betting-rehearsal'])
-        for li in choices:
-            self.assertGreater(len(' '.join(li.itertext()).split()),20)
+        ids=Counter(e.get('id') for e in self.doc.iter() if e.get('id'))
+        self.assertEqual(check_menu(choices,ids),MENU_HREFS)
         ready=next(e for e in self.doc.iter('p') if e.get('class')=='hand-basics-ready')
         self.assertEqual(next(ready.iter('a')).get('href'),'/poker/first-decisions/')
         self.assertIn('optional',' '.join(ready.itertext()))
