@@ -29,3 +29,11 @@ def feedback_summary(heading_id=None):
     label = heading+'-feedback-label'
     return ('<summary aria-labelledby="'+label+' '+heading+'">'
             '<span id="'+label+'">Check your explanation</span></summary>')
+
+
+def previous_destination(previous, *, home):
+    """Stay in the expanded path even when no previous pilot is available."""
+    if previous is None or previous['status'] != 'pilot':
+        return home + '#pf-dashboard', 'Return to expanded learning dashboard'
+    return (previous['canonicalPath'] + '#' + previous['anchor'],
+            'Previous: ' + previous['id'] + ' ' + previous['title'])
