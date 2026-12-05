@@ -79,7 +79,7 @@ class Turn88HumanDecisionLab(unittest.TestCase):
     def test_books_catalog_source_public_parity_and_identity(self):
         self.assertEqual(BOOKS_SOURCE.read_text(encoding='utf-8'), self.books)
         self.assertIsNotNone(book_pages.hub_record(ROOT))
-        self.assertEqual(len(book_pages.BOOKS), 3)
+        self.assertEqual(len(book_pages.BOOKS), 4)
         self.assertEqual(lab_problems(self.books), [])
         self.assertEqual(self.books.count(LAB), 1)
 
@@ -162,7 +162,8 @@ class Turn88HumanDecisionLab(unittest.TestCase):
             r'<script type="application/ld\+json">(.*?)</script>',
             self.books, re.S).group(1))
         self.assertEqual(schema['dateModified'], book_pages.UPDATED)
-        self.assertEqual(len(schema['mainEntity']['itemListElement']), 3)
+        self.assertEqual(schema['mainEntity']['itemListElement'], book_pages.entity_list())
+        self.assertEqual(len(schema['mainEntity']['itemListElement']), 4)
         self.assertEqual(schema['mainEntity']['itemListElement'][2]['item'], book_pages.THIRD_BOOK)
         self.assertEqual(self.books.count('id="books-retailer-evidence"'), 1)
         self.assertIn('not independently verified', self.books)
