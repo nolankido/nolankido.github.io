@@ -60,5 +60,22 @@ class LessonAccessTests(unittest.TestCase):
         self.assertIn('&quot;',html)
         self.assertFalse(any(t=='script' for t,a in Markup(html).tags))
 
+    def test_first_expanded_lesson_returns_to_its_own_dashboard(self):
+        home = '/poker/free-poker-learning-path/'
+        self.assertEqual(access.previous_destination(None, home=home),
+                         (home+'#pf-dashboard', 'Return to expanded learning dashboard'))
+
+    def test_planned_previous_lesson_is_not_a_destination(self):
+        home = '/poker/free-poker-learning-path/'
+        previous = {'id':'L01', 'status':'planned', 'canonicalPath':None, 'anchor':None}
+        self.assertEqual(access.previous_destination(previous, home=home),
+                         (home+'#pf-dashboard', 'Return to expanded learning dashboard'))
+
+    def test_previous_pilot_has_exact_fragment_and_specific_label(self):
+        previous = {'id':'L09', 'status':'pilot', 'canonicalPath':'/poker/starting-hand-decisions/',
+                    'anchor':'pf-l09', 'title':'Minimum raises and all-ins'}
+        self.assertEqual(access.previous_destination(previous, home='/poker/free-poker-learning-path/'),
+                         ('/poker/starting-hand-decisions/#pf-l09', 'Previous: L09 Minimum raises and all-ins'))
+
 
 if __name__=='__main__':unittest.main()
