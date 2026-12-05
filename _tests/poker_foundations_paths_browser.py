@@ -90,9 +90,36 @@ def verify_original_controls(page, route):
     return 2+3+len(expected)
 
 
+def verify_home_entry(page, origin):
+    """The two paths have distinct, accessible start and resume controls."""
+    expected = [
+        ('Start expanded draft course', ROUTES[0]+'#pf-l01', ROUTES[0]+'#pf-l01'),
+        ('Start original six-stage course', ROUTES[0]+FIRST, ROUTES[0]+FIRST),
+        ('Resume expanded lessons', '#pf-dashboard', DASH),
+        ('Original Study Desk', '/poker/study/#course-progress', '/poker/study/#course-progress'),
+        ('New to cards?', '#card-basics', HOME+'#card-basics'),
+    ]
+    for i, (label, href, destination) in enumerate(expected):
+        page.goto(origin+HOME)
+        entry = page.locator('.course-entry-actions')
+        expect(entry).to_have_count(1)
+        expect(entry).to_be_visible()
+        require(links(entry.locator('a')) == [x[1] for x in expected], 'Wrong course entry paths')
+        require(entry.evaluate('(el) => el.scrollWidth <= el.clientWidth + 1'), 'Course entry overflow')
+        link = entry.get_by_role('link', name=label, exact=True)
+        expect(link).to_have_count(1)
+        box = link.bounding_box()
+        require(box is not None and box['height'] >= 43.9, 'Course entry link too small: '+label)
+        target = follow(page, link, href, origin+destination, destination.split('#')[1])
+        if i == 0:
+            expect(target).to_have_attribute('data-lesson-id', 'L01')
+            expect(target.locator('#pf-l01-title')).to_be_in_viewport()
+    return len(expected)
+
+
 def verify_original_journey(page, origin):
     page.goto(origin+HOME)
-    entry = page.locator('.course-entry-actions a.button')
+    entry = page.locator('.course-entry-actions').get_by_role('link', name='Start original six-stage course', exact=True)
     expect(entry).to_have_attribute('href', ROUTES[0]+FIRST)
     start = page.locator('#beginner-practice .course-start a')
     expect(start).to_have_attribute('href', ROUTES[0]+FIRST)
@@ -132,7 +159,7 @@ def verify(browser, origin, catalog):
             'Expected all 30 authored draft lessons')
     require(set(l['canonicalPath'] for l in lessons)==set(ROUTES), 'Unexpected shared route inventory')
     result = {'shared_page_cases':0, 'local_arrivals':0, 'chooser_links':0,
-              'original_control_links':0, 'dashboard_arrivals':0, 'original_journey_arrivals':0}
+              'original_control_links':0, 'dashboard_arrivals':0, 'original_journey_arrivals':0, 'header_arrivals':0}
     errors = []
     for javascript in (True, False):
         for width in WIDTHS:
@@ -141,6 +168,7 @@ def verify(browser, origin, catalog):
             try:
                 page = ctx.new_page()
                 page.on('pageerror', lambda exc: errors.append(str(exc)))
+                result['header_arrivals'] += verify_home_entry(page, origin)
                 for route in ROUTES:
                     selected = [l for l in lessons if l['canonicalPath']==route]
                     page.goto(origin+route)
