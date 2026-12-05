@@ -105,6 +105,23 @@ def verify(browser, origin, lessons):
         dashboard = arrive(page,origin,HOME)
         for href in hrefs:
             expect(dashboard.locator(f'a[href="{href}"]').first).to_be_visible()
+        # Traverse every expanded previous link in reverse, without scripts.
+        page.goto(origin + hrefs[-1])
+        for i in reversed(range(len(lessons))):
+            current = arrive(page, origin, hrefs[i])
+            expect(current).to_have_attribute('data-lesson-id', lessons[i]['id'])
+            prev_href = hrefs[i-1] if i else HOME
+            prev_label = ('Previous: '+lessons[i-1]['id']+' '+lessons[i-1]['title']
+                          if i else 'Return to expanded learning dashboard')
+            controls = current.locator('.pf-lesson-next a')
+            expect(controls).to_have_count(3)
+            previous = controls.nth(1)
+            expect(previous).to_have_attribute('href', prev_href)
+            expect(previous).to_have_text(prev_label)
+            expect(controls.nth(2)).to_have_text('Open original six-stage Study Desk')
+            previous.press('Enter')
+            arrive(page, origin, prev_href)
+        assert page.evaluate('(k)=>localStorage.getItem(k)',KEY) is None
         # A question in optional practice must be reachable by its native
         # fragment, without opening the nested answer feedback disclosure.
         lesson = lessons[2]
@@ -120,7 +137,7 @@ def verify(browser, origin, lessons):
     finally:
         ctx.close()
     assert not errors,errors
-    return {'sequential_lessons':30,'native_dashboard_links':30,'cached_event_cases':1,'optional_question_arrivals_without_js':1,'legacy_and_unrelated_storage_preserved':True}
+    return {'sequential_lessons':30,'native_dashboard_links':30,'reverse_arrivals_without_js':30,'cached_event_cases':1,'optional_question_arrivals_without_js':1,'legacy_and_unrelated_storage_preserved':True}
 
 
 def main():
