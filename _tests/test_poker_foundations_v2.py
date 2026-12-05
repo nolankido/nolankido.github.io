@@ -194,6 +194,19 @@ class FoundationsV2Tests(unittest.TestCase):
         self.assertIn('Module checkpoint:',last)
         self.assertIn('Poker Mathematics and Reasoning',last)
 
+    def test_l20_river_action_remains_open_until_final_response(self):
+        lesson, content = self.catalog['lessons'][19], self.bank['lessons'][19]
+        self.assertEqual(lesson['id'], 'L20')
+        self.assertEqual((lesson['contentVersion'], content['contentVersion']), (2, 2))
+        html = pf.render(self.catalog, content, cards)
+        self.assertIn('On the river there is no next community card, but legal bets, raises, calls and folds can still follow until the betting round ends.', html)
+        self.assertNotIn('on the river they do not.', html)
+        self.assertIn('B bets 10, A raises to 20 total, and B calls 10 more.', html)
+        self.assertIn('pot goes from 40 to 40, 50, 70 and 80', html)
+        self.assertIn('Only then does betting end', html)
+        self.assertEqual(html.count('Check your explanation'), 8)
+        self.assertEqual(Markup(html).open_details, 0)
+
     def test_module5_sequence_and_math_boundary(self):
         pilots = self.catalog['lessons'][20:25]
         locations = [l['canonicalPath']+'#'+l['anchor'] for l in pilots]
