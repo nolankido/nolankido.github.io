@@ -150,7 +150,17 @@ def verify_original_journey(page, origin):
     menu.locator('summary').press('Enter')
     follow(page, menu.locator('nav a').first, ROUTES[1]+FIRST,
            origin+ROUTES[1]+FIRST, FIRST[1:])
-    return 15  # entry + six forward + six previous + map start + menu
+    # Preserve the original checkpoint and later-review native handoffs.
+    page.goto(origin+HOME+'#beginner-practice')
+    follow(page, page.locator('#beginner-practice a[href="#beginner-next-step"]'),
+           '#beginner-next-step', origin+HOME+'#beginner-next-step', 'beginner-next-step')
+    expect(page.locator('#beginner-next-step-heading')).to_be_in_viewport()
+    follow(page, page.locator('#beginner-next-step a[href="#return-practice"]'),
+           '#return-practice', origin+HOME+'#return-practice', 'return-practice')
+    expect(page.locator('#return-practice-title')).to_be_in_viewport()
+    follow(page, page.locator('#return-practice a[href="/poker/beginner-checkpoint/#course-hand"]'),
+           CHECKPOINT+'#course-hand', origin+CHECKPOINT+'#course-hand', 'course-hand')
+    return 18  # prior fifteen arrivals plus three review handoffs
 
 
 def verify(browser, origin, catalog):
