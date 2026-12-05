@@ -44,12 +44,31 @@ class LegacyNavigationTests(unittest.TestCase):
                 self.assertTrue(nav.issues(raw,ROUTES[i],ROUTES))
 
     def test_home_entry_links(self):
-        raw = block('entry',[ROUTES[0],'/poker/study/#course-progress','#card-basics']) + block('map',[ROUTES[0]+nav.FIRST]+[r+nav.FIRST for r in ROUTES])
+        entry = [ROUTES[0]+'#pf-l01', ROUTES[0], '#pf-dashboard', '/poker/study/#course-progress', '#card-basics']
+        raw = block('entry',entry) + block('map',[ROUTES[0]+nav.FIRST]+[r+nav.FIRST for r in ROUTES])
         self.assertEqual(nav.issues(raw,nav.HOME,ROUTES),['original navigation destination mismatch: entry'])
         fixed = nav.pin_region(raw,'entry',ROUTES)
         self.assertEqual(nav.issues(fixed,nav.HOME,ROUTES),[])
-        self.assertIn(ROUTES[0]+nav.FIRST,fixed)
+        start, end = nav.region(fixed,'entry')
+        self.assertEqual(nav.Anchors(fixed[start:end]).links,
+                         [ROUTES[0]+'#pf-l01', ROUTES[0]+nav.FIRST, '#pf-dashboard',
+                          '/poker/study/#course-progress', '#card-basics'])
         self.assertIn('original navigation destination mismatch: map',nav.issues(fixed.replace(ROUTES[2]+nav.FIRST,ROUTES[2]),nav.HOME,ROUTES))
+
+    def test_home_entry_rejects_confused_start_and_resume_paths(self):
+        expected = [ROUTES[0]+'#pf-l01', ROUTES[0]+nav.FIRST, '#pf-dashboard',
+                    '/poker/study/#course-progress', '#card-basics']
+        course_map = block('map',[ROUTES[0]+nav.FIRST]+[r+nav.FIRST for r in ROUTES])
+        self.assertEqual(nav.issues(block('entry',expected)+course_map,nav.HOME,ROUTES),[])
+        for bad in ([expected[1],expected[0],*expected[2:]],
+                    [ROUTES[0],*expected[1:]],
+                    [expected[0],ROUTES[0],*expected[2:]],
+                    [*expected[:2],expected[3],*expected[3:]],
+                    [*expected[:3],expected[2],expected[4]],
+                    expected[:2]+expected[3:]):
+            with self.subTest(links=bad):
+                self.assertEqual(nav.issues(block('entry',bad)+course_map,nav.HOME,ROUTES),
+                                 ['original navigation destination mismatch: entry'])
 
     def test_map_all_stage_links(self):
         raw = ''.join(a(r) for r in ROUTES)+a(nav.HOME)+a(ROUTES[0]+'#pf-l01')
