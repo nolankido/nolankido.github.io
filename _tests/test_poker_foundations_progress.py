@@ -109,6 +109,6 @@ class ExpandedProgressTests(unittest.TestCase):
     def test_node_state_machine(self):
         run=subprocess.run(['node',str(ROOT/'_tests/test_poker_foundations_progress.cjs')],cwd=ROOT,capture_output=True,text=True)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
-        self.assertIn('33/33 progress tests passed',run.stdout)
+        self.assertIn('34/34 progress tests passed',run.stdout)
 
 if __name__=='__main__':unittest.main()
