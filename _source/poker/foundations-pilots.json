@@ -11712,16 +11712,16 @@
     },
     {
       "id": "L20",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "teach": [
         "A value bet is intended to obtain calls from worse hands. A bluff is intended to induce folds from better hands. Real bets can serve more than one purpose, and these labels describe an intention, not proof that a bet has positive expected value.",
-        "A check adds no chips now and passes the action when checking is available. It can keep the pot smaller at that moment or allow the next card if all remaining players check. Another player may still bet. Checking is not necessarily weak or passive strategy.",
-        "Consider which worse hands might call, which better hands might fold, possible responses including raises, the price and your position. On earlier streets, future cards and future decisions matter; on the river they do not.",
+        "A check adds no chips now and passes the action when checking is available. It can keep the pot smaller at that moment. If all remaining players check and action closes, an earlier street proceeds to the next board card; on the river the hand goes to showdown. Another player may still bet before action closes. Checking is not necessarily weak or passive strategy.",
+        "Consider which worse hands might call, which better hands might fold, possible responses including raises, the price and your position. On earlier streets, future cards and future betting decisions matter. On the river there is no next community card, but legal bets, raises, calls and folds can still follow until the betting round ends.",
         "The size or appearance of a bet alone does not establish a player’s hand, motive or profitability. In these exercises the stated goal is supplied; the task is to classify it or recognize missing evidence, not find an optimal betting action."
       ],
       "worked": {
-        "setup": "In a fictional river spot, a player bets because they expect some worse pairs to call. In a different spot, a player bets because they hope a better pair will fold. A third player checks when no bet is outstanding.",
-        "answer": "The first intention is value and the second bluff; the third action adds no chips immediately. None of those descriptions proves the action earns more than alternatives. Compare assumptions, responses and context."
+        "setup": "In a fictional river spot, a player bets because they expect some worse pairs to call. In a different spot, a player bets because they hope a better pair will fold. A third player checks when no bet is outstanding. In a separate fictional heads-up river exercise, the pot is 40 counters, both players have ample chips, and there are no fees or side pots. A checks, B bets 10, A raises to 20 total, and B calls 10 more.",
+        "answer": "The first intention is value and the second bluff; the third action adds no chips immediately. None of those descriptions proves the action earns more than alternatives. In the separate river exercise, A's check leaves the pot at 40, B's bet makes it 50, A's full raise adds 20 to make 70, and B's additional call of 10 makes 80. Only then does betting end; the two eligible hands go to showdown with no new board card. This is an action-and-pot example, not a recommended betting line."
       },
       "questions": [
         {
@@ -12083,11 +12083,11 @@
         "A value intention does not guarantee worse hands call.",
         "Checking does not guarantee that no opponent bets."
       ],
-      "recall": "Given an observed bet, state what evidence is missing before calling it value or bluff. Explain one purpose of checking.",
+      "recall": "Given an observed bet, state what evidence is missing before calling it value or bluff. Explain one purpose of checking and reconstruct the river pot after the check, bet, raise and call.",
       "video": null,
       "recallCheck": [
         "An observed bet alone does not reveal whether the player intends worse hands to call or better hands to fold. You need a stated goal or a model of holdings and responses.",
-        "Checking passes the action without adding chips at that moment. It can keep the pot smaller now, but another player may bet.",
+        "Checking passes the action without adding chips at that moment. Another player may bet even on the river. In the worked river sequence the pot goes from 40 to 40, 50, 70 and 80; no further board card follows.",
         "A stated purpose is not proof of profit or optimal play."
       ]
     },
