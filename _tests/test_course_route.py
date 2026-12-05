@@ -45,10 +45,13 @@ class CourseRouteTests(unittest.TestCase):
         intro=next(e for e in self.doc.iter('div') if 'course-entry-actions' in e.get('class','').split())
         self.assertLess(self.html.index('course-entry-actions'),self.html.index('class="reader-meta"'))
         primary=next(a for a in intro.iter('a') if a.get('class')=='button')
-        self.assertEqual(primary.get('href'),'/poker/first-decisions/')
-        self.assertIn('#card-basics',[a.get('href') for a in intro.iter('a')])
+        self.assertEqual(primary.get('href'),'/poker/first-decisions/#pf-l01')
+        self.assertIn('Start expanded draft course',''.join(primary.itertext()))
+        self.assertEqual([a.get('href') for a in intro.iter('a')],
+                         ['/poker/first-decisions/#pf-l01','/poker/first-decisions/#course-first-pass-title',
+                          '#pf-dashboard','/poker/study/#course-progress','#card-basics'])
         course=next(e for e in self.doc.iter('section') if e.get('id')=='beginner-practice')
-        self.assertEqual([a.get('href') for h in course.iter('h3') for a in h.iter('a')],['/poker/'+slug+'/' for slug,_ in poker_course.LESSONS])
+        self.assertEqual([a.get('href') for h in course.iter('h3') for a in h.iter('a')],['/poker/'+slug+'/#course-first-pass-title' for slug,_ in poker_course.LESSONS])
         self.assertLess(len(re.sub('<[^>]+>',' ',self.html.split('id="beginner-practice"')[0]).split()),1000)
 
     def test_optional_menu_and_card_basics_provide_real_continuations(self):
