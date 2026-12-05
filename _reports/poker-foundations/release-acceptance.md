@@ -10,7 +10,7 @@ Development candidate only. No approval is implied by creating this checklist. R
 | Generated-course parity | Read-only parity auditor passes all nine routes; totals 30/300/30/12; no missing/stale fragments, duplicate course anchors or asset versions; legacy routes remain separate | Blocked: committed expanded outputs are absent |
 | Deterministic site rebuild | Existing book/site builders run; deterministic checks, HTML5, link/fragment checks and generated search audit pass | Not run on complete checkout |
 | Python regression | Existing full historical suite and all registered course modules pass, including recall, page batch, accessibility and parity regressions | Scoped tests only; no full-suite claim |
-| JavaScript regression | All seven standalone Node suites meet receipt floors; 33/33 progress tests run through Python wrapper | Prior scoped V8 results; complete real Node gate pending |
+| JavaScript regression | All seven standalone Node suites meet receipt floors; 34/34 progress tests run through Python wrapper | T19I: all 34 test bodies passed in scoped V8 execution; complete real Node gate pending |
 | Generated-page browser | Existing browser inventory passes including the expanded continuity and two-path navigation journeys; desktop/mobile widths, keyboard, no-script, enlarged text, real storage and native fragment arrival | Isolated fixture results only. The T19F chooser helpers passed 24 fixture cases; the actual generated-site journey remains unexecuted because loopback access is blocked in the current environment |
 | Independent teaching review | Reviewer checks each lesson, worked example, recall points and its assigned questions; resolves any material factual, clarity or answer issues | [Source-linked blank worksheet ready](independent-teaching-review-worksheet.md); all 330 lesson/question dispositions remain NOT REVIEWED; no reviewer or learner outcomes claimed |
 | Publication review | Owner reviews exact regenerated diff and separate teaching and technical evidence; explicit decision to publish or retain draft | Pending |
@@ -18,7 +18,7 @@ Development candidate only. No approval is implied by creating this checklist. R
 
 ## Reviewer record (blank)
 
-Use the [T19H source-bound review worksheet](independent-teaching-review-worksheet.md) for the 30 lessons and 300 questions. Copy it to private storage before completing it. Its links pin the substantive technical candidate; if source changes, review the changed records at the new revision. The [T19H verification report](turn-19h-teaching-review-handoff.md) records the separate structural source checks, not approval.
+Use the [source-bound review worksheet, repinned at T19I](independent-teaching-review-worksheet.md) for the 30 lessons and 300 questions. Copy it to private storage before completing it. Its links pin the substantive technical candidate; if source changes, review the changed records at the new revision. The [T19H verification report](turn-19h-teaching-review-handoff.md) records the separate structural source checks, not approval.
 
 Candidate revision: [not recorded]
 
@@ -29,6 +29,8 @@ For each module M01 through M06 (five lessons each), record lesson IDs reviewed,
 Do not upgrade review status or claim independent approval based only on an AI review, a populated draft, or passing automated tests. Keep release claims proportional to evidence.
 
 ## Local execution sequence
+
+Current substantive candidate: `d14494c5a80074fb0dffd2876b554a9c7f2dbba3`. The T19I launcher supersedes the T19G launcher because Lesson 20 has changed. See [T19I correction and verification](turn-19i-river-action-correction.md).
 
 From a complete checkout of the intended course development branch, verify the current revision with `git rev-parse HEAD`. Install the existing test requirements and local Chromium where needed. Use the repository's existing isolated rebuild:
 
