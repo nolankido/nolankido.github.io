@@ -30,7 +30,9 @@ Do not upgrade review status or claim independent approval based only on an AI r
 
 ## Local execution sequence
 
-Current substantive candidate: `0f86971313c14a69125259a1e758731ad50162d0`. Use the [T19S launcher](poker_foundations_release_launcher_t19s.py), retaining complete receipt/worktree checks and adding restored original review paths and strict current-home contracts. Curriculum and bank blobs are unchanged, so the independent-review worksheet remains valid. All T19M through T19S results are scoped evidence; full checkout/build, exact historical source/output hash reconciliation, generated-output parity, browser traversal and independent teaching review remain pending.
+Current substantive candidate: `0f86971313c14a69125259a1e758731ad50162d0`. Use the [T19T launcher](poker_foundations_release_launcher_t19t.py), retaining complete receipt/worktree checks and permitting an explicit full local repository. Curriculum and bank blobs are unchanged, so the independent-review worksheet remains valid. All T19M through T19S results are scoped evidence; full checkout/build, exact historical source/output hash reconciliation, generated-output parity, browser traversal and independent teaching review remain pending.
+
+Before reconciling historical tests, inspect the [T19U historical delta inventory](t19u-history-inventory.json) and run `python _reports/poker-foundations/history_inventory_t19u.py /path/to/full-local-repository` with all three pinned commits available. Main already changed 142 frozen source files and 121 frozen outputs before the course branch; the archived workflow is absent. The substantive course candidate changes 11 source paths and adds 55, with no changed committed index.html paths. Do not reset historical hashes or restore an active workflow. The inventory verifies committed objects, not regenerated output or release acceptance.
 
 From a complete checkout of the intended course development branch, verify the current revision with `git rev-parse HEAD`. Install the existing test requirements and local Chromium where needed. Use the repository's existing isolated rebuild:
 

@@ -1,0 +1,2167 @@
+{
+  "version": 1,
+  "scope": "committed Git object inventory only; no site render or release authorization",
+  "publicationApproved": false,
+  "revisions": {
+    "baseline": "2e9f369d57be882cc9ffbaf983056af3f4d1e07e",
+    "main": "b7a354a752da816b11ebf5771b25cd3417ca0f76",
+    "candidate": "0f86971313c14a69125259a1e758731ad50162d0"
+  },
+  "trees": {
+    "baseline": {
+      "sha": "4d6bd49411c3edc30119ef55767ecaff30554d3d",
+      "entries": 1042
+    },
+    "main": {
+      "sha": "378e9bbbfc3b7948782ee6a46e329cc1571ccbe5",
+      "entries": 2401
+    },
+    "candidate": {
+      "sha": "18c3eef4d7c27c646feda305b8495de5dfa316c0",
+      "entries": 2574
+    }
+  },
+  "frozenInventoryBlob": "a01973a11b8272489619d524157736edeef1eb5f",
+  "baselineToMain": {
+    "files": {
+      "counts": {
+        "same": 338,
+        "changed": 142,
+        "missing": 0,
+        "added": 0,
+        "absent": 0
+      },
+      "differences": [
+        {
+          "path": "_scripts/author_archive.py",
+          "before": "100644:blob:3142fc71b0ef4078c6781cfbd0b71c43ec6cfde2",
+          "after": "100644:blob:72b0972b2d3d48878d9483c40a45fa8f922a0d22",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/build.py",
+          "before": "100644:blob:32d381a345dd72ab535b169b3bb8fb63aaacc093",
+          "after": "100644:blob:76d61085c342db687b52a9cfaf17ed62bf5cc2cb",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/check_live.py",
+          "before": "100644:blob:217235dc4613345fa5669f787ac4834dd340e155",
+          "after": "100644:blob:e76af2dfcd604819ab5ff0b00690b1a62e047bc2",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/check_search.py",
+          "before": "100644:blob:2e8a502df0af3c87e60ebd2de6ba9d657d01e23b",
+          "after": "100644:blob:5f8fd2cb3971166722e787f1d74ccf61fbac93f3",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/follow.py",
+          "before": "100644:blob:942076434461c45616e73146dffdb243ff271b44",
+          "after": "100644:blob:60b0cb5cd0d1d7c59c85cb2d24d7d4822faf20d4",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/living_well.py",
+          "before": "100644:blob:1cdeb6023b6306bf917af272248f97ea28a7af9e",
+          "after": "100644:blob:6f3231cc212d322125fbcaaafb5f057a0b080263",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/living_well_resources.py",
+          "before": "100644:blob:1cc1260d1046d3d04511c441f052eae5caf37978",
+          "after": "100644:blob:6870dd03490b99a0fd59a3087ff9bb276d7d16cb",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/poker_beginner_path.py",
+          "before": "100644:blob:86dcc6e61ede19f33e6faa37a563073faee45a5f",
+          "after": "100644:blob:f5f1e8f103ad835bf28fcb407ce79cd785bd0f6e",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/poker_content.py",
+          "before": "100644:blob:9312ca8bc4db7c23a04b5b91650c33a0e4a90802",
+          "after": "100644:blob:b83f71028ec6aa8aff3070613c12ba8ddc19d54b",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/poker_course.py",
+          "before": "100644:blob:416e9b7d5262e6ddc3f9b6b095a51423c3f9ee41",
+          "after": "100644:blob:e258bd883671ba3c43497cb644ea3e0bb1f89489",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/poker_finder.py",
+          "before": "100644:blob:87559e04a97635a49247211b2b74330dee7843ca",
+          "after": "100644:blob:05d04d0118d943bf0bb7a6e09a4014d30c763f03",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/poker_hand_lab.py",
+          "before": "100644:blob:3dc328739d16847d57bc277dc0295af19354af9a",
+          "after": "100644:blob:0737ea0d1d089e262b85ad0e1b0418d8836efab6",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/poker_lessons.py",
+          "before": "100644:blob:206da694549e310f3220cc52145841a2a49a8dee",
+          "after": "100644:blob:ff328a8acaa52ab4a6d5b2c65922ee8fe86e549a",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/poker_library.py",
+          "before": "100644:blob:9178f3fb9a7c507f4c55939827fc22ec6f958ec3",
+          "after": "100644:blob:e3a19f5d2d392b708a81634d3bfe13ae002e0eb3",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/poker_resources.py",
+          "before": "100644:blob:d48266e18a8e357d98660945e4712302e143395c",
+          "after": "100644:blob:8bcd94054ae257f2c9515276261165d6d5789f0d",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/poker_topics.py",
+          "before": "100644:blob:6c47ef463ea295604e1ebf40cac26dfee241b15b",
+          "after": "100644:blob:2f82772cc78b21e378be1d0facc7f4bc0362613a",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/practical_discovery.py",
+          "before": "100644:blob:b0577f8788a2f79d122ed5b354150c24f952915f",
+          "after": "100644:blob:e41bdd118986eb00f02b7bce0976e763f3ecc699",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/practical_path.py",
+          "before": "100644:blob:e74298952b00492f8fe3934f277d0854f79c0eda",
+          "after": "100644:blob:518fbd248d2678f2d89844848bcd1e327f52a7ab",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/render_social_cards.py",
+          "before": "100644:blob:e49e6823f8d2cd9c2c8f508e63910b72b9dc2e05",
+          "after": "100644:blob:4b211c81987f46cb94ffa6dd3983ed5ef2338362",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/search_entrypoints.py",
+          "before": "100644:blob:3849856160eb0939d99ec4d57e44797495618e1f",
+          "after": "100644:blob:ddb75b909c4da50302b30fa4e4afcdd16d6340ce",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/search_sections.py",
+          "before": "100644:blob:e3a7c4f21cb8bc191c3f9c3f5865c937c61e05f7",
+          "after": "100644:blob:3b692fc053b754c5bc9b79707b289a0906141866",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/search_visibility.py",
+          "before": "100644:blob:2fc200320c6694bf62a5d2868caa98f67c828a17",
+          "after": "100644:blob:f499c6ce242d751c4f56ba75914d9888be664674",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/site_find.py",
+          "before": "100644:blob:470dced0b8d490ec7be9d3b1d9f782f1c8ec46f7",
+          "after": "100644:blob:bc68097593e581e64d4af5328331b03322d32410",
+          "status": "changed"
+        },
+        {
+          "path": "_source/404.html",
+          "before": "100644:blob:6ff525e69f745138307631ed4f2e7c70117d3d83",
+          "after": "100644:blob:15c6a64a6a306f592ecb72ede4c67d02d139d66b",
+          "status": "changed"
+        },
+        {
+          "path": "_source/about.html",
+          "before": "100644:blob:1d621fcd7ab1f5646b4a8d3952bc427615e8c82b",
+          "after": "100644:blob:38ba04744462370df5ee28e6af6c976a37d6dd1a",
+          "status": "changed"
+        },
+        {
+          "path": "_source/bio.html",
+          "before": "100644:blob:5d8113de97f1601581902e8c9dab35066f5d2e35",
+          "after": "100644:blob:50639bbda19747314beb8c719033e30038760176",
+          "status": "changed"
+        },
+        {
+          "path": "_source/contact.html",
+          "before": "100644:blob:35e6612c309647d949d967bc6ae3f14e033cd922",
+          "after": "100644:blob:ae0147cf23bff40ef0f7a60e6c870350353d10a9",
+          "status": "changed"
+        },
+        {
+          "path": "_source/creative/home.html",
+          "before": "100644:blob:21841d50280890f586b13b3338aeaaad157d036d",
+          "after": "100644:blob:c8d32db3d5e3693d2aa0ffdf899a0aeec9e4b423",
+          "status": "changed"
+        },
+        {
+          "path": "_source/discovery.json",
+          "before": "100644:blob:d565f57456145ef477835c4eda536d50a7b1b705",
+          "after": "100644:blob:491fe21477f22bd3c278d108389e016c96e7ff00",
+          "status": "changed"
+        },
+        {
+          "path": "_source/entrypoints.json",
+          "before": "100644:blob:ca7078a0844ae73f1cc4130662527ea55f2bb7b7",
+          "after": "100644:blob:b80ce77fb8011c5f9b23d537e369b4734f98b273",
+          "status": "changed"
+        },
+        {
+          "path": "_source/find.html",
+          "before": "100644:blob:9ea2c0cd4b5ab73f944464730801714a6ffcb9ca",
+          "after": "100644:blob:76fa9ed72d4b4e3b87953bb431dd02c72e2f1c3d",
+          "status": "changed"
+        },
+        {
+          "path": "_source/home.html",
+          "before": "100644:blob:94d461a550ef3fe658ebc473ed98718e1f9d5e1d",
+          "after": "100644:blob:1e7d3287616117fd1ed3a628526e1f991309c66a",
+          "status": "changed"
+        },
+        {
+          "path": "_source/living-well/discovery.json",
+          "before": "100644:blob:f889fdfa6881343ec81ee03b8601da3ed1756b99",
+          "after": "100644:blob:f3db09afe28d8b095f46c452ac86840966b9a321",
+          "status": "changed"
+        },
+        {
+          "path": "_source/living-well/launch.json",
+          "before": "100644:blob:0bea3829bf2a1c1fdf78303810981362cd58b007",
+          "after": "100644:blob:b0a8a37f2ec8ce1d3b43d86967c906f6d9347b26",
+          "status": "changed"
+        },
+        {
+          "path": "_source/living-well/productivity.json",
+          "before": "100644:blob:ce16504d65df07219180208f73e16d8d752dbce8",
+          "after": "100644:blob:70df3f95e35c642804baa69d5b28b432d94c4ad7",
+          "status": "changed"
+        },
+        {
+          "path": "_source/notes/keep-the-judgment.html",
+          "before": "100644:blob:1105d12e6042f014b90e77c202951b1e71baf681",
+          "after": "100644:blob:ad3e01b0437b98ada8ce2912580b3297b82b59d3",
+          "status": "changed"
+        },
+        {
+          "path": "_source/pages.json",
+          "before": "100644:blob:53ce2b0e15b3c62f6320c91213ecbff4571afb3f",
+          "after": "100644:blob:a2fdee068314cac764fcdb55ec7095e2c36a0b77",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/beginner-learning-path.html",
+          "before": "100644:blob:fd2ad053464290502fd9786914eb4f7c58634403",
+          "after": "100644:blob:88ba3bb49cf51bededcecf1db0396e1c8fa504b3",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/beginner-practice.html",
+          "before": "100644:blob:ff59a2f57f99839e1419b7e4da802fa78e9797bb",
+          "after": "100644:blob:6fce1469c92cff4774aed9f81c16afb669b3cda0",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/betting-and-pots.html",
+          "before": "100644:blob:ab3a9aaf1b8dd8ed3096bd65e17ec6f078f7410f",
+          "after": "100644:blob:0f658524faf5ca34bf218446aba90007567615b4",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/choosing-a-tournament.html",
+          "before": "100644:blob:dfe411d30c468d9d44c19f7bd4d84d3081cdf58d",
+          "after": "100644:blob:fac436a2ce43760d368e6234ca5aa542bf570170",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/choosing-study-tools.html",
+          "before": "100644:blob:1debe8524162d4dbc153aca55cb05e1598ed33e1",
+          "after": "100644:blob:aabdb3b1411d74a881d46eb768e73dd74173ad34",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/course-lessons.json",
+          "before": "100644:blob:555f855aaf202d5281935f7228d8e19b8c2bd944",
+          "after": "100644:blob:ebf569dd4c727500aa28795a413eedf4b96a0ca6",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/evaluating-poker-advice.html",
+          "before": "100644:blob:b33227bfd604def98d6056d632dbd88bc0ed3d70",
+          "after": "100644:blob:00c695424546b5296027e55093114c45e27ccf6f",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/find.html",
+          "before": "100644:blob:88cc18fc52a7ce74410dd67d67500305173ac6af",
+          "after": "100644:blob:111a50a3779775396ab3afd5faf08cbf0ff3cb7c",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/first-decisions.html",
+          "before": "100644:blob:38d9570bb6e54b23c879da8210cf7c29464bff0b",
+          "after": "100644:blob:00c63238b36c27cbebcc40eb8a180fde5365b50b",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/first-flop-decisions.html",
+          "before": "100644:blob:261fb3099d73f8b050d9a12caa82a19b7c9557ff",
+          "after": "100644:blob:91821ef4e1aecf18f73330add6ca32a7ed04ef3d",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/first-live-tournament.html",
+          "before": "100644:blob:e4ac50170ce3302e11d67ae1a8d3244acf9ed902",
+          "after": "100644:blob:8f2079c14dd9ad1f5015dbe461940c344073c791",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/flush-and-redraw.html",
+          "before": "100644:blob:7c9bb566b367d946959b5708519cd5a29f3bfe0c",
+          "after": "100644:blob:31292f6293b98678c3a0731f73c92cd24257be9e",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/follow-along.html",
+          "before": "100644:blob:0c19515fa9c264ec52fd94afa0bbe00cb25a0c59",
+          "after": "100644:blob:b9afbfab03af4e880101d29db58cc12e268704f1",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/free-poker-learning-path.html",
+          "before": "100644:blob:4bb6130144272f925b7428a5b183f1caedbaa3d9",
+          "after": "100644:blob:aafae3567605ec20fd2a31af9775d426fdc92379",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/getting-started.html",
+          "before": "100644:blob:74e9b6ccc9d776eaee5abed283bee6abbd58828c",
+          "after": "100644:blob:df65ab2fdd0654f4149c97d75e804a4b4b3e1545",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/hand-rankings.html",
+          "before": "100644:blob:ec1bff90cc130fe2922bbec70e809813317bfade",
+          "after": "100644:blob:14326a61ca5b51de90aa3c14eab19f850a3efe0e",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/hand-to-vlog.html",
+          "before": "100644:blob:c8756a26af70013e4580be3455732beb85251f84",
+          "after": "100644:blob:76acfb045827a3d79099dc52abf952a0dfc990ee",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/holdem-basics.html",
+          "before": "100644:blob:853eac2554eb7b89c413329e799514517800c57d",
+          "after": "100644:blob:513aec9a9371123c8073f1c979fe5b1ca9c3324d",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/home.html",
+          "before": "100644:blob:f763e2944742124c9bb3817c70dab13876ca96d8",
+          "after": "100644:blob:c576f6b3e119063a0314aedc170e68334436b831",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/library.html",
+          "before": "100644:blob:e941c59ca671eefd8fe7d203a7bc306fb6d5bee5",
+          "after": "100644:blob:9f4a57131eea1cb1f34989f71b6d0498e20d062e",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/library.json",
+          "before": "100644:blob:c959586461cf0bad85239f0234c89afff59ef3ac",
+          "after": "100644:blob:526ec3bfaede0d4fdca235c0545aead68c5d9b13",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/limped-multiway-pots.html",
+          "before": "100644:blob:a3b6b98018738e21bd2c2b749ba8b8a5509fe451",
+          "after": "100644:blob:1aceaa6f9034170d3a505eed46f99205ea54bd6f",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/multiway-pot-workshop.html",
+          "before": "100644:blob:1194603020e2bddb61c76a6862e158f4b4647a57",
+          "after": "100644:blob:e97546f907a0b645a4fcd00819e8c3bf7555a8c6",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/no-limit-holdem-guide.html",
+          "before": "100644:blob:ecca8843bb7b22f5a02adf8b6d872289abf9b7cc",
+          "after": "100644:blob:1bc8496eed94b08ad42885d0c316415108b332d5",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/omaha-and-mixed-games.html",
+          "before": "100644:blob:6678fe983395f0d43d7939287aad27299069feb5",
+          "after": "100644:blob:2dafb74c43c0a38f3421758e8ae116d0842bf035",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/omaha-hi-lo-workshop.html",
+          "before": "100644:blob:90cb2e2ab177844ef8a8ff8942975f9ac8728a98",
+          "after": "100644:blob:bf86c614963f3272f631dbad1fca8cdab7479124",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/poker-books-and-courses.html",
+          "before": "100644:blob:a4d3a110306c844468f4fd9e877a6b430ff85f5a",
+          "after": "100644:blob:65a745d6f9e4a76e542a17e6d49120d451fcc255",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/poker-math-reference.html",
+          "before": "100644:blob:bc52a7ac9a97a49cd6f3ce2cbdba2296d0d5898e",
+          "after": "100644:blob:a436d82b5c2520691d37bc518c411be7a3bee42d",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/poker-math.html",
+          "before": "100644:blob:e573fa1d5c9ff7ce4f4cd0044e5afccfdd659e17",
+          "after": "100644:blob:be15b4ad915b44842182c3b9cbe1dbf6727c11d7",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/poker-media-study.html",
+          "before": "100644:blob:f07ea3269ad39b0ec3f6a1819f055e1721602eb7",
+          "after": "100644:blob:aa18fc528e19f206aec748d17aae6d6d70c80d7d",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/poker-research-guide.html",
+          "before": "100644:blob:b72e947df5740d949456d1dee084a208e4063daf",
+          "after": "100644:blob:f0435ac0275c03f4639b0573944c13ef01023b20",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/poker-rules-and-fair-play.html",
+          "before": "100644:blob:a82ad50b6d462ffb0cdc076154a0e857dd9556a9",
+          "after": "100644:blob:f0f35a66776d052eee51b1f1305ba341843c2446",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/poker-under-uncertainty.html",
+          "before": "100644:blob:4e23600a19b29718fb33df5a682449e726f1e226",
+          "after": "100644:blob:e8e1b833a4c636e820d5fb5d39fb1b8d657abdbb",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/position-and-stacks.html",
+          "before": "100644:blob:4bf2a395fb0309f80f917a72087cf0d6bfc9d28d",
+          "after": "100644:blob:45db08a3b1aad1b8146eb04cf61f4e3e59c14247",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/pot-odds-workshop.html",
+          "before": "100644:blob:3fbb6aba06b79071c6e93e3e1b79d5a23ec70218",
+          "after": "100644:blob:eea95e4430adfa19e8da6d68895d567787db1050",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/practice-room.html",
+          "before": "100644:blob:cf29fd4cadcf8bc0e9be0415da8f1684a14d230c",
+          "after": "100644:blob:346c82dea412a36a65356c5846db397146861c9c",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/range-combinations.html",
+          "before": "100644:blob:660b55ef8c76b98b4a1d747677b4565e84d2831c",
+          "after": "100644:blob:73dd23d746a3679fb24f6dcaeab68063260a3df0",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/ranges-and-bets.html",
+          "before": "100644:blob:27b06d02698afc65559758ef5bca44bb8ef446a8",
+          "after": "100644:blob:5aacab879c58e70d373f6fc0e4acc0f3fc9111b9",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/reading-preflop-charts.html",
+          "before": "100644:blob:ec1a3d2372395155521824c998c93e2d9db2b5af",
+          "after": "100644:blob:f2229563aba06c04a9f3c86b9a77568052fb3208",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/reading-the-board.html",
+          "before": "100644:blob:b52f302dcde5d89f0b67da9627f73b7ee7cedf50",
+          "after": "100644:blob:5d6723c069d2a9401419e3e725d3c61f88ed1715",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/registration-and-reentry.html",
+          "before": "100644:blob:697b00c9ecf064995a6d9219dd78676ac62a57ac",
+          "after": "100644:blob:375cdf77482e57320b948f39fbc2660a4be0269a",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/resources.html",
+          "before": "100644:blob:d4be991f6972962c67974bbaaf765ef46d2959ce",
+          "after": "100644:blob:c9881015555e27c775d9dbbcfc2732caec962957",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/resources.json",
+          "before": "100644:blob:2a51f6ca2240382bca754206bd6b8834b00d0c99",
+          "after": "100644:blob:0c34314ff1cff4b5746eee1ea327446f4c6f07ff",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/reviewing-a-hand.html",
+          "before": "100644:blob:2dc8af4b962edaf411306672a44edb09c48ce4fd",
+          "after": "100644:blob:34c281434a103a2f4e657be8e96ae6f2e218ccae",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/short-stack-decisions.html",
+          "before": "100644:blob:08da0e929ca7c9715860d82f12ef8691c9eeffe0",
+          "after": "100644:blob:018616ae58be79d49dfbd0504f8b545c889d1398",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/starting-hand-decisions.html",
+          "before": "100644:blob:dad724c72f33d855952c0b216efbc6d96477acb1",
+          "after": "100644:blob:ddb31deb828b3fa53ca7f96c78d0199ed1d2f71b",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/stud-and-lowball-workshop.html",
+          "before": "100644:blob:0d55f888d3d49d5e8901de3e8b8d96ae3c96e717",
+          "after": "100644:blob:3ada8beb0e8ba01318ea704fce9578d84ba81130",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/study.html",
+          "before": "100644:blob:5c49930d5236e4f6414f105525144e0b010dfc3d",
+          "after": "100644:blob:fc9d31fcbf2104fe1c54abe2dc1469b793dc1a10",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/table-etiquette.html",
+          "before": "100644:blob:8d273e6f4b3104c6892f45425b472e74a2ab6ddf",
+          "after": "100644:blob:5d180cc4ff22e44bc9004749df557deedb987a78",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/topics.html",
+          "before": "100644:blob:1af9b3a99fd30719058483912df52bcdcfb2ae36",
+          "after": "100644:blob:ad7468aa6f3f7d517e78eedf4476ff495253e7ee",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/topics.json",
+          "before": "100644:blob:837709b07d978fadbb5866df4894b112e131a2da",
+          "after": "100644:blob:ee9f38dd70533af3d93988b1ea505bb9e728f7f7",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/tournament-checklists.html",
+          "before": "100644:blob:42c4f77c63e78da9d5e73063b2cb293a5cb6b603",
+          "after": "100644:blob:1c9ae0308be1605d2af48092501aee002377defc",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/tournament-equity.html",
+          "before": "100644:blob:673a610b4f85e9e342cff3d8fa7e07d2b82efbc6",
+          "after": "100644:blob:8dfb7cfd2d5d7ad59809f1cff27d190fdf2cb7b1",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/tournament-formats.html",
+          "before": "100644:blob:5e441f9c798a4826581360fce84cd8a8a41c287b",
+          "after": "100644:blob:2ef5cdf2344cef68707bf0b9876a0b44198edf45",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/tournament-trip-budget.html",
+          "before": "100644:blob:e58896a7d13a1cca510ddcc9fd1fc0ab86859ac0",
+          "after": "100644:blob:6d8b53948bd3baa8ed7b23c9c2e0018c55b61031",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/tournaments.html",
+          "before": "100644:blob:0cf5728fe1f4cd5aceff7242b0653dc9d5934c14",
+          "after": "100644:blob:9da4c5cd381ca6147240d497f77defd66d2028f8",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/turn-and-river-decisions.html",
+          "before": "100644:blob:6b7612ab5006da62e79886044c3f0cded13bf771",
+          "after": "100644:blob:09aef221e99d9731ba61c30d85c1985d8eed8c65",
+          "status": "changed"
+        },
+        {
+          "path": "_source/presentation.json",
+          "before": "100644:blob:49955b549e2e2b18876b8a60d0d5cd1fa22150b7",
+          "after": "100644:blob:7ec2422137967d5cdbdc27c782238edf4af3aa0b",
+          "status": "changed"
+        },
+        {
+          "path": "_source/privacy.html",
+          "before": "100644:blob:774d922c2d33665e7c0a5fec51fa01b2746d11ae",
+          "after": "100644:blob:d4fe71e34fb090b8d85ac0d5cac8a0c0bb086103",
+          "status": "changed"
+        },
+        {
+          "path": "_source/reader-previews.json",
+          "before": "100644:blob:ea390efee813a684bab084dbd86ef834f9880aa3",
+          "after": "100644:blob:ea9fc441f3c8eab849c07857ef0df44aec280f57",
+          "status": "changed"
+        },
+        {
+          "path": "_source/resources.html",
+          "before": "100644:blob:566bab00e11c9faefd18436267dd8f79175adb67",
+          "after": "100644:blob:968aab17262b4667884b9b7678d1a35703049be4",
+          "status": "changed"
+        },
+        {
+          "path": "_source/search-entrypoints.json",
+          "before": "100644:blob:d456cbe5716702b91d4f6b38d92b946e87053740",
+          "after": "100644:blob:03de981e912abf68451cb4c006df517afbfbc91c",
+          "status": "changed"
+        },
+        {
+          "path": "_source/site.json",
+          "before": "100644:blob:3e2161ae2c78ec782b1d94482f18516d976550b3",
+          "after": "100644:blob:9a0347cdaeb4525c963a2bc5a277f0acb999d680",
+          "status": "changed"
+        },
+        {
+          "path": "_source/start-here.html",
+          "before": "100644:blob:fb505e889822f359cfcc334f5f57e72c2305fc89",
+          "after": "100644:blob:3748c22b702895d05c27091c64fe492e5d2eaf98",
+          "status": "changed"
+        },
+        {
+          "path": "_source/technology/ai-time-savings.html",
+          "before": "100644:blob:ef6f8b592fae949d6a9e4b89ec5c1d97414cd539",
+          "after": "100644:blob:1a7a554aae3414a14256be0509b569267a318edf",
+          "status": "changed"
+        },
+        {
+          "path": "_source/technology/check-ai-answers.html",
+          "before": "100644:blob:b06328174509e895ee8440692b9f1ca5f19d935b",
+          "after": "100644:blob:ebb72a060b8008301eab481d1b39f26f256fceb9",
+          "status": "changed"
+        },
+        {
+          "path": "_source/technology/check-ai-summary.html",
+          "before": "100644:blob:ccc6383f2790aa79ecda8cbd7bbd3598ea8f929d",
+          "after": "100644:blob:a2da4e04084d67f783cbb358885d27ca51fbe8a4",
+          "status": "changed"
+        },
+        {
+          "path": "_source/technology/checking-ai-website-changes.html",
+          "before": "100644:blob:5fcf3dff62cbaac51703ab825b2082f5f2b38065",
+          "after": "100644:blob:5dbf347cf7f187ca5e524f0e313bfb0687becdb1",
+          "status": "changed"
+        },
+        {
+          "path": "_source/technology/home.html",
+          "before": "100644:blob:047102c62d2685e0c4708653fb4c5fa98738865d",
+          "after": "100644:blob:ea457923fd4451c0fb386c9b196ae2e6ce5a02cd",
+          "status": "changed"
+        },
+        {
+          "path": "_source/technology/should-i-use-ai.html",
+          "before": "100644:blob:580818c6b9a71c99a4c5b9b67dda989992f24393",
+          "after": "100644:blob:c3ae51a2ef057d356dd4bc15fc270c1d7a43036d",
+          "status": "changed"
+        },
+        {
+          "path": "_source/technology/task-brief.html",
+          "before": "100644:blob:33dc068bb75bcaf2ac21ec29dfed5d62b4bccf09",
+          "after": "100644:blob:04f1c155fd8b25a33a245b1964f7396a9a2fc609",
+          "status": "changed"
+        },
+        {
+          "path": "assets/ai-task-choice.css",
+          "before": "100644:blob:89b56807da19790ac171c0704de2b943075b42fb",
+          "after": "100644:blob:ac3ca3a20809474aca05fbdabfc9f5090defa5b9",
+          "status": "changed"
+        },
+        {
+          "path": "assets/ai-task-choice.js",
+          "before": "100644:blob:0a9cc99cd4978c67545c28745a34a9fbdc16059a",
+          "after": "100644:blob:77c81ccf1659a6e16cc96f5330e8e1817f410a03",
+          "status": "changed"
+        },
+        {
+          "path": "assets/answer-review.css",
+          "before": "100644:blob:1468beef25c79859105cc2c4a0230ec8b2919c80",
+          "after": "100644:blob:658e05ac38d393219126cd93c048a49f95cec92b",
+          "status": "changed"
+        },
+        {
+          "path": "assets/author-archive.css",
+          "before": "100644:blob:d8decc0f3eab5cbbaa1c9c0cb2e755302125d118",
+          "after": "100644:blob:6f56949a9507930081f27b8fdda783041427ca0e",
+          "status": "changed"
+        },
+        {
+          "path": "assets/contact.js",
+          "before": "100644:blob:65663ddee4a515c63a9f1d7e35e7ef47b3d21f8a",
+          "after": "100644:blob:b0d0f83aebcfb18161357727ae0453a92b60e68b",
+          "status": "changed"
+        },
+        {
+          "path": "assets/entrypoints.css",
+          "before": "100644:blob:241725aefe3ef0d11be5d2f4ffaec9b758f4b931",
+          "after": "100644:blob:7c26a6dd7a223f515ec159d8f62e1425b856d021",
+          "status": "changed"
+        },
+        {
+          "path": "assets/first-steps.css",
+          "before": "100644:blob:ff4cffe8e0d969bde1906de122fa0440440b302a",
+          "after": "100644:blob:c106a5eb8bbacc0d453d55880eab96e39b4ba867",
+          "status": "changed"
+        },
+        {
+          "path": "assets/poker-course.css",
+          "before": "100644:blob:a70d69e144574d240c665dc41de8bf15668266a7",
+          "after": "100644:blob:d4ca0dbce4fd7c4a2e8a9b48c322d8c0e2aec43b",
+          "status": "changed"
+        },
+        {
+          "path": "assets/poker-discovery.css",
+          "before": "100644:blob:55543dd4848d6fe83458ed5dbdc36a85c0aeca97",
+          "after": "100644:blob:136f8d465c10d90913211ef6555ec60991c2502c",
+          "status": "changed"
+        },
+        {
+          "path": "assets/poker-finder.css",
+          "before": "100644:blob:1e2ec131277ecd4b6c1cedd937969ef42a853811",
+          "after": "100644:blob:2d37a48d8e078046471f92e4f5cd3b37a46d90eb",
+          "status": "changed"
+        },
+        {
+          "path": "assets/poker-finder.js",
+          "before": "100644:blob:695d565eb3b38600d5c27c8dafe9cef3713c9aeb",
+          "after": "100644:blob:44d5bd68319b4387c264f7ccf044ac3944d06c85",
+          "status": "changed"
+        },
+        {
+          "path": "assets/poker-hand-lab.css",
+          "before": "100644:blob:2d6df15799ed95c73893587a49051de04aa570bd",
+          "after": "100644:blob:f0a0f683ac6a4b33e8c45c89fac655d6fc38a163",
+          "status": "changed"
+        },
+        {
+          "path": "assets/poker-hand-lab.js",
+          "before": "100644:blob:1fee14d87d46649241bb0b061670f99959f7e6f1",
+          "after": "100644:blob:a9a859a8f6a20eba41a82ce81d20bfbd7336c908",
+          "status": "changed"
+        },
+        {
+          "path": "assets/practical-ai-path.css",
+          "before": "100644:blob:4d7b60653169750dcdac19784820b9962675041d",
+          "after": "100644:blob:a4e84aa19083e45eb84d2da666ab6f5424c92426",
+          "status": "changed"
+        },
+        {
+          "path": "assets/public-profile.css",
+          "before": "100644:blob:5713581aad264e7ba728496911af5e7e3ff3c3d0",
+          "after": "100644:blob:d0ba23a92584894fcd2416de8341542bd88a4284",
+          "status": "changed"
+        },
+        {
+          "path": "assets/reading.css",
+          "before": "100644:blob:acaca31ce0f4241d5209e07cb80b59b60e66b044",
+          "after": "100644:blob:b70cfd7dbb457b6951f2afb1a96c29fd3f095bf7",
+          "status": "changed"
+        },
+        {
+          "path": "assets/site-find.css",
+          "before": "100644:blob:b990471e34afc780f1fdadd41fe354d9467e2516",
+          "after": "100644:blob:befe1c3fb25a36a7e6b6a967d2746578c824d671",
+          "status": "changed"
+        },
+        {
+          "path": "assets/site-find.js",
+          "before": "100644:blob:b7c7c915bec8ab2da69baa8af98f05cd05c1690a",
+          "after": "100644:blob:b2faf01e2de9aa2f4f33742aa7417eb387f0286a",
+          "status": "changed"
+        },
+        {
+          "path": "assets/summary-review.css",
+          "before": "100644:blob:99c63faf772b920f7abe1849585630f8f21fb76f",
+          "after": "100644:blob:4a0ae0b80101254f7ad5002093948f756cdd2e79",
+          "status": "changed"
+        },
+        {
+          "path": "assets/task-brief.css",
+          "before": "100644:blob:d603e539703b5c7dd6d0172fa8c4a0bb2099426a",
+          "after": "100644:blob:2fc778e6abd7d21b9ba563403d7b2e00c0b803b0",
+          "status": "changed"
+        },
+        {
+          "path": "assets/task-brief.js",
+          "before": "100644:blob:5f7a3c83d0f1e125db6d26c0078d7d1e71dd1a4a",
+          "after": "100644:blob:586a1a4c9c43dc263fa1b60b9ffa6d986e8c1656",
+          "status": "changed"
+        },
+        {
+          "path": "assets/workflow-evidence.css",
+          "before": "100644:blob:4ed41b179464ba26222d12bce4dd7ae59fc5a454",
+          "after": "100644:blob:5be607a3abc2570df0cc90d0be542a47d4976936",
+          "status": "changed"
+        },
+        {
+          "path": "assets/workflow-time.js",
+          "before": "100644:blob:f576bb3db477462110a948e6c1ae8867a54bd1bc",
+          "after": "100644:blob:522f713a06afccdf911b24a6c77fd6514182263e",
+          "status": "changed"
+        },
+        {
+          "path": "downloads/ai-answer-review.txt",
+          "before": "100644:blob:d3588552bcb81f066764ae4389e1cc65434c2264",
+          "after": "100644:blob:81a23a26adf3496db9d2d1ba389a1fac707d1e5c",
+          "status": "changed"
+        },
+        {
+          "path": "downloads/nolan-kido-long-bio.txt",
+          "before": "100644:blob:76062f2f41a7b1c58706f4021c7851f669f8ea87",
+          "after": "100644:blob:a1dc9b029cb552981aa52e9b24f38fb31e70a0b9",
+          "status": "changed"
+        },
+        {
+          "path": "downloads/nolan-kido-short-bio.txt",
+          "before": "100644:blob:26cd38995e3e74b86240c711704b8c49aecf4dd4",
+          "after": "100644:blob:53bb1d543afd236c8e1c96161e202cb0364c6db9",
+          "status": "changed"
+        },
+        {
+          "path": "downloads/poker-beginner-study-card.txt",
+          "before": "100644:blob:2acbf58c734e304fa6136125979505bdb85b69f3",
+          "after": "100644:blob:22c9e96b0c3d56b0e132913f078186d8d817181c",
+          "status": "changed"
+        },
+        {
+          "path": "downloads/poker-event-planner.md",
+          "before": "100644:blob:f71b5961ce1aed86bd56244e3cee50313b22d64f",
+          "after": "100644:blob:b0a3b47f0671df6437b3d3ce6db5327f587d4480",
+          "status": "changed"
+        },
+        {
+          "path": "downloads/poker-hand-review.md",
+          "before": "100644:blob:c9faefb5daf5f7355c09336a25537f8731d15f24",
+          "after": "100644:blob:e3258e76f20cbbc999d11570b1176e8fd2a85eee",
+          "status": "changed"
+        },
+        {
+          "path": "downloads/poker-resource-directory.json",
+          "before": "100644:blob:f2e2f59cad4a3c24163f938dd8c59edb0f28d26a",
+          "after": "100644:blob:70fd54eff7b3626708df33bbcb19ff441eea5634",
+          "status": "changed"
+        },
+        {
+          "path": "downloads/poker-resource-directory.md",
+          "before": "100644:blob:73a39c3e912fcf83e49301e7ad5ebb94081c4762",
+          "after": "100644:blob:8e6fd2ae5a1f59e535a623f2bc35be514496ee30",
+          "status": "changed"
+        },
+        {
+          "path": "downloads/practical-ai-workbook.txt",
+          "before": "100644:blob:8846f23b8e9ec1ead8375dba2d417dd64caa5749",
+          "after": "100644:blob:321871d4c24d53777803d86488d190b4b13e07ff",
+          "status": "changed"
+        },
+        {
+          "path": "downloads/website-check-evidence.json",
+          "before": "100644:blob:c70af97412359661cee587e3ac50d2dcf6027670",
+          "after": "100644:blob:f5c091fd40ab75f808427cc037dc8196c489bea4",
+          "status": "changed"
+        },
+        {
+          "path": "downloads/website-check-reproduction.py",
+          "before": "100644:blob:d64ecca2e2bf278cae4ca185127062ade0dd913f",
+          "after": "100644:blob:ad5fd147cbe7f4e7d6495811913eb4cec35de22c",
+          "status": "changed"
+        }
+      ]
+    },
+    "extras": {
+      "counts": {
+        "same": 2,
+        "changed": 1,
+        "missing": 1,
+        "added": 0,
+        "absent": 0
+      },
+      "differences": [
+        {
+          "path": ".github/workflows/site-checks.yml",
+          "before": "100644:blob:cc6a4a94314c7639507ec0201933c9c85fd5bc50",
+          "after": null,
+          "status": "missing"
+        },
+        {
+          "path": "README.md",
+          "before": "100644:blob:8d683036e080f6c6774435c180b427b73405af5c",
+          "after": "100644:blob:b3efa4a87607226eb565b56ac8803470eec67353",
+          "status": "changed"
+        }
+      ]
+    },
+    "outputs": {
+      "counts": {
+        "same": 100,
+        "changed": 121,
+        "missing": 0,
+        "added": 0,
+        "absent": 0
+      },
+      "differences": [
+        {
+          "path": "404.html",
+          "before": "100644:blob:6c8bd664fd3323fbd71deb201372be902567d52e",
+          "after": "100644:blob:2b09ecdae54a7e7718282038d6f543ff128d7b07",
+          "status": "changed"
+        },
+        {
+          "path": "about/index.html",
+          "before": "100644:blob:8f7e6b9b5dea78023fb29aeb27051e7fce220b53",
+          "after": "100644:blob:124f95dd0a98d034d6cd9fc38b52003baaef918f",
+          "status": "changed"
+        },
+        {
+          "path": "bio/index.html",
+          "before": "100644:blob:4119ffb583b0aebffc6df29ee040563f10d32bf0",
+          "after": "100644:blob:59c6869790181068a7a5147a0d01af874d23b301",
+          "status": "changed"
+        },
+        {
+          "path": "card/index.html",
+          "before": "100644:blob:83bf63692120c4f79092e9963879334658852332",
+          "after": "100644:blob:7613152c0922962c5f453a49ecbb5062dfc749e6",
+          "status": "changed"
+        },
+        {
+          "path": "contact/index.html",
+          "before": "100644:blob:af989d7ec2c7ff7ccc99dec7b5c32c1cf97e1790",
+          "after": "100644:blob:32863eb174838762eeea13329a34995fb9f909c9",
+          "status": "changed"
+        },
+        {
+          "path": "creative/index.html",
+          "before": "100644:blob:0c8809770b1c97f3272bcd9f16308ef285383ad0",
+          "after": "100644:blob:8c106d50909cc040fee5058a886bc3e7c09c87a5",
+          "status": "changed"
+        },
+        {
+          "path": "downloads/nolan-kido-long-bio.txt",
+          "before": "100644:blob:76062f2f41a7b1c58706f4021c7851f669f8ea87",
+          "after": "100644:blob:a1dc9b029cb552981aa52e9b24f38fb31e70a0b9",
+          "status": "changed"
+        },
+        {
+          "path": "downloads/nolan-kido-short-bio.txt",
+          "before": "100644:blob:26cd38995e3e74b86240c711704b8c49aecf4dd4",
+          "after": "100644:blob:53bb1d543afd236c8e1c96161e202cb0364c6db9",
+          "status": "changed"
+        },
+        {
+          "path": "downloads/poker-beginner-study-card.txt",
+          "before": "100644:blob:2acbf58c734e304fa6136125979505bdb85b69f3",
+          "after": "100644:blob:22c9e96b0c3d56b0e132913f078186d8d817181c",
+          "status": "changed"
+        },
+        {
+          "path": "downloads/poker-resource-directory.json",
+          "before": "100644:blob:f2e2f59cad4a3c24163f938dd8c59edb0f28d26a",
+          "after": "100644:blob:70fd54eff7b3626708df33bbcb19ff441eea5634",
+          "status": "changed"
+        },
+        {
+          "path": "downloads/poker-resource-directory.md",
+          "before": "100644:blob:73a39c3e912fcf83e49301e7ad5ebb94081c4762",
+          "after": "100644:blob:8e6fd2ae5a1f59e535a623f2bc35be514496ee30",
+          "status": "changed"
+        },
+        {
+          "path": "downloads/practical-ai-workbook.txt",
+          "before": "100644:blob:8846f23b8e9ec1ead8375dba2d417dd64caa5749",
+          "after": "100644:blob:321871d4c24d53777803d86488d190b4b13e07ff",
+          "status": "changed"
+        },
+        {
+          "path": "feed.xml",
+          "before": "100644:blob:27f409b52fda64a05adfc62f943d5a1ab1c8d0c8",
+          "after": "100644:blob:a8d6dbdc5e59027852eb98c58e39ee0389db57bb",
+          "status": "changed"
+        },
+        {
+          "path": "find/index.html",
+          "before": "100644:blob:8df2ad51e2c30feba9b1934daccff44e97106045",
+          "after": "100644:blob:099cbd83c48b786315afc78779dafc66b40033b4",
+          "status": "changed"
+        },
+        {
+          "path": "follow/index.html",
+          "before": "100644:blob:8f11302a53f601413db67ba788f3c69fea61ea2a",
+          "after": "100644:blob:4fcccc167ff2831fee707a9c34e2523a55cd3d96",
+          "status": "changed"
+        },
+        {
+          "path": "index.html",
+          "before": "100644:blob:a73792485f54266f6a7c05195b520759c9cc06f9",
+          "after": "100644:blob:b383dbbdc042736544c4b56123b23e74466d29e2",
+          "status": "changed"
+        },
+        {
+          "path": "living-well/ai-and-personal-productivity/index.html",
+          "before": "100644:blob:855b735aa65bf2701a7757bb136da9e6b7c5a300",
+          "after": "100644:blob:0be6ee1538a10f1acccf3fb66d0a50770dd0d32a",
+          "status": "changed"
+        },
+        {
+          "path": "living-well/did-the-tool-actually-help/index.html",
+          "before": "100644:blob:f7a9ae0567c6dd23ee942c1312e973d0e4a22b55",
+          "after": "100644:blob:ee9e7c87e7d5be06fc275bf17b049640fcab5718",
+          "status": "changed"
+        },
+        {
+          "path": "living-well/feed.xml",
+          "before": "100644:blob:237f636f7ee2045d09c5d0e4803c090031fdd483",
+          "after": "100644:blob:531a93d44555ec4cf9251771f30c78f4105fb229",
+          "status": "changed"
+        },
+        {
+          "path": "living-well/guides/index.html",
+          "before": "100644:blob:5faec3cbfd6de7339666dba549f7ca89fef81380",
+          "after": "100644:blob:237eaee9585d146843cf1091cd89b6d054bfe399",
+          "status": "changed"
+        },
+        {
+          "path": "living-well/ideas/index.html",
+          "before": "100644:blob:83e9945cc21282bd551d8ce39a9ebce6abe7802b",
+          "after": "100644:blob:9ea755f76be202d27523c41f9935528a56b3b5c9",
+          "status": "changed"
+        },
+        {
+          "path": "living-well/index.html",
+          "before": "100644:blob:26d991a9222396d3c28d2417df26eefa4594c6ac",
+          "after": "100644:blob:13ede66c5eca30fdf648c8e72fdd89e99f36e369",
+          "status": "changed"
+        },
+        {
+          "path": "living-well/rough-idea-to-small-creation/index.html",
+          "before": "100644:blob:dff48f2fc4793d8bc8f921bda38c50260697619c",
+          "after": "100644:blob:ac79df0a69dddd4fee924946c3555de9992d39c8",
+          "status": "changed"
+        },
+        {
+          "path": "living-well/scattered-notes-to-next-step/index.html",
+          "before": "100644:blob:07939b45b05531fd46cb36d74043b28df76d1c29",
+          "after": "100644:blob:43949dabc9d9ed5ec28c511358cf8f7d40bab104",
+          "status": "changed"
+        },
+        {
+          "path": "living-well/topics/attention/index.html",
+          "before": "100644:blob:e20608b071516bdb8bc7632ca3398f01a038746a",
+          "after": "100644:blob:5fd0dc6a69f4d6c19051d5bbbf34097c42305a5d",
+          "status": "changed"
+        },
+        {
+          "path": "living-well/topics/everyday-ai/index.html",
+          "before": "100644:blob:696742b277dc3342833d5b4863026491d8be8619",
+          "after": "100644:blob:9290b5cc1da05e0984c3acd30753eda41b9c6111",
+          "status": "changed"
+        },
+        {
+          "path": "living-well/weekly-reset/index.html",
+          "before": "100644:blob:4234c36e57f31ff43f7213a0261f9665dbe18cf0",
+          "after": "100644:blob:6a8d77910db6758adac3da24b475a56da183d1f2",
+          "status": "changed"
+        },
+        {
+          "path": "notes/decision-quality/index.html",
+          "before": "100644:blob:2dec563cd14b0a6754a5bcc5b48c2c61a2534fce",
+          "after": "100644:blob:32fd839a3b9238d85cd2956a0d2e9c4a6245ce48",
+          "status": "changed"
+        },
+        {
+          "path": "notes/finishing-is-a-decision/index.html",
+          "before": "100644:blob:eaa63cceaee1a8bd1e4ca37a17f41ec9c3c14ef8",
+          "after": "100644:blob:61bf004d64f19dc4cdc4b33dd075092ba770c264",
+          "status": "changed"
+        },
+        {
+          "path": "notes/generous-explanations/index.html",
+          "before": "100644:blob:6007f169f111bc6ac53b3481ebbc0b263a60b659",
+          "after": "100644:blob:c5d7aa637f6522e65a341e6b7f70f5dbf89bac74",
+          "status": "changed"
+        },
+        {
+          "path": "notes/index.html",
+          "before": "100644:blob:3991edf065c7d2f563de045dded37a96377517e6",
+          "after": "100644:blob:a39e2a614f68f979b0aef1c1243aed371d5aab37",
+          "status": "changed"
+        },
+        {
+          "path": "notes/keep-the-judgment/index.html",
+          "before": "100644:blob:7dbf9519a312378e708fdb42c76750ad8cd365bc",
+          "after": "100644:blob:d821b1790e0008b7bee673802434c927926f12be",
+          "status": "changed"
+        },
+        {
+          "path": "notes/learning-from-the-beginning/index.html",
+          "before": "100644:blob:0b3b02ed790161c0303be381fc6cf516aca3735b",
+          "after": "100644:blob:ac9f76b791c79116abc0512b98b5b102db004c69",
+          "status": "changed"
+        },
+        {
+          "path": "notes/trustworthy-tools/index.html",
+          "before": "100644:blob:f6427015ee93e6f1f727d19bd582cfbda9d8d556",
+          "after": "100644:blob:7d566bf6ad9a3e7c3e78d06d18c1be9b0ce8334e",
+          "status": "changed"
+        },
+        {
+          "path": "poker/beginner-checkpoint/index.html",
+          "before": "100644:blob:de1f55c7296885beec454f89b528ddc3a69a9001",
+          "after": "100644:blob:85eeb274085a0411f09f66a8a8b0b07fcecc824c",
+          "status": "changed"
+        },
+        {
+          "path": "poker/beginner-practice/index.html",
+          "before": "100644:blob:bf7ef3ca3fb8e0ffaa627e3ef8bd76d2e8674a66",
+          "after": "100644:blob:4d38f7e42ce1889ad7e37208c4affba66b37e310",
+          "status": "changed"
+        },
+        {
+          "path": "poker/betting-and-pots/index.html",
+          "before": "100644:blob:15c79e352a79f3dd68aed9ff2bc5449adc357d9d",
+          "after": "100644:blob:9d28e483594c3e3a7aa8c9fecb84b3c171ad80c9",
+          "status": "changed"
+        },
+        {
+          "path": "poker/betting-with-a-purpose/index.html",
+          "before": "100644:blob:c10ce629023ebf1ed006641b5528fc4ff9794f45",
+          "after": "100644:blob:4e8e85249b3b7f1476f74a5487ede8cd8d6c4e0d",
+          "status": "changed"
+        },
+        {
+          "path": "poker/choosing-a-tournament/index.html",
+          "before": "100644:blob:1e2f4a75fc973f57dedbbc43c1d34c871a2815d2",
+          "after": "100644:blob:cdd90de8c09c10f1530cb4af5eae60e68b0d8abf",
+          "status": "changed"
+        },
+        {
+          "path": "poker/choosing-study-tools/index.html",
+          "before": "100644:blob:184e15e714e4c252f591a00db27c48fb2cea9208",
+          "after": "100644:blob:f56214fd05e4b82e6bcfd409d82fd6892495eb14",
+          "status": "changed"
+        },
+        {
+          "path": "poker/decision-lab/index.html",
+          "before": "100644:blob:1d2072a0a56a980538593a33dbf098ad153c698e",
+          "after": "100644:blob:94f458f8f77dad4d30cd71a21e4da561cf1134ef",
+          "status": "changed"
+        },
+        {
+          "path": "poker/evaluating-poker-advice/index.html",
+          "before": "100644:blob:04e50f2c4bf70cc2059314c29c17b6b1cd64b763",
+          "after": "100644:blob:a8cff9337203009220f84ffce583ae70ade5b302",
+          "status": "changed"
+        },
+        {
+          "path": "poker/feed.xml",
+          "before": "100644:blob:e8a318ef39692194727f606517a3d6f5a488af0e",
+          "after": "100644:blob:5614016e8d1cd6146e80be41f14c6f6aeb9bace6",
+          "status": "changed"
+        },
+        {
+          "path": "poker/find/index.html",
+          "before": "100644:blob:99f24e0882dbc4adc95bfe29dd97fbe10fbd3c3c",
+          "after": "100644:blob:f59a20fd6697bd9eba216280f34dc329e91f952b",
+          "status": "changed"
+        },
+        {
+          "path": "poker/first-decisions/index.html",
+          "before": "100644:blob:5abf126c1b5bd40f3be79ea1b18a6b0461eacc5c",
+          "after": "100644:blob:bcb0caf1fe1a54233774114a37f78d77896b0be8",
+          "status": "changed"
+        },
+        {
+          "path": "poker/first-flop-decisions/index.html",
+          "before": "100644:blob:424f0a893905a81d3b4278cd6875f6d78282d40c",
+          "after": "100644:blob:ecc4af3384b723ea24bace8705c373cccc38e0c2",
+          "status": "changed"
+        },
+        {
+          "path": "poker/first-live-tournament/index.html",
+          "before": "100644:blob:31b79cf34e007496f668a7236df0ecbcd15c4ce4",
+          "after": "100644:blob:dc30733e2008f018f6a888fd52b94f027017569b",
+          "status": "changed"
+        },
+        {
+          "path": "poker/flush-and-redraw/index.html",
+          "before": "100644:blob:1fd92404aabae5cf81092fd86553e84a3650c110",
+          "after": "100644:blob:af51fcbbc0566b081f003e52135a81d6ea41e21c",
+          "status": "changed"
+        },
+        {
+          "path": "poker/follow-along/index.html",
+          "before": "100644:blob:1dae121564d45e3c6a345ac25811becbff96fe15",
+          "after": "100644:blob:4f7fba5e3063466289a55486ef61e60eda195ba6",
+          "status": "changed"
+        },
+        {
+          "path": "poker/free-poker-learning-path/index.html",
+          "before": "100644:blob:b7ca1d8e5b1c606a2026056e2e7f2f6e445ab454",
+          "after": "100644:blob:5566c75b227086f3230d6138da40964b510c7f67",
+          "status": "changed"
+        },
+        {
+          "path": "poker/getting-started/index.html",
+          "before": "100644:blob:b311df7fa504352f25054510718d7141a4743c1f",
+          "after": "100644:blob:34e753407654b95deec849a046a19c9d9be94f13",
+          "status": "changed"
+        },
+        {
+          "path": "poker/hand-rankings/index.html",
+          "before": "100644:blob:75d8f7f473d37304ee0d841355cf6a52a9dcb46b",
+          "after": "100644:blob:36cc010454e2e529d49a9f7f8af1138c76a87804",
+          "status": "changed"
+        },
+        {
+          "path": "poker/hand-to-vlog/index.html",
+          "before": "100644:blob:14aac79ee4f0427ca60f28821dad41f680afac55",
+          "after": "100644:blob:59de9f0f8edb4655d717268ffd7d3cc35ed967a2",
+          "status": "changed"
+        },
+        {
+          "path": "poker/holdem-basics/index.html",
+          "before": "100644:blob:fff90ee97219a110cb6a64fbe0047203bf7f874c",
+          "after": "100644:blob:d502977e2d37204bbf791c654d770cbf2cc03881",
+          "status": "changed"
+        },
+        {
+          "path": "poker/index.html",
+          "before": "100644:blob:c025f61b4ceef6e82f5af32327a81cb166260df4",
+          "after": "100644:blob:0944f40ea0be4c6f93707dc0cb1772677c600dab",
+          "status": "changed"
+        },
+        {
+          "path": "poker/library/index.html",
+          "before": "100644:blob:676c26eca2ba736136827b60bdd13fe03ea7bb43",
+          "after": "100644:blob:9e2d316701f2bb62728d5b12d85773c06d8e65f3",
+          "status": "changed"
+        },
+        {
+          "path": "poker/limped-multiway-pots/index.html",
+          "before": "100644:blob:c8f0ec111cf20fec8f2786875ff5e5ed41a18bb1",
+          "after": "100644:blob:aadbc44c10b2857c923bea1dfbb0685893f68e4e",
+          "status": "changed"
+        },
+        {
+          "path": "poker/multiway-pot-workshop/index.html",
+          "before": "100644:blob:d506c939479a4e5f6b1c3ff878555c805c4480c6",
+          "after": "100644:blob:ec5737d60a2a7c527c3f4d2c6a53bf2269295544",
+          "status": "changed"
+        },
+        {
+          "path": "poker/no-limit-holdem-guide/index.html",
+          "before": "100644:blob:69702d00d6dc83cdcfdf805b21e16d7dd50f4654",
+          "after": "100644:blob:fd758baf3f0b6cd925513aa4f83b335ee703c30f",
+          "status": "changed"
+        },
+        {
+          "path": "poker/omaha-and-mixed-games/index.html",
+          "before": "100644:blob:bbc016d1341d07e50d3e43144ad4ce84ee5d215c",
+          "after": "100644:blob:3b3691f184c4180fe91e68a96af4f8e76a2421d7",
+          "status": "changed"
+        },
+        {
+          "path": "poker/omaha-hi-lo-workshop/index.html",
+          "before": "100644:blob:55374310e4b46bea367bd9d5ddce56b91a4576b4",
+          "after": "100644:blob:cf229d0b6a26bb70fb115b2e0652c7cae2d22fd9",
+          "status": "changed"
+        },
+        {
+          "path": "poker/poker-access-and-protection/index.html",
+          "before": "100644:blob:0ca97b787b94c914f9a3cd62197900ace0ed2001",
+          "after": "100644:blob:049da679da4075ea4f853261521d0e8a619c7adc",
+          "status": "changed"
+        },
+        {
+          "path": "poker/poker-books-and-courses/index.html",
+          "before": "100644:blob:314418c430cf2cd3f078ffbe5c67972df7086183",
+          "after": "100644:blob:557dca18dbc0cf5b86007b46a0c1d51e63be67a5",
+          "status": "changed"
+        },
+        {
+          "path": "poker/poker-math-reference/index.html",
+          "before": "100644:blob:55d4412989e0398e15d826ec7efdf5d19fb8feb0",
+          "after": "100644:blob:e626432be886b8d18fcdcd2452a1a4be218407b9",
+          "status": "changed"
+        },
+        {
+          "path": "poker/poker-math/index.html",
+          "before": "100644:blob:20adca4847b3f10ece2ba9fed1a3c529c84eb419",
+          "after": "100644:blob:c053d1861aa5ea2dc7939f0814657e03a6264634",
+          "status": "changed"
+        },
+        {
+          "path": "poker/poker-media-study/index.html",
+          "before": "100644:blob:19a215ba97b4bd6bfee8cb45b2cd447851003a11",
+          "after": "100644:blob:6dd975606741e8c9f00a8d8249dc467197999c2f",
+          "status": "changed"
+        },
+        {
+          "path": "poker/poker-research-guide/index.html",
+          "before": "100644:blob:6c1a79269862d52ae2c9903630a1d77e2f33162b",
+          "after": "100644:blob:d1525186437f9af45c9f07f80944ab94da33f248",
+          "status": "changed"
+        },
+        {
+          "path": "poker/poker-rules-and-fair-play/index.html",
+          "before": "100644:blob:3e0d18bab8f42613d708718bd833c50a967c48b7",
+          "after": "100644:blob:c85ba3a257bd28050b8fa31912f61b2a1791b329",
+          "status": "changed"
+        },
+        {
+          "path": "poker/poker-under-uncertainty/index.html",
+          "before": "100644:blob:c13db8cc0db7c58522df4ecf30b090b1de0cf05e",
+          "after": "100644:blob:66f8d56e4c54f33e48cadd6955948fc1ff4ce453",
+          "status": "changed"
+        },
+        {
+          "path": "poker/position-and-stacks/index.html",
+          "before": "100644:blob:f735b5c6a2dac6f3a03398d1292b8d498543fdd9",
+          "after": "100644:blob:150632b77e3549ff94ebb0d256bda5ddf4659bed",
+          "status": "changed"
+        },
+        {
+          "path": "poker/pot-odds-workshop/index.html",
+          "before": "100644:blob:665b4f87d170bdaef4dbb3ae77a3b7925855e525",
+          "after": "100644:blob:5af0ba64c8c143d4ad8b8ac089bd398abc753dd0",
+          "status": "changed"
+        },
+        {
+          "path": "poker/practice-room/index.html",
+          "before": "100644:blob:0bc4fbb42e49dfbd8b68bf059fdefd8c8870504c",
+          "after": "100644:blob:96fa887a7ed4d827d19f3783fd5d0ba91b7b3e89",
+          "status": "changed"
+        },
+        {
+          "path": "poker/range-combinations/index.html",
+          "before": "100644:blob:c9b0fec7e90726f080f805d1acde4297547f64fd",
+          "after": "100644:blob:ecca26985ac418b2a149cff0da30983e2fbb2622",
+          "status": "changed"
+        },
+        {
+          "path": "poker/ranges-and-bets/index.html",
+          "before": "100644:blob:7e74a2d188d2afa5e81248a876d98af1ebaf20d9",
+          "after": "100644:blob:2dbbbdde71f4c2a6fc1d071ce1e5e3d4b8d31147",
+          "status": "changed"
+        },
+        {
+          "path": "poker/ranges-for-beginners/index.html",
+          "before": "100644:blob:5f64e24891b37aa106ab7d3d9a0ecba5efc207f2",
+          "after": "100644:blob:64e1b6ce8323febaeef2ad13de14900db61d9193",
+          "status": "changed"
+        },
+        {
+          "path": "poker/reading-preflop-charts/index.html",
+          "before": "100644:blob:56870aa0cc6f15bbebf9abe5de6d87e49b534e02",
+          "after": "100644:blob:f08c7bdab9789addabb73162fae574848a75e019",
+          "status": "changed"
+        },
+        {
+          "path": "poker/reading-the-board/index.html",
+          "before": "100644:blob:b11aa13164324f09a3260e87e137f918da2add7d",
+          "after": "100644:blob:6416fb1bef92719217290e624cf33db2268ade90",
+          "status": "changed"
+        },
+        {
+          "path": "poker/registration-and-reentry/index.html",
+          "before": "100644:blob:408042698e97151fe51805446cd5b6da9c5c9e66",
+          "after": "100644:blob:9fd6595a7a85f5acf2dfd1d316d848f8a2cfcb5f",
+          "status": "changed"
+        },
+        {
+          "path": "poker/resource-collections/index.html",
+          "before": "100644:blob:179e91ada818626ee63401a5822d0b8b0bbafd8a",
+          "after": "100644:blob:f2d5bbba981dc2ab5442fa9352cad58e62aff0a0",
+          "status": "changed"
+        },
+        {
+          "path": "poker/resource-quality/index.html",
+          "before": "100644:blob:9b2f48730a5736427a1265df867c2830dd4fbdc9",
+          "after": "100644:blob:3f381e7f1e101f3f6231e9e4309ac21c42e8943b",
+          "status": "changed"
+        },
+        {
+          "path": "poker/resources/index.html",
+          "before": "100644:blob:3057296ad1f2aa6f148defb8ef44773e08f2b667",
+          "after": "100644:blob:7af71402275edf462e21ff504c838edeae8a5c6b",
+          "status": "changed"
+        },
+        {
+          "path": "poker/reviewing-a-hand/index.html",
+          "before": "100644:blob:cf1e934ea22c61f304811fc755f5ad364b2eb952",
+          "after": "100644:blob:238a25e1cbe428b143f76dd46242efb5a0889026",
+          "status": "changed"
+        },
+        {
+          "path": "poker/short-stack-decisions/index.html",
+          "before": "100644:blob:597038ea44c58bf4989a36708412f6e57a46ab21",
+          "after": "100644:blob:68d6b80f08b12b618c07fa2f7c3b802cf72e2372",
+          "status": "changed"
+        },
+        {
+          "path": "poker/side-pot-lab/index.html",
+          "before": "100644:blob:b12a5ee20d8cf7b61a71335e174a174ec1829b94",
+          "after": "100644:blob:43aa511ff446b6613483360ed4c476101cf25906",
+          "status": "changed"
+        },
+        {
+          "path": "poker/starting-hand-decisions/index.html",
+          "before": "100644:blob:684abb5ff68b23e17bf6d2175b8a229fa9ab2978",
+          "after": "100644:blob:67bb54bd95d077ccc57436583a537f498a51c273",
+          "status": "changed"
+        },
+        {
+          "path": "poker/stud-and-lowball-workshop/index.html",
+          "before": "100644:blob:b52f511af8cd3ce8286a895b50005edd9a1860db",
+          "after": "100644:blob:84174a47e4b0da5bd450747de2de427c279c769b",
+          "status": "changed"
+        },
+        {
+          "path": "poker/study/index.html",
+          "before": "100644:blob:5c1f6b58695d64051f502cbe983b4140080ad2be",
+          "after": "100644:blob:af6dd89c10e6c8eb954739a612147bf4407b2d35",
+          "status": "changed"
+        },
+        {
+          "path": "poker/table-etiquette/index.html",
+          "before": "100644:blob:dfb7a43ae2f1346c34ffe22d2fbf7733c230bf1c",
+          "after": "100644:blob:d23a1625f5bae023a07bfc10c76f3edfcbf703df",
+          "status": "changed"
+        },
+        {
+          "path": "poker/thunder-valley-poker-guide/index.html",
+          "before": "100644:blob:ae1a42a555e7ef92fc80b0db24e3777c39c10b0a",
+          "after": "100644:blob:781264cfc099a85577800460c6f13ab7f4a61dbf",
+          "status": "changed"
+        },
+        {
+          "path": "poker/topics/cash-games/index.html",
+          "before": "100644:blob:e104be5c8cd0e500133b1e623e64f5a996727e2c",
+          "after": "100644:blob:5e47f6d06ab66ae38d7d065a27ae08ace8a4d76d",
+          "status": "changed"
+        },
+        {
+          "path": "poker/topics/index.html",
+          "before": "100644:blob:246592aa0ef956f19843631f0d4b3e8c063ccd3a",
+          "after": "100644:blob:fd3864dc0585b6d612681691e79f6b88face672d",
+          "status": "changed"
+        },
+        {
+          "path": "poker/topics/learn/index.html",
+          "before": "100644:blob:b03052deaa84a59ac9770d76878ae07c0403bf4b",
+          "after": "100644:blob:10a1ce43e176ef62e75b458f31853ce886591292",
+          "status": "changed"
+        },
+        {
+          "path": "poker/topics/places-to-play/index.html",
+          "before": "100644:blob:fb298474830bf1ce4b1424c475a5d8c7779b4b21",
+          "after": "100644:blob:cd80b475e9491e9be7a869bfaaceb8ce0bf95e24",
+          "status": "changed"
+        },
+        {
+          "path": "poker/topics/poker-world/index.html",
+          "before": "100644:blob:04736c0298c244a727e8881571440c34127fc86e",
+          "after": "100644:blob:aeb7b191adf1cf99d8637dd4b91aee126a4ade89",
+          "status": "changed"
+        },
+        {
+          "path": "poker/topics/research/index.html",
+          "before": "100644:blob:7181bcd3ed42b6c718bf58d58179300df9a1c2d7",
+          "after": "100644:blob:adf933045b3f52a9996e5852abb021e0d3cc555b",
+          "status": "changed"
+        },
+        {
+          "path": "poker/topics/safer-play/index.html",
+          "before": "100644:blob:8074cf1916a528818b19bb63b6e3fdf9ebc2a0eb",
+          "after": "100644:blob:89710dc135d5954020e890482b7ecf4ab330a301",
+          "status": "changed"
+        },
+        {
+          "path": "poker/topics/strategy/index.html",
+          "before": "100644:blob:7d9b54f4130bde792bc5f381f848cb0f5658810a",
+          "after": "100644:blob:84ac66f8655eea0b9e6df953dbbf65953ec4f930",
+          "status": "changed"
+        },
+        {
+          "path": "poker/topics/study/index.html",
+          "before": "100644:blob:5941e62bd1cb9634f12cc19ecc2b5df74572ccb2",
+          "after": "100644:blob:8f7b8b53012f51f4effef1826c5ca3c60f7d1a51",
+          "status": "changed"
+        },
+        {
+          "path": "poker/topics/tournaments/index.html",
+          "before": "100644:blob:e1eb404fa897fc9c2979cdec0ba45c3bd95cdad9",
+          "after": "100644:blob:7a99828691d9b2e740d47d9678d8d76b210082fe",
+          "status": "changed"
+        },
+        {
+          "path": "poker/topics/variants/index.html",
+          "before": "100644:blob:bc0209a8b1077a8c9c24b71311b9719f49c151e1",
+          "after": "100644:blob:246764d7fb4e12a115361cfd536e92028654d572",
+          "status": "changed"
+        },
+        {
+          "path": "poker/tournament-checklists/index.html",
+          "before": "100644:blob:1ea1f49c1e683efedfaa0eb9a2896e1db7d9c5f6",
+          "after": "100644:blob:c26f0b7aa186be3f1a9ed1a046aae04058ba3659",
+          "status": "changed"
+        },
+        {
+          "path": "poker/tournament-day/index.html",
+          "before": "100644:blob:1909623532059b0c3c52bc24faba400f7121dbc8",
+          "after": "100644:blob:0979e247ed0908d59907354e08703d7eb714ad30",
+          "status": "changed"
+        },
+        {
+          "path": "poker/tournament-equity/index.html",
+          "before": "100644:blob:3449e4f37ff663f6fd9e3695c1e455fcbca2cd94",
+          "after": "100644:blob:058eda4f04b4fa00bb4d700b0e5e604abd61d870",
+          "status": "changed"
+        },
+        {
+          "path": "poker/tournament-formats/index.html",
+          "before": "100644:blob:cf55b4343c80ac8d35af88ea764bdd7980ce7678",
+          "after": "100644:blob:c5ea6f7562c88d74fbc1a1de62c58f7b08017473",
+          "status": "changed"
+        },
+        {
+          "path": "poker/tournament-trip-budget/index.html",
+          "before": "100644:blob:b660ee1b3d2c90b376bb2997235461490de7c4da",
+          "after": "100644:blob:966645b926cf9ee16435d9892cce1757d6607ace",
+          "status": "changed"
+        },
+        {
+          "path": "poker/tournaments/index.html",
+          "before": "100644:blob:e73707aaf2ff503daa99677cfbbdfaa8896a7ab1",
+          "after": "100644:blob:d5ebf97bae6edfff0619abb573a2794a796d1e4d",
+          "status": "changed"
+        },
+        {
+          "path": "poker/turn-and-river-decisions/index.html",
+          "before": "100644:blob:d9fc74619eb501e26680bc3955c0acd71aa6e45a",
+          "after": "100644:blob:58721531a985a328857211afe0f24b86749359a2",
+          "status": "changed"
+        },
+        {
+          "path": "poker/variance-and-results/index.html",
+          "before": "100644:blob:0f9848a13aa8673fcb31295d69e12e3bbd11e434",
+          "after": "100644:blob:dfc1d96919c1452113fc161331446f1fe2ca7fad",
+          "status": "changed"
+        },
+        {
+          "path": "privacy/index.html",
+          "before": "100644:blob:0df96e9a0e44870abb9b07b823e82828c7d00e7e",
+          "after": "100644:blob:7257a3211a25dd4a2eba8717965d1cf77d4b632a",
+          "status": "changed"
+        },
+        {
+          "path": "resources/index.html",
+          "before": "100644:blob:8449409e5a2f4f097016500498399513294e9d0c",
+          "after": "100644:blob:fb0a0c2fe4bb758326b5df78e841d35f73203a2c",
+          "status": "changed"
+        },
+        {
+          "path": "sitemap.xml",
+          "before": "100644:blob:32c2ac28fdace762d8ad964ac999b87c0cdf5caf",
+          "after": "100644:blob:8b574901426b33e507fe102a0377ed3185fcb99e",
+          "status": "changed"
+        },
+        {
+          "path": "start-here/index.html",
+          "before": "100644:blob:e2478baaefbcb14cc7c8fde0e45c9dff528e9c61",
+          "after": "100644:blob:7ba2f2f2fcbc8a3452f92d88da247d7972be73b4",
+          "status": "changed"
+        },
+        {
+          "path": "technology/ai-time-savings/index.html",
+          "before": "100644:blob:1ff8037d4bcad63f97161df633db879cf8d7a2f4",
+          "after": "100644:blob:15a4d17909e6cf8b07ca94f9bc2a0c65c999418a",
+          "status": "changed"
+        },
+        {
+          "path": "technology/check-ai-answers/index.html",
+          "before": "100644:blob:fd345564ce952aacad1aa9f780db21155734d1b2",
+          "after": "100644:blob:b4b7fd67a29ab18a201b60dfd2515060dc13a20d",
+          "status": "changed"
+        },
+        {
+          "path": "technology/check-ai-summary/index.html",
+          "before": "100644:blob:9fac218eb79eb09f5d3fe1e165ef963a3d9cd656",
+          "after": "100644:blob:1022d05f4cb38bd1e55033c2fe566928a553b334",
+          "status": "changed"
+        },
+        {
+          "path": "technology/checking-ai-website-changes/index.html",
+          "before": "100644:blob:eae7427c83795cf9e4c5a6ba024da3ba60fd06d7",
+          "after": "100644:blob:d67807d743a353d581b94d20a6fed8cc604bc1a5",
+          "status": "changed"
+        },
+        {
+          "path": "technology/feed.xml",
+          "before": "100644:blob:06aae81bf56d5bfde8d9747e242789ad9bfc141c",
+          "after": "100644:blob:53b84977cd323400256a7b275590081f548b8895",
+          "status": "changed"
+        },
+        {
+          "path": "technology/index.html",
+          "before": "100644:blob:c3d045cc56047c8aec08a039883ef260a3a3f221",
+          "after": "100644:blob:a8f0be395ba128d8d399b93fd1504680a6a4d5a5",
+          "status": "changed"
+        },
+        {
+          "path": "technology/should-i-use-ai/index.html",
+          "before": "100644:blob:fb604a00eb44124e700bac90fca4a39d205d66a6",
+          "after": "100644:blob:de792958059b6afb828862ec39e855397a138b0b",
+          "status": "changed"
+        },
+        {
+          "path": "technology/task-brief/index.html",
+          "before": "100644:blob:517e7011927478d20ca312c19c0eaf6ec93448f7",
+          "after": "100644:blob:01977a2b1dbe6b561ee758a91edf8dffe5dabf58",
+          "status": "changed"
+        },
+        {
+          "path": "writing.xml",
+          "before": "100644:blob:b857765c7f20ab8420de4ab5962e96966c85895c",
+          "after": "100644:blob:6f16084d1843446187b288dbb7c555a389b6e3bf",
+          "status": "changed"
+        }
+      ]
+    }
+  },
+  "mainToCandidate": {
+    "files": {
+      "counts": {
+        "same": 470,
+        "changed": 10,
+        "missing": 0,
+        "added": 0,
+        "absent": 0
+      },
+      "differences": [
+        {
+          "path": "_scripts/build.py",
+          "before": "100644:blob:76d61085c342db687b52a9cfaf17ed62bf5cc2cb",
+          "after": "100644:blob:7d60069b2654dd2fc1fa00a464fe8374a8255eee",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/check_live.py",
+          "before": "100644:blob:e76af2dfcd604819ab5ff0b00690b1a62e047bc2",
+          "after": "100644:blob:ea19bc497bf952f2f5d6f4c96efc725c898c687b",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/poker_beginner_path.py",
+          "before": "100644:blob:f5f1e8f103ad835bf28fcb407ce79cd785bd0f6e",
+          "after": "100644:blob:76e98d8ccd4a1a2243e2e3b062b13e04411b896d",
+          "status": "changed"
+        },
+        {
+          "path": "_scripts/poker_finder.py",
+          "before": "100644:blob:05d04d0118d943bf0bb7a6e09a4014d30c763f03",
+          "after": "100644:blob:65bfa80ad99aa5e93af2762165b5d03c1b2e1d46",
+          "status": "changed"
+        },
+        {
+          "path": "_source/pages.json",
+          "before": "100644:blob:a2fdee068314cac764fcdb55ec7095e2c36a0b77",
+          "after": "100644:blob:8fc5cd14ee6542800af15b3f123a75c3639f07d2",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/beginner-learning-path.html",
+          "before": "100644:blob:88ba3bb49cf51bededcecf1db0396e1c8fa504b3",
+          "after": "100644:blob:60fd4434aeb2d7a477bd101fea11bd915ff70d6e",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/beginner-practice.html",
+          "before": "100644:blob:6fce1469c92cff4774aed9f81c16afb669b3cda0",
+          "after": "100644:blob:f0221a9a66ff7a916e9f24db27415eea13039066",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/free-poker-learning-path.html",
+          "before": "100644:blob:aafae3567605ec20fd2a31af9775d426fdc92379",
+          "after": "100644:blob:92cf448fc7ce3538317b57aa5b524c20a8fa4969",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/home.html",
+          "before": "100644:blob:c576f6b3e119063a0314aedc170e68334436b831",
+          "after": "100644:blob:1ece6402f979bf643f6302d73a40145171bcae17",
+          "status": "changed"
+        },
+        {
+          "path": "_source/poker/study.html",
+          "before": "100644:blob:fc9d31fcbf2104fe1c54abe2dc1469b793dc1a10",
+          "after": "100644:blob:3df0596e3738e41118e7e03dc474bf2b8d089794",
+          "status": "changed"
+        }
+      ]
+    },
+    "extras": {
+      "counts": {
+        "same": 3,
+        "changed": 0,
+        "missing": 0,
+        "added": 0,
+        "absent": 1
+      },
+      "differences": [
+        {
+          "path": ".github/workflows/site-checks.yml",
+          "before": null,
+          "after": null,
+          "status": "absent"
+        }
+      ]
+    },
+    "outputs": {
+      "counts": {
+        "same": 221,
+        "changed": 0,
+        "missing": 0,
+        "added": 0,
+        "absent": 0
+      },
+      "differences": []
+    }
+  },
+  "courseBranchSource": {
+    "counts": {
+      "same": 696,
+      "changed": 11,
+      "missing": 0,
+      "added": 55,
+      "absent": 0
+    },
+    "differences": [
+      {
+        "path": "_scripts/build.py",
+        "before": "100644:blob:76d61085c342db687b52a9cfaf17ed62bf5cc2cb",
+        "after": "100644:blob:7d60069b2654dd2fc1fa00a464fe8374a8255eee",
+        "status": "changed"
+      },
+      {
+        "path": "_scripts/check_live.py",
+        "before": "100644:blob:e76af2dfcd604819ab5ff0b00690b1a62e047bc2",
+        "after": "100644:blob:ea19bc497bf952f2f5d6f4c96efc725c898c687b",
+        "status": "changed"
+      },
+      {
+        "path": "_scripts/local_release_checks.py",
+        "before": "100644:blob:2999969914b089264b5d918c41aabf4a7aa4516b",
+        "after": "100644:blob:ef45f1ff9dc6e55f05ca6067a9b7e5adcf2e6a9f",
+        "status": "changed"
+      },
+      {
+        "path": "_scripts/poker_beginner_path.py",
+        "before": "100644:blob:f5f1e8f103ad835bf28fcb407ce79cd785bd0f6e",
+        "after": "100644:blob:76e98d8ccd4a1a2243e2e3b062b13e04411b896d",
+        "status": "changed"
+      },
+      {
+        "path": "_scripts/poker_finder.py",
+        "before": "100644:blob:05d04d0118d943bf0bb7a6e09a4014d30c763f03",
+        "after": "100644:blob:65bfa80ad99aa5e93af2762165b5d03c1b2e1d46",
+        "status": "changed"
+      },
+      {
+        "path": "_scripts/poker_foundations_bank_audit.py",
+        "before": null,
+        "after": "100644:blob:451bb9b1e3241851e313c17e5c3ae93c5ea6618d",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_basics.py",
+        "before": null,
+        "after": "100644:blob:f385d83369eb28c0efd53f2959ab3a908216c532",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_betting_tools.py",
+        "before": null,
+        "after": "100644:blob:c33183334977bd18f02c599f1c52392b1f928877",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_capstone.py",
+        "before": null,
+        "after": "100644:blob:1c451d3b41fcd6b8155bb06f5c0bc53e41fae7bb",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_components.py",
+        "before": null,
+        "after": "100644:blob:4dc2410ed7886b18ebcd25792a754e8f1df7d270",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_context_tools.py",
+        "before": null,
+        "after": "100644:blob:3442896edd65bb63b926bb6949ff65e713a77722",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_equity_tools.py",
+        "before": null,
+        "after": "100644:blob:31eb186a46a9d914d13606f4d1158d83a062132b",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_guided_replays.cjs",
+        "before": null,
+        "after": "100644:blob:4d2245044c560fe21eef8a1c493e756cf3509107",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_guided_replays.py",
+        "before": null,
+        "after": "100644:blob:a624aa83d3c578855c3ef703058d01c78c3705a9",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_hand_trainers.py",
+        "before": null,
+        "after": "100644:blob:41f64f4edff542f83bafbaa59507b4541003f5e6",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_js_evidence.py",
+        "before": null,
+        "after": "100644:blob:d134476095b5b274ea58dbe4e7a78545f2a59cd2",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_js_gate.py",
+        "before": null,
+        "after": "100644:blob:c6f008f7efc59919558a77adef622bca287dc092",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_legacy_nav.py",
+        "before": null,
+        "after": "100644:blob:d8ac1b9434f519066869e6b0cfe6cfecfd3f7ccc",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_lesson_access.py",
+        "before": null,
+        "after": "100644:blob:ccaf8b6e7271b6f09dd9edf9a85c1da6cbb66d55",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_math.py",
+        "before": null,
+        "after": "100644:blob:70f5038cfbce34b3ae0bf2b5c4553287caaae63c",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_module1_audit.py",
+        "before": null,
+        "after": "100644:blob:d97d26c9e5f20d2720b986997ae8d54344a09823",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_overview.py",
+        "before": null,
+        "after": "100644:blob:b7148e2f1d79e7c5d735110504419fdf30298453",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_page_batch.py",
+        "before": null,
+        "after": "100644:blob:7520888fe47dcb8c15061aa9b3315c6a158681fb",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_position_trainer.py",
+        "before": null,
+        "after": "100644:blob:09bb1974f7bbe777b233dfff0bef604c30a4ee51",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_postflop.py",
+        "before": null,
+        "after": "100644:blob:ba0db55889041410f568bf7427eef8d3fbf5c61c",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_preflop.py",
+        "before": null,
+        "after": "100644:blob:af5cf8a13c9e76f58d54170235a617c01074662c",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_progress.py",
+        "before": null,
+        "after": "100644:blob:7c15c3d6c79253755c87f935b82f40bcc89878f3",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_quality_audit.py",
+        "before": null,
+        "after": "100644:blob:07cb96a019ae098331f05c4f90336252fa375ec7",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_range_explorer.py",
+        "before": null,
+        "after": "100644:blob:0dbe2de04ca6ad6d6624cd2ef85859a966224e73",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_recall.py",
+        "before": null,
+        "after": "100644:blob:e27f03cb6e0b6517d3cb5af88ef70a15c2e9f67f",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_release_audit.py",
+        "before": null,
+        "after": "100644:blob:d0d4dc76af764bc4633fdbd6677697ecfd957a4b",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_rules.py",
+        "before": null,
+        "after": "100644:blob:05bbaaab803d9fc6bbbe875314ca19ef8e44d04e",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_table.py",
+        "before": null,
+        "after": "100644:blob:09089e540a4d88b6b492654df18a430c38df5fb3",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_table_extra.py",
+        "before": null,
+        "after": "100644:blob:6da23a64ce2a10be17309658c024d5e0beda2cc5",
+        "status": "added"
+      },
+      {
+        "path": "_scripts/poker_foundations_v2.py",
+        "before": null,
+        "after": "100644:blob:21c4aee7b56f380d5827fd842aa84c6b85019a15",
+        "status": "added"
+      },
+      {
+        "path": "_source/pages.json",
+        "before": "100644:blob:a2fdee068314cac764fcdb55ec7095e2c36a0b77",
+        "after": "100644:blob:8fc5cd14ee6542800af15b3f123a75c3639f07d2",
+        "status": "changed"
+      },
+      {
+        "path": "_source/poker/beginner-learning-path.html",
+        "before": "100644:blob:88ba3bb49cf51bededcecf1db0396e1c8fa504b3",
+        "after": "100644:blob:60fd4434aeb2d7a477bd101fea11bd915ff70d6e",
+        "status": "changed"
+      },
+      {
+        "path": "_source/poker/beginner-practice.html",
+        "before": "100644:blob:6fce1469c92cff4774aed9f81c16afb669b3cda0",
+        "after": "100644:blob:f0221a9a66ff7a916e9f24db27415eea13039066",
+        "status": "changed"
+      },
+      {
+        "path": "_source/poker/foundations-betting-tools.json",
+        "before": null,
+        "after": "100644:blob:ecd87ad3838ebe8940b6d50f2537e5decb219ead",
+        "status": "added"
+      },
+      {
+        "path": "_source/poker/foundations-context-tools.json",
+        "before": null,
+        "after": "100644:blob:496b2501818a6f20bdb45244f4545fde957dc30c",
+        "status": "added"
+      },
+      {
+        "path": "_source/poker/foundations-curriculum.json",
+        "before": null,
+        "after": "100644:blob:49029b10cffe2e40972b9572342bfffdd25fcf15",
+        "status": "added"
+      },
+      {
+        "path": "_source/poker/foundations-equity-tools.json",
+        "before": null,
+        "after": "100644:blob:876131a40bfa30b636e645a1072fafd711e2048d",
+        "status": "added"
+      },
+      {
+        "path": "_source/poker/foundations-guided-replays.json",
+        "before": null,
+        "after": "100644:blob:65aba84b3603184e75c4765d864619db8b2072c5",
+        "status": "added"
+      },
+      {
+        "path": "_source/poker/foundations-hand-trainers.json",
+        "before": null,
+        "after": "100644:blob:7e95c9c634a1e75b3169d23a052700bfb6a13051",
+        "status": "added"
+      },
+      {
+        "path": "_source/poker/foundations-pilots.json",
+        "before": null,
+        "after": "100644:blob:b19d4ed1f12ae181c96fb6d469f07e0d617d3341",
+        "status": "added"
+      },
+      {
+        "path": "_source/poker/foundations-position-trainer.json",
+        "before": null,
+        "after": "100644:blob:8f337a5cc63becf3a8df7fbdaa81a656ee7a6629",
+        "status": "added"
+      },
+      {
+        "path": "_source/poker/foundations-range-explorer.json",
+        "before": null,
+        "after": "100644:blob:e19b13019ae57e8d0a55641eea2a70c6ade1fcc7",
+        "status": "added"
+      },
+      {
+        "path": "_source/poker/free-poker-learning-path.html",
+        "before": "100644:blob:aafae3567605ec20fd2a31af9775d426fdc92379",
+        "after": "100644:blob:92cf448fc7ce3538317b57aa5b524c20a8fa4969",
+        "status": "changed"
+      },
+      {
+        "path": "_source/poker/home.html",
+        "before": "100644:blob:c576f6b3e119063a0314aedc170e68334436b831",
+        "after": "100644:blob:1ece6402f979bf643f6302d73a40145171bcae17",
+        "status": "changed"
+      },
+      {
+        "path": "_source/poker/study.html",
+        "before": "100644:blob:fc9d31fcbf2104fe1c54abe2dc1469b793dc1a10",
+        "after": "100644:blob:3df0596e3738e41118e7e03dc474bf2b8d089794",
+        "status": "changed"
+      },
+      {
+        "path": "assets/poker-foundations-betting-tools.css",
+        "before": null,
+        "after": "100644:blob:b94bceb92751a82b81c13f38a48798ac7ad5dbfd",
+        "status": "added"
+      },
+      {
+        "path": "assets/poker-foundations-betting-tools.js",
+        "before": null,
+        "after": "100644:blob:d01bf69cd2ce9423654f508f8b1e797a85ff55e2",
+        "status": "added"
+      },
+      {
+        "path": "assets/poker-foundations-context-tools.css",
+        "before": null,
+        "after": "100644:blob:854d8c292991c55a2545c637401dc4792fa8da7c",
+        "status": "added"
+      },
+      {
+        "path": "assets/poker-foundations-context-tools.js",
+        "before": null,
+        "after": "100644:blob:854a90870c7a1bf51acdd34eefb50fe2cc7dfcbf",
+        "status": "added"
+      },
+      {
+        "path": "assets/poker-foundations-equity-tools.css",
+        "before": null,
+        "after": "100644:blob:54f669a1c14696cf6e2e6a0e8e679e7dedba6bc5",
+        "status": "added"
+      },
+      {
+        "path": "assets/poker-foundations-equity-tools.js",
+        "before": null,
+        "after": "100644:blob:06a1d8286d2fd1ceec71ab0e51b3a94e411ae47d",
+        "status": "added"
+      },
+      {
+        "path": "assets/poker-foundations-guided-replays.css",
+        "before": null,
+        "after": "100644:blob:20d7f2fc7c41b422b50b8a001b91ede95e5a0b87",
+        "status": "added"
+      },
+      {
+        "path": "assets/poker-foundations-guided-replays.js",
+        "before": null,
+        "after": "100644:blob:7ec8f2ec1fa718d74c93b1860ab23612138c8ce5",
+        "status": "added"
+      },
+      {
+        "path": "assets/poker-foundations-hand-trainers.css",
+        "before": null,
+        "after": "100644:blob:230317d9b65d7926e1807a26bdb6a8a46e5634e4",
+        "status": "added"
+      },
+      {
+        "path": "assets/poker-foundations-hand-trainers.js",
+        "before": null,
+        "after": "100644:blob:9d6a6b9486c8a5741c1afa303615f5936dbcc68d",
+        "status": "added"
+      },
+      {
+        "path": "assets/poker-foundations-position-trainer.css",
+        "before": null,
+        "after": "100644:blob:15d87c9436cb2ddb04cd338bbfa4db6b1c7c807b",
+        "status": "added"
+      },
+      {
+        "path": "assets/poker-foundations-position-trainer.js",
+        "before": null,
+        "after": "100644:blob:f6c0863714869842ef6f4d345b6a6781f9cadc0f",
+        "status": "added"
+      },
+      {
+        "path": "assets/poker-foundations-progress.css",
+        "before": null,
+        "after": "100644:blob:36a8552bcde4064d24d53e13503f05a6d9ec0db9",
+        "status": "added"
+      },
+      {
+        "path": "assets/poker-foundations-progress.js",
+        "before": null,
+        "after": "100644:blob:94b0759ab9b640b21ea07d53d7a453ff2d10f86c",
+        "status": "added"
+      },
+      {
+        "path": "assets/poker-foundations-range-explorer.css",
+        "before": null,
+        "after": "100644:blob:33008b5ebca0ec9fcd6e32951600d20937376844",
+        "status": "added"
+      },
+      {
+        "path": "assets/poker-foundations-range-explorer.js",
+        "before": null,
+        "after": "100644:blob:d22c10814678e9fac9a4da58617d818e73aca5ce",
+        "status": "added"
+      }
+    ]
+  },
+  "courseBranchIndexHtml": {
+    "counts": {
+      "same": 236,
+      "changed": 0,
+      "missing": 0,
+      "added": 0,
+      "absent": 0
+    },
+    "differences": []
+  }
+}
