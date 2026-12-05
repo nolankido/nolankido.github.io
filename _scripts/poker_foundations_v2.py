@@ -306,7 +306,7 @@ def render(catalog, content, card_renderer, progress_renderer=None):
     following = catalog['lessons'][index+1] if index+1 < len(catalog['lessons']) else None
     next_href = location(following) if following and following['status'] == 'pilot' else '#course-first-pass-title'
     next_label = 'Next: ' + following['title'] if following and following['status'] == 'pilot' else 'Continue to the existing short lesson'
-    prev_href = location(previous) if previous and previous['status'] == 'pilot' else HOME + '#beginner-practice'
+    prev_href, prev_label = lesson_access.previous_destination(previous, home=HOME)
     if following is None:
         next_href, next_label = HOME + '#pf-dashboard', 'Return to the learning dashboard'
         parts.append('<p>All 30 draft lesson topics have been authored. Choose a review task or stop here; there is no certificate or required purchase.</p>')
@@ -318,7 +318,7 @@ def render(catalog, content, card_renderer, progress_renderer=None):
             parts.append('<p><strong>Next module:</strong> ' + escape(next_module['title']) + ' is planned, not available yet. Review the current module or continue the original course.</p>')
             next_href, next_label = HOME + '#pf-dashboard', 'Return to the learning dashboard'
     parts += [progress_renderer(lesson) if progress_renderer else '<p>Expanded-lesson completion is not saved yet. The Study Desk records the existing six-stage marks only. No answers are submitted.</p>',
-              '<nav class="link-row pf-lesson-next" aria-label="Continue the expanded course">' + link(next_href, next_label, 'button') + link(prev_href, 'Previous lesson or course map') + link(DESK, 'Open Study Desk') + '</nav>',
+              '<nav class="link-row pf-lesson-next" aria-label="Continue the expanded course">' + link(next_href, next_label, 'button') + link(prev_href, prev_label) + link(DESK, 'Open original six-stage Study Desk') + '</nav>',
               '<p class="editorial-note">Poker Foundations by Nolan Kido. Draft pilot, prepared with AI assistance; teaching review pending. All examples use fictional counters. Study away from play.</p></section>']
     return '\n'.join(parts)
 
