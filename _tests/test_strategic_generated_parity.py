@@ -79,6 +79,10 @@ class GeneratedParityTests(unittest.TestCase):
         self.write('_source/person-schema.jsonld', '{"id":NaN}')
         self.assert_blocked('identity_projection')
 
+    def test_nonfinite_float_overflow_is_blocked(self):
+        self.write('_source/person-schema.jsonld', '{"id":1e309}')
+        self.assert_blocked('identity_projection')
+
     def test_source_only_link_is_blocked(self):
         source, public, href = LINKS[0]
         self.write(public, self.read(public).replace(f'<a href="{href}">Continue</a>', ''))
