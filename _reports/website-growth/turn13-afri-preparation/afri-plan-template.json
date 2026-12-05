@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "division": "A",
+  "condition": "supplied_document",
+  "retry_policy": "original_only",
+  "plan_id": "",
+  "version": "",
+  "frozen_at": null,
+  "research_question": "",
+  "target_population": "",
+  "selection_rule": "",
+  "eligibility_rule": "",
+  "calibration_boundary": "",
+  "stopping_rule": "",
+  "unit_of_analysis": "",
+  "primary_outcome": "",
+  "secondary_outcomes": [],
+  "order_rule": "",
+  "random_seed": null,
+  "rubric_version": "",
+  "key_version": "",
+  "analysis_type": "descriptive",
+  "inference_method": "",
+  "sources": [
+    {
+      "source_id": "S1",
+      "issuer": "",
+      "document": "",
+      "period": "",
+      "units": "",
+      "source_url": "",
+      "accessed_at": "",
+      "rights_notes": "",
+      "sha256": ""
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "T1",
+      "version": "",
+      "prompt": "",
+      "prompt_sha256": "",
+      "source_ids": [
+        "S1"
+      ],
+      "items": [
+        {
+          "item_id": "I1",
+          "expected_answer": "",
+          "units": "",
+          "tolerance_rule": "",
+          "evidence_location": "",
+          "scoring_rule": "",
+          "dimensions": [
+            "numerical"
+          ],
+          "coverage": true
+        }
+      ]
+    }
+  ],
+  "configurations": [
+    {
+      "configuration_id": "C1",
+      "product": "",
+      "intended_model_label": "unknown",
+      "plan_or_api": "",
+      "settings": "",
+      "allowed_tools": []
+    }
+  ],
+  "planned_runs": [
+    {
+      "run_id": "R1",
+      "task_id": "T1",
+      "configuration_id": "C1",
+      "repeat": 1
+    }
+  ]
+}
