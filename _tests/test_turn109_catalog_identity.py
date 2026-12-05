@@ -81,5 +81,124 @@ class CatalogIdentityTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "third-title provenance"):
                 book_pages.hub_record(root)
 
+    def test_author_reported_icm_publication_notice_and_study_links(self):
+        page = read("books/index.html")
+        self.assertEqual(page, read("_source/books/index.html"))
+        notices = re.findall(r'<p id="icm-book-publication">(.*?)</p>', page, re.S)
+        self.assertEqual(len(notices), 1)
+        notice = notices[0]
+        for text in ("The Definitive Guide to ICM",
+                     "Independent Chip Model: The Mathematics and Strategy of Tournament Poker",
+                     "by Nolan Kido",
+                     "proposed imprint Clear Ledger Publishing",
+                     "final retailer title and imprint have not been independently checked",
+                     "author update on November 27, 2026",
+                     "Kindle edition had been published",
+                     "exact Amazon product URL and ASIN are not yet established",
+                     "not independently verified", "not verified excerpts"):
+            self.assertIn(text, notice)
+        routes = (("/poker/tournament-equity/", "toy-model"),
+                  ("/poker/10bb/", "icm-title"))
+        self.assertEqual(re.findall(r'href="([^"]+)"', notice),
+                         [route + "#" + anchor for route, anchor in routes])
+        for route, anchor in routes:
+            with self.subTest(route=route):
+                self.assertEqual(read(route.lstrip("/") + "index.html").count('id="' + anchor + '"'), 1)
+        self.assertIn("The Definitive Guide to ICM", book_pages.HUB_DESCRIPTION)
+        self.assertEqual(schema(page)["dateModified"], book_pages.UPDATED)
+        self.assertEqual(book_pages.UPDATED, "2026-11-29")
+        self.assertEqual(schema(page)["mainEntity"]["itemListElement"], book_pages.entity_list())
+        self.assertEqual(len(book_pages.BOOKS), 4)
+
+    def test_icm_publication_notice_is_reachable_from_related_poker_guides(self):
+        route = "/books/#icm-book-publication"
+        anchor = '<a href="' + route + '"><cite>The Definitive Guide to ICM</cite> publication notice</a>'
+        for source, output in (
+            ("_source/poker/tournament-equity.html", "poker/tournament-equity/index.html"),
+            ("_source/poker/poker-books-and-courses.html", "poker/poker-books-and-courses/index.html"),
+        ):
+            with self.subTest(output=output):
+                for path in (source, output):
+                    document = read(path)
+                    self.assertEqual(document.count('href="' + route + '"'), 1)
+                    self.assertIn(anchor, document)
+        self.assertEqual(read("books/index.html").count('id="icm-book-publication"'), 1)
+        self.assertIn("not an independent review", read("poker/poker-books-and-courses/index.html"))
+        self.assertIn("not an actual tournament hand or an ICM strategy recommendation",
+                      read("poker/tournament-equity/index.html"))
+
+    def test_icm_book_introductory_example_is_exact_and_bounded(self):
+        from fractions import Fraction
+        page = read("books/index.html")
+        self.assertEqual(page, read("_source/books/index.html"))
+        examples = re.findall(r'<p id="icm-book-study-example">(.*?)</p>', page, re.S)
+        self.assertEqual(len(examples), 1)
+        example = examples[0]
+        for phrase in ("What is ICM in tournament poker?", "10,000 chips in total",
+                       "prizes of $60 and $40", "Holding 6,000 chips",
+                       "Holding 7,000 chips",
+                       "0.60 × $60 + 0.40 × $40 = <strong>$52</strong>",
+                       "0.70 × $60 + 0.30 × $40 = <strong>$54</strong>",
+                       "adds $2 of modeled prize equity",
+                       "linear in chip share", "does not establish a bubble risk premium",
+                       "not a book excerpt, actual hand, or prediction"):
+            self.assertIn(phrase, example)
+        self.assertEqual(Fraction(6, 10)*60 + Fraction(4, 10)*40, 52)
+        self.assertEqual(Fraction(7, 10)*60 + Fraction(3, 10)*40, 54)
+        self.assertEqual(re.findall(r'href="([^"]+)"', example),
+                         ["/poker/tournament-equity/#threshold"])
+        self.assertEqual(read("poker/tournament-equity/index.html").count('id="threshold"'), 1)
+        self.assertEqual(len(schema(page)["mainEntity"]["itemListElement"]), 4)
+
+    def test_icm_catalog_section_is_a_native_find_destination(self):
+        from search_sections import headings
+        page = read("books/index.html")
+        legacy = "icm-book-discovery"
+        anchor = "book-definitive-guide-icm"
+        label = "The Definitive Guide to ICM"
+        self.assertEqual(page, read("_source/books/index.html"))
+        self.assertEqual(page.count('id="' + anchor + '"'), 1)
+        self.assertIn('aria-labelledby="' + anchor + '"', page)
+        self.assertEqual(page.count('id="' + legacy + '"'), 1)
+        self.assertLess(page.index('id="' + legacy + '"'), page.index('id="' + anchor + '"'))
+        self.assertLess(page.index('id="' + anchor + '"'), page.index('id="icm-book-publication"'))
+        self.assertLess(page.index('id="icm-book-publication"'), page.index('id="icm-book-study-example"'))
+        actual = headings(page)
+        self.assertEqual(actual.count([anchor, label]), 1)
+        raw = re.search(r'<script type="application/json" id="find-section-data">(.*?)</script>',
+                        read("find/index.html"), re.S)
+        self.assertIsNotNone(raw)
+        packed = json.loads(raw.group(1))
+        rows = packed["pages"]["books"][""]
+        decoded = [[rows[i], packed["labels"][rows[i+1]] if isinstance(rows[i+1], int)
+                    else rows[i+1]] for i in range(0, len(rows), 2)]
+        self.assertEqual(decoded, actual)
+        self.assertEqual(decoded.count([anchor, label]), 1)
+
+    def test_catalog_discovery_covers_both_subjects_without_duplicate_cards(self):
+        import site_find
+        entries = book_pages.find_entries(ROOT)
+        catalogs = [entry for entry in entries if entry["path"] == "/books/"]
+        self.assertEqual(len(catalogs), 1)
+        record = catalogs[0]
+        self.assertEqual(record["home"], "creative")
+        self.assertEqual(record["interests"], ["creative", "technology", "poker"])
+        self.assertEqual(record["kind"], "collection")
+        self.assertIn("The Definitive Guide to ICM", record["description"])
+        self.assertEqual(record["description"], book_pages.HUB_DESCRIPTION)
+        page = read("books/index.html")
+        self.assertEqual(schema(page)["description"], record["description"])
+        rendered = site_find.render([record])
+        card = re.search(r'<li class="find-item"[^>]*>.*?</li>', rendered, re.S)
+        self.assertIsNotNone(card)
+        finder = read("find/index.html")
+        self.assertEqual(finder.count('href="/books/"'), 1)
+        self.assertIn(card.group(0), finder)
+        self.assertIn('data-interests="creative technology poker"', card.group(0))
+        self.assertIn('Creative Work · Technology · Poker', card.group(0))
+        self.assertIn('id="icm-book-discovery"', page)
+
+
+
 if __name__ == "__main__":
     unittest.main()
