@@ -344,5 +344,83 @@ class LiveAuthorCrawlTests(unittest.TestCase):
         self.assertIn('RESULT FAIL', output.getvalue())
 
 
+    def test_live_schema_rejects_ambiguous_or_nonfinite_json(self):
+        malformed = (
+            '{"@type":"Person","@type":"WebPage"}',
+            '{"@type":"WebPage","about":{"@id":"first","@id":"second"}}',
+            '{"@type":"WebPage","value":NaN}',
+            '{"@type":"WebPage","value":Infinity}',
+            '{"@type":"WebPage","value":1e400}',
+            '[{"@type":"WebPage"}]',
+        )
+        for raw in malformed:
+            with self.subTest(raw=raw):
+                document = ('<link rel="canonical" href="' + audit.BASE + '/">'
+                            '<title>Example</title><h1>Example</h1>'
+                            '<script type="application/ld+json">' + raw + '</script>')
+                with patch.object(audit.urllib.request, 'urlopen',
+                                  return_value=Response(document.encode(), audit.BASE+'/')):
+                    result = audit.fetch('/')
+                self.assertTrue(result['schema_errors'])
+                self.assertEqual(result['status'], 200)
+                self.assertEqual(result['canonical'], [audit.BASE+'/'])
+                self.assertEqual(result['h1'], 1)
+                issues, _ = audit.assess(['/'], [result], priority=['/'], excluded=[])
+                self.assertIn(['/', 'missing or invalid JSON-LD'], issues)
+
+    def test_live_schema_rejects_malformed_script_forms_after_valid_record(self):
+        valid = '<script type="application/ld+json">{"@type":"WebPage"}</script>'
+        malformed = (
+            '<script src="/fixture.json" type="application/ld+json">{"@type":"Person"}</script>',
+            '<script type="text/plain" type="application/ld+json">{"@type":"Person"}</script>',
+            '<script type="application/ld+json"/>',
+            '<script type="application/ld+json">{"@type":"Person"}',
+        )
+        for extra in malformed:
+            with self.subTest(extra=extra):
+                with patch.object(audit.urllib.request, 'urlopen',
+                                  return_value=Response((valid + extra).encode(), audit.BASE+'/')):
+                    result = audit.fetch('/')
+                self.assertTrue(result['schema_errors'])
+                self.assertEqual(result['schema_types'], {})
+                issues, _ = audit.assess(['/'], [result], priority=['/'], excluded=[])
+                self.assertIn(['/', 'missing or invalid JSON-LD'], issues)
+
+    def test_live_schema_accepts_normalized_media_type_and_nested_identity(self):
+        document = ('<script id="fixture" type=" Application/LD+JSON; charset=utf-8 ">'
+                    '{"@type":"WebPage","mainEntity":{"@type":["Person","Thing"],'
+                    '"@id":"' + audit.BASE + '/about/#nolan-kido"},'
+                    '"dateModified":"2026-12-04"}</script>')
+        with patch.object(audit.urllib.request, 'urlopen',
+                          return_value=Response(document.encode(), audit.BASE+'/')):
+            result = audit.fetch('/')
+        self.assertEqual(result['schema_errors'], [])
+        self.assertEqual(result['schema_types'], {'WebPage': 1, 'Person': 1, 'Thing': 1})
+        self.assertEqual(result['person_ids'], [audit.BASE+'/about/#nolan-kido'])
+        self.assertEqual(result['bad_schema_dates'], [])
+
+    def test_live_schema_missing_or_comment_only_remains_invalid(self):
+        for document in ('<title>Example</title>',
+                         '<!-- <script type="application/ld+json">{"@type":"WebPage"}</script> -->'):
+            with self.subTest(document=document):
+                with patch.object(audit.urllib.request, 'urlopen',
+                                  return_value=Response(document.encode(), audit.BASE+'/')):
+                    result = audit.fetch('/')
+                self.assertEqual(result['schema_types'], {})
+                issues, _ = audit.assess(['/'], [result], priority=['/'], excluded=[])
+                self.assertIn(['/', 'missing or invalid JSON-LD'], issues)
+
+    def test_live_schema_retains_valid_record_date_checks(self):
+        document = ('<script type="application/ld+json">'
+                    '{"@type":"WebPage","dateModified":"2026-02-30"}</script>')
+        with patch.object(audit.urllib.request, 'urlopen',
+                          return_value=Response(document.encode(), audit.BASE+'/')):
+            result = audit.fetch('/')
+        self.assertEqual(result['schema_errors'], [])
+        self.assertEqual(result['schema_types'], {'WebPage': 1})
+        self.assertEqual(result['bad_schema_dates'], [['dateModified', '2026-02-30']])
+        issues, _ = audit.assess(['/'], [result], priority=['/'], excluded=[])
+        self.assertIn(['/', 'invalid JSON-LD date'], issues)
+
 if __name__ == '__main__':
     unittest.main()

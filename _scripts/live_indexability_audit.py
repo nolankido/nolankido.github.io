@@ -15,7 +15,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from html.parser import HTMLParser
-from search_metadata_contract import crawler_field, directives
+from search_metadata_contract import SchemaDocument, crawler_field, directives
 from sitemap_contract import NS, inspect_sitemap_tree
 
 BASE = "https://nolankido.com"
@@ -81,9 +81,6 @@ class PageParser(HTMLParser):
         self.canonicals = []
         self.robots = []
         self.links = []
-        self.structured_data = []
-        self.in_jsonld = False
-        self.script_parts = []
         self.h1 = 0
         self.title = []
         self.in_title = False
@@ -103,20 +100,12 @@ class PageParser(HTMLParser):
             self.h1 += 1
         if tag == "title":
             self.in_title = True
-        if tag == "script" and (a.get("type") or "").lower() == "application/ld+json":
-            self.in_jsonld = True
-            self.script_parts = []
 
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
-        if tag == "script" and self.in_jsonld:
-            self.structured_data.append("".join(self.script_parts))
-            self.in_jsonld = False
 
     def handle_data(self, data):
-        if self.in_jsonld:
-            self.script_parts.append(data)
         if self.in_title:
             self.title.append(data)
 
@@ -142,8 +131,10 @@ def fetch(path):
     except (OSError, ValueError) as exc:
         return {"path": path, "error": repr(exc)}
     parser = PageParser()
+    document = None
     try:
-        parser.feed(raw.decode("utf-8"))
+        document = raw.decode("utf-8")
+        parser.feed(document)
         parser.close()
     except (UnicodeError, ValueError) as exc:
         result["html_parser_error"] = repr(exc)
@@ -167,12 +158,15 @@ def fetch(path):
     person_ids = set()
     invalid_dates = []
     schema_errors = []
-    for script in parser.structured_data:
+    # Apply the same inline JSON-LD contract as the generated-page audit.
+    # Keep HTTP and ordinary page metadata even when structured data fails.
+    schemas = []
+    if document is not None:
         try:
-            obj = json.loads(script)
-        except ValueError as exc:
+            schemas = SchemaDocument(document).schemas
+        except (ValueError, RecursionError) as exc:
             schema_errors.append(str(exc))
-            continue
+    for obj in schemas:
         def walk(x):
             if isinstance(x, list):
                 for v in x: walk(v)
@@ -187,7 +181,10 @@ def fetch(path):
                         try: dt.datetime.fromisoformat(val.replace("Z", "+00:00"))
                         except ValueError: invalid_dates.append([key, val])
                 for v in x.values(): walk(v)
-        walk(obj)
+        try:
+            walk(obj)
+        except RecursionError as exc:
+            schema_errors.append(str(exc))
     result["schema_types"] = dict(types)
     result["person_ids"] = sorted(person_ids)
     result["bad_schema_dates"] = invalid_dates
