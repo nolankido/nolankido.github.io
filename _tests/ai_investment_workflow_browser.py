@@ -1,6 +1,7 @@
 """Offline set_content browser regression; no live site or native file navigation."""
 import os
 import shutil
+import time
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -94,8 +95,41 @@ def run(page, i, js):
     submit.click()
     check('HOLD' in r.inner_text(), 'failed quality')
     reset.click()
-    page.wait_for_function("!document.getElementById('results').hidden")
+    r.wait_for(state='visible')
     check(f.input_value() == original and q.input_value() == 'unknown' and r.inner_text() == initial, 'reset parity')
+
+
+def privacy_probe(browser, html):
+    """Use only synthetic URLs; abort every request before network transmission."""
+    page = browser.new_page()
+    try:
+        requests = []
+        page.route('**/*', lambda route: (requests.append(route.request.url), route.abort()))
+        page.set_content(html, wait_until='domcontentloaded', timeout=5000)
+        page.evaluate("""() => {
+            window.privacyViolations = [];
+            document.addEventListener('securitypolicyviolation', e => {
+                window.privacyViolations.push(e.effectiveDirective);
+            });
+            fetch('https://example.invalid/probe-fetch').catch(() => {});
+            const img = document.createElement('img');
+            img.src = 'https://example.invalid/probe-image'; document.body.append(img);
+            const script = document.createElement('script');
+            script.src = 'https://example.invalid/probe-script'; document.head.append(script);
+            const form = document.createElement('form');
+            form.action = 'https://example.invalid/probe-form'; document.body.append(form); form.submit();
+        }""")
+        deadline = time.monotonic() + 5
+        required = {'connect-src', 'img-src', 'script-src-elem', 'form-action'}
+        directives = set(page.evaluate('window.privacyViolations'))
+        while not required <= directives and time.monotonic() < deadline:
+            page.wait_for_timeout(50)
+            directives = set(page.evaluate('window.privacyViolations'))
+        check({'connect-src', 'img-src', 'script-src-elem', 'form-action'} <= directives,
+              f'missing CSP blocks: {directives}')
+        check(not requests, f'CSP allowed request: {requests}')
+    finally:
+        page.close()
 
 
 def main():
@@ -123,6 +157,9 @@ def main():
                     page.close()
                     n += 1
                     print(f'PASS {PATHS[i]} {width}px JS={js}', flush=True)
+        for html in HTML:
+            privacy_probe(b, html)
+        print("PASS four CSP probes (fetch, image, script and form)", flush=True)
         b.close()
     print(f'PASS {n} isolated browser configurations', flush=True)
 

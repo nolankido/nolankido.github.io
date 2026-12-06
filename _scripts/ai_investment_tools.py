@@ -7,6 +7,8 @@ from urllib.parse import urlsplit
 SOURCE = Path('_source/technology/ai-investment-tools')
 DESTINATION = Path('downloads/ai-investment-decision-center')
 NAMES = ('economics.html', 'scenarios.html', 'risk.html', 'decision-worksheet.html')
+CSP = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
+       "connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'")
 EXTERNAL = frozenset({
     'https://nolankido.com/technology/ai-workflow-pilot/',
     'https://nolankido.com/books/one-workflow-at-a-time/',
@@ -19,6 +21,7 @@ class Document(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
         self.ids, self.links, self.robots = set(), [], []
+        self.policies, self.in_head = [], False
         self.counts = dict.fromkeys(('html', 'head', 'body', 'main', 'h1', 'title'), 0)
         self.feed(text)
         self.close()
@@ -26,11 +29,17 @@ class Document(HTMLParser):
             raise ValueError('Expected a complete HTML document')
         if any(n != 1 for n in self.counts.values()) or self.robots != ['noindex']:
             raise ValueError('Expected one document shell and exactly one noindex directive')
+        if self.policies != [CSP]:
+            raise ValueError('Expected exactly one approved offline Content Security Policy')
 
     def handle_starttag(self, tag, attrs):
         if len(dict(attrs)) != len(attrs):
             raise ValueError('Duplicate attributes')
         a = dict(attrs)
+        if tag == 'head':
+            self.in_head = True
+        if tag in {'style', 'script', 'body', 'form'} and self.policies != [CSP]:
+            raise ValueError('Offline Content Security Policy must precede active content')
         if tag in self.counts:
             self.counts[tag] += 1
         if 'id' in a:
@@ -41,12 +50,21 @@ class Document(HTMLParser):
             name = (a.get('name') or '').lower()
             if name == 'robots':
                 self.robots.append((a.get('content') or '').lower())
-            if name in {'googlebot', 'bingbot'} or 'http-equiv' in a:
-                raise ValueError('Unexpected crawler or HTTP metadata')
+            if name in {'googlebot', 'bingbot'}:
+                raise ValueError('Unexpected crawler metadata')
+            if 'http-equiv' in a:
+                if ((a.get('http-equiv') or '').lower() != 'content-security-policy'
+                        or not self.in_head or a.get('content') != CSP or self.policies):
+                    raise ValueError('Unexpected or misplaced HTTP metadata')
+                self.policies.append(a['content'])
         if tag in {'base', 'link', 'iframe', 'object', 'embed'} or any(k in a for k in ('src', 'srcset', 'ping', 'formaction', 'action')):
             raise ValueError('Unexpected external resource or submission attribute')
         if tag == 'a':
             self.links.append(a.get('href') or '')
+
+    def handle_endtag(self, tag):
+        if tag == 'head':
+            self.in_head = False
 
 
 def reviewed(root):

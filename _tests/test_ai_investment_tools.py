@@ -123,5 +123,37 @@ class RegistryTests(unittest.TestCase):
                          (self.source / 'risk.html').read_bytes())
 
 
+    def policy_meta(self):
+        return '<meta http-equiv="Content-Security-Policy" content="' + registry.CSP + '">'
+
+    def test_missing_policy(self):
+        self.edit('risk.html', self.policy_meta(), '')
+        with self.assertRaisesRegex(ValueError, 'Content Security Policy'):
+            registry.merge_outputs({}, self.root)
+
+    def test_weakened_policy(self):
+        self.edit('risk.html', "connect-src 'none'", 'connect-src *')
+        with self.assertRaises(ValueError): registry.reviewed(self.root)
+
+    def test_duplicate_policy(self):
+        self.edit('risk.html', self.policy_meta(), self.policy_meta() * 2)
+        with self.assertRaises(ValueError): registry.reviewed(self.root)
+
+    def test_late_policy(self):
+        self.edit('risk.html', self.policy_meta(), '')
+        self.edit('risk.html', '</head>', self.policy_meta() + '</head>')
+        with self.assertRaisesRegex(ValueError, 'precede active content'):
+            registry.reviewed(self.root)
+
+    def test_policy_outside_head(self):
+        self.edit('risk.html', self.policy_meta(), '')
+        self.edit('risk.html', '<body>', '<body>' + self.policy_meta())
+        with self.assertRaises(ValueError): registry.reviewed(self.root)
+
+    def test_other_http_equiv(self):
+        self.edit('risk.html', '</head>', '<meta http-equiv="refresh" content="0;url=https://example.invalid/"></head>')
+        with self.assertRaises(ValueError): registry.reviewed(self.root)
+
+
 if __name__ == '__main__':
     unittest.main()
