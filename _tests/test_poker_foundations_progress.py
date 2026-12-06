@@ -1,6 +1,7 @@
 """Scoped T04 render and actual Node state tests. No network, site build or private records."""
 from html.parser import HTMLParser
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -110,5 +111,57 @@ class ExpandedProgressTests(unittest.TestCase):
         run=subprocess.run(['node',str(ROOT/'_tests/test_poker_foundations_progress.cjs')],cwd=ROOT,capture_output=True,text=True)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
         self.assertIn('34/34 progress tests passed',run.stdout)
+
+class CurrentProgressIntegrationTests(unittest.TestCase):
+    """The archived fixture and the actual current configuration are distinct inputs."""
+
+    @staticmethod
+    def desk_config(html):
+        matches = re.findall(r'<script type="application/json" id="poker-progress-data">(.*?)</script>',
+                             html, re.S)
+        if len(matches) != 1:
+            raise AssertionError('Expected one original Study Desk configuration')
+        return json.loads(matches[0])
+
+    def test_live_adapters_and_both_revision_contracts(self):
+        import poker_progress
+        from reviewed_release import read as reviewed_bytes
+        # Preserve the actual prior published page rather than refresh the old fixture.
+        archived_html = reviewed_bytes('d59e8ea3f978a47101913ce6d03d1be0f794fd40',
+                                       'poker/study/index.html',
+                                       'af6dd89c10e6c8eb954739a612147bf4407b2d35').decode('utf-8')
+        archived = self.desk_config(archived_html)
+        def projection(config):
+            return {'revision':config['revision'],
+                    'lessons':[{'id':l['id'],'title':l['title']} for l in config['lessons']],
+                    'destinations':config['destinations']}
+        self.assertEqual(projection(archived), LEGACY)
+        # No patched legacy module or fixture substitution in this test.
+        current = poker_progress.config(ROOT)
+        self.assertEqual(self.desk_config(poker_progress.render(ROOT)), current)
+        catalog, _ = pf.load(ROOT)
+        expanded = progress.configuration(ROOT, catalog=catalog)
+        self.assertEqual(expanded['legacy'], projection(current))
+        self.assertEqual(len(expanded['lessons']), 30)
+        for html in (progress.dashboard(expanded), *(progress.panel(expanded, l) for l in catalog['lessons'])):
+            configs = [json.loads(a['data-pf-config']) for _,a in Elements(html).elements if 'data-pf-config' in a]
+            self.assertEqual(configs, [expanded])
+        self.assertIn('Notes from another course version are not migrated.', progress.dashboard(expanded))
+        node = (
+            "const fs=require('node:fs');"
+            "const x=JSON.parse(fs.readFileSync(0,'utf8'));"
+            "const verify=require('./_tests/pf_progress_revision_contract.cjs');"
+            "console.log(JSON.stringify(verify(require('./assets/poker-progress.js'),"
+            "require('./assets/poker-foundations-progress.js'),x.current,x.expanded,x.archived)));"
+        )
+        run = subprocess.run(['node','-e',node], cwd=ROOT, capture_output=True, text=True,
+                             input=json.dumps({'current':current,'expanded':expanded,'archived':archived}),
+                             timeout=30)
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+        self.assertEqual(json.loads(run.stdout),
+                         {'currentCases':56,'archivedCases':56,
+                          'staleCases':56 if archived['revision']!=current['revision'] else 0,
+                          'invalidCases':8,'legacyWrites':0})
+
 
 if __name__=='__main__':unittest.main()

@@ -73,7 +73,7 @@ def dashboard(config):
             '<p>' + resume + ' ' + pf.link(pf.HOME + '#beginner-practice', 'Original six-lesson map') + '</p>'
             '<p data-pf-fallback>Without JavaScript, the links below work normally. Keep your own paper progress notes.</p>'
             '<p data-pf-enhanced hidden data-pf-summary></p><ol class="pf-module-list">' + ''.join(rows) + '</ol>' + controls() +
-            '<p>Already have six-stage marks? ' + pf.link(pf.DESK, 'Open the original Study Desk') + ' to review, export or restore them. Old marks do not count as completion of the expanded lessons.</p>'
+            '<p>Already have six-stage marks? ' + pf.link(pf.DESK, 'Open the original Study Desk') + ' to review, export or restore compatible notes. Notes from another course version are not migrated. Keep any exported copy. Original marks do not count as completion of the expanded lessons.</p>'
             '<div data-pf-enhanced hidden><button type="button" data-pf-action="legacy">Review saved six-stage marks</button><p data-pf-legacy role="status"></p>'
             '<p><a data-pf-legacy-next hidden></a></p></div></section>')
 

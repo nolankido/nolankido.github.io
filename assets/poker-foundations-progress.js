@@ -86,7 +86,7 @@
       // previously saved, unchanged page may rehydrate automatically. Never
       // replace temporary marks, an explicit opt-out or a failed local save.
       restoreFromCache(){if(cleanSaved)return reload();this.external();return false;},
-      legacy(){try{const raw=storage.getItem(OLD);return raw===null?{message:'No saved six-stage marks on this device.'}:parseLegacy(raw,c);}catch(_){return {message:'Original marks could not be read. They were not changed; review them in the Study Desk.'};}}
+      legacy(){try{const raw=storage.getItem(OLD);return raw===null?{message:'No saved six-stage marks on this device.'}:parseLegacy(raw,c);}catch(_){return {message:'Original marks could not be read. They were not changed. The Study Desk restores only matching course versions; keep any exported copy.'};}}
     };
   }
   function mount(doc,win) {
