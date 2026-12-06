@@ -212,4 +212,34 @@ class CheckpointTests(unittest.TestCase):
         self.assertIn('Invented success rate',[p['description'] for p in history.pages(records)])
 
 
+class CheckpointRepairTests(unittest.TestCase):
+    def test_each_repair_returns_to_the_changed_question_before_its_closed_answer(self):
+        route = checkpoint.ROUTE
+        outputs = build.build_outputs()
+        checkpoint_doc = html5lib.parse(outputs[build.output_path(route)], namespaceHTMLElements=False)
+        for label, repair in zip(LABELS, REPAIRS):
+            with self.subTest(repair=repair):
+                lesson, heading = repair.split('#')
+                doc = html5lib.parse(outputs[build.output_path(lesson)], namespaceHTMLElements=False)
+                retry = 'retry-' + label
+                prompt_id = retry + '-question'
+                return_url = route + '#' + prompt_id
+                links = [link for link in doc.iter('a') if link.get('href') == return_url]
+                self.assertEqual(len(links), 1)
+                repair_heading = next(item for item in doc.iter('h2') if item.get('id') == heading)
+                siblings = next(list(item) for item in doc.iter() if repair_heading in item)
+                self.assertIn(links[0], siblings[siblings.index(repair_heading) + 1])
+
+                question = next(
+                    case for case in checkpoint_doc.iter('section')
+                    if any(answer.get('id') == retry for answer in case.findall('details'))
+                )
+                prompt = next(item for item in question if item.get('id') == prompt_id)
+                answer = list(question)[list(question).index(prompt) + 1]
+                self.assertEqual(prompt.get('tabindex'), '-1')
+                self.assertTrue(''.join(prompt.itertext()).startswith('Changed situation'))
+                self.assertEqual(answer.get('id'), retry)
+                self.assertNotIn('open', answer.attrib)
+
+
 if __name__ == '__main__': unittest.main()
