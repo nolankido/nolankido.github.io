@@ -34,6 +34,7 @@ class Markup(HTMLParser):
         self.first_pass_titles = 0
         self.unavailable_recalls = 0
         self.unavailable_assets = []
+        self.invalid_course_assets = []
         self.stack = []
         self.lessons = []
         self.questions = []
@@ -45,6 +46,7 @@ class Markup(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        in_head = bool(self.stack and self.stack[-1][0] == 'head')
         unavailable = (bool(self.stack and self.stack[-1][1])
                        or tag in {'template', 'noscript'}
                        or 'hidden' in a or 'inert' in a
@@ -76,6 +78,18 @@ class Markup(HTMLParser):
                 self.unavailable_recalls += 1
         if tag == 'a' and a.get('href'):
             self.links.append(a['href'])
+        # The eight reviewed head renderers emit exactly these attributes.
+        # Inspect the raw attribute list too: HTMLParser's dict conversion can
+        # mask duplicates, while browsers use the first duplicate attribute.
+        if tag in {'script', 'link'}:
+            key = 'src' if tag == 'script' else 'href'
+            refs = [value for name, value in attrs if name == key and value
+                    and urlsplit(value).path.startswith('/assets/poker-foundations-')]
+            if refs:
+                allowed = {'src', 'defer'} if tag == 'script' else {'href', 'rel'}
+                if (not in_head or len(attrs) != 2 or set(a) != allowed
+                        or (tag == 'link' and a.get('rel') != 'stylesheet')):
+                    self.invalid_course_assets.extend(refs)
         asset = None
         if tag == 'script' and a.get('src'):
             asset = ('script', a['src'], 'defer' in a)
@@ -147,6 +161,8 @@ def inspect_page(html, fragments, assets, required_ids=(), *, observed=None):
               if urlsplit(a[1]).path.startswith('/assets/poker-foundations-')]
     if Counter(actual) != Counter(assets):
         issues.append('expanded asset inventory, version or defer mismatch')
+    for href in sorted(set(observed.invalid_course_assets)):
+        issues.append('expanded asset declaration must use reviewed head attributes: ' + href)
     if any(urlsplit(a[1]).path.startswith('/assets/poker-foundations-')
            for a in observed.unavailable_assets):
         issues.append('expanded asset declared in unavailable context')
