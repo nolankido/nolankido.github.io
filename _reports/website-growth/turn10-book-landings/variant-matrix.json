@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-04",
+  "source_refs": {
+    "main": "b7a354a752da816b11ebf5771b25cd3417ca0f76",
+    "pr483": "e319934e4def688120695ad5f659898822078490",
+    "pr484": "195c2a44f444bed90461bf6256fb552455e2d62c"
+  },
+  "status": "staged_for_review_not_deployed",
+  "css": {
+    "file": "strategic-book-landing.css",
+    "git_blob": "8ff7aaa1f1b109735b0356ce7bfe2920401dbabb",
+    "sha256": "bdb97a0654fad43ff9a420c1afdb82467104e74fa86e0e3034852c8d5a746f89"
+  },
+  "assertions": 150,
+  "variants": [
+    {
+      "base": "main",
+      "book": "one-workflow-at-a-time",
+      "original_blob": "2c0dc711450205c5916b57f155dad62f46abd310",
+      "candidate": "one-workflow-at-a-time-main-candidate.html",
+      "ids": 9,
+      "anchor_occurrences_before": 40,
+      "anchor_occurrences_after": 44,
+      "retail_anchors": 1,
+      "byline_added": true,
+      "assertions": 15
+    },
+    {
+      "base": "main",
+      "book": "how-to-play-no-limit-texas-holdem",
+      "original_blob": "0d0e12a904fcb72c8113ac71f7ec514b427d7e0c",
+      "candidate": "how-to-play-no-limit-texas-holdem-main-candidate.html",
+      "ids": 11,
+      "anchor_occurrences_before": 45,
+      "anchor_occurrences_after": 48,
+      "retail_anchors": 1,
+      "byline_added": true,
+      "assertions": 15
+    },
+    {
+      "base": "main",
+      "book": "ai-works-human-decides",
+      "original_blob": "80a502aa4c555be4fead45e30f8df137124c1008",
+      "candidate": "ai-works-human-decides-main-candidate.html",
+      "ids": 9,
+      "anchor_occurrences_before": 45,
+      "anchor_occurrences_after": 48,
+      "retail_anchors": 1,
+      "byline_added": false,
+      "assertions": 15
+    },
+    {
+      "base": "pr483",
+      "book": "one-workflow-at-a-time",
+      "original_blob": "693a4a1e236a6635dace11eba1aa9a821592b7ed",
+      "candidate": "one-workflow-at-a-time-pr483-candidate.html",
+      "ids": 9,
+      "anchor_occurrences_before": 42,
+      "anchor_occurrences_after": 45,
+      "retail_anchors": 1,
+      "byline_added": false,
+      "assertions": 15
+    },
+    {
+      "base": "pr483",
+      "book": "how-to-play-no-limit-texas-holdem",
+      "original_blob": "f064b40c0c0ba091ab37bec35f733c68d5fd73ba",
+      "candidate": "how-to-play-no-limit-texas-holdem-pr483-candidate.html",
+      "ids": 11,
+      "anchor_occurrences_before": 48,
+      "anchor_occurrences_after": 50,
+      "retail_anchors": 1,
+      "byline_added": false,
+      "assertions": 15
+    },
+    {
+      "base": "pr483",
+      "book": "ai-works-human-decides",
+      "original_blob": "6ae190ef82c1d89a791a9b45b5be134a588cbcf9",
+      "candidate": "ai-works-human-decides-pr483-candidate.html",
+      "ids": 9,
+      "anchor_occurrences_before": 47,
+      "anchor_occurrences_after": 50,
+      "retail_anchors": 1,
+      "byline_added": false,
+      "assertions": 15
+    },
+    {
+      "base": "pr484",
+      "book": "one-workflow-at-a-time",
+      "original_blob": "2c0dc711450205c5916b57f155dad62f46abd310",
+      "candidate": "one-workflow-at-a-time-main-candidate.html",
+      "ids": 9,
+      "anchor_occurrences_before": 40,
+      "anchor_occurrences_after": 44,
+      "retail_anchors": 1,
+      "byline_added": true,
+      "assertions": 15
+    },
+    {
+      "base": "pr484",
+      "book": "how-to-play-no-limit-texas-holdem",
+      "original_blob": "0d0e12a904fcb72c8113ac71f7ec514b427d7e0c",
+      "candidate": "how-to-play-no-limit-texas-holdem-main-candidate.html",
+      "ids": 11,
+      "anchor_occurrences_before": 45,
+      "anchor_occurrences_after": 48,
+      "retail_anchors": 1,
+      "byline_added": true,
+      "assertions": 15
+    },
+    {
+      "base": "pr484",
+      "book": "ai-works-human-decides",
+      "original_blob": "60116cb92715fd6a79ff8c4cd0b3690a17966a79",
+      "candidate": "ai-works-human-decides-pr484-candidate.html",
+      "ids": 9,
+      "anchor_occurrences_before": 47,
+      "anchor_occurrences_after": 50,
+      "retail_anchors": 1,
+      "byline_added": false,
+      "assertions": 15
+    },
+    {
+      "base": "pr484",
+      "book": "the-definitive-guide-to-icm",
+      "original_blob": "7519aa60c269183e6835cc5d9aab08224c2c4310",
+      "candidate": "the-definitive-guide-to-icm-pr484-candidate.html",
+      "ids": 6,
+      "anchor_occurrences_before": 41,
+      "anchor_occurrences_after": 44,
+      "retail_anchors": 0,
+      "byline_added": false,
+      "assertions": 15
+    }
+  ]
+}
