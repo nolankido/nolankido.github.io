@@ -382,5 +382,18 @@ class FoundationsV2Tests(unittest.TestCase):
                          (300, 54, 58, 15))
 
 
+    def test_l08_full_and_short_all_in_call_are_distinct(self):
+        lesson, content = self.catalog['lessons'][7], self.bank['lessons'][7]
+        self.assertEqual((lesson['id'], content['id']), ('L08', 'L08'))
+        self.assertEqual((lesson['contentVersion'], content['contentVersion']), (2, 2))
+        html = pf.render(self.catalog, content, cards)
+        self.assertIn('A full call matches the outstanding total for this street.', html)
+        self.assertIn('With exactly 7 behind, the same payment is a full call all-in.', html)
+        self.assertIn('With only 3 behind, adding all 3 makes a short all-in call to 5, and the outstanding wager stays 9.', html)
+        self.assertNotIn('A full call is capped', html)
+        self.assertEqual(html.count('Check your explanation'), 12)
+        self.assertEqual(Markup(html).open_details, 0)
+
+
 if __name__ == '__main__':
     unittest.main()

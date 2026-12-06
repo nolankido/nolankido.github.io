@@ -63,4 +63,23 @@ module.exports=(P,c,Storage,oldRecord,test)=>{
     const end=P.controller(c,s).snapshot();assert.equal(end.summary.complete,30);assert.equal(end.summary.allComplete,true);
     assert.equal(end.summary.resume.href,c.lessons[0].href);preserved(s);
   });
+  test('T20B L08 correction makes only its previous completion require review',()=>{
+    const l=c.lessons.find(x=>x.id==='L08');
+    assert.equal(l.contentVersion,2);
+    const prior=JSON.parse(JSON.stringify(c));
+    prior.lessons.find(x=>x.id==='L08').contentVersion=1;
+    const s=new Storage({[P.OLD]:old,unrelated:'keep'}),a=P.controller(prior,s);
+    assert(a.enable());
+    for(const lesson of prior.lessons)assert(a.mark(lesson.id,'complete'));
+    const raw=s.getItem(P.KEY),writes=s.writes.length,b=P.controller(c,s);
+    assert.equal(b.snapshot().summary.complete,29);
+    assert.equal(b.snapshot().summary.resume.id,'L08');
+    assert.equal(P.status(b.snapshot().state,l),'revisit');
+    assert.equal(b.snapshot().state.lessons.L08.contentVersion,1);
+    assert.equal(s.getItem(P.KEY),raw);assert.equal(s.writes.length,writes);
+    assert(b.mark('L08','complete'));
+    assert.equal(P.parse(s.getItem(P.KEY),c).lessons.L08.contentVersion,2);
+    assert.equal(b.snapshot().summary.complete,30);
+    preserved(s);
+  });
 };

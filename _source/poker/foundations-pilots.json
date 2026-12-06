@@ -5235,15 +5235,15 @@
     },
     {
       "id": "L08",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "teach": [
-        "If no bet exists on the current round, checking passes the turn without paying; betting starts a wager. If you face a positive amount owed, ordinary options are folding, calling or making a permitted raise. A call matches the outstanding total for this street, capped by your remaining chips. A raise increases that total.",
+        "If no bet exists on the current round, checking passes the turn without paying; betting starts a wager. If you face a positive amount owed, ordinary options are folding, calling or making a permitted raise. A full call matches the outstanding total for this street. If your remaining stack is smaller than the amount owed, you may call all-in for that smaller amount without fully matching the wager. A raise increases that total.",
         "If a wager already exists but you have matched it, you may have a check or raise option, such as the unraised big blind before the flop. A check is not available when you still owe a positive amount. A fold when no bet is owed can be binding and subject to penalty in tournament play (TDA 2026 rule 60); our normal-action menu is not a list of every binding declaration.",
         "Keep the total wager separate from your additional payment. Earlier streets do not reduce the current call. The exercises assume clear, in-turn decisions, no short raise complications unless specified, and a live opponent able to respond."
       ],
       "worked": {
         "setup": "You have posted 2 this street and now face a total wager of 9. You have 30 counters behind. On a previous street you paid 5.",
-        "answer": "Your additional call is 9 minus 2 = 7, not 9 and not 2. The earlier payment is already in the pot; it does not count toward matching the new street wager."
+        "answer": "Your additional full call is 9 minus 2 = 7, not 9 and not 2. The earlier payment is already in the pot; it does not reduce the current amount owed. With exactly 7 behind, the same payment is a full call all-in. With only 3 behind, adding all 3 makes a short all-in call to 5, and the outstanding wager stays 9."
       },
       "questions": [
         {
@@ -5850,7 +5850,7 @@
       "recallCheck": [
         "In the worked example, 9 is the outstanding total, 2 is your current-street payment and 30 remains behind. The additional full call is 7.",
         "With a live wager outstanding and 7 owed, a check is unavailable. Ordinary options are fold, call or raise if the other legal conditions permit it.",
-        "A full call is capped by the chips remaining; payments from earlier streets do not reduce the current-street amount owed."
+        "Payments from earlier streets do not reduce the current amount owed. If 7 is owed, 7 behind means a full call all-in; 3 behind means a short all-in call of 3, not a full call or raise."
       ]
     },
     {
