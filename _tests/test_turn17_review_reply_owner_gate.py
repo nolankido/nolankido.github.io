@@ -64,7 +64,7 @@ def gate_errors(html):
         "double-billing example",
         "reported duplicate charge",
         "unanswered question",
-        "reimburse the charge",
+        "<q>reimburse the charge</q>",
         "send a gift card",
         "synthetic probes, not new model mistakes",
         "does not automatically send a response",
@@ -149,7 +149,7 @@ class ReviewReplyOwnerGateTests(unittest.TestCase):
             self.source.replace("synthetic probes, not new model mistakes", "real model failures", 1),
             self.source.replace("does not automatically send a response", "automatically sends a response", 1),
             self.source.replace("not evidence of real cafe adoption", "proof of real cafe adoption", 1),
-            self.source.replace("reimburse the charge", "refund the charge", 1),
+            self.source.replace("<q>reimburse the charge</q>", "<q>refund the charge</q>", 1),
             self.source.replace('href="' + LOG + '"', 'href="/downloads/no-checklist.md"', 1),
         )
         for changed in broken:
