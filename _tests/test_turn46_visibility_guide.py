@@ -27,14 +27,16 @@ def guide_errors(page: str) -> list[str]:
     content = section(page)
     if not content:
         return ["missing or duplicated how-to guide"]
-    if page.count('href="#free-visibility-check"') != 1:
-        errors.append("missing or duplicate introduction route")
+    intro_nav = page.partition('aria-label="In this website improvement case">')[2].partition('</nav>')[0]
+    for fragment in ('free-visibility-check', 'search-console-sample'):
+        if intro_nav.count(f'href="#{fragment}"') != 1:
+            errors.append("missing or duplicate introduction route: " + fragment)
     if page.find('href="#free-visibility-check"') > page.find(START):
         errors.append("how-to shortcut is not in the introductory section")
     if content.count("<li>") != 4 or content.count("</li>") != 4:
         errors.append("not exactly four ordered steps")
-    if content.count('<ol>') != 1 or content.count('<div class="worksheet"><pre>') != 2:
-        errors.append("continuous numbered steps or either wrapped PowerShell example missing")
+    if content.count('<ol>') != 1 or content.count('<div class="worksheet"><pre>') != 3:
+        errors.append("continuous numbered steps or a wrapped command example missing")
     for text in ("--chart-date-format mdy", "<code>dmy</code>",
                  "every date in the selected month", "visible nonbrand Technology click lower bound",
                  "a combined Query + Page export", "no measured search improvement",
@@ -65,13 +67,13 @@ class VisibilityGuideTests(unittest.TestCase):
         self.assertEqual(guide_errors(self.source), [])
         self.assertEqual(guide_errors(self.rendered), [])
         self.assertEqual(section(self.source), section(self.rendered))
-        self.assertEqual(self.source.count('href="/downloads/gsc-monthly-local-audit.py"'), 1)
-        self.assertEqual(self.rendered.count('href="/downloads/gsc-monthly-local-audit.py"'), 1)
+        self.assertEqual(section(self.source).count('href="/downloads/gsc-monthly-local-audit.py"'), 1)
+        self.assertEqual(section(self.rendered).count('href="/downloads/gsc-monthly-local-audit.py"'), 1)
 
     def test_article_metadata_preserves_case_origin(self):
         self.assertIn('rel="canonical" href="https://nolankido.com/technology/ai-website-visibility/"', self.rendered)
         self.assertIn('"datePublished": "2026-11-03"', self.rendered)
-        self.assertIn('"dateModified": "2026-11-06"', self.rendered)
+        self.assertIn('"dateModified": "2026-11-21"', self.rendered)
         self.assertEqual(self.rendered.count('id="site-visibility-evidence"'), 1)
         self.assertEqual(self.rendered.count('id="site-visibility-limits"'), 1)
         self.assertNotIn("\u2014", section(self.source))

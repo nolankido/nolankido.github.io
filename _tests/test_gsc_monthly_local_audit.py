@@ -112,10 +112,11 @@ class GscLocalAuditTests(unittest.TestCase):
         self.assertEqual(set(self.root.iterdir()), before)
 
     def test_public_link_and_private_evidence_boundary(self):
-        source = (ROOT / "_source" / "technology" / "home.html").read_text(encoding="utf-8")
-        rendered = (ROOT / "technology" / "index.html").read_text(encoding="utf-8")
+        source = (ROOT / "_source" / "technology" / "ai-website-visibility.html").read_text(encoding="utf-8")
+        rendered = (ROOT / "technology" / "ai-website-visibility" / "index.html").read_text(encoding="utf-8")
         for body in (source, rendered):
-            self.assertEqual(body.count('href="/downloads/gsc-monthly-local-audit.py"'), 1)
+            sample = body.split('<p id="search-console-sample">', 1)[1].split('</p>', 1)[0]
+            self.assertEqual(sample.count('href="/downloads/gsc-monthly-local-audit.py"'), 1)
             self.assertEqual(body.count('id="site-visibility-limits"'), 1)
             self.assertIn("With a complete daily chart export", body)
             self.assertIn("makes no network calls", body)
