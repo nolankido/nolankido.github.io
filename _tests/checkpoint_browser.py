@@ -13,6 +13,9 @@ from learning_path_browser import position, SPACING
 ROUTE = '/poker/beginner-checkpoint/'
 LESSONS = ['first-decisions','starting-hand-decisions','first-flop-decisions',
            'turn-and-river-decisions','ranges-for-beginners','betting-with-a-purpose']
+REPAIRS = ('chips-owed', 'position', 'made-and-drawing', 'catching-a-bluff',
+           'known-and-possible', 'value')
+LABELS = ('one', 'two', 'three', 'four', 'five', 'six')
 
 
 def enter(page, locator):
@@ -21,6 +24,36 @@ def enter(page, locator):
     expect(locator).to_be_focused()
     expect(locator).to_be_in_viewport()
     page.keyboard.press('Enter')
+
+
+def repair_retries(page, origin, report):
+    for width in (320, 1440):
+        page.set_viewport_size({'width': width, 'height': 900})
+        for slug, fragment, label in zip(LESSONS, REPAIRS, LABELS):
+            page.goto(origin + ROUTE + '#situation-' + label)
+            feedback = page.locator('#answer-' + label)
+            enter(page, feedback.locator('summary'))
+            repair = f'/poker/{slug}/#{fragment}'
+            enter(page, feedback.locator(f'a[href="{repair}"]'))
+            page.wait_for_url(origin + repair, wait_until='load')
+            expect(page.locator('#' + fragment)).to_be_in_viewport()
+
+            answer_id = 'retry-' + label
+            prompt_id = answer_id + '-question'
+            retry = ROUTE + '#' + prompt_id
+            enter(page, page.locator(f'main a[href="{retry}"]'))
+            page.wait_for_url(origin + retry, wait_until='load')
+            prompt = page.locator('#' + prompt_id)
+            expect(prompt).to_be_in_viewport()
+            expect(prompt).to_be_focused()
+            expect(prompt).to_contain_text('Changed situation')
+            answer = page.locator('#' + answer_id)
+            expect(answer.locator('div')).to_be_hidden()
+            page.keyboard.press('Tab')
+            expect(answer.locator('summary')).to_be_focused()
+            page.keyboard.press('Enter')
+            expect(answer.locator('div')).to_be_visible()
+            report['repair_retry'] += 1
 
 
 def final_hands(page, report, shots=None, width=390):
@@ -115,14 +148,7 @@ def main():
             link=page.locator('#beginner-next-step a[href="'+ROUTE+'"]')
             link.focus();page.keyboard.press('Enter');expect(page).to_have_url(origin+ROUTE)
             report['lesson_arrivals']+=1
-            page.locator('#answer-one summary').focus();page.keyboard.press('Enter')
-            link=page.locator('#answer-one a[href="/poker/first-decisions/#chips-owed"]')
-            link.focus();page.keyboard.press('Enter');page.wait_for_url(origin+'/poker/first-decisions/#chips-owed',wait_until='load');expect(page).to_have_url(origin+'/poker/first-decisions/#chips-owed')
-            link=page.locator('aside[aria-labelledby="beginner-checkpoint-invite"] a[href="'+ROUTE+'"]')
-            expect(link).to_be_visible();link.press('Enter')
-            page.wait_for_url(origin+ROUTE,wait_until='load');expect(page).to_have_url(origin+ROUTE)
-            page.locator('#retry-one summary').focus();page.keyboard.press('Enter')
-            expect(page.locator('#retry-one div')).to_contain_text('5 - 0 = 5');report['repair_retry']+=1
+            repair_retries(page, origin, report)
             for route,field,result in [('/poker/library/','#library-search','#library-grid'),('/poker/find/','#finder-search','main'),('/find/','#find-query','main')]:
                 page.goto(origin+route);page.locator(field).fill('beginner checkpoint');page.locator(field).press('Enter')
                 link=page.locator(result+' a[href="'+ROUTE+'"]:visible').first
@@ -154,6 +180,8 @@ def main():
             static.locator('#beginner-next-step a[href="'+ROUTE+'"]').focus();static.keyboard.press('Enter')
             expect(static).to_have_url(origin+ROUTE)
             final_hands(static,report)
+            repair_retries(static, origin, report)
+            static.goto(origin + ROUTE)
             static.locator('#answer-four summary').focus();static.keyboard.press('Enter')
             expect(static.locator('#answer-four div')).to_contain_text('8 / 40 = 20%')
             static.locator('#retry-four summary').focus();static.keyboard.press('Enter')
