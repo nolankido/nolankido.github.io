@@ -395,5 +395,17 @@ class FoundationsV2Tests(unittest.TestCase):
         self.assertEqual(Markup(html).open_details, 0)
 
 
+    def test_l23_excludes_uncalled_excess_before_calculating_pot_odds(self):
+        lesson, content = self.catalog['lessons'][22], self.bank['lessons'][22]
+        self.assertEqual((lesson['id'], content['id']), ('L23', 'L23'))
+        self.assertEqual((lesson['contentVersion'], content['contentVersion']), (2, 2))
+        html = pf.render(self.catalog, content, cards)
+        self.assertIn('20 of the opposing bet is matched and the remaining 30 is returned.', html)
+        self.assertIn('The threshold is 20/100 = 1/5 (20%), not 20/130.', html)
+        self.assertIn('Break-even equity is 20/120 = 1/6 (about 16.67%).', html)
+        self.assertEqual(html.count('Check your explanation'), 12)
+        self.assertEqual(Markup(html).open_details, 0)
+
+
 if __name__ == '__main__':
     unittest.main()

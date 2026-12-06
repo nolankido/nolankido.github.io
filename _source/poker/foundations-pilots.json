@@ -13326,16 +13326,16 @@
     },
     {
       "id": "L23",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "teach": [
-        "The additional call cost C is what you must put in now, not everything you contributed earlier. Let P be the pot currently available to you, including the matched opponent wager but before your call. Exclude uncalled excess, pots you cannot win, and any fees from this simplified model.",
+        "The additional call cost C is what you must put in now, not everything you contributed earlier. Let P be the pot currently available to you, including the matched opponent wager but before your call. Exclude uncalled excess and pots you cannot win; assume no fees. In a heads-up short all-in call against a new bet, only the part of that bet you can match belongs in the eligible pot.",
         "If calling ends all betting, the final eligible pot is P + C. Equity is your expected share of that pot, including any fractional share from tied outcomes (see L24). Break-even equity, the share needed for zero expected chip change relative to folding, is C/(P+C). If equity is greater than this fraction, calling has positive expected chip value relative to folding in this model. At equality the two have equal expected chip value.",
         "A pot of 100 followed by a 50 bet gives P=150 and C=50, so the threshold is 50/200=25%. The ratio 150:50 is 3:1; it is the same price expressed differently. Calling 50 into a pot already containing 100 instead requires 50/150, not 25%.",
         "A draw completing is not necessarily a win. More betting, unequal eligibility, rake, implied or reverse implied odds and tournament payout effects can invalidate the simple comparison. Learn the arithmetic before attempting an actual strategy recommendation."
       ],
       "worked": {
-        "setup": "Before the opponent bets there are 100 counters. They bet 50 and you must add 50. You can win the entire matched pot; calling ends betting.",
-        "answer": "Current pot 150, final pot 200, break-even share 50/200 = 1/4. With assumed 30% equity, the call is above threshold in this model."
+        "setup": "Before the opponent bets there are 100 counters. They bet 50 and you must add 50. You can win the entire matched pot; calling ends betting. In a separate heads-up example, the eligible pot starts at 60, your opponent bets 50, and you have only 20 behind with nothing paid this street. There are no fees or other players to act.",
+        "answer": "Current pot 150, final pot 200, break-even share 50/200 = 1/4. With assumed 30% equity, the call is above threshold in this model. In the short all-in example, 20 of the opposing bet is matched and the remaining 30 is returned. P = 60 + 20 = 80, C = 20, and the final eligible pot is 100. The threshold is 20/100 = 1/5 (20%), not 20/130. The returned excess cannot be won."
       },
       "questions": [
         {
@@ -13888,11 +13888,11 @@
         "Earlier contributions are not the additional call cost.",
         "A positive chip expectation is not a guarantee of winning or positive tournament payout EV."
       ],
-      "recall": "For a current eligible pot of 150 and cost 50, compute the break-even fraction, then say which assumptions are needed.",
+      "recall": "For a current eligible pot of 150 and cost 50, compute the break-even fraction, then say which assumptions are needed. Then change the example: a pot of 80 before a new heads-up bet of 60, with only 20 behind and nothing paid this street. What is returned, and what is the threshold?",
       "video": null,
       "recallCheck": [
         "The 150-counter eligible pot already includes the opponent's wager. Calling adds another 50, so final pot is 200.",
-        "The break-even equity is 50/200 = 1/4, or 25%. The current pot-to-call ratio is 3:1, not the fraction of the final pot that must be earned.",
+        "The break-even equity is 50/200 = 1/4, or 25%. The current pot-to-call ratio is 3:1, not the fraction of the final pot that must be earned. In the changed short all-in case, return 40; the matched final pot is 80 + 20 + 20 = 120. Break-even equity is 20/120 = 1/6 (about 16.67%).",
         "Assume no fees, no further betting, one eligible pot and a supplied expected pot share. This is a chip calculation, not a tournament-payout calculation."
       ]
     },

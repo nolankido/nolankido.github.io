@@ -110,7 +110,7 @@ class ExpandedProgressTests(unittest.TestCase):
     def test_node_state_machine(self):
         run=subprocess.run(['node',str(ROOT/'_tests/test_poker_foundations_progress.cjs')],cwd=ROOT,capture_output=True,text=True)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
-        self.assertIn('35/35 progress tests passed',run.stdout)
+        self.assertIn('36/36 progress tests passed',run.stdout)
 
 class CurrentProgressIntegrationTests(unittest.TestCase):
     """The archived fixture and the actual current configuration are distinct inputs."""
