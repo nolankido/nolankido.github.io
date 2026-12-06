@@ -43,6 +43,9 @@ class Markup(HTMLParser):
         self.assets = []
         self.links = []
         self.practice_repairs = []
+        self.syllabus_lists = 0
+        self.unavailable_syllabuses = 0
+        self.syllabus_links = []
         self.feed(html)
         self.close()
 
@@ -57,10 +60,16 @@ class Markup(HTMLParser):
         in_disclosure = tag == 'details' or bool(self.stack and self.stack[-1][2])
         first_pass = tag == 'section' and 'course-first-pass' in classes
         in_first_pass = first_pass or bool(self.stack and self.stack[-1][3])
+        syllabus = tag == 'ol' and 'poker-foundations-syllabus' in classes
+        in_syllabus = syllabus or bool(self.stack and self.stack[-1][4])
+        if syllabus:
+            self.syllabus_lists += 1
+            if unavailable or in_disclosure:
+                self.unavailable_syllabuses += 1
         if first_pass:
             self.first_pass_sections += 1
         if tag not in self.VOID:
-            self.stack.append((tag, unavailable, in_disclosure, in_first_pass))
+            self.stack.append((tag, unavailable, in_disclosure, in_first_pass, in_syllabus))
         ident = a.get('id')
         if ident:
             self.ids[ident] += 1
@@ -82,6 +91,8 @@ class Markup(HTMLParser):
                 self.unavailable_recalls += 1
         if tag == 'a' and a.get('href'):
             self.links.append(a['href'])
+        if tag == 'a' and in_syllabus:
+            self.syllabus_links.append(a.get('href') if not (unavailable or in_disclosure) else None)
         if tag == 'a' and 'data-drill-repair' in a:
             self.practice_repairs.append(a.get('href'))
         # The eight reviewed head renderers emit exactly these attributes.
@@ -132,6 +143,10 @@ def inspect_page(html, fragments, assets, required_ids=(), *, observed=None):
     for label, fragment in fragments.items():
         if not fragment or html.count(fragment) != 1:
             issues.append('missing, stale or repeated fragment: ' + label)
+    if 'original homepage syllabus' in fragments:
+        if (observed.syllabus_lists != 1 or observed.unavailable_syllabuses
+                or observed.syllabus_links != [route+legacy_nav.FIRST for route in legacy_nav.ROUTES]):
+            issues.append('original homepage syllabus availability or destination mismatch')
     if 'page paths' in fragments:
         # Match the actual page-batch insertion contract, not just membership.
         # The chooser and every expanded lesson are contiguous before the
@@ -252,13 +267,15 @@ def page_plan(root):
     plan['/poker/beginner-practice/'] = ({'original practice':practice},[],
                                         ('practice-room-title',))
     add_practice_repair_targets(plan, practice, legacy_nav.ROUTES)
+    plan['/poker/'] = ({'original homepage syllabus':legacy_nav.syllabus_fragment(root)},[],
+                      ('foundations-title',))
     return plan
 
 
 def course_link_issues(documents, plan):
     """Check expanded anchors and links to required legacy targets in the same snapshot.
 
-    Scope is the ten course routes, not the whole-site link or browser audit.
+    Scope is the eleven course routes, not the whole-site link or browser audit.
     Closed details are valid targets; explicitly unavailable targets are not.
     """
     problems = {route: [] for route in plan}

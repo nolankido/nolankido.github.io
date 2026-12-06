@@ -112,6 +112,21 @@ def practice_fragment(root):
     return pin_practice_references(poker_practice.render(root), ROUTES)
 
 
+def pin_syllabus(source, routes):
+    """Keep the homepage's original six-stage syllabus on the short lessons."""
+    if (not source.startswith('<ol class="poker-foundations-syllabus">')
+            or not source.endswith('</ol>')
+            or Anchors(source).links != list(routes)):
+        raise ValueError('Unexpected original homepage syllabus')
+    return pin_links(source, routes)
+
+
+def syllabus_fragment(root):
+    """Adapt the unchanged original syllabus renderer for the shared pages."""
+    import poker_course
+    return pin_syllabus(poker_course.syllabus(root), ROUTES)
+
+
 def region(source, name):
     opener, closer = REGIONS[name]
     if source.count(opener) != 1:

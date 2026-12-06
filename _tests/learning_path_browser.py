@@ -24,7 +24,27 @@ def enter(page,locator):
     page.keyboard.press('Enter')
 
 
+
+def verify_syllabus_handoffs(page, origin):
+    """The homepage's six-stage links must reach the original short lessons."""
+    for i, slug in enumerate(LESSONS):
+        page.goto(origin+'/poker/#free-course')
+        links = page.locator('.poker-foundations-syllabus a')
+        expect(links).to_have_count(6)
+        href = '/poker/'+slug+'/'+FIRST
+        expect(links.nth(i)).to_have_attribute('href', href)
+        enter(page,links.nth(i))
+        expect(page).to_have_url(origin+href)
+        heading = page.locator('h2'+FIRST)
+        expect(heading).to_have_count(1)
+        expect(heading).to_have_text('Start with the short lesson.')
+        expect(heading).to_be_in_viewport()
+    return len(LESSONS)
+
+
 def course_route(page,origin,report,shots=None,width=390):
+    report['syllabus_arrivals'] += verify_syllabus_handoffs(page, origin)
+    page.goto(origin+ROUTE)
     page.evaluate('()=>document.fonts.ready.then(()=>true)')
     expect(page.locator('.course-entry-actions .button')).to_be_in_viewport(ratio=1)
     expect(page.locator('.course-entry-actions a[href="#card-basics"]')).to_be_in_viewport(ratio=1)
@@ -89,7 +109,7 @@ def main():
     origin = 'http://127.0.0.1:' + str(server.server_port)
     shots = Path(os.environ['SCREENSHOT_DIR']) if os.environ.get('SCREENSHOT_DIR') else None
     if shots: shots.mkdir(parents=True, exist_ok=True)
-    report = {'viewport_checks': 0, 'keyboard_answers': 0, 'path_menus': 0, 'lesson_arrivals': 0, 'return_arrivals': 0, 'course_entries':0,'optional_arrivals':0,'card_basics_arrivals':0,'axe': []}
+    report = {'viewport_checks': 0, 'keyboard_answers': 0, 'path_menus': 0, 'lesson_arrivals': 0, 'return_arrivals': 0, 'course_entries':0,'optional_arrivals':0,'card_basics_arrivals':0,'syllabus_arrivals':0,'axe': []}
     errors = []
     try:
         with sync_playwright() as pw:
@@ -203,6 +223,7 @@ def main():
             blocked.route('**/*',lambda r:r.continue_() if urlsplit(r.request.url).hostname=='127.0.0.1' and r.request.resource_type!='script' else r.abort())
             native=blocked.new_page();native.goto(origin+ROUTE)
             course_route(native,origin,report)
+            assert report['syllabus_arrivals']==36, report
             assert not errors, errors
             browser.close()
     finally:
