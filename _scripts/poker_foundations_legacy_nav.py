@@ -85,6 +85,33 @@ def pin_card_basics(source, routes):
     return source
 
 
+def pin_practice_references(source, routes):
+    """Change only the six worked-example links to the original full articles."""
+    label = 'Read the full stage explanation</a>'
+    links = [(pos, raw, value) for pos, raw, value in Anchors(source).tags
+             if value in routes or source.startswith(label, pos+len(raw))]
+    if (tuple(value for _, _, value in links) != tuple(routes)
+            or source.count('>'+label) != len(routes)
+            or any(not source.startswith(label, pos+len(raw)) for pos, raw, _ in links)):
+        raise ValueError('Unexpected original practice reference links')
+    edits = []
+    for pos, raw, value in links:
+        matches = list(HREF.finditer(raw))
+        if len(matches) != 1 or matches[0].group(2) != value:
+            raise ValueError('Ambiguous original practice reference href')
+        match = matches[0]
+        edits.append((pos+match.end(2), '#lesson-reference'))
+    for pos, suffix in reversed(edits):
+        source = source[:pos] + suffix + source[pos:]
+    return source
+
+
+def practice_fragment(root):
+    """Share the exact adapted original practice renderer with build and audit."""
+    import poker_practice
+    return pin_practice_references(poker_practice.render(root), ROUTES)
+
+
 def region(source, name):
     opener, closer = REGIONS[name]
     if source.count(opener) != 1:

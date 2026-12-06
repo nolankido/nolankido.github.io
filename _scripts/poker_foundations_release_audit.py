@@ -217,13 +217,16 @@ def page_plan(root):
     plan['/poker/study/'] = ({},[],('course-progress',))
     plan['/poker/beginner-checkpoint/'] = ({},[],('course-hand', *('situation-'+n for n in
         ('one','two','three','four','five','six'))))
+    # Keep the original practice examples and exact repair handoffs separate.
+    plan['/poker/beginner-practice/'] = ({'original practice':legacy_nav.practice_fragment(root)},[],
+                                        ('practice-room-title',))
     return plan
 
 
 def course_link_issues(documents, plan):
     """Check expanded anchors and links to required legacy targets in the same snapshot.
 
-    Scope is the nine course routes, not the whole-site link or browser audit.
+    Scope is the ten course routes, not the whole-site link or browser audit.
     Closed details are valid targets; explicitly unavailable targets are not.
     """
     problems = {route: [] for route in plan}

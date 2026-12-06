@@ -24,6 +24,27 @@ def choose(page, item, value):
     page.keyboard.press('Space')
 
 
+
+def verify_model_handoffs(page, origin):
+    """Every worked example opens the full original article, not the page top."""
+    for unit in UNITS:
+        page.goto(origin + ROUTE + '#practice-' + unit['id'])
+        model = page.locator('#practice-' + unit['id'] + ' [data-drill-model]')
+        expect(model).to_have_count(1)
+        expect(model).to_be_visible()
+        expect(model).to_have_attribute('open', '')
+        target = '/poker/' + unit['lesson'] + '/#lesson-reference'
+        link = model.get_by_role('link', name='Read the full stage explanation', exact=True)
+        expect(link).to_have_count(1)
+        expect(link).to_have_attribute('href', target)
+        enter(page, link)
+        expect(page).to_have_url(origin + target)
+        heading = page.locator('h2#lesson-reference')
+        expect(heading).to_have_count(1)
+        expect(heading).to_be_in_viewport()
+    return len(UNITS)
+
+
 def main():
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
@@ -31,7 +52,7 @@ def main():
     shots = Path(os.environ['SCREENSHOT_DIR']) if os.environ.get('SCREENSHOT_DIR') else None
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
-    report = {'changed_questions': 0, 'mixed_questions': 0, 'lesson_arrivals': 0, 'fallbacks': 0, 'axe': []}
+    report = {'changed_questions': 0, 'mixed_questions': 0, 'lesson_arrivals': 0, 'model_reference_arrivals': 0, 'fallbacks': 0, 'axe': []}
     errors = []
     try:
         with sync_playwright() as pw:
@@ -170,6 +191,7 @@ def main():
                 expect(page.locator('#practice-' + unit['id'])).to_be_visible()
                 expect(page.locator('#practice-' + unit['id'] + '-title')).to_be_in_viewport()
                 report['lesson_arrivals'] += 1
+            report['model_reference_arrivals'] += verify_model_handoffs(page, origin)
             page.goto(origin + '/poker/find/')
             page.locator('#finder-search').fill('raises 17 total')
             card = page.locator('[data-finder-card]:visible').filter(has=page.locator('h3 a[href="' + ROUTE + '"]'))
@@ -192,8 +214,10 @@ def main():
                     enter(native, answer.locator('summary'))
                     expect(answer.locator('div')).to_be_visible()
                 assert native.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+                report['model_reference_arrivals'] += verify_model_handoffs(native, origin)
                 fallback.close()
                 report['fallbacks'] += 1
+            assert report['model_reference_arrivals'] == 18, report
             assert not errors, errors
             browser.close()
     finally:

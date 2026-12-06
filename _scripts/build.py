@@ -17,6 +17,7 @@ from poker_navigation import section_navigation, clean_body
 import poker_content
 import poker_library
 import poker_beginner_path
+import poker_foundations_legacy_nav
 import poker_checkpoint
 import poker_reading
 import poker_discovery
@@ -210,7 +211,7 @@ def build_outputs() -> dict[Path, str]:
     values.update(poker_selection.supplement(resource_selection, resource_entries))
     values.update(poker_resources.supplement(resource_entries, poker_selection.directory_details(resource_selection, resource_entries)))
     values['poker_cash_study_sheet'] = text((ROOT / 'downloads/poker-cash-study.md').read_text(encoding='utf-8'))
-    values['poker_beginner_practice'] = poker_practice.render(ROOT)
+    values['poker_beginner_practice'] = poker_foundations_legacy_nav.practice_fragment(ROOT)
     values['poker_foundations_syllabus'] = poker_course.syllabus(ROOT)
     values['poker_progress'] = poker_progress.render(ROOT)
     values.update(poker_quality.supplement(resource_entries))
