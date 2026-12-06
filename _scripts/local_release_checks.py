@@ -292,6 +292,7 @@ def main() -> int:
         ('Turn 60 complete card-filtered Bayes range update, exact source and blocker checks', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn60_bayes_update.py', '-q']),
         ('Book discovery release priority and sharing assets', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_book_release_priority.py', '-q']),
         ('Live diagnostic result classification and priority scope', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn38_live_evidence.py', '-q']),
+        ('Investment center exact-byte and crawl receipt coverage', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_ai_investment_release_receipts.py', '-q']),
         ('Turn 62 10 BB HTML5 publication coverage and fail-closed guards', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn62_html5_tenbb.py', '-q']),
         ('Turn 63 public noindex HTML download safety', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn63_public_html_downloads.py', '-q']),
         ('AI investment tool source and output contracts', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_ai_investment_tools.py', '-q']),

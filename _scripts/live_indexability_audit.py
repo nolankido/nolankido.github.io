@@ -31,9 +31,17 @@ EVIDENCE_ROUTES = (
     "/technology/ai-poker-video-evidence/",
     "/technology/dinner-on-time/",
 )
+INVESTMENT_HUB = "/technology/ai-investment-decision-center/"
+INVESTMENT_TOOLS = (
+    "/downloads/ai-investment-decision-center/economics.html",
+    "/downloads/ai-investment-decision-center/scenarios.html",
+    "/downloads/ai-investment-decision-center/risk.html",
+    "/downloads/ai-investment-decision-center/decision-worksheet.html",
+)
 SAMPLE = [
     "/", "/about/", "/bio/", *BOOK_ROUTES, *EVIDENCE_ROUTES,
     "/technology/", "/technology/check-ai-answers/",
+    INVESTMENT_HUB, "/technology/ai-workflow-pilot/", "/resources/",
     "/technology/ai-research/", "/technology/ai-research/afri/",
     "/technology/ai-research/afri-001-costco/",
     "/technology/local-ai-gaming-laptop/",
@@ -46,7 +54,7 @@ SAMPLE = [
     "/projects/", "/living-well/", "/living-well/tasks/learn-and-reflect/",
     "/creative/",
 ]
-EXCLUDED = ["/find/", "/poker/find/", "/living-well/find/", "/card/", "/404.html"]
+EXCLUDED = ["/find/", "/poker/find/", "/living-well/find/", "/card/", "/404.html", *INVESTMENT_TOOLS]
 LIMIT = 2 * 1024 * 1024
 
 

@@ -31,6 +31,12 @@ PRIORITY = (
     '/downloads/afri-001-intended-prompts.md', '/downloads/afri-001-verify.py',
     '/technology/checking-ai-website-changes/',
     '/technology/ai-website-visibility/', '/technology/ai-workflow-pilot/',
+    # Turn 35: the canonical hub, four noindex tools and every changed reader entry.
+    '/technology/ai-investment-decision-center/', '/resources/',
+    '/downloads/ai-investment-decision-center/economics.html',
+    '/downloads/ai-investment-decision-center/scenarios.html',
+    '/downloads/ai-investment-decision-center/risk.html',
+    '/downloads/ai-investment-decision-center/decision-worksheet.html',
     '/ai-in-real-life/', '/poker/', '/poker/free-poker-learning-path/', '/poker/10bb/', '/books/',
     '/books/ai/',
     '/books/one-workflow-at-a-time/',
