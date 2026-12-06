@@ -11,6 +11,7 @@ import re
 import runpy
 import sys
 import unittest
+from current_release_inventory import assert_current_sitemap
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -105,7 +106,7 @@ class Turn52TenBB(unittest.TestCase):
         self.assertEqual(targets["/" + tenbb_companion.CODE], (200, self.script.read_bytes()))
         snapshot = json.loads((ROOT / "_reports/search-audit.json").read_text(encoding="utf-8"))
         self.assertEqual(snapshot["sitemap_urls"], len(list(root)))
-        self.assertEqual(len(list(root)), 231)
+        assert_current_sitemap(self, ROOT)
         self.assertEqual(snapshot["manual_tenbb_pages"], 1)
 
     def test_private_hands_and_out_of_scope_tool_behaviors_are_absent(self):

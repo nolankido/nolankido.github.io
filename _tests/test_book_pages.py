@@ -4,6 +4,7 @@ import json
 import re
 import sys
 import unittest
+from current_release_inventory import assert_current_sitemap
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -272,7 +273,7 @@ class BookPublicationTests(unittest.TestCase):
         self.assertEqual(report["manual_book_hubs"], 2)
         self.assertEqual(report["manual_book_pages"], len(book_pages.BOOKS))
         # Includes the separately registered standalone 10 BB companion.
-        self.assertEqual(report["sitemap_urls"], 236)
+        self.assertEqual(report["sitemap_urls"], len(assert_current_sitemap(self, ROOT)))
         self.assertEqual(report["errors"], [])
 
     def test_books_catalog_fails_closed_on_partial_or_altered_sources(self):

@@ -8,6 +8,7 @@ import json
 import re
 import sys
 import unittest
+from current_release_inventory import assert_current_sitemap
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / '_scripts'))
@@ -173,7 +174,7 @@ class Turn84PokerDiscovery(unittest.TestCase):
         runner = (ROOT / '_scripts/local_release_checks.py').read_text(encoding='utf-8')
         self.assertIn('test_turn84_standalone_poker_discovery.py', runner)
         sitemap = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
-        self.assertEqual(sitemap.count('<loc>'), 231)
+        assert_current_sitemap(self, ROOT)
         self.assertEqual(sitemap.count('https://nolankido.com/poker/10bb/'), 1)
         workflow = ROOT / '.github/workflows'
         self.assertFalse(workflow.exists() and any(

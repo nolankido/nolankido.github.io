@@ -272,6 +272,7 @@ def main() -> int:
         ('Historical release results count real passes', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_historical_result_contract.py', '-q']),
         ('Minimal search audit fixtures and mandatory Playbook registration', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_search_audit_fixture.py', '-q']),
         ('Canonical sitemap document structure', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_sitemap_contract.py', '-q']),
+        ('Reviewed canonical release membership', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_current_release_inventory.py', '-q']),
         ('Generated search metadata and crawler directive conflicts', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_search_metadata_contract.py', '-q']),
         ('Strict JSON-LD object integrity and ambiguous-identity controls', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn37_jsonld_integrity.py', '-q']),
         ('HTML-aware JSON-LD script discovery and hidden duplicate controls', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn38_schema_script_discovery.py', '-q']),

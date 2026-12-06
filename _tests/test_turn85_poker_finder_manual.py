@@ -8,6 +8,7 @@ import json
 import re
 import sys
 import unittest
+from current_release_inventory import assert_current_sitemap
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -148,7 +149,7 @@ class Turn85ManualPokerFinder(unittest.TestCase):
         self.assertIn('test_turn85_poker_finder_manual.py', manual_runner)
         locs = re.findall(r'<loc>([^<]+)</loc>',
                           (ROOT / 'sitemap.xml').read_text(encoding='utf-8'))
-        self.assertEqual((len(locs), len(set(locs))), (231, 231))
+        assert_current_sitemap(self, ROOT)
         self.assertEqual(locs.count('https://nolankido.com/poker/10bb/'), 1)
         actions = ROOT / '.github/workflows'
         self.assertFalse(actions.exists() and any(

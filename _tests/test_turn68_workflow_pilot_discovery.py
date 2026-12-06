@@ -9,6 +9,7 @@ import json
 import re
 import sys
 import unittest
+from current_release_inventory import assert_current_sitemap
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -123,8 +124,7 @@ class Turn68WorkflowPilotDiscovery(unittest.TestCase):
                 self.assertIn('"dateModified": "' + expected + '"', public)
                 self.assertEqual(public.count('rel="canonical" href="https://nolankido.com' + route + '"'), 1)
         xml = ET.fromstring((ROOT / "sitemap.xml").read_text(encoding="utf-8"))
-        # The reconciled candidate includes five author/research routes and one investment hub.
-        self.assertEqual(len(list(xml)), 237)
+        assert_current_sitemap(self, ROOT)
         for route in ("/", "/start-here/"):
             rows = [node for node in xml if node.findtext("{*}loc") == "https://nolankido.com" + route]
             self.assertEqual(len(rows), 1)
