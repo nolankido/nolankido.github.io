@@ -215,13 +215,18 @@ class FoundationsV2Tests(unittest.TestCase):
     def test_l20_river_action_remains_open_until_final_response(self):
         lesson, content = self.catalog['lessons'][19], self.bank['lessons'][19]
         self.assertEqual(lesson['id'], 'L20')
-        self.assertEqual((lesson['contentVersion'], content['contentVersion']), (2, 2))
+        self.assertEqual((lesson['contentVersion'], content['contentVersion']), (3, 3))
         html = pf.render(self.catalog, content, cards)
         self.assertIn('On the river there is no next community card, but legal bets, raises, calls and folds can still follow until the betting round ends.', html)
         self.assertNotIn('on the river they do not.', html)
         self.assertIn('B bets 10, A raises to 20 total, and B calls 10 more.', html)
         self.assertIn('pot goes from 40 to 40, 50, 70 and 80', html)
         self.assertIn('Only then does betting end', html)
+        self.assertIn('If B checks too, the turn arrives with the pot still 30.', html)
+        self.assertIn('If B bets 10 and A calls 10, the turn arrives with a pot of 50.', html)
+        self.assertIn('If A folds instead, the hand ends without a turn card.', html)
+        self.assertIn('A later player may still bet.', html)
+        self.assertIn('A check alone does not guarantee a free next card.', html)
         self.assertEqual(html.count('Check your explanation'), 8)
         self.assertEqual(Markup(html).open_details, 0)
 

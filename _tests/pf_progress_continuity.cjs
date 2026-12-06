@@ -101,4 +101,23 @@ module.exports=(P,c,Storage,oldRecord,test)=>{
     assert.equal(b.snapshot().summary.complete,30);
     preserved(s);
   });
+  test('T20D L20 clarification requires review of version 2 marks only',()=>{
+    const l=c.lessons.find(x=>x.id==='L20');
+    assert.equal(l.contentVersion,3);
+    const prior=JSON.parse(JSON.stringify(c));
+    prior.lessons.find(x=>x.id==='L20').contentVersion=2;
+    const s=new Storage({[P.OLD]:old,unrelated:'keep'}),a=P.controller(prior,s);
+    assert(a.enable());
+    for(const lesson of prior.lessons)assert(a.mark(lesson.id,'complete'));
+    const raw=s.getItem(P.KEY),writes=s.writes.length,b=P.controller(c,s);
+    assert.equal(b.snapshot().summary.complete,29);
+    assert.equal(b.snapshot().summary.resume.id,'L20');
+    assert.equal(P.status(b.snapshot().state,l),'revisit');
+    assert.equal(b.snapshot().state.lessons.L20.contentVersion,2);
+    assert.equal(s.getItem(P.KEY),raw);assert.equal(s.writes.length,writes);
+    assert(b.mark('L20','complete'));
+    assert.equal(P.parse(s.getItem(P.KEY),c).lessons.L20.contentVersion,3);
+    assert.equal(b.snapshot().summary.complete,30);
+    preserved(s);
+  });
 };

@@ -11712,7 +11712,7 @@
     },
     {
       "id": "L20",
-      "contentVersion": 2,
+      "contentVersion": 3,
       "teach": [
         "A value bet is intended to obtain calls from worse hands. A bluff is intended to induce folds from better hands. Real bets can serve more than one purpose, and these labels describe an intention, not proof that a bet has positive expected value.",
         "A check adds no chips now and passes the action when checking is available. It can keep the pot smaller at that moment. If all remaining players check and action closes, an earlier street proceeds to the next board card; on the river the hand goes to showdown. Another player may still bet before action closes. Checking is not necessarily weak or passive strategy.",
@@ -11720,8 +11720,8 @@
         "The size or appearance of a bet alone does not establish a player’s hand, motive or profitability. In these exercises the stated goal is supplied; the task is to classify it or recognize missing evidence, not find an optimal betting action."
       ],
       "worked": {
-        "setup": "In a fictional river spot, a player bets because they expect some worse pairs to call. In a different spot, a player bets because they hope a better pair will fold. A third player checks when no bet is outstanding. In a separate fictional heads-up river exercise, the pot is 40 counters, both players have ample chips, and there are no fees or side pots. A checks, B bets 10, A raises to 20 total, and B calls 10 more.",
-        "answer": "The first intention is value and the second bluff; the third action adds no chips immediately. None of those descriptions proves the action earns more than alternatives. In the separate river exercise, A's check leaves the pot at 40, B's bet makes it 50, A's full raise adds 20 to make 70, and B's additional call of 10 makes 80. Only then does betting end; the two eligible hands go to showdown with no new board card. This is an action-and-pot example, not a recommended betting line."
+        "setup": "In a fictional river spot, a player bets because they expect some worse pairs to call. In a different spot, a player bets because they hope a better pair will fold. A third player checks when no bet is outstanding. In a separate fictional heads-up river exercise, the pot is 40 counters, both players have ample chips, and there are no fees or side pots. A checks, B bets 10, A raises to 20 total, and B calls 10 more. In a separate heads-up flop with a pot of 30, both players have ample chips, neither has paid on this street, and A checks first. Assume no fees or side pots.",
+        "answer": "The first intention is value and the second bluff; the third action adds no chips immediately. None of those descriptions proves the action earns more than alternatives. In the separate river exercise, A's check leaves the pot at 40, B's bet makes it 50, A's full raise adds 20 to make 70, and B's additional call of 10 makes 80. Only then does betting end; the two eligible hands go to showdown with no new board card. This is an action-and-pot example, not a recommended betting line. In the flop example, A's check adds nothing. If B checks too, the turn arrives with the pot still 30. If B bets 10 and A calls 10, the turn arrives with a pot of 50. If A folds instead, the hand ends without a turn card. B's uncalled 10 is returned separately and B wins the 30-counter pot."
       },
       "questions": [
         {
@@ -11818,7 +11818,7 @@
         },
         {
           "id": "q.l20.003",
-          "version": 1,
+          "version": 2,
           "primaryLessonId": "L20",
           "skillIds": [
             "strategy.betting-purpose"
@@ -11837,7 +11837,7 @@
             {
               "id": "check",
               "text": "Take the offered check without adding chips",
-              "feedback": "Correct. The player chooses an available check to avoid adding chips now; seeing the next card requires no subsequent bet."
+              "feedback": "Correct. The player checks to avoid adding chips now. A later player may still bet. The player can see the next community card for free only if the betting round closes without another payment from this player and they remain in the hand."
             },
             {
               "id": "unknown",
@@ -11856,7 +11856,7 @@
             }
           ],
           "expected": "check",
-          "explanation": "The player chooses an available check to avoid adding chips now; seeing the next card requires no subsequent bet.",
+          "explanation": "The player checks to avoid adding chips now. A later player may still bet. The player can see the next community card for free only if the betting round closes without another payment from this player and they remain in the hand.",
           "assumptions": [
             "Fictional action; a check is available where stated. The goal is stipulated, not inferred. No optimal action or profitability is being graded."
           ],
@@ -12087,7 +12087,7 @@
       "video": null,
       "recallCheck": [
         "An observed bet alone does not reveal whether the player intends worse hands to call or better hands to fold. You need a stated goal or a model of holdings and responses.",
-        "Checking passes the action without adding chips at that moment. Another player may bet even on the river. In the worked river sequence the pot goes from 40 to 40, 50, 70 and 80; no further board card follows.",
+        "Checking passes the action without adding chips at that moment. Another player may bet even on the river. In the worked river sequence the pot goes from 40 to 40, 50, 70 and 80; no further board card follows. On the flop or turn, the next card may arrive without another payment only if action closes with the player still eligible and nothing more paid by that player. A check alone does not guarantee a free next card.",
         "A stated purpose is not proof of profit or optimal play."
       ]
     },

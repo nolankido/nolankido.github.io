@@ -49,19 +49,20 @@ test('T08 fifteen marks retained with Module 4 added',()=>{const oldConfig=struc
 test('T09 twenty marks retained with Module 5 added',()=>{const oldConfig=structuredClone(currentConfig);for(const l of oldConfig.lessons.slice(20))l.href=null;const s=new Storage(),old=P.controller(oldConfig,s);assert(old.enable());for(const l of oldConfig.lessons.slice(0,20))assert(old.mark(l.id,'complete'));assert.equal(old.snapshot().summary.complete,20);const before=s.getItem(P.KEY),next=P.controller(currentConfig,s);assert.equal(next.snapshot().summary.available,30);assert.equal(next.snapshot().summary.complete,20);assert.equal(next.snapshot().summary.resume.id,'L21');assert.equal(s.getItem(P.KEY),before);});
 test('T10 twenty-five marks retained with Module 6 added',()=>{const oldConfig=structuredClone(currentConfig);for(const l of oldConfig.lessons.slice(25))l.href=null;const s=new Storage(),old=P.controller(oldConfig,s);assert(old.enable());for(const l of oldConfig.lessons.slice(0,25))assert(old.mark(l.id,'complete'));assert.equal(old.snapshot().summary.complete,25);const before=s.getItem(P.KEY),next=P.controller(currentConfig,s);assert.equal(next.snapshot().summary.available,30);assert.equal(next.snapshot().summary.complete,25);assert.equal(next.snapshot().summary.resume.id,'L26');assert.equal(s.getItem(P.KEY),before);});
 test('T19I L20 revision preserves other marks and requires explicit review',()=>{
-  assert.equal(currentConfig.lessons[19].id,'L20');assert.equal(currentConfig.lessons[19].contentVersion,2);
-  const prior=JSON.parse(JSON.stringify(currentConfig));prior.lessons[19].contentVersion=1;
+  const reviewed=JSON.parse(JSON.stringify(currentConfig));reviewed.lessons[19].contentVersion=2;
+  assert.equal(reviewed.lessons[19].id,'L20');assert.equal(reviewed.lessons[19].contentVersion,2);
+  const prior=JSON.parse(JSON.stringify(reviewed));prior.lessons[19].contentVersion=1;
   const legacyRaw=serialized(oldRecord()),s=new Storage({[P.OLD]:legacyRaw,unrelated:'keep'}),a=P.controller(prior,s);
   assert(a.enable());for(const l of prior.lessons)assert(a.mark(l.id,'complete'));
   assert.equal(a.snapshot().summary.complete,30);
-  const raw=s.getItem(P.KEY),writes=s.writes.length,b=P.controller(currentConfig,s);
+  const raw=s.getItem(P.KEY),writes=s.writes.length,b=P.controller(reviewed,s);
   assert.equal(b.snapshot().summary.complete,29);
-  assert.equal(P.status(b.snapshot().state,currentConfig.lessons[19]),'revisit');
+  assert.equal(P.status(b.snapshot().state,reviewed.lessons[19]),'revisit');
   assert.equal(b.snapshot().summary.resume.id,'L20');
   assert.equal(b.snapshot().state.lessons.L20.contentVersion,1);
   assert.equal(s.getItem(P.KEY),raw);assert.equal(s.writes.length,writes);
   assert(b.mark('L20','complete'));assert.equal(b.snapshot().summary.complete,30);
-  assert.equal(P.parse(s.getItem(P.KEY),currentConfig).lessons.L20.contentVersion,2);
+  assert.equal(P.parse(s.getItem(P.KEY),reviewed).lessons.L20.contentVersion,2);
   assert.equal(s.getItem(P.OLD),legacyRaw);assert.equal(s.getItem('unrelated'),'keep');
 });
 require('./pf_progress_continuity.cjs')(P,currentConfig,Storage,oldRecord,test);
