@@ -1,0 +1,128 @@
+{
+  "status": "staged_not_registered",
+  "parent": "e56214269b28fec5a25f8b17699ebdfaf1f6db56",
+  "canonical": "/technology/ai-investment-decision-center/",
+  "manifest_entry": {
+    "id": "ai-investment-decision-center",
+    "section": "technology",
+    "path": "/technology/ai-investment-decision-center/",
+    "title": "AI Investment Decision Center",
+    "seo_title": "AI Investment Decision Center: Costs, Returns & Risk | Nolan Kido",
+    "description": "Evaluate AI workflow economics, compare cash and economic returns, explore downside risk and record a human decision with free educational calculators.",
+    "kicker": "Technology / Practical AI investment decisions",
+    "source": "technology/ai-investment-decision-center.html"
+  },
+  "publication_date_policy": "Collection-style WebPage, no invented publication or revision date; set actual release date when owner reviews and release qualifies.",
+  "source_body": "turn31-public-integration/hub-body.html",
+  "source_destination": "_source/technology/ai-investment-decision-center.html",
+  "tool_sources": [
+    {
+      "staged": "turn31-public-integration/tools/economics.html",
+      "source": "_source/technology/ai-investment-tools/economics.html",
+      "output": "downloads/ai-investment-decision-center/economics.html",
+      "git_blob": "7ffa2782b925d7e32038e509c32a329357f384d2",
+      "noindex": true
+    },
+    {
+      "staged": "turn31-public-integration/tools/scenarios.html",
+      "source": "_source/technology/ai-investment-tools/scenarios.html",
+      "output": "downloads/ai-investment-decision-center/scenarios.html",
+      "git_blob": "61c7fb7e3e235e04634fb7c9a78f6ced9987349f",
+      "noindex": true
+    },
+    {
+      "staged": "turn31-public-integration/tools/risk.html",
+      "source": "_source/technology/ai-investment-tools/risk.html",
+      "output": "downloads/ai-investment-decision-center/risk.html",
+      "git_blob": "cdd48256f74d9a5de5f53e496de97b5fb9a1d177",
+      "noindex": true
+    },
+    {
+      "staged": "turn31-public-integration/tools/decision-worksheet.html",
+      "source": "_source/technology/ai-investment-tools/decision-worksheet.html",
+      "output": "downloads/ai-investment-decision-center/decision-worksheet.html",
+      "git_blob": "63d23f586b0a8e7966f8d1666174fed725b063b6",
+      "noindex": true
+    }
+  ],
+  "contextual_insertions": [
+    {
+      "source": "_source/technology/ai-workflow-pilot.html",
+      "route": "/technology/ai-workflow-pilot/",
+      "heading": "<h2 class=\"section-title\" id=\"pilot-decision-title\">What would justify proceeding?</h2>",
+      "paragraph": "<p>After recording comparable accepted quality and full effort, use the <a href=\"/technology/ai-investment-decision-center/#investment-cost\">AI Investment Decision Center</a> to model incremental costs and cash recovery. A quality hold still takes precedence over modeled returns.</p>"
+    },
+    {
+      "source": "_source/technology/home.html",
+      "route": "/technology/",
+      "heading": "<h2 class=\"section-title\" id=\"small-business-ai-pilot-title\">How can a small business start using AI on a real workflow?</h2>",
+      "paragraph": "<p>For a workflow with evidence and a proposed budget, the <a href=\"/technology/ai-investment-decision-center/\">AI Investment Decision Center</a> connects cost calculations, scenarios, downside risk and a human decision record.</p>"
+    },
+    {
+      "source": "_source/resources.html",
+      "route": "/resources/",
+      "heading": "<h3 id=\"workflow-resource-title\">Check the work and the effort.</h3>",
+      "paragraph": "<p><a href=\"/technology/ai-investment-decision-center/\">Evaluate an AI workflow investment</a> with the three financial calculators and private decision worksheet. They are hypothetical, local-use teaching tools, not evidence of actual savings.</p>"
+    },
+    {
+      "source": "_source/books/one-workflow-at-a-time.html",
+      "route": "/books/one-workflow-at-a-time/",
+      "heading": "<h2 class=\"section-title\" id=\"ai-book-free\">Try related AI workflow checks.</h2>",
+      "paragraph": "<p>For a proposed workflow budget, <a href=\"/technology/ai-investment-decision-center/\">work through the AI Investment Decision Center</a>. The free calculators and decision worksheet extend the bounded evaluation method; they are original companions, not book excerpts.</p>"
+    }
+  ],
+  "reviewed_refs": [
+    {
+      "name": "main",
+      "ref": "b7a354a752da816b11ebf5771b25cd3417ca0f76",
+      "sitemapCount": 231,
+      "manifest": "a2fdee068314cac764fcdb55ec7095e2c36a0b77",
+      "sitemap": "8b574901426b33e507fe102a0377ed3185fcb99e",
+      "find": "099cbd83c48b786315afc78779dafc66b40033b4",
+      "sources": [
+        "085161ee369960b56cd4223d21ea560e2647d5ab",
+        "ea457923fd4451c0fb386c9b196ae2e6ce5a02cd",
+        "968aab17262b4667884b9b7678d1a35703049be4",
+        "2c0dc711450205c5916b57f155dad62f46abd310"
+      ]
+    },
+    {
+      "name": "PR483",
+      "ref": "e319934e4def688120695ad5f659898822078490",
+      "sitemapCount": 231,
+      "manifest": "fe75dc8cbcdd70c52575bcf4c14f981af08ba42b",
+      "sitemap": "84ae961c01a562c4e826a85c96cc383e749a7839",
+      "find": "adf194f8fd118cd1de66f2cda1ca6cd5effc03bc",
+      "sources": [
+        "085161ee369960b56cd4223d21ea560e2647d5ab",
+        "c6e8d2105dfaec24142cf42920ca2a99dcf1835d",
+        "968aab17262b4667884b9b7678d1a35703049be4",
+        "693a4a1e236a6635dace11eba1aa9a821592b7ed"
+      ]
+    },
+    {
+      "name": "PR484",
+      "ref": "195c2a44f444bed90461bf6256fb552455e2d62c",
+      "sitemapCount": 236,
+      "manifest": "b26324778b1a22b8a6895a32eaa67a5b89dceb97",
+      "sitemap": "9ae221e00d2e7095ccf79fa142b0430012c7be88",
+      "find": "ffd448904aec6408f94f415e78b9c572e483f3ce",
+      "sources": [
+        "085161ee369960b56cd4223d21ea560e2647d5ab",
+        "f4d7ce13dc2300bbf5ee9f413844d257ac2d7bb8",
+        "968aab17262b4667884b9b7678d1a35703049be4",
+        "2c0dc711450205c5916b57f155dad62f46abd310"
+      ]
+    }
+  ],
+  "checks": {
+    "structural_assertions": 78,
+    "registry_unit_tests": 14
+  },
+  "integration_hooks": {
+    "build": "Import ai_investment_tools; call merge_outputs after search_sections.apply(font_delivery.apply(core_styles.apply(...))) on the final generated dict. Reject collisions. Do not pass standalone files through shared font processing.",
+    "live": "Extend the explicit asset inventory with ai_investment_tools.public_assets(root); rejects stale source/output. Existing HTML5 download inventory consumes check_live.targets.",
+    "metadata": "Manifest-owned canonical, default social card, WebPage, normal breadcrumb, Technology Find eligibility and visible section projection; no FAQ or finance claims. Let build generate sitemap and Find, do not hand edit.",
+    "tests": "Move adapter into _scripts and adapt test module import for _tests; register local release runner and add full integration test for exact source/output, one sitemap/Find route and zero download sitemap/Find routes. No Actions."
+  }
+}
