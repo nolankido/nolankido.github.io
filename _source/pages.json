@@ -1407,6 +1407,16 @@
     "worked_guide": true
   },
   {
+    "id": "ai-investment-decision-center",
+    "section": "technology",
+    "path": "/technology/ai-investment-decision-center/",
+    "title": "AI Investment Decision Center",
+    "seo_title": "AI Investment Decision Center: Costs, Returns & Risk | Nolan Kido",
+    "description": "Evaluate AI workflow economics, compare cash and economic returns, explore downside risk and record a human decision with free educational calculators.",
+    "kicker": "Technology / Practical AI investment decisions",
+    "source": "technology/ai-investment-decision-center.html"
+  },
+  {
     "id": "rightsreceipt-case",
     "section": "technology",
     "path": "/technology/rightsreceipt-ai-licensing/",

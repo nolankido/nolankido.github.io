@@ -294,6 +294,8 @@ def main() -> int:
         ('Live diagnostic result classification and priority scope', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn38_live_evidence.py', '-q']),
         ('Turn 62 10 BB HTML5 publication coverage and fail-closed guards', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn62_html5_tenbb.py', '-q']),
         ('Turn 63 public noindex HTML download safety', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn63_public_html_downloads.py', '-q']),
+        ('AI investment tool source and output contracts', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_ai_investment_tools.py', '-q']),
+        ('AI Investment Decision Center public integration', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_ai_investment_public_integration.py', '-q']),
         ('HTML5 parsing including standalone pages', ['_tests/check_html5.py']),
     ]
     tasks.append(('Poker evidence regressions', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_visibility_poker_player*.py', '-q']))

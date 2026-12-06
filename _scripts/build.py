@@ -67,6 +67,7 @@ import book_pages
 from search_metadata_contract import parse_schema_object
 import local_laptop_case
 import afri_assets
+import ai_investment_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / '_source'
@@ -632,7 +633,8 @@ def build_outputs() -> dict[Path, str]:
     book_pages.validate_identity_graph(identity_document)
     outputs[Path('assets/nolan-kido-identity.jsonld')] = json.dumps(identity_document, ensure_ascii=False, indent=2) + '\n'
     outputs[practical_path.WORKBOOK] = practical_path.workbook(pages, ROOT)
-    return search_sections.apply(font_delivery.apply(core_styles.apply(outputs, ROOT), ROOT), pages, ROOT)
+    outputs = search_sections.apply(font_delivery.apply(core_styles.apply(outputs, ROOT), ROOT), pages, ROOT)
+    return ai_investment_tools.merge_outputs(outputs, ROOT)
 
 
 def main() -> int:

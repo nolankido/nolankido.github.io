@@ -228,6 +228,10 @@ def targets(root: Path = ROOT) -> dict[str, tuple[int, bytes]]:
     assets += sorted({card['src'].lstrip('/') for card in [sharing['default'], *sharing['pages'].values()]})
     catalog = build.poker_content.load(root)
     assets += sorted({e['image']['src'].lstrip('/') for e in catalog['entries'] if e.get('image')})
+    for path in build.ai_investment_tools.public_assets(root):
+        if path in assets or '/' + path in result:
+            raise ValueError('Investment tool duplicates an existing release target: ' + path)
+        assets.append(path)
     for path in assets:
         result['/' + path] = (200, (root / path).read_bytes())
     not_found = (root / '404.html').read_bytes()

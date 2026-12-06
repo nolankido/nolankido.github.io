@@ -21,6 +21,10 @@ DOWNLOADS = {
     "/downloads/nolanpoker-local-video-qa.html",
     "/downloads/nolanpoker-public-youtube-review.html",
     "/downloads/poker-pot-odds-sensitivity-lab.html",
+    "/downloads/ai-investment-decision-center/economics.html",
+    "/downloads/ai-investment-decision-center/scenarios.html",
+    "/downloads/ai-investment-decision-center/risk.html",
+    "/downloads/ai-investment-decision-center/decision-worksheet.html",
 }
 
 
@@ -33,7 +37,10 @@ class PublicDownloadHtml5Tests(unittest.TestCase):
                 self.assertEqual(relative, Path(route.lstrip("/")))
                 content = (ROOT / relative).read_text(encoding="utf-8")
                 self.assertTrue(content.lstrip().lower().startswith("<!doctype html"))
-                self.assertIn('<meta name="robots" content="noindex,', content)
+                if route.startswith("/downloads/ai-investment-decision-center/"):
+                    self.assertIn('<meta name="robots" content="noindex">', content)
+                else:
+                    self.assertIn('<meta name="robots" content="noindex,', content)
                 self.assertEqual(check_html5.parse_errors(content), [])
 
     def test_downloads_do_not_become_canonical_sitemap_pages(self):
