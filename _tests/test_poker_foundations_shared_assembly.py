@@ -86,5 +86,26 @@ class SharedAssemblyTests(unittest.TestCase):
         self.assertIn('original short-lesson heading/section mismatch',result['issues'])
 
 
+    def test_full_reference_target_required_and_outside_disclosures(self):
+        reference = '<h2 id="lesson-reference">Full explanation and more examples</h2>'
+        def check(html):
+            return audit.inspect_page(html,self.fragments,[],
+                                      ['course-first-pass-title','lesson-reference'])
+        self.assertEqual(check(self.valid+reference)['status'],'pass')
+        for html in (self.valid, self.valid+reference+reference,
+                     self.valid+'<div hidden>'+reference+'</div>',
+                     self.valid+'<details><summary>Reference</summary>'+reference+'</details>'):
+            with self.subTest(html=html[-160:]):
+                self.assertEqual(check(html)['status'],'fail')
+        plan = {ROUTE: (self.fragments, [], ('course-first-pass-title','lesson-reference'))}
+        link = '<a href="'+ROUTE+'#lesson-reference">Review the reference</a>'
+        # Isolate link resolution from the chooser's independent dashboard link.
+        for body, expected in ((reference, []), ('', [
+                'unresolved or unavailable course link: '+ROUTE+'#lesson-reference'])):
+            checked, problems = audit.course_link_issues({ROUTE:audit.Markup(body+link)}, plan)
+            self.assertEqual(checked, 1)
+            self.assertEqual(problems[ROUTE], expected)
+
+
 if __name__ == '__main__':
     unittest.main()

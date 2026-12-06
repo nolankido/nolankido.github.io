@@ -78,4 +78,33 @@ class LessonAccessTests(unittest.TestCase):
                          ('/poker/starting-hand-decisions/#pf-l09', 'Previous: L09 Minimum raises and all-ins'))
 
 
+    def test_full_reference_destinations_on_all_six_shared_routes(self):
+        shared = {'/poker/'+slug+'/' for slug in ('first-decisions', 'starting-hand-decisions',
+                  'first-flop-decisions', 'turn-and-river-decisions', 'ranges-for-beginners',
+                  'betting-with-a-purpose')}
+        for route in shared:
+            with self.subTest(route=route):
+                self.assertEqual(access.reference_destination(route, shared_routes=shared),
+                                 route+'#lesson-reference')
+
+    def test_reference_adapter_preserves_nonshared_and_already_pinned_links(self):
+        route = '/poker/first-decisions/'
+        for href in ('/poker/hand-rankings/', '/poker/study/', '/poker/first-decisions-extra/',
+                     route+'#best-five', route+'#pf-l01', route+'#lesson-reference',
+                     route+'?mode=reference', 'https://example.com'+route, '#lesson-reference'):
+            with self.subTest(href=href):
+                self.assertEqual(access.reference_destination(href, shared_routes={route}), href)
+
+    def test_reference_adapter_does_not_change_navigation_or_reference_metadata(self):
+        route = '/poker/first-decisions/'
+        refs = [route, '/poker/hand-rankings/']
+        mapped = [access.reference_destination(p, shared_routes={route}) for p in refs]
+        self.assertEqual(mapped, [route+'#lesson-reference', refs[1]])
+        self.assertEqual(refs, [route, '/poker/hand-rankings/'])
+        previous = {'id':'L01', 'status':'pilot', 'canonicalPath':route,
+                    'anchor':'pf-l01', 'title':'The objective'}
+        self.assertEqual(access.previous_destination(previous, home='/poker/free-poker-learning-path/')[0],
+                         route+'#pf-l01')
+
+
 if __name__=='__main__':unittest.main()

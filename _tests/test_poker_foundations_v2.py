@@ -358,5 +358,29 @@ class FoundationsV2Tests(unittest.TestCase):
         self.assertNotIn('<iframe', html)
 
 
+    def test_all_question_and_optional_references_reach_the_full_articles(self):
+        by_id = {c['id']:c for c in self.bank['lessons']}
+        def expected(path):
+            return path+'#lesson-reference' if path in pf.LEGACY else path
+        question_total = optional_total = question_changed = optional_changed = 0
+        for lesson in self.catalog['lessons']:
+            with self.subTest(lesson=lesson['id']):
+                content = by_id[lesson['id']]
+                html = pf.render(self.catalog, content, cards)
+                question_paths = [q['sourceOrDerivation'] for q in content['questions']]
+                self.assertEqual(re.findall(r'<a href="([^"]+)">Review the reference</a>', html),
+                                 [expected(p) for p in question_paths])
+                references = re.findall(r'<details class="poker-details"><summary>Optional references</summary><ul>.*?</ul></details>',
+                                        html, re.S)
+                self.assertEqual(len(references), 1)
+                self.assertEqual(Markup(references[0]).links, [expected(p) for p in lesson['referencePaths']])
+                question_total += len(question_paths)
+                optional_total += len(lesson['referencePaths'])
+                question_changed += sum(p in pf.LEGACY for p in question_paths)
+                optional_changed += sum(p in pf.LEGACY for p in lesson['referencePaths'])
+        self.assertEqual((question_total, optional_total, question_changed, optional_changed),
+                         (300, 54, 58, 15))
+
+
 if __name__ == '__main__':
     unittest.main()

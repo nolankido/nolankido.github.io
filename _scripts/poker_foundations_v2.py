@@ -200,6 +200,8 @@ def render(catalog, content, card_renderer, progress_renderer=None):
         return ''.join('<p>' + escape(x) + '</p>' for x in items)
     def location(x):
         return x['canonicalPath'] + '#' + x['anchor']
+    def reference_link(href, label):
+        return link(lesson_access.reference_destination(href, shared_routes=LEGACY), label)
     items = []
     for x in catalog['lessons']:
         if x['moduleId'] != module['id']:
@@ -234,7 +236,7 @@ def render(catalog, content, card_renderer, progress_renderer=None):
         parts.append(lesson_access.question_open(attempt, i+1, q['prompt']))
         parts.append(components.scenario_view(scenario, card_renderer))
         parts.append(paragraphs(q['assumptions']))
-        parts.append(components.choices_feedback(q, link, question_heading=attempt+'-prompt') + '</section>')
+        parts.append(components.choices_feedback(q, reference_link, question_heading=attempt+'-prompt') + '</section>')
     if len(content['questions']) > core:
         parts.append('</div></details>')
     if lesson['id'] == 'L03':
@@ -251,7 +253,7 @@ def render(catalog, content, card_renderer, progress_renderer=None):
     parts += [heading('misconceptions', '4. Common misconceptions'), '<ul>' + ''.join('<li>' + escape(x) + '</li>' for x in content['misconceptions']) + '</ul>', heading('recall', '5. Self-check and next step'), paragraphs([content['recall']]), recall_support.render(content['recallCheck'])]
     if content['video']:
         parts.append('<p>Optional video: ' + link(content['video']['companionPath'], 'Video companion') + ' · ' + link(content['video']['transcriptPath'], 'Transcript') + '</p>')
-    parts.append('<details class="poker-details"><summary>Optional references</summary><ul>' + ''.join('<li>' + link(p, p.rstrip('/').rsplit('/', 1)[-1].replace('-', ' ').capitalize()) + '</li>' for p in lesson['referencePaths']) + '</ul></details>')
+    parts.append('<details class="poker-details"><summary>Optional references</summary><ul>' + ''.join('<li>' + reference_link(p, p.rstrip('/').rsplit('/', 1)[-1].replace('-', ' ').capitalize()) + '</li>' for p in lesson['referencePaths']) + '</ul></details>')
     if lesson['id'] in {'L06', 'L07'}:
         parts.append('<p>Apply this idea in the ' + link(HOME + '#pf-position-trainer', 'position and action-order trainer (P04)') + '.</p>')
     if lesson['moduleId'] == 'M02':

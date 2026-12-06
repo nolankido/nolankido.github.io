@@ -137,6 +137,8 @@ def inspect_page(html, fragments, assets, required_ids=(), *, observed=None):
             issues.append('original short-lesson heading/section mismatch')
         primary = {'pf-page-paths', 'pf-page-paths-title', 'course-first-pass-title'}
         primary.update(ident for _, ident in expected.lessons if ident)
+        if 'lesson-reference' in required_ids:
+            primary.add('lesson-reference')
         for ident in sorted(primary):
             if observed.disclosure_ids[ident]:
                 issues.append('primary learning target inside disclosure: ' + ident)
@@ -210,7 +212,7 @@ def page_plan(root):
         fragments = {'page paths':pf.page_batch.route_index(catalog, selected)}
         fragments.update({l['id']:pf.render(catalog,by_id[l['id']],cards,lambda lesson:progress.panel(config,lesson))
                           for l in selected})
-        plan[route] = (fragments,course_assets(root,('progress',)),('course-first-pass-title',))
+        plan[route] = (fragments,course_assets(root,('progress',)),('course-first-pass-title','lesson-reference'))
     # Original Study Desk and checkpoint must not acquire expanded panels/assets.
     plan['/poker/study/'] = ({},[],('course-progress',))
     plan['/poker/beginner-checkpoint/'] = ({},[],('course-hand', *('situation-'+n for n in

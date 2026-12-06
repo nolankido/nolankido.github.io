@@ -163,13 +163,37 @@ def verify_original_journey(page, origin):
     return 18  # prior fifteen arrivals plus three review handoffs
 
 
+
+def verify_reference_handoffs(page, origin):
+    """Native same-page and cross-page feedback links plus one optional reference."""
+    reference = '#lesson-reference'
+    for source, question_id, target in (
+            (ROUTES[0]+'#pf-l01', 'pf-l01-q-l01-002', ROUTES[0]),
+            (ROUTES[4]+'#pf-l13', 'pf-l13-q-l13-001', ROUTES[1])):
+        page.goto(origin+source)
+        question = page.locator('[id="'+question_id+'"]')
+        feedback = question.locator('details')
+        expect(feedback).to_have_count(1)
+        feedback.locator('summary').press('Enter')
+        link = feedback.get_by_role('link',name='Review the reference',exact=True)
+        follow(page, link, target+reference, origin+target+reference, reference[1:])
+    page.goto(origin+ROUTES[2]+'#pf-l04')
+    optional = page.locator('#pf-l04 > details').filter(
+        has=page.get_by_text('Optional references',exact=True))
+    expect(optional).to_have_count(1)
+    optional.locator('summary').press('Enter')
+    link = optional.locator('a[href="'+ROUTES[0]+reference+'"]')
+    follow(page, link, ROUTES[0]+reference, origin+ROUTES[0]+reference, reference[1:])
+    return 3
+
+
 def verify(browser, origin, catalog):
     lessons = catalog['lessons']
     require(len(lessons)==30 and all(l['status']=='pilot' for l in lessons),
             'Expected all 30 authored draft lessons')
     require(set(l['canonicalPath'] for l in lessons)==set(ROUTES), 'Unexpected shared route inventory')
     result = {'shared_page_cases':0, 'local_arrivals':0, 'chooser_links':0,
-              'original_control_links':0, 'dashboard_arrivals':0, 'original_journey_arrivals':0, 'header_arrivals':0}
+              'original_control_links':0, 'dashboard_arrivals':0, 'original_journey_arrivals':0, 'header_arrivals':0, 'reference_arrivals':0}
     errors = []
     for javascript in (True, False):
         for width in WIDTHS:
@@ -179,6 +203,7 @@ def verify(browser, origin, catalog):
                 page = ctx.new_page()
                 page.on('pageerror', lambda exc: errors.append(str(exc)))
                 result['header_arrivals'] += verify_home_entry(page, origin)
+                result['reference_arrivals'] += verify_reference_handoffs(page, origin)
                 for route in ROUTES:
                     selected = [l for l in lessons if l['canonicalPath']==route]
                     page.goto(origin+route)

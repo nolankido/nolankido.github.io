@@ -37,3 +37,8 @@ def previous_destination(previous, *, home):
         return home + '#pf-dashboard', 'Return to expanded learning dashboard'
     return (previous['canonicalPath'] + '#' + previous['anchor'],
             'Previous: ' + previous['id'] + ' ' + previous['title'])
+
+
+def reference_destination(href, *, shared_routes):
+    """Send references to the full article, not the expanded lesson sequence."""
+    return href + '#lesson-reference' if href in shared_routes else href
