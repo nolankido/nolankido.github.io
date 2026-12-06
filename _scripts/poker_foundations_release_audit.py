@@ -28,6 +28,7 @@ class Markup(HTMLParser):
     def __init__(self, html):
         super().__init__(convert_charrefs=True)
         self.ids = Counter()
+        self.h2_ids = Counter()
         self.unavailable_ids = Counter()
         self.disclosure_ids = Counter()
         self.first_pass_sections = 0
@@ -41,6 +42,7 @@ class Markup(HTMLParser):
         self.recalls = 0
         self.assets = []
         self.links = []
+        self.practice_repairs = []
         self.feed(html)
         self.close()
 
@@ -62,6 +64,8 @@ class Markup(HTMLParser):
         ident = a.get('id')
         if ident:
             self.ids[ident] += 1
+            if tag == 'h2':
+                self.h2_ids[ident] += 1
             if unavailable:
                 self.unavailable_ids[ident] += 1
             if in_disclosure:
@@ -78,6 +82,8 @@ class Markup(HTMLParser):
                 self.unavailable_recalls += 1
         if tag == 'a' and a.get('href'):
             self.links.append(a['href'])
+        if tag == 'a' and 'data-drill-repair' in a:
+            self.practice_repairs.append(a.get('href'))
         # The eight reviewed head renderers emit exactly these attributes.
         # Inspect the raw attribute list too: HTMLParser's dict conversion can
         # mask duplicates, while browsers use the first duplicate attribute.
@@ -137,8 +143,10 @@ def inspect_page(html, fragments, assets, required_ids=(), *, observed=None):
             issues.append('original short-lesson heading/section mismatch')
         primary = {'pf-page-paths', 'pf-page-paths-title', 'course-first-pass-title'}
         primary.update(ident for _, ident in expected.lessons if ident)
-        if 'lesson-reference' in required_ids:
-            primary.add('lesson-reference')
+        primary.update(required_ids)
+        for ident in sorted(required_ids):
+            if observed.h2_ids[ident] != 1:
+                issues.append('required original article target is not a unique h2: ' + ident)
         for ident in sorted(primary):
             if observed.disclosure_ids[ident]:
                 issues.append('primary learning target inside disclosure: ' + ident)
@@ -172,6 +180,28 @@ def inspect_page(html, fragments, assets, required_ids=(), *, observed=None):
             'questions':len(observed.questions), 'recallGuides':observed.recalls,
             'tools':sum(observed.ids[ident]==1 for ident in TOOLS),
             'courseAssets':len(actual), 'issues':issues}
+
+
+def add_practice_repair_targets(plan, fragment, routes):
+    """Require the exact repair headings from the expected original practice markup."""
+    links = Markup(fragment).practice_repairs
+    if len(links) != 18:
+        raise ValueError('Unexpected original practice repair inventory')
+    by_route = {route: [] for route in routes}
+    for href in links:
+        if not isinstance(href, str):
+            raise ValueError('Missing original practice repair href')
+        route, sep, anchor = href.partition('#')
+        if (not sep or route not in by_route or not anchor
+                or any(ch not in 'abcdefghijklmnopqrstuvwxyz-' for ch in anchor)
+                or route not in plan):
+            raise ValueError('Invalid original practice repair destination: ' + href)
+        if anchor not in by_route[route]:
+            by_route[route].append(anchor)
+    for route, anchors in by_route.items():
+        if anchors:
+            fragments, assets, required = plan[route]
+            plan[route] = (fragments, assets, tuple(dict.fromkeys((*required, *anchors))))
 
 
 def page_plan(root):
@@ -218,8 +248,10 @@ def page_plan(root):
     plan['/poker/beginner-checkpoint/'] = ({},[],('course-hand', *('situation-'+n for n in
         ('one','two','three','four','five','six'))))
     # Keep the original practice examples and exact repair handoffs separate.
-    plan['/poker/beginner-practice/'] = ({'original practice':legacy_nav.practice_fragment(root)},[],
+    practice = legacy_nav.practice_fragment(root)
+    plan['/poker/beginner-practice/'] = ({'original practice':practice},[],
                                         ('practice-room-title',))
+    add_practice_repair_targets(plan, practice, legacy_nav.ROUTES)
     return plan
 
 
