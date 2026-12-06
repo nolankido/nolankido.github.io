@@ -68,6 +68,7 @@ from search_metadata_contract import parse_schema_object
 import local_laptop_case
 import afri_assets
 import ai_investment_tools
+import generated_output_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / '_source'
@@ -643,20 +644,13 @@ def main() -> int:
     args = parser.parse_args()
     try:
         outputs = build_outputs()
-        differences = []
         # A removed guide or hub can remain publishable just like an old episode.
         # Refuse all stale generated Poker HTML before writing any build outputs.
         # Manual pages and other sections remain outside this ownership check.
         for existing in sorted([*(ROOT / 'poker').rglob('*.html'), *(ROOT / 'living-well').rglob('*.html')]):
             if existing.relative_to(ROOT) not in outputs and MARKER in existing.read_text(encoding='utf-8'):
                 raise ValueError(('Orphaned Living Well page: ' if existing.is_relative_to(ROOT / 'living-well') else 'Orphaned poker page: ') + str(existing.relative_to(ROOT)) + '. Review and remove the stale generated file before release.')
-        for relative, content in outputs.items():
-            target = ROOT / relative
-            if not target.exists() or target.read_text(encoding='utf-8') != content:
-                differences.append(str(relative))
-                if not args.check:
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    target.write_text(content, encoding='utf-8', newline='')
+        differences = generated_output_bytes.synchronize(ROOT, outputs, check=args.check)
         if args.check and differences:
             print('Rebuild required: ' + ', '.join(differences), file=sys.stderr)
             return 1
