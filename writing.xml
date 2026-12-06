@@ -210,7 +210,7 @@
     <item>
       <title>Using AI to check continuity across a book series.</title>
       <link>https://nolankido.com/technology/ai-book-continuity-checker/</link>
-      <description>Can AI find book continuity errors? Nolan Kido's Preflight test found 8 of 20 planted changes after rescoring. See its misses and a free author review log.</description>
+      <description>See how Preflight traces possible book continuity errors to source passages. In one test, it found 8 of 20 planted changes after rescoring.</description>
       <guid isPermaLink="true">https://nolankido.com/technology/ai-book-continuity-checker/</guid>
       <pubDate>Tue, 27 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/technology/feed.xml">Nolan Kido | Practical AI writing</source>
@@ -234,7 +234,7 @@
     <item>
       <title>Building a local AI review reply tool.</title>
       <link>https://nolankido.com/technology/local-ai-review-replies/</link>
-      <description>Can AI safely draft customer review replies? Nolan Kido's Review Reply Writer separates customer details, owner policy and final approval. Free checklist.</description>
+      <description>See how Review Reply Writer drafts customer review replies with Gemma and Ollama. Free checklist for reviewing and approving the exact reply before posting.</description>
       <guid isPermaLink="true">https://nolankido.com/technology/local-ai-review-replies/</guid>
       <pubDate>Tue, 27 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/technology/feed.xml">Nolan Kido | Practical AI writing</source>
@@ -962,7 +962,7 @@
     <item>
       <title>Pot odds, with the assumptions visible.</title>
       <link>https://nolankido.com/poker/pot-odds-workshop/</link>
-      <description>Price calls and raises, distinguish draw probabilities from equity, and test the assumptions behind a bluff or call.</description>
+      <description>Calculate the equity needed to call from the call amount and final pot. Work through fictional poker hands with bets, raises, draws and bluffs.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/pot-odds-workshop/</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>
