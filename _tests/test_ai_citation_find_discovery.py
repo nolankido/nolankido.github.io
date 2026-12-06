@@ -56,7 +56,7 @@ class AICitationDiscoveryTests(unittest.TestCase):
         desc = page["description"]
         self.assertNotIn(OLD, desc)
         for term in ("Search Console", "ChatGPT citations", "AI answer links",
-                     "offline checker", "documented website improvements"):
+                     "offline checker", "verified live files"):
             with self.subTest(term=term):
                 self.assertIn(term, desc)
         self.assertNotIn("\u2014", desc)
