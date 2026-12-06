@@ -254,6 +254,7 @@ def main() -> int:
         ('Turn 140 local browser preflight and execution policy', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn140_browser_gate.py', '-q']),
         ('Turn 136 commit-pinned local release receipts', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn136_release_receipt.py', '-q']),
         ('Turn 115 isolated local release candidate rebuild', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn115_rebuild_release_candidate.py', '-q']),
+        ('Unqualified deterministic build checkpoint', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_rebuild_build_only.py', '-q']),
         ('Turn 116 canonical Book entity parity across all author surfaces', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn116_book_entity_parity.py', '-q']),
         ('Turn 117 all six book links and untracked third author-page boundary', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn117_untracked_book_link.py', '-q']),
         ('Turn 118 offline live author-crawl failure controls', ['-m', 'unittest', 'discover', '-s', '_tests', '-p', 'test_turn118_live_author_crawl.py', '-q']),
