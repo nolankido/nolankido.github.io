@@ -153,6 +153,28 @@ class SearchVisibilityTests(unittest.TestCase):
         self.assertNotIn('offers',app)
         self.assertNotIn('aggregateRating',app)
 
+    def test_browser_tools_credit_the_shared_site_creator(self):
+        about = check_search.Document(self.outputs[Path('about/index.html')]).schemas[0]
+        person_id = about['mainEntity']['@id']
+        applications = {
+            '/technology/task-brief/': 'WebApplication',
+            '/technology/ai-time-savings/': 'WebApplication',
+            '/poker/study-calculators/': 'WebApplication',
+            '/creative/incremental-game-loop/': 'SoftwareApplication',
+            '/creative/incremental-upgrade-payback/': 'SoftwareApplication',
+        }
+        for route, app_type in applications.items():
+            with self.subTest(route=route):
+                html = self.outputs[build.output_path(route)]
+                app = check_search.Document(html).schemas[0]['mainEntity']
+                self.assertEqual(app['@type'], app_type)
+                self.assertEqual(app['url'], self.site['url'] + route)
+                self.assertEqual(app['creator']['@id'], person_id)
+                self.assertTrue(app['isAccessibleForFree'])
+                self.assertNotIn('aggregateRating', app)
+        poker = self.outputs[Path('poker/study-calculators/index.html')]
+        self.assertIn('<a href="/about/" rel="author">Nolan Kido</a>', poker)
+
     def test_new_evidence_routes_reuse_real_work(self):
         tech=self.outputs[Path('technology/index.html')]
         about=self.outputs[Path('about/index.html')]
