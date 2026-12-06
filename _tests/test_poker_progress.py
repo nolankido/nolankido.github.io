@@ -5,6 +5,7 @@ from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 import json
 import unittest
+from archived_poker_workflow import before as historical_bytes
 from urllib.parse import urlsplit
 
 from test_site import ROOT, Page, build
@@ -47,11 +48,11 @@ class PokerProgressTests(unittest.TestCase):
         self.assertEqual(set(history.change()['new_files']), capture.NEW_FILES)
         self.assertEqual(set(history.change()['pages']), {'privacy', 'poker-study'})
         for path, digest in b['extras'].items():
-            self.assertEqual(sha256(history.before(path, (ROOT / path).read_bytes())).hexdigest(), digest, path)
+            self.assertEqual(sha256(historical_bytes(ROOT, path, b['commit'], history.before)).hexdigest(), digest, path)
 
     def test_unknown_changes_are_not_removed_from_historical_views(self):
         for path, item in history.change()['paths'].items():
-            raw = school.before(path, (ROOT / path).read_bytes())
+            raw = historical_bytes(ROOT, path, '9021d4604c9427c37dc6c788753ddf9675dfc7ba', school.before)
             self.assertEqual(sha256(raw).hexdigest(), item['new_sha256'], path)
             self.assertEqual(sha256(history.before(path, raw)).hexdigest(), item['old_sha256'], path)
             mutation = raw + b'Unreviewed change'

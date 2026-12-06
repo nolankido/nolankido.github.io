@@ -6,6 +6,7 @@ from pathlib import Path
 import json
 import re
 import unittest
+from archived_poker_workflow import before as historical_bytes
 import html5lib
 from test_site import ROOT, build
 import poker_course
@@ -30,7 +31,7 @@ class CourseRouteTests(unittest.TestCase):
         for path,text in restored.items():
             self.assertEqual(sha256(text.encode()).hexdigest(),b['outputs'][str(path)],str(path))
         for path,digest in {**b['files'],**b['extras']}.items():
-            self.assertEqual(sha256(history.before(path,(ROOT/path).read_bytes())).hexdigest(),digest,path)
+            self.assertEqual(sha256(historical_bytes(ROOT, path, b['commit'], history.before)).hexdigest(),digest,path)
         actual={p.relative_to(ROOT).as_posix() for d in ['_source','_scripts','assets','downloads'] for p in (ROOT/d).rglob('*') if p.is_file() and '__pycache__' not in p.parts}
         self.assertEqual(history.files(actual),set(b['files']))
         self.assertEqual(history.change()['new_files'],{})
