@@ -5,15 +5,15 @@
   "manual_episode_pages": 3,
   "manual_laptop_guides": 1,
   "independent_reply_cases": 1,
-  "manual_book_pages": 2,
+  "manual_book_pages": 3,
+  "manual_book_hubs": 1,
+  "manual_tenbb_pages": 1,
   "pages": 225,
   "breadcrumb_pages": 223,
   "noindex_pages": 5,
   "articles": 133,
-  "sitemap_urls": 230,
+  "sitemap_urls": 231,
   "unique_titles": 225,
   "unique_descriptions": 225,
-  "errors": [],
-  "manual_book_hubs": 1,
-  "manual_tenbb_pages": 1
+  "errors": []
 }

@@ -63,6 +63,7 @@ def render() -> str:
                      HEADLINE)
     prefix = replace(prefix, "Portland Meadows Episode 1", LABEL)
     prefix = replace(prefix, "2026-11-02", PUBLISHED)
+    prefix = replace(prefix, build_poker_episode.MODIFIED, MODIFIED)
     published = prefix + body + suffix
     if published.count("<h1 ") != 1 or published.count('aria-label="Breadcrumb"') != 1:
         raise ValueError("Companion requires one H1 and one breadcrumb")
