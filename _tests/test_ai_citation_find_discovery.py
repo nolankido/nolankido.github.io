@@ -51,12 +51,12 @@ class AICitationDiscoveryTests(unittest.TestCase):
         page = page_record()
         self.assertEqual(page["path"], ROUTE)
         self.assertEqual(page["date"], "2026-11-03")
-        self.assertEqual(page["updated"], "2026-11-14")
+        self.assertEqual(page["updated"], "2026-11-21")
         self.assertEqual(page["find_aliases"], ["SEO", "GEO"])
         desc = page["description"]
         self.assertNotIn(OLD, desc)
-        for term in ("Search Console", "ChatGPT citations", "AI-answer links",
-                     "offline checker", "website changes"):
+        for term in ("Search Console", "ChatGPT citations", "AI answer links",
+                     "offline checker", "documented website improvements"):
             with self.subTest(term=term):
                 self.assertIn(term, desc)
         self.assertNotIn("\u2014", desc)
@@ -78,7 +78,7 @@ class AICitationDiscoveryTests(unittest.TestCase):
         schema = json.loads(scripts[0])
         self.assertEqual(schema["description"], desc)
         self.assertEqual(schema["datePublished"], "2026-11-03")
-        self.assertEqual(schema["dateModified"], "2026-11-14")
+        self.assertEqual(schema["dateModified"], "2026-11-21")
         self.assertIn('href="#ai-answer-visibility-check"', html)
         self.assertIn('href="/downloads/ai-citation-panel-audit.py"', html)
         self.assertIn('<link rel="canonical" href="https://nolankido.com' + ROUTE + '">', html)
@@ -137,7 +137,7 @@ for (const query of ['private client revenue', 'unrelated nonsense']) {
         matches = [row for row in sitemap.findall(ns + "url")
                    if row.findtext(ns + "loc") == "https://nolankido.com" + ROUTE]
         self.assertEqual(len(matches), 1)
-        self.assertEqual(matches[0].findtext(ns + "lastmod"), "2026-11-14")
+        self.assertEqual(matches[0].findtext(ns + "lastmod"), "2026-11-21")
 
 
 if __name__ == "__main__":
