@@ -14,7 +14,12 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-ROUTES = ('/', '/start-here/', '/technology/', '/books/', '/poker/free-poker-learning-path/', '/poker/10bb/')
+ROUTES = (
+    '/', '/start-here/', '/technology/', '/books/',
+    '/books/ai-works-human-decides/', '/books/one-workflow-at-a-time/',
+    '/books/how-to-play-no-limit-texas-holdem/',
+    '/poker/free-poker-learning-path/', '/poker/10bb/',
+)
 WIDTHS = (320, 390, 768, 1440)
 LARGE_TEXT = ('html{font-size:200%!important}'
               '*{line-height:1.5!important;letter-spacing:.12em!important;'
