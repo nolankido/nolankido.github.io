@@ -460,8 +460,14 @@ def check_earlier_progress(browser, origin, errors, report):
         apply_import(page)
         assert_state(page, restored)
         expect(page.locator('#progress-remember')).not_to_be_checked()
+        hand_b = {**earlier, 'revision': config['compatibleRevisions'][-1], 'next': 'checkpoint-hand-b'}
+        import_file(page, json_text(hand_b))
+        expect(preview).to_contain_text('Try checkpoint Hand B')
+        expect(preview).to_contain_text('from an earlier version')
+        apply_import(page)
+        assert_state(page, {**hand_b, 'revision': baseline['revision']})
         private_actions(context, page, observed)
-        report['earlier_records'] += 1
+        report['earlier_records'] += 2
     finally:
         context.close()
 

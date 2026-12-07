@@ -65,7 +65,11 @@ class TeachingReviewTests(unittest.TestCase):
 
     def test_evidence_exposes_exact_prices_candidates_and_all_ending_stacks(self):
         rows = {r['task']: r for r in packet.audit(ROOT)['cases']}
-        self.assertEqual(len(rows), 28)
+        self.assertEqual(len(rows), 29)
+        comparison = rows['AB-river-price']
+        self.assertEqual(comparison['bet_and_call'], 7)
+        self.assertEqual([(row['pot_before_bet'], row['pot_after_call'], row['break_even_share'])
+                          for row in comparison['hands']], [(21, 35, '1/5'), (28, 42, '1/6')])
         self.assertEqual((rows['A-river']['pot'], rows['A-river']['additional_call'], rows['A-river']['pot_after_call'], rows['A-river']['break_even_share']), (28,7,35,'1/5'))
         self.assertEqual((rows['B-river']['pot'], rows['B-river']['additional_call'], rows['B-river']['pot_after_call'], rows['B-river']['break_even_share']), (42,14,56,'1/4'))
         self.assertEqual(rows['A-showdown']['ending_stacks'], [100,100,100,83,99,118])

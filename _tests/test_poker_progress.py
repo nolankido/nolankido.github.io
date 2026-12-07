@@ -143,8 +143,11 @@ class PokerProgressTests(unittest.TestCase):
                     self.assertEqual(archived[field], current[field], field)
                 for field in ('lessons', 'states'):
                     self.assertEqual({item['id'] for item in archived[field]}, {item['id'] for item in current[field]}, field)
-                self.assertEqual({item['id']: item['href'] for item in archived['destinations']},
-                                 original_destinations)
+                old_destinations = {item['id']: item['href'] for item in archived['destinations']}
+                hand_b = old_destinations.pop('checkpoint-hand-b', None)
+                if hand_b is not None:
+                    self.assertEqual(hand_b, '/poker/beginner-checkpoint/#course-hand-b')
+                self.assertEqual(old_destinations, original_destinations)
 
     def test_teaching_review_remains_pending_with_the_same_mechanical_evidence(self):
         folder = '_reports/poker-teaching-review'

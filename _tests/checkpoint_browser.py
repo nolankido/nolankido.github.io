@@ -87,6 +87,15 @@ def final_hands(page, report, shots=None, width=390):
         enter(page,ending.locator('summary'))
         expect(ending.locator('div')).to_contain_text('600 counters')
         expect(ending.locator('div')).to_contain_text('does not')
+    comparison = page.locator('#course-hand-call-comparison-answer')
+    solution = comparison.locator(':scope > div')
+    expect(solution).to_be_hidden()
+    enter(page, comparison.locator('summary'))
+    expect(solution).to_contain_text('7 ÷ 35, or 20%')
+    expect(solution).to_contain_text('7 ÷ 42, or about 16.7%')
+    expect(solution.locator('a')).to_have_attribute('href', '/poker/turn-and-river-decisions/#catching-a-bluff')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    report['river_comparisons'] += 1
 
 
 def main():
@@ -95,7 +104,7 @@ def main():
     origin = 'http://127.0.0.1:' + str(server.server_port)
     shots = Path(os.environ['SCREENSHOT_DIR']) if os.environ.get('SCREENSHOT_DIR') else None
     if shots: shots.mkdir(parents=True,exist_ok=True)
-    report = {'viewport_checks':0,'keyboard_answers':0,'lesson_arrivals':0,'search_arrivals':0,'repair_retry':0,'connected_stops':0,'axe':[]}
+    report = {'viewport_checks':0,'keyboard_answers':0,'lesson_arrivals':0,'search_arrivals':0,'repair_retry':0,'connected_stops':0,'river_comparisons':0,'axe':[]}
     errors = []
     try:
         with sync_playwright() as pw:

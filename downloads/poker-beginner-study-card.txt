@@ -307,6 +307,14 @@ My explanation before the result:
 One thing the result shows; one thing it does not establish:
 Reveal only afterward: https://nolankido.com/poker/beginner-checkpoint/#course-hand-b-ending
 
+COMPARE THE TWO RIVER CALL PRICES
+Try this after Hand B.
+Start the river with 21 counters in Hand A’s pot and 28 in Hand B’s. In this exercise the opponent bets 7 counters in each hand, and calling ends the betting. How much of the final pot must you expect to win to break even in each hand? Explain what changes even though both calls cost the same.
+Hand A’s break-even share:
+Hand B’s break-even share:
+What made the prices differ:
+Compare: https://nolankido.com/poker/beginner-checkpoint/#course-hand-call-comparison
+
 Without looking, I could explain:
 One repair and the section to revisit:
 On my later attempt, what changed:

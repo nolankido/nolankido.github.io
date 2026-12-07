@@ -1,4 +1,5 @@
 """Connected native course-finish attempts, with the same prompts on paper."""
+from fractions import Fraction
 from html import escape
 import json
 import re
@@ -57,9 +58,32 @@ def paragraphs(values):
     return ''.join('<p>' + escape(value) + '</p>' for value in values)
 
 
+def compare_river_calls(hands):
+    rivers = [hand['stops'][-1] for hand in hands]
+    bet = rivers[0]['wager']
+    pots = [sum(stop['paid']) - stop['wager'] - stop['street_paid'] for stop in rivers]
+    prompt = (
+        f'Start the river with {pots[0]} counters in Hand A’s pot and {pots[1]} in Hand B’s. '
+        f'In this exercise the opponent bets {bet} counters in each hand, and calling ends the betting. '
+        'How much of the final pot must you expect to win to break even in each hand? '
+        'Explain what changes even though both calls cost the same.'
+    )
+    workings = []
+    for hand, pot in zip(hands, pots):
+        final_pot = pot + 2 * bet
+        percentage = Fraction(100 * bet, final_pot)
+        price = f'{percentage.numerator}%' if percentage.denominator == 1 else f'about {float(percentage):.1f}%'
+        workings.append(
+            f'Hand {hand["id"].upper()}: {pot} in the pot + {bet} bet + {bet} call = {final_pot}. '
+            f'The break-even share is {bet} ÷ {final_pot}, or {price}.'
+        )
+    return prompt, workings
+
+
 def render(root, cards):
-    hands = []
-    for hand in load(root):
+    hands = load(root)
+    panels = []
+    for hand in hands:
         hid = 'course-hand-' + hand['id']
         stops = []
         for number, stop in enumerate(hand['stops'], 1):
@@ -79,12 +103,22 @@ def render(root, cards):
                 stops.append('<details class="poker-details course-final-street" id="' + sid + '"><summary>Continue to the ' + stop['street'].lower() + ' after your explanation</summary><div>' + content + '</div></details>')
         ending = '<details class="poker-details course-final-ending" id="' + hid + '-ending"><summary>After all four explanations: reveal the scripted result</summary><div>' + cards(hand['opponent']) + paragraphs(hand['ending']) + '</div></details>'
         content = '<h3 id="' + hid + '-title">' + escape(hand['title']) + '</h3>' + ''.join(stops) + ending
-        hands.append(('<section aria-labelledby="' + hid + '-title">' + content + '</section>') if hand['id'] == 'a' else '<details class="poker-details course-final-return" id="' + hid + '"><summary>On a later visit: try Hand B with the lessons closed</summary><div>' + content + '</div></details>')
+        panels.append(('<section aria-labelledby="' + hid + '-title">' + content + '</section>') if hand['id'] == 'a' else '<details class="poker-details course-final-return" id="' + hid + '"><summary>On a later visit: try Hand B with the lessons closed</summary><div>' + content + '</div></details>')
+    prompt, workings = compare_river_calls(hands)
+    comparison = (
+        '<section aria-labelledby="course-hand-call-comparison"><h3 id="course-hand-call-comparison">Compare the two river call prices</h3>'
+        '<p>Try this after Hand B.</p>' + paragraphs([prompt]) +
+        '<details class="poker-details" id="course-hand-call-comparison-answer"><summary>Check both call prices</summary><div>'
+        + paragraphs(workings) +
+        '<p>The same call needs a smaller share of a larger final pot. To judge a call, you still need an estimate of '
+        'the share your hand can win against the opponent’s possible hands, including ties.</p>'
+        '<p><a href="/poker/turn-and-river-decisions/#catching-a-bluff">Revisit the river call explanation</a>.</p></div></details></section>'
+    )
     return ('<section class="course-final" aria-labelledby="course-hand"><h2 id="course-hand">Finish with a complete hand.</h2>'
             '<p>After the six lessons, close them and try Hand A. Say or write your reason at each stop before opening feedback. Then continue to the next street. Later cards and the result start closed so you can reason from what is known at that moment. These are fixed fictional lines, not recommended betting sequences.</p>'
             '<p>Both hands use six players, 100 counters each, blinds of 1 and 2, no antes, fees, side pots or prize effects. Clockwise preflop order: first seat, next seat, cutoff, button, small blind, big blind. Each hand starts fresh. A pot shown at a decision includes chips already wagered.</p>'
             '<p><a href="/downloads/poker-beginner-study-card.txt" download>Keep the prompts in the study card (TXT)</a> or use paper. Keep your first explanation, one correction and one question. Answers stay with you; this exercise has no form, saved progress or automatic grade. Opening a panel does not establish that you understood it.</p>'
-            + ''.join(hands) +
+            + ''.join(panels) + comparison +
             '<h3 id="course-hand-review">Choose your next step from your explanations</h3><ul><li><strong>Lost the action or chips?</strong> Use the repair at that stop, then reconstruct the contributions without looking.</li><li><strong>Mixed up cards, draws or possible holdings?</strong> Rebuild the five cards and explain which fact ruled a candidate in or out.</li><li><strong>Named a price or a bet without its assumptions?</strong> State the missing range or responses before choosing an action.</li><li><strong>Could explain Hand A?</strong> Pause, then try Hand B at a later study session with these explanations closed. Its position, completed draw and price change. Repeating these two fixed hands eventually becomes recall; use unfamiliar examples to check further transfer.</li></ul>'
             '<p>Write: “Without looking, I could explain ___; I corrected ___; next I will revisit ___.” Use the <a href="#next-step">six-skill repair table</a> or the individual questions below for focused practice. These examples do not establish profitable play or readiness to risk money.</p></section>')
 
@@ -96,7 +130,8 @@ def workbook(root):
              'Seat order: first seat, next seat, cutoff, button, small blind, big blind.',
              'Card codes: A ace, K king, Q queen, J jack, T ten; h hearts, d diamonds, c clubs, s spades.',
              'The scripted actions are teaching facts, not recommended strategy. These two hands are fixed.', '']
-    for hand in load(root):
+    hands = load(root)
+    for hand in hands:
         lines += [hand['title'], 'Your cards: ' + ' '.join(hand['hero'])]
         for stop in hand['stops']:
             anchor = 'course-hand-' + hand['id'] + '-' + stop['street'].lower()
@@ -107,6 +142,10 @@ def workbook(root):
             lines += [stop['prompt'], 'My first explanation:', 'One correction after comparing:', 'Compare: https://nolankido.com' + ROUTE + '#' + anchor + '-answer']
         lines += ['', 'My explanation before the result:', 'One thing the result shows; one thing it does not establish:',
                   'Reveal only afterward: https://nolankido.com' + ROUTE + '#course-hand-' + hand['id'] + '-ending', '']
-    lines += ['Without looking, I could explain:', 'One repair and the section to revisit:', 'On my later attempt, what changed:',
+    prompt, _ = compare_river_calls(hands)
+    lines += ['COMPARE THE TWO RIVER CALL PRICES', 'Try this after Hand B.', prompt,
+              'Hand A’s break-even share:', 'Hand B’s break-even share:', 'What made the prices differ:',
+              'Compare: https://nolankido.com' + ROUTE + '#course-hand-call-comparison', '',
+              'Without looking, I could explain:', 'One repair and the section to revisit:', 'On my later attempt, what changed:',
               'These are self-check notes, not a skill score. No answers are sent to the website.', '']
     return '\n'.join(lines)

@@ -1534,9 +1534,9 @@
     "source": "poker/beginner-checkpoint.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-10-16",
+    "updated": "2026-12-06",
     "poker_guide": true,
-    "revision": "Added two connected final hands with explanations at each street, precise repairs and a changed later attempt in the private-use study card."
+    "revision": "Added a river call comparison with the same bet in both final hands."
   },
   {
     "id": "poker-no-limit-holdem-guide",
