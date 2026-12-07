@@ -8,7 +8,6 @@ import html5lib
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'_scripts'))
 import build,check_live,search_sections,site_find
-import later_release_history as later_history
 import tournament_budget_history as history
 import thunder_valley_history
 ROUTE='/poker/tournament-trip-budget/'
@@ -113,9 +112,10 @@ class TournamentBudgetTests(unittest.TestCase):
             self.assertIn('https://nolankido.com'+ROUTE,self.outputs[Path(feed)])
         schema=json.loads(re.search(r'type="application/ld\+json">(.*?)</script>',self.html)[1])
         self.assertEqual((schema['@type'],schema['datePublished']),('Article','2026-10-15'))
-        self.assertEqual(len(later_history.live_targets(check_live.targets())), 475)
+        targets = check_live.targets()
+        self.assertEqual(targets[ROUTE], (200, (ROOT / build.output_path(ROUTE)).read_bytes()))
         for asset in ['assets/poker-budget.css','downloads/poker-tournament-trip-budget.md','assets/social/reader-poker-tournament-trip-budget.png']:
-            self.assertEqual(check_live.targets()['/'+asset],(200,(ROOT/asset).read_bytes()))
+            self.assertEqual(targets['/' + asset], (200, (ROOT / asset).read_bytes()))
         for p,v in self.outputs.items():
             if p.suffix=='.html':self.assertEqual('/assets/poker-budget.css?' in v,p==build.output_path(ROUTE))
 
