@@ -54,11 +54,11 @@ def decorate(page, body, root):
     if page['path'] in LESSONS:
         repair, label = REPAIR_RETURNS[page['path']]
         heading = re.compile(rf'<h2 id="{repair}">[^\n]+?</h2>')
-        return_link = (
-            f'<p>After reviewing this section, <a href="{ROUTE}#retry-{label}-question">'
-            'try the changed checkpoint question</a>.</p>'
-        )
-        body, count = heading.subn(r'\g<0>\n' + return_link, body)
+        practice_link = f'<a href="{ROUTE}#retry-{label}-question">try the changed checkpoint question</a>'
+        if repair == 'catching-a-bluff':
+            practice_link += f' or <a href="{ROUTE}#course-hand-call-comparison">compare the two river call prices</a>'
+        return_prompt = f'<p>After reviewing this section, {practice_link}.</p>'
+        body, count = heading.subn(r'\g<0>\n' + return_prompt, body)
         if count != 1:
             raise ValueError(f'Checkpoint repair heading must occur once: {repair}')
         anchor = '<nav class="article-navigation"'

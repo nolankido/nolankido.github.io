@@ -119,6 +119,27 @@ def comparison_arrivals(page, origin):
             expect(page.locator(anchor + '-answer > div')).to_be_hidden()
 
 
+def river_comparison_repair(page, origin):
+    comparison = ROUTE + '#course-hand-call-comparison'
+    repair = '/poker/turn-and-river-decisions/#catching-a-bluff'
+    page.goto(origin + comparison)
+    answer = page.locator('#course-hand-call-comparison-answer')
+    enter(page, answer.locator('summary'))
+    enter(page, answer.locator(f'a[href="{repair}"]'))
+    page.wait_for_url(origin + repair, wait_until='load')
+    expect(page.locator('#catching-a-bluff')).to_be_in_viewport()
+    practice = page.locator('#catching-a-bluff + p')
+    expect(practice.locator(f'a[href="{ROUTE}#retry-four-question"]')).to_be_visible()
+    enter(page, practice.get_by_role('link', name='compare the two river call prices'))
+    page.wait_for_url(origin + comparison, wait_until='load')
+    expect(page.locator('#course-hand-call-comparison')).to_be_in_viewport()
+    expect(answer.locator(':scope > div')).to_be_hidden()
+    page.keyboard.press('Tab')
+    expect(answer.locator('summary')).to_be_focused()
+    page.keyboard.press('Enter')
+    expect(answer.locator(':scope > div')).to_contain_text('7 ÷ 42, or about 16.7%')
+
+
 def main():
     server = ThreadingHTTPServer(('127.0.0.1',0), partial(QuietHandler,directory=str(ROOT)))
     Thread(target=server.serve_forever,daemon=True).start()
@@ -185,6 +206,7 @@ def main():
                 link.focus();page.keyboard.press('Enter');expect(page).to_have_url(origin+ROUTE)
                 report['search_arrivals']+=1
             comparison_arrivals(page, origin)
+            river_comparison_repair(page, origin)
             page.goto(origin + ROUTE)
             with page.expect_download() as event:page.locator('main a[download][href="/downloads/poker-beginner-checkpoint.txt"]').click()
             download=event.value
@@ -213,6 +235,7 @@ def main():
             expect(static).to_have_url(origin+ROUTE)
             final_hands(static,report)
             repair_retries(static, origin, report)
+            river_comparison_repair(static, origin)
             static.goto(origin + ROUTE)
             outline = static.locator('.reader-outline').first
             enter(static, outline.locator('summary'))

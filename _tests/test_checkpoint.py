@@ -232,7 +232,13 @@ class CheckpointRepairTests(unittest.TestCase):
                 self.assertEqual(len(links), 1)
                 repair_heading = next(item for item in doc.iter('h2') if item.get('id') == heading)
                 siblings = next(list(item) for item in doc.iter() if repair_heading in item)
-                self.assertIn(links[0], siblings[siblings.index(repair_heading) + 1])
+                practice_prompt = siblings[siblings.index(repair_heading) + 1]
+                self.assertIn(links[0], practice_prompt)
+                if label == 'four':
+                    comparison = route + '#course-hand-call-comparison'
+                    comparison_links = [link for link in doc.iter('a') if link.get('href') == comparison]
+                    self.assertEqual(len(comparison_links), 1)
+                    self.assertIn(comparison_links[0], practice_prompt)
 
                 question = next(
                     case for case in checkpoint_doc.iter('section')
