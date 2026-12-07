@@ -49,9 +49,9 @@
     if (config.format !== 'nolan-kido-poker-progress' || config.version !== 1 || config.course !== 'poker-foundations'
       || !/^[a-f0-9]{64}$/.test(config.revision) || config.storageKey !== 'nolan-kido:poker-foundations:progress:v1'
       || !Array.isArray(compatibleRevisions) || !compatibleRevisions.every(revision => typeof revision === 'string' && /^[a-f0-9]{64}$/.test(revision))
-      || config.maxBytes !== 8192 || config.lessons.length !== 6 || config.destinations.length !== 14
+      || config.maxBytes !== 8192 || config.lessons.length !== 6 || config.destinations.length !== 15
       || new Set(config.lessons.map(lesson => lesson.id)).size !== 6
-      || new Set(config.destinations.map(item => item.id)).size !== 14
+      || new Set(config.destinations.map(item => item.id)).size !== config.destinations.length
       || !Array.isArray(config.states) || config.states.map(item => item.id).join(',') !== 'not-started,working,practiced,revisit'
       || !config.destinations.every(item => typeof item.href === 'string' && /^\/poker\/[a-z0-9-]+\/(?:#[a-z0-9-]+)?$/.test(item.href))
       || !config.destinations.some(item => item.id === config.defaultNext)) return;

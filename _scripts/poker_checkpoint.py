@@ -39,7 +39,10 @@ def decorate(page, body, root):
         body = RETRY_PROMPT.sub(
             r'<p id="\2-question" tabindex="-1">\1', body
         )
-        return body.replace(final_marker, poker_final_hands.render(root, poker_beginner_path.poker_course.cards), 1).replace(MARKER, preview, 1)
+        final_exercise = poker_final_hands.render(root, poker_beginner_path.poker_course.cards)
+        later_visit = ('<p><a href="/poker/study/#progress-hand-b">Plan Hand B in the Study Desk</a>'
+                       ' for a later visit.</p>')
+        return body.replace(final_marker, final_exercise + later_visit, 1).replace(MARKER, preview, 1)
     if page['path'] == poker_beginner_path.PATH.split('#')[0]:
         anchor = '<section class="course-later" aria-labelledby="how-to-use">'
         finish = '<section class="viewer-example" aria-labelledby="course-finish">'

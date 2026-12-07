@@ -21,7 +21,8 @@ LESSONS = ('first-decisions', 'starting-hand-decisions', 'first-flop-decisions',
            'turn-and-river-decisions', 'ranges-for-beginners', 'betting-with-a-purpose')
 STATES = ('not-started', 'working', 'practiced', 'revisit')
 PRACTICE = dict(zip(LESSONS, ('one', 'two', 'three', 'four', 'five', 'six')))
-NEXT = ('foundations', 'checkpoint') + tuple(value for lesson in LESSONS for value in ('read:' + lesson, 'practice:' + lesson))
+NEXT = ('foundations', 'checkpoint', 'checkpoint-hand-b') + tuple(
+    value for lesson in LESSONS for value in ('read:' + lesson, 'practice:' + lesson))
 
 # Retain real browser storage, Blob URLs and File reads. Only explicit failure
 # cases are replaced, and all clipboard calls stay in this isolated test context.
@@ -176,6 +177,8 @@ def expected_url(token):
         return '/poker/free-poker-learning-path/'
     if token == 'checkpoint':
         return '/poker/beginner-checkpoint/'
+    if token == 'checkpoint-hand-b':
+        return '/poker/beginner-checkpoint/#course-hand-b'
     kind, lesson = token.split(':', 1)
     return '/poker/' + lesson + '/#course-first-pass-title' if kind == 'read' else '/poker/beginner-checkpoint/#situation-' + PRACTICE[lesson]
 
@@ -561,6 +564,76 @@ def check_lesson_pause(browser, origin, errors, report):
         expect(row.get_by_role('link', name='Read lesson (opens in a new tab)')).to_have_attribute('href', expected_url('read:' + lesson))
         expect(row.locator('button[data-progress-next]')).not_to_be_visible()
         report['lesson_pauses'] += 1
+    finally:
+        context.close()
+
+
+def check_hand_b_plan(browser, origin, errors, report):
+    checkpoint = origin + '/poker/beginner-checkpoint/#course-hand-a-ending'
+    desk = origin + ROUTE + '#progress-hand-b'
+    hand_b = origin + expected_url('checkpoint-hand-b')
+    for saving, width in ((False, 320), (True, 1280)):
+        context, page = progress_page(browser, origin, errors, width)
+        try:
+            if saving:
+                mark(page, LESSONS[0], 'practiced')
+                remember(page)
+            initial = state(page)
+            page.goto(checkpoint)
+            enter(page, page.get_by_role('link', name='Plan Hand B in the Study Desk'))
+            expect(page).to_have_url(desk)
+            plan = page.locator('#progress-hand-b')
+            expect(plan).to_be_in_viewport()
+            assert_state(page, initial)
+            assert stored(page) == (initial if saving else None)
+            assert all(call['op'] != 'set' for call in page.evaluate('__progressTest.calls'))
+
+            observed = request_watch(page)
+            enter(page, plan.get_by_role('button', name='Choose Hand B as my next task'))
+            selected = {**initial, 'next': 'checkpoint-hand-b'}
+            assert_state(page, selected)
+            expect(page.locator('#progress-resume')).to_be_focused()
+            assert stored(page) == (selected if saving else None)
+            private_actions(context, page, observed, saved=saving)
+            if saving:
+                page.reload()
+                assert_state(page, selected)
+                expect(page.locator('#progress-status')).to_contain_text('Restored your saved marks and next task')
+            else:
+                assert json.loads(export_json(page, download=False)) == selected
+
+            with page.expect_popup() as opening:
+                enter(page, page.locator('#progress-resume'))
+            resumed = opening.value
+            expect(resumed).to_have_url(hand_b)
+            panel = resumed.locator('#course-hand-b')
+            expect(panel.locator(':scope > summary')).to_be_in_viewport()
+            expect(panel.locator('#course-hand-b-preflop')).to_be_hidden()
+            enter(resumed, panel.locator(':scope > summary'))
+            expect(panel.locator('#course-hand-b-preflop')).to_be_visible()
+            expect(panel.locator('details[open]')).to_have_count(0)
+            assert stored(resumed) == (selected if saving else None)
+            resumed.close()
+            report['hand_b_plans'] += 1
+        finally:
+            context.close()
+
+    context, page = local_context(browser, errors, width=320, scripting=False)
+    try:
+        page.goto(checkpoint)
+        enter(page, page.get_by_role('link', name='Plan Hand B in the Study Desk'))
+        expect(page).to_have_url(desk)
+        plan = page.locator('#progress-hand-b')
+        expect(plan.get_by_role('button')).to_have_count(0)
+        with page.expect_popup() as opening:
+            enter(page, plan.get_by_role('link', name='open Hand B (opens in a new tab)'))
+        resumed = opening.value
+        expect(resumed).to_have_url(hand_b)
+        expect(resumed.locator('#course-hand-b-preflop')).to_be_hidden()
+        enter(resumed, resumed.locator('#course-hand-b > summary'))
+        expect(resumed.locator('#course-hand-b-preflop')).to_be_visible()
+        expect(resumed.locator('#course-hand-b details[open]')).to_have_count(0)
+        report['hand_b_plans'] += 1
     finally:
         context.close()
 
@@ -1077,7 +1150,8 @@ def main():
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
     errors = []
-    report = {'layouts': 0, 'navigation': 0, 'lesson_pauses': 0, 'import_flows': 0, 'earlier_records': 0, 'rejected_imports': 0,
+    report = {'layouts': 0, 'navigation': 0, 'lesson_pauses': 0, 'hand_b_plans': 0,
+              'import_flows': 0, 'earlier_records': 0, 'rejected_imports': 0,
               'storage': 0, 'cross_tab': 0, 'read_races': 0, 'export_failures': 0, 'fallbacks': 0}
     try:
         with sync_playwright() as playwright:
@@ -1089,6 +1163,7 @@ def main():
                 check_ui(browser, origin, errors, report, shots)
                 check_navigation(browser, origin, errors, report)
                 check_lesson_pause(browser, origin, errors, report)
+                check_hand_b_plan(browser, origin, errors, report)
                 check_imports(browser, origin, errors, report)
                 check_earlier_progress(browser, origin, errors, report)
                 check_storage(browser, origin, errors, report)

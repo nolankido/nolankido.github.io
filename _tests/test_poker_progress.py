@@ -105,6 +105,13 @@ class PokerProgressTests(unittest.TestCase):
             self.assertIn('/poker/' + lesson['slug'] + '/', reading_paths)
             self.assertIn(lesson['practice'], links)
         self.assertIn('/downloads/poker-beginner-study-card.txt', links)
+        self.assertIn('/poker/beginner-checkpoint/#course-hand-b', links)
+        self.assertIn('checkpoint-hand-b', {option.get('value') for option in study.tags('option')})
+        self.assertIn('progress-hand-b', {div.get('id') for div in study.tags('div')})
+        checkpoint = Page(self.outputs[Path('poker/beginner-checkpoint/index.html')])
+        self.assertIn('/poker/study/#progress-hand-b', {a.get('href') for a in checkpoint.tags('a')})
+        hand_b = next(panel for panel in checkpoint.tags('details') if panel.get('id') == 'course-hand-b')
+        self.assertNotIn('open', hand_b)
         for path, content in self.outputs.items():
             if path.suffix != '.html':
                 continue
@@ -118,8 +125,10 @@ class PokerProgressTests(unittest.TestCase):
         for phrase in ['Optional Poker Foundations progress', 'one entry in your browser', 'without progress events', 'does not upload the file or enable device saving']:
             self.assertIn(phrase, privacy)
 
-    def test_compatible_revisions_have_the_same_progress_fields_and_destinations(self):
+    def test_compatible_revisions_keep_existing_progress_fields_and_destinations(self):
         current = build.poker_progress.config(ROOT)
+        original_destinations = {item['id']: item['href'] for item in current['destinations']}
+        self.assertEqual(original_destinations.pop('checkpoint-hand-b'), '/poker/beginner-checkpoint/#course-hand-b')
         revisions = current['compatibleRevisions']
         self.assertTrue(revisions)
         for revision in revisions:
@@ -135,7 +144,7 @@ class PokerProgressTests(unittest.TestCase):
                 for field in ('lessons', 'states'):
                     self.assertEqual({item['id'] for item in archived[field]}, {item['id'] for item in current[field]}, field)
                 self.assertEqual({item['id']: item['href'] for item in archived['destinations']},
-                                 {item['id']: item['href'] for item in current['destinations']})
+                                 original_destinations)
 
     def test_teaching_review_remains_pending_with_the_same_mechanical_evidence(self):
         folder = '_reports/poker-teaching-review'

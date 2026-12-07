@@ -4,6 +4,7 @@ from html import escape
 import json
 
 import poker_course
+import poker_final_hands
 
 
 ROUTE = '/poker/study/'
@@ -14,6 +15,8 @@ VERSION = 1
 COURSE = 'poker-foundations'
 STORAGE_KEY = 'nolan-kido:poker-foundations:progress:v1'
 MAX_BYTES = 8192
+HAND_B_ID = 'checkpoint-hand-b'
+HAND_B_URL = poker_final_hands.ROUTE + '#course-hand-b'
 # Progress revisions mapped to the commits containing their Study Desk configurations.
 COMPATIBLE_REVISIONS = {
     '0e4001fd1c7456e3d6954c8300888c0cb164197f9bb263ffc31226812e7c6828': 'd77c48f0839f49a89cf829ce17740d7d847aaf68',
@@ -57,6 +60,7 @@ def config(root):
     destinations.extend([
         {'id': 'foundations', 'label': 'Open the Poker Foundations course map', 'href': poker_course.ROUTE},
         {'id': 'checkpoint', 'label': 'Try the beginner checkpoint', 'href': '/poker/beginner-checkpoint/'},
+        {'id': HAND_B_ID, 'label': 'Try checkpoint Hand B', 'href': HAND_B_URL},
     ])
     return {'format': FORMAT, 'version': VERSION, 'course': COURSE, 'revision': revision,
             'compatibleRevisions': list(COMPATIBLE_REVISIONS),
@@ -101,7 +105,10 @@ def render(root):
         '<div class="progress-next">'
         '<div id="progress-next-field" data-progress-enhanced hidden><label for="progress-next">What would you like to do next?</label>'
         f'<select id="progress-next">{next_options}</select></div>'
-        '<p>' + new_tab_link(first['href'], first['label'], ' class="button" id="progress-resume"') + '</p></div>'
+        '<p>' + new_tab_link(first['href'], first['label'], ' class="button" id="progress-resume"') + '</p>'
+        '<div id="progress-hand-b"><p>For a later visit, ' + new_tab_link(HAND_B_URL, 'open Hand B') + ' with the lessons closed.</p>'
+        '<p class="progress-state-control" data-progress-enhanced hidden>'
+        f'<button type="button" value="{HAND_B_ID}" data-progress-next>Choose Hand B as my next task</button></p></div></div>'
         '<p id="progress-status" role="status" aria-live="polite" aria-atomic="true"></p>'
         '<p id="progress-summary">Choose a lesson or use the blank study card to keep your own record.</p>'
         '<ol class="progress-lessons">' + ''.join(rows) + '</ol>'
