@@ -24,6 +24,53 @@ def choose(page, item, value):
     page.keyboard.press('Space')
 
 
+def check_practice_skips(page, origin):
+    mixed_cases = [UNITS[index]['cases'][index % 3] for index in (3, 0, 5, 2, 1, 4)]
+    for width, mixed, cases in ((320, False, UNITS[0]['cases']), (1440, True, mixed_cases)):
+        page.set_viewport_size({'width': width, 'height': 950})
+        page.goto(origin + ROUTE)
+        if mixed:
+            enter(page, page.locator('[data-drill-mix]'))
+        first = page.locator('#exercise-' + cases[0]['id'])
+        enter(page, first.locator('[data-drill-choices-button]'))
+        choose(page, first, cases[0]['correct'])
+        expect(first.locator('input:checked')).to_have_count(1)
+
+        for index, case in enumerate(cases):
+            item = page.locator('#exercise-' + case['id'])
+            expect(item).to_be_visible()
+            if index:
+                expect(item.locator('h3')).to_be_focused()
+            expect(item.locator('[data-drill-answer]')).to_be_hidden()
+            expect(page.locator('[data-drill-next]')).to_be_disabled()
+            label = 'Skip to review' if index == len(cases) - 1 else 'Skip for now'
+            enter(page, page.get_by_role('button', name=label, exact=True))
+            expect(item.locator('[data-drill-answer]')).to_be_hidden()
+
+        title = page.locator('#practice-review-title')
+        rows = page.locator('[data-drill-review-list] > li')
+        expect(title).to_be_focused()
+        expect(rows).to_have_count(len(cases))
+        expect(rows.filter(has_text='Skipped for now')).to_have_count(len(cases))
+        expect(rows.get_by_role('link', name='Review this idea')).to_have_count(0)
+        expect(page.locator('[data-drill-skip]')).to_be_hidden()
+
+        enter(page, rows.first.get_by_role('button', name='Try question 1', exact=True))
+        expect(first.locator('h3')).to_be_focused()
+        expect(first.locator('[data-drill-choices]')).to_be_hidden()
+        expect(first.locator('[data-drill-answer]')).to_be_hidden()
+        expect(first.locator('input:checked')).to_have_count(0)
+        expect(page.locator('[data-drill-skip]')).to_be_hidden()
+        enter(page, first.locator('[data-drill-choices-button]'))
+        choose(page, first, cases[0]['correct'])
+        enter(page, first.locator('[data-drill-check]'))
+        enter(page, page.get_by_role('button', name='Back to review'))
+        expect(title).to_be_focused()
+        expect(rows.first).to_contain_text('Choice matched')
+        expect(rows.filter(has_text='Skipped for now')).to_have_count(len(cases) - 1)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+
+
 def check_recap_retries(page, origin):
     cases = UNITS[0]['cases']
     review_title = page.locator('#practice-review-title')
@@ -162,6 +209,7 @@ def main():
                         expect(root.locator('[data-drill-next]')).to_be_disabled()
                         enter(page, item.locator('[data-drill-check]'))
                         expect(item.locator('[data-drill-status]')).to_contain_text('Your choice matches')
+                        expect(root.locator('[data-drill-skip]')).to_be_hidden()
                         if index == 1:
                             enter(page, root.locator('[data-drill-back]'))
                             previous = active.locator('#exercise-' + unit['cases'][0]['id'])
@@ -277,6 +325,7 @@ def main():
             expect(page.locator('[data-drill-room]')).to_have_class('drill-room drills-enhanced')
             expect(page.locator('[data-drill-case]:visible')).to_have_id('exercise-flop-call')
             check_recap_retries(page, origin)
+            check_practice_skips(page, origin)
             assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0') and context.cookies() == []
             for scripting in [False, True]:
                 fallback = browser.new_context(java_script_enabled=scripting, viewport={'width': 390, 'height': 950})
@@ -286,6 +335,7 @@ def main():
                 expect(native.locator('[data-drill-case]:visible')).to_have_count(18)
                 expect(native.locator('[data-drill-model]:visible')).to_have_count(6)
                 expect(native.locator('[data-drill-check]:visible')).to_have_count(0)
+                expect(native.locator('[data-drill-skip]')).to_be_hidden()
                 for ident in ['blind-call','four-hearts','winning-proof']:
                     answer = native.locator('#exercise-' + ident + ' [data-drill-answer]')
                     enter(native, answer.locator('summary'))
@@ -297,7 +347,7 @@ def main():
             browser.close()
     finally:
         server.shutdown(); server.server_close()
-    print('PASS: worked examples, 18 changed questions at four widths, three mixed sets, recap retries for skipped and uncertain answers, exact lesson/search arrivals, print, native fallbacks and privacy.')
+    print('PASS: worked examples, 18 changed questions at four widths, three mixed sets, skip and recap retries, exact lesson/search arrivals, print, native fallbacks and privacy.')
     print(json.dumps(report, indent=2))
 
 

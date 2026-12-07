@@ -7,10 +7,11 @@
   const progress = root.querySelector('[data-drill-progress]');
   const back = root.querySelector('[data-drill-back]');
   const next = root.querySelector('[data-drill-next]');
+  const skip = root.querySelector('[data-drill-skip]');
   const mix = root.querySelector('[data-drill-mix]');
   const summary = root.querySelector('[data-drill-summary]');
   const review = root.querySelector('[data-drill-review-list]');
-  if (units.length !== 6 || !progress || !back || !next || !mix || !summary || !review || units.some(unit => {
+  if (units.length !== 6 || !progress || !back || !next || !skip || !mix || !summary || !review || units.some(unit => {
     const cases = [...unit.querySelectorAll('[data-drill-case]')];
     return cases.length !== 3 || !unit.querySelector('[data-drill-model]') || !unit.querySelector('[data-drill-example-button]') || cases.some(el =>
       el.querySelectorAll('input[type="radio"]').length !== 3 || !['0', '1', '2'].includes(el.dataset.answer) ||
@@ -18,7 +19,7 @@
       !el.querySelector('[data-drill-check]') || !el.querySelector('[data-drill-unsure]') || !el.querySelector('[data-drill-retry]') || !el.querySelector('[data-drill-choices-button]'));
   })) return;
   const all = units.flatMap(unit => [...unit.querySelectorAll('[data-drill-case]')].map(el => ({
-    el, unit, answered: false, lastMatch: null, revisit: false, example: false
+    el, unit, answered: false, lastMatch: null, skipped: false, revisit: false, example: false
   })));
   let queue = [], current = 0, mixed = false, set = -1, complete = false, fromReview = false;
   const scrollToItem = (el, focus = true) => {
@@ -31,6 +32,7 @@
     item.answered = false;
     if (history) {
       item.lastMatch = null;
+      item.skipped = false;
       item.revisit = false;
       item.example = !mixed;
     }
@@ -45,13 +47,16 @@
   };
   const show = focus => {
     const item = queue[current];
+    const lastQuestion = current === queue.length - 1;
     all.forEach(other => { other.el.hidden = complete || other !== item; });
     units.forEach(unit => { unit.hidden = complete || unit !== item.unit; });
     summary.hidden = !complete;
     back.hidden = complete; next.hidden = complete || fromReview;
+    skip.hidden = complete || fromReview || item.answered;
     back.disabled = !fromReview && current === 0; next.disabled = !item.answered;
     back.textContent = fromReview ? 'Back to review' : 'Previous question';
-    next.textContent = current === queue.length - 1 ? 'Review this visit' : 'Next question';
+    next.textContent = lastQuestion ? 'Review this visit' : 'Next question';
+    skip.textContent = lastQuestion ? 'Skip to review' : 'Skip for now';
     progress.textContent = complete ? 'This visit is ready to review. Choose one idea to revisit later.' :
       (mixed ? 'Mixed set ' + (set + 1) + ' of 3' : 'One-skill practice') + ': question ' + (current + 1) + ' of ' + queue.length + '.';
     root.querySelectorAll('[data-drill-skill]').forEach(link => {
@@ -86,6 +91,7 @@
     const matches = !unsure && selected.value === item.el.dataset.answer;
     item.answered = true;
     item.lastMatch = matches;
+    item.skipped = false;
     item.revisit = item.revisit || !matches;
     status.textContent = unsure ? 'This is an idea to revisit. Compare the explanation, then try another example.' :
       matches ? 'Your choice matches. Explain the reason in your own words before continuing.' : 'Compare your reason with the explanation. You can retry or continue.';
@@ -131,7 +137,7 @@
       const text = document.createElement('span');
       li.append(label, text);
       if (item.lastMatch === null) {
-        text.textContent = 'No answer recorded.';
+        text.textContent = item.skipped ? 'Skipped for now.' : 'No answer recorded.';
       } else {
         if (!item.lastMatch) {
           text.textContent = 'Revisit after an uncertain or different answer.';
@@ -168,10 +174,20 @@
     if (fromReview) { showReview(); return; }
     if (current > 0) { current--; show(true); }
   });
+  const advance = () => {
+    if (current === queue.length - 1) { showReview(); return; }
+    current++;
+    show(true);
+  };
   next.addEventListener('click', () => {
-    if (!queue[current].answered) return;
-    if (current + 1 < queue.length) { current++; show(true); return; }
-    showReview();
+    if (queue[current].answered) advance();
+  });
+  skip.addEventListener('click', () => {
+    if (skip.hidden) return;
+    const item = queue[current];
+    reset(item, false);
+    item.skipped = item.lastMatch === null;
+    advance();
   });
   mix.addEventListener('click', () => start(null, 0, true, true));
   const fragment = focus => {

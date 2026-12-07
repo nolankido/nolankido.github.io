@@ -90,7 +90,10 @@ def render(root):
             '<div class="drill-mix-controls" data-drill-enhanced hidden><button type="button" data-drill-mix>Try a mixed set without the examples</button>'
             '<p>Each mixed set has one question per skill. There are three fixed sets, then the questions repeat. You can open an example when you need one.</p></div>'
             '<p class="drill-progress" data-drill-progress aria-live="polite">Six skills, with one worked example and three questions each.</p>' + ''.join(units) +
-            '<nav class="drill-steps" aria-label="Practice questions" data-drill-enhanced hidden><button type="button" data-drill-back disabled>Previous question</button><button type="button" data-drill-next disabled>Next question</button></nav>'
+            '<nav class="drill-steps" aria-label="Practice questions" data-drill-enhanced hidden>'
+            '<button type="button" data-drill-back disabled>Previous question</button>'
+            '<button type="button" data-drill-next disabled>Next question</button>'
+            '<button type="button" data-drill-skip>Skip for now</button></nav>'
             '<section class="drill-review" data-drill-summary hidden aria-labelledby="practice-review-title"><h2 id="practice-review-title" tabindex="-1">Choose what to revisit</h2>'
             '<p>Use these notes about this visit to pick one idea to explain again later. A matching choice still needs a reason in your own words.</p><ul data-drill-review-list></ul>'
             '<p>Keep one gap and its lesson link on your <a href="/downloads/poker-beginner-study-card.txt" download>private study card</a>. The <a href="/poker/beginner-checkpoint/">beginner checkpoint</a> offers separate situations to try later.</p></section></section>')
