@@ -4,6 +4,8 @@ from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 import json
+import re
+import subprocess
 import unittest
 from urllib.parse import urlsplit
 
@@ -111,6 +113,25 @@ class PokerProgressTests(unittest.TestCase):
         privacy = self.outputs[Path('privacy/index.html')]
         for phrase in ['Optional Poker Foundations progress', 'one entry in your browser', 'without progress events', 'does not upload the file or enable device saving']:
             self.assertIn(phrase, privacy)
+
+    def test_compatible_revisions_have_the_same_progress_fields_and_destinations(self):
+        current = build.poker_progress.config(ROOT)
+        revisions = current['compatibleRevisions']
+        self.assertTrue(revisions)
+        for revision in revisions:
+            with self.subTest(revision=revision):
+                commit = build.poker_progress.COMPATIBLE_REVISIONS[revision]
+                source = subprocess.check_output(['git', 'show', f'{commit}:poker/study/index.html'], cwd=ROOT, text=True)
+                payload = re.search(r'<script type="application/json" id="poker-progress-data">(.*?)</script>', source, re.S)
+                self.assertIsNotNone(payload)
+                archived = json.loads(payload[1])
+                self.assertEqual(archived['revision'], revision)
+                for field in ('format', 'version', 'course', 'storageKey'):
+                    self.assertEqual(archived[field], current[field], field)
+                for field in ('lessons', 'states'):
+                    self.assertEqual({item['id'] for item in archived[field]}, {item['id'] for item in current[field]}, field)
+                self.assertEqual({item['id']: item['href'] for item in archived['destinations']},
+                                 {item['id']: item['href'] for item in current['destinations']})
 
     def test_teaching_review_remains_pending_with_the_same_mechanical_evidence(self):
         scope = json.loads((ROOT / '_reports/poker-teaching-review/scope.json').read_text())
