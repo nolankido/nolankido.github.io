@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'_scripts'))
 import build,check_live,search_sections,site_find
 import getting_started_history as history
-from poker_release_snapshot import git_archive_files, published_snapshot
+from release_snapshot import git_archive_files, published_snapshot
 from test_viewer_guides import best
 ROUTE='/poker/getting-started/'
 GETTING_STARTED_RELEASE = 'df1b98f7dcbff53066b88349a93db08e92a69c85'

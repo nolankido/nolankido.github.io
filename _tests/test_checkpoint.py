@@ -18,7 +18,7 @@ import poker_checkpoint as checkpoint
 import poker_beginner_path
 import poker_library
 import checkpoint_history as history
-from poker_release_snapshot import git_archive_files, published_snapshot
+from release_snapshot import git_archive_files, published_snapshot
 from test_viewer_guides import Tags, best
 
 LABELS = ['one', 'two', 'three', 'four', 'five', 'six']

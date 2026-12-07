@@ -1,4 +1,4 @@
-"""Read published course snapshots and recover their exact generated inventory."""
+"""Read published release snapshots and recover their exact generated inventory."""
 from contextlib import contextmanager
 from functools import lru_cache
 from io import BytesIO
@@ -26,7 +26,7 @@ def git_archive_files(commit, paths):
 
 @contextmanager
 def archived_directory(commit, paths):
-    with TemporaryDirectory(prefix='poker-release-snapshot-') as directory:
+    with TemporaryDirectory(prefix='site-release-snapshot-') as directory:
         root = Path(directory)
         for path, raw in git_archive_files(commit, paths).items():
             target = root / path

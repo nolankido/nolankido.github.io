@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from test_site import ROOT
-from poker_release_snapshot import archived_directory, git_archive_files, git_bytes
+from release_snapshot import archived_directory, git_archive_files, git_bytes
 import poker_school_history as school
 import later_release_history as later_history
 

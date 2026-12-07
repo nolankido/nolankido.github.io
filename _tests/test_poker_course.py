@@ -10,7 +10,7 @@ import unittest
 import html5lib
 from test_site import ROOT, build
 from test_viewer_guides import best
-from poker_release_snapshot import git_archive_files, published_snapshot
+from release_snapshot import git_archive_files, published_snapshot
 import check_live
 import poker_course as course
 import poker_finder

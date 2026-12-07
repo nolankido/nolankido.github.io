@@ -10,7 +10,7 @@ import unittest
 from urllib.parse import urlsplit
 
 from test_site import ROOT, Page, build
-from poker_release_snapshot import archived_directory, git_archive_files, git_bytes
+from release_snapshot import archived_directory, git_archive_files, git_bytes
 import poker_progress_history as history
 import poker_school_history as school
 
