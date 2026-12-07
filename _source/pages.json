@@ -380,10 +380,11 @@
     "path": "/creative/incremental-upgrade-payback/",
     "title": "Which incremental-game upgrade pays back first?",
     "seo_title": "Incremental Game Upgrade Payback Calculator | Nolan Kido",
-    "description": "Compare click and idle upgrades with a free browser-local payback calculator. Explore the exact break-even math, worked examples, and a blank balancing worksheet.",
+    "description": "Use this free calculator to compare click and idle upgrade payback. Try three worked examples, including the exact 45-tap tie, and get a blank balancing worksheet.",
     "kicker": "Game design / Upgrade economics",
     "source": "creative/incremental-upgrade-payback.html",
     "date": "2026-11-13",
+    "updated": "2026-12-07",
     "creative_article": true
   },
   {

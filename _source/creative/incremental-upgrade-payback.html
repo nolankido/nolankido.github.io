@@ -3,9 +3,9 @@
   <div class="section-content prose">
     <h2 class="intro" id="payback-start">An upgrade can make the number grow and still be the wrong purchase for your next minute.</h2>
     <p>Imagine that you have 25 sparks. You can spend 10 on a sharper pencil that adds one spark to every tap, or spend 25 on a daily routine that adds one spark per visible second. Which purchase leaves you with more sparks after a minute? The answer depends on how much you tap and how long you let passive production run.</p>
-    <p class="payback-first-link"><a href="#payback-compare">Try the free comparison calculator</a> <span>No account needed. Start with a ready-made 20-tap or 60-tap example.</span></p>
+    <p class="payback-first-link"><a href="#payback-compare">Try the free comparison calculator</a> <span>No account needed. Compare 20, 45, or 60 taps.</span></p>
     <p>This is a companion to my <a href="/creative/incremental-game-loop/">original incremental game teaching lab</a>. You can play that small demo, then use this page to inspect a deliberately simpler choice: <strong>buy one upgrade now, or buy nothing, and compare the resulting balance after the same planned actions.</strong> The calculator and examples use arithmetic, not an AI model, a solver, or observed player behavior.</p>
-    <nav class="payback-jumps" aria-label="On this upgrade math guide"><a href="#payback-compare">Compare upgrades</a><a href="#payback-method">Read the math</a><a href="#payback-examples">Check examples</a><a href="#payback-worksheet">Use the worksheet</a><a href="#payback-limits">See the limits</a></nav>
+    <nav class="payback-jumps" aria-label="On this upgrade math guide"><a href="#payback-compare">Compare upgrades</a><a href="#payback-method">Read the math</a><a href="#payback-examples">Find the tie</a><a href="#payback-worksheet">Use the worksheet</a><a href="#payback-limits">See the limits</a></nav>
   </div>
 </section>
 <section class="section folio-row" aria-labelledby="payback-compare">
@@ -13,11 +13,15 @@
   <div class="section-content">
     <h2 class="section-title" id="payback-compare">Change the next minute before changing the game's rules.</h2>
     <p class="section-deck">The defaults match the first pencil and first routine in the sparks demo. You can vary the starting balance, future taps, visible seconds, and the two hypothetical upgrade prices. The bonus stays fixed at +1 per tap or +1 per active second.</p>
-    <p id="payback-fallback">The interactive comparison needs JavaScript. The complete formulas, both worked examples, and the blank worksheet below work without it.</p>
+    <p id="payback-fallback">The interactive comparison needs JavaScript. The complete formulas, worked examples, and blank worksheet below work without it.</p>
     <form class="payback-form" id="payback-form" hidden novalidate aria-label="Incremental game upgrade payback calculator">
       <div class="payback-presets" role="group" aria-label="Ready-made upgrade comparisons">
-        <p><strong>Try the two outcomes instantly.</strong> Each example restores all five inputs, then shows the result.</p>
-        <div class="payback-preset-actions"><button id="payback-preset-20" type="button">Try 20 taps</button><button id="payback-preset-60" type="button">Try 60 taps</button></div>
+        <p><strong>Try a routine win, a tie, or a pencil win.</strong> Each example restores all five inputs, then shows the result.</p>
+        <div class="payback-preset-actions">
+          <button id="payback-preset-20" type="button">Try 20 taps</button>
+          <button id="payback-preset-45" type="button">Try 45 taps (tie)</button>
+          <button id="payback-preset-60" type="button">Try 60 taps</button>
+        </div>
       </div>
       <fieldset>
         <legend>Starting position and future actions</legend>
@@ -79,18 +83,19 @@
   </div>
 </section>
 <section class="section folio-row" aria-labelledby="payback-examples">
-  <div class="section-meta"><p class="section-label">Two checkable examples</p></div>
+  <div class="section-meta"><p class="section-label">Three worked examples</p></div>
   <div class="section-content prose">
-    <h2 class="section-title" id="payback-examples">The winning upgrade changes when the actions change.</h2>
-    <p>Keep the same opening balance of 25 sparks, pencil cost of 10, routine cost of 25, and 60 visible seconds. Change only the planned number of taps. This is an arithmetic comparison, not a report of two people playing.</p>
-    <div class="payback-table-wrap" role="region" tabindex="0" aria-label="Two worked examples, scroll horizontally if needed">
+    <h2 class="section-title" id="payback-examples">When do the click and idle upgrades tie?</h2>
+    <p><strong>At 45 taps in 60 active seconds, both upgrades finish with 105 sparks.</strong> This example starts with 25 sparks and uses the original first-upgrade prices of 10 sparks for the pencil and 25 for the routine. Each row shows modeled balances for the same plan across all three purchase options.</p>
+    <div class="payback-table-wrap" role="region" tabindex="0" aria-label="Worked examples, scroll horizontally if needed">
       <table class="payback-table"><caption>Worked example balances after 60 active seconds</caption><thead><tr><th scope="col">Planned taps</th><th scope="col">Buy nothing</th><th scope="col">Buy pencil</th><th scope="col">Buy routine</th><th scope="col">Most sparks</th></tr></thead><tbody>
         <tr><th scope="row">20 taps</th><td>45</td><td>55</td><td>80</td><td>Routine, by 25 over pencil</td></tr>
+        <tr><th scope="row">45 taps</th><td>70</td><td>105</td><td>105</td><td>Pencil and routine tie</td></tr>
         <tr><th scope="row">60 taps</th><td>85</td><td>135</td><td>120</td><td>Pencil, by 15 over routine</td></tr>
       </tbody></table>
     </div>
     <p>Both upgrades beat buying nothing in these examples, but for different reasons. At 20 taps, the routine's 60 passive sparks more than compensate for its higher purchase price. At 60 taps, the pencil's 60 extra tap sparks make it the stronger one-purchase choice under the same time window.</p>
-    <p>Try entering <strong>20</strong> and then <strong>60</strong> in the tap field. The outputs should match both rows exactly. If they do not, the math or the implementation needs correcting before anyone uses it as teaching material.</p>
+    <p>At 44 taps, the routine leads by one spark. At 46 taps, the pencil leads by one. <a href="#payback-compare">Open the calculator</a> and try these neighboring values to see how one extra tap changes the comparison.</p>
   </div>
 </section>
 <section class="section folio-row" aria-labelledby="payback-worksheet">

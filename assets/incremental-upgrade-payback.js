@@ -113,9 +113,9 @@
     'winner', 'breakeven', 'assumptions', 'report'];
   const parts = Object.fromEntries(ids.map(id => [id, document.getElementById('payback-' + id)]));
   const downloadLink = document.getElementById('payback-download');
-  const presets = [20, 60].map(taps => ({taps, button: document.getElementById('payback-preset-' + taps)}));
-  if ([...Object.values(fields), ...Object.values(parts), downloadLink,
-    ...presets.map(preset => preset.button)].some(element => !element)) return;
+  const presets = [20, 45, 60].map(taps => ({taps, button: document.getElementById('payback-preset-' + taps)}))
+    .filter(preset => preset.button);
+  if ([...Object.values(fields), ...Object.values(parts), downloadLink].some(element => !element)) return;
 
   const number = value => value.toLocaleString('en-US');
   let downloadUrl = null;
