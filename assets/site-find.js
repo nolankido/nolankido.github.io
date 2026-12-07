@@ -6,36 +6,39 @@
   const words = value => normalize(value).split(/\s+/).filter(Boolean);
   const stem = value => value.length > 5 && value.endsWith('ies') ? value.slice(0, -3) + 'y' : value.length > 4 && value.endsWith('s') && !value.endsWith('ss') ? value.slice(0, -1) : value;
   const terms = value => [...new Set(words(String(value).slice(0, 180)).filter(t => !stops.has(t)).map(stem))];
-  const matches = (word, term) => word === term || (term.length >= 3 && word.startsWith(term));
+  const containsTerm = (candidates, term, acronyms) => {
+    const allowPrefix = term.length >= 3 && !acronyms?.has(term);
+    return candidates.some(word => word === term || (allowPrefix && word.startsWith(term)));
+  };
   // Use only the canonical local destination already present in each result.
   // No decoding, query string, fragment, external address or guessed synonym.
   const addressWords = record => typeof record.path === 'string' && /^\/(?:[a-z0-9-]+\/)+$/.test(record.path) ? words(record.path).map(stem) : [];
   // Reuse the exact public browser/search title, without inventing keywords.
   const searchTitleWords = record => typeof record.searchTitle === 'string' ? words(record.searchTitle).map(stem) : [];
-  function matchingSections(record, query) {
+  function matchingSections(record, query, acronyms) {
     const needles = terms(query);
     if (!needles.length) return [];
     const base = [...words(record.title + ' ' + record.description + ' ' + record.subjects + ' ' + (record.aliases || '')).map(stem), ...searchTitleWords(record), ...addressWords(record)];
     return (record.sections || []).map((section, order) => {
       const heading = words(section[1]).map(stem);
-      const hits = needles.filter(term => heading.some(word => matches(word, term))).length;
-      const found = hits > 0 && needles.every(term => [...base, ...heading].some(word => matches(word, term)));
+      const hits = needles.filter(term => containsTerm(heading, term, acronyms)).length;
+      const found = hits > 0 && needles.every(term => containsTerm([...base, ...heading], term, acronyms));
       return {section, order, hits, found};
     }).filter(row => row.found).sort((a, b) => b.hits - a.hits || a.order - b.order).slice(0, 3).map(row => row.section);
   }
-  function score(record, query) {
+  function score(record, query, acronyms) {
     const needles = terms(query);
     if (!normalize(query)) return String(query).trim() ? -1 : 0;
     if (!needles.length) return -1;
     const title = words(record.title).map(stem);
     const all = [...title, ...words(record.description + ' ' + record.subjects).map(stem)];
     const aliases = words(record.aliases || '').map(stem);
-    const baseMatch = needles.every(term => all.some(word => matches(word, term)));
-    const addressMatch = needles.every(term => [...all, ...addressWords(record)].some(word => matches(word, term)));
-    const searchTitleMatch = !addressMatch && needles.every(term => [...all, ...searchTitleWords(record), ...addressWords(record)].some(word => matches(word, term)));
-    const aliasMatch = needles.every(term => [...all, ...aliases].some(word => matches(word, term)));
-    if (!baseMatch && !searchTitleMatch && !addressMatch && !aliasMatch && !matchingSections(record, query).length) return -1;
-    return (baseMatch ? 1000 : searchTitleMatch ? 750 : addressMatch ? 500 : aliasMatch ? 400 : 0) + needles.filter(term => title.some(word => matches(word, term))).length * 10 + (normalize(record.title).includes(normalize(query)) ? 25 : 0);
+    const baseMatch = needles.every(term => containsTerm(all, term, acronyms));
+    const addressMatch = needles.every(term => containsTerm([...all, ...addressWords(record)], term, acronyms));
+    const searchTitleMatch = !addressMatch && needles.every(term => containsTerm([...all, ...searchTitleWords(record), ...addressWords(record)], term, acronyms));
+    const aliasMatch = needles.every(term => containsTerm([...all, ...aliases], term, acronyms));
+    if (!baseMatch && !searchTitleMatch && !addressMatch && !aliasMatch && !matchingSections(record, query, acronyms).length) return -1;
+    return (baseMatch ? 1000 : searchTitleMatch ? 750 : addressMatch ? 500 : aliasMatch ? 400 : 0) + needles.filter(term => containsTerm(title, term, acronyms)).length * 10 + (normalize(record.title).includes(normalize(query)) ? 25 : 0);
   }
   function decodeSections(data) {
     if (!data || ![2, 3, 4].includes(data.version) || !data.pages || typeof data.pages !== 'object' || Array.isArray(data.pages)) return {};
@@ -96,6 +99,8 @@
       interests: node.dataset.interests.split(' '), kind: node.dataset.kind, sections: sectionsFor(node)
     }))
   }));
+  // An acronym registered on any card is an exact term throughout the index.
+  const acronyms = new Set(groups.flatMap(group => group.items.flatMap(item => terms(item.aliases))));
   const total = groups.reduce((n, group) => n + group.items.length, 0);
   let timer;
   function showSections(item, query, visible) {
@@ -106,7 +111,7 @@
       item.node.append(item.sectionMatches);
     }
     const target = item.sectionMatches;
-    const sections = visible ? matchingSections(item, query) : [];
+    const sections = visible ? matchingSections(item, query, acronyms) : [];
     target.replaceChildren();
     target.hidden = !sections.length;
     if (!sections.length) return;
@@ -130,7 +135,7 @@
     let count = 0;
     for (const group of groups) {
       let visible = 0;
-      const ranked = group.items.map(item => ({ item, value: score(item, value) }));
+      const ranked = group.items.map(item => ({ item, value: score(item, value, acronyms) }));
       ranked.sort((a, b) => b.value - a.value || a.item.order - b.item.order);
       for (const rankedItem of ranked) {
         const item = rankedItem.item;
