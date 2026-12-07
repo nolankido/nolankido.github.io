@@ -14,6 +14,15 @@ VERSION = 1
 COURSE = 'poker-foundations'
 STORAGE_KEY = 'nolan-kido:poker-foundations:progress:v1'
 MAX_BYTES = 8192
+# Progress revisions mapped to the commits containing their Study Desk configurations.
+COMPATIBLE_REVISIONS = {
+    '0e4001fd1c7456e3d6954c8300888c0cb164197f9bb263ffc31226812e7c6828': 'd77c48f0839f49a89cf829ce17740d7d847aaf68',
+    'ec37e7701ef523b785e4411b13cab50235674b90bd54255117b0f381ee06c440': '3833db8fd84363bd27cd7d749c8a90a887cbaf51',
+    'b3ca69c3b303fa154ef1c699caa35c1d279887d9ef1496c5a9b619dabde7c76c': 'ef0b12579b05297d495e37acadf29445228254a6',
+    '800e6e4efddc74ca9d1a5b35e64e51ce3b99b4682abbf47222a304956266d31b': '85843c98cdace929ec383ff842dd2a02706687a0',
+    '93ce9518282713365b4c91e0af0469fa0e6c397b40be1506006f0acbd88b95fe': 'ab5a02eb93e5de972cca16f26c3338910327dfdc',
+    '1a0d2903e1e343f983ab3681321599cefcf66c6532c8ae3ac046924b67b885c5': 'c9d507657bd33fc7fbafcb9e310a726eda4718fe',
+}
 STATES = (
     ('not-started', 'Not started'),
     ('working', 'Working on it'),
@@ -50,6 +59,7 @@ def config(root):
         {'id': 'checkpoint', 'label': 'Try the beginner checkpoint', 'href': '/poker/beginner-checkpoint/'},
     ])
     return {'format': FORMAT, 'version': VERSION, 'course': COURSE, 'revision': revision,
+            'compatibleRevisions': list(COMPATIBLE_REVISIONS),
             'storageKey': STORAGE_KEY, 'maxBytes': MAX_BYTES,
             'states': [{'id': value, 'label': label} for value, label in STATES],
             'lessons': lessons, 'destinations': destinations, 'defaultNext': destinations[0]['id']}
@@ -75,7 +85,8 @@ def render(root):
             + new_tab_link(lesson['practice'], 'Practice', f' data-progress-practice="{ident}" aria-describedby="progress-title-{ident}"')
             + '</p>'
             f'<div class="progress-state-control" data-progress-enhanced hidden><label for="progress-status-{ident}">Your note for lesson {number}</label>'
-            f'<select id="progress-status-{ident}" data-progress-lesson="{ident}">{options}</select></div>'
+            f'<select id="progress-status-{ident}" data-progress-lesson="{ident}">{options}</select>'
+            f'<button type="button" value="read:{ident}" data-progress-next aria-describedby="progress-title-{ident}">Read this lesson next</button></div>'
             f'<p class="progress-state-print" id="progress-print-{ident}">Your note: Not started</p></li>'
         )
     next_options = ''.join(f'<option value="{escape(item["id"], quote=True)}">{escape(item["label"])}</option>' for item in data['destinations'])

@@ -119,6 +119,7 @@ def lesson_support(page, body, root):
     round_practice = f'<p><a href="{ROUTE}#round-practice-{round_case}">Rehearse the actions with counters</a>. Choose the moves yourself and track who still needs a turn.</p>' if round_case else ''
     next_route = '/poker/' + routes[index+1]['slug'] + '/' if index+1 < len(routes) else '/poker/beginner-checkpoint/'
     next_label = 'Next lesson: ' + routes[index+1]['title'] if index+1 < len(routes) else 'Next: try the beginner checkpoint'
+    study_link = '/poker/study/#progress-title-' + lesson['slug']
     optional = (f'<p>Use a full section when it answers your question:</p><ul>{links}</ul>'
                 f'<p>Choose one extra practice task when useful.</p>{card_practice}{round_practice}'
                 f'<p><a href="{poker_practice.lesson_link(lesson["slug"])}">See another worked example, then try three changed questions</a>.</p>'
@@ -126,7 +127,7 @@ def lesson_support(page, body, root):
     short = poker_lessons.load(root, [r['slug'] for r in routes])[index]
     first = ('<section class="course-first-pass" aria-labelledby="course-first-pass-title"><h2 id="course-first-pass-title">Start with the short lesson.</h2>'
              f'<p><strong>Stage {index+1} of 6:</strong> {escape(lesson["goal"])}</p>'
-             + poker_lessons.render(short, cards, next_route, next_label, optional, page['revision'], page['updated']) + '</section>'
+             + poker_lessons.render(short, cards, next_route, next_label, optional, page['revision'], page['updated'], study_link=study_link) + '</section>'
              '<h2 id="lesson-reference">Full explanation and more examples</h2>')
     anchor = '<p class="article-lead">'
     if body.count(anchor) != 1 or 'id="course-first-pass-title"' in body:
@@ -137,7 +138,9 @@ def lesson_support(page, body, root):
     end = ('<aside class="course-stage-end" aria-labelledby="course-stage-end-title"><h2 id="course-stage-end-title">Pause, explain, then choose the next step</h2>'
            f'<p>Close the explanation and try this from memory: {escape(lesson["recall"])}</p>'
            f'<p>Compare your reason with <a href="{lesson["practice"]}">a fresh practice situation</a>. If a part is unclear, use its repair link and return later.</p>'
-           f'<nav aria-label="Continue the six-stage course"><a class="button" href="{next_route}">{escape(next_label)}</a><a href="{prev_route}">Previous stage or course overview</a><a href="{ROUTE}#beginner-practice">Six-stage map</a></nav></aside>')
+           f'<nav aria-label="Continue the six-stage course"><a class="button" href="{next_route}">{escape(next_label)}</a>'
+           f'<a href="{study_link}">Pause at this lesson</a><a href="{prev_route}">Previous stage or course overview</a>'
+           f'<a href="{ROUTE}#beginner-practice">Six-stage map</a></nav></aside>')
     anchor = '<nav class="article-navigation"'
     if body.count(anchor) != 1:
         raise ValueError('A course lesson needs one original continuation')

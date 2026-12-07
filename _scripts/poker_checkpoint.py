@@ -1,13 +1,25 @@
 """Native beginner practice connections and an exact private-workbook preview."""
 from html import escape
+import re
 import poker_beginner_path
 import poker_final_hands
 
 ROUTE = '/poker/beginner-checkpoint/'
 SHEET = 'downloads/poker-beginner-checkpoint.txt'
-LESSONS = {'/poker/' + slug + '/' for slug, _ in poker_beginner_path.LESSONS} | {
-    '/poker/ranges-for-beginners/', '/poker/betting-with-a-purpose/'}
+REPAIR_RETURNS = {
+    '/poker/first-decisions/': ('chips-owed', 'one'),
+    '/poker/starting-hand-decisions/': ('position', 'two'),
+    '/poker/first-flop-decisions/': ('made-and-drawing', 'three'),
+    '/poker/turn-and-river-decisions/': ('catching-a-bluff', 'four'),
+    '/poker/ranges-for-beginners/': ('known-and-possible', 'five'),
+    '/poker/betting-with-a-purpose/': ('value', 'six'),
+}
+LESSONS = set(REPAIR_RETURNS)
 MARKER = '<!-- Beginner checkpoint workbook -->'
+RETRY_PROMPT = re.compile(
+    r'(?m)^<p>(<strong>Changed situation[^\n]+</p>\n)'
+    r'(?=<details class="poker-details viewer-question" id="(retry-[a-z]+)">)'
+)
 
 
 def decorate(page, body, root):
@@ -21,6 +33,12 @@ def decorate(page, body, root):
         final_marker = '<!-- Connected final hands -->'
         if body.count(final_marker) != 1:
             raise ValueError('Checkpoint needs one connected final exercise')
+        expected = ['retry-' + label for _, label in REPAIR_RETURNS.values()]
+        if [match[2] for match in RETRY_PROMPT.finditer(body)] != expected:
+            raise ValueError('Each checkpoint retry must follow its changed question')
+        body = RETRY_PROMPT.sub(
+            r'<p id="\2-question" tabindex="-1">\1', body
+        )
         return body.replace(final_marker, poker_final_hands.render(root, poker_beginner_path.poker_course.cards), 1).replace(MARKER, preview, 1)
     if page['path'] == poker_beginner_path.PATH.split('#')[0]:
         anchor = '<section class="course-later" aria-labelledby="how-to-use">'
@@ -31,6 +49,15 @@ def decorate(page, body, root):
             raise ValueError('Checkpoint route requires one original study-plan anchor')
         return body.replace(anchor, (root / '_source/poker/beginner-checkpoint-route.html').read_text(encoding='utf-8') + anchor, 1)
     if page['path'] in LESSONS:
+        repair, label = REPAIR_RETURNS[page['path']]
+        heading = re.compile(rf'<h2 id="{repair}">[^\n]+?</h2>')
+        return_link = (
+            f'<p>After reviewing this section, <a href="{ROUTE}#retry-{label}-question">'
+            'try the changed checkpoint question</a>.</p>'
+        )
+        body, count = heading.subn(r'\g<0>\n' + return_link, body)
+        if count != 1:
+            raise ValueError(f'Checkpoint repair heading must occur once: {repair}')
         anchor = '<nav class="article-navigation"'
         if body.count(anchor) != 1 or 'id="beginner-checkpoint-invite"' in body:
             raise ValueError('Checkpoint invitation requires one lesson continuation')

@@ -24,6 +24,56 @@ def choose(page, item, value):
     page.keyboard.press('Space')
 
 
+def check_skipped_questions(page, origin):
+    cases = UNITS[0]['cases']
+    review_title = page.locator('#practice-review-title')
+    rows = page.locator('[data-drill-review-list] > li')
+    back = page.get_by_role('button', name='Back to review')
+    for width in (320, 1440):
+        page.set_viewport_size({'width': width, 'height': 950})
+        page.goto('about:blank')
+        page.goto(origin + ROUTE + '#exercise-' + cases[2]['id'])
+        last = page.locator('#exercise-' + cases[2]['id'])
+        expect(last).to_be_visible()
+        enter(page, last.locator('[data-drill-choices-button]'))
+        choose(page, last, cases[2]['correct'])
+        enter(page, last.locator('[data-drill-check]'))
+        enter(page, page.get_by_role('button', name='Review this visit'))
+        expect(review_title).to_be_focused()
+        expect(rows).to_have_count(3)
+        expect(rows.nth(0)).to_contain_text('No answer recorded')
+        expect(rows.nth(1)).to_contain_text('No answer recorded')
+        expect(rows.nth(2)).to_contain_text('Choice matched')
+
+        first = page.locator('#exercise-' + cases[0]['id'])
+        enter(page, rows.nth(0).get_by_role('button', name='Try question 1'))
+        expect(first.locator('h3')).to_be_focused()
+        expect(first.locator('[data-drill-answer]')).to_be_hidden()
+        expect(page.locator('[data-drill-next]')).to_be_hidden()
+        enter(page, back)
+        expect(review_title).to_be_focused()
+        expect(rows.nth(0)).to_contain_text('No answer recorded')
+
+        enter(page, rows.nth(0).get_by_role('button', name='Try question 1'))
+        enter(page, first.locator('[data-drill-choices-button]'))
+        choose(page, first, cases[0]['correct'])
+        enter(page, first.locator('[data-drill-check]'))
+        enter(page, back)
+        expect(rows.nth(0)).to_contain_text('Choice matched')
+        expect(rows.nth(1)).to_contain_text('No answer recorded')
+
+        second = page.locator('#exercise-' + cases[1]['id'])
+        enter(page, rows.nth(1).get_by_role('button', name='Try question 2'))
+        expect(second.locator('h3')).to_be_focused()
+        enter(page, second.locator('[data-drill-unsure]'))
+        enter(page, back)
+        expect(review_title).to_be_focused()
+        expect(rows.nth(1)).to_contain_text('Revisit after an uncertain or different answer')
+        expect(rows.nth(2)).to_contain_text('Choice matched')
+        expect(rows.get_by_role('button', name='Try question 2')).to_have_count(0)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+
+
 def main():
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
@@ -50,7 +100,10 @@ def main():
                 root = page.locator('[data-drill-room]')
                 expect(root).to_have_class('drill-room drills-enhanced')
                 requests = []
-                listener = lambda request: requests.append(request.url)
+                def listener(request):
+                    # Chromium can re-fetch the tab icon during native fragment navigation.
+                    if (request.method, request.resource_type, request.url) != ('GET', 'other', origin + '/favicon.svg'):
+                        requests.append(request.url)
                 page.on('request', listener)
                 for unit in UNITS:
                     enter(page, root.locator('[data-drill-skill="' + unit['id'] + '"]'))
@@ -178,6 +231,7 @@ def main():
             enter(page, link)
             expect(page.locator('[data-drill-room]')).to_have_class('drill-room drills-enhanced')
             expect(page.locator('[data-drill-case]:visible')).to_have_id('exercise-flop-call')
+            check_skipped_questions(page, origin)
             assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0') and context.cookies() == []
             for scripting in [False, True]:
                 fallback = browser.new_context(java_script_enabled=scripting, viewport={'width': 390, 'height': 950})
@@ -198,7 +252,7 @@ def main():
             browser.close()
     finally:
         server.shutdown(); server.server_close()
-    print('PASS: worked examples, 18 changed questions at four widths, three mixed sets, uncertain answers, honest review, exact lesson/search arrivals, print, native fallbacks and privacy.')
+    print('PASS: worked examples, 18 changed questions at four widths, three mixed sets, uncertain answers, skipped-question review and retry, exact lesson/search arrivals, print, native fallbacks and privacy.')
     print(json.dumps(report, indent=2))
 
 
