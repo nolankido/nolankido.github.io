@@ -184,7 +184,8 @@ def main() -> None:
                     arrive(page, target)
                     details = page.locator("#" + target)
                     summary = details.locator("summary")
-                    link = details.locator("xpath=following-sibling::p[1]/a")
+                    study_links = details.locator("xpath=following-sibling::p[1]")
+                    link = study_links.locator(f'a[href="{lesson}"]')
                     expect(summary).to_be_visible()
                     expect(link).to_be_visible()
                     assert not details.evaluate("el => el.open")
@@ -214,7 +215,6 @@ def main() -> None:
                     expect(link).to_be_focused()
                     assert link.evaluate("el => el.matches(':focus-visible')")
                     assert link.evaluate("el => el.getBoundingClientRect().height") >= 44
-                    assert link.get_attribute("href") == lesson, (target, lesson)
                     report["keyboard_paths"] += 1
 
                     # Cross-page navigation is deliberately not faked: validate

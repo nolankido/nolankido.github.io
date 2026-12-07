@@ -3,13 +3,17 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
+from test_site import Page
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"_scripts"))
 import build
 import build_poker_episode
 import poker_episode
+
+AUDIT = "downloads/portland-meadows-public-transcript-audit-2026-11-20.json"
 
 def read(path):
     return (ROOT/path).read_text(encoding="utf-8")
@@ -30,8 +34,6 @@ class PublicTranscriptBridgeTests(unittest.TestCase):
         self.assertEqual(source.count('id="episode-organizer-schedule"'),1)
         self.assertIn('href="/downloads/portland-meadows-organizer-schedule-2026.json"',source)
         self.assertEqual(source.count('id="episode-current-transcript-title"'),1)
-        for seconds in (211,260,387,432,488,532):
-            self.assertIn('href="https://www.youtube.com/watch?v=qABaiIcvvpU&amp;t='+str(seconds)+'s"',source)
         self.assertIn("does <strong>not</strong> identify the street",source)
         self.assertIn("the <strong>big blind</strong>",source)
         self.assertIn("not verified against the current public cut",source)
@@ -39,8 +41,31 @@ class PublicTranscriptBridgeTests(unittest.TestCase):
         self.assertNotIn("<iframe",source)
         self.assertNotIn("<form",source)
 
+    def test_only_reviewed_transcript_links_use_video_offsets(self):
+        audit = json.loads(read(AUDIT))
+        video = audit["video_url"]
+        self.assertEqual(video, poker_episode.VIDEO)
+        page = read(poker_episode.OUTPUT)
+        transcript = page.split('<section id="episode-current-transcript"', 1)[1].split("</section>", 1)[0]
+        # The bubble intro and its list item both use the 3:31 entry.
+        expected = [video + "&t=211s"] * 2
+        expected.extend(f'{video}&t={entry["seconds"]}s' for entry in audit["observations"])
+        transcript_links = Page(transcript).tags("a")
+        self.assertCountEqual(
+            [a["href"] for a in transcript_links if a["href"].startswith(video)], expected)
+        for anchor, seconds in (("transcript-six-four", 260), ("transcript-sevens", 387)):
+            self.assertEqual([a["href"] for a in transcript_links if a.get("id") == anchor],
+                             [f"{video}&t={seconds}s"])
+
+        untimed_links = {video, "https://www.youtube.com/watch?v=I75GOBVXij4",
+                         "https://www.youtube.com/watch?v=edNSD5BjIV8"}
+        youtube_links = [a["href"] for a in Page(page).tags("a")
+                         if urlsplit(a.get("href", "")).hostname in
+                         {"www.youtube.com", "youtube.com", "youtu.be"}]
+        self.assertCountEqual([link for link in youtube_links if link not in untimed_links], expected)
+
     def test_observed_transcript_does_not_certify_cards_or_strategy(self):
-        audit=json.loads(read("downloads/portland-meadows-public-transcript-audit-2026-11-20.json"))
+        audit=json.loads(read(AUDIT))
         facts=audit["targeted_caption_context_check"]
         self.assertEqual(audit["video_id"],"qABaiIcvvpU")
         self.assertEqual(facts["sevens_at_6_27"]["excerpt"],"Small blind folds")
