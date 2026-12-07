@@ -126,7 +126,7 @@ class FinalHandTests(unittest.TestCase):
         self.assertNotIn('7 ÷ 42', workbook)
         page = next(page for page in build.public_pages() if page['path'] == final.ROUTE)
         passages = {entry['anchor']: entry['text'] for entry in poker_finder.guide_sections(ROOT, page, {})}
-        self.assertIn(prompt, passages['course-hand-call-comparison'])
+        self.assertIn(prompt, passages['course-hand'])
         self.assertNotIn('7 ÷ 42', ' '.join(passages.values()))
 
     def test_paper_prompts_match_the_page_without_solutions_or_revealed_opponents(self):
