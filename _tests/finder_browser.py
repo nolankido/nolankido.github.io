@@ -169,11 +169,31 @@ def study_section_browser(browser, origin, errors):
         add = card.locator('.finder-save')
         add.focus()
         add.press('Enter')
-        saved_link = page.locator('#finder-shelf-list a')
-        expect(saved_link).to_have_attribute('href', destination)
+        shelf = page.locator('#finder-shelf-list')
+        saved_link = shelf.locator(f'a[href="{destination}"]')
         expect(saved_link).to_contain_text(heading)
+
+        second_destination = '/poker/beginner-checkpoint/#try'
+        second_heading = 'Try six fresh situations'
+        search.fill(second_heading)
+        search.press('Enter')
+        expect(card.locator('.finder-jump a')).to_have_attribute('href', second_destination)
+        expect(add).to_have_attribute('aria-pressed', 'false')
+        expect(add).to_have_text('Add section to study list')
+        add.focus()
+        add.press('Enter')
+        expect(add).to_have_attribute('aria-pressed', 'true')
+        expect(shelf.locator('a')).to_have_count(2)
+        second_link = shelf.locator(f'a[href="{second_destination}"]')
+        expect(second_link).to_contain_text(second_heading)
+
+        search.fill('river call prices')
+        search.press('Enter')
+        expect(add).to_have_attribute('aria-pressed', 'true')
+        expect(page.locator('#finder-shelf-count')).to_contain_text('2 of 12')
         content = page.locator('#finder-shelf-text').input_value()
-        assert public_url(destination) in content.splitlines()
+        for href in (destination, second_destination):
+            assert content.splitlines().count(public_url(href)) == 1
         assert 'In this guide:' not in content
 
         search.fill('private-study-query-613')
@@ -189,6 +209,15 @@ def study_section_browser(browser, origin, errors):
         assert 'private-study-query-613' not in content
         assert_shelf_private(context, page, requests, initial_requests, initial_url)
 
+        remove_second = shelf.get_by_role('button', name=re.compile(f'Remove .*{second_heading}'))
+        remove_second.focus()
+        remove_second.press('Enter')
+        expect(shelf.locator('a')).to_have_count(1)
+        expect(shelf.get_by_role('button', name=re.compile(f'Remove .*{heading}'))).to_be_focused()
+        assert public_url(second_destination) not in page.locator('#finder-shelf-text').input_value()
+        search.fill(second_heading)
+        search.press('Enter')
+        expect(add).to_have_attribute('aria-pressed', 'false')
         saved_link.focus()
         saved_link.press('Enter')
         expect(page).to_have_url(origin + destination)
@@ -248,7 +277,9 @@ def study_list_browser(browser, origin, errors, dest):
             expect(page.locator('#finder-shelf-status')).to_have_attribute('aria-atomic', 'true')
             for identifier in shelf_ids(page):
                 button = page.locator(f'[data-finder-remove="{identifier}"]')
-                expect(button).to_have_accessible_name('Remove ' + records[identifier]['title'] + ' from study list')
+                record = records[identifier]
+                title = record['title'] + (' · ' + record['section_heading'] if 'section_heading' in record else '')
+                expect(button).to_have_accessible_name('Remove ' + title + ' from study list')
                 assert button.bounding_box()['height'] >= 44
             content = assert_shelf_export(page, records)
             assert 'Before you use it:' in content

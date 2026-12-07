@@ -89,7 +89,8 @@
   const cards = Array.from(grid.querySelectorAll('[data-finder-card]')).map((el, index) => ({
     el, index, kind: el.dataset.kind, topics: new Set((el.dataset.topics || '').split(' ')), text: el.dataset.search || '', body: Array.from(el.querySelectorAll('[data-finder-passage]')).map(p => p.dataset.heading + ' ' + p.textContent).join(' '), title: el.querySelector('h3').textContent, searchTitle: el.dataset.searchTitle || '',
     passages: Array.from(el.querySelectorAll('[data-finder-passage]')).map(p => ({heading: p.dataset.heading, anchor: p.dataset.anchor, text: p.textContent})),
-    url: el.querySelector('h3 a').getAttribute('href')
+    url: el.querySelector('h3 a').getAttribute('href'),
+    saveButton: el.querySelector('.finder-save')
   })).map(prepare);
   if (!cards.length) return;
   const shelf = document.getElementById('finder-shelf');
@@ -118,6 +119,16 @@
     shelfPreview.open = true;
     if (select) { shelfText.focus(); shelfText.select(); }
   }
+  function studyKey(card) {
+    return card.matchingSection ? card.el.dataset.id + '#' + card.matchingSection.anchor : card.el.dataset.id;
+  }
+  function refreshSaveButton(card) {
+    if (!card.saveButton) return;
+    const saved = chosen.has(studyKey(card));
+    card.saveButton.setAttribute('aria-pressed', String(saved));
+    const target = card.matchingSection ? ' section' : '';
+    card.saveButton.textContent = saved ? 'Remove' + target + ' from study list' : 'Add' + target + ' to study list';
+  }
   function renderShelf(focusIndex) {
     if (![shelf, shelfList, shelfCount, shelfDownload, shelfCopy, shelfStatus, shelfPreview, shelfText].every(Boolean)) return;
     shelfRevision += 1;
@@ -127,14 +138,10 @@
     shelf.hidden = chosen.size === 0;
     shelfList.replaceChildren();
     const lines = ['# My poker study list', '', 'Public links selected on Nolan Kido Poker. This is a snapshot, not a new source review.', ''];
-    for (const card of cards) {
-      const saved = chosen.get(card.el.dataset.id);
-      const button = card.el.querySelector('.finder-save');
-      if (button) {
-        button.setAttribute('aria-pressed', String(Boolean(saved)));
-        button.textContent = saved ? 'Remove from study list' : 'Add to study list';
-      }
-      if (!saved) continue;
+    cards.forEach(refreshSaveButton);
+    const entries = Array.from(chosen.values()).sort((a, b) => a.card.index - b.card.index);
+    for (const saved of entries) {
+      const card = saved.card;
       const sourceLink = card.el.querySelector('h3 a');
       const title = saved.heading ? sourceLink.textContent + ' · ' + saved.heading : sourceLink.textContent;
       const li = document.createElement('li'), link = document.createElement('a');
@@ -142,8 +149,8 @@
       const remove = document.createElement('button'), index = shelfList.children.length;
       remove.type = 'button'; remove.className = 'finder-shelf-remove'; remove.textContent = 'Remove';
       remove.dataset.finderRemove = card.el.dataset.id;
-      remove.setAttribute('aria-label', 'Remove ' + sourceLink.textContent + ' from study list');
-      remove.addEventListener('click', () => { chosen.delete(card.el.dataset.id); renderShelf(index); });
+      remove.setAttribute('aria-label', 'Remove ' + title + ' from study list');
+      remove.addEventListener('click', () => { chosen.delete(saved.key); renderShelf(index); });
       li.appendChild(remove); shelfList.appendChild(li);
       const url = saved.href.startsWith('/') ? 'https://nolankido.com' + saved.href : saved.href;
       lines.push('## ' + title, '', url, '');
@@ -180,14 +187,16 @@
   if ([shelf, shelfList, shelfCount, shelfDownload, shelfCopy, shelfStatus, shelfPreview, shelfText].every(Boolean)) {
     shelf.hidden = true;
     cards.forEach(card => {
-      const button = card.el.querySelector('.finder-save');
+      const button = card.saveButton;
       if (!button) return;
       button.hidden = false;
       button.addEventListener('click', () => {
-        const id = card.el.dataset.id;
-        if (chosen.has(id)) chosen.delete(id);
-        else if (chosen.size < 12) chosen.set(id, card.matchingSection || {href: card.url});
-        else {
+        const key = studyKey(card);
+        if (chosen.has(key)) chosen.delete(key);
+        else if (chosen.size < 12) {
+          const destination = card.matchingSection || {href: card.url};
+          chosen.set(key, {key, card, ...destination});
+        } else {
           copyAttempt += 1;
           shelfCount.textContent = '12 of 12 places used. Remove an item below before adding another.';
           shelfStatus.textContent = '';
@@ -256,8 +265,11 @@
       const found = groups.length && selected;
       excerpt.hidden = !found;
       // A matching passage without an anchor has no honest section jump.
-      card.matchingSection = found && selected.anchor ? {href: card.url + '#' + selected.anchor, heading: selected.heading} : null;
+      card.matchingSection = found && selected.anchor ? {
+        anchor: selected.anchor, href: card.url + '#' + selected.anchor, heading: selected.heading
+      } : null;
       jump.hidden = !card.matchingSection;
+      refreshSaveButton(card);
       const link = jump.querySelector('a');
       if (card.matchingSection) {
         link.setAttribute('href', card.matchingSection.href);
