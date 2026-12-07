@@ -30,6 +30,7 @@ cross_interest_queries=[
     ('technology','personal productivity','/living-well/ai-and-personal-productivity/'),
 ]
 section_queries = [
+    ('what is generative engine optimization', '/technology/ai-website-visibility/#generative-engine-optimization'),
     ('what should I bring to my first live poker tournament', '/poker/first-live-tournament/#registration'),
     ('how much does a poker tournament cost', '/poker/tournament-trip-budget/#three-numbers'),
     ('poker tournament budget worksheet', '/poker/tournament-trip-budget/#worksheet'),
