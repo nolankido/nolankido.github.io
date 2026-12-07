@@ -3,6 +3,7 @@
 Use an in-memory opener only. No public HTTP request, credentials, external
 tools, CI or assumptions about actual current deployment are involved.
 """
+from email.message import Message
 from pathlib import Path
 import sys
 import unittest
@@ -18,10 +19,13 @@ import diagnose_live_crawl
 
 
 class Response:
-    def __init__(self, status: int, body: bytes, final_url: str):
+    def __init__(self, status: int, body: bytes, final_url: str, robots_headers):
         self.code = status
         self._body = body
         self._url = final_url
+        self.headers = Message()
+        for value in robots_headers:
+            self.headers['x-robots-tag'] = value
 
     def __enter__(self):
         return self
@@ -47,8 +51,8 @@ class Opener:
 
 
 class Turn74FinalRoute(unittest.TestCase):
-    def inspect(self, route, expected, status, body, final_url):
-        opener = Opener(Response(status, body, final_url))
+    def inspect(self, route, expected, status, body, final_url, robots_headers=()):
+        opener = Opener(Response(status, body, final_url, robots_headers))
         with patch.object(check_live.urllib.request, 'build_opener',
                           return_value=opener), \
              patch.object(check_live.time, 'time_ns', return_value=1234):
@@ -128,6 +132,36 @@ class Turn74FinalRoute(unittest.TestCase):
             (200, b'# worksheet'), 200, b'# worksheet',
             'https://nolankido.com/downloads/ten-bb-tournament-checklist.md'),
             (True, 'HTTP 200; exact release bytes'))
+
+    def test_blocking_header_fails_even_with_matching_bytes(self):
+        for route, headers, directive in (
+            ('/about/', ('max-snippet:50', 'NoSnippet'), 'nosnippet'),
+            ('/poker/10bb/', ('Googlebot: Max-Snippet : 0, follow',), 'max-snippet:0'),
+            ('/about/', ('bingbot: index, googlebot: none',), 'none'),
+            ('/about/', ('noindex, follow',), 'noindex'),
+        ):
+            with self.subTest(route=route, headers=headers):
+                ok, reason = self.inspect(route, (200, b'page'), 200, b'page',
+                                          check_live.ORIGIN + route, headers)
+                self.assertFalse(ok)
+                self.assertEqual(reason,
+                                 f'HTTP 200; X-Robots-Tag blocks Google indexing or snippets ({directive})')
+                self.assertEqual(diagnose_live_crawl.classify_failure(reason), 'observed_mismatch')
+
+    def test_header_rules_for_other_crawlers_and_allowed_google_previews_pass(self):
+        headers = ('googlebot-news: nosnippet, max-snippet:0',
+                   'otherbot: none', 'googlebot: max-snippet:50, max-image-preview:none',
+                   'max-video-preview:0')
+        self.assertEqual(self.inspect('/about/', (200, b'page'), 200, b'page',
+                                      check_live.ORIGIN + '/about/', headers),
+                         (True, 'HTTP 200; exact release bytes'))
+
+    def test_noindex_header_on_routes_outside_the_sitemap_preserves_byte_receipt(self):
+        for route in ('/find/', '/downloads/poker-hand-review-practice-01.html'):
+            with self.subTest(route=route):
+                self.assertEqual(self.inspect(route, (200, b'page'), 200, b'page',
+                                              check_live.ORIGIN + route, ('noindex, nosnippet',)),
+                                 (True, 'HTTP 200; exact release bytes'))
 
     def test_manual_runner_and_evidence_boundary(self):
         runner = (ROOT / '_scripts/local_release_checks.py').read_text(
