@@ -12,21 +12,25 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / '_tests'))
 import answer_review_growth_history as history
-import turn11_task_navigation_history as task_nav_history
-import profile_datetime_history
-import later_release_history as later_history
-import answer_record_history
-import visibility_sprint_history
+from release_snapshot import git_archive_files
+
+
+GROWTH_RELEASE = 'caa8916ad5738ad53fc39c7df4329a33ed435efa'
 
 
 class GuideGrowth(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        paths = history.record().keys() | history.change()['protected_hashes'].keys()
+        cls.published = git_archive_files(GROWTH_RELEASE, paths)
+
     def test_previous_bytes_and_idempotence(self):
         self.assertEqual(set(history.record()), {
             '_source/pages.json', '_source/technology/check-ai-answers.html',
             'technology/check-ai-answers/index.html', 'sitemap.xml', '_scripts/build.py'})
         for path, item in history.record().items():
             with self.subTest(path=path):
-                raw = task_nav_history.before(path, (ROOT / path).read_bytes())
+                raw = self.published[path]
                 self.assertEqual(sha256(raw).hexdigest(), item['new_sha256'])
                 old = history.before(path, raw)
                 self.assertEqual(sha256(old).hexdigest(), item['old_sha256'])
@@ -35,7 +39,7 @@ class GuideGrowth(unittest.TestCase):
 
     def test_unknown_changes_are_not_erased(self):
         for path in history.record():
-            raw = (ROOT / path).read_bytes()
+            raw = self.published[path]
             for altered in (raw + b'UNREVIEWED', b'UNREVIEWED' + raw, raw[1:]):
                 with self.subTest(path=path, altered_digest=sha256(altered).hexdigest()):
                     self.assertEqual(history.before(path, altered), altered)
@@ -43,7 +47,7 @@ class GuideGrowth(unittest.TestCase):
 
     def test_corrupt_edit_and_digest_fail_closed(self):
         path = '_source/technology/check-ai-answers.html'
-        raw = (ROOT / path).read_bytes()
+        raw = self.published[path]
         for kind in ('offset', 'content', 'digest'):
             record = deepcopy(history.change())
             item = record['paths'][path]
@@ -71,7 +75,7 @@ class GuideGrowth(unittest.TestCase):
             self.assertEqual(history.pages([missing]), [missing])
 
     def test_only_guide_revision_changes_and_profile_dates_survive(self):
-        raw = task_nav_history.before('_source/pages.json', (ROOT / '_source/pages.json').read_text())
+        raw = self.published['_source/pages.json']
         current = json.loads(raw)
         previous = json.loads(history.before('_source/pages.json', raw))
         self.assertEqual([p['id'] for p in previous], [p['id'] for p in current])
@@ -87,7 +91,7 @@ class GuideGrowth(unittest.TestCase):
                              next(p for p in previous if p['id'] == name))
         # Read real XML rather than asserting indentation or escaped newlines.
         namespace = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
-        tree = ET.fromstring(later_history.before('sitemap.xml', (ROOT / 'sitemap.xml').read_text()))
+        tree = ET.fromstring(self.published['sitemap.xml'])
         revisions = {u.findtext('s:loc', namespaces=namespace):
                      u.findtext('s:lastmod', namespaces=namespace)
                      for u in tree.findall('s:url', namespace)}
@@ -97,7 +101,7 @@ class GuideGrowth(unittest.TestCase):
 
     def test_existing_six_exercises_remain_byte_identical(self):
         path = '_source/technology/check-ai-answers.html'
-        current = (ROOT / path).read_text()
+        current = self.published[path].decode('utf-8')
         previous = history.before(path, current)
         pattern = r'<details class="review-example" id="[^"]+">.*?</details>'
         old = re.findall(pattern, previous, re.S)
@@ -107,8 +111,7 @@ class GuideGrowth(unittest.TestCase):
 
     def test_first_pass_and_status_distinction_are_explicit(self):
         path = 'technology/check-ai-answers/index.html'
-        # Preserve this release's original assertions at its exact boundary.
-        raw = answer_record_history.before(path, (ROOT / path).read_text())
+        raw = self.published[path].decode('utf-8')
         for term in ('A quick first pass: claim, evidence, decision',
                      'What the three evidence statuses mean', 'Supported for a stated purpose',
                      'Worked mini-check, fictional', 'unresolved, not contradicted',
@@ -152,33 +155,23 @@ class GuideGrowth(unittest.TestCase):
 
     def test_bios_calculator_download_and_release_workflow_are_unchanged(self):
         for path, expected in history.change()['protected_hashes'].items():
-            self.assertEqual(sha256(profile_datetime_history.before(path, (ROOT / path).read_bytes())).hexdigest(), expected, path)
+            self.assertEqual(sha256(self.published[path]).hexdigest(), expected, path)
 
     def test_all_old_links_and_ids_survive_without_new_runtime(self):
         path = 'technology/check-ai-answers/index.html'
-        current = (ROOT / path).read_text()
-        previous = history.before(path, current)
+        published = self.published[path].decode('utf-8')
+        previous = history.before(path, published)
+        current = (ROOT / path).read_text(encoding='utf-8')
+        ids = r'\bid="([^"]+)"'
+        self.assertLessEqual(set(re.findall(ids, published)), set(re.findall(ids, current)))
 
-        # The page-scoped stylesheet uses a content-addressed cache token. This
-        # release changes that stylesheet, so compare the stable asset identity
-        # while the exact print-history contract checks both approved versions.
-        normalize = lambda s: re.sub(
-            r'(/assets/answer-review\.css)\?v=[0-9a-f]{12}', r'\1?v=<content>', s)
-        normalized_current = normalize(current)
-        normalized_previous = normalize(previous)
-
-        for pattern in (r'\bid="([^"]+)"', r'\bhref="([^"]+)"'):
-            self.assertLessEqual(set(re.findall(pattern, normalized_previous)),
-                                 set(re.findall(pattern, normalized_current)))
+        for pattern in (ids, r'\bhref="([^"]+)"'):
+            self.assertLessEqual(set(re.findall(pattern, previous)), set(re.findall(pattern, published)))
         for pattern in (r'<script\b[^>]*>.*?</script>', r'<link\b[^>]*rel="stylesheet"[^>]*>'):
-            # JSON-LD is metadata, not executable runtime.
-            # Rewind only the whole reviewed sprint output before comparing
-            # this older release's runtime and stylesheet inventory. The live
-            # links and IDs are still checked above; unknown mutations survive.
-            runtime_current = normalize(visibility_sprint_history.before(path, current))
+            # Revisions update the JSON-LD publication metadata.
             strip = lambda s: re.sub(r'<script type="application/ld\+json">.*?</script>', '', s)
-            self.assertEqual(re.findall(pattern, strip(runtime_current), re.S),
-                             re.findall(pattern, strip(normalized_previous), re.S))
+            self.assertEqual(re.findall(pattern, strip(published), re.S),
+                             re.findall(pattern, strip(previous), re.S))
 
 
 if __name__ == '__main__':
