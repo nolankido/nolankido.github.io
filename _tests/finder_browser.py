@@ -81,7 +81,12 @@ def add_shelf_card(page, identifier, query=None):
     search = page.locator('#finder-search')
     search.fill(query or record['title'])
     search.press('Enter')
-    button = page.locator(f'[data-finder-card][data-id="{identifier}"] .finder-save')
+    card = page.locator(f'[data-finder-card][data-id="{identifier}"]')
+    section = card.locator('.finder-jump a:visible')
+    if section.count():
+        record['section_url'] = section.get_attribute('href')
+        record['section_heading'] = section.inner_text().removeprefix('Read: ')
+    button = card.locator('.finder-save')
     expect(button).to_be_visible()
     button.click()
     expect(button).to_have_attribute('aria-pressed', 'true')
@@ -110,7 +115,10 @@ def assert_shelf_export(page, records, download=True):
     lines = ['# My poker study list', '', 'Public links selected on Nolan Kido Poker. This is a snapshot, not a new source review.', '']
     for identifier in shelf_ids(page):
         record = records[identifier]
-        lines.extend(['## ' + record['title'], '', public_url(record['url']), ''])
+        title = record['title']
+        if 'section_heading' in record:
+            title += ' · ' + record['section_heading']
+        lines.extend(['## ' + title, '', public_url(record.get('section_url', record['url'])), ''])
         for paragraph in record['paragraphs']:
             lines.extend([paragraph['text'], ''])
             for link in paragraph['links']:
@@ -143,6 +151,51 @@ def assert_shelf_private(context, page, requests, before, url):
     assert page.url == url
     assert context.cookies() == []
     assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
+
+
+def study_section_browser(browser, origin, errors):
+    context, page, requests = shelf_page(browser, origin, errors, 320)
+    try:
+        initial_requests, initial_url = list(requests), page.url
+        search = page.locator('#finder-search')
+        search.fill('river call prices')
+        search.press('Enter')
+        card = page.locator('[data-id="poker-beginner-checkpoint"]')
+        anchor = '#course-hand-call-comparison'
+        destination = '/poker/beginner-checkpoint/' + anchor
+        heading = 'Compare the two river call prices'
+        expect(card.locator('.finder-jump a')).to_have_attribute('href', destination)
+        expect(card.locator('.finder-jump a')).to_be_visible()
+        add = card.locator('.finder-save')
+        add.focus()
+        add.press('Enter')
+        saved_link = page.locator('#finder-shelf-list a')
+        expect(saved_link).to_have_attribute('href', destination)
+        expect(saved_link).to_contain_text(heading)
+        content = page.locator('#finder-shelf-text').input_value()
+        assert public_url(destination) in content.splitlines()
+        assert 'In this guide:' not in content
+
+        search.fill('private-study-query-613')
+        search.press('Enter')
+        expect(page.locator('#finder-empty')).to_be_visible()
+        expect(saved_link).to_have_attribute('href', destination)
+        with page.expect_download() as pending:
+            page.locator('#finder-shelf-download').click()
+        assert Path(pending.value.path()).read_text(encoding='utf-8') == content
+        page.locator('#finder-shelf-copy').click()
+        expect(page.locator('#finder-shelf-status')).to_contain_text('Study list copied')
+        assert page.evaluate('__studyTest.writes') == [content]
+        assert 'private-study-query-613' not in content
+        assert_shelf_private(context, page, requests, initial_requests, initial_url)
+
+        saved_link.focus()
+        saved_link.press('Enter')
+        expect(page).to_have_url(origin + destination)
+        expect(page.get_by_role('heading', name=heading, level=2)).to_be_in_viewport()
+        expect(page.locator(anchor + '-answer > div')).to_be_hidden()
+    finally:
+        context.close()
 
 
 def study_copy_focus_browser(browser, origin, errors):
@@ -405,6 +458,7 @@ def study_list_browser(browser, origin, errors, dest):
     finally:
         context.close()
     study_copy_focus_browser(browser, origin, errors)
+    study_section_browser(browser, origin, errors)
 
 def main():
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))

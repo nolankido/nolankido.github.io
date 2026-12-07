@@ -100,7 +100,7 @@
   const shelfStatus = document.getElementById('finder-shelf-status');
   const shelfPreview = document.getElementById('finder-shelf-preview');
   const shelfText = document.getElementById('finder-shelf-text');
-  const chosen = new Set();
+  const chosen = new Map();
   let exportURL;
   let exportText = '';
   let shelfRevision = 0;
@@ -128,20 +128,25 @@
     shelfList.replaceChildren();
     const lines = ['# My poker study list', '', 'Public links selected on Nolan Kido Poker. This is a snapshot, not a new source review.', ''];
     for (const card of cards) {
+      const saved = chosen.get(card.el.dataset.id);
       const button = card.el.querySelector('.finder-save');
-      if (button) { button.setAttribute('aria-pressed', String(chosen.has(card.el.dataset.id))); button.textContent = chosen.has(card.el.dataset.id) ? 'Remove from study list' : 'Add to study list'; }
-      if (!chosen.has(card.el.dataset.id)) continue;
+      if (button) {
+        button.setAttribute('aria-pressed', String(Boolean(saved)));
+        button.textContent = saved ? 'Remove from study list' : 'Add to study list';
+      }
+      if (!saved) continue;
       const sourceLink = card.el.querySelector('h3 a');
+      const title = saved.heading ? sourceLink.textContent + ' · ' + saved.heading : sourceLink.textContent;
       const li = document.createElement('li'), link = document.createElement('a');
-      link.textContent = sourceLink.textContent; link.setAttribute('href', card.url); li.appendChild(link);
+      link.textContent = title; link.setAttribute('href', saved.href); li.appendChild(link);
       const remove = document.createElement('button'), index = shelfList.children.length;
       remove.type = 'button'; remove.className = 'finder-shelf-remove'; remove.textContent = 'Remove';
       remove.dataset.finderRemove = card.el.dataset.id;
       remove.setAttribute('aria-label', 'Remove ' + sourceLink.textContent + ' from study list');
       remove.addEventListener('click', () => { chosen.delete(card.el.dataset.id); renderShelf(index); });
       li.appendChild(remove); shelfList.appendChild(li);
-      const url = card.url.startsWith('/') ? 'https://nolankido.com' + card.url : card.url;
-      lines.push('## ' + sourceLink.textContent, '', url, '');
+      const url = saved.href.startsWith('/') ? 'https://nolankido.com' + saved.href : saved.href;
+      lines.push('## ' + title, '', url, '');
       for (const para of Array.from(card.el.children).filter(el => el.tagName === 'P' && !el.classList.contains('finder-excerpt') && !el.classList.contains('finder-jump'))) {
         const details = para.cloneNode(true);
         for (const link of details.querySelectorAll('a[href]')) {
@@ -181,7 +186,7 @@
       button.addEventListener('click', () => {
         const id = card.el.dataset.id;
         if (chosen.has(id)) chosen.delete(id);
-        else if (chosen.size < 12) chosen.add(id);
+        else if (chosen.size < 12) chosen.set(id, card.matchingSection || {href: card.url});
         else {
           copyAttempt += 1;
           shelfCount.textContent = '12 of 12 places used. Remove an item below before adding another.';
@@ -251,21 +256,22 @@
       const found = groups.length && selected;
       excerpt.hidden = !found;
       // A matching passage without an anchor has no honest section jump.
-      jump.hidden = !found || !selected.anchor;
+      card.matchingSection = found && selected.anchor ? {href: card.url + '#' + selected.anchor, heading: selected.heading} : null;
+      jump.hidden = !card.matchingSection;
+      const link = jump.querySelector('a');
+      if (card.matchingSection) {
+        link.setAttribute('href', card.matchingSection.href);
+        link.textContent = 'Read: ' + card.matchingSection.heading;
+      } else {
+        link.removeAttribute('href');
+        link.textContent = '';
+      }
       if (found) {
         const text = selected.text.replace(/\s+/g, ' ').trim();
         const hit = text.split(/(?<=[.!?])\s+/)
           .map(sentence => ({sentence, score: groups.reduce((n, group) => n + (group.some(term => includes(normalize(sentence), term)) ? 1 : 0), 0)}))
           .sort((a, b) => b.score - a.score)[0].sentence || text;
         excerpt.textContent = 'In this guide: ' + hit.slice(0, 320) + (hit.length > 320 ? '…' : '');
-        const link = jump.querySelector('a');
-        if (selected.anchor) {
-          link.setAttribute('href', card.url + '#' + selected.anchor);
-          link.textContent = 'Read: ' + selected.heading;
-        } else {
-          link.removeAttribute('href');
-          link.textContent = '';
-        }
       }
     }
     // Reorder real nodes only; neither queries nor source text are parsed as HTML.
