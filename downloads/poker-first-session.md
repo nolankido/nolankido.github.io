@@ -18,16 +18,20 @@ Keep it privately. No answers are submitted to the website.
 
 ## Write the whole cost before starting
 
+- My whole-outing spending cap (including costs away from the table) ______
 - One entry or buy-in: ______
 - Number of additional entries or reloads I have chosen in advance: ______
 - Maximum gambling amount: ______ (zero is valid)
 - Food, travel, tips and other outing costs: ______
 - Maximum planned outing expenditure: ______
+- Amount left under the cap after subtracting the planned total ______
 - Stop time: ______
 - Earlier stop condition: fatigue / impairment / broken concentration / urge to chase / other
 
 Do not use borrowed funds or money needed for obligations. A limit controls exposure;
 it does not make a strategy profitable. Do not replenish the limit during an upset moment.
+Keep to the entry or reload count you chose even if travel costs less than expected.
+Leave possible prizes out of your spending plan.
 In cash games, pot rake affects results inside the money already at risk. Check separately
 for time charges and other costs. Passing a checklist does not establish affordability.
 

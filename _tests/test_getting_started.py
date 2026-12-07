@@ -79,6 +79,31 @@ class GettingStartedTests(unittest.TestCase):
         self.assertIn('an opponent’s known cards or information in their actions could change',self.text)
         self.assertIn('16.67%',self.text);self.assertIn('+$2.40',self.text)
 
+    def test_spending_limit_exercise_separates_total_cost_from_the_entry_limit(self):
+        exercise = next(section for section in self.main.iter('section')
+                        if section.get('aria-labelledby') == 'cost-check')
+        setup, retry = [p.text for p in exercise.findall('p')]
+        entry, travel, food, cap = map(int, re.findall(r'\$(\d+)', setup))
+        changed_travel = int(re.search(r'travel at \$(\d+)', retry)[1])
+        details = exercise.find('details')
+        self.assertNotIn('open', details.attrib)
+        rows = details.findall('div/ul/li')
+        self.assertEqual(len(rows), 2)
+        for row, travel_cost in zip(rows, (travel, changed_travel)):
+            totals = [entry * count + travel_cost + food for count in (1, 2)]
+            self.assertEqual([tag.text for tag in row.findall('strong')][1:],
+                             [f'${total}' for total in totals])
+        over_cap = 2 * entry + travel + food - cap
+        self.assertGreater(over_cap, 0)
+        self.assertIn(f'${over_cap} over the cap', ''.join(rows[0].itertext()))
+        self.assertEqual(2 * entry + changed_travel + food, cap)
+        self.assertIn('exactly at the cap', ''.join(rows[1].itertext()))
+        self.assertIn('Your one-entry limit still applies', ''.join(details.itertext()))
+        self.assertIn('#checklist', [link.get('href') for link in details.iter('a')])
+        worksheet = (ROOT / 'downloads/poker-first-session.md').read_text()
+        self.assertIn('My whole-outing spending cap', worksheet)
+        self.assertIn('Amount left under the cap after subtracting the planned total', worksheet)
+
     def test_all_old_heading_destinations_and_labels_survive_within_original_budget(self):
         canonical=search_sections.index(self.outputs,self.pages)
         current=search_sections.index(tournament_budget_history.outputs(self.outputs),tournament_budget_history.pages(self.pages))
