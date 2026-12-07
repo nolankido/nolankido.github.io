@@ -4,11 +4,6 @@
     <h2 class="section-title" id="review-start">How do you check an AI-generated answer before using it?</h2>
     <p class="intro">Pick one claim that could change your action. Check it against evidence outside the AI answer: open the cited passage, recalculate from the original inputs, compare with the source text, or run a test with a known expected result. Mark that claim <strong>supported</strong>, <strong>contradicted</strong>, or <strong>unresolved</strong>. Revise or pause the action when its important claims remain unsupported.</p>
     <p class="review-quick-action"><a class="button" href="/downloads/ai-answer-quick-check.txt" download>Download the one-page checking checklist (.txt)</a> <span class="small-copy">Plain text for private, offline use. Nothing to submit.</span></p>
-    <p>Before checking, name what you intend to do with the result. A draft you will edit, a figure you will publish, and code you will run need different evidence. Circle the parts that could change an action: a date, amount, promise, instruction, or conclusion. Start there.</p>
-    <p>A second AI answer can suggest questions to investigate. Agreement between answers still leaves you needing evidence outside those answers. This guide gives you six ways to obtain it.</p>
-    <p class="small-copy"><strong>Want a source-to-claim example?</strong> <a href="#review-search-advice">Check a claim about Google's AI Overviews against Google's published requirements</a>, then decide which parts can be repeated and which remain unproved.</p>
-    <p class="small-copy"><strong>Want a numerical claim check?</strong> <a href="#review-poker-solver-claim">Audit a fictional AI poker answer about a 10 BB tournament bubble call</a>, where a correct pot-odds fraction does not settle the decision.</p>
-    <p class="small-copy"><strong>Should you proceed or stop?</strong> <a href="#review-stop-rules">Compare four source-backed AI stop rules</a> before using a checked claim, publishing a draft, or approving a tool's action.</p>
     <h3 id="review-fast-method">A quick first pass: claim, evidence, decision</h3>
     <ol class="review-steps review-fast-list">
       <li><strong>Name one claim and the intended action.</strong> “The meeting is confirmed” matters differently from “This sounds like a friendly invitation.”</li>
@@ -16,6 +11,12 @@
       <li><strong>Compare the exact claim with the evidence.</strong> Look for dates, conditions, units, missing people, uncertainty, and differences between a proposal and a commitment.</li>
       <li><strong>Choose an evidence status before acting.</strong> Mark the claim supported, contradicted, or unresolved; write what was actually checked, and leave consequential work paused when the required evidence is missing.</li>
     </ol>
+    <p><strong>Worked check:</strong> A fictional AI summary says a Sunday meeting is confirmed. The original notice says it may happen if the weather allows. Mark the claim of confirmation <strong>contradicted</strong> and revise the summary to “A Sunday meeting is possible, weather permitting.” Whether the meeting will actually happen remains unresolved.</p>
+    <p>Before checking, name what you intend to do with the result. A draft you will edit, a figure you will publish, and code you will run need different evidence. Circle the parts that could change an action: a date, amount, promise, instruction, or conclusion. Start there.</p>
+    <p>A second AI answer can suggest questions to investigate. Agreement between answers still leaves you needing evidence outside those answers. This guide gives you six ways to obtain it.</p>
+    <p class="small-copy"><strong>Want a source-to-claim example?</strong> <a href="#review-search-advice">Check a claim about Google's AI Overviews against Google's published requirements</a>, then decide which parts can be repeated and which remain unproved.</p>
+    <p class="small-copy"><strong>Want a numerical claim check?</strong> <a href="#review-poker-solver-claim">Audit a fictional AI poker answer about a 10 BB tournament bubble call</a>, where a correct pot-odds fraction does not settle the decision.</p>
+    <p class="small-copy"><strong>Should you proceed or stop?</strong> <a href="#review-stop-rules">Compare four source-backed AI stop rules</a> before using a checked claim, publishing a draft, or approving a tool's action.</p>
     <section class="review-boundary" id="review-stop-rules" aria-labelledby="review-stop-rules-title">
       <h3 id="review-stop-rules-title">When should an AI-assisted task proceed, be revised, or stop?</h3>
       <p><strong>Rule:</strong> <strong>PROCEED IN SCOPE</strong> only when the exact claim and output have the necessary source checks, independent tests and human or provider approval. <strong>REVISE AND RECHECK</strong> a fixable mismatch. <strong>HOLD</strong> for missing evidence, permission or current-version review. <strong>STOP USING AI FOR THIS TASK</strong> if reliable checking is infeasible, unsafe, or costs more effort than a suitable manual alternative. A green, narrow test is not authorization.</p>
@@ -77,7 +78,7 @@
             <tr>
               <th scope="row">A continuity report mistakes context for contradiction.</th>
               <td>Read the quoted passage in its scene. Preflight flagged Holmes's eye description while he was disguised, and a maiden name as a conflicting surname. Also examine known missed errors; checking only the findings the model returned cannot measure what it overlooked.</td>
-              <td><a href="/technology/ai-book-continuity-checker/#continuity-results">Inspect the book-continuity case</a>, its <a href="https://github.com/nolankido/canonKeeper/blob/947e9c3d7dbc9bfa719579ca1e697d4479567684/src/canonkeeper/preflight/samples/sherlock-holmes-reviews.json">stored corrections</a>, and the separately qualified seeded benchmark. A quotation's existence does not establish a correct interpretation.</td>
+              <td><a href="/technology/ai-book-continuity-checker/#continuity-results">Inspect the book-continuity case</a>, its <a href="https://github.com/nolankido/canonKeeper/blob/947e9c3d7dbc9bfa719579ca1e697d4479567684/src/canonkeeper/preflight/samples/sherlock-holmes-reviews.json">stored corrections</a>, and the separately qualified seeded benchmark. <a href="/technology/ai-book-continuity-checker/#continuity-quote-coverage">Replay the check for exact quotations</a>. The saved report quoted Arthur Pinner’s planted eye-color sentence in full and still marked the finding ambiguous. Check whether the two descriptions can both be true before calling them a contradiction.</td>
             </tr>
             <tr>
               <th scope="row">Passing tests leave malformed HTML unnoticed.</th>

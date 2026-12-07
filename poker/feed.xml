@@ -513,7 +513,7 @@
     <item>
       <title>Pot odds, with the assumptions visible.</title>
       <link>https://nolankido.com/poker/pot-odds-workshop/</link>
-      <description>Price calls and raises, distinguish draw probabilities from equity, and test the assumptions behind a bluff or call.</description>
+      <description>Calculate the equity needed to call from the call amount and final pot. Work through fictional poker hands with bets, raises, draws and bluffs.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/pot-odds-workshop/</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
     </item>

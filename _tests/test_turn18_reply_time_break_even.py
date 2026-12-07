@@ -152,13 +152,15 @@ class ReplyTimeBreakEvenTests(unittest.TestCase):
         records = json.loads((ROOT / "_source/pages.json").read_text())
         case = next(p for p in records if p["path"] == ROUTE)
         self.assertEqual(case["updated"], "2026-11-18")
-        self.assertIn("source-bounded review-reply example", case["description"])
+        for scope in ("net time saved or lost", "setup", "review", "repairs", "upkeep"):
+            self.assertIn(scope, case["description"])
         self.assertIn('<link rel="canonical" href="' + URL + '">', self.public)
         schemas = [json.loads(text) for text in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.public, re.S)]
         webpages = [s for s in schemas if s.get("@type") == "WebPage"]
         self.assertEqual(len(webpages), 1)
         self.assertEqual(webpages[0]["dateModified"], "2026-11-18")
         self.assertEqual(webpages[0]["url"], URL)
+        self.assertEqual(webpages[0]["description"], case["description"])
         sitemap = ET.fromstring((ROOT / "sitemap.xml").read_text())
         matching = [node for node in sitemap if node.findtext("{*}loc") == URL]
         self.assertEqual(len(matching), 1)

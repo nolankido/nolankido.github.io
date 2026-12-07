@@ -342,7 +342,7 @@ class AIRealLifeTests(unittest.TestCase):
         self.assertIn("noindex,nofollow", html)
         self.assertEqual(html.count('<article class="checkpoint" data-scene='), 6)
         for sec in (31,260,387,432,488,532):
-            self.assertIn('https://www.youtube.com/watch?v=qABaiIcvvpU&t='+str(sec)+'s', html)
+            self.assertIn('https://www.youtube.com/watch?v=qABaiIcvvpU&amp;t='+str(sec)+'s', html)
         self.assertIn("archived_v12_metadata_unverified_in_current_cut", html)
         self.assertIn("public_video_frames_independently_verified_by_tool:false", html)
         self.assertIn("independent_external_certification:false", html)

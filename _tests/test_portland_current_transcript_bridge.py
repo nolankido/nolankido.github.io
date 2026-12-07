@@ -31,7 +31,7 @@ class PublicTranscriptBridgeTests(unittest.TestCase):
         self.assertIn('href="/downloads/portland-meadows-organizer-schedule-2026.json"',source)
         self.assertEqual(source.count('id="episode-current-transcript-title"'),1)
         for seconds in (211,260,387,432,488,532):
-            self.assertIn('href="https://www.youtube.com/watch?v=qABaiIcvvpU&t='+str(seconds)+'s"',source)
+            self.assertIn('href="https://www.youtube.com/watch?v=qABaiIcvvpU&amp;t='+str(seconds)+'s"',source)
         self.assertIn("does <strong>not</strong> identify the street",source)
         self.assertIn("the <strong>big blind</strong>",source)
         self.assertIn("not verified against the current public cut",source)
