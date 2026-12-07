@@ -31,6 +31,7 @@ cross_interest_queries=[
 ]
 section_queries = [
     ('what is generative engine optimization', '/technology/ai-website-visibility/#generative-engine-optimization'),
+    ('how do I check Google AI Overviews eligibility', '/technology/ai-website-visibility/#google-ai-eligibility'),
     ('what should I bring to my first live poker tournament', '/poker/first-live-tournament/#registration'),
     ('how much does a poker tournament cost', '/poker/tournament-trip-budget/#three-numbers'),
     ('poker tournament budget worksheet', '/poker/tournament-trip-budget/#worksheet'),

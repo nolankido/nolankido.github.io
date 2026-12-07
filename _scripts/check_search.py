@@ -13,6 +13,7 @@ import json
 import re
 from pathlib import Path
 import sys
+from urllib.parse import urlsplit
 import build
 import public_identity
 import player_sitemap
@@ -247,6 +248,14 @@ def audit(root: Path, pages: list[dict], origin: str) -> dict:
                 check(app.get('@type') == 'WebApplication' and app.get('isAccessibleForFree') is True, 'Describe the actual free browser application')
                 check('No AI runs here.' in content, 'Keep the tool boundary visible')
             totals['pages'] += 1
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            errors.append(path + ': ' + str(exc))
+    for url in sorted(expected_indexed - routes):
+        path = urlsplit(url).path
+        try:
+            content = (root / build.output_path(path)).read_text(encoding='utf-8')
+            _, _, metadata_errors = inspect_metadata(Document(content).tags('meta'), expected_noindex=False)
+            errors.extend(path + ': ' + message for message in metadata_errors)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             errors.append(path + ': ' + str(exc))
     errors.extend(discovery_errors(book_discovery_records, sitemap,

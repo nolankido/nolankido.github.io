@@ -248,6 +248,7 @@ class SearchVisibilityTests(unittest.TestCase):
                 ('<meta name="robots" content="noindex"><meta name="robots" content="index,follow">',
                  'Duplicate search metadata (robots)'),
                 ('<meta name="Googlebot" content="noindex">', 'crawl policy (googlebot)'),
+                ('<meta name="robots" content="nosnippet">', 'Google text snippet blocked by robots meta (nosnippet)'),
                 ('<meta property="og:title" content="Unreviewed title">', 'Duplicate search metadata (og:title)'),
             )
             for added, expected in mutations:
@@ -262,5 +263,20 @@ class SearchVisibilityTests(unittest.TestCase):
             target.write_text(changed, encoding='utf-8')
             self.assertIn('/: Twitter title must match search title',
                           check_search.audit(root, [page], self.site['url'])['errors'])
+
+    def test_search_audit_rejects_snippet_blocker_on_standalone_page(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            complete_audit_fixture(root, ROOT, [])
+            origin = self.site['url']
+            self.assertEqual(check_search.audit(root, [], origin)['errors'], [])
+            target = root / 'poker/10bb/index.html'
+            raw = target.read_text(encoding='utf-8')
+            tag = '<meta name="googlebot" content="max-snippet:0">'
+            target.write_text(raw.replace('</head>', tag + '</head>', 1), encoding='utf-8')
+            report = check_search.audit(root, [], origin)
+            self.assertEqual(report['status'], 'fail')
+            self.assertEqual(report['errors'], [
+                '/poker/10bb/: Google text snippet blocked by googlebot meta (max-snippet:0)'])
 
 if __name__=='__main__':unittest.main()
