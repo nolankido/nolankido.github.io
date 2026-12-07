@@ -29,6 +29,11 @@ cross_interest_queries=[
     ('living-well','organize notes','/technology/organize-public-notes/'),
     ('technology','personal productivity','/living-well/ai-and-personal-productivity/'),
 ]
+section_queries = [
+    ('what should I bring to my first live poker tournament', '/poker/first-live-tournament/#registration'),
+    ('how much does a poker tournament cost', '/poker/tournament-trip-budget/#three-numbers'),
+    ('poker tournament budget worksheet', '/poker/tournament-trip-budget/#worksheet'),
+]
 server=None
 if not OFFLINE:
     class Quiet(SimpleHTTPRequestHandler):
@@ -188,15 +193,20 @@ try:
                     expect(page.locator('h1')).to_have_text(record['title'])
                     page.go_back();expect(page.locator('#find-query')).to_have_value('')
                     assert page.locator('.find-item:not([hidden])').count()==len(items)
-                registration = '/poker/first-live-tournament/#registration'
-                set_query(page, 'what should I bring to my first live poker tournament')
-                section_link = page.locator(f'.find-section-matches a[href="{registration}"]')
-                expect(section_link).to_be_visible()
-                section_link.press('Enter')
-                expect(page).to_have_url(base + registration)
-                expect(page.locator('#registration')).to_be_in_viewport()
-                page.go_back()
-                expect(page.locator('#find-query')).to_have_value('')
+                for query, destination in section_queries:
+                    set_query(page, query)
+                    section_link = page.locator(f'.find-section-matches a[href="{destination}"]')
+                    expect(section_link).to_be_visible()
+                    section_link.focus()
+                    expect(section_link).to_be_focused()
+                    expect(section_link).to_be_in_viewport()
+                    page.keyboard.press('Enter')
+                    page.wait_for_url(base + destination, wait_until='load')
+                    page.evaluate('() => document.fonts.ready.then(() => true)')
+                    section_id = urlsplit(destination).fragment
+                    expect(page.locator(f'#{section_id}')).to_be_in_viewport()
+                    page.go_back()
+                    expect(page.locator('#find-query')).to_have_value('')
                 for interest,query,destination in cross_interest_queries:
                     page.locator('#find-interest').select_option(interest)
                     set_query(page,query)
