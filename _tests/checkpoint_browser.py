@@ -93,7 +93,8 @@ def final_hands(page, report, shots=None, width=390):
     enter(page, comparison.locator('summary'))
     expect(solution).to_contain_text('7 ÷ 35, or 20%')
     expect(solution).to_contain_text('7 ÷ 42, or about 16.7%')
-    expect(solution.locator('a')).to_have_attribute('href', '/poker/turn-and-river-decisions/#catching-a-bluff')
+    expect(solution.get_by_role('link', name='Revisit the river call explanation')).to_have_attribute(
+        'href', '/poker/turn-and-river-decisions/#catching-a-bluff')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
     report['river_comparisons'] += 1
 
@@ -138,6 +139,37 @@ def river_comparison_repair(page, origin):
     expect(answer.locator('summary')).to_be_focused()
     page.keyboard.press('Enter')
     expect(answer.locator(':scope > div')).to_contain_text('7 ÷ 42, or about 16.7%')
+
+
+def river_raise_practice(page, origin):
+    comparison = ROUTE + '#course-hand-call-comparison'
+    practice = '/poker/practice-room/#price-after-raise'
+    for width in (320, 1440):
+        page.set_viewport_size({'width': width, 'height': 900})
+        page.goto(origin + comparison)
+        answer = page.locator('#course-hand-call-comparison-answer')
+        enter(page, answer.locator('summary'))
+        link = answer.locator(f'a[href="{practice}"]')
+        expect(link).to_be_visible()
+        enter(page, link)
+        page.wait_for_url(origin + practice, wait_until='load')
+        expect(page.locator('#price-after-raise')).to_be_in_viewport()
+        expect(page.locator('#price-after-raise + p')).to_contain_text('what pot share makes a call break even?')
+        feedback = page.locator('#price-after-raise + p + details')
+        expect(feedback.locator('div')).to_be_hidden()
+        page.keyboard.press('Tab')
+        expect(feedback.locator('summary')).to_be_focused()
+        page.keyboard.press('Enter')
+        expect(feedback.locator('div')).to_be_visible()
+        expect(feedback.locator('div')).to_contain_text('8 / 34 = 23.5%')
+        page.keyboard.press('Tab')
+        back = feedback.locator(f'a[href="{comparison}"]')
+        expect(back).to_be_focused()
+        expect(back).to_be_in_viewport()
+        page.keyboard.press('Enter')
+        page.wait_for_url(origin + comparison, wait_until='load')
+        expect(page.locator('#course-hand-call-comparison')).to_be_in_viewport()
+        expect(answer.locator(':scope > div')).to_be_hidden()
 
 
 def main():
@@ -207,6 +239,7 @@ def main():
                 report['search_arrivals']+=1
             comparison_arrivals(page, origin)
             river_comparison_repair(page, origin)
+            river_raise_practice(page, origin)
             page.goto(origin + ROUTE)
             with page.expect_download() as event:page.locator('main a[download][href="/downloads/poker-beginner-checkpoint.txt"]').click()
             download=event.value
@@ -236,6 +269,7 @@ def main():
             final_hands(static,report)
             repair_retries(static, origin, report)
             river_comparison_repair(static, origin)
+            river_raise_practice(static, origin)
             static.goto(origin + ROUTE)
             outline = static.locator('.reader-outline').first
             enter(static, outline.locator('summary'))

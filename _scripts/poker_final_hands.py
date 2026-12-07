@@ -6,6 +6,7 @@ import re
 
 DATA = '_source/poker/final-hands.json'
 ROUTE = '/poker/beginner-checkpoint/'
+CALL_PRICE_PRACTICE = '/poker/practice-room/#price-after-raise'
 SEATS = ['first seat', 'next seat', 'cutoff', 'button', 'small blind', 'big blind']
 
 
@@ -113,7 +114,8 @@ def render(root, cards):
         + paragraphs(workings) +
         '<p>The same call needs a smaller share of a larger final pot. To judge a call, you still need an estimate of '
         'the share your hand can win against the opponent’s possible hands, including ties.</p>'
-        '<p><a href="/poker/turn-and-river-decisions/#catching-a-bluff">Revisit the river call explanation</a>.</p></div></details></section>'
+        '<p><a href="/poker/turn-and-river-decisions/#catching-a-bluff">Revisit the river call explanation</a>, '
+        f'or <a href="{CALL_PRICE_PRACTICE}">practice a river call after you’ve already bet</a>.</p></div></details></section>'
     )
     return ('<section class="course-final" aria-labelledby="course-hand"><h2 id="course-hand">Finish with a complete hand.</h2>'
             '<p>After the six lessons, close them and try Hand A. Say or write your reason at each stop before opening feedback. Then continue to the next street. Later cards and the result start closed so you can reason from what is known at that moment. These are fixed fictional lines, not recommended betting sequences.</p>'
@@ -147,7 +149,8 @@ def workbook(root):
     prompt, _ = compare_river_calls(hands)
     lines += ['COMPARE THE TWO RIVER CALL PRICES', 'Try this after Hand B.', prompt,
               'Hand A’s break-even share:', 'Hand B’s break-even share:', 'What made the prices differ:',
-              'Compare: https://nolankido.com' + ROUTE + '#course-hand-call-comparison', '',
+              'Compare: https://nolankido.com' + ROUTE + '#course-hand-call-comparison',
+              'Practice a river call after a raise at https://nolankido.com' + CALL_PRICE_PRACTICE, '',
               'Without looking, I could explain:', 'One repair and the section to revisit:', 'On my later attempt, what changed:',
               'These are self-check notes, not a skill score. No answers are sent to the website.', '']
     return '\n'.join(lines)

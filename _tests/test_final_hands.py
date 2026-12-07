@@ -124,7 +124,10 @@ class FinalHandTests(unittest.TestCase):
         workbook = (ROOT / 'downloads/poker-beginner-study-card.txt').read_text()
         self.assertIn(prompt, workbook)
         self.assertIn(final.ROUTE + '#course-hand-call-comparison', workbook)
+        self.assertIn(final.CALL_PRICE_PRACTICE, workbook)
+        self.assertIn(final.CALL_PRICE_PRACTICE, {link.get('href') for link in answer.iter('a')})
         self.assertNotIn('7 ÷ 42', workbook)
+        self.assertNotIn('23.5%', workbook)
         page = next(page for page in build.public_pages() if page['path'] == final.ROUTE)
         passages = {entry['anchor']: entry['text'] for entry in poker_finder.guide_sections(ROOT, page, {})}
         self.assertIn(prompt, passages['course-hand-call-comparison'])
