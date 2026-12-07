@@ -227,6 +227,75 @@ def study_section_browser(browser, origin, errors):
         context.close()
 
 
+def restore_study_list_browser(browser, origin, errors):
+    context, page, requests = shelf_page(browser, origin, errors, 320)
+    try:
+        for query in ('river call prices', 'Try six fresh situations'):
+            add_shelf_card(page, 'poker-beginner-checkpoint', query)
+        add_shelf_card(page, 'external-nj-dge-information', 'Internet gaming')
+        with page.expect_download() as pending:
+            page.locator('#finder-shelf-download').click()
+        download = pending.value
+        original = Path(download.path()).read_bytes()
+        file = {'name': download.suggested_filename, 'mimeType': 'text/markdown', 'buffer': original}
+
+        page.reload()
+        page.wait_for_load_state('networkidle')
+        initial_requests, initial_url = list(requests), page.url
+        expect(page.locator('#finder-shelf')).to_be_hidden()
+        open_list = page.get_by_text('Open a saved study list', exact=True)
+        expect(open_list).to_be_visible()
+        open_list.focus()
+        open_list.press('Enter')
+        picker = page.get_by_label('Study list file', exact=True)
+        expect(picker).to_be_visible()
+        picker.set_input_files(file)
+        status = page.locator('#finder-restore-status')
+        expect(status).to_contain_text('Restored 3 links.')
+        saved_text = page.locator('#finder-shelf-text')
+        assert saved_text.input_value().encode() == original
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+        picker.set_input_files(file)
+        expect(status).to_contain_text('3 already on your list.')
+        expect(page.locator('#finder-shelf-count')).to_contain_text('3 of 12')
+
+        picker.set_input_files({**file, 'buffer': b'# Private notes\nhttps://example.com/\n'})
+        expect(status).to_contain_text('Choose a Markdown study list from Poker Find.')
+        assert saved_text.input_value().encode() == original
+
+        extra = "# My poker study list\n\n## Private title\n\nhttps://nolankido.com/poker/glossary/#big-blind\n\n## Unknown link\n\nhttps://example.com/private-note\n"
+        picker.set_input_files({**file, 'buffer': extra.encode()})
+        expect(status).to_contain_text('Restored 1 link.')
+        expect(status).to_contain_text('1 unavailable in Poker Find.')
+        expect(page.locator('#finder-shelf-count')).to_contain_text('4 of 12')
+        content = saved_text.input_value()
+        assert 'https://nolankido.com/poker/glossary/#big-blind' in content.splitlines()
+        assert 'Private title' not in content and 'example.com' not in content
+
+        existing_links = page.locator('#finder-shelf-list a').evaluate_all('links => links.map(link => link.getAttribute("href"))')
+        catalogue_links = page.locator('[data-finder-card] h3 a').evaluate_all('links => links.map(link => link.getAttribute("href"))')
+        extra_links = [href for href in catalogue_links if href not in existing_links][:9]
+        overflow = '# My poker study list\r\n' + ''.join(f'\r\n## Entry\r\n\r\n{public_url(href)}\r\n' for href in extra_links)
+        picker.set_input_files({**file, 'buffer': overflow.encode('utf-8-sig')})
+        expect(status).to_contain_text('Restored 8 links.')
+        expect(status).to_contain_text('The list is full. 1 could not fit.')
+        expect(page.locator('#finder-shelf-count')).to_contain_text('12 of 12')
+        final_links = page.locator('#finder-shelf-list a').evaluate_all('links => links.map(link => link.getAttribute("href"))')
+        assert set(final_links) == set(existing_links + extra_links[:8])
+        assert_shelf_private(context, page, requests, initial_requests, initial_url)
+
+        anchor = '#course-hand-call-comparison'
+        destination = '/poker/beginner-checkpoint/' + anchor
+        comparison = page.locator(f'#finder-shelf-list a[href="{destination}"]')
+        comparison.focus()
+        comparison.press('Enter')
+        expect(page).to_have_url(origin + destination)
+        expect(page.locator(anchor + '-answer > div')).to_be_hidden()
+    finally:
+        context.close()
+
+
 def study_copy_focus_browser(browser, origin, errors):
     """A current copy failure explains recovery without taking moved focus."""
     context, page, requests = shelf_page(browser, origin, errors, 320)
@@ -490,6 +559,7 @@ def study_list_browser(browser, origin, errors, dest):
         context.close()
     study_copy_focus_browser(browser, origin, errors)
     study_section_browser(browser, origin, errors)
+    restore_study_list_browser(browser, origin, errors)
 
 def main():
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))

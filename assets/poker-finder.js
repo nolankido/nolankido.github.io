@@ -101,11 +101,18 @@
   const shelfStatus = document.getElementById('finder-shelf-status');
   const shelfPreview = document.getElementById('finder-shelf-preview');
   const shelfText = document.getElementById('finder-shelf-text');
+  const shelfRestore = document.getElementById('finder-restore');
+  const shelfFile = document.getElementById('finder-shelf-file');
+  const restoreStatus = document.getElementById('finder-restore-status');
+  const studyTitle = '# My poker study list';
+  const studyLimit = 12;
+  const publicStudyURL = href => href.startsWith('/') ? 'https://nolankido.com' + href : href;
   const chosen = new Map();
   let exportURL;
   let exportText = '';
   let shelfRevision = 0;
   let copyAttempt = 0;
+  let restoreAttempt = 0;
   function releaseExport() {
     shelfDownload.hidden = true;
     shelfDownload.removeAttribute('href');
@@ -119,12 +126,14 @@
     shelfPreview.open = true;
     if (select) { shelfText.focus(); shelfText.select(); }
   }
-  function studyKey(card) {
-    return card.matchingSection ? card.el.dataset.id + '#' + card.matchingSection.anchor : card.el.dataset.id;
+  function studyDestination(card, section) {
+    const id = card.el.dataset.id;
+    if (!section) return {key: id, href: card.url};
+    return {key: id + '#' + section.anchor, href: card.url + '#' + section.anchor, heading: section.heading};
   }
   function refreshSaveButton(card) {
     if (!card.saveButton) return;
-    const saved = chosen.has(studyKey(card));
+    const saved = chosen.has(card.matchingSection?.key || card.el.dataset.id);
     card.saveButton.setAttribute('aria-pressed', String(saved));
     const target = card.matchingSection ? ' section' : '';
     card.saveButton.textContent = saved ? 'Remove' + target + ' from study list' : 'Add' + target + ' to study list';
@@ -137,7 +146,7 @@
     shelfStatus.textContent = '';
     shelf.hidden = chosen.size === 0;
     shelfList.replaceChildren();
-    const lines = ['# My poker study list', '', 'Public links selected on Nolan Kido Poker. This is a snapshot, not a new source review.', ''];
+    const lines = [studyTitle, '', 'Public links selected on Nolan Kido Poker. This is a snapshot, not a new source review.', ''];
     cards.forEach(refreshSaveButton);
     const entries = Array.from(chosen.values()).sort((a, b) => a.card.index - b.card.index);
     for (const saved of entries) {
@@ -152,21 +161,18 @@
       remove.setAttribute('aria-label', 'Remove ' + title + ' from study list');
       remove.addEventListener('click', () => { chosen.delete(saved.key); renderShelf(index); });
       li.appendChild(remove); shelfList.appendChild(li);
-      const url = saved.href.startsWith('/') ? 'https://nolankido.com' + saved.href : saved.href;
-      lines.push('## ' + title, '', url, '');
+      lines.push('## ' + title, '', publicStudyURL(saved.href), '');
       for (const para of Array.from(card.el.children).filter(el => el.tagName === 'P' && !el.classList.contains('finder-excerpt') && !el.classList.contains('finder-jump'))) {
         const details = para.cloneNode(true);
         for (const link of details.querySelectorAll('a[href]')) {
-          const href = link.getAttribute('href');
-          const address = href.startsWith('/') ? 'https://nolankido.com' + href : href;
-          link.textContent = '[' + link.textContent + '](' + address + ')';
+          link.textContent = '[' + link.textContent + '](' + publicStudyURL(link.getAttribute('href')) + ')';
         }
         lines.push(details.textContent, '');
       }
     }
     exportText = chosen.size ? lines.join('\n') : '';
     shelfText.value = exportText;
-    shelfCount.textContent = chosen.size + ' of 12 places used. This list clears when the page reloads; download or copy it to keep it.';
+    shelfCount.textContent = `${chosen.size} of ${studyLimit} places used. Download this list to reopen it after reloading the page.`;
     if (chosen.size) {
       try {
         exportURL = URL.createObjectURL(new Blob([exportText], {type: 'text/markdown;charset=utf-8'}));
@@ -184,21 +190,79 @@
       else input.focus();
     }
   }
+  function restoreStudyLinks(urls) {
+    const catalogue = new Map();
+    for (const card of cards) {
+      const sections = card.passages.filter(section => section.anchor);
+      for (const section of [null, ...sections]) {
+        const entry = studyDestination(card, section);
+        catalogue.set(publicStudyURL(entry.href), {...entry, card});
+      }
+    }
+    let restored = 0, alreadySaved = 0, unavailable = 0, noRoom = 0;
+    for (const url of new Set(urls)) {
+      const entry = catalogue.get(url);
+      if (!entry) unavailable += 1;
+      else if (chosen.has(entry.key)) alreadySaved += 1;
+      else if (chosen.size === studyLimit) noRoom += 1;
+      else {
+        chosen.set(entry.key, entry);
+        restored += 1;
+      }
+    }
+    if (restored) renderShelf();
+    const messages = [`Restored ${restored} ${restored === 1 ? 'link' : 'links'}.`];
+    if (alreadySaved) messages.push(`${alreadySaved} already on your list.`);
+    if (unavailable) messages.push(`${unavailable} unavailable in Poker Find.`);
+    if (noRoom) messages.push(`The list is full. ${noRoom} could not fit.`);
+    restoreStatus.textContent = messages.join(' ');
+  }
+  async function restoreStudyList() {
+    const attempt = ++restoreAttempt;
+    const file = shelfFile.files[0];
+    shelfFile.value = '';
+    if (!file) return;
+    restoreStatus.textContent = '';
+    if (file.size > 64 * 1024) {
+      restoreStatus.textContent = 'Choose a study list file up to 64 KB.';
+      return;
+    }
+    let text;
+    try {
+      text = await file.text();
+    } catch (_) {
+      if (attempt === restoreAttempt) restoreStatus.textContent = 'Unable to read this file. Try selecting it again.';
+      return;
+    }
+    if (attempt !== restoreAttempt) return;
+    // Read only the URL under each export heading. Titles and notes come from the public catalogue.
+    const [title] = text.trimStart().split(/\r?\n/, 1);
+    const urls = Array.from(text.matchAll(/^## [^\r\n]+\r?\n(?:[ \t]*\r?\n)*(https?:\/\/\S+)[ \t]*$/gm), match => match[1]);
+    if (title !== studyTitle || !urls.length) {
+      restoreStatus.textContent = 'Choose a Markdown study list from Poker Find.';
+      return;
+    }
+    restoreStudyLinks(urls);
+  }
   if ([shelf, shelfList, shelfCount, shelfDownload, shelfCopy, shelfStatus, shelfPreview, shelfText].every(Boolean)) {
     shelf.hidden = true;
+    if (shelfRestore && shelfFile && restoreStatus) {
+      shelfRestore.hidden = false;
+      shelfFile.addEventListener('change', restoreStudyList);
+    }
     cards.forEach(card => {
       const button = card.saveButton;
       if (!button) return;
       button.hidden = false;
       button.addEventListener('click', () => {
-        const key = studyKey(card);
+        const destination = card.matchingSection || studyDestination(card);
+        const key = destination.key;
         if (chosen.has(key)) chosen.delete(key);
-        else if (chosen.size < 12) {
-          const destination = card.matchingSection || {href: card.url};
-          chosen.set(key, {key, card, ...destination});
+        else if (chosen.size < studyLimit) {
+          chosen.set(key, {...destination, card});
         } else {
           copyAttempt += 1;
-          shelfCount.textContent = '12 of 12 places used. Remove an item below before adding another.';
+          shelfCount.textContent = `${studyLimit} of ${studyLimit} places used. Remove an item below before adding another.`;
           shelfStatus.textContent = '';
           shelfList.querySelector('.finder-shelf-remove').focus();
           return;
@@ -233,7 +297,13 @@
       }
       shelfStatus.textContent = 'Download requested. If no file appears, copy the list or use the complete text below.';
     });
-    document.getElementById('finder-shelf-clear').addEventListener('click', () => {chosen.clear(); renderShelf(); input.focus();});
+    document.getElementById('finder-shelf-clear').addEventListener('click', () => {
+      restoreAttempt += 1;
+      if (restoreStatus) restoreStatus.textContent = '';
+      chosen.clear();
+      renderShelf();
+      input.focus();
+    });
     window.addEventListener('pagehide', event => { if (!event.persisted) releaseExport(); });
     renderShelf();
   }
@@ -265,9 +335,7 @@
       const found = groups.length && selected;
       excerpt.hidden = !found;
       // A matching passage without an anchor has no honest section jump.
-      card.matchingSection = found && selected.anchor ? {
-        anchor: selected.anchor, href: card.url + '#' + selected.anchor, heading: selected.heading
-      } : null;
+      card.matchingSection = found && selected.anchor ? studyDestination(card, selected) : null;
       jump.hidden = !card.matchingSection;
       refreshSaveButton(card);
       const link = jump.querySelector('a');
