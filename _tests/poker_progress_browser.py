@@ -430,6 +430,64 @@ def check_imports(browser, origin, errors, report):
         context.close()
 
 
+def check_earlier_progress(browser, origin, errors, report):
+    context, page = progress_page(browser, origin, errors)
+    try:
+        observed = request_watch(page)
+        baseline = state(page)
+        config = json.loads(page.locator('#poker-progress-data').text_content())
+        earlier = copy.deepcopy(baseline)
+        earlier['revision'] = config['compatibleRevisions'][0]
+        assert earlier['revision'] != baseline['revision']
+        earlier['lessons'][LESSONS[0]] = 'practiced'
+        earlier['lessons'][LESSONS[1]] = 'revisit'
+        earlier['next'] = 'practice:' + LESSONS[1]
+        raw = json_text(earlier)
+        restored = {**earlier, 'revision': baseline['revision']}
+
+        paste_import(page, raw)
+        preview = page.locator('#progress-import-preview')
+        expect(preview).to_contain_text('from an earlier version')
+        assert_state(page, baseline)
+        enter(page, page.locator('#progress-cancel-import'))
+        expect(preview).not_to_be_visible()
+        assert_state(page, baseline)
+        import_file(page, raw)
+        expect(preview).to_contain_text('from an earlier version')
+        apply_import(page)
+        assert_state(page, restored)
+        expect(page.locator('#progress-remember')).not_to_be_checked()
+        private_actions(context, page, observed)
+        report['earlier_records'] += 1
+    finally:
+        context.close()
+
+    # Seed only once so reload exercises the current record written by the page.
+    init = ('if (!__progressTest.get(' + json.dumps(KEY) + ')) '
+            '__progressTest.put(' + json.dumps(KEY) + ', ' + json.dumps(raw) + ');')
+    context, page = progress_page(browser, origin, errors, init=init)
+    try:
+        observed = request_watch(page)
+        assert_state(page, earlier)
+        expect(page.locator('#progress-status')).to_contain_text('from an earlier version')
+        expect(page.locator('#progress-remember')).to_be_checked()
+        assert page.evaluate('key => __progressTest.get(key)', KEY) == raw
+        assert all(call['op'] != 'set' for call in page.evaluate('__progressTest.calls'))
+
+        mark(page, LESSONS[2], 'working')
+        restored['lessons'][LESSONS[2]] = 'working'
+        assert_state(page, restored)
+        assert stored(page) == restored
+        private_actions(context, page, observed, saved=True)
+        page.reload()
+        page.wait_for_load_state('networkidle')
+        assert_state(page, restored)
+        expect(page.locator('#progress-status')).not_to_contain_text('from an earlier version')
+        report['earlier_records'] += 1
+    finally:
+        context.close()
+
+
 def check_navigation(browser, origin, errors, report):
     context, page = progress_page(browser, origin, errors)
     try:
@@ -942,7 +1000,7 @@ def main():
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
     errors = []
-    report = {'layouts': 0, 'navigation': 0, 'import_flows': 0, 'rejected_imports': 0,
+    report = {'layouts': 0, 'navigation': 0, 'import_flows': 0, 'earlier_records': 0, 'rejected_imports': 0,
               'storage': 0, 'cross_tab': 0, 'read_races': 0, 'export_failures': 0, 'fallbacks': 0}
     try:
         with sync_playwright() as playwright:
@@ -954,6 +1012,7 @@ def main():
                 check_ui(browser, origin, errors, report, shots)
                 check_navigation(browser, origin, errors, report)
                 check_imports(browser, origin, errors, report)
+                check_earlier_progress(browser, origin, errors, report)
                 check_storage(browser, origin, errors, report)
                 check_cross_tab(browser, origin, errors, report)
                 check_read_races(browser, origin, errors, report)
