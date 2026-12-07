@@ -1,4 +1,5 @@
 """Live checker unit tests use fake responses, never public requests."""
+from email.message import Message
 from io import BytesIO
 from pathlib import Path
 import sys
@@ -13,6 +14,10 @@ class Response(BytesIO):
     def __init__(self, code, body):
         super().__init__(body)
         self.code = code
+        self.headers = Message()
+
+    def geturl(self):
+        return check_live.ORIGIN + '/'
 
 class LiveCheckTests(unittest.TestCase):
     def test_exact_success_and_read_only_method(self):

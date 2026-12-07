@@ -1,4 +1,4 @@
-"""Inspect generated-page metadata without losing conflicting crawl directives."""
+"""Inspect HTML metadata and HTTP crawler directives for search blockers."""
 from collections import defaultdict
 import re
 
@@ -6,6 +6,9 @@ SINGLETONS = frozenset({'description', 'og:url', 'og:title', 'og:description',
                         'og:image', 'twitter:image', 'twitter:title',
                         'twitter:description'})
 SNIPPET_BLOCKERS = frozenset({'nosnippet', 'max-snippet:0'})
+INDEX_BLOCKERS = frozenset({'noindex', 'none'})
+RULES_WITH_VALUES = frozenset({'max-snippet', 'max-image-preview', 'max-video-preview',
+                               'unavailable_after'})
 
 
 def crawler_field(name):
@@ -15,6 +18,22 @@ def crawler_field(name):
 def directives(value):
     # Preserve colon-qualified values such as max-image-preview: none.
     return set(re.split(r'[,\s]+', re.sub(r'\s*:\s*', ':', value.lower())))
+
+
+def google_header_blockers(values):
+    """Find rules that suppress Google web indexing or snippets in X-Robots-Tag."""
+    blockers = set()
+    for value in values:
+        agent = None
+        for rule in value.lower().split(','):
+            prefix, colon, remainder = rule.strip().partition(':')
+            prefix = prefix.rstrip()
+            # A crawler prefix scopes subsequent rules in the same header.
+            if colon and prefix not in RULES_WITH_VALUES and re.fullmatch(r'[a-z0-9_-]+', prefix):
+                agent, rule = prefix, remainder
+            if agent in (None, 'googlebot'):
+                blockers.update(directives(rule) & (INDEX_BLOCKERS | SNIPPET_BLOCKERS))
+    return sorted(blockers)
 
 
 def inspect_metadata(meta, *, expected_noindex):
@@ -38,7 +57,7 @@ def inspect_metadata(meta, *, expected_noindex):
     crawl_directives = {name: set().union(*(directives(value) for value in values))
                         for name, values in fields.items() if crawler_field(name)}
     global_noindex = 'noindex' in crawl_directives.get('robots', ())
-    blocking = sorted(name for name, tokens in crawl_directives.items() if tokens & {'noindex', 'none'})
+    blocking = sorted(name for name, tokens in crawl_directives.items() if tokens & INDEX_BLOCKERS)
     if expected_noindex and not global_noindex:
         errors.append('Robots directive disagrees with explicit crawl policy')
     elif not expected_noindex and blocking:
