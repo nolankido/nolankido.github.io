@@ -12,6 +12,7 @@ from learning_path_browser import SPACING
 
 ROUTE = '/poker/beginner-practice/'
 UNITS = json.loads((ROOT / '_source/poker/beginner-practice.json').read_text())['units']
+DIFFERENT_QUESTION = 'Try a different question (new tab)'
 
 
 def enter(page, element):
@@ -22,6 +23,36 @@ def enter(page, element):
 def choose(page, item, value):
     item.locator('input[value="' + str(value) + '"]').focus()
     page.keyboard.press('Space')
+
+
+def check_different_question(page, row, origin, case):
+    fragment = '#exercise-' + case['id']
+    link = row.get_by_role('link', name=DIFFERENT_QUESTION)
+    expect(link).to_have_attribute('href', ROUTE + fragment)
+    parent_url = page.url
+    rows = page.locator('[data-drill-review-list] > li')
+    results = rows.all_inner_texts()
+    with page.context.expect_page() as opening:
+        enter(page, link)
+    fresh = opening.value
+    try:
+        expect(fresh).to_have_url(origin + ROUTE + fragment)
+        expect(fresh.locator('[data-drill-case]:visible')).to_have_id(fragment[1:])
+        case_view = fresh.locator(fragment)
+        expect(case_view.locator('h3')).to_be_in_viewport()
+        expect(case_view.locator('[data-drill-choices]')).to_be_hidden()
+        expect(case_view.locator('[data-drill-answer]')).to_be_hidden()
+        expect(case_view.locator('input:checked')).to_have_count(0)
+        assert fresh.evaluate('window.opener === null')
+        enter(fresh, case_view.locator('[data-drill-choices-button]'))
+        choose(fresh, case_view, case['correct'])
+        enter(fresh, case_view.locator('[data-drill-check]'))
+        expect(case_view.locator('[data-drill-status]')).to_contain_text('Your choice matches')
+    finally:
+        fresh.close()
+    expect(page).to_have_url(parent_url)
+    expect(page.locator('#practice-review-title')).to_be_visible()
+    assert rows.all_inner_texts() == results
 
 
 def check_practice_skips(page, origin):
@@ -53,6 +84,7 @@ def check_practice_skips(page, origin):
         expect(rows).to_have_count(len(cases))
         expect(rows.filter(has_text='Skipped for now')).to_have_count(len(cases))
         expect(rows.get_by_role('link', name='Review this idea')).to_have_count(0)
+        expect(rows.get_by_role('link', name=DIFFERENT_QUESTION)).to_have_count(0)
         expect(page.locator('[data-drill-skip]')).to_be_hidden()
 
         enter(page, rows.first.get_by_role('button', name='Try question 1', exact=True))
@@ -143,6 +175,7 @@ def check_recap_retries(page, origin):
             else:
                 expect(rows.nth(1)).to_contain_text('Revisit after an uncertain or different answer')
         expect(rows.get_by_role('button', name='Retry question 2')).to_have_count(1)
+        expect(rows.get_by_role('link', name=DIFFERENT_QUESTION)).to_have_count(0)
         expect(rows.nth(0).get_by_role('button')).to_have_count(0)
         expect(rows.nth(2).get_by_role('button')).to_have_count(0)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
@@ -155,7 +188,8 @@ def main():
     shots = Path(os.environ['SCREENSHOT_DIR']) if os.environ.get('SCREENSHOT_DIR') else None
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
-    report = {'changed_questions': 0, 'mixed_questions': 0, 'lesson_arrivals': 0, 'fallbacks': 0, 'axe': []}
+    report = {'changed_questions': 0, 'mixed_questions': 0, 'different_questions': 0,
+              'lesson_arrivals': 0, 'fallbacks': 0, 'axe': []}
     errors = []
     try:
         with sync_playwright() as pw:
@@ -271,16 +305,19 @@ def main():
                         choose(page, item, (case['correct'] + 1) % 3)
                         enter(page, item.locator('[data-drill-check]'))
                         expect(item.locator('[data-drill-status]')).to_contain_text('Compare your reason')
+                    elif index == 2 and set_number == 0:
+                        enter(page, item.locator('[data-drill-unsure]'))
                     else:
                         enter(page, item.locator('[data-drill-choices-button]'))
                         choose(page, item, case['correct'])
                         enter(page, item.locator('[data-drill-check]'))
                     enter(page, page.locator('[data-drill-next]'))
                     report['mixed_questions'] += 1
-                expect(page.locator('[data-drill-review-list] > li')).to_have_count(6)
+                rows = page.locator('[data-drill-review-list] > li')
+                expect(rows).to_have_count(6)
                 if set_number == 0:
-                    rows = page.locator('[data-drill-review-list] > li')
                     expect(rows.first).to_contain_text('Revisit')
+                    expect(rows.get_by_role('link', name=DIFFERENT_QUESTION)).to_have_count(2)
                     other_rows = rows.all_inner_texts()[1:]
                     first_case = UNITS[3]['cases'][0]
                     enter(page, rows.first.get_by_role('button', name='Retry question 1'))
@@ -294,7 +331,12 @@ def main():
                     enter(page, page.get_by_role('button', name='Back to review'))
                     expect(rows.first).to_contain_text('Choice matched on the latest attempt')
                     assert rows.all_inner_texts()[1:] == other_rows
+                    for row, alternative in ((rows.first, UNITS[3]['cases'][1]),
+                                             (rows.nth(2), UNITS[5]['cases'][0])):
+                        check_different_question(page, row, origin, alternative)
+                        report['different_questions'] += 1
                 else:
+                    expect(rows.get_by_role('link', name=DIFFERENT_QUESTION)).to_have_count(0)
                     expect(page.locator('[data-drill-review-list]')).to_contain_text('without an example shown')
             assert len(set(used)) == 18
             enter(page, page.locator('[data-drill-mix]'))
@@ -347,7 +389,7 @@ def main():
             browser.close()
     finally:
         server.shutdown(); server.server_close()
-    print('PASS: worked examples, 18 changed questions at four widths, three mixed sets, skip and recap retries, exact lesson/search arrivals, print, native fallbacks and privacy.')
+    print('PASS: worked examples, 18 changed questions at four widths, three mixed sets, skip and recap retries, different questions from mixed recaps, lesson/search arrivals, print, native fallbacks and privacy.')
     print(json.dumps(report, indent=2))
 
 

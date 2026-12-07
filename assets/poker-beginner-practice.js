@@ -165,6 +165,16 @@
         });
         li.append(' ', attempt);
       }
+      if (mixed && item.revisit) {
+        const skillQuestions = all.filter(question => question.unit === item.unit);
+        const alternative = skillQuestions[(skillQuestions.indexOf(item) + 1) % skillQuestions.length];
+        const followup = document.createElement('a');
+        followup.href = location.pathname + '#' + alternative.el.id;
+        followup.target = '_blank';
+        followup.rel = 'noopener';
+        followup.textContent = 'Try a different question (new tab)';
+        li.append(' ', followup);
+      }
       return li;
     });
     review.replaceChildren(...rows);
