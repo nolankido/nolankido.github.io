@@ -188,6 +188,15 @@ try:
                     expect(page.locator('h1')).to_have_text(record['title'])
                     page.go_back();expect(page.locator('#find-query')).to_have_value('')
                     assert page.locator('.find-item:not([hidden])').count()==len(items)
+                registration = '/poker/first-live-tournament/#registration'
+                set_query(page, 'what should I bring to my first live poker tournament')
+                section_link = page.locator(f'.find-section-matches a[href="{registration}"]')
+                expect(section_link).to_be_visible()
+                section_link.press('Enter')
+                expect(page).to_have_url(base + registration)
+                expect(page.locator('#registration')).to_be_in_viewport()
+                page.go_back()
+                expect(page.locator('#find-query')).to_have_value('')
                 for interest,query,destination in cross_interest_queries:
                     page.locator('#find-interest').select_option(interest)
                     set_query(page,query)
