@@ -14,7 +14,7 @@ import practical_discovery
 from reviewed_release import read as reviewed_bytes
 import turn35_cross_interest_history as history
 
-RELEASE = "da8de1e4022490c851a618778c564cedaf70f03c"
+RELEASE = "156bd2f3bd6fa4c2ccbdbfb3e968687848b30058"
 
 ROUTE = "/technology/ai-poker-video-evidence/"
 SOURCE = ROOT / "_source/technology/ai-poker-video-evidence.html"
