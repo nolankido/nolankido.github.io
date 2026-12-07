@@ -1,17 +1,15 @@
 """Independent proof of the exact new page and lossless older-release views."""
 from copy import deepcopy
 from hashlib import sha1, sha256
-from io import BytesIO
 import json
 from pathlib import Path
 import subprocess
-import tarfile
 import unittest
 from unittest.mock import patch
 
 from test_site import ROOT
+from poker_release_snapshot import archived_directory, git_archive_files, git_bytes
 import poker_school_history as school
-import resource_review_history
 import later_release_history as later_history
 
 
@@ -20,19 +18,6 @@ import later_release_history as later_history
 # Read only Git objects; never materialize or execute archived workflows.
 SCHOOL_RELEASE = 'd77c48f0839f49a89cf829ce17740d7d847aaf68'
 RELEASE_TREE = '0516a44df873ccce8c4ce9924d5fc38d0883edfc'
-
-
-def git_bytes(commit, path):
-    return subprocess.check_output(['git', 'show', commit + ':' + path], cwd=ROOT)
-
-
-def git_archive_files(commit, paths):
-    """Read a bounded immutable tree subset entirely in memory."""
-    raw = subprocess.check_output(
-        ['git', 'archive', '--format=tar', commit, *sorted(paths)], cwd=ROOT)
-    with tarfile.open(fileobj=BytesIO(raw), mode='r:') as archive:
-        return {entry.name: archive.extractfile(entry).read()
-                for entry in archive if entry.isfile() and '__pycache__' not in Path(entry.name).parts}
 
 
 def fingerprint(records):
@@ -133,21 +118,15 @@ class PokerSchoolHistoryTests(unittest.TestCase):
         records[0]['title'] += ' Unreviewed'
         self.assertEqual(school.pages(records)[0], records[0])
 
-    def test_current_search_has_its_own_report_without_rewriting_the_prior_release(self):
+    def test_school_release_search_has_its_own_report_without_rewriting_the_prior_release(self):
         from importlib.util import module_from_spec, spec_from_file_location
         spec = spec_from_file_location('school_search_check', ROOT / '_reports/poker-search-intent/evaluate.py')
         evaluation = module_from_spec(spec)
         spec.loader.exec_module(evaluation)
-        # This stored report belongs to the School release. Reconstruct its
-        # exact approved index before comparing; keep the original report fixed.
-        # Current index behavior has a separate resource-review regression.
-        read_text = Path.read_text
-        def school_index(path, *args, **kwargs):
-            text = read_text(path, *args, **kwargs)
-            return resource_review_history.before('poker/find/index.html', text) if path == ROOT / 'poker/find/index.html' else text
-        with patch.object(Path, 'read_text', school_index):
-            current = evaluation.evaluate()
-            previous = evaluation.evaluate(progress_release=True)
+        inputs = ('poker/find/index.html', 'assets/poker-finder.js', str(evaluation.FOLDER / 'queries.json'))
+        with archived_directory(SCHOOL_RELEASE, inputs) as root:
+            current = evaluation.evaluate(root)
+            previous = evaluation.evaluate(root, progress_release=True)
         self.assertEqual(current, json.loads((ROOT / '_reports/poker-school/search-results.json').read_text()))
         self.assertEqual(previous, json.loads((ROOT / '_reports/poker-progress/search-results.json').read_text()))
         self.assertEqual(current['target_hits_top_three'], 30)

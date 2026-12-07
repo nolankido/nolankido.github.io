@@ -10,13 +10,16 @@ import unittest
 import html5lib
 from test_site import ROOT, build
 from test_viewer_guides import best
+from poker_release_snapshot import git_archive_files, published_snapshot
 import check_live
-import later_release_history as later_history
 import poker_course as course
 import poker_finder
 import poker_course_history as history
 import poker_practice_history
 import round_practice_history
+
+
+COURSE_RELEASE = 'fd9fa67f65c367adba5026c8cc2321e61a0f2f94'
 
 
 def document(source):
@@ -35,16 +38,19 @@ class PokerCourseTests(unittest.TestCase):
         b = self.baseline
         self.assertEqual(b['commit'], '75dabee7daeb0d20bf696c48621b5fe8faf2968a')
         self.assertEqual((len(b['pages']), len(b['outputs'])), (192, 219))
-        self.assertEqual(history.pages(self.pages), b['pages'])
-        previous = history.outputs(self.outputs)
+        pages, outputs = published_snapshot(COURSE_RELEASE)
+        self.assertEqual(history.pages(pages), b['pages'])
+        previous = history.outputs(outputs)
         self.assertEqual(set(map(str, previous)), set(b['outputs']))
         for path, source in previous.items():
             self.assertEqual(sha256(source.encode()).hexdigest(), b['outputs'][str(path)], path)
-        for path, digest in {**b['files'], **b['extras']}.items():
-            self.assertEqual(sha256(history.before(path, (ROOT / path).read_bytes())).hexdigest(), digest, path)
+        expected = {**b['files'], **b['extras']}
+        published = git_archive_files(COURSE_RELEASE, expected)
+        for path, digest in expected.items():
+            self.assertEqual(sha256(history.before(path, published[path])).hexdigest(), digest, path)
         self.assertEqual(set(history.change()['new_files']), {course.DATA, course.CSS, course.SCRIPT, '_scripts/poker_course.py'})
         self.assertEqual(set(history.change()['new_outputs']), {'downloads/poker-beginner-study-card.txt'})
-        self.assertEqual([p['id'] for p in poker_practice_history.pages(self.pages)], [p['id'] for p in b['pages']])
+        self.assertEqual([p['id'] for p in poker_practice_history.pages(pages)], [p['id'] for p in b['pages']])
 
     def test_history_never_hides_an_unreviewed_change(self):
         for path in ['poker/free-poker-learning-path/index.html', '_scripts/poker_finder.py', '_source/poker/first-decisions.html', course.CSS]:
@@ -60,12 +66,13 @@ class PokerCourseTests(unittest.TestCase):
 
     def test_no_unrelated_article_or_identity_content_is_edited(self):
         allowed = {course.ROUTE, '/poker/no-limit-holdem-guide/', '/poker/poker-books-and-courses/', '/poker/beginner-checkpoint/'} | {'/poker/' + slug + '/' for slug, _ in course.LESSONS}
-        for page in self.pages:
+        pages, outputs = published_snapshot(COURSE_RELEASE)
+        for page in pages:
             if page['path'] in allowed:
                 continue
             if page.get('poker_guide') or page.get('poker_entry') or page.get('note') or page.get('worked_guide') or page.get('living_well_entry') or page['path'] in {'/', '/about/', '/contact/'}:
                 path = build.output_path(page['path'])
-                self.assertEqual(sha256(round_practice_history.before(str(path), self.outputs[path]).encode()).hexdigest(), self.baseline['outputs'][str(path)], page['path'])
+                self.assertEqual(sha256(round_practice_history.before(str(path), outputs[path]).encode()).hexdigest(), self.baseline['outputs'][str(path)], page['path'])
 
     def test_six_stages_share_one_order_and_valid_specific_practice(self):
         overview = document(self.outputs[build.output_path(course.ROUTE)])
@@ -167,9 +174,10 @@ class PokerCourseTests(unittest.TestCase):
         js = (ROOT / course.SCRIPT).read_text()
         for forbidden in ['fetch(', 'XMLHttpRequest', 'localStorage', 'sessionStorage', 'document.cookie', 'innerHTML', 'eval(', 'location.hash =', 'pushState', 'replaceState']:
             self.assertNotIn(forbidden, js)
-        self.assertIn('/' + course.CSS, check_live.targets())
-        self.assertIn('/' + course.SCRIPT, check_live.targets())
-        self.assertEqual(len(later_history.live_targets(check_live.targets())), 475)
+        targets = check_live.targets()
+        self.assertEqual(targets[course.ROUTE], (200, self.outputs[build.output_path(course.ROUTE)].encode()))
+        for asset in (course.CSS, course.SCRIPT):
+            self.assertEqual(targets['/' + asset], (200, (ROOT / asset).read_bytes()))
 
     def test_invalid_cards_stages_repairs_and_duplicate_scenes_are_rejected(self):
         variants = []

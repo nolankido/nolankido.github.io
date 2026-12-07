@@ -13,7 +13,10 @@ def change():
     return json.loads((ROOT / '_tests/getting-started-change.json').read_text())
 
 def before(path, data):
-    data = tournament_budget_history.before(path, data)
+    return before_release(path, tournament_budget_history.before(path, data))
+
+
+def before_release(path, data):
     entry = change()['paths'].get(str(path))
     binary = isinstance(data, bytes)
     raw = data if binary else data.encode()
@@ -42,6 +45,11 @@ def pages(records):
 def outputs(records):
     records = tournament_budget_history.outputs(records)
     return {p: before(p, v) for p, v in records.items()
+            if change()['new_outputs'].get(str(p)) != sha256(v.encode()).hexdigest()}
+
+
+def release_outputs(records):
+    return {p: before_release(p, v) for p, v in records.items()
             if change()['new_outputs'].get(str(p)) != sha256(v.encode()).hexdigest()}
 
 def files(paths):

@@ -6,12 +6,11 @@ from pathlib import Path
 import json
 import re
 import subprocess
-from tempfile import TemporaryDirectory
 import unittest
 from urllib.parse import urlsplit
 
 from test_site import ROOT, Page, build
-from test_poker_school_history import git_archive_files, git_bytes
+from poker_release_snapshot import archived_directory, git_archive_files, git_bytes
 import poker_progress_history as history
 import poker_school_history as school
 
@@ -155,12 +154,7 @@ class PokerProgressTests(unittest.TestCase):
 
     def test_search_preserves_all_declared_results_and_passages(self):
         inputs = ('poker/find/index.html', 'assets/poker-finder.js', str(evaluation.FOLDER / 'queries.json'))
-        with TemporaryDirectory(prefix='poker-progress-search-') as directory:
-            root = Path(directory)
-            for path, raw in git_archive_files(PROGRESS_RELEASE, inputs).items():
-                target = root / path
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(raw)
+        with archived_directory(PROGRESS_RELEASE, inputs) as root:
             current = evaluation.evaluate(root)
             previous = evaluation.evaluate(root, study_list_release=True)
         self.assertEqual(previous, json.loads((ROOT / '_reports/poker-study-list/search-results.json').read_text()))

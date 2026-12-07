@@ -22,7 +22,10 @@ def change():
 
 
 def before(path, data):
-    data = productivity_history.before(path, data)
+    return before_release(path, productivity_history.before(path, data))
+
+
+def before_release(path, data):
     entry = change()['paths'].get(str(path))
     binary = isinstance(data, bytes)
     raw = data if binary else data.encode()
@@ -46,6 +49,11 @@ def pages(records):
 def outputs(records):
     records = productivity_history.outputs(records)
     return {p: before(p, value) for p, value in records.items()
+            if change()['new_outputs'].get(str(p)) != sha256(value.encode()).hexdigest()}
+
+
+def release_outputs(records):
+    return {p: before_release(p, value) for p, value in records.items()
             if change()['new_outputs'].get(str(p)) != sha256(value.encode()).hexdigest()}
 
 
