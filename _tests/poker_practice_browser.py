@@ -24,7 +24,7 @@ def choose(page, item, value):
     page.keyboard.press('Space')
 
 
-def check_skipped_questions(page, origin):
+def check_recap_retries(page, origin):
     cases = UNITS[0]['cases']
     review_title = page.locator('#practice-review-title')
     rows = page.locator('[data-drill-review-list] > li')
@@ -70,7 +70,34 @@ def check_skipped_questions(page, origin):
         expect(review_title).to_be_focused()
         expect(rows.nth(1)).to_contain_text('Revisit after an uncertain or different answer')
         expect(rows.nth(2)).to_contain_text('Choice matched')
-        expect(rows.get_by_role('button', name='Try question 2')).to_have_count(0)
+        expect(rows.get_by_role('button', name='Try question 2', exact=True)).to_have_count(0)
+
+        retry = rows.nth(1).get_by_role('button', name='Retry question 2')
+        other_rows = [rows.nth(index).inner_text() for index in (0, 2)]
+        repair = rows.nth(1).get_by_role('link', name='Review this idea')
+        expect(repair).to_have_attribute('href', cases[1]['repair'])
+        for finish_retry in (False, True):
+            enter(page, retry)
+            expect(second.locator('h3')).to_be_focused()
+            expect(second.locator('[data-drill-answer]')).to_be_hidden()
+            expect(second.locator('[data-drill-choices]')).to_be_hidden()
+            expect(second.locator('input:checked')).to_have_count(0)
+            expect(page.locator('[data-drill-next]')).to_be_hidden()
+            if finish_retry:
+                enter(page, second.locator('[data-drill-choices-button]'))
+                choose(page, second, cases[1]['correct'])
+                enter(page, second.locator('[data-drill-check]'))
+            enter(page, back)
+            expect(review_title).to_be_focused()
+            assert [rows.nth(index).inner_text() for index in (0, 2)] == other_rows
+            expect(repair).to_have_attribute('href', cases[1]['repair'])
+            if finish_retry:
+                expect(rows.nth(1)).to_contain_text('Choice matched on the latest attempt')
+            else:
+                expect(rows.nth(1)).to_contain_text('Revisit after an uncertain or different answer')
+        expect(rows.get_by_role('button', name='Retry question 2')).to_have_count(1)
+        expect(rows.nth(0).get_by_role('button')).to_have_count(0)
+        expect(rows.nth(2).get_by_role('button')).to_have_count(0)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
 
 
@@ -192,6 +219,10 @@ def main():
                         enter(page, item.locator('[data-drill-unsure]'))
                         expect(item.locator('[data-drill-status]')).to_contain_text('idea to revisit')
                         expect(item.locator('[data-drill-note]:visible')).to_have_count(0)
+                        enter(page, item.locator('[data-drill-choices-button]'))
+                        choose(page, item, (case['correct'] + 1) % 3)
+                        enter(page, item.locator('[data-drill-check]'))
+                        expect(item.locator('[data-drill-status]')).to_contain_text('Compare your reason')
                     else:
                         enter(page, item.locator('[data-drill-choices-button]'))
                         choose(page, item, case['correct'])
@@ -200,7 +231,21 @@ def main():
                     report['mixed_questions'] += 1
                 expect(page.locator('[data-drill-review-list] > li')).to_have_count(6)
                 if set_number == 0:
-                    expect(page.locator('[data-drill-review-list] > li').first).to_contain_text('Revisit')
+                    rows = page.locator('[data-drill-review-list] > li')
+                    expect(rows.first).to_contain_text('Revisit')
+                    other_rows = rows.all_inner_texts()[1:]
+                    first_case = UNITS[3]['cases'][0]
+                    enter(page, rows.first.get_by_role('button', name='Retry question 1'))
+                    first_question = page.locator('#exercise-' + first_case['id'])
+                    expect(first_question.locator('h3')).to_be_focused()
+                    expect(first_question.locator('[data-drill-answer]')).to_be_hidden()
+                    expect(page.locator('[data-drill-progress]')).to_contain_text('Mixed set 1 of 3')
+                    enter(page, first_question.locator('[data-drill-choices-button]'))
+                    choose(page, first_question, first_case['correct'])
+                    enter(page, first_question.locator('[data-drill-check]'))
+                    enter(page, page.get_by_role('button', name='Back to review'))
+                    expect(rows.first).to_contain_text('Choice matched on the latest attempt')
+                    assert rows.all_inner_texts()[1:] == other_rows
                 else:
                     expect(page.locator('[data-drill-review-list]')).to_contain_text('without an example shown')
             assert len(set(used)) == 18
@@ -231,7 +276,7 @@ def main():
             enter(page, link)
             expect(page.locator('[data-drill-room]')).to_have_class('drill-room drills-enhanced')
             expect(page.locator('[data-drill-case]:visible')).to_have_id('exercise-flop-call')
-            check_skipped_questions(page, origin)
+            check_recap_retries(page, origin)
             assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0') and context.cookies() == []
             for scripting in [False, True]:
                 fallback = browser.new_context(java_script_enabled=scripting, viewport={'width': 390, 'height': 950})
@@ -252,7 +297,7 @@ def main():
             browser.close()
     finally:
         server.shutdown(); server.server_close()
-    print('PASS: worked examples, 18 changed questions at four widths, three mixed sets, uncertain answers, skipped-question review and retry, exact lesson/search arrivals, print, native fallbacks and privacy.')
+    print('PASS: worked examples, 18 changed questions at four widths, three mixed sets, recap retries for skipped and uncertain answers, exact lesson/search arrivals, print, native fallbacks and privacy.')
     print(json.dumps(report, indent=2))
 
 

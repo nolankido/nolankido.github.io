@@ -17,7 +17,9 @@
       !el.querySelector('[data-drill-answer]') || !el.querySelector('[data-drill-status]') || !el.querySelector('[data-drill-choices]') ||
       !el.querySelector('[data-drill-check]') || !el.querySelector('[data-drill-unsure]') || !el.querySelector('[data-drill-retry]') || !el.querySelector('[data-drill-choices-button]'));
   })) return;
-  const all = units.flatMap(unit => [...unit.querySelectorAll('[data-drill-case]')].map(el => ({el, unit, answered: false, revisit: false, example: false})));
+  const all = units.flatMap(unit => [...unit.querySelectorAll('[data-drill-case]')].map(el => ({
+    el, unit, answered: false, lastMatch: null, revisit: false, example: false
+  })));
   let queue = [], current = 0, mixed = false, set = -1, complete = false, fromReview = false;
   const scrollToItem = (el, focus = true) => {
     const title = el.matches('h2,h3') ? el : el.querySelector('h2, h3');
@@ -27,7 +29,11 @@
   };
   const reset = (item, history) => {
     item.answered = false;
-    if (history) { item.revisit = false; item.example = !mixed; }
+    if (history) {
+      item.lastMatch = null;
+      item.revisit = false;
+      item.example = !mixed;
+    }
     item.el.querySelectorAll('input').forEach(input => { input.checked = false; });
     const answer = item.el.querySelector('[data-drill-answer]');
     answer.open = false; answer.hidden = true;
@@ -78,7 +84,9 @@
       return;
     }
     const matches = !unsure && selected.value === item.el.dataset.answer;
-    item.answered = true; item.revisit = item.revisit || !matches;
+    item.answered = true;
+    item.lastMatch = matches;
+    item.revisit = item.revisit || !matches;
     status.textContent = unsure ? 'This is an idea to revisit. Compare the explanation, then try another example.' :
       matches ? 'Your choice matches. Explain the reason in your own words before continuing.' : 'Compare your reason with the explanation. You can retry or continue.';
     item.el.querySelectorAll('[data-drill-note]').forEach(note => { note.hidden = unsure || note.dataset.drillNote !== selected.value; });
@@ -122,25 +130,35 @@
       label.textContent = item.el.querySelector('h3').textContent + ': ';
       const text = document.createElement('span');
       li.append(label, text);
-      if (!item.answered) {
-        text.textContent = 'No answer recorded. ';
+      if (item.lastMatch === null) {
+        text.textContent = 'No answer recorded.';
+      } else {
+        if (!item.lastMatch) {
+          text.textContent = 'Revisit after an uncertain or different answer.';
+        } else if (item.revisit) {
+          text.textContent = 'Choice matched on the latest attempt. Revisit your earlier reasoning.';
+        } else {
+          text.textContent = item.example ? 'Choice matched; an example was shown.' : 'Choice matched without an example shown. Explain it again later.';
+        }
+        const repair = document.createElement('a');
+        repair.href = item.el.querySelector('[data-drill-repair]').getAttribute('href');
+        repair.textContent = 'Review this idea';
+        li.append(' ', repair);
+      }
+      if (item.lastMatch === null || item.revisit) {
         const attempt = document.createElement('button');
         attempt.type = 'button';
-        attempt.textContent = 'Try question ' + (index + 1);
+        attempt.textContent = (item.lastMatch === null ? 'Try question ' : 'Retry question ') + (index + 1);
         attempt.addEventListener('click', () => {
+          // Start the question fresh while keeping its last checked result in the recap.
+          if (item.lastMatch !== null) reset(item, false);
           current = index;
           complete = false;
           fromReview = true;
           show(true);
         });
-        li.append(attempt);
-        return li;
+        li.append(' ', attempt);
       }
-      text.textContent = item.revisit ? 'Revisit after an uncertain or different answer. ' : item.example ? 'Choice matched; an example was shown. ' : 'Choice matched without an example shown. Explain it again later. ';
-      const repair = document.createElement('a');
-      repair.href = item.el.querySelector('[data-drill-repair]').getAttribute('href');
-      repair.textContent = 'Review this idea';
-      li.append(repair);
       return li;
     });
     review.replaceChildren(...rows);
