@@ -488,6 +488,65 @@ def check_earlier_progress(browser, origin, errors, report):
         context.close()
 
 
+def check_lesson_pause(browser, origin, errors, report):
+    lesson = LESSONS[2]
+    lesson_url = origin + expected_url('read:' + lesson)
+    anchor = 'progress-title-' + lesson
+    study_url = origin + ROUTE + '#' + anchor
+    for saving, width in ((False, 320), (True, 1280)):
+        context, page = progress_page(browser, origin, errors, width)
+        try:
+            if saving:
+                mark(page, LESSONS[0], 'practiced')
+                page.locator('#progress-next').select_option('practice:' + LESSONS[0])
+                remember(page)
+            initial = state(page)
+            page.goto(lesson_url)
+            enter(page, page.locator('.course-lesson-next').get_by_role('link', name='Pause at this lesson'))
+            expect(page).to_have_url(study_url)
+            page.wait_for_load_state('networkidle')
+            heading = page.locator('#' + anchor)
+            expect(heading).to_be_in_viewport()
+            assert_state(page, initial)
+            assert stored(page) == (initial if saving else None)
+            assert all(call['op'] != 'set' for call in page.evaluate('__progressTest.calls'))
+
+            observed = request_watch(page)
+            button = heading.locator('..').get_by_role('button', name='Read this lesson next')
+            enter(page, button)
+            selected = {**initial, 'next': 'read:' + lesson}
+            assert_state(page, selected)
+            expect(page.locator('#progress-resume')).to_be_focused()
+            expect(page.locator('#progress-status')).to_contain_text('Saved on this device' if saving else 'Kept in this page')
+            assert stored(page) == (selected if saving else None)
+            reflow(page, ('lesson pause', width))
+            private_actions(context, page, observed, saved=saving)
+
+            with page.expect_popup() as pending:
+                page.keyboard.press('Enter')
+            resumed = pending.value
+            expect(resumed).to_have_url(lesson_url)
+            expect(resumed.locator('#course-first-pass-title')).to_be_visible()
+            resumed.close()
+            report['lesson_pauses'] += 1
+        finally:
+            context.close()
+
+    context, page = local_context(browser, errors, width=320, scripting=False)
+    try:
+        page.goto(lesson_url)
+        enter(page, page.locator('.course-stage-end').get_by_role('link', name='Pause at this lesson'))
+        expect(page).to_have_url(study_url)
+        heading = page.locator('#' + anchor)
+        expect(heading).to_be_in_viewport()
+        row = heading.locator('..')
+        expect(row.get_by_role('link', name='Read lesson (opens in a new tab)')).to_have_attribute('href', expected_url('read:' + lesson))
+        expect(row.locator('button[data-progress-next]')).not_to_be_visible()
+        report['lesson_pauses'] += 1
+    finally:
+        context.close()
+
+
 def check_navigation(browser, origin, errors, report):
     context, page = progress_page(browser, origin, errors)
     try:
@@ -1000,7 +1059,7 @@ def main():
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
     errors = []
-    report = {'layouts': 0, 'navigation': 0, 'import_flows': 0, 'earlier_records': 0, 'rejected_imports': 0,
+    report = {'layouts': 0, 'navigation': 0, 'lesson_pauses': 0, 'import_flows': 0, 'earlier_records': 0, 'rejected_imports': 0,
               'storage': 0, 'cross_tab': 0, 'read_races': 0, 'export_failures': 0, 'fallbacks': 0}
     try:
         with sync_playwright() as playwright:
@@ -1011,6 +1070,7 @@ def main():
             try:
                 check_ui(browser, origin, errors, report, shots)
                 check_navigation(browser, origin, errors, report)
+                check_lesson_pause(browser, origin, errors, report)
                 check_imports(browser, origin, errors, report)
                 check_earlier_progress(browser, origin, errors, report)
                 check_storage(browser, origin, errors, report)

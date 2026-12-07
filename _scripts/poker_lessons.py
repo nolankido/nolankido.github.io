@@ -95,7 +95,7 @@ def case_display(case, card_renderer):
     return paragraphs(case['setup']) + position_map(case.get('table')) + cards
 
 
-def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15'):
+def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link):
     attempt = lesson['attempt']
     revised = date.fromisoformat(updated)
     stamp = f'{revised:%B} {revised.day}, {revised.year}'
@@ -107,6 +107,7 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<details class="poker-details" id="course-lesson-answer"><summary>Check your explanation</summary><div>' + paragraphs(attempt['answer']) + position_orders(attempt.get('table')) +
             '<p><a href="' + escape(attempt['repair'], quote=True) + '">Revisit the exact explanation</a> if your reason differed, then close this answer and explain what changed.</p></div></details></section>'
             '<p class="course-lesson-recall"><strong>Before you move on:</strong> ' + escape(lesson['recall']) + ' If that is still difficult, use the repair link or pause and return. Your explanation stays with you.</p>'
-            '<nav class="course-lesson-next" aria-label="Continue from the short lesson"><a class="button" href="' + escape(next_route, quote=True) + '">' + escape(next_label) + '</a><a href="#lesson-reference">Read the full explanation</a></nav>'
+            '<nav class="course-lesson-next" aria-label="Continue from the short lesson"><a class="button" href="' + escape(next_route, quote=True) + '">' + escape(next_label) + '</a>'
+            '<a href="' + escape(study_link, quote=True) + '">Pause at this lesson</a><a href="#lesson-reference">Read the full explanation</a></nav>'
             '<details class="poker-details course-lesson-options"><summary>Full explanation and other practice</summary><div>' + optional + '</div></details>'
             '<p class="editorial-note">Updated ' + stamp + ': ' + escape(revision) + ' Prepared with AI assistance. All scenes are fictional teaching examples. This is a self-check, not a skill score or betting recommendation.</p>')
