@@ -225,7 +225,7 @@
     }
   }
   function changeRecord(change, message) {
-    if (!checkBeforeChange()) return;
+    if (!checkBeforeChange()) return false;
     stateRevision += 1;
     invalidateImport('Your record changed. Review the import again before replacing anything.');
     change();
@@ -233,6 +233,7 @@
     saveCurrent();
     renderState();
     status.textContent = message + (remember ? ' Saved on this device.' : ' Kept in this page.');
+    return true;
   }
   function removeSavedCopy(resetMarks) {
     remember = false;
@@ -267,11 +268,14 @@
     if (!labels.has(value)) { renderState(); return; }
     changeRecord(() => { state.lessons[lesson.id] = value; }, lesson.title + ': ' + labels.get(value) + '.');
   }));
-  next.addEventListener('change', () => {
-    const value = next.value;
-    if (!destinations.has(value)) { renderState(); return; }
-    changeRecord(() => { state.next = value; }, 'Next task updated.');
-  });
+  function chooseNext(value) {
+    if (!destinations.has(value)) { renderState(); return false; }
+    return changeRecord(() => { state.next = value; }, 'Next task updated.');
+  }
+  next.addEventListener('change', () => chooseNext(next.value));
+  root.querySelectorAll('button[data-progress-next]').forEach(button => button.addEventListener('click', () => {
+    if (chooseNext(button.value)) resume.focus();
+  }));
   rememberInput.addEventListener('change', () => {
     const enabling = rememberInput.checked;
     stateRevision += 1;

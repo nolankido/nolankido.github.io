@@ -10,15 +10,16 @@
 #course-progress :where(a,button,input,select,textarea,summary,h3):focus-visible { outline:3px solid var(--red); outline-offset:4px; }
 .progress-next { padding:18px; margin:24px 0 16px; background:var(--paper-light); border:1px solid var(--line-dark); }
 .progress-next p:last-child { margin-bottom:0; }
-#progress-resume { max-width:100%; white-space:normal; line-height:1.5; }
+#progress-resume { max-width:100%; white-space:normal; line-height:1.5; scroll-margin-top:8rem; }
 #progress-status:empty, #progress-storage-status:empty, #progress-transfer-status:empty { margin:0; }
 .progress-lessons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 28px; list-style:none; padding:0; margin:24px 0; }
 .progress-lesson { min-width:0; padding:18px 0; border-top:1px solid var(--line-dark); }
-.progress-lesson h3 { font-size:1.12rem; line-height:1.4; margin-bottom:10px; }
+.progress-lesson h3 { font-size:1.12rem; line-height:1.4; margin-bottom:10px; scroll-margin-top:8rem; }
 .progress-lesson p { margin-bottom:12px; }
 .progress-lesson-links { display:flex; flex-wrap:wrap; gap:10px 18px; }
 .progress-lesson-links a { display:inline-flex; align-items:center; min-height:44px; padding:4px 0; }
 .progress-state-control label { font-size:.9rem; }
+.progress-state-control button { margin-top:10px; }
 .progress-state-print { display:none; }
 .progress-revisit { border-top:1px solid var(--line-dark); padding-top:20px; }
 #progress-revisit-list li { margin:10px 0; }
