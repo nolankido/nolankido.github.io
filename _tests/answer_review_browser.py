@@ -194,6 +194,12 @@ try:
                 expect(p.locator('html')).to_have_css('background-color', 'rgb(255, 255, 255)')
                 expect(p.locator('.review-picker')).to_be_hidden()
                 expect(p.locator('.review-download-action')).to_be_hidden()
+                for hint in p.locator('.project-table-hint').all():
+                    expect(hint).to_be_hidden()
+                for panel in p.locator('.project-table-scroll').all():
+                    expect(panel.locator('table')).to_be_visible()
+                    assert panel.evaluate('el => el.scrollWidth <= el.clientWidth + 1'), (
+                        scripts, width, panel.get_attribute('aria-label'))
                 for detail in details:
                     assert detail.get_attribute('open') is None
                     expect(detail.locator('summary')).to_be_visible()

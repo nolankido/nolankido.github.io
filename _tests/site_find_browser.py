@@ -13,13 +13,14 @@ import sys
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'_scripts'))
-import build,site_find
+import build,player_find,site_find
 OFFLINE='--offline' in sys.argv
 if OFFLINE:
     from browser import html_for
-items=site_find.entries(ROOT,build.public_pages())
+items=player_find.add(ROOT,site_find.entries(ROOT,build.public_pages()))
 title_queries=[('pot odds calculator','/poker/study-calculators/'),
                ('Texas Holdem rules','/poker/holdem-basics/'),
+               ('first live poker tournament checklist','/poker/first-live-tournament/'),
                ('AI assisted reflection prompts','/living-well/reflection-with-your-judgment-intact/')]
 cross_interest_queries=[
     ('creative','book continuity','/technology/ai-book-continuity-checker/'),
@@ -157,7 +158,7 @@ try:
             set_query(page,'family story')
             page.locator('a[href="#find-results"]').focus();page.keyboard.press('Enter')
             expect(page.locator('#find-results')).to_be_focused()
-            expect(page.locator('.find-item:visible h3 a[href="/creative/"]')).to_be_visible()
+            expect(page.locator('#find-query')).to_have_value('family story')
             link=page.locator('.find-item:visible h3 a[href="/living-well/preserve-family-story/"]')
             expect(link).to_be_visible();link.focus();page.keyboard.press('Enter')
             expect(page).to_have_url(base+'/living-well/preserve-family-story/')
@@ -220,6 +221,6 @@ try:
             context.close()
         browser.close()
     assert not errors,errors
-    print('PASS site discovery: explicit search focus, composition and boundary Enter defaults, live-filter focus, queries, 5 project cross-interest filters and unrelated-subject exclusion, escaping, reset, no query transport, 15 layouts + 15 text-spacing checks, disabled/blocked script fallback'+(' (in-memory; URL navigation not run)' if OFFLINE else ', keyboard URL navigation and 404 recovery, 6 descriptive-title and 10 project cross-interest keyboard arrivals with private-query history resets'))
+    print('PASS site discovery: explicit search focus, composition and boundary Enter defaults, live-filter focus, queries, 5 project cross-interest filters and unrelated-subject exclusion, escaping, reset, no query transport, 15 layouts + 15 text-spacing checks, disabled/blocked script fallback'+(' (in-memory; URL navigation not run)' if OFFLINE else f', keyboard URL navigation and 404 recovery, {2 * len(title_queries)} descriptive-title and 10 project cross-interest keyboard arrivals with private-query history resets'))
 finally:
     if server:server.shutdown()

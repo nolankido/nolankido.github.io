@@ -88,6 +88,10 @@ class GettingStartedTests(unittest.TestCase):
         self.assertIn('16.67%',self.text);self.assertIn('+$2.40',self.text)
 
     def test_spending_limit_exercise_separates_total_cost_from_the_entry_limit(self):
+        start_table = next(self.main.iter('table'))
+        start_links = {link.get('href') for link in start_table.iter('a')}
+        self.assertIn('#cost-check', start_links)
+        self.assertIn('/poker/first-live-tournament/#first-event-plan', start_links)
         exercise = next(section for section in self.main.iter('section')
                         if section.get('aria-labelledby') == 'cost-check')
         setup, retry = [p.text for p in exercise.findall('p')]

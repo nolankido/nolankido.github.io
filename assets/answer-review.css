@@ -7,8 +7,10 @@
 .page-ai-answer-review .review-quick-action { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin: 1.1rem 0; }
 .page-ai-answer-review .review-quick-action .small-copy { display: inline-block; }
 .page-ai-answer-review .review-evidence-map { min-width: 49rem; }
-.page-ai-answer-review .review-evidence-map th:first-child { min-width: 7.5rem; }
-.page-ai-answer-review .review-evidence-map th:last-child { min-width: 9rem; }
+@media screen {
+  .page-ai-answer-review .review-evidence-map th:first-child { min-width: 7.5rem; }
+  .page-ai-answer-review .review-evidence-map th:last-child { min-width: 9rem; }
+}
 .page-ai-answer-review .review-boundary { border-left: 3px solid var(--red); padding: .6rem 1rem; }
 .page-ai-answer-review .review-boundary + .review-boundary { margin-top: 1.5rem; }
 .page-ai-answer-review .review-steps { padding-left: 1.5rem; }
@@ -25,9 +27,13 @@
 @media print {
   html:has(.page-ai-answer-review) { background: white; }
   .page-ai-answer-review .review-picker,
+  .page-ai-answer-review .project-table-hint,
   .page-ai-answer-review .review-download-action { display: none !important; }
   .page-ai-answer-review .review-quick-action { display: none !important; }
+  .page-ai-answer-review .project-table-scroll { overflow-wrap: anywhere; }
   .page-ai-answer-review .review-evidence-map { min-width: 0; }
+  .page-ai-answer-review .review-evidence-map thead th:first-child { width: 18%; }
+  .page-ai-answer-review .review-evidence-map thead th:last-child { width: 21%; }
   .page-ai-answer-review .review-example { break-inside: avoid; }
   .page-ai-answer-review .review-sheet { break-inside: auto; }
   .page-ai-answer-review .review-example::details-content,
