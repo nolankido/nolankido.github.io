@@ -1,4 +1,4 @@
-"""Offline controls for duplicate metadata and accidental indexing exclusions."""
+"""Offline controls for duplicate metadata and accidental search exclusions."""
 from html.parser import HTMLParser
 from pathlib import Path
 import sys
@@ -33,7 +33,8 @@ class SearchMetadataControls(unittest.TestCase):
         self.assertEqual(errors, [])
 
     def test_explicit_utility_noindex_is_preserved(self):
-        for value in ('noindex, follow', 'NOINDEX , follow', 'follow, noindex', 'noindex follow'):
+        for value in ('noindex, follow', 'NOINDEX , follow', 'follow, noindex',
+                      'noindex follow', 'noindex, nosnippet, max-snippet:0'):
             with self.subTest(value=value):
                 _, noindex, errors = inspect('<meta name="robots" content="' + value + '">', True)
                 self.assertTrue(noindex)
@@ -69,10 +70,32 @@ class SearchMetadataControls(unittest.TestCase):
                 self.assertFalse(noindex)
                 self.assertEqual(errors, ['Robots directive disagrees with explicit crawl policy'])
 
-    def test_preview_none_is_not_a_page_indexing_exclusion(self):
-        for value in ('max-image-preview:none', 'max-image-preview: none, index, follow', 'max-snippet:0, noarchive'):
+    def test_other_preview_directives_are_allowed(self):
+        for value in ('max-image-preview:none', 'max-image-preview: none, index, follow',
+                      'max-snippet:50, noarchive', 'max-snippet:-1', 'max-video-preview:0'):
             with self.subTest(value=value):
                 self.assertEqual(inspect(f'<meta name="robots" content="{value}">')[2], [])
+
+    def test_google_snippet_suppression_is_reported_separately_from_noindex(self):
+        for name in ('robots', 'Googlebot'):
+            for value, directive in (('index, NOSNIPPET', 'nosnippet'),
+                                     ('MAX-SNIPPET : 0, follow', 'max-snippet:0')):
+                with self.subTest(name=name, value=value):
+                    _, noindex, errors = inspect(f'<meta name="{name}" content="{value}">')
+                    self.assertFalse(noindex)
+                    self.assertEqual(errors, [f'Google text snippet blocked by {name.lower()} meta ({directive})'])
+
+    def test_duplicate_robots_cannot_hide_snippet_blocker(self):
+        html = ('<meta name="robots" content="max-snippet:0">'
+                '<meta name="ROBOTS" content="max-snippet:-1">')
+        self.assertEqual(inspect(html)[2], ['Duplicate search metadata (robots)',
+                                            'Google text snippet blocked by robots meta (max-snippet:0)'])
+
+    def test_scoped_snippet_controls_do_not_block_google_web_snippets(self):
+        html = ('<meta name="googlebot-news" content="nosnippet">'
+                '<meta name="bingbot" content="max-snippet:0">'
+                '<span data-nosnippet>Excluded excerpt</span>')
+        self.assertEqual(inspect(html)[2], [])
 
     def test_every_reviewed_singleton_rejects_duplicate_even_when_equal(self):
         for name in ('description', 'og:url', 'og:title', 'og:description', 'og:image',
