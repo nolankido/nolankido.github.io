@@ -108,8 +108,9 @@ class AiSearchClaimCheckTests(unittest.TestCase):
         page = next(x for x in manifest if x['path'] == ROUTE)
         self.assertEqual(page['date'], '2026-10-12')
         self.assertGreaterEqual(page['updated'], '2026-11-19')
-        self.assertIn('Check AI answers, citations, math and code', page['description'])
-        self.assertIn('sourced Google AI Overviews example', page['description'])
+        for term in ('AI fact-checking checklist', 'verify citations', 'recalculate math', 'test code'):
+            self.assertIn(term, page['description'])
+        self.assertIn('href="/downloads/ai-answer-quick-check.txt" download', self.public)
         self.assertIn('not a completed visibility result', receipt(self.public))
         self.assertIn('<link rel="canonical" href="' + URL + '">', self.public)
         schemas = [json.loads(raw) for raw in re.findall(
