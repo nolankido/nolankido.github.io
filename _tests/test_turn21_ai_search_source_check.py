@@ -14,6 +14,7 @@ URL = 'https://nolankido.com' + ROUTE
 ID = 'review-search-advice'
 GOOGLE_FEATURES = 'https://developers.google.com/search/docs/appearance/ai-features'
 GOOGLE_GUIDE = 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide'
+GOOGLE_CONTROL = 'https://support.google.com/webmasters/answer/16908024'
 
 
 class Nodes(HTMLParser):
@@ -43,7 +44,7 @@ def receipt_errors(html):
         return ['missing bounded source-to-claim receipt']
     problems = []
     links = Nodes(body).links
-    for href in (GOOGLE_FEATURES, GOOGLE_GUIDE,
+    for href in (GOOGLE_FEATURES, GOOGLE_GUIDE, GOOGLE_CONTROL,
                  '/technology/ai-website-visibility/#ai-answer-sprint-panel',
                  '/technology/ai-website-visibility/#site-visibility-recent-release-outcomes'):
         if links.count(href) != 1:
@@ -54,15 +55,19 @@ def receipt_errors(html):
         'invented for this example',
         '<strong>not</strong> an observed chatbot answer',
         'datetime="2026-11-18"',
+        'datetime="2026-12-06"',
+        "now redirects to Google's generative AI search optimization guide",
         'Contradicted: “Special GEO schema is required.”',
         'Supported, with conditions:',
         'the page is indexed and eligible to appear in Google Search with a snippet',
+        'The site must also be included in Search generative AI features.',
+        '<strong>Settings</strong>, then <strong>Search generative AI</strong>',
         'Contradicted: “Adding markup guarantees a citation.”',
         'Unresolved: “This site will be cited for a specific question.”',
         'not a completed visibility result',
-        'Do not repeat the required-schema claim',
-        'not proof of how other search engines or chatbots select citations',
-        'or evidence that NolanKido.com has gained rankings',
+        'Verify any citation claim against a clickable link in the actual answer.',
+        "This review covers Google's Search features.",
+        'the search outcomes that still need measurement',
     ):
         if boundary not in body:
             problems.append('missing scope or factual boundary: ' + boundary)
@@ -134,10 +139,12 @@ class AiSearchClaimCheckTests(unittest.TestCase):
             source.replace('Contradicted: “Adding markup guarantees a citation.”',
                            'Supported: “Adding markup guarantees a citation.”', 1),
             source.replace('not a completed visibility result', 'a measured visibility win', 1),
-            source.replace('not proof of how other search engines or chatbots select citations',
-                           'proof for all AI assistants', 1),
+            source.replace("This review covers Google's Search features.",
+                           'This review covers all AI assistants.', 1),
+            source.replace('The site must also be included in Search generative AI features.', '', 1),
             source.replace('href="' + GOOGLE_FEATURES + '"', 'href="https://invalid.example"', 1),
             source.replace('href="' + GOOGLE_GUIDE + '"', 'href="/technology/"', 1),
+            source.replace('href="' + GOOGLE_CONTROL + '"', 'href="/technology/"', 1),
         )
         for edited in modifications:
             with self.subTest(mutated=edited != source):

@@ -26,6 +26,8 @@ CASE_LINKS = (
     "/technology/ai-poker-video-evidence/#poker-ai-approval",
 )
 sys.path.insert(0, str(ROOT / "_scripts"))
+from build import date_label, fill, text
+from poker_read_time import minutes
 
 
 class Links(HTMLParser):
@@ -170,7 +172,13 @@ class CrossCaseStopRulesTests(unittest.TestCase):
         self.assertIn('article:modified_time" content="2026-11-20"', self.public)
         self.assertIn('Revision, <time datetime="2026-11-20">November 20, 2026</time>',
                       self.public)
-        self.assertIn("About 24 min read", self.public)
+        reading_body = fill(self.source, {
+            "answer_review_sheet": text((ROOT / "downloads/ai-answer-review.txt").read_text(encoding="utf-8")),
+            "worked_guide_updated": text(page["updated"]),
+            "worked_guide_update_label": text(date_label(page["updated"])),
+            "worked_guide_revision": text(page["revision"]),
+        })
+        self.assertIn(f"About {minutes(reading_body)} min read", self.public)
         self.assertEqual(self.public.count(
             '<link rel="canonical" href="https://nolankido.com/technology/check-ai-answers/">'), 1)
         root = ElementTree.fromstring((ROOT / "sitemap.xml").read_text(encoding="utf-8"))
