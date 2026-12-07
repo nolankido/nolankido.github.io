@@ -27,7 +27,7 @@ DESCRIPTION = (
 HEADLINE = "Portland Meadows Stand Off: A-K Facing Two Shoves"
 LABEL = "Portland Meadows Stand Off"
 PUBLISHED = "2026-11-04"
-MODIFIED = "2026-11-16"
+MODIFIED = "2026-12-07"
 VIDEO = "https://www.youtube.com/watch?v=I75GOBVXij4"
 MARKER = (
     "<!-- Stand Off companion: edit _source/poker/portland-meadows-standoff.html; "
@@ -63,6 +63,7 @@ def render() -> str:
                      HEADLINE)
     prefix = replace(prefix, "Portland Meadows Episode 1", LABEL)
     prefix = replace(prefix, "2026-11-02", PUBLISHED)
+    prefix = replace(prefix, build_poker_episode.MODIFIED, MODIFIED)
     published = prefix + body + suffix
     if published.count("<h1 ") != 1 or published.count('aria-label="Breadcrumb"') != 1:
         raise ValueError("Companion requires one H1 and one breadcrumb")

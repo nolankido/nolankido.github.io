@@ -3,7 +3,7 @@
   "title": "Portland Meadows Stand Off: A-K decision sequence",
   "author": "Nolan Kido",
   "public_video_url": "https://www.youtube.com/watch?v=I75GOBVXij4",
-  "source_kind": "Participant's archived v9 final production script and source-verification ledger; not an independently checked current YouTube cut",
+  "source_kind": "Participant's archived v9 production materials and December 7, 2026 first-person card correction; not an independently checked current YouTube cut",
   "public_release_status": "Supplementary source review only, not a timecode-verified stand-alone video companion",
   "current_cut_reviewed": false,
   "source_clip_and_hole_card_stills_publicly_included": false,
@@ -27,7 +27,13 @@
   "decision": {
     "hero_position": "button",
     "hole_cards_reported": "A-K",
-    "hole_card_suits_from_v9_source": "A clubs, K diamonds",
+    "participant_confirmed_cards": {
+      "confirmed_by": "Nolan Kido",
+      "confirmed_on": "2026-12-07",
+      "button": "A♠ K♣",
+      "big_blind": "K♥ K♦",
+      "original_opener": "Q♠ Q♣"
+    },
     "hole_card_suits_independently_checked_in_current_upload": false,
     "starting_stack_approx_chips": 61000,
     "opener_position": "early position",
@@ -55,5 +61,5 @@
     "immediate_after_hand_opinion": "Immediately after the bust, Nolan stated that he did not think he could fold.",
     "final_human_review_of_uploaded_video_complete": false
   },
-  "editorial_rule": "First decision to flat and second decision facing two shoves must be presented separately. A change in the action changes the question. No invented board, opponent suits, exact payout, ICM percent, or current-cut chapter times."
+  "editorial_rule": "First decision to flat and second decision facing two shoves must be presented separately. A change in the action changes the question. The participant-confirmed cards record Nolan's correction. Independent verification, including villain_card_suits_verified, remains open. No invented board, exact payout, ICM percent, or current-cut chapter times."
 }

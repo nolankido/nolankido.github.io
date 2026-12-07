@@ -4,6 +4,7 @@ Both pages have separate builders. Their original article publication dates and
 historical source-ledger review dates must not be reset by this navigation edit.
 This test does not review current video cuts or solve any live hand.
 """
+from datetime import date
 from pathlib import Path
 import json
 import re
@@ -111,7 +112,11 @@ class CompanionStudyRoutesTests(unittest.TestCase):
         self.assertIn('datetime="2026-11-02">November 2, 2026', self.ep1)
         self.assertIn('datetime="2026-11-04">November 4, 2026', self.standoff)
         self.assertIn('datetime="2026-11-20">November 20, 2026', self.ep1)
-        self.assertIn('datetime="2026-11-16">November 16, 2026', self.standoff)
+        revision = date.fromisoformat(poker_standoff_episode.MODIFIED)
+        self.assertIn(
+            f'datetime="{revision}">{revision:%B} {revision.day}, {revision.year}',
+            self.standoff,
+        )
         ledger = json.loads((ROOT / "downloads/portland-meadows-ep1-scene-claims.json").read_text(encoding="utf-8"))
         self.assertEqual(ledger["reviewed_record_date"], "2026-11-04")
 

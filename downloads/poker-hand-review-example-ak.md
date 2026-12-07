@@ -9,7 +9,7 @@ An **annotated, after-play example** of the seven-part [blank hand-review worksh
 | Item | What the published account supports |
 | --- | --- |
 | Event and payout format | Portland Meadows Stand Off. In the first-person narration, this was a **twelve-round** event; players still holding chips at the end of round 12 were paid according to surviving stacks through an **ICM-based distribution**. The official rules and calculation were not independently verified |
-| Position and hand | Nolan on the button, A-K; card suits were reported in an archived still but not freshly checked against the public video |
+| Position and hand | Nolan on the button with A♠ K♣, as he confirmed on December 7, 2026 |
 | Stage and source | Archived camera-clock description places the hand in **round 10 of 12, with 17 players remaining from 78 entries**. That is a production-packet source description, not a newly checked public-video timestamp |
 | Blinds and ante | **3,000 / 6,000 / 6,000** (small blind / live big blind / separate big-blind ante) |
 | Hero stack before the first decision | About 61,000 chips, approximately 61,000 / 6,000 = **10.17 BB**, assuming that was the stack before voluntary action |
@@ -74,7 +74,7 @@ These are useful questions about possible ranges, **not verified range measureme
 
 ## 6. Result, kept separate from both decisions
 
-Nolan reports that he **called** the additional amount. The big blind showed **K-K**, the original raiser showed **Q-Q**, and his A-K **lost**. He reports elimination in round 10 and no cash in this Stand Off event. The full runout and opponents' card suits are not established in the public account.
+Nolan reports that he **called** the additional amount. The big blind showed **K♥ K♦**, the original raiser showed **Q♠ Q♣**, and his A-K **lost**. He confirmed the showdown suits on December 7, 2026. He reports elimination in round 10 and no cash in this Stand Off event. The full runout remains unavailable.
 
 The revealed hands show what those opponents held **in this showdown**. They do not establish their entire possible ranges, prove the first flat was correct, or prove the later call was wrong. A losing outcome cannot substitute for either decision's expected-value analysis.
 
@@ -86,4 +86,4 @@ The revealed hands show what those opponents held **in this showdown**. They do 
 
 Sources: [First decision](https://nolankido.com/poker/episodes/portland-meadows-standoff/#standoff-first-decision), [second decision and evidence exercise](https://nolankido.com/poker/episodes/portland-meadows-standoff/#standoff-second-review), [reported showdown and limits](https://nolankido.com/poker/episodes/portland-meadows-standoff/#standoff-showdown).
 
-*Prepared with AI assistance, November 16, 2026. Audited November 17, 2026 to clarify the narrated round-12 survivor payout and reserve the reported elimination for the result section. This review uses only the previously published first-person account; it neither rechecks the current YouTube edit nor supplies new range data, verified suits, an official payout formula, complete hand history, solver outputs, or a gambling recommendation. Keep filled personal worksheets private.*
+*Prepared with AI assistance, November 16, 2026. Audited November 17, 2026 to clarify the narrated round-12 survivor payout and reserve the reported elimination for the result section. Revised December 7, 2026 with Nolan's first-person card correction. The current YouTube edit, opponent ranges, official payout formula, full runout and solver results remain outside this review. Keep filled personal worksheets private.*

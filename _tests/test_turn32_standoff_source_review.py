@@ -151,6 +151,13 @@ class StandOffSourceReviewTests(unittest.TestCase):
                           e["clock_observation_entries"]), (17, 78))
         self.assertEqual(hand["hero_position"], "button")
         self.assertEqual(hand["hole_cards_reported"], "A-K")
+        self.assertEqual(hand["participant_confirmed_cards"], {
+            "confirmed_by": "Nolan Kido",
+            "confirmed_on": "2026-12-07",
+            "button": "A♠ K♣",
+            "big_blind": "K♥ K♦",
+            "original_opener": "Q♠ Q♣",
+        })
         self.assertEqual(hand["starting_stack_approx_chips"] -
                          hand["opener_raise_to_chips"], hand["after_flat_approx_chips"])
         self.assertEqual(hand["bb_additional_to_call_before_jam_chips"],
@@ -181,6 +188,9 @@ class StandOffSourceReviewTests(unittest.TestCase):
         variations = (
             ("current_cut_reviewed", True, "UNVERIFIED_AS_FACT"),
             ("hole_cards_reported", "A-Q", "SOURCE_CONFLICT"),
+            ("participant_confirmed_cards",
+             self.ledger["decision"]["participant_confirmed_cards"] | {"button": "A♣ K♦"},
+             "SOURCE_CONFLICT"),
             ("villain_card_suits_verified", True, "UNVERIFIED_AS_FACT"),
             ("after_flat_approx_chips", 42000, "STACK_ARITHMETIC"),
             ("opener_revealed", "A-A", "SOURCE_CONFLICT"),
