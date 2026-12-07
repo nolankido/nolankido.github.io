@@ -85,10 +85,10 @@ class AuthorArchiveTests(unittest.TestCase):
         raw=self.outputs[Path('notes/index.html')]
         self.assertEqual(raw.count('<details class="archive-group"'),4)
         archived = self.published['notes/index.html'].decode('utf-8')
-        old_scripts=re.findall(r'<script[^>]*src="([^"]+)"',history.before('notes/index.html',archived))
-        self.assertEqual(re.findall(r'<script[^>]*src="([^"]+)"',archived),old_scripts)
-        old_scripts=re.findall(r'<script[^>]*src="([^"]+)"',history.before('notes/index.html',raw))
-        self.assertEqual(re.findall(r'<script[^>]*src="([^"]+)"',raw),old_scripts)
+        script_sources = re.compile(r'<script[^>]*src="([^"]+)"')
+        old_scripts = script_sources.findall(history.before('notes/index.html', archived))
+        self.assertEqual(script_sources.findall(archived), old_scripts)
+        self.assertEqual(script_sources.findall(raw), old_scripts)
         self.assertIn('href="/notes/#all-writing"',self.outputs[Path('about/index.html')])
 
     def test_records_do_not_mutate_input_and_exclude_utilities(self):
