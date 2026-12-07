@@ -1,5 +1,5 @@
 {
-  "scope_fingerprint": "cc1eb13d2def2015628b5e1b8bca317b680a6c599c05435fad0e84639d6f90df",
+  "scope_fingerprint": "6863967cc7d5876e51e4da13d2bd368d7a37dd3d7c5db0eae348924eb059626c",
   "status": "mechanical cross-check only; human review pending",
   "cases": [
     {
@@ -316,6 +316,24 @@
         98
       ],
       "hero_net": 29
+    },
+    {
+      "task": "AB-river-price",
+      "bet_and_call": 7,
+      "hands": [
+        {
+          "hand": "A",
+          "pot_before_bet": 21,
+          "pot_after_call": 35,
+          "break_even_share": "1/5"
+        },
+        {
+          "hand": "B",
+          "pot_before_bet": 28,
+          "pot_after_call": 42,
+          "break_even_share": "1/6"
+        }
+      ]
     },
     {
       "task": "G-position",

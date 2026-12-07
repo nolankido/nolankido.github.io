@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "material_commit": "7d2a4ddd403d7a37451b052b49d543a34392b892",
+  "material_commit": "f9a7909c3c75afdb845ce66951592afec9fd307f",
   "prepared_utc": "2026-12-07",
   "human_review": "pending",
   "source_files": {
@@ -8,10 +8,10 @@
     "_source/poker/course-lessons.json": "517594e06e86b8fd28fb27147f24943bfbe2e0cc98abf536304b456f7481a628",
     "_source/poker/final-hands.json": "82cc67cdc3fee7443ac001080dc37688f22ee82e67cc55e919b90c80da7bf04c",
     "_source/poker/free-poker-learning-path.html": "c3a688cf6d9d3c2492fa35ca5a0eb38b2c387222dcfc6ecdfc3112a09e278e76",
-    "_source/poker/beginner-checkpoint.html": "cf657e86912bb1b6867422781648577ecc7762ed2e3f4c903313385dfe2bfd31",
+    "_source/poker/beginner-checkpoint.html": "9a8b54c18684c1261b26b11e65b2367462440135b1f463aab8ac0aeb0a128d4e",
     "_scripts/poker_course.py": "d6b47bcaaefb8cd2d821df993fea80ec88f87a95194e950fd976320cb45e80ba",
     "_scripts/poker_lessons.py": "170b0dfe975333daeb8b16767384000e6db79b316feda4872719d0a234ae7390",
-    "_scripts/poker_final_hands.py": "2523ea5089d261cb995f98ec27dc384f423b0abc7f7788ca370a89f9132d37f0",
+    "_scripts/poker_final_hands.py": "b25945b1956c06c4565eee4b5778ea71a50db110bfeaeb239772b087ea6d864b",
     "_source/poker/first-decisions.html": "d3cb4a41627b6406c30d6d5f2723a4722121db837a87b661a582fb4609c354f1",
     "_source/poker/starting-hand-decisions.html": "59978d52076151e577930189fc3cb2c1f3fc3ea81e9176d65bdf5cc5912356c9",
     "_source/poker/first-flop-decisions.html": "42daabd4204d4c3d3e5617fde7328e6652d119f3fc507866f92af9fd53f61dda",
@@ -39,9 +39,9 @@
     }
   },
   "instrument_files": {
-    "rubric.json": "a17ef8fc7193871b7add9b28b542bdd16b19b6e38ce1bda0a71af6544481f1c5",
-    "README.md": "401160c4d657b55f6f5fb519b5d6762610d43c2d78a2e59525494a09b3855a40",
-    "build_packet.py": "31834f51901e30eaadaca50faac19324a7fbae7d7dc90d9c22c59816f72951bf"
+    "rubric.json": "1183b1f564d918f6447a03f88284897b4b8fe37d36dfb3e307d39db56041a8c8",
+    "README.md": "5e23af6a65e28c7771adecd1b762e595060f8cd7c5ff68ffc340be138c2e073b",
+    "build_packet.py": "03cafe0fd4d428654dd4fc6fa27e295d6fa3b7427d24cacfd76ebe2dbe90eafd"
   },
-  "fingerprint": "cc1eb13d2def2015628b5e1b8bca317b680a6c599c05435fad0e84639d6f90df"
+  "fingerprint": "6863967cc7d5876e51e4da13d2bd368d7a37dd3d7c5db0eae348924eb059626c"
 }
