@@ -528,7 +528,7 @@ def check_lesson_pause(browser, origin, errors, report):
             expect(resumed).to_have_url(lesson_url)
             expect(resumed.locator('#course-first-pass-title')).to_be_visible()
             if saving:
-                optional = '#course-first-pass .course-lesson-options'
+                optional = '.course-first-pass .course-lesson-options'
                 open_details(resumed, optional)
                 practice_url = expected_url('practice:' + lesson)
                 enter(resumed, resumed.locator(optional).locator(f'a[href="{practice_url}"]'))
