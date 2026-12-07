@@ -147,7 +147,10 @@ def river_raise_practice(page, origin):
     for width in (320, 1440):
         page.set_viewport_size({'width': width, 'height': 900})
         page.goto(origin + comparison)
+        # A same-document fragment jump retains any panels opened by the previous check.
+        page.reload()
         answer = page.locator('#course-hand-call-comparison-answer')
+        expect(answer.locator(':scope > div')).to_be_hidden()
         enter(page, answer.locator('summary'))
         link = answer.locator(f'a[href="{practice}"]')
         expect(link).to_be_visible()
