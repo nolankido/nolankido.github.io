@@ -1263,14 +1263,14 @@
   {
     "id": "poker-study-calculators",
     "path": "/poker/study-calculators/",
-    "title": "Check the calculation. Keep the assumptions.",
+    "title": "Poker Study Calculators",
     "seo_title": "Poker Calculators: Pot Odds, Bluffs & Pot-Limit Raises | Nolan Kido",
-    "description": "Three local-only, study-purpose calculators for call thresholds, pure-bluff fold rates and pot-limit raise accounting.",
+    "description": "Use free poker study calculators for pot odds, break-even bluff rates and pot-limit raise sizes. See worked examples with no sign-up.",
     "kicker": "Poker / Study utilities",
     "source": "poker/study-calculators.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-10-08"
+    "updated": "2026-12-07"
   },
   {
     "id": "poker-resource-quality",
