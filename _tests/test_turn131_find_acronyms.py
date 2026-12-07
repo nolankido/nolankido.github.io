@@ -49,20 +49,26 @@ class FindAcronymTests(unittest.TestCase):
         records = player_find.add(ROOT, self.entries)
         script = r'''
 const assert=require('node:assert/strict');
-const {score,matchingSections}=require('./assets/site-find.js');
+const {score,matchingSections,terms}=require('./assets/site-find.js');
 const data=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
 const rows=data.map(row=>({...row,searchTitle:row.search_title,aliases:(row.aliases||[]).join(' '),subjects:row.interests.join(' ')}));
-const paths=q=>rows.filter(row=>score(row,q)>=0).map(row=>row.path).sort();
+const acronyms=new Set(rows.flatMap(row=>terms(row.aliases)));
+const paths=q=>rows.filter(row=>score(row,q,acronyms)>=0).map(row=>row.path).sort();
 assert.deepEqual(paths('WSOPC'),['/poker/thunder-valley-poker-guide/','/poker/tournament-trip-budget/']);
 assert.deepEqual(paths('SEO'),['/technology/ai-website-visibility/']);
 assert.deepEqual(paths('GEO'),['/technology/ai-website-visibility/']);
+assert.deepEqual(paths('geo citations'),['/technology/ai-website-visibility/']);
+for(const query of ['geometry','geom']) assert(paths(query).includes('/poker/three-bet-sizing-and-pot-geometry/'));
 assert.deepEqual(paths('WSOPC hotel'),['/poker/tournament-trip-budget/']);
 assert(paths('wine').includes('/living-well/wine-tasting-notes/'));
-for(const query of ['chess','SEO poker','WSOPC oncology','<script>alert(1)</script>']) assert.deepEqual(paths(query),[],query);
+for(const query of ['chess','SEO poker','GEO poker','WSOPC oncology','<script>alert(1)</script>']) assert.deepEqual(paths(query),[],query);
 assert(paths('NolanPoker').includes('/poker/nolan-kido/'));
 const example={title:'A trip',description:'Other planning',subjects:'Poker',aliases:'WSOPC',sections:[['hotel','Hotel and travel costs']]};
-assert.deepEqual(matchingSections(example,'WSOPC hotel'),[['hotel','Hotel and travel costs']]);
-assert.equal(score({...example,aliases:''},'WSOPC'),-1);
+assert.deepEqual(matchingSections(example,'WSOPC hotel',acronyms),[['hotel','Hotel and travel costs']]);
+assert.equal(score({...example,aliases:''},'WSOPC',acronyms),-1);
+const geometry={title:'A poker guide',description:'',subjects:'Poker',sections:[['geometry','Pot geometry']]};
+assert.deepEqual(matchingSections(geometry,'GEO',acronyms),[]);
+assert.deepEqual(matchingSections(geometry,'geom',acronyms),geometry.sections);
 '''
         result = subprocess.run(['node', '-e', script], cwd=ROOT, input=json.dumps(records),
                                 capture_output=True, text=True)

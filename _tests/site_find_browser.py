@@ -100,6 +100,12 @@ try:
         for query,destination in [('family story','/living-well/preserve-family-story/'),('how do I review a hand','/poker/reviewing-a-hand/'),('AI','/notes/keep-the-judgment/')]+title_queries:
             set_query(page,query)
             expect(page.locator('.find-item:not([hidden]) a[href="'+destination+'"]')).to_be_visible()
+        set_query(page, 'GEO')
+        results = page.locator('.find-item:visible h3 a')
+        expect(results).to_have_count(1)
+        expect(results).to_have_attribute('href', '/technology/ai-website-visibility/')
+        set_query(page, 'geom')
+        expect(page.locator('.find-item:visible h3 a[href="/poker/three-bet-sizing-and-pot-geometry/"]')).to_be_visible()
         page.locator('#find-interest').select_option('creative')
         page.locator('#find-kind').select_option('guide')
         set_query(page,'family story')
