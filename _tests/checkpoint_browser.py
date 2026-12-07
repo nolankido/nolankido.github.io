@@ -98,6 +98,27 @@ def final_hands(page, report, shots=None, width=390):
     report['river_comparisons'] += 1
 
 
+def comparison_arrivals(page, origin):
+    anchor = '#course-hand-call-comparison'
+    destination = ROUTE + anchor
+    for width in (320, 1440):
+        page.set_viewport_size({'width': width, 'height': 900})
+        for route, field, result in (
+            ('/poker/find/', '#finder-search', '.finder-jump'),
+            ('/find/', '#find-query', '.find-section-matches'),
+        ):
+            page.goto(origin + route)
+            query = page.locator(field)
+            query.fill('river call prices')
+            query.press('Enter')
+            link = page.locator(f'{result} a[href="{destination}"]:visible')
+            expect(link).to_be_visible()
+            enter(page, link)
+            expect(page).to_have_url(origin + destination)
+            expect(page.get_by_role('heading', name='Compare the two river call prices', level=2)).to_be_in_viewport()
+            expect(page.locator(anchor + '-answer > div')).to_be_hidden()
+
+
 def main():
     server = ThreadingHTTPServer(('127.0.0.1',0), partial(QuietHandler,directory=str(ROOT)))
     Thread(target=server.serve_forever,daemon=True).start()
@@ -163,6 +184,8 @@ def main():
                 link=page.locator(result+' a[href="'+ROUTE+'"]:visible').first
                 link.focus();page.keyboard.press('Enter');expect(page).to_have_url(origin+ROUTE)
                 report['search_arrivals']+=1
+            comparison_arrivals(page, origin)
+            page.goto(origin + ROUTE)
             with page.expect_download() as event:page.locator('main a[download][href="/downloads/poker-beginner-checkpoint.txt"]').click()
             download=event.value
             assert download.suggested_filename=='poker-beginner-checkpoint.txt'
@@ -191,6 +214,12 @@ def main():
             final_hands(static,report)
             repair_retries(static, origin, report)
             static.goto(origin + ROUTE)
+            outline = static.locator('.reader-outline').first
+            enter(static, outline.locator('summary'))
+            enter(static, outline.locator('a[href="#course-hand-call-comparison"]'))
+            expect(static).to_have_url(origin + ROUTE + '#course-hand-call-comparison')
+            expect(static.locator('#course-hand-call-comparison')).to_be_in_viewport()
+            expect(static.locator('#course-hand-call-comparison-answer > div')).to_be_hidden()
             static.locator('#answer-four summary').focus();static.keyboard.press('Enter')
             expect(static.locator('#answer-four div')).to_contain_text('8 / 40 = 20%')
             static.locator('#retry-four summary').focus();static.keyboard.press('Enter')
