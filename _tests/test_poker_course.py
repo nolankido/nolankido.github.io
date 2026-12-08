@@ -62,7 +62,10 @@ class PokerCourseTests(unittest.TestCase):
         sheet_path = Path('downloads/poker-beginner-study-card.txt')
         sheet = self.outputs[sheet_path]
         self.assertIn(sheet_path, history.outputs({sheet_path: sheet + 'Unreviewed change'}))
-        self.assertFalse(history.outputs({sheet_path: history.before(sheet_path, sheet)}))
+        _, published = published_snapshot(COURSE_RELEASE)
+        reviewed_sheet = published[sheet_path]
+        self.assertIn(sheet_path, history.outputs({sheet_path: reviewed_sheet + 'Unreviewed change'}))
+        self.assertFalse(history.outputs({sheet_path: history.before(sheet_path, reviewed_sheet)}))
 
     def test_no_unrelated_article_or_identity_content_is_edited(self):
         allowed = {course.ROUTE, '/poker/no-limit-holdem-guide/', '/poker/poker-books-and-courses/', '/poker/beginner-checkpoint/'} | {'/poker/' + slug + '/' for slug, _ in course.LESSONS}
