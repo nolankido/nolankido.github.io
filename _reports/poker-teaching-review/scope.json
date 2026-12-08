@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "material_commit": "ae564a03c477d9c15a1a8a951822b7849b3cbc7a",
+  "material_commit": "480c242a843a4e7eff0e181b2b3163d2ba13a83d",
   "prepared_utc": "2026-12-08",
   "human_review": "pending",
   "source_files": {
@@ -16,8 +16,8 @@
     "_source/poker/starting-hand-decisions.html": "59978d52076151e577930189fc3cb2c1f3fc3ea81e9176d65bdf5cc5912356c9",
     "_source/poker/first-flop-decisions.html": "42daabd4204d4c3d3e5617fde7328e6652d119f3fc507866f92af9fd53f61dda",
     "_source/poker/turn-and-river-decisions.html": "fd971e9d2b6b9f2646e0e945f5b4a3956555157bc2157de2becb2920c557cbaa",
-    "_source/poker/ranges-for-beginners.html": "3c965263d8dcd9894d7e87fa6457adb426caefe609e3bfb9acd6567a9f352293",
-    "_source/poker/betting-with-a-purpose.html": "280777ff4e01332fee12798bc51c3f98286e56232872da584742c9e543289f80"
+    "_source/poker/ranges-for-beginners.html": "936541326e86b37ebd7c047e1cf86ddc7f55afffad4e879592cf87d997f0ecdd",
+    "_source/poker/betting-with-a-purpose.html": "2898376e311dfc5ceda21797b011f5b3fa25df6630fea45ba71d07b99d13bca1"
   },
   "tda_record": {
     "id": "tda-rules",
@@ -43,5 +43,5 @@
     "README.md": "5e23af6a65e28c7771adecd1b762e595060f8cd7c5ff68ffc340be138c2e073b",
     "build_packet.py": "03cafe0fd4d428654dd4fc6fa27e295d6fa3b7427d24cacfd76ebe2dbe90eafd"
   },
-  "fingerprint": "9249de0655001f7f77ff359a99b16ce0434a8c40c025c2e8f8adaf251f441191"
+  "fingerprint": "fb8cfaf91272015dafad4aa4c88c3338c05f23e0e28a146dcaa1c9b97d466011"
 }
