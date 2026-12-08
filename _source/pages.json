@@ -1698,9 +1698,9 @@
     "kicker": "Technology / Recorded website case",
     "source": "technology/ai-website-visibility.html",
     "date": "2026-11-03",
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "evidence_article": true,
-    "revision": "Updated the Google AI Search reporting guidance and added an offline scorecard option for clicks and CTR based on matching report counts."
+    "revision": "Added a Search Console workflow for reviewing a canonical URL mismatch, aligning duplicate-page signals and checking the indexed result after a recrawl."
   },
   {
     "id": "ai-poker-video-evidence",
