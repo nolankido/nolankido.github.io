@@ -280,6 +280,15 @@ def import_file(page, content, name='poker-progress.json', pending=False):
         assert page.evaluate('__progressTest.readCount') == calls, 'Oversized files must be rejected before reading'
 
 
+def open_restore(page):
+    enter(page, page.get_by_role('button', name='Restore a progress file', exact=True))
+    heading = page.locator('#progress-restore-heading')
+    expect(heading).to_be_focused()
+    expect(heading).to_be_in_viewport()
+    page.keyboard.press('Tab')
+    expect(page.locator('#progress-import-file')).to_be_focused()
+
+
 def paste_import(page, content):
     open_details(page, '#progress-transfer')
     page.locator('#progress-import-text').fill(content)
@@ -405,6 +414,10 @@ def check_imports(browser, origin, errors, report):
         candidate['lessons'][LESSONS[2]] = 'revisit'
         candidate['lessons'][LESSONS[4]] = 'practiced'
         candidate['next'] = 'practice:' + LESSONS[2]
+        expect(page.locator('#progress-transfer')).not_to_have_attribute('open', '')
+        open_restore(page)
+        expect(page.locator('#progress-import-preview')).to_be_hidden()
+        assert_state(page, before)
         import_file(page, json_text(candidate))
         expect(page.locator('#progress-import-preview')).to_be_visible()
         expect(page.locator('#progress-import-lessons > li')).to_have_count(6)
@@ -771,6 +784,8 @@ def check_river_resume(browser, origin, errors, report):
         assert_state(page, initial)
         assert stored(page) is None
         config = json.loads(page.locator('#poker-progress-data').text_content())
+        open_restore(page)
+        assert_state(page, initial)
         earlier = {**replanned, 'revision': config['compatibleRevisions'][-1]}
         import_file(page, json_text(earlier))
         expect(page.locator('#progress-import-preview')).to_contain_text('from an earlier version')
@@ -782,6 +797,9 @@ def check_river_resume(browser, origin, errors, report):
         apply_import(page)
         assert_state(page, selected)
         assert stored(page) is None
+        expect(page.locator('#progress-next')).to_be_focused()
+        page.keyboard.press('Tab')
+        expect(page.locator('#progress-resume')).to_be_focused()
     finally:
         context.close()
 

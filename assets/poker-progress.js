@@ -62,6 +62,7 @@
   const storageDetails = byId('progress-storage'), rememberInput = byId('progress-remember'), storageStatus = byId('progress-storage-status');
   const forget = byId('progress-forget'), reset = byId('progress-reset');
   const transfer = byId('progress-transfer'), download = byId('progress-download'), exportText = byId('progress-export-text');
+  const openRestore = byId('progress-open-restore'), restoreHeading = byId('progress-restore-heading');
   const selectExport = byId('progress-select-export'), fileInput = byId('progress-import-file'), pasteInput = byId('progress-import-text');
   const reviewPaste = byId('progress-review-import'), transferStatus = byId('progress-transfer-status');
   const preview = byId('progress-import-preview'), previewTitle = byId('progress-import-preview-title');
@@ -326,6 +327,12 @@
   function importFailure(error) {
     transfer.open = true;
     transferStatus.textContent = error.message + ' Your current record is unchanged.';
+  }
+  if (openRestore && restoreHeading) {
+    openRestore.addEventListener('click', () => {
+      transfer.open = true;
+      restoreHeading.focus();
+    });
   }
   reviewPaste.addEventListener('click', () => {
     invalidateImport();
