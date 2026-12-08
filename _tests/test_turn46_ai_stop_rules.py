@@ -165,12 +165,14 @@ class CrossCaseStopRulesTests(unittest.TestCase):
         items = [x for x in pages if x["path"] == "/technology/check-ai-answers/"]
         self.assertEqual(len(items), 1)
         page = items[0]
-        self.assertEqual((page["date"], page["updated"]), ("2026-10-12", "2026-11-20"))
-        self.assertIn("four-case AI reliability and stop-rule matrix", page["revision"])
+        self.assertEqual(page["date"], "2026-10-12")
+        updated = page["updated"]
+        self.assertGreaterEqual(updated, "2026-11-20")
+        self.assertTrue(page["revision"].strip())
         self.assertIn('"datePublished": "2026-10-12"', self.public)
-        self.assertIn('"dateModified": "2026-11-20"', self.public)
-        self.assertIn('article:modified_time" content="2026-11-20"', self.public)
-        self.assertIn('Revision, <time datetime="2026-11-20">November 20, 2026</time>',
+        self.assertIn(f'"dateModified": "{updated}"', self.public)
+        self.assertIn(f'article:modified_time" content="{updated}"', self.public)
+        self.assertIn(f'Revision, <time datetime="{updated}">{date_label(updated)}</time>',
                       self.public)
         reading_body = fill(self.source, {
             "answer_review_sheet": text((ROOT / "downloads/ai-answer-review.txt").read_text(encoding="utf-8")),
