@@ -127,7 +127,8 @@ class PokerProgressTests(unittest.TestCase):
 
     def test_compatible_revisions_keep_existing_progress_fields_and_destinations(self):
         current = build.poker_progress.config(ROOT)
-        original_destinations = {item['id']: item['href'] for item in current['destinations']}
+        original_destinations = {item['id']: item['href'] for item in current['destinations']
+                                 if not item['id'].startswith('river:')}
         self.assertEqual(original_destinations.pop('checkpoint-hand-b'), '/poker/beginner-checkpoint/#course-hand-b')
         revisions = current['compatibleRevisions']
         self.assertTrue(revisions)
@@ -148,6 +149,26 @@ class PokerProgressTests(unittest.TestCase):
                 if hand_b is not None:
                     self.assertEqual(hand_b, '/poker/beginner-checkpoint/#course-hand-b')
                 self.assertEqual(old_destinations, original_destinations)
+
+    def test_river_practice_adds_resume_targets_without_changing_the_existing_record(self):
+        path = Path('poker/study/index.html')
+        previous = git_bytes('4790115444ef6af4ce82c124e4bd792cd14fbd8c', path.as_posix()).decode()
+        payload = re.search(r'<script type="application/json" id="poker-progress-data">(.*?)</script>', previous, re.S)
+        self.assertIsNotNone(payload)
+        expected = json.loads(payload[1])
+        current = build.poker_progress.config(ROOT)
+        river = [item for item in current['destinations'] if item['id'].startswith('river:')]
+        self.assertEqual([(item['label'], item['href']) for item in river], list(build.poker_course.RIVER_PRACTICE))
+        self.assertEqual(len(river), 5)
+        self.assertEqual({**current, 'destinations': [item for item in current['destinations'] if item not in river]}, expected)
+
+        study = self.outputs[path]
+        group = re.search(r'<optgroup label="River practice">(.*?)</optgroup>', study, re.S)
+        self.assertIsNotNone(group)
+        self.assertEqual([option['value'] for option in Page(group[1]).tags('option')], [item['id'] for item in river])
+        for item in river:
+            route, anchor = item['href'].split('#', 1)
+            self.assertIn(f'id="{anchor}"', self.outputs[build.output_path(route)])
 
     def test_teaching_review_remains_pending_with_the_same_mechanical_evidence(self):
         folder = '_reports/poker-teaching-review'

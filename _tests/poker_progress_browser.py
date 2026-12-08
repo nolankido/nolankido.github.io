@@ -21,8 +21,15 @@ LESSONS = ('first-decisions', 'starting-hand-decisions', 'first-flop-decisions',
            'turn-and-river-decisions', 'ranges-for-beginners', 'betting-with-a-purpose')
 STATES = ('not-started', 'working', 'practiced', 'revisit')
 PRACTICE = dict(zip(LESSONS, ('one', 'two', 'three', 'four', 'five', 'six')))
+RIVER_NEXT = {
+    'river:course-hand-call-comparison': ('/poker/beginner-checkpoint/#course-hand-call-comparison', '#course-hand-call-comparison-answer'),
+    'river:price-after-raise': ('/poker/practice-room/#price-after-raise', '#price-after-raise + p + details'),
+    'river:mixed-pot-share': ('/poker/turn-and-river-decisions/#mixed-pot-share', '#check-mixed-share'),
+    'river:weight-a-tie': ('/poker/ranges-for-beginners/#weight-a-tie', '#check-tie-weight'),
+    'river:when-a-tie-folds': ('/poker/betting-with-a-purpose/#when-a-tie-folds', '#check-tie-response'),
+}
 NEXT = ('foundations', 'checkpoint', 'checkpoint-hand-b') + tuple(
-    value for lesson in LESSONS for value in ('read:' + lesson, 'practice:' + lesson))
+    value for lesson in LESSONS for value in ('read:' + lesson, 'practice:' + lesson)) + tuple(RIVER_NEXT)
 
 # Retain real browser storage, Blob URLs and File reads. Only explicit failure
 # cases are replaced, and all clipboard calls stay in this isolated test context.
@@ -173,6 +180,8 @@ def state(page):
 
 
 def expected_url(token):
+    if token in RIVER_NEXT:
+        return RIVER_NEXT[token][0]
     if token == 'foundations':
         return '/poker/free-poker-learning-path/'
     if token == 'checkpoint':
@@ -665,6 +674,11 @@ def check_navigation(browser, origin, errors, report):
             fragment = urlsplit(expected_url(token)).fragment
             if fragment:
                 expect(destination.locator('#' + fragment)).to_be_visible()
+            if token in RIVER_NEXT:
+                expect(destination.locator('#' + fragment)).to_be_in_viewport()
+                answer = destination.locator(RIVER_NEXT[token][1])
+                expect(answer.locator('summary')).to_be_visible()
+                expect(answer.locator(':scope > div')).to_be_hidden()
             if token == 'read:' + LESSONS[0]:
                 answer = destination.locator('#course-lesson-answer')
                 enter(destination, answer.locator('summary'))
@@ -679,6 +693,41 @@ def check_navigation(browser, origin, errors, report):
             assert stored(page) is None
             assert all(call['op'] != 'set' for call in page.evaluate('__progressTest.calls'))
             report['navigation'] += 1
+    finally:
+        context.close()
+
+
+def check_river_resume(browser, origin, errors):
+    context, page = progress_page(browser, origin, errors, width=320)
+    try:
+        initial = state(page)
+        page.goto(origin + '/poker/free-poker-learning-path/#river-practice')
+        enter(page, page.get_by_role('link', name='Choose a river exercise as your next task in the Study Desk'))
+        expect(page).to_have_url(origin + ROUTE + '#course-progress')
+        assert_state(page, initial)
+        group = page.locator('#progress-next optgroup[label="River practice"] option')
+        assert group.evaluate_all('items => items.map(item => item.value)') == list(RIVER_NEXT)
+
+        observed = request_watch(page)
+        token = 'river:weight-a-tie'
+        page.locator('#progress-next').select_option(token)
+        selected = {**initial, 'next': token}
+        assert_state(page, selected)
+        assert stored(page) is None
+        saved_file = export_json(page)
+        private_actions(context, page, observed)
+
+        remember(page)
+        page.reload()
+        assert_state(page, selected)
+        assert stored(page) == selected
+        reset(page)
+        assert_state(page, initial)
+        assert stored(page) is None
+        import_file(page, saved_file)
+        apply_import(page)
+        assert_state(page, selected)
+        assert stored(page) is None
     finally:
         context.close()
 
@@ -1142,6 +1191,8 @@ def check_fallbacks(browser, origin, errors, report):
             with page.expect_download() as pending:
                 enter(page, page.locator('#course-progress a[download][href="/downloads/poker-beginner-study-card.txt"]'))
             assert Path(pending.value.path()).read_bytes() == (ROOT / 'downloads/poker-beginner-study-card.txt').read_bytes()
+            enter(page, page.locator('#progress-fallback a'))
+            expect(page).to_have_url(origin + '/poker/free-poker-learning-path/#river-practice')
             report['fallbacks'] += 1
         finally:
             context.close()
@@ -1170,6 +1221,7 @@ def main():
                 check_navigation(browser, origin, errors, report)
                 check_lesson_pause(browser, origin, errors, report)
                 check_hand_b_plan(browser, origin, errors, report)
+                check_river_resume(browser, origin, errors)
                 check_imports(browser, origin, errors, report)
                 check_earlier_progress(browser, origin, errors, report)
                 check_storage(browser, origin, errors, report)

@@ -69,6 +69,10 @@ def config(root):
         {'id': 'checkpoint', 'label': 'Try the beginner checkpoint', 'href': '/poker/beginner-checkpoint/'},
         {'id': HAND_B_ID, 'label': 'Try checkpoint Hand B', 'href': HAND_B_URL},
     ])
+    destinations.extend(
+        {'id': 'river:' + href.split('#', 1)[1], 'label': label, 'href': href}
+        for label, href in poker_course.RIVER_PRACTICE
+    )
     return {'format': FORMAT, 'version': VERSION, 'course': COURSE, 'revision': revision,
             'compatibleRevisions': list(COMPATIBLE_REVISIONS),
             'storageKey': STORAGE_KEY, 'maxBytes': MAX_BYTES,
@@ -100,7 +104,11 @@ def render(root):
             f'<button type="button" value="read:{ident}" data-progress-next aria-describedby="progress-title-{ident}">Read this lesson next</button></div>'
             f'<p class="progress-state-print" id="progress-print-{ident}">Your note: Not started</p></li>'
         )
-    next_options = ''.join(f'<option value="{escape(item["id"], quote=True)}">{escape(item["label"])}</option>' for item in data['destinations'])
+    next_choices, river_choices = [], []
+    for item in data['destinations']:
+        option = f'<option value="{escape(item["id"], quote=True)}">{escape(item["label"])}</option>'
+        (river_choices if item['id'].startswith('river:') else next_choices).append(option)
+    next_options = ''.join(next_choices) + '<optgroup label="River practice">' + ''.join(river_choices) + '</optgroup>'
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
     first = data['destinations'][0]
     return (
@@ -143,7 +151,9 @@ def render(root):
         '<p id="progress-import-summary"></p><ul id="progress-import-lessons"></ul><p id="progress-import-saving" class="small-copy"></p>'
         '<div class="progress-buttons"><button type="button" id="progress-apply-import">Replace the current record</button><button type="button" id="progress-cancel-import">Cancel</button></div></section>'
         '</div></details></div>'
-        '<p id="progress-fallback">The lesson links and blank study card work without JavaScript. Progress controls become available when scripts run.</p>'
+        '<p id="progress-fallback">The lesson links and blank study card work without JavaScript. '
+        '<a href="/poker/free-poker-learning-path/#river-practice">Open the river practice list</a> '
+        'to reach each exercise directly. Progress controls become available when scripts run.</p>'
         '<p><a href="/downloads/poker-beginner-study-card.txt" download>Download the complete blank study card (TXT)</a> or <a href="/poker/free-poker-learning-path/">return to the free course</a>.</p>'
         '<p class="small-copy">The course remains usable without saving anything. Progress stays in this page unless you choose device saving or keep a copy yourself. It is not sent to the site. See the <a href="/privacy/">privacy notice</a> for ordinary pageview analytics and browser storage.</p>'
         f'<script type="application/json" id="poker-progress-data">{payload}</script>'
