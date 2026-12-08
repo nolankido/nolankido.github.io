@@ -1347,11 +1347,11 @@
     "path": "/technology/task-brief/",
     "title": "Build a clearer AI task brief.",
     "seo_title": "AI Task Brief Builder & Prompt Template | Nolan Kido",
-    "description": "Build a free AI task brief with an editable meeting example and a prompt for verifiable citations. Define inputs and checks, then copy or save as text.",
+    "description": "Build a free AI task brief with an editable meeting example, a citation prompt, and a worked pass/fail check. Copy or save your brief as text.",
     "kicker": "Technology / A practical tool",
     "source": "technology/task-brief.html",
-    "updated": "2026-12-07",
-    "revision": "Added an editable AI citation prompt with worked examples of conflicting sources and a missing fact."
+    "updated": "2026-12-08",
+    "revision": "Added a worked example of writing acceptance criteria for an AI draft, including a receipt check and an unresolved approval."
   },
   {
     "id": "ai-time-savings",
