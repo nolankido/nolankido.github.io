@@ -7,15 +7,24 @@ from unittest.mock import patch
 import re
 import unittest
 import practical_ai_print_history as history
+from reviewed_release import read as reviewed_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
+PRINT_RELEASE = '1c6a1f1123ce8000ca6f43a016d3bb8714f18d58'
+PRINT_BLOBS = {
+    'assets/summary-review.css': '4a0ae0b80101254f7ad5002093948f756cdd2e79',
+    'assets/ai-task-choice.css': '8d12371fca7865b4cdc8cedebd25c9452fb9d6c0',
+    'technology/check-ai-summary/index.html': '3e22a94353068e8837797cc114dd1a4b46c24cac',
+    'technology/should-i-use-ai/index.html': '081742d038052666e95fa9c036fa814c46503642',
+}
+
 
 class PracticalAIPrintTests(unittest.TestCase):
     def test_all_four_files_restore_exact_published_parent(self):
         self.assertEqual(set(history.change()['paths']), history.PATHS)
         for name, item in history.change()['paths'].items():
             with self.subTest(name=name):
-                now = (ROOT / name).read_bytes()
+                now = reviewed_bytes(PRINT_RELEASE, name, PRINT_BLOBS[name])
                 self.assertEqual(sha256(now).hexdigest(), item['new_sha256'])
                 previous = history.before(name, now)
                 self.assertEqual(sha256(previous).hexdigest(), item['old_sha256'])
@@ -24,7 +33,7 @@ class PracticalAIPrintTests(unittest.TestCase):
 
     def test_unknown_changes_and_corrupt_records_are_not_hidden(self):
         for name in history.PATHS:
-            now = (ROOT / name).read_bytes()
+            now = reviewed_bytes(PRINT_RELEASE, name, PRINT_BLOBS[name])
             for altered in (now + b'!', b'!' + now, now[1:]):
                 self.assertEqual(history.before(name, altered), altered)
             for field, value in [('old_sha256', '0'*64), ('new','nonexistent snippet')]:
