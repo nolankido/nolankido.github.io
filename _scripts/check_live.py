@@ -219,6 +219,7 @@ def targets(root: Path = ROOT) -> dict[str, tuple[int, bytes]]:
     assets += ['assets/nolan-kido-identity.jsonld']
     sharing = build.presentation.load(root, pages)
     assets += sorted({card['src'].lstrip('/') for card in [sharing['default'], *sharing['pages'].values()]})
+    assets.append(tenbb_companion.PREVIEW)
     catalog = build.poker_content.load(root)
     assets += sorted({e['image']['src'].lstrip('/') for e in catalog['entries'] if e.get('image')})
     for path in assets:

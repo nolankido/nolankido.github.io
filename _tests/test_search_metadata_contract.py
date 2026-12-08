@@ -99,6 +99,8 @@ class SearchMetadataControls(unittest.TestCase):
 
     def test_every_reviewed_singleton_rejects_duplicate_even_when_equal(self):
         for name in ('description', 'og:url', 'og:title', 'og:description', 'og:image',
+                     'og:image:type', 'og:image:width', 'og:image:height', 'og:image:alt',
+                     'twitter:card', 'twitter:image:alt',
                      'twitter:image', 'twitter:title', 'twitter:description'):
             kind = 'property' if name.startswith('og:') else 'name'
             html = f'<meta {kind}="{name}" content="same"><meta {kind}="{name.upper()}" content="same">'

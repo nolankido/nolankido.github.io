@@ -25,7 +25,7 @@ import local_laptop_case
 import reply_audit_case
 import book_pages
 from book_discovery_audit import discovery_errors
-from search_metadata_contract import inspect_metadata
+from search_metadata_contract import inspect_metadata, share_preview_errors
 from sitemap_contract import inspect_sitemap
 from search_visibility import UTILITY_IDS, BreadcrumbLinks
 
@@ -176,7 +176,10 @@ def audit(root: Path, pages: list[dict], origin: str) -> dict:
             check(values.get('og:url') == url, 'Share URL must match canonical')
             check(values.get('og:title') == doc.title, 'Share title must match search title')
             check(values.get('og:description') == values.get('description'), 'Share summary must match search summary')
-            check(bool(values.get('og:image')) and values.get('twitter:image') == values.get('og:image'), 'Sharing images must agree')
+            if page.get('noindex'):
+                check(bool(values.get('og:image')) and values.get('twitter:image') == values.get('og:image'), 'Sharing images must agree')
+            else:
+                errors.extend(path + ': ' + message for message in share_preview_errors(values, origin))
             check(values.get('twitter:title') == doc.title, 'Twitter title must match search title')
             check(values.get('twitter:description') == values.get('description'), 'Twitter summary must match search summary')
             check(bool(page.get('noindex')) == (page['id'] in UTILITY_IDS or page['id'] == '404'), 'Unexpected indexing exclusion')
@@ -254,8 +257,8 @@ def audit(root: Path, pages: list[dict], origin: str) -> dict:
         path = urlsplit(url).path
         try:
             content = (root / build.output_path(path)).read_text(encoding='utf-8')
-            _, _, metadata_errors = inspect_metadata(Document(content).tags('meta'), expected_noindex=False)
-            errors.extend(path + ': ' + message for message in metadata_errors)
+            values, _, metadata_errors = inspect_metadata(Document(content).tags('meta'), expected_noindex=False)
+            errors.extend(path + ': ' + message for message in metadata_errors + share_preview_errors(values, origin))
         except (OSError, ValueError, KeyError, TypeError) as exc:
             errors.append(path + ': ' + str(exc))
     errors.extend(discovery_errors(book_discovery_records, sitemap,
