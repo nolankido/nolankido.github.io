@@ -1443,8 +1443,8 @@
     "section": "technology",
     "worked_guide": true,
     "date": "2026-10-12",
-    "updated": "2026-11-20",
-    "revision": "Added a source-linked four-case AI reliability and stop-rule matrix with a downloadable decision worksheet, separating repairable flaws, missing authority, and manual alternatives."
+    "updated": "2026-12-08",
+    "revision": "Added a worked comparison of percentage-point and relative percent changes, including how to handle a zero baseline."
   },
   {
     "id": "poker-first-decisions",
