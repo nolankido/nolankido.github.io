@@ -18,6 +18,7 @@ BASE = 'https://nolankido.test'
 SEARCH = (ROOT / 'find/index.html').read_text(encoding='utf-8')
 CARD_COUNT = SEARCH.count('class="find-item"')
 CASES = (
+    ('cite sources', '/technology/task-brief/', 'brief-cite-sources', 'technology', 'collection'),
     ('form factor', '/technology/local-ai-gaming-laptop/', 'laptop-hardware', 'technology', 'guide'),
     ('invented offer', '/technology/review-reply-evidence-audit/', 'reply-audit-boundaries', 'technology', 'guide'),
     ('tournament media', '/poker/nolan-kido/', 'creator-introduction-title', 'poker', 'profile'),
@@ -73,7 +74,7 @@ def submit(page, requests, query, path, anchor):
 
 def main():
     report = {'keyboard_journeys': 0, 'filter_checks': 0, 'enlarged_result_views': 0,
-              'data_fallbacks': 0, 'no_script_routes': 0}
+              'data_fallbacks': 0, 'no_script_routes': 0, 'no_script_citation_handoffs': 0}
     errors = []
     with sync_playwright() as pw:
         launch = {'headless': True}
@@ -179,6 +180,16 @@ def main():
                 expect(page.locator('h1')).to_be_visible()
                 page.go_back(wait_until='load')
                 report['no_script_routes'] += 1
+
+            builder = '/technology/task-brief/#brief-cite-sources'
+            guide = '/technology/check-ai-answers/#review-research'
+            page.goto(BASE + builder, wait_until='load')
+            for source, destination in ((builder, guide), (guide, builder)):
+                fragment = '#' + source.split('#')[1]
+                page.locator(f'section:has({fragment}) a[href="{destination}"]').press('Enter')
+                page.wait_for_url(BASE + destination, wait_until='load')
+                expect(page.locator('#' + destination.split('#')[1])).to_be_in_viewport()
+                report['no_script_citation_handoffs'] += 1
             assert context.cookies() == []
             context.close()
             assert not errors, errors
