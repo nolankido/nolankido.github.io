@@ -17,7 +17,8 @@ What changed: person / action / number / date / condition / certainty / permissi
 Correction or question:
 
 OMISSIONS
-[Which source conditions or restrictions would change a reader's next action?]
+[Read from the source to the summary. For each consequential omission, record
+the passage and its location, the action it changes, and the wording to restore.]
 [What can be left out without changing the meaning for this audience?]
 
 REPAIRED SUMMARY
