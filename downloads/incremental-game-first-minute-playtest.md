@@ -38,6 +38,7 @@ It contains no real participant observations or test results.
 | Sparks produced at 60 seconds | | |
 | Sparks per tap at 60 seconds | | |
 | Sparks per second at 60 seconds | | |
+| Passive production ticks recorded at 60 seconds | | |
 
 ## Ask one open follow-up
 
@@ -61,6 +62,7 @@ Suggested question: "What did you expect that upgrade to do?"
 - A single run is not a finding about all players or a retention study.
 - Sparks produced are not a measurement of enjoyment or design quality.
 - A visible browser tab and an active passive-production timer are needed for a comparable run.
+- Record awarded ticks separately from elapsed stopwatch time. A tick awards sparks only while the page is visible, production is running, and at least one routine is owned.
 - Distinguish the player's exact words from the observer's explanation.
 - Obtain consent before observing someone else or sharing their words.
 - Keep this completed worksheet private unless sharing was explicitly agreed.

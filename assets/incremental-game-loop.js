@@ -7,7 +7,7 @@
   const MAX_UPGRADES = 15;
 
   function initialState() {
-    return { bank: 0, total: 0, pencil: 0, routine: 0, paused: false };
+    return { bank: 0, total: 0, pencil: 0, routine: 0, paused: false, passiveTicks: 0 };
   }
 
   function upgradeCost(kind, owned) {
@@ -27,7 +27,8 @@
   }
 
   function tick(state, visible) {
-    return state.paused || !visible ? state : produce(state, state.routine);
+    if (state.paused || !visible || state.routine === 0) return state;
+    return { ...produce(state, state.routine), passiveTicks: state.passiveTicks + 1 };
   }
 
   function buy(state, kind) {
@@ -45,7 +46,7 @@
   const fallback = document.getElementById('lab-fallback');
   if (!panel || !fallback) return;
 
-  const ids = ['bank', 'total', 'per-tap', 'per-second', 'progress', 'progress-copy',
+  const ids = ['bank', 'total', 'per-tap', 'per-second', 'passive-ticks', 'progress', 'progress-copy',
     'tap', 'pencil', 'routine', 'pencil-count', 'routine-count', 'pause', 'reset', 'action-status'];
   const parts = Object.fromEntries(ids.map(function (id) {
     return [id, document.getElementById('lab-' + id)];
@@ -60,6 +61,7 @@
     parts.total.textContent = number(state.total);
     parts['per-tap'].textContent = number(1 + state.pencil);
     parts['per-second'].textContent = number(state.routine);
+    parts['passive-ticks'].textContent = number(state.passiveTicks);
     parts.progress.value = Math.min(GOAL, state.total);
     parts['progress-copy'].textContent = number(state.total) + ' total sparks produced. Goal: ' + GOAL + '.';
     parts.tap.textContent = 'Make sparks (+' + number(1 + state.pencil) + ')';
@@ -117,10 +119,10 @@
   fallback.hidden = true;
   panel.hidden = false;
   window.setInterval(function () {
-    if (document.hidden || state.paused || state.routine === 0) return;
-    const before = state.total;
-    state = tick(state, true);
+    const before = state;
+    state = tick(state, !document.hidden);
+    if (state === before) return;
     render();
-    announce('', before);
+    announce('', before.total);
   }, 1000);
 }());

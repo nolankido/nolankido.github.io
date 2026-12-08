@@ -368,10 +368,12 @@
     "path": "/creative/incremental-game-loop/",
     "title": "Build and test an incremental game's first minute.",
     "seo_title": "Incremental Game Design: First-Minute Pacing Lab | Nolan Kido",
-    "description": "Try a free browser-based incremental game design demo, inspect its click and idle upgrade math, and use a blank first-minute playtest worksheet to test pacing.",
+    "description": "Try a free incremental game design demo, compare click and idle upgrades, and track passive production ticks with a first-minute playtest worksheet.",
     "kicker": "Game design / Original playable demonstration",
     "source": "creative/incremental-game-loop.html",
     "date": "2026-11-13",
+    "updated": "2026-12-07",
+    "revision": "Added a passive production tick counter and a worked example for tab switching during a playtest.",
     "creative_article": true
   },
   {
