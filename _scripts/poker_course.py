@@ -245,7 +245,9 @@ def overview(root, source):
     marker = '<!-- Course workbook preview -->'
     if source.count(marker) != 1:
         raise ValueError('Course overview needs one workbook preview marker')
-    preview = '<details class="poker-details" id="course-workbook-preview"><summary>Preview the complete blank study card</summary><div><pre class="worksheet-preview">' + escape(workbook(root)) + '</pre></div></details>'
+    preview = ('<details class="poker-details" id="course-workbook-preview" data-reading-optional="true">'
+               '<summary>Preview the complete blank study card</summary><div><pre class="worksheet-preview">'
+               + escape(workbook(root)) + '</pre></div></details>')
     river_marker = '<!-- River practice links -->'
     if source.count(river_marker) != 1:
         raise ValueError('Course overview needs one river practice link list')

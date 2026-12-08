@@ -154,6 +154,24 @@ class PokerCourseTests(unittest.TestCase):
         self.assertNotIn('That matches the explanation', sheet)
         self.assertNotIn('Your stack finishes at 129', sheet)
 
+    def test_course_reading_estimate_excludes_the_worksheet_preview(self):
+        page = self.outputs[build.output_path(course.ROUTE)]
+        measured = ' '.join(build.poker_library.PlainText(page).parts)
+        self.assertIn('Retry with a larger raise', measured)
+        self.assertNotIn('BEGINNER POKER STUDY CARD', measured)
+
+        doc = document(page)
+        estimate = doc.find('.//a[@href="/poker/library/#reading-times"]').text
+        library = document(self.outputs[Path('poker/library/index.html')])
+        card = next(card for card in library.iter('article')
+                    if card.find(f'h3/a[@href="{course.ROUTE}"]') is not None)
+        self.assertIn(estimate, ''.join(card.itertext()))
+
+        record = next(p for p in self.pages if p['path'] == course.ROUTE)
+        summary = next(s for s in poker_finder.guide_sections(ROOT, record, {})
+                       if s['anchor'] == 'course-workbook-preview')
+        self.assertEqual(summary['text'], 'Preview the complete blank study card')
+
     def test_river_practice_route_and_study_card_share_all_five_destinations(self):
         expected = [
             '/poker/beginner-checkpoint/#course-hand-call-comparison',

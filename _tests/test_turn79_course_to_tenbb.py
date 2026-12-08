@@ -90,7 +90,7 @@ class Turn79CompletionToTenBB(unittest.TestCase):
                       self.public)
         self.assertIn('"datePublished": "2026-10-08"', self.public)
         self.assertIn('"dateModified": "2026-10-16"', self.public)
-        self.assertIn('About 56 min read', self.public)
+        self.assertIn('About 42 min read', self.public)
 
     def test_builder_still_owns_generated_output(self):
         import build
