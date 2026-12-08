@@ -20,6 +20,7 @@ CARD_COUNT = SEARCH.count('class="find-item"')
 CASES = (
     ('cite sources', '/technology/task-brief/', 'brief-cite-sources', 'technology', 'collection'),
     ('summary left out', '/technology/check-ai-summary/', 'summary-omissions', 'technology', 'guide'),
+    ('scanned PDF', '/living-well/find-the-document-you-need/', 'part-6', 'living-well', 'guide'),
     ('straight flush draw', '/poker/poker-math-reference/', 'combo-draw-outs', 'poker', 'guide'),
     ('form factor', '/technology/local-ai-gaming-laptop/', 'laptop-hardware', 'technology', 'guide'),
     ('ollama gpu', '/technology/local-ai-gaming-laptop/', 'laptop-ollama-gpu', 'technology', 'guide'),
