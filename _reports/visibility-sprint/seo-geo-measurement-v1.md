@@ -1,6 +1,6 @@
 # SEO and GEO Measurement Protocol
 
-Version 1.1 | Updated November 21, 2026 | First issued October 29, 2026 | Site: https://nolankido.com/
+Version 1.2 | Updated December 7, 2026 | First issued October 29, 2026 | Site: https://nolankido.com/
 
 ## Purpose and ownership
 
@@ -30,6 +30,7 @@ These are **four separate series**, not a single invented "GEO score." Search Co
 | Person-name and tagline discovery | Search Console visible queries containing Nolan Kido, Nolan Y. Kido, nolankido, or the full phrase AI Works Human Decides. Keep person-name and phrase as two categories. | Monthly |
 | Other sections | Web search clicks by `/poker/`, `/living-well/`, `/creative/`, and an Other bucket. | Monthly |
 | Google generative-AI top pages | Top pages by impressions in the Search generative-AI report, preserving its page-level aggregation. | Monthly |
+| Google generative-AI Search clicks and CTR | Property chart in Generative AI performance (Search), with the same scope as the AI impressions above. Store these two figures in the monthly worksheet. Overall Web reporting already includes the AI clicks. | Monthly |
 | Discover generative-AI appearances | Separate Search Console **Generative AI performance (Discover)** total if shown. Never add to the Search figure or call it Web traffic. | Monthly |
 | Branded answer accuracy | Fixed brand prompts below. Accurate association requires both Nolan Kido and practical AI / human judgment, with the tagline verified when asked. | Monthly |
 | Technical discoverability | Current static search audit, sitemap URL count, representative Search Console indexing inspections, Search Console inclusion setting, and newly broken canonical URLs. | Quarterly and after major releases |
@@ -42,7 +43,7 @@ Keep `unknown`, blank, or `not_available` distinct from a measured zero.
 **When:** On the fifth day of each month, review the **entire previous calendar month**, using the same Google Search Console property `sc-domain:nolankido.com` if verified there. Google Search Console reporting can lag; treat provisional late-month numbers as provisional and recheck. Compare with the previous complete month and, once available, the same month a year earlier. Save the raw date range and export date for every source.
 
 1. **Google Search Console, Search results:** Choose the last complete calendar month, search type Web. Record the chart's clicks and impressions. Export Pages and visible Queries. Record practical-AI page clicks, visible brand queries and visible nonbrand practical-AI queries. Keep all raw rows in private storage.
-2. **Google Search Console, Generative AI performance (Search):** Export monthly property impressions and the top five Pages. If absent, record `report_unavailable` plus whether Search generative-AI inclusion is enabled. The report can be absent when the site has not received enough impressions. The report offers impressions, not a separate click total or the exact assistant prompts. Record Discover separately when present.
+2. **Google Search Console, Generative AI performance (Search):** Record property clicks, impressions, and CTR for the same complete date range and save the top five Pages by impressions separately. Record the filters with the report. If absent, record `report_unavailable` and check the Search generative-AI inclusion setting. Keep Discover separate when present. The private scorecard uses AI Search impressions as its primary metric. Use the [monthly worksheet](https://nolankido.com/downloads/ai-search-visibility-monthly-worksheet.md) for the additional click and CTR figures.
 3. **Umami Cloud:** Check the same month for all pageviews, referrer-domain breakdown, and practical-AI landing pages. Sum pageviews attributed to known assistant domains only when the report supports that breakdown. Mark `ingestion_unverified` until the private dashboard confirms data collection.
 4. **Prompt panel:** Run the same questions with the same search-enabled assistant products/modes (initial choices: ChatGPT Search and Perplexity), in clean conversations and the same US locale. Record the product, mode, date, exact prompt, any cited `nolankido.com` URL, and a response link or screenshot where available. Never imply that an assistant cited the site merely because a web search returned it.
 5. **Release context:** Record only genuine changes: major publications, revised flagship pages, external links, public distribution, indexing changes. A before/after observation does not prove causality.
