@@ -1700,7 +1700,7 @@
     "date": "2026-11-03",
     "updated": "2026-12-07",
     "evidence_article": true,
-    "revision": "Updated the Google AI Search reporting guidance to cover clicks, impressions, and CTR, with a worked example and a check for unavailable values in exports."
+    "revision": "Updated the Google AI Search reporting guidance and added an offline scorecard option for clicks and CTR based on matching report counts."
   },
   {
     "id": "ai-poker-video-evidence",
