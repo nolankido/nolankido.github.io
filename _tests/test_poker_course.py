@@ -223,6 +223,36 @@ class PokerCourseTests(unittest.TestCase):
             self.assertNotIn(worked_value, passage)
             self.assertNotIn(worked_value, notes)
 
+    def test_river_retry_changes_the_call_price_with_model_b_fixed(self):
+        share = (1 + Fraction(4, 2)) / (1 + 4 + 7)
+        original_call, retry_call = 18 - 6, 22 - 6
+        original_pot, retry_pot = 14 + 18 * 2, 14 + 22 * 2
+        retry_price = Fraction(retry_call, retry_pot)
+        self.assertGreater(share, Fraction(original_call, original_pot))
+        self.assertLess(share, retry_price)
+        self.assertEqual(share * retry_pot - retry_call, Fraction(-3, 2))
+
+        page = self.outputs[build.output_path(course.ROUTE)]
+        exercise = document(page).find('.//section[@aria-labelledby="river-call-self-check"]')
+        retry = exercise.find('details[@id="check-river-raise-retry"]')
+        self.assertNotIn('open', retry.attrib)
+        answer = ' '.join(retry.itertext())
+        self.assertIn(f'{retry_call} / {retry_pot} ≈ {float(retry_price):.1%}', answer)
+        self.assertIn('lose 1.5 chips', answer)
+
+        notes = self.outputs[Path('downloads/poker-beginner-study-card.txt')].split('RETRY WITH A LARGER RAISE\n', 1)[1]
+        prompt = exercise.find('div[@id="river-raise-retry-prompt"]')
+        paragraphs = [''.join(p.itertext()) for p in prompt.findall('p')]
+        self.assertEqual([' '.join(p.split()) for p in notes.strip().split('\n\n')[:2]], paragraphs)
+        self.assertIn('https://nolankido.com' + course.ROUTE + '#river-raise-retry', notes)
+        record = next(p for p in self.pages if p['path'] == course.ROUTE)
+        passage = next(s['text'] for s in poker_finder.guide_sections(ROOT, record, {})
+                       if s['anchor'] == 'river-call-self-check')
+        self.assertIn('your opponent now raises to 22', passage)
+        for worked_value in ('27.6%', '14.5 chips', 'lose 1.5 chips'):
+            self.assertNotIn(worked_value, passage)
+            self.assertNotIn(worked_value, notes)
+
     def test_search_reaches_each_guided_scene_without_solution_spoilers(self):
         page = next(p for p in self.pages if p['path'] == course.ROUTE)
         sections = poker_finder.guide_sections(ROOT, page, build.poker_content.load(ROOT))

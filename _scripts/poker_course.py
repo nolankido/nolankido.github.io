@@ -161,12 +161,11 @@ def lesson_support(page, body, root):
     return body.replace(anchor, end + anchor, 1)
 
 
-def river_call_prompt(root):
-    source = (root / OVERVIEW_SOURCE).read_text(encoding='utf-8')
-    prompt = re.search(r'<div id="river-call-prompt">(.*?)</div>', source, re.S)
+def worksheet_prompt(source, prompt_id):
+    prompt = re.search(rf'<div id="{re.escape(prompt_id)}">(.*?)</div>', source, re.S)
     paragraphs = re.findall(r'<p\b[^>]*>(.*?)</p>', prompt[1], re.S) if prompt else []
     if not paragraphs:
-        raise ValueError('The course overview needs the river call prompt for the study card')
+        raise ValueError(f'The course overview needs study-card prompt {prompt_id}')
     return '\n\n'.join(fill(''.join(PlainText(p).parts), width=76) for p in paragraphs)
 
 
@@ -211,12 +210,13 @@ def workbook(root):
               'Completing this card does not establish profitable play or readiness to risk money.',
               'Fictional practice is enough. Do not upload private hand notes or identifying information.',
               'Prepared with AI assistance. October 15, 2026. Blank educational worksheet.', '']
+    overview_source = (root / OVERVIEW_SOURCE).read_text(encoding='utf-8')
     river = ['', 'FIVE RIVER EXERCISES', 'Give your reason before opening each answer.', '']
     for number, (label, href) in enumerate(RIVER_PRACTICE, 1):
         river += [f'{number}. {label}', 'https://nolankido.com' + href, '']
     river += ['One assumption that changed my answer ____________________',
               'The exercise I want to retry ____________________', '',
-              'RIVER SELF-CHECK', '', river_call_prompt(root), '',
+              'RIVER SELF-CHECK', '', worksheet_prompt(overview_source, 'river-call-prompt'), '',
               'Extra chips to call __________________________________________',
               'Final pot after calling ______________________________________',
               'Break-even share _____________________________________________', '',
@@ -227,7 +227,17 @@ def workbook(root):
               'Why the models give different answers',
               '_' * 76, '_' * 76, '',
               'Check your reasoning online',
-              'https://nolankido.com' + ROUTE + '#river-call-self-check', '']
+              'https://nolankido.com' + ROUTE + '#river-call-self-check', '',
+              'RETRY WITH A LARGER RAISE', '', worksheet_prompt(overview_source, 'river-raise-retry-prompt'), '',
+              'Extra chips to call __________________________________________',
+              'Final pot after calling ______________________________________',
+              'Expected share and break-even share __________________________', '',
+              'Chip gain or loss compared with folding',
+              '_' * 76, '',
+              'What explains your comparison with folding',
+              '_' * 76, '_' * 76, '',
+              'Check the retry online',
+              'https://nolankido.com' + ROUTE + '#river-raise-retry', '']
     return '\n'.join(lines) + poker_final_hands.workbook(root) + '\n'.join(river)
 
 

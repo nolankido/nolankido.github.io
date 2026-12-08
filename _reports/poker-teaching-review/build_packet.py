@@ -386,7 +386,9 @@ def documents(root, scope):
     packet += ['## River call self-check', '',
                'Pinned source: ' + link(scope, '_source/poker/beginner-learning-path.html'),
                'Public route: https://nolankido.com/poker/free-poker-learning-path/#river-call-self-check', '',
-               'Recompute the extra call, final pot and both expected shares. Check that changing only the tie weight flips the comparison with folding.', '']
+               'Recompute the extra call, final pot and both expected shares. Check that changing only the tie weight flips the comparison with folding.', '',
+               'Retry: https://nolankido.com/poker/free-poker-learning-path/#river-raise-retry', '',
+               'Verify the changed call price and expected chip result. The retry holds the range fixed and changes the raise size.', '']
     key += ['## Independent recomputation from structured fields', '',
             'Rank tuples are category followed by category-relevant ranks or kickers. Categories run 0 high card through 8 straight flush. Numeric ranks run 2 through 14 (ace). Preflop cards have no five-card rank.', '',
             '| Task | Recomputed facts |', '| --- | --- |']

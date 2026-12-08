@@ -87,6 +87,16 @@ def river_practice_route(page, origin, width):
     expect(page).to_have_url(origin + '/poker/ranges-for-beginners/#weight-a-tie')
     expect(page.locator('#check-tie-weight > div')).to_be_hidden()
 
+    page.goto(origin + ROUTE + '#river-raise-retry')
+    expect(page.locator('#river-raise-retry')).to_be_in_viewport()
+    expect(mixed.locator(':scope > div')).to_be_hidden()
+    retry = page.locator('#check-river-raise-retry')
+    expect(retry.locator(':scope > div')).to_be_hidden()
+    enter(page, retry.locator('summary'))
+    expect(retry.locator(':scope > div')).to_contain_text('lose 1.5 chips')
+    expect(mixed.locator(':scope > div')).to_be_hidden()
+    reflow(page)
+
 
 def reveal_short_answer(page):
     # Same-document section navigation preserves native disclosure state.
