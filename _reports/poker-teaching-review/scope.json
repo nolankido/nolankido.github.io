@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "material_commit": "223f56510b2a1e429eeb81ecb1de4fc6a353754b",
-  "prepared_utc": "2026-12-07",
+  "material_commit": "e2ee3e2ae5683d048875f9175517819ca4d60fdc",
+  "prepared_utc": "2026-12-08",
   "human_review": "pending",
   "source_files": {
     "_source/poker/beginner-course.json": "99246f90e90d074262005b871693b8f43fbfb4f198a8b6ea37ec65f13eda42e4",
@@ -15,7 +15,7 @@
     "_source/poker/first-decisions.html": "d3cb4a41627b6406c30d6d5f2723a4722121db837a87b661a582fb4609c354f1",
     "_source/poker/starting-hand-decisions.html": "59978d52076151e577930189fc3cb2c1f3fc3ea81e9176d65bdf5cc5912356c9",
     "_source/poker/first-flop-decisions.html": "42daabd4204d4c3d3e5617fde7328e6652d119f3fc507866f92af9fd53f61dda",
-    "_source/poker/turn-and-river-decisions.html": "4e50201156c14fa3a0712ee64038c68d961b33b7a37c9686305ef924f64680af",
+    "_source/poker/turn-and-river-decisions.html": "a0dad15cad645eafca365cce846314eca735d7ffa25ed1a104edd302b76aa287",
     "_source/poker/ranges-for-beginners.html": "9883dfb63b661fe47470acf00f4ca6e4180428f9d7409fd4360063efd935acf2",
     "_source/poker/betting-with-a-purpose.html": "280777ff4e01332fee12798bc51c3f98286e56232872da584742c9e543289f80"
   },
@@ -43,5 +43,5 @@
     "README.md": "5e23af6a65e28c7771adecd1b762e595060f8cd7c5ff68ffc340be138c2e073b",
     "build_packet.py": "03cafe0fd4d428654dd4fc6fa27e295d6fa3b7427d24cacfd76ebe2dbe90eafd"
   },
-  "fingerprint": "7a664320c52ba5c66d22233a5b0105471ceb3e31da55bcd6c7a3bfc0da4b1be5"
+  "fingerprint": "d8ea82613618839a841448c50ccb34e1879e73dca6b66c73ddb3f04f21fa35f5"
 }

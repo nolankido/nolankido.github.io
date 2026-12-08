@@ -1,14 +1,14 @@
 # Full source-article text for the reviewer
 
-Material commit: `223f56510b2a1e429eeb81ecb1de4fc6a353754b`.
-Packet fingerprint: `7a664320c52ba5c66d22233a5b0105471ceb3e31da55bcd6c7a3bfc0da4b1be5`.
-Prepared 2026-12-07 UTC. **Human review: pending.**
+Material commit: `e2ee3e2ae5683d048875f9175517819ca4d60fdc`.
+Packet fingerprint: `d8ea82613618839a841448c50ccb34e1879e73dca6b66c73ddb3f04f21fa35f5`.
+Prepared 2026-12-08 UTC. **Human review: pending.**
 
 Plain text extraction from the six source articles. The short-lesson additions and final hands are in packet.md. Follow source links when table layout or a diagram matters; this text extraction is not an accessibility audit.
 
 ## first-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/223f56510b2a1e429eeb81ecb1de4fc6a353754b/_source/poker/first-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/e2ee3e2ae5683d048875f9175517819ca4d60fdc/_source/poker/first-decisions.html
 
 Knowing the hand rankings is a start. The next step is looking at a table and understanding what you can do, what it costs, and what your cards actually make. Work through one small decision at a time.
 
@@ -264,7 +264,7 @@ Continue the free learning pathAll Poker guidesSend a correction
 
 ## starting-hand-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/223f56510b2a1e429eeb81ecb1de4fc6a353754b/_source/poker/starting-hand-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/e2ee3e2ae5683d048875f9175517819ca4d60fdc/_source/poker/starting-hand-decisions.html
 
 “Should I play these cards?” becomes a much better question when you can describe the table around them. Learn how position, earlier action, the price and stack depth change what a starting hand can do. Then use eight small exercises to practice seeing those differences.
 
@@ -510,7 +510,7 @@ Review the first decisionsLearn to read preflop chartsContinue the free learning
 
 ## first-flop-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/223f56510b2a1e429eeb81ecb1de4fc6a353754b/_source/poker/first-flop-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/e2ee3e2ae5683d048875f9175517819ca4d60fdc/_source/poker/first-flop-decisions.html
 
 The flop gives you three new cards and a new decision. Start by naming what you have, what could change, whose turn it is and what continuing would cost. These eight lessons turn those questions into a repeatable way to study a hand.
 
@@ -750,7 +750,7 @@ Review starting-hand decisionsExplore board readingContinue the free learning pa
 
 ## turn-and-river-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/223f56510b2a1e429eeb81ecb1de4fc6a353754b/_source/poker/turn-and-river-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/e2ee3e2ae5683d048875f9175517819ca4d60fdc/_source/poker/turn-and-river-decisions.html
 
 The turn leaves one card to come. The river leaves none. That small change transforms the questions worth asking: what can still improve, what already wins at showdown, and what a bet or call could actually accomplish.
 
@@ -898,7 +898,7 @@ A complete study answer names the price and the missing evidence: “Calling cos
 
 #### [shared-pot] 6. No outright wins can still mean a share of the pot
 
-Use a final, separate heads-up river example. Your cards are two of clubs and three of diamonds. The board has the highest possible straight, with no suit appearing more than twice. Both players are still eligible for the same pot.
+Use a separate heads-up river example. Your cards are two of clubs and three of diamonds. The board has the highest possible straight, with no suit appearing more than twice. Both players are still eligible for the same pot.
 
 #### The board supplies all five cards
 
@@ -919,6 +919,22 @@ Calling adds 12 and makes 48. Your half is 24, including the 12 you just paid. R
 This is not the full hand's profit: earlier contributions are outside the snapshot. Actual deductions can change a split pot's accounting. The example illustrates equity as pot share, not a universal instruction to call any bet on any board that looks coordinated.
 
 For a heads-up river model with wins, losses and equal splits, equity is the chance of winning outright plus half the chance of tying. On this board the first term is zero and the second is half of 100%. Other pot structures require their own accounting. The pot-odds workshop explains the general comparison.
+
+<a id="ref-turn-and-river-decisions-mixed-pot-share"></a>
+
+#### [mixed-pot-share] Count wins and ties in a river call
+
+On a different heads-up river, calling costs 12 chips and makes a final pot of 48. In a fictional model with ten equally weighted outcomes, you win twice, tie twice, and lose six times. Each tie splits the pot equally. The call ends the betting, and there are no deductions.
+
+What share of the final pot do you expect? How many chips does calling gain or lose on average compared with folding now?
+
+<a id="ref-turn-and-river-decisions-check-mixed-share"></a>
+
+Check the expected pot share
+
+Count a full share for a win and a half share for a tie. Two wins and two half shares give (2 + 2 × ½) / 10 = 30% of the final pot on average. A call needs 12 / 48 = 25% to break even.
+
+Your average return is 0.30 × 48 = 14.4 chips. After paying 12 to call, you gain 2.4 chips more than folding on average in this model.
 
 When the earlier streets were three-bet, the final price can be dramatically larger. The 100 BB three-bet river example compares an 18 BB lead into a 55.5 BB pot with a check-back, a 24 BB river bet and a separate all-in branch. It separates a 19.67% mathematical call price from the unobserved mix of value and bluff hands that would determine whether calling is worthwhile.
 
@@ -952,7 +968,7 @@ Review flop decisionsContinue to the river Decision LabExplore beginner lessonsS
 
 ## ranges-for-beginners
 
-https://github.com/nolankido/nolankido.github.io/blob/223f56510b2a1e429eeb81ecb1de4fc6a353754b/_source/poker/ranges-for-beginners.html
+https://github.com/nolankido/nolankido.github.io/blob/e2ee3e2ae5683d048875f9175517819ca4d60fdc/_source/poker/ranges-for-beginners.html
 
 “They might have aces” names one possibility. It does not explain what else the opponent could hold, which hands your cards beat, or how often each hand takes this action. A range is a way to make those missing parts visible.
 
@@ -1140,7 +1156,7 @@ Return to the beginner pathStudy combinationsTry the river Decision LabSend a co
 
 ## betting-with-a-purpose
 
-https://github.com/nolankido/nolankido.github.io/blob/223f56510b2a1e429eeb81ecb1de4fc6a353754b/_source/poker/betting-with-a-purpose.html
+https://github.com/nolankido/nolankido.github.io/blob/e2ee3e2ae5683d048875f9175517819ca4d60fdc/_source/poker/betting-with-a-purpose.html
 
 “I have a good hand” describes your cards. “I want a worse hand to call this amount” explains a reason to bet. Learning the difference makes both your own study notes and a commentator's explanation easier to question.
 
