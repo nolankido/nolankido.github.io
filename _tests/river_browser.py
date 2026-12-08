@@ -35,7 +35,11 @@ def mixed_share_practice(page, origin, width):
     page.keyboard.press('Enter')
     expect(answer.locator('div')).to_be_visible()
     expect(answer.locator('div')).to_contain_text('2.4 chips more than folding')
-    page.add_style_tag(content=SPACING)
+    page.evaluate('''css => {
+        const style = document.createElement('style');
+        style.textContent = css;
+        document.head.appendChild(style);
+    }''', SPACING)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
     page.keyboard.press('Enter')
     expect(answer.locator('div')).to_be_hidden()
