@@ -246,9 +246,16 @@ def audit(root: Path, pages: list[dict], origin: str) -> dict:
                 check(not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(schema.get('dateModified', ''))),
                       'ProfilePage modification time must not be an invented day-only timestamp')
                 check(schema.get('mainEntity', {}).get('@id') == person_id, 'Profile must own the shared Person identity')
-            if page['id'] == 'task-brief':
+            if page['id'] in {'task-brief', 'ai-task-choice'}:
                 app = schema.get('mainEntity', {})
+                if not isinstance(app, dict):
+                    app = {}
                 check(app.get('@type') == 'WebApplication' and app.get('isAccessibleForFree') is True, 'Describe the actual free browser application')
+                check(app.get('@id') == url + '#application' and app.get('url') == url,
+                      'Browser application needs a stable identity on its canonical page')
+                creator = app.get('creator')
+                check(isinstance(creator, dict) and creator.get('@id') == person_id,
+                      'Browser application must reference the shared creator identity')
                 check('No AI runs here.' in content, 'Keep the tool boundary visible')
             totals['pages'] += 1
         except (OSError, ValueError, KeyError, TypeError) as exc:

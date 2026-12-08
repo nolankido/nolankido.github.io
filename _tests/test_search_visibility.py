@@ -158,6 +158,7 @@ class SearchVisibilityTests(unittest.TestCase):
         person_id = about['mainEntity']['@id']
         applications = {
             '/technology/task-brief/': 'WebApplication',
+            '/technology/should-i-use-ai/': 'WebApplication',
             '/technology/ai-time-savings/': 'WebApplication',
             '/poker/study-calculators/': 'WebApplication',
             '/creative/incremental-game-loop/': 'SoftwareApplication',
