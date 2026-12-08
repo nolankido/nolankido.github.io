@@ -29,7 +29,7 @@
 #progress-revisit-list a { display:inline-flex; align-items:center; min-height:44px; }
 #course-progress .poker-details > div { padding:4px 18px 18px; }
 #course-progress .progress-checkbox { display:flex; align-items:center; gap:12px; min-height:44px; }
-#progress-remember { width:20px; height:20px; margin:0; flex:0 0 20px; }
+#course-progress .progress-checkbox input[type="checkbox"] { width:20px; height:20px; margin:0; flex:0 0 20px; }
 .progress-buttons { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:16px 0; }
 #progress-transfer h3 { margin-top:24px; }
 #progress-transfer h3:first-child { margin-top:8px; }

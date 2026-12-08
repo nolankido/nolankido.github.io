@@ -67,6 +67,7 @@
   const reviewPaste = byId('progress-review-import'), transferStatus = byId('progress-transfer-status');
   const preview = byId('progress-import-preview'), previewTitle = byId('progress-import-preview-title');
   const previewSummary = byId('progress-import-summary'), previewLessons = byId('progress-import-lessons'), previewSaving = byId('progress-import-saving');
+  const keepImportNext = byId('progress-import-keep-next'), importNextChoice = byId('progress-import-next-choice');
   const applyImport = byId('progress-apply-import'), cancelPreview = byId('progress-cancel-import'), fallback = byId('progress-fallback');
   const fields = config.lessons.map(lesson => byId('progress-status-' + lesson.id));
   if (![next, resume, status, summary, revisitList, revisitEmpty, storageDetails, rememberInput, storageStatus, forget, reset,
@@ -103,6 +104,7 @@
     previewSummary.textContent = '';
     previewLessons.replaceChildren();
     previewSaving.textContent = '';
+    if (keepImportNext) keepImportNext.checked = false;
     if (wasPending && message) transferStatus.textContent = message;
     if (focusedPreview) {
       const target = transfer.open ? source : transfer.querySelector('summary');
@@ -305,13 +307,20 @@
   forget.addEventListener('click', () => removeSavedCopy(false));
   reset.addEventListener('click', () => { removeSavedCopy(true); next.focus(); });
 
+  function renderImportSummary(record) {
+    const currentTask = destinations.get(state.next).label;
+    const proposedTask = destinations.get(record.next).label;
+    let taskSummary = `Next task would change from “${currentTask}” to “${proposedTask}”.`;
+    if (record.next === state.next) taskSummary = `The next task matches your current choice of “${currentTask}”.`;
+    else if (keepImportNext?.checked) taskSummary = `You’ll keep “${currentTask}” as your next task.`;
+    previewSummary.textContent = taskSummary
+      + (previewLessons.hidden ? ' All six lesson notes match your current record.' : '')
+      + (record.revision === config.revision ? '' : ' ' + earlierNotes);
+    applyImport.textContent = keepImportNext?.checked ? 'Restore lesson notes' : 'Replace the current record';
+  }
   function previewRecord(record, source, ticket, revision) {
     if (ticket !== importTicket || revision !== stateRevision) return;
     pendingImport = {record, source, ticket, revision};
-    const proposedTask = destinations.get(record.next).label;
-    previewSummary.textContent = record.next === state.next
-      ? `The next task matches your current choice of “${proposedTask}”.`
-      : `Next task would change from “${destinations.get(state.next).label}” to “${proposedTask}”.`;
     previewLessons.replaceChildren();
     for (const lesson of config.lessons) {
       const current = state.lessons[lesson.id], proposed = record.lessons[lesson.id];
@@ -321,8 +330,8 @@
       previewLessons.appendChild(item);
     }
     previewLessons.hidden = !previewLessons.childElementCount;
-    if (previewLessons.hidden) previewSummary.textContent += ' All six lesson notes match your current record.';
-    if (record.revision !== config.revision) previewSummary.textContent += ' ' + earlierNotes;
+    if (importNextChoice) importNextChoice.hidden = record.next === state.next;
+    renderImportSummary(record);
     previewSaving.textContent = remember
       ? 'Remember on this device is currently on. Replacing also updates its saved copy.'
       : 'Remember on this device is off. Replacing keeps the imported record in this page and does not enable saving.';
@@ -341,6 +350,9 @@
       restoreHeading.focus();
     });
   }
+  keepImportNext?.addEventListener('change', () => {
+    if (pendingImport) renderImportSummary(pendingImport.record);
+  });
   reviewPaste.addEventListener('click', () => {
     invalidateImport();
     try { previewRecord(parseRecord(pasteInput.value, config), reviewPaste, importTicket, stateRevision); }
@@ -375,14 +387,17 @@
     if (!pendingImport || pendingImport.ticket !== importTicket || pendingImport.revision !== stateRevision) return;
     const imported = pendingImport.record;
     if (!checkBeforeChange()) return;
+    const keepCurrentTask = keepImportNext?.checked;
+    const selectedTask = keepCurrentTask ? state.next : imported.next;
     invalidateImport();
     stateRevision += 1;
-    state = {...imported, revision: config.revision};
+    state = {...imported, next: selectedTask, revision: config.revision};
     pasteInput.value = '';
     fileInput.value = '';
     saveCurrent();
     renderState();
-    const outcome = remember ? 'Progress replaced and saved on this device.' : 'Progress replaced in this page. Device saving is off.';
+    const action = keepCurrentTask ? 'Lesson notes restored' : 'Progress replaced';
+    const outcome = remember ? action + ' and saved on this device.' : action + ' in this page. Device saving is off.';
     status.textContent = outcome;
     transferStatus.textContent = outcome + (downloadAvailable ? '' : ' A download is unavailable; select and copy the complete export text to keep it.');
     next.focus();

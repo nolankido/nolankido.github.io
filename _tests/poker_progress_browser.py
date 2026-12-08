@@ -429,6 +429,13 @@ def check_imports(browser, origin, errors, report):
             'Your first decisions after the flop would change from Not started to Revisit.',
             'Your first range would change from Not started to Practiced.',
         ])
+        keep_next = page.get_by_role('checkbox', name='Keep my current next task')
+        expect(keep_next).not_to_be_checked()
+        keep_next.press('Space')
+        expect(page.locator('#progress-import-summary')).to_have_text(
+            'You’ll keep “Read lesson 1: Cards, actions and the pot” as your next task.'
+        )
+        expect(page.locator('#progress-apply-import')).to_have_text('Restore lesson notes')
         assert_state(page, before)
         assert stored(page) is None
         enter(page, page.locator('#progress-cancel-import'))
@@ -436,6 +443,15 @@ def check_imports(browser, origin, errors, report):
         assert_state(page, before)
         paste_import(page, json_text(candidate))
         expect(page.locator('#progress-import-preview')).to_be_visible()
+        expect(keep_next).not_to_be_checked()
+        keep_next.press('Space')
+        apply_import(page)
+        notes_only = {**candidate, 'next': before['next']}
+        assert_state(page, notes_only)
+        assert stored(page) is None
+        paste_import(page, json_text(candidate))
+        expect(keep_next).not_to_be_checked()
+        expect(page.locator('#progress-apply-import')).to_have_text('Replace the current record')
         apply_import(page)
         assert_state(page, candidate)
         expect(page.locator('#progress-remember')).not_to_be_checked()
@@ -459,6 +475,7 @@ def check_imports(browser, origin, errors, report):
             'All six lesson notes match your current record.'
         )
         expect(page.locator('#progress-import-lessons')).to_be_hidden()
+        expect(keep_next).to_be_hidden()
         enter(page, page.locator('#progress-cancel-import'))
         paste_import(page, '{"answer":"private-import-marker"}')
         expect(page.locator('#progress-import-preview')).not_to_be_visible()
@@ -818,7 +835,7 @@ def check_river_resume(browser, origin, errors, report):
 
 
 def check_storage(browser, origin, errors, report):
-    context, page = progress_page(browser, origin, errors)
+    context, page = progress_page(browser, origin, errors, width=320)
     try:
         baseline = state(page)
         mark(page, LESSONS[0], 'working')
@@ -847,15 +864,29 @@ def check_storage(browser, origin, errors, report):
         assert len([call for call in page.evaluate('__progressTest.calls') if call['op'] == 'set']) == writes
         candidate = copy.deepcopy(expected)
         candidate['lessons'][LESSONS[3]] = 'practiced'
+        candidate['next'] = RIVER_RETRY
         import_file(page, json_text(candidate))
         assert stored(page) == expected
+        keep_next = page.get_by_role('checkbox', name='Keep my current next task')
+        keep_next.press('Space')
+        expect(page.locator('#progress-import-summary')).to_contain_text('You’ll keep “Try the beginner checkpoint”')
+        reflow(page, 'keep current next task')
+        assert stored(page) == expected
         apply_import(page)
+        restored = {**candidate, 'next': expected['next']}
         expect(page.locator('#progress-remember')).to_be_checked()
-        assert stored(page) == candidate
+        assert_state(page, restored)
+        assert stored(page) == restored
+        private_actions(context, page, observed, saved=True)
+        page.reload()
+        page.wait_for_load_state('networkidle')
+        assert_state(page, restored)
+        expect(page.locator('#progress-remember')).to_be_checked()
+        observed = request_watch(page)
         remember(page, False)
         expect(page.locator('#progress-remember')).not_to_be_checked()
         assert stored(page) is None
-        assert_state(page, candidate)
+        assert_state(page, restored)
         writes = len([call for call in page.evaluate('__progressTest.calls') if call['op'] == 'set'])
         mark(page, LESSONS[5], 'working')
         assert len([call for call in page.evaluate('__progressTest.calls') if call['op'] == 'set']) == writes
