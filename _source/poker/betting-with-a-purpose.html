@@ -18,6 +18,24 @@
 <p>Now change only one assumption: both worse pairs fold to the same bet of 10. The eights still call and ace-king still folds. The cards, pot and equal starting weights stay the same.</p>
 <details class="poker-details viewer-question" id="check-folds"><summary>Exercise 4: You still beat three hands. Does that preserve the benefit of betting?</summary><div><p><strong>No. Checking now has the higher value in this model.</strong> Three folds each return the existing 40 net of your own returned bet, while the only call loses 10: <strong>(40 + 40 - 10 + 40) / 4 = 27.5</strong>. Checking still averages 30. Betting is 2.5 chips worse than checking, even though it wins the pot in three of the four alternatives.</p><p>The useful lesson without arithmetic is that a bet which drives out all the worse hands and receives only a better call can damage your result. “I usually have the best hand” is not a complete value-betting argument. Which hands continue, and how often, can reverse the comparison.</p></div></details>
 
+<aside class="viewer-example" aria-labelledby="when-a-tie-folds">
+  <h3 id="when-a-tie-folds">Compare betting and checking against a tying hand</h3>
+  <p>You hold Q♥ J♦ on Q♠ 8♣ 5♥ 3♦ 2♣. There are 40 chips in the pot. Your opponent checks, and you act last. You can check to end the betting or bet 10. Both players cover the bet, and this fictional model has no raises, fees or side pots.</p>
+  <p>The opponent has one of four equally likely hands. Q♣ T♦ and A♣ K♦ fold to the bet, and 8♥ 8♦ calls. Compare a model where Q♦ J♣ calls with one where it folds. How many chips do you average from checking and from betting in each model? Subtract any new chips you put in.</p>
+  <details class="poker-details" id="check-tie-response">
+    <summary>Check the chips you keep after each response</summary>
+    <div>
+      <p>Q♦ J♣ ties your Q-Q-J-8-5. If you check, you win 40 against each worse hand, split 40 with Q♦ J♣ and receive 0 against the eights. Your average is <strong>(40 + 40 + 20 + 0) / 4 = 25 chips</strong>.</p>
+      <p>When you bet and Q♦ J♣ calls, you receive 30 from the 60-chip pot. Subtract your 10-chip bet and you keep 20, the same as checking against that hand. If Q♦ J♣ folds, your bet comes back and you keep the existing 40.</p>
+      <ul>
+        <li>If Q♦ J♣ calls, betting averages <strong>(40 + 40 + 20 − 10) / 4 = 22.5 chips</strong>.</li>
+        <li>If Q♦ J♣ folds, betting averages <strong>(40 + 40 + 40 − 10) / 4 = 27.5 chips</strong>.</li>
+      </ul>
+      <p>Checking comes out ahead in the first model. Betting comes out ahead in the second. The assumed response of the tying hand changes which action gains more chips.</p>
+    </div>
+  </details>
+</aside>
+
 <h2 id="size">3. A larger bet can lose its customers</h2>
 <p>Return to the first response model. Consider a bet of 20 into the same 40-chip pot. For this new size, suppose both worse pairs fold, the eights call and ace-king folds. We changed the opponent's responses with the price; we did not prove they must behave this way.</p>
 <details class="poker-details viewer-question" id="check-size"><summary>Exercise 5: Does twice the bet automatically mean twice the value?</summary><div><p><strong>No.</strong> In this supplied 20-chip model, three folds return 40 each and the losing call costs 20. The average is <strong>(40 + 40 - 20 + 40) / 4 = 25</strong>. That is less than the check's 30 and the first model's 10-chip bet value of 32.5.</p><p>This does not establish that small bets are always better. If worse hands continued to call the larger size, the comparison would change again. State the bet size and the assumed responses together. A useful study note asks which hands keep calling as the price increases, instead of scaling the expected reward while pretending every other input stays fixed.</p></div></details>

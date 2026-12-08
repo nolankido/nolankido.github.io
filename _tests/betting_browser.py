@@ -13,6 +13,34 @@ ROUTE = '/poker/betting-with-a-purpose/'
 SPACING = '* {line-height:1.5 !important;letter-spacing:.12em !important;word-spacing:.16em !important} p {margin-bottom:2em !important}'
 
 
+def tie_response_practice(page, origin):
+    destination = ROUTE + '#when-a-tie-folds'
+    for width in (320, 1440):
+        page.set_viewport_size({'width': width, 'height': 900})
+        page.goto(origin + '/poker/ranges-for-beginners/#weight-a-tie')
+        source = page.locator('#check-tie-weight')
+        source.locator('summary').focus()
+        page.keyboard.press('Enter')
+        link = source.locator(f'a[href="{destination}"]')
+        page.keyboard.press('Tab')
+        expect(link).to_be_focused()
+        page.keyboard.press('Enter')
+        page.wait_for_url(origin + destination, wait_until='load')
+        expect(page.locator('#when-a-tie-folds')).to_be_in_viewport()
+        expect(page.locator('#when-a-tie-folds + p + p')).to_contain_text('Q♦ J♣ calls with one where it folds')
+        answer = page.locator('#check-tie-response')
+        expect(answer.locator('div')).to_be_hidden()
+        page.keyboard.press('Tab')
+        expect(answer.locator('summary')).to_be_focused()
+        page.keyboard.press('Enter')
+        expect(answer.locator('div')).to_be_visible()
+        for result in ('25 chips', '22.5 chips', '27.5 chips'):
+            expect(answer.locator('div')).to_contain_text('= ' + result)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        page.keyboard.press('Enter')
+        expect(answer.locator('div')).to_be_hidden()
+
+
 def main():
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
@@ -104,6 +132,7 @@ def main():
                 report['arrivals'] += 1
             assert context.cookies() == []
             assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
+            tie_response_practice(page, origin)
             offline = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 900})
             offline.route('**/*', lambda r: r.continue_() if urlsplit(r.request.url).hostname == '127.0.0.1' else r.abort())
             static = offline.new_page()
@@ -114,6 +143,7 @@ def main():
             static.locator('#check-targets summary').focus(); static.keyboard.press('Enter')
             expect(static.locator('#check-targets div')).to_contain_text('only two supply a worse call')
             assert static.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+            tie_response_practice(static, origin)
             assert not errors, errors
             browser.close()
     finally:
