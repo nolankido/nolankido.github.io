@@ -159,6 +159,7 @@ class PokerCourseTests(unittest.TestCase):
         measured = ' '.join(build.poker_library.PlainText(page).parts)
         self.assertIn('Retry with a larger raise', measured)
         self.assertNotIn('BEGINNER POKER STUDY CARD', measured)
+        self.assertIn('Practice and the printable study card take extra time.', measured)
 
         doc = document(page)
         estimate = doc.find('.//a[@href="/poker/library/#reading-times"]').text
@@ -171,6 +172,16 @@ class PokerCourseTests(unittest.TestCase):
         summary = next(s for s in poker_finder.guide_sections(ROOT, record, {})
                        if s['anchor'] == 'course-workbook-preview')
         self.assertEqual(summary['text'], 'Preview the complete blank study card')
+
+    def test_course_entrance_links_to_the_study_desk_resume_control(self):
+        page = document(self.outputs[build.output_path(course.ROUTE)])
+        entrance = page.find('.//div[@class="link-row course-entry-actions"]')
+        self.assertEqual([a.get('href') for a in entrance.findall('a')], [
+            '/poker/first-decisions/', '#card-basics', '/poker/study/#progress-resume',
+        ])
+        desk = document(self.outputs[build.output_path('/poker/study/')])
+        resume = desk.find('.//a[@id="progress-resume"]')
+        self.assertEqual(resume.get('href'), '/poker/first-decisions/#course-first-pass-title')
 
     def test_river_practice_route_and_study_card_share_all_five_destinations(self):
         expected = [

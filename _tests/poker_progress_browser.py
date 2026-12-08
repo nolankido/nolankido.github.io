@@ -739,6 +739,22 @@ def check_river_resume(browser, origin, errors, report):
         private_actions(context, page, observed)
 
         remember(page)
+        page.goto(origin + '/poker/free-poker-learning-path/')
+        enter(page, page.get_by_role('link', name='Resume in the Study Desk'))
+        expect(page).to_have_url(origin + ROUTE + '#progress-resume')
+        resume = page.locator('#progress-resume')
+        expect(resume).to_be_in_viewport()
+        assert_state(page, selected)
+        assert stored(page) == selected
+        assert all(call['op'] != 'set' for call in page.evaluate('__progressTest.calls'))
+        with page.expect_popup() as pending:
+            enter(page, resume)
+        resumed = pending.value
+        expect(resumed).to_have_url(origin + expected_url(RIVER_RETRY))
+        expect(resumed.locator('#river-raise-retry')).to_be_in_viewport()
+        expect(resumed.locator('#check-river-raise-retry > div')).to_be_hidden()
+        resumed.close()
+
         page.goto(origin + ROUTE + '#plan-river-weight-a-tie')
         page.reload()
         plan = page.locator('#plan-river-weight-a-tie')
@@ -1208,10 +1224,12 @@ def check_fallbacks(browser, origin, errors, report):
         if mode == 'blocked-script':
             context.route('**/poker-progress.js*', lambda route: route.abort())
         try:
-            load(page, origin)
+            page.goto(origin + '/poker/free-poker-learning-path/')
+            enter(page, page.get_by_role('link', name='Resume in the Study Desk'))
+            expect(page).to_have_url(origin + ROUTE + '#progress-resume')
             expect(page.locator('#course-progress')).to_be_visible()
             expect(page.locator('#progress-fallback')).to_be_visible()
-            expect(page.locator('#progress-resume')).to_be_visible()
+            expect(page.locator('#progress-resume')).to_be_in_viewport()
             assert page.locator('#course-progress select:visible, #course-progress input:visible, #course-progress textarea:visible, #course-progress button:visible').count() == 0
             assert page.locator('#course-progress [data-progress-read]:visible').count() == 6
             assert page.locator('#course-progress [data-progress-practice]:visible').count() == 6
