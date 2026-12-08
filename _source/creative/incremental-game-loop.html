@@ -4,7 +4,7 @@
     <h2 class="intro" id="lab-start">An incremental game is a series of small decisions about what happens next.</h2>
     <p>Clicker and idle games can look like simple arithmetic: gather a resource, buy an upgrade, gather faster. The design question is more interesting. When should an upgrade become affordable? Should the player click again, wait for passive production, or make a choice that changes both? A first minute can make those tradeoffs visible.</p>
     <p>This page includes a <strong>small original teaching game</strong> you can play in your browser, its exact rules, a reproducible worked run, and a blank playtest sheet. It is not a public release of any other game I am building, a claim about real player preferences, or evidence of a completed playtest. The AI Works, Human Decides principle applies here too: a tool may propose rules, but a person still needs to see how those rules feel in play.</p>
-    <nav class="lab-jumps" aria-label="On this game design guide"><a href="#lab-play">Try the demo</a><a href="#lab-rules">Inspect the rules</a><a href="#lab-run">Repeat a sample run</a><a href="#lab-test">Plan a playtest</a><a href="#lab-limits">Read the limits</a></nav>
+    <nav class="lab-jumps" aria-label="On this game design guide"><a href="#lab-play">Try the demo</a><a href="#lab-rules">Inspect the rules</a><a href="#lab-run">Repeat a sample run</a><a href="#lab-active-time">Check active time</a><a href="#lab-test">Plan a playtest</a><a href="#lab-limits">Read the limits</a></nav>
   </div>
 </section>
 <section class="section folio-row" aria-labelledby="lab-play">
@@ -29,8 +29,9 @@
         <article class="lab-upgrade"><h3>Daily routine</h3><p>Each purchase adds <strong>+1 spark per second</strong> while the page is visible and passive production is running. First cost: 25 sparks. Each later price doubles.</p><p id="lab-routine-count" class="small-copy">Purchased: 0</p><button id="lab-routine" type="button">Buy daily routine (25 sparks)</button></article>
       </div>
       <div class="lab-controls"><button id="lab-pause" type="button">Pause passive production</button><button id="lab-reset" type="button">Start over</button></div>
+      <dl class="lab-tick-count"><dt>Passive production ticks</dt><dd id="lab-passive-ticks">0</dd></dl>
       <p id="lab-action-status" role="status" aria-live="polite" aria-atomic="true">Ready. Make a spark to begin.</p>
-      <p class="small-copy">The counter changes silently between actions so screen readers are not interrupted every second. Check the labeled totals whenever you want. If you leave this tab or hide the page, passive production stops without an offline catch-up bonus. Nothing is sent or saved.</p>
+      <p class="small-copy">The counter changes silently between actions so screen readers are not interrupted every second. Check the labeled totals whenever you want. If you leave this tab or hide the page, passive production stops without an offline catch-up bonus. <a href="#lab-active-time">See how ticks are counted</a>. Nothing is sent or saved.</p>
     </div>
     <p class="small-copy">Use the buttons with a mouse, touch, or keyboard. The native buttons work with Tab, Enter, and Space. No login, account, analytics event, AI model, or stored game progress is required for this demonstration.</p>
   </div>
@@ -67,6 +68,15 @@
     <p>The useful lesson is not the number 37. It is that a purchased upgrade spends your balance without erasing your overall progress, and that a cheaper click upgrade can change the path to an idle upgrade. If you want to change the goal, the cost curve, or the time to first purchase, those are new design decisions worth testing.</p>
   </div>
 </section>
+<section class="section folio-row" aria-labelledby="lab-active-time">
+  <div class="section-meta"><p class="section-label">Timing / Passive production</p></div>
+  <div class="section-content prose">
+    <h2 class="section-title" id="lab-active-time">Does idle progress continue when you switch tabs?</h2>
+    <p>In this demo, passive production advances only when the page is visible, production is running, and you own at least one daily routine. The <strong>Passive production ticks</strong> counter adds one each time the timer awards sparks. Switching tabs leaves the counter where it was until the next eligible update.</p>
+    <p>Start over, tap 25 times, and buy one daily routine for 25 sparks. You have <strong>0 available</strong> and <strong>25 produced</strong>. With no more taps, 10 awarded ticks, a 20-second break in another tab, and five more awarded ticks leave you with <strong>15 available and 40 produced</strong>. If you own two routines, an eligible update adds two sparks and still counts as one tick.</p>
+    <p>For a playtest, record both the stopwatch reading and the awarded ticks. Browsers can delay timer updates, so the stopwatch and the tick counter answer different questions. Use the <a href="/downloads/incremental-game-first-minute-playtest.md" download>blank first-minute playtest sheet</a> to keep both values.</p>
+  </div>
+</section>
 <section class="section folio-row" aria-labelledby="lab-test">
   <div class="section-meta"><p class="section-label">A blank observation protocol</p></div>
   <div class="section-content prose">
@@ -75,7 +85,7 @@
     <ol class="lab-walkthrough">
       <li><strong>Pick one question.</strong> For a first pass, ask whether the purchase choices are understandable without explanation.</li>
       <li><strong>Use the same setup.</strong> Reset the game, start a 60-second stopwatch, and avoid coaching the player. Note whether the tab stays visible.</li>
-      <li><strong>Record what happened.</strong> Note roughly when each upgrade was first noticed and purchased, what the player tried, and which instructions they had to reread. Record counts at 60 seconds, not just whether the goal was reached.</li>
+      <li><strong>Record what happened.</strong> Note roughly when each upgrade was first noticed and purchased, what the player tried, and which instructions they had to reread. At 60 seconds, record the spark totals and passive production ticks.</li>
       <li><strong>Ask one follow-up.</strong> “What did you think would happen when you bought that?” Keep what they say separate from your interpretation.</li>
       <li><strong>Change only one rule.</strong> Test a different starting cost or goal in a new version, not every variable at once. Repeating the exercise with a few people may reveal more questions, but a small informal test cannot establish universal preferences.</li>
     </ol>
