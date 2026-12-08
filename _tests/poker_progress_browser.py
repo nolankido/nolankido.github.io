@@ -259,8 +259,8 @@ def export_json(page, download=True):
     return content
 
 
-def select_export(page, content):
-    enter(page, page.locator('#progress-select-export'))
+def select_export(page, content, button='#progress-select-export'):
+    enter(page, page.locator(button))
     text = page.locator('#progress-export-text')
     expect(text).to_be_focused()
     expect(text).to_have_value(content)
@@ -438,6 +438,17 @@ def check_imports(browser, origin, errors, report):
         expect(page.locator('#progress-apply-import')).to_have_text('Restore lesson notes')
         assert_state(page, before)
         assert stored(page) is None
+        with page.expect_download() as event:
+            enter(page, page.get_by_role('link', name='Download current progress backup'))
+        backup = event.value
+        assert backup.suggested_filename == 'poker-foundations-progress-backup.json'
+        assert backup.failure() is None
+        backup_bytes = Path(backup.path()).read_bytes()
+        assert json.loads(backup_bytes) == before
+        expect(page.locator('#progress-import-preview')).to_be_visible()
+        expect(keep_next).to_be_checked()
+        assert_state(page, before)
+        assert stored(page) is None
         enter(page, page.locator('#progress-cancel-import'))
         expect(page.locator('#progress-import-preview')).not_to_be_visible()
         assert_state(page, before)
@@ -481,6 +492,10 @@ def check_imports(browser, origin, errors, report):
         expect(page.locator('#progress-import-preview')).not_to_be_visible()
         assert_state(page, candidate)
         assert 'private-import-marker' not in export_json(page)
+        import_file(page, backup_bytes, name=backup.suggested_filename)
+        apply_import(page)
+        assert_state(page, before)
+        assert stored(page) is None
         private_actions(context, page, observed)
         report['import_flows'] += 1
     finally:
@@ -1266,6 +1281,11 @@ def check_export_recovery(browser, origin, errors, report):
                 expect(page.locator('#progress-import-lessons > li')).to_have_text([
                     'The turn, river and showdown would change from Not started to Revisit.',
                 ])
+                expect(page.locator('#progress-import-backup')).to_be_hidden()
+                assert page.locator('#progress-import-backup').get_attribute('href') is None
+                select_export(page, content, button='#progress-import-backup-text')
+                expect(page.locator('#progress-import-preview')).to_be_visible()
+                reflow(page, ('restore backup', fault, replacement))
                 apply_import(page)
                 assert_state(page, candidate)
                 assert stored(page) is None
@@ -1276,6 +1296,7 @@ def check_export_recovery(browser, origin, errors, report):
                 recovered = export_json(page)
                 assert recovered != content
                 active = page.locator('#progress-download').get_attribute('href')
+                expect(page.locator('#progress-import-backup')).to_have_attribute('href', active)
                 objects = page.evaluate('({created: __progressTest.created, revoked: __progressTest.revoked})')
                 assert all(url == active or url in objects['revoked'] for url in objects['created'])
                 private_actions(context, page, observed)

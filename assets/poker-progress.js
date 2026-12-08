@@ -68,11 +68,13 @@
   const preview = byId('progress-import-preview'), previewTitle = byId('progress-import-preview-title');
   const previewSummary = byId('progress-import-summary'), previewLessons = byId('progress-import-lessons'), previewSaving = byId('progress-import-saving');
   const keepImportNext = byId('progress-import-keep-next'), importNextChoice = byId('progress-import-next-choice');
+  const backupDownload = byId('progress-import-backup'), selectBackupText = byId('progress-import-backup-text');
   const applyImport = byId('progress-apply-import'), cancelPreview = byId('progress-cancel-import'), fallback = byId('progress-fallback');
   const fields = config.lessons.map(lesson => byId('progress-status-' + lesson.id));
   if (![next, resume, status, summary, revisitList, revisitEmpty, storageDetails, rememberInput, storageStatus, forget, reset,
     transfer, download, exportText, selectExport, fileInput, pasteInput, reviewPaste, transferStatus, preview, previewTitle,
     previewSummary, previewLessons, previewSaving, applyImport, cancelPreview, fallback, ...fields].every(Boolean)) return;
+  const exportLinks = [download, backupDownload].filter(Boolean);
   const destinations = new Map(config.destinations.map(item => [item.id, item]));
   const labels = new Map(config.states.map(item => [item.id, item.label]));
   const key = config.storageKey;
@@ -112,8 +114,11 @@
     }
   }
   function releaseExport() {
-    download.hidden = true;
-    download.removeAttribute('href');
+    for (const link of exportLinks) {
+      link.hidden = true;
+      link.removeAttribute('href');
+    }
+    if (selectBackupText) selectBackupText.hidden = false;
     const previous = exportURL;
     exportURL = undefined;
     downloadAvailable = false;
@@ -124,8 +129,11 @@
     exportText.value = serializeRecord(state);
     try {
       exportURL = URL.createObjectURL(new Blob([exportText.value], {type: 'application/json;charset=utf-8'}));
-      download.href = exportURL;
-      download.hidden = false;
+      for (const link of exportLinks) {
+        link.href = exportURL;
+        link.hidden = false;
+      }
+      if (selectBackupText) selectBackupText.hidden = true;
       downloadAvailable = true;
     } catch (_) {
       releaseExport();
@@ -408,18 +416,22 @@
     transferStatus.textContent = 'Import canceled. Your current record is unchanged.';
     source.focus();
   });
-  selectExport.addEventListener('click', () => {
+  function selectExportText() {
     exportText.focus(); exportText.select();
     transferStatus.textContent = 'The complete progress text is selected. Use your device’s Copy command to keep a copy.';
-  });
-  download.addEventListener('click', event => {
-    if (!downloadAvailable || !exportURL) {
-      event.preventDefault();
-      transferStatus.textContent = 'A download is unavailable. Select and copy the complete progress text instead.';
-      return;
-    }
-    transferStatus.textContent = 'Download requested. If no file appears, select and copy the complete progress text.';
-  });
+  }
+  selectExport.addEventListener('click', selectExportText);
+  selectBackupText?.addEventListener('click', selectExportText);
+  for (const link of exportLinks) {
+    link.addEventListener('click', event => {
+      if (!downloadAvailable || !exportURL) {
+        event.preventDefault();
+        transferStatus.textContent = 'A download is unavailable. Select and copy the complete progress text instead.';
+        return;
+      }
+      transferStatus.textContent = 'Download requested. If no file appears, select and copy the complete progress text.';
+    });
+  }
   window.addEventListener('storage', event => {
     if (event.key !== key && event.key !== null) return;
     try {
