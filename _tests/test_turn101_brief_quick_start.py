@@ -20,8 +20,8 @@ class TaskBriefQuickStartTests(unittest.TestCase):
             with self.subTest(path=path):
                 html = path.read_text(encoding='utf-8')
                 self.assertEqual(html.count('id="brief-quick-meeting"'), 1)
-                self.assertEqual(html.count('data-brief-example='), 6)
-                self.assertEqual(html.count('data-use-example='), 6)
+                self.assertEqual(html.count('data-brief-example="meeting"'), 1)
+                self.assertEqual(html.count('data-use-example="meeting"'), 1)
                 editor = html.index('id="brief-editor" hidden')
                 helper = html.index('class="brief-quick-start"')
                 button = html.index('id="brief-quick-meeting" type="button" hidden')
@@ -45,7 +45,7 @@ class TaskBriefQuickStartTests(unittest.TestCase):
 
         # Run the actual production script against a minimal DOM. Assertions
         # cover first load, cancellation, confirmation, and the original
-        # six-button route. No browser, network service, or real user data.
+        # example button. No browser, network service, or real user data.
         script = r'''
 const assert = require('node:assert/strict');
 const meeting = __MEETING__;
@@ -154,7 +154,8 @@ console.log('Quick-start interaction: PASS');
         self.assertGreaterEqual(entry['updated'], '2026-11-10')
         self.assertIn('editable meeting example', entry['description'])
         sitemap = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
-        self.assertRegex(sitemap, r'<loc>https://nolankido\.com/technology/task-brief/</loc>\s*<lastmod>2026-11-11</lastmod>')
+        self.assertRegex(sitemap, r'<loc>https://nolankido\.com/technology/task-brief/</loc>\s*<lastmod>'
+                         + re.escape(entry['updated']) + '</lastmod>')
 
 
 if __name__ == '__main__':

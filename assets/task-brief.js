@@ -197,7 +197,7 @@
     button.addEventListener('click', () => loadExample(button.closest('[data-brief-example]'), button));
     button.hidden = false;
   }
-  // Reuse the same reviewed meeting fields without creating a seventh example.
+  // Reuse the reviewed meeting fields from the examples section.
   const quickMeeting = get('quick-meeting');
   if (quickMeeting) {
     quickMeeting.addEventListener('click', () => {

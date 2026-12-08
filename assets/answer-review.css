@@ -23,6 +23,8 @@
 .page-ai-answer-review .review-calculation p { margin: .5rem 0; }
 .page-ai-answer-review pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; padding: 1rem; max-width: 100%; }
 .page-ai-answer-review [id] { scroll-margin-top: 2rem; }
+/* Let the browser land directly on the citation section as the page loads. */
+html:has(.page-ai-answer-review #review-research:target) { scroll-behavior: auto; }
 @media (max-width: 560px) { .page-ai-answer-review .review-picker { grid-template-columns: minmax(0, 1fr); } }
 @media print {
   html:has(.page-ai-answer-review) { background: white; }

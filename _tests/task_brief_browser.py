@@ -141,6 +141,22 @@ try:
     for key in ['goal','materials','output','review','limits']:
         assert page.locator('#brief-'+key).input_value()==''
     expect(page.locator('#brief-goal')).to_be_focused();report['functional']+=2
+    # The citation exercise preserves the supplied evidence in the editable brief and export.
+    citation = page.locator('[data-brief-example="citations"]')
+    citation.locator('summary').press('Enter')
+    citation.get_by_role('button', name='Use this citation example').press('Enter')
+    expect(page.locator('#brief-goal')).to_be_focused()
+    for key in ('goal', 'materials', 'output', 'review', 'limits'):
+        expect(page.locator('#brief-' + key)).to_have_value(citation.locator('[data-brief-field="' + key + '"]').text_content())
+    page.locator('#brief-build').press('Enter')
+    citation_text = page.locator('#brief-text').input_value()
+    assert 'Workshop flyer, line 1: “Registration closes at 6 p.m.”' in citation_text
+    assert 'Registration page, line 2: “Registration closes at 7 p.m.”' in citation_text
+    assert 'Mark the fee as unknown.' in citation_text
+    with page.expect_download() as item:
+        page.locator('#brief-download').press('Enter')
+    assert Path(item.value.path()).read_text() == citation_text
+    report['citation_example_exports'] = 1
     assert len(requests)==initial_requests,(initial_requests,requests)
     assert page.url==initial_url
     if not args.offline:
@@ -386,7 +402,7 @@ try:
     if not args.offline:assert p.evaluate('localStorage.length+sessionStorage.length')==0
     assert print_context.cookies()==[]
     print_context.close()
-    # Both disabled scripts and a failed asset preserve the three examples and blank text.
+    # Both disabled scripts and a failed asset preserve the examples and blank text.
     for mode in ['disabled','blocked']:
         # Disable smooth-scroll animation in these no-script fallback fixtures;
         # pointer actionability must not depend on a disabled page's animation clock.
@@ -398,7 +414,12 @@ try:
         c.route('**/*',fallback_route)
         p=c.new_page();render(p,False)
         expect(p.locator('#brief-editor')).to_be_hidden();expect(p.locator('#brief-unavailable')).to_be_visible()
-        assert p.locator('.brief-example').count()==6
+        assert p.locator('.brief-example').count()==7
+        citation = p.locator('[data-brief-example="citations"]')
+        citation.locator('summary').press('Enter')
+        expect(citation.locator('[data-brief-field="materials"]')).to_be_visible()
+        expect(citation.locator('[data-brief-field="limits"]')).to_contain_text('the fee unknown')
+        expect(citation.locator('[data-use-example="citations"]')).to_be_hidden()
         guide=p.locator('#brief-walkthrough')
         guide.locator('summary').focus();p.keyboard.press('Enter')
         expect(guide.locator('ol')).to_be_visible()
