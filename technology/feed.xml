@@ -16,7 +16,7 @@
     <item>
       <title>Running local AI on an 18-inch gaming laptop.</title>
       <link>https://nolankido.com/technology/local-ai-gaming-laptop/</link>
-      <description>A practical Windows guide to Ollama and LM Studio on an MSI gaming laptop: setup, privacy boundaries, repeatable tests, and what remains unmeasured.</description>
+      <description>Run local AI on a Windows gaming laptop with Ollama or LM Studio. Check CPU and GPU loading, protect your inputs, and run a repeatable test.</description>
       <guid isPermaLink="true">https://nolankido.com/technology/local-ai-gaming-laptop/</guid>
       <pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate>
     </item>

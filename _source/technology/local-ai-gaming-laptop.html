@@ -14,7 +14,7 @@
     <p class="intro">I use an 18-inch MSI Crosshair Windows gaming laptop as a practical place to explore local language models, software tools, and experiments. A machine I already use gives me a way to learn what can run under my control without first designing a cloud service. But a gaming laptop is not automatically a private, cheap, or fast AI workstation. Those are separate questions that need checks.</p>
     <p>The useful distinction is between <strong>where inference runs</strong>, <strong>which data an application sends elsewhere</strong>, <strong>what a model can do well enough</strong>, and <strong>the full cost of the work</strong>. I use those distinctions to decide when to keep a task local and when a hosted service is more sensible.</p>
     <p><strong>Scope and privacy:</strong> This is a firsthand description of my approach and a reproducible Windows setup guide. I have not run a new timed model benchmark on that laptop for this article. I am not publishing an inventory of my exact laptop GPU, VRAM, RAM, model downloads, personal directory structure, or private usage logs.</p>
-    <nav class="entry-jumps" aria-label="On this local AI guide"><a href="#laptop-hardware">Inspect the hardware</a><a href="#laptop-ollama">Try Ollama</a><a href="#laptop-studio">Compare LM Studio</a><a href="#laptop-measure">Run a bounded local test</a><a href="#laptop-evidence">See the real evidence</a><a href="#laptop-decision">Choose what stays human</a></nav>
+    <nav class="entry-jumps" aria-label="On this local AI guide"><a href="#laptop-hardware">Inspect the hardware</a><a href="#laptop-ollama">Try Ollama</a><a href="#laptop-ollama-gpu">Check CPU or GPU loading</a><a href="#laptop-studio">Compare LM Studio</a><a href="#laptop-measure">Run a bounded local test</a><a href="#laptop-evidence">See the real evidence</a><a href="#laptop-decision">Choose what stays human</a></nav>
   </div>
 </section>
 
@@ -66,6 +66,22 @@ ollama run gemma3:4b</code></pre>
     </div>
     <p>Ollama's documented local API typically listens on <code>http://localhost:11434</code>. Confirm it is a local model and local endpoint before calling it. A simple interactive chat proves only that the model can produce an answer. It does not test privacy, quality, throughput stability, or whole-task time. For the API shape and current options, read the <a href="https://docs.ollama.com/api/generate">official Generate endpoint reference</a>.</p>
     <p>I prefer to first run a <strong>fixed, fictional input</strong>. Real client material, patient information, company credentials, and unpublished manuscripts should not enter this trial. They also should not be pasted into logs just because a process is described as local.</p>
+  </div>
+</section>
+
+<section class="section folio-row" aria-labelledby="laptop-ollama-gpu">
+  <div class="section-meta"><p class="section-label">Ollama / Model loading</p></div>
+  <div class="section-content prose">
+    <h2 id="laptop-ollama-gpu">How can I tell if Ollama is using the GPU on Windows?</h2>
+    <p>With a local model loaded, run <code>ollama ps</code> in PowerShell and read the <code>PROCESSOR</code> column for that model. It shows whether Ollama loaded the model into GPU memory, system memory, or both.</p>
+    <p>In the Ollama session above, send a short prompt such as <q>List two colors.</q> While the model is still loaded, open a second PowerShell window connected to the same local Ollama server and run <code>ollama ps</code>. If the model is missing from the list, confirm both commands use the same server, run the prompt again, and check promptly.</p>
+    <dl>
+      <dt><code>100% GPU</code></dt><dd>Ollama loaded the model entirely into GPU memory.</dd>
+      <dt><code>100% CPU</code></dt><dd>Ollama loaded the model entirely into system memory.</dd>
+      <dt><code>48%/52% CPU/GPU</code></dt><dd>In this example, Ollama loaded 48% into system memory and 52% into GPU memory.</dd>
+    </dl>
+    <p>These are examples of memory placement from the <a href="https://docs.ollama.com/faq#how-can-i-tell-if-my-model-was-loaded-onto-the-gpu">Ollama FAQ</a>. If you expected the model to fit entirely on the GPU, try a shorter context or a smaller model and check again. A longer context requires more memory. See <a href="https://docs.ollama.com/context-length">Ollama’s context-length guide</a>.</p>
+    <p>To compare generation speed, record the processor split for each run and time the same prompt under controlled conditions. Use the <a href="#laptop-measure">repeatable local test</a> to log time and check the answer.</p>
   </div>
 </section>
 
