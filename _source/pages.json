@@ -1065,12 +1065,13 @@
     "path": "/poker/poker-math-reference/",
     "title": "Poker math: the right number for the right question.",
     "seo_title": "Poker math: the right number for the right question | Nolan Kido Poker",
-    "description": "Compare call prices, pure-bluff thresholds, minimum defense frequency and pot-limit raises with exact worked examples and a portable reference.",
+    "description": "Work through pot odds, bluff thresholds, minimum defense frequency, pot-limit raises, and a straight and flush combo draw.",
     "kicker": "Poker / Practical reference",
     "source": "poker/poker-math-reference.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-10-08",
+    "updated": "2026-12-07",
+    "revision": "Added a turn example that counts overlapping straight and flush completions and checks the winning rivers against a face-up hand.",
     "poker_guide": true
   },
   {
