@@ -1,14 +1,14 @@
 # Full source-article text for the reviewer
 
-Material commit: `e2ee3e2ae5683d048875f9175517819ca4d60fdc`.
-Packet fingerprint: `d8ea82613618839a841448c50ccb34e1879e73dca6b66c73ddb3f04f21fa35f5`.
+Material commit: `ae564a03c477d9c15a1a8a951822b7849b3cbc7a`.
+Packet fingerprint: `9249de0655001f7f77ff359a99b16ce0434a8c40c025c2e8f8adaf251f441191`.
 Prepared 2026-12-08 UTC. **Human review: pending.**
 
 Plain text extraction from the six source articles. The short-lesson additions and final hands are in packet.md. Follow source links when table layout or a diagram matters; this text extraction is not an accessibility audit.
 
 ## first-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/e2ee3e2ae5683d048875f9175517819ca4d60fdc/_source/poker/first-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/ae564a03c477d9c15a1a8a951822b7849b3cbc7a/_source/poker/first-decisions.html
 
 Knowing the hand rankings is a start. The next step is looking at a table and understanding what you can do, what it costs, and what your cards actually make. Work through one small decision at a time.
 
@@ -264,7 +264,7 @@ Continue the free learning pathAll Poker guidesSend a correction
 
 ## starting-hand-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/e2ee3e2ae5683d048875f9175517819ca4d60fdc/_source/poker/starting-hand-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/ae564a03c477d9c15a1a8a951822b7849b3cbc7a/_source/poker/starting-hand-decisions.html
 
 “Should I play these cards?” becomes a much better question when you can describe the table around them. Learn how position, earlier action, the price and stack depth change what a starting hand can do. Then use eight small exercises to practice seeing those differences.
 
@@ -510,7 +510,7 @@ Review the first decisionsLearn to read preflop chartsContinue the free learning
 
 ## first-flop-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/e2ee3e2ae5683d048875f9175517819ca4d60fdc/_source/poker/first-flop-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/ae564a03c477d9c15a1a8a951822b7849b3cbc7a/_source/poker/first-flop-decisions.html
 
 The flop gives you three new cards and a new decision. Start by naming what you have, what could change, whose turn it is and what continuing would cost. These eight lessons turn those questions into a repeatable way to study a hand.
 
@@ -750,7 +750,7 @@ Review starting-hand decisionsExplore board readingContinue the free learning pa
 
 ## turn-and-river-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/e2ee3e2ae5683d048875f9175517819ca4d60fdc/_source/poker/turn-and-river-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/ae564a03c477d9c15a1a8a951822b7849b3cbc7a/_source/poker/turn-and-river-decisions.html
 
 The turn leaves one card to come. The river leaves none. That small change transforms the questions worth asking: what can still improve, what already wins at showdown, and what a bet or call could actually accomplish.
 
@@ -936,6 +936,8 @@ Count a full share for a win and a half share for a tie. Two wins and two half s
 
 Your average return is 0.30 × 48 = 14.4 chips. After paying 12 to call, you gain 2.4 chips more than folding on average in this model.
 
+Next, see what happens when a tying hand is more likely.
+
 When the earlier streets were three-bet, the final price can be dramatically larger. The 100 BB three-bet river example compares an 18 BB lead into a 55.5 BB pot with a check-back, a 24 BB river bet and a separate all-in branch. It separates a 19.67% mathematical call price from the unobserved mix of value and bluff hands that would determine whether calling is worthwhile.
 
 <a id="ref-turn-and-river-decisions-next-practice"></a>
@@ -968,7 +970,7 @@ Review flop decisionsContinue to the river Decision LabExplore beginner lessonsS
 
 ## ranges-for-beginners
 
-https://github.com/nolankido/nolankido.github.io/blob/e2ee3e2ae5683d048875f9175517819ca4d60fdc/_source/poker/ranges-for-beginners.html
+https://github.com/nolankido/nolankido.github.io/blob/ae564a03c477d9c15a1a8a951822b7849b3cbc7a/_source/poker/ranges-for-beginners.html
 
 “They might have aces” names one possibility. It does not explain what else the opponent could hold, which hands your cards beat, or how often each hand takes this action. A range is a way to make those missing parts visible.
 
@@ -1110,6 +1112,26 @@ This does not establish the opponent's actual bluff rate or the best action amon
 
 Do not quietly turn “could be a bluff” into “is as common as every value hand.” Conversely, removing every bluff without evidence is also an assumption. When you cannot justify frequencies, preserve that limitation. A precise calculation conditional on uncertain inputs remains uncertain as a description of the real decision.
 
+<a id="ref-ranges-for-beginners-weight-a-tie"></a>
+
+#### [weight-a-tie] Change the weight of a tying hand
+
+You still hold K♥ Q♦ on K♠ 9♣ 5♥ 3♦ 2♣. A river call costs 20 chips and makes a final pot of 80. In this fictional model, the three hands that beat you each have weight 1, and the one hand you beat has weight 0.5.
+
+Add K♦ Q♣ to the model. Compare its best five cards with yours. Then give it weight 1 in one calculation and weight 2 in the other. What share of the final pot do you expect in each case? Does each share clear the 25% call price?
+
+<a id="ref-ranges-for-beginners-check-tie-weight"></a>
+
+Check what changes when the tie is more likely
+
+Both hands make K-K-Q-9-5. When the opponent has K♦ Q♣, you receive half of the final pot.
+
+- At weight 1, the tie contributes 0.5 alongside the winning weight of 0.5. The total weight is 4.5, so your share is (0.5 + 0.5) / 4.5 ≈ 22.2%, below the call price.
+
+- At weight 2, the tie contributes 1 alongside the winning weight of 0.5. The total weight is 5.5, so your share is (0.5 + 1) / 5.5 ≈ 27.3%, above the call price.
+
+The cards and the call price stay fixed. The comparison with folding depends on how often the tying hand is assumed to bet.
+
 <a id="ref-ranges-for-beginners-one-reveal"></a>
 
 #### [one-reveal] 6. One revealed hand does not validate the whole range
@@ -1156,7 +1178,7 @@ Return to the beginner pathStudy combinationsTry the river Decision LabSend a co
 
 ## betting-with-a-purpose
 
-https://github.com/nolankido/nolankido.github.io/blob/e2ee3e2ae5683d048875f9175517819ca4d60fdc/_source/poker/betting-with-a-purpose.html
+https://github.com/nolankido/nolankido.github.io/blob/ae564a03c477d9c15a1a8a951822b7849b3cbc7a/_source/poker/betting-with-a-purpose.html
 
 “I have a good hand” describes your cards. “I want a worse hand to call this amount” explains a reason to bet. Learning the difference makes both your own study notes and a commentator's explanation easier to question.
 
