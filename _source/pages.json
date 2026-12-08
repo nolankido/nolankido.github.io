@@ -562,15 +562,15 @@
     "id": "poker-table-etiquette",
     "path": "/poker/table-etiquette/",
     "title": "What is happening at the table?",
-    "seo_title": "What is happening at the table? | Nolan Kido Poker",
-    "description": "Understand floor calls, chip declarations, the clock and spectator boundaries without judging an entire live hand from a short edited clip.",
+    "seo_title": "Poker Table Etiquette: One-Chip Rule and Floor Calls | Nolan Kido",
+    "description": "Learn when one oversized chip counts as a call or a bet, why dealers call the floor, and how clocks and spectator rules work in live tournament poker.",
     "kicker": "Poker / Viewer library",
     "source": "poker/table-etiquette.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-10-16",
+    "updated": "2026-12-08",
     "poker_guide": true,
-    "revision": "Corrected the TDA rules reference and rechecked its current edition; other source-review dates and teaching examples are unchanged."
+    "revision": "Explained the tournament one-chip rule with examples of calling a bet and opening the betting on the flop."
   },
   {
     "id": "poker-follow-along",
