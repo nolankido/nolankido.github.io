@@ -308,20 +308,27 @@
   function previewRecord(record, source, ticket, revision) {
     if (ticket !== importTicket || revision !== stateRevision) return;
     pendingImport = {record, source, ticket, revision};
-    previewSummary.textContent = 'Next task: ' + destinations.get(record.next).label + '.'
-      + (record.revision === config.revision ? '' : ' ' + earlierNotes);
+    const proposedTask = destinations.get(record.next).label;
+    previewSummary.textContent = record.next === state.next
+      ? `The next task matches your current choice of “${proposedTask}”.`
+      : `Next task would change from “${destinations.get(state.next).label}” to “${proposedTask}”.`;
     previewLessons.replaceChildren();
     for (const lesson of config.lessons) {
+      const current = state.lessons[lesson.id], proposed = record.lessons[lesson.id];
+      if (current === proposed) continue;
       const item = document.createElement('li');
-      item.textContent = lesson.title + ': ' + labels.get(record.lessons[lesson.id]);
+      item.textContent = `${lesson.title} would change from ${labels.get(current)} to ${labels.get(proposed)}.`;
       previewLessons.appendChild(item);
     }
+    previewLessons.hidden = !previewLessons.childElementCount;
+    if (previewLessons.hidden) previewSummary.textContent += ' All six lesson notes match your current record.';
+    if (record.revision !== config.revision) previewSummary.textContent += ' ' + earlierNotes;
     previewSaving.textContent = remember
       ? 'Remember on this device is currently on. Replacing also updates its saved copy.'
       : 'Remember on this device is off. Replacing keeps the imported record in this page and does not enable saving.';
     preview.hidden = false;
     transfer.open = true;
-    transferStatus.textContent = 'Review the marks below before replacing your current record.';
+    transferStatus.textContent = 'Review this copy before replacing your current record.';
     if (document.activeElement === source) previewTitle.focus();
   }
   function importFailure(error) {

@@ -420,7 +420,15 @@ def check_imports(browser, origin, errors, report):
         assert_state(page, before)
         import_file(page, json_text(candidate))
         expect(page.locator('#progress-import-preview')).to_be_visible()
-        expect(page.locator('#progress-import-lessons > li')).to_have_count(6)
+        expect(page.locator('#progress-import-summary')).to_have_text(
+            'Next task would change from “Read lesson 1: Cards, actions and the pot” '
+            'to “Practice lesson 3: Your first decisions after the flop”.'
+        )
+        expect(page.locator('#progress-import-lessons > li')).to_have_text([
+            'Cards, actions and the pot would change from Working on it to Not started.',
+            'Your first decisions after the flop would change from Not started to Revisit.',
+            'Your first range would change from Not started to Practiced.',
+        ])
         assert_state(page, before)
         assert stored(page) is None
         enter(page, page.locator('#progress-cancel-import'))
@@ -446,6 +454,11 @@ def check_imports(browser, origin, errors, report):
         exact = json_text(candidate).encode()
         import_file(page, exact + b' ' * (8192 - len(exact)))
         expect(page.locator('#progress-import-preview')).to_be_visible()
+        expect(page.locator('#progress-import-summary')).to_have_text(
+            'The next task matches your current choice of “Practice lesson 3: Your first decisions after the flop”. '
+            'All six lesson notes match your current record.'
+        )
+        expect(page.locator('#progress-import-lessons')).to_be_hidden()
         enter(page, page.locator('#progress-cancel-import'))
         paste_import(page, '{"answer":"private-import-marker"}')
         expect(page.locator('#progress-import-preview')).not_to_be_visible()
@@ -1218,6 +1231,10 @@ def check_export_recovery(browser, origin, errors, report):
                 candidate = state(page)
                 candidate['lessons'][LESSONS[3]] = 'revisit'
                 paste_import(page, json_text(candidate))
+                expect(page.locator('#progress-import-summary')).to_contain_text('The next task matches')
+                expect(page.locator('#progress-import-lessons > li')).to_have_text([
+                    'The turn, river and showdown would change from Not started to Revisit.',
+                ])
                 apply_import(page)
                 assert_state(page, candidate)
                 assert stored(page) is None
