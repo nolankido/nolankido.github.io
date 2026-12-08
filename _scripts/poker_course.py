@@ -30,10 +30,11 @@ RIVER_PRACTICE = (
     ('Change the weight of a tying hand', '/poker/ranges-for-beginners/#weight-a-tie'),
     ('Compare betting and checking against a tying hand', '/poker/betting-with-a-purpose/#when-a-tie-folds'),
 )
+RIVER_RETRY = ('Retry with a larger raise', ROUTE + '#river-raise-retry')
 
 
 def river_plan_anchor(href):
-    return 'plan-river-' + href.split('#', 1)[1]
+    return 'plan-river-' + href.split('#', 1)[1].removeprefix('river-')
 
 
 def load(root):
@@ -228,7 +229,7 @@ def workbook(root):
               '_' * 76, '_' * 76, '',
               'Check your reasoning online',
               'https://nolankido.com' + ROUTE + '#river-call-self-check', '',
-              'RETRY WITH A LARGER RAISE', '', worksheet_prompt(overview_source, 'river-raise-retry-prompt'), '',
+              RIVER_RETRY[0].upper(), '', worksheet_prompt(overview_source, 'river-raise-retry-prompt'), '',
               'Extra chips to call __________________________________________',
               'Final pot after calling ______________________________________',
               'Expected share and break-even share __________________________', '',
@@ -237,7 +238,7 @@ def workbook(root):
               'What explains your comparison with folding',
               '_' * 76, '_' * 76, '',
               'Check the retry online',
-              'https://nolankido.com' + ROUTE + '#river-raise-retry', '']
+              'https://nolankido.com' + RIVER_RETRY[1], '']
     return '\n'.join(lines) + poker_final_hands.workbook(root) + '\n'.join(river)
 
 

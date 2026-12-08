@@ -149,14 +149,17 @@ class PokerProgressTests(unittest.TestCase):
 
     def test_river_plans_keep_previous_records_and_match_resume_targets(self):
         path = Path('poker/study/index.html')
-        previous = git_bytes('29edc907052141e115c62f09fe2d8bc0441cd940', path.as_posix()).decode()
+        previous = git_bytes('031d212861066c7292045cc5c0814d8fb49266a9', path.as_posix()).decode()
         payload = re.search(r'<script type="application/json" id="poker-progress-data">(.*?)</script>', previous, re.S)
         self.assertIsNotNone(payload)
         expected = json.loads(payload[1])
         current = build.poker_progress.config(ROOT)
         river = [item for item in current['destinations'] if item['id'].startswith('river:')]
-        self.assertEqual([(item['label'], item['href']) for item in river], list(build.poker_course.RIVER_PRACTICE))
-        self.assertEqual(len(river), 5)
+        retry_url = '/poker/free-poker-learning-path/#river-raise-retry'
+        retry = {'id': 'river:river-raise-retry', 'label': 'Retry with a larger raise', 'href': retry_url}
+        self.assertEqual([(item['label'], item['href']) for item in river[:-1]], list(build.poker_course.RIVER_PRACTICE))
+        self.assertEqual(river[-1], retry)
+        self.assertEqual(current['destinations'], expected.pop('destinations') + [retry])
         previous_revision = expected.pop('revision')
         archived_revisions = expected.pop('compatibleRevisions')
         self.assertIn(previous_revision, current['compatibleRevisions'])
@@ -170,11 +173,14 @@ class PokerProgressTests(unittest.TestCase):
         for item in river:
             route, anchor = item['href'].split('#', 1)
             self.assertIn(f'id="{anchor}"', self.outputs[build.output_path(route)])
-            plan = re.search(f'<div class="progress-river-plan" id="plan-river-{anchor}">(.*?)</div>', study)
+            plan_id = 'plan-river-' + anchor.removeprefix('river-')
+            plan = re.search(f'<div class="progress-river-plan" id="{plan_id}">(.*?)</div>', study)
             self.assertIsNotNone(plan)
             panel = Page(plan[1])
             self.assertEqual(panel.tags('a')[0]['href'], item['href'])
             self.assertEqual(panel.tags('button')[0]['value'], item['id'])
+        course_page = self.outputs[build.output_path(retry_url.split('#', 1)[0])]
+        self.assertIn('href="/poker/study/#plan-river-raise-retry">Plan this retry in the Study Desk</a>', course_page)
 
     def test_teaching_review_remains_pending_with_the_same_mechanical_evidence(self):
         folder = '_reports/poker-teaching-review'

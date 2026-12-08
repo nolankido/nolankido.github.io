@@ -37,6 +37,7 @@ COMPATIBLE_REVISIONS = {
     'c259312d45a7fbf0526a2483662ec30ac880456712a6d829221ac0e647195cc1': 'a2b9ba9d7252a073f429c845b321e844d49ed953',
     '636068642085a35e00cb71f585fdbf462c6da05aa608e9a344f5ea39b16478a7': 'c5f5d6c0ddc69972da463adc25a4b6d9f0afbfe3',
     'a4aa1ac1c73448d8c4e53995d1845acc0070609e628b8c7a7e431c3ab593def5': 'f71c7598d3849d1dceaf43a82e6af598a2c824fc',
+    'f251c5474a2a869aa3970213b3072487c17fca6f135659d14d89600453101df8': '031d212861066c7292045cc5c0814d8fb49266a9',
 }
 STATES = (
     ('not-started', 'Not started'),
@@ -76,7 +77,7 @@ def config(root):
     ])
     destinations.extend(
         {'id': 'river:' + href.split('#', 1)[1], 'label': label, 'href': href}
-        for label, href in poker_course.RIVER_PRACTICE
+        for label, href in (*poker_course.RIVER_PRACTICE, poker_course.RIVER_RETRY)
     )
     return {'format': FORMAT, 'version': VERSION, 'course': COURSE, 'revision': revision,
             'compatibleRevisions': list(COMPATIBLE_REVISIONS),

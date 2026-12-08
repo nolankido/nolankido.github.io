@@ -21,12 +21,14 @@ LESSONS = ('first-decisions', 'starting-hand-decisions', 'first-flop-decisions',
            'turn-and-river-decisions', 'ranges-for-beginners', 'betting-with-a-purpose')
 STATES = ('not-started', 'working', 'practiced', 'revisit')
 PRACTICE = dict(zip(LESSONS, ('one', 'two', 'three', 'four', 'five', 'six')))
+RIVER_RETRY = 'river:river-raise-retry'
 RIVER_NEXT = {
     'river:course-hand-call-comparison': ('/poker/beginner-checkpoint/#course-hand-call-comparison', '#course-hand-call-comparison-answer'),
     'river:price-after-raise': ('/poker/practice-room/#price-after-raise', '#price-after-raise + p + details'),
     'river:mixed-pot-share': ('/poker/turn-and-river-decisions/#mixed-pot-share', '#check-mixed-share'),
     'river:weight-a-tie': ('/poker/ranges-for-beginners/#weight-a-tie', '#check-tie-weight'),
     'river:when-a-tie-folds': ('/poker/betting-with-a-purpose/#when-a-tie-folds', '#check-tie-response'),
+    RIVER_RETRY: ('/poker/free-poker-learning-path/#river-raise-retry', '#check-river-raise-retry'),
 }
 NEXT = ('foundations', 'checkpoint', 'checkpoint-hand-b') + tuple(
     value for lesson in LESSONS for value in ('read:' + lesson, 'practice:' + lesson)) + tuple(RIVER_NEXT)
@@ -706,11 +708,17 @@ def check_river_resume(browser, origin, errors, report):
         assert group.evaluate_all('items => items.map(item => item.value)') == list(RIVER_NEXT)
 
         course = origin + '/poker/free-poker-learning-path/#river-practice'
-        for index, (token, (href, _)) in enumerate(RIVER_NEXT.items()):
-            fragment = 'plan-river-' + token.split(':', 1)[1]
-            page.goto(course)
-            row = page.locator('section[aria-labelledby="river-practice"] ol > li').nth(index)
-            enter(page, row.get_by_role('link', name='Plan for later'))
+        for token, (href, _) in RIVER_NEXT.items():
+            fragment = 'plan-river-' + token.split(':', 1)[1].removeprefix('river-')
+            if token == RIVER_RETRY:
+                page.goto(origin + href)
+                link = page.get_by_role('link', name='Plan this retry in the Study Desk')
+            else:
+                page.goto(course)
+                row = page.locator('section[aria-labelledby="river-practice"] ol > li').filter(
+                    has=page.locator(f'a[href="{href}"]'))
+                link = row.get_by_role('link', name='Plan for later')
+            enter(page, link)
             expect(page).to_have_url(origin + ROUTE + '#' + fragment)
             plan = page.locator('#' + fragment)
             expect(page.locator('.progress-river-plan:visible')).to_have_count(1)
@@ -747,9 +755,14 @@ def check_river_resume(browser, origin, errors, report):
         assert_state(page, initial)
         assert stored(page) is None
         config = json.loads(page.locator('#poker-progress-data').text_content())
-        earlier = {**json.loads(saved_file), 'revision': config['compatibleRevisions'][-1]}
+        earlier = {**replanned, 'revision': config['compatibleRevisions'][-1]}
         import_file(page, json_text(earlier))
         expect(page.locator('#progress-import-preview')).to_contain_text('from an earlier version')
+        apply_import(page)
+        assert_state(page, replanned)
+        assert stored(page) is None
+        import_file(page, saved_file)
+        expect(page.locator('#progress-import-preview')).to_contain_text('Retry with a larger raise')
         apply_import(page)
         assert_state(page, selected)
         assert stored(page) is None
@@ -1230,6 +1243,20 @@ def check_fallbacks(browser, origin, errors, report):
             expect(destination).to_have_url(origin + expected_url('river:price-after-raise'))
             expect(destination.locator('#price-after-raise')).to_be_in_viewport()
             expect(destination.locator('#price-after-raise + p + details').locator(':scope > div')).to_be_hidden()
+            destination.close()
+            retry_url, answer = RIVER_NEXT[RIVER_RETRY]
+            page.goto(origin + retry_url)
+            enter(page, page.get_by_role('link', name='Plan this retry in the Study Desk'))
+            expect(page).to_have_url(origin + ROUTE + '#plan-river-raise-retry')
+            retry_plan = page.locator('#plan-river-raise-retry')
+            expect(retry_plan).to_be_in_viewport()
+            expect(retry_plan.get_by_role('button')).to_have_count(0)
+            with page.expect_popup() as pending:
+                enter(page, retry_plan.get_by_role('link', name='Retry with a larger raise (opens in a new tab)'))
+            destination = pending.value
+            expect(destination).to_have_url(origin + retry_url)
+            expect(destination.locator('#river-raise-retry')).to_be_in_viewport()
+            expect(destination.locator(answer + ' > div')).to_be_hidden()
             destination.close()
             report['fallbacks'] += 1
         finally:
