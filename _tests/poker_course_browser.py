@@ -45,7 +45,7 @@ def river_practice_route(page, origin, width):
     page.goto(origin + ROUTE + '#course-finish')
     enter(page, page.locator('section[aria-labelledby="course-finish"] a[href="#river-practice"]'))
     expect(page).to_have_url(course_url)
-    links = page.locator('section[aria-labelledby="river-practice"] ol a')
+    links = page.locator('section[aria-labelledby="river-practice"] ol > li > a')
     expect(links).to_have_count(5)
     for index, (href, answer_selector) in enumerate(exercises):
         page.goto(course_url)

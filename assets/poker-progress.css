@@ -12,6 +12,8 @@
 .progress-next p:last-child { margin-bottom:0; }
 #progress-resume { max-width:100%; white-space:normal; line-height:1.5; scroll-margin-top:8rem; }
 #progress-hand-b { scroll-margin-top:8rem; }
+.progress-river-plan { margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--line-dark); scroll-margin-top:8rem; }
+.progress-river-plan:not(:target) { display:none; }
 #progress-status:empty, #progress-storage-status:empty, #progress-transfer-status:empty { margin:0; }
 .progress-lessons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 28px; list-style:none; padding:0; margin:24px 0; }
 .progress-lesson { min-width:0; padding:18px 0; border-top:1px solid var(--line-dark); }
@@ -40,7 +42,7 @@
   .progress-next, #course-progress .poker-details > div { padding:14px; }
 }
 @media print {
-  .progress-tools, .progress-state-control, #progress-next-field, #progress-status, #progress-fallback { display:none!important; }
+  .progress-tools, .progress-state-control, .progress-river-plan, #progress-next-field, #progress-status, #progress-fallback { display:none!important; }
   .progress-lessons { display:block; }
   .progress-lesson { break-inside:avoid; }
   .progress-state-print { display:block; }

@@ -29,6 +29,10 @@ RIVER_PRACTICE = (
 )
 
 
+def river_plan_anchor(href):
+    return 'plan-river-' + href.split('#', 1)[1]
+
+
 def load(root):
     data = json.loads((root / DATA).read_text(encoding='utf-8'))
     if data.get('version') != 1 or [(r['slug'], r['title']) for r in data['lessons']] != list(LESSONS):
@@ -211,8 +215,15 @@ def overview(root, source):
     river_marker = '<!-- River practice links -->'
     if source.count(river_marker) != 1:
         raise ValueError('Course overview needs one river practice link list')
-    river_links = '<ol>' + ''.join(f'<li><a href="{escape(href, quote=True)}">{escape(label)}</a></li>'
-                                  for label, href in RIVER_PRACTICE) + '</ol>'
+    river_rows = []
+    for label, href in RIVER_PRACTICE:
+        plan = escape(river_plan_anchor(href), quote=True)
+        river_rows.append(
+            f'<li><a id="{plan}-exercise" href="{escape(href, quote=True)}">{escape(label)}</a> '
+            f'<span class="small-copy">· <a href="/poker/study/#{plan}" '
+            f'aria-describedby="{plan}-exercise">Plan for later</a></span></li>'
+        )
+    river_links = '<ol>' + ''.join(river_rows) + '</ol>'
     return source.replace(marker, preview, 1).replace(river_marker, river_links, 1)
 
 

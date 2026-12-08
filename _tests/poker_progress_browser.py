@@ -697,34 +697,59 @@ def check_navigation(browser, origin, errors, report):
         context.close()
 
 
-def check_river_resume(browser, origin, errors):
+def check_river_resume(browser, origin, errors, report):
     context, page = progress_page(browser, origin, errors, width=320)
     try:
         initial = state(page)
-        page.goto(origin + '/poker/free-poker-learning-path/#river-practice')
-        enter(page, page.get_by_role('link', name='Choose a river exercise as your next task in the Study Desk'))
-        expect(page).to_have_url(origin + ROUTE + '#course-progress')
-        assert_state(page, initial)
+        expect(page.locator('.progress-river-plan:visible')).to_have_count(0)
         group = page.locator('#progress-next optgroup[label="River practice"] option')
         assert group.evaluate_all('items => items.map(item => item.value)') == list(RIVER_NEXT)
 
+        course = origin + '/poker/free-poker-learning-path/#river-practice'
+        for index, (token, (href, _)) in enumerate(RIVER_NEXT.items()):
+            fragment = 'plan-river-' + token.split(':', 1)[1]
+            page.goto(course)
+            row = page.locator('section[aria-labelledby="river-practice"] ol > li').nth(index)
+            enter(page, row.get_by_role('link', name='Plan for later'))
+            expect(page).to_have_url(origin + ROUTE + '#' + fragment)
+            plan = page.locator('#' + fragment)
+            expect(page.locator('.progress-river-plan:visible')).to_have_count(1)
+            expect(plan).to_be_in_viewport()
+            expect(plan.get_by_role('link')).to_have_attribute('href', href)
+            expect(plan.get_by_role('button')).to_have_attribute('value', token)
+            assert_state(page, initial)
+            assert stored(page) is None
+            report['river_plans'] += 1
+
         observed = request_watch(page)
-        token = 'river:weight-a-tie'
-        page.locator('#progress-next').select_option(token)
+        enter(page, plan.get_by_role('button', name='Choose as my next task'))
         selected = {**initial, 'next': token}
         assert_state(page, selected)
+        expect(page.locator('#progress-resume')).to_be_focused()
         assert stored(page) is None
         saved_file = export_json(page)
         private_actions(context, page, observed)
 
         remember(page)
+        page.goto(origin + ROUTE + '#plan-river-weight-a-tie')
         page.reload()
+        plan = page.locator('#plan-river-weight-a-tie')
+        expect(plan).to_be_in_viewport()
         assert_state(page, selected)
         assert stored(page) == selected
+        assert all(call['op'] != 'set' for call in page.evaluate('__progressTest.calls'))
+        enter(page, plan.get_by_role('button', name='Choose as my next task'))
+        replanned = {**initial, 'next': 'river:weight-a-tie'}
+        assert_state(page, replanned)
+        assert stored(page) == replanned
+
         reset(page)
         assert_state(page, initial)
         assert stored(page) is None
-        import_file(page, saved_file)
+        config = json.loads(page.locator('#poker-progress-data').text_content())
+        earlier = {**json.loads(saved_file), 'revision': config['compatibleRevisions'][-1]}
+        import_file(page, json_text(earlier))
+        expect(page.locator('#progress-import-preview')).to_contain_text('from an earlier version')
         apply_import(page)
         assert_state(page, selected)
         assert stored(page) is None
@@ -1193,6 +1218,19 @@ def check_fallbacks(browser, origin, errors, report):
             assert Path(pending.value.path()).read_bytes() == (ROOT / 'downloads/poker-beginner-study-card.txt').read_bytes()
             enter(page, page.locator('#progress-fallback a'))
             expect(page).to_have_url(origin + '/poker/free-poker-learning-path/#river-practice')
+            enter(page, page.locator('section[aria-labelledby="river-practice"] ol > li').nth(1)
+                  .get_by_role('link', name='Plan for later'))
+            expect(page).to_have_url(origin + ROUTE + '#plan-river-price-after-raise')
+            plan = page.locator('#plan-river-price-after-raise')
+            expect(plan).to_be_in_viewport()
+            expect(plan.get_by_role('button')).to_have_count(0)
+            with page.expect_popup() as pending:
+                enter(page, plan.get_by_role('link', name='Price a call after a raise (opens in a new tab)'))
+            destination = pending.value
+            expect(destination).to_have_url(origin + expected_url('river:price-after-raise'))
+            expect(destination.locator('#price-after-raise')).to_be_in_viewport()
+            expect(destination.locator('#price-after-raise + p + details').locator(':scope > div')).to_be_hidden()
+            destination.close()
             report['fallbacks'] += 1
         finally:
             context.close()
@@ -1207,7 +1245,7 @@ def main():
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
     errors = []
-    report = {'layouts': 0, 'navigation': 0, 'lesson_pauses': 0, 'hand_b_plans': 0,
+    report = {'layouts': 0, 'navigation': 0, 'lesson_pauses': 0, 'hand_b_plans': 0, 'river_plans': 0,
               'import_flows': 0, 'earlier_records': 0, 'rejected_imports': 0,
               'storage': 0, 'cross_tab': 0, 'read_races': 0, 'export_failures': 0, 'fallbacks': 0}
     try:
@@ -1221,7 +1259,7 @@ def main():
                 check_navigation(browser, origin, errors, report)
                 check_lesson_pause(browser, origin, errors, report)
                 check_hand_b_plan(browser, origin, errors, report)
-                check_river_resume(browser, origin, errors)
+                check_river_resume(browser, origin, errors, report)
                 check_imports(browser, origin, errors, report)
                 check_earlier_progress(browser, origin, errors, report)
                 check_storage(browser, origin, errors, report)

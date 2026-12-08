@@ -127,9 +127,8 @@ class PokerProgressTests(unittest.TestCase):
 
     def test_compatible_revisions_keep_existing_progress_fields_and_destinations(self):
         current = build.poker_progress.config(ROOT)
-        original_destinations = {item['id']: item['href'] for item in current['destinations']
-                                 if not item['id'].startswith('river:')}
-        self.assertEqual(original_destinations.pop('checkpoint-hand-b'), '/poker/beginner-checkpoint/#course-hand-b')
+        destinations = {item['id']: item['href'] for item in current['destinations']}
+        original_ids = {ident for ident in destinations if not ident.startswith('river:')} - {'checkpoint-hand-b'}
         revisions = current['compatibleRevisions']
         self.assertTrue(revisions)
         for revision in revisions:
@@ -145,14 +144,12 @@ class PokerProgressTests(unittest.TestCase):
                 for field in ('lessons', 'states'):
                     self.assertEqual({item['id'] for item in archived[field]}, {item['id'] for item in current[field]}, field)
                 old_destinations = {item['id']: item['href'] for item in archived['destinations']}
-                hand_b = old_destinations.pop('checkpoint-hand-b', None)
-                if hand_b is not None:
-                    self.assertEqual(hand_b, '/poker/beginner-checkpoint/#course-hand-b')
-                self.assertEqual(old_destinations, original_destinations)
+                self.assertGreaterEqual(old_destinations.keys(), original_ids)
+                self.assertEqual(old_destinations, {ident: destinations.get(ident) for ident in old_destinations})
 
-    def test_river_practice_adds_resume_targets_without_changing_the_existing_record(self):
+    def test_river_plans_keep_previous_records_and_match_resume_targets(self):
         path = Path('poker/study/index.html')
-        previous = git_bytes('4790115444ef6af4ce82c124e4bd792cd14fbd8c', path.as_posix()).decode()
+        previous = git_bytes('29edc907052141e115c62f09fe2d8bc0441cd940', path.as_posix()).decode()
         payload = re.search(r'<script type="application/json" id="poker-progress-data">(.*?)</script>', previous, re.S)
         self.assertIsNotNone(payload)
         expected = json.loads(payload[1])
@@ -160,7 +157,11 @@ class PokerProgressTests(unittest.TestCase):
         river = [item for item in current['destinations'] if item['id'].startswith('river:')]
         self.assertEqual([(item['label'], item['href']) for item in river], list(build.poker_course.RIVER_PRACTICE))
         self.assertEqual(len(river), 5)
-        self.assertEqual({**current, 'destinations': [item for item in current['destinations'] if item not in river]}, expected)
+        previous_revision = expected.pop('revision')
+        archived_revisions = expected.pop('compatibleRevisions')
+        self.assertIn(previous_revision, current['compatibleRevisions'])
+        self.assertGreaterEqual(set(current['compatibleRevisions']), set(archived_revisions))
+        self.assertEqual({key: current[key] for key in expected}, expected)
 
         study = self.outputs[path]
         group = re.search(r'<optgroup label="River practice">(.*?)</optgroup>', study, re.S)
@@ -169,6 +170,11 @@ class PokerProgressTests(unittest.TestCase):
         for item in river:
             route, anchor = item['href'].split('#', 1)
             self.assertIn(f'id="{anchor}"', self.outputs[build.output_path(route)])
+            plan = re.search(f'<div class="progress-river-plan" id="plan-river-{anchor}">(.*?)</div>', study)
+            self.assertIsNotNone(plan)
+            panel = Page(plan[1])
+            self.assertEqual(panel.tags('a')[0]['href'], item['href'])
+            self.assertEqual(panel.tags('button')[0]['value'], item['id'])
 
     def test_teaching_review_remains_pending_with_the_same_mechanical_evidence(self):
         folder = '_reports/poker-teaching-review'

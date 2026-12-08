@@ -32,6 +32,7 @@ COMPATIBLE_REVISIONS = {
     '277aa6910e5fae53806661990ec904e8a00f1d68361f97c35ced94385b430819': '870930ef38cbbfd5b390154e16a7c7d68d424c40',
     'b07434d6b3802a63b37097a6474b381191e4a1f0d86f479b2a43cce65963b12b': '80c6c4b591183755bcdc573487f72782c9b33094',
     '015c0e983410f4deb82b6d48d4b1b0081eaf4753f5c729b3cc3e95c20dd3b065': '7135616b587631ce3f39eb6cbdfe85c588b9540e',
+    '4b4a9543a67f2db90a522b99420cd4b290e3b0b2ccd754e401b0cc3db43bbcc0': '29edc907052141e115c62f09fe2d8bc0441cd940',
 }
 STATES = (
     ('not-started', 'Not started'),
@@ -104,10 +105,22 @@ def render(root):
             f'<button type="button" value="read:{ident}" data-progress-next aria-describedby="progress-title-{ident}">Read this lesson next</button></div>'
             f'<p class="progress-state-print" id="progress-print-{ident}">Your note: Not started</p></li>'
         )
-    next_choices, river_choices = [], []
+    next_choices, river_choices, river_plans = [], [], []
     for item in data['destinations']:
-        option = f'<option value="{escape(item["id"], quote=True)}">{escape(item["label"])}</option>'
-        (river_choices if item['id'].startswith('river:') else next_choices).append(option)
+        ident = escape(item['id'], quote=True)
+        option = f'<option value="{ident}">{escape(item["label"])}</option>'
+        if not item['id'].startswith('river:'):
+            next_choices.append(option)
+            continue
+        river_choices.append(option)
+        plan = escape(poker_course.river_plan_anchor(item['href']), quote=True)
+        exercise = new_tab_link(item['href'], item['label'], f' id="{plan}-exercise"')
+        river_plans.append(
+            f'<div class="progress-river-plan" id="{plan}"><p>{exercise}</p>'
+            '<p class="progress-state-control" data-progress-enhanced hidden>'
+            f'<button type="button" value="{ident}" data-progress-next aria-describedby="{plan}-exercise">'
+            'Choose as my next task</button></p></div>'
+        )
     next_options = ''.join(next_choices) + '<optgroup label="River practice">' + ''.join(river_choices) + '</optgroup>'
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
     first = data['destinations'][0]
@@ -117,7 +130,7 @@ def render(root):
         '<h2 class="section-title" id="progress-heading">Your next Poker Foundations task.</h2>'
         '<p>Keep a place in the six lessons and choose what to revisit. These marks are your own notes, not a skill score. Reading a page or answering an exercise does not change them.</p>'
         '<p class="small-copy">Lesson and practice links open in a new tab so this desk stays open. Use these tools before or after play.</p>'
-        '<div class="progress-next">'
+        '<div class="progress-next">' + ''.join(river_plans) +
         '<div id="progress-next-field" data-progress-enhanced hidden><label for="progress-next">What would you like to do next?</label>'
         f'<select id="progress-next">{next_options}</select></div>'
         '<p>' + new_tab_link(first['href'], first['label'], ' class="button" id="progress-resume"') + '</p>'

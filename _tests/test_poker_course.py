@@ -162,7 +162,12 @@ class PokerCourseTests(unittest.TestCase):
         page = self.outputs[build.output_path(course.ROUTE)]
         route = next(section for section in document(page).iter('section')
                      if section.get('aria-labelledby') == 'river-practice')
-        self.assertEqual([link.get('href') for link in route.find('ol').iter('a')], expected)
+        self.assertEqual([link.get('href') for link in route.findall('ol/li/a')], expected)
+        for item, href in zip(route.findall('ol/li'), expected, strict=True):
+            exercise = item.find('a')
+            plan = item.find('span/a')
+            self.assertEqual(plan.get('href'), '/poker/study/#plan-river-' + href.split('#', 1)[1])
+            self.assertEqual(plan.get('aria-describedby'), exercise.get('id'))
         sheet = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
         river_notes = sheet.split('FIVE RIVER EXERCISES\n', 1)[1]
         self.assertEqual([line for line in river_notes.splitlines() if line.startswith('https://')],
