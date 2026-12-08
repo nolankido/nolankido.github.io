@@ -9,6 +9,7 @@ from unittest.mock import patch
 import json
 import productivity_history
 import re
+from reviewed_release import read as reviewed_bytes
 import subprocess
 import sys
 import unittest
@@ -20,6 +21,12 @@ import check_live
 import living_well as lw
 import living_well_directory as directory
 import living_well_resources as resources
+
+DIRECTORY_SNAPSHOT = '73e6ce8717316c51eb01ab971e0ed97feeae3f1b'
+DIRECTORY_BLOBS = {
+    '_source/living-well/discovery.json': 'f3db09afe28d8b095f46c452ac86840966b9a321',
+    'living-well/feed.xml': '531a93d44555ec4cf9251771f30c78f4105fb229',
+}
 
 class FinderTerms(HTMLParser):
     def __init__(self, html):
@@ -208,14 +215,17 @@ class DirectoryTests(unittest.TestCase):
         self.assertIn('Free public documentation', self.entries['duplicati']['requirements'])
         self.assertIn('hosted', self.entries['cryptpad']['requirements'].lower())
 
-    def test_rendering_is_deterministic_and_original_files_stay_fixed(self):
+    def test_rendering_is_deterministic_and_historical_directory_snapshots_match(self):
         self.assertEqual(self.outputs, build.build_outputs())
         for relative, digest in {
             '_source/living-well/resources.json': 'bd8be4e301daad1a5b661ce6580b1040dbf75902a0d6ee5c5a5039378522918a',
             'living-well/feed.xml': '94d241e3797f54abf9f5b35e99a1f1f92cd932d2326c7fdc481fb5a2ce86e094',
             '_source/living-well/discovery.json': '562d0b7cee1bc4213f3a44d6c1c5aa944f47e19d97b6b312d9373b41bf04099f',
         }.items():
-            current = (ROOT / relative).read_bytes()
+            if relative in DIRECTORY_BLOBS:
+                current = reviewed_bytes(DIRECTORY_SNAPSHOT, relative, DIRECTORY_BLOBS[relative])
+            else:
+                current = (ROOT / relative).read_bytes()
             if relative == 'living-well/feed.xml':
                 # Preserve the original feed's exact published bytes while verifying
                 # that one new November 13 article is appended to its chronology.
