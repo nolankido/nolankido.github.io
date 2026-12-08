@@ -16,6 +16,7 @@ SOURCE = Path("_source/technology/local-ai-gaming-laptop.html")
 OUTPUT = Path("technology/local-ai-gaming-laptop/index.html")
 TOOL = Path("downloads/local-ai-loopback-check.py")
 PUBLISHED = "2026-11-02"
+MODIFIED = "2026-12-07"
 PERSON = "https://nolankido.com/about/#nolan-kido"
 
 
@@ -31,6 +32,7 @@ class Document(HTMLParser):
         self.robots = []
         self.description = []
         self.article_dates = []
+        self.modified_dates = []
         self.schemas = []
         self.in_json = False
         self.jsontext = ''
@@ -54,6 +56,8 @@ class Document(HTMLParser):
                 self.og_url.append(values.get('content'))
             if values.get('property') == 'article:published_time':
                 self.article_dates.append(values.get('content'))
+            if values.get('property') == 'article:modified_time':
+                self.modified_dates.append(values.get('content'))
         if tag == 'script' and values.get('type') == 'application/ld+json':
             self.in_json = True
             self.jsontext = ''
@@ -91,7 +95,8 @@ def record(root: Path) -> dict | None:
     page = Document(html)
     if (page.canonical != [URL] or page.og_url != [URL] or len(page.h1) != 1
             or len(page.title) == 0 or len(page.description) != 1
-            or page.article_dates != [PUBLISHED] or len(page.schemas) != 1):
+            or page.article_dates != [PUBLISHED] or page.modified_dates != [MODIFIED]
+            or len(page.schemas) != 1):
         raise ValueError("Local AI guide canonical, title, description or article dates disagree")
     if any('noindex' in value.lower() or 'none' in value.lower() for value in page.robots):
         raise ValueError("Local AI guide must be indexable")
@@ -99,7 +104,7 @@ def record(root: Path) -> dict | None:
     if (schema.get('@type') != 'Article' or schema.get('url') != URL
             or schema.get('@id') != URL + '#article'
             or schema.get('datePublished') != PUBLISHED
-            or schema.get('dateModified') != PUBLISHED
+            or schema.get('dateModified') != MODIFIED
             or schema.get('author', {}).get('@id') != PERSON
             or schema.get('mainEntityOfPage', {}).get('url') != URL):
         raise ValueError("Local AI guide must match the stable shared author identity and date")
@@ -114,7 +119,7 @@ def record(root: Path) -> dict | None:
     if ('href="' + ROUTE + '"') not in (root / 'technology/index.html').read_text(encoding='utf-8'):
         raise ValueError("Technology hub must link to the public local AI guide")
     return {
-        'path': ROUTE, 'url': URL, 'date': PUBLISHED,
+        'path': ROUTE, 'url': URL, 'date': PUBLISHED, 'updated': MODIFIED,
         'title': ''.join(page.h1),
         'seo_title': ''.join(page.title),
         'description': page.description[0],
@@ -127,7 +132,7 @@ def add_to_sitemap(sitemap: ET.Element, root: Path) -> None:
         return
     row = ET.SubElement(sitemap, 'url')
     ET.SubElement(row, 'loc').text = item['url']
-    ET.SubElement(row, 'lastmod').text = item['date']
+    ET.SubElement(row, 'lastmod').text = item['updated']
 
 
 def find_entry(root: Path) -> dict | None:

@@ -21,6 +21,7 @@ CASES = (
     ('cite sources', '/technology/task-brief/', 'brief-cite-sources', 'technology', 'collection'),
     ('summary left out', '/technology/check-ai-summary/', 'summary-omissions', 'technology', 'guide'),
     ('form factor', '/technology/local-ai-gaming-laptop/', 'laptop-hardware', 'technology', 'guide'),
+    ('ollama gpu', '/technology/local-ai-gaming-laptop/', 'laptop-ollama-gpu', 'technology', 'guide'),
     ('invented offer', '/technology/review-reply-evidence-audit/', 'reply-audit-boundaries', 'technology', 'guide'),
     ('tournament media', '/poker/nolan-kido/', 'creator-introduction-title', 'poker', 'profile'),
     ('final round', '/poker/episodes/portland-meadows-standoff/', 'standoff-format-title', 'poker', 'episode'),
@@ -75,7 +76,8 @@ def submit(page, requests, query, path, anchor):
 
 def main():
     report = {'keyboard_journeys': 0, 'filter_checks': 0, 'enlarged_result_views': 0,
-              'data_fallbacks': 0, 'no_script_routes': 0, 'no_script_citation_handoffs': 0}
+              'data_fallbacks': 0, 'no_script_routes': 0, 'no_script_citation_handoffs': 0,
+              'no_script_gpu_handoffs': 0}
     errors = []
     with sync_playwright() as pw:
         launch = {'headless': True}
@@ -191,6 +193,19 @@ def main():
                 page.wait_for_url(BASE + destination, wait_until='load')
                 expect(page.locator('#' + destination.split('#')[1])).to_be_in_viewport()
                 report['no_script_citation_handoffs'] += 1
+
+            laptop = '/technology/local-ai-gaming-laptop/'
+            gpu_check = '#laptop-ollama-gpu'
+            page.goto(BASE + '/technology/', wait_until='load')
+            page.locator(f'a[href="{laptop}{gpu_check}"]').press('Enter')
+            page.wait_for_url(BASE + laptop + gpu_check, wait_until='load')
+            expect(page.locator(gpu_check)).to_be_in_viewport()
+            gpu_section = page.locator('section[aria-labelledby="laptop-ollama-gpu"]')
+            expect(gpu_section.locator('dt')).to_have_text(['100% GPU', '100% CPU', '48%/52% CPU/GPU'])
+            gpu_section.locator('a[href="#laptop-measure"]').press('Enter')
+            page.wait_for_url(BASE + laptop + '#laptop-measure')
+            expect(page.locator('#laptop-measure')).to_be_in_viewport()
+            report['no_script_gpu_handoffs'] += 2
             assert context.cookies() == []
             context.close()
             assert not errors, errors

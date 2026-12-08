@@ -8,12 +8,15 @@ technology article shell to preserve navigation, sharing, and stable identity.
 from __future__ import annotations
 
 import argparse
+from datetime import date
 from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
 import re
 import sys
+
+from local_laptop_case import MODIFIED, PUBLISHED
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "_source/technology/local-ai-gaming-laptop.html"
@@ -22,9 +25,8 @@ OUTPUT = ROOT / "technology/local-ai-gaming-laptop/index.html"
 URL = "https://nolankido.com/technology/local-ai-gaming-laptop/"
 TITLE = "Running Local AI on a Gaming Laptop | Nolan Kido"
 HEADLINE = "Running local AI on an 18-inch gaming laptop."
-DESCRIPTION = ("A practical Windows guide to Ollama and LM Studio on an MSI gaming laptop: "
-               "setup, privacy boundaries, repeatable tests, and what remains unmeasured.")
-PUBLISHED = "2026-11-02"
+DESCRIPTION = ("Run local AI on a Windows gaming laptop with Ollama or LM Studio. "
+               "Check CPU and GPU loading, protect your inputs, and run a repeatable test.")
 PERSON = "https://nolankido.com/about/#nolan-kido"
 SNAPSHOT_CSS = Path("assets/standalone-evidence-snapshot.css")
 OLD_TITLE = "Local AI Test Results: Timing, Errors & Limits | Nolan Kido"
@@ -78,7 +80,7 @@ def render() -> str:
          '<body class="site-page page-local-ai-gaming-laptop">'),
         ('<meta property="article:published_time" content="2026-10-27">',
          '<meta property="article:published_time" content="' + PUBLISHED + '">\n'
-         '  <meta property="article:modified_time" content="' + PUBLISHED + '">'),
+         '  <meta property="article:modified_time" content="' + MODIFIED + '">'),
         ('/assets/social/reader-local-ai-test-record.png',
          '/assets/social/practical-ai.png'),
         ('PRACTICAL AI / RECORDED CASE. What a local AI test actually measured. Nolan Kido. nolankido.com.',
@@ -99,7 +101,7 @@ def render() -> str:
         raise ValueError("Local AI case requires the site's existing author identity")
     schema.update({
         "name": TITLE, "headline": HEADLINE, "url": URL, "description": DESCRIPTION,
-        "datePublished": PUBLISHED, "dateModified": PUBLISHED, "@id": URL + "#article",
+        "datePublished": PUBLISHED, "dateModified": MODIFIED, "@id": URL + "#article",
         "mainEntityOfPage": {
             "@type": "WebPage", "@id": URL + "#webpage", "url": URL,
             "breadcrumb": {
@@ -114,6 +116,7 @@ def render() -> str:
     })
     prefix = (prefix[:hit.start(1)] + json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
               + prefix[hit.end(1):])
+    updated = date.fromisoformat(MODIFIED)
     leading = (
         '\n<nav class="search-breadcrumb shell" aria-label="Breadcrumb">'
         '<ol><li><a href="/">Home</a></li><li><a href="/technology/">Technology</a></li>'
@@ -122,7 +125,8 @@ def render() -> str:
         '<p class="page-kicker">Technology / Local AI / Windows</p>'
         '<h1 class="page-title">' + escape(HEADLINE) + '</h1>'
         '<p class="note-meta">Published <time datetime="' + PUBLISHED +
-        '">November 2, 2026</time> · Practical guide · No measured laptop benchmark</p>'
+        '">November 2, 2026</time> · Updated <time datetime="' + MODIFIED +
+        f'">{updated:%B} {updated.day}, {updated.year}</time> · Practical guide · No measured laptop benchmark</p>'
         '<p class="search-author">By <a href="/about/" rel="author">Nolan Kido</a> · '
         '<a href="/start-here/#reading-this-site">About this writing</a></p>'
         '<p class="evidence-top-jump"><a href="#laptop-snapshot-title">'

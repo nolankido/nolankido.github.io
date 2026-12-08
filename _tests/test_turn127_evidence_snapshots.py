@@ -22,7 +22,7 @@ CASES = (
         "anchors": ["#laptop-evidence", "#laptop-measure"],
         "facts": ["No timed model benchmark", "GitHub-hosted Ubuntu CPU runner, not the MSI laptop",
                   "no new laptop performance result"],
-        "lastmod": "2026-11-02",
+        "lastmod": build_local_laptop_case.MODIFIED,
         "render": build_local_laptop_case.render,
     },
     {
@@ -87,7 +87,7 @@ class StandaloneCaseSnapshotsTests(unittest.TestCase):
                        ".page-review-reply-evidence-audit .entry-jumps"):
             self.assertIn(needed, css)
 
-    def test_dates_and_canonical_routes_are_unchanged(self):
+    def test_sitemap_and_article_revision_dates_match_on_canonical_routes(self):
         sitemap = ET.fromstring((ROOT / "sitemap.xml").read_text(encoding="utf-8"))
         dates = {row.findtext("{*}loc"): row.findtext("{*}lastmod") for row in sitemap}
         for case in CASES:
