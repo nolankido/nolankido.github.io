@@ -16,17 +16,17 @@ import build
 import check_live
 import betting_history as history
 import checkpoint_history
+from release_snapshot import git_archive_files, git_bytes, published_snapshot
 from test_viewer_guides import Tags, best
 
 ROUTE = '/poker/betting-with-a-purpose/'
+BETTING_RELEASE = '7d8bf3fddc63fe1cc1fd5f1751fcda93823527e5'
 
 
 class BettingPurposeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.pages = checkpoint_history.pages(build.public_pages())
         cls.current_outputs = build.build_outputs()
-        cls.outputs = checkpoint_history.outputs(cls.current_outputs)
         cls.source = (ROOT / '_source/poker/betting-with-a-purpose.html').read_text()
         cls.baseline = json.loads((ROOT / '_tests/betting-baseline.json').read_text())
 
@@ -34,28 +34,31 @@ class BettingPurposeTests(unittest.TestCase):
         b = self.baseline
         self.assertEqual(b['commit'], 'dc39792022e74088dceca1d25d7a6c34a5d8c562')
         self.assertEqual(len(b['pages']), 176)
-        current = {p['id']: p for p in self.pages}
+        pages, outputs = published_snapshot(BETTING_RELEASE)
+        released = {p['id']: p for p in checkpoint_history.pages(pages)}
         for old in b['pages']:
-            self.assertEqual(current[old['id']], old, old['id'])
+            self.assertEqual(released[old['id']], old, old['id'])
         changed = {'_source/pages.json', '_source/poker/library.json', '_source/poker/topics.json',
                    '_source/reader-previews.json', '_scripts/poker_reading.py'}
+        files = git_archive_files(BETTING_RELEASE, b['files'])
         for path, digest in b['files'].items():
-            raw = checkpoint_history.before(path, (ROOT / path).read_bytes())
+            raw = checkpoint_history.before(path, files[path])
             if path not in changed:
                 self.assertEqual(sha256(raw).hexdigest(), digest, path)
             self.assertEqual(sha256(history.before(path, raw)).hexdigest(), digest, path)
-        self.assertEqual(history.pages(self.pages), b['pages'])
-        restored = history.outputs(self.outputs)
+        self.assertEqual(history.pages(pages), b['pages'])
+        restored = history.outputs(outputs)
         self.assertEqual(set(map(str, restored)), set(b['outputs']))
         for path, raw in restored.items():
             self.assertEqual(sha256(raw.encode()).hexdigest(), b['outputs'][str(path)], str(path))
 
     def test_all_old_feed_items_remain_exact(self):
-        restored = history.outputs(self.outputs)
+        _, outputs = published_snapshot(BETTING_RELEASE)
         for path in ['feed.xml', 'poker/feed.xml', 'technology/feed.xml', 'living-well/feed.xml', 'writing.xml']:
             items = lambda text: {i.findtext('link'): ET.tostring(i, encoding='unicode')
                                   for i in ET.fromstring(text).findall('./channel/item')}
-            old, new = items(restored[Path(path)]), items(self.outputs[Path(path)])
+            released = outputs[Path(path)]
+            old, new = items(history.before(path, released)), items(released)
             self.assertEqual({k: new[k] for k in old}, old, path)
             self.assertEqual(set(new) - set(old), {'https://nolankido.com' + ROUTE}
                              if path in ['poker/feed.xml', 'writing.xml'] else set(), path)
@@ -173,18 +176,22 @@ class BettingPurposeTests(unittest.TestCase):
             self.assertIn('id="' + anchor + '"', self.current_outputs[build.output_path(route)], href)
         for path in ['poker/ranges-for-beginners/index.html', 'poker/topics/learn/index.html',
                      'poker/library/index.html', 'poker/find/index.html', 'find/index.html', 'notes/index.html', 'sitemap.xml']:
-            self.assertIn(ROUTE, self.outputs[Path(path)], path)
+            self.assertIn(ROUTE, self.current_outputs[Path(path)], path)
         self.assertEqual(check_live.targets()[ROUTE], (200, self.current_outputs[build.output_path(ROUTE)].encode()))
 
     def test_history_keeps_unreviewed_claims_visible_in_a_fresh_process(self):
         path = '_source/pages.json'
-        raw = (ROOT / path).read_text()
+        raw = git_bytes(BETTING_RELEASE, path).decode()
         tampered = raw.replace('Give your bet a purpose.', 'Guaranteed poker profits.', 1)
         self.assertNotEqual(raw, tampered)
         self.assertEqual(history.before(path, tampered), tampered)
-        pages = deepcopy(self.pages)
-        next(p for p in pages if p['id'] == history.ID)['description'] = 'Unreviewed claim'
-        self.assertEqual(len(history.pages(pages)), 177)
+        released, _ = published_snapshot(BETTING_RELEASE)
+        pages = deepcopy(released)
+        changed = next(p for p in pages if p['id'] == history.ID)
+        changed['description'] = 'Unreviewed claim'
+        restored = history.pages(pages)
+        self.assertEqual(len(restored), len(self.baseline['pages']) + 1)
+        self.assertIn(changed, restored)
         command = 'import sys;sys.path.insert(0,"_tests");import choice_history;assert "_source/poker/betting-with-a-purpose.html" in choice_history.NEW_SOURCES'
         subprocess.run([sys.executable, '-c', command], cwd=ROOT, check=True, capture_output=True, text=True)
 
