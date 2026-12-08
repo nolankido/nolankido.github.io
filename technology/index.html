@@ -340,6 +340,14 @@ These thresholds hold setup and upkeep fixed. Recalculate if they grow.
 If the per-task difference is zero or negative, repeating the workflow
 does not create positive time savings at those costs.
 
+At a fixed N, review and repair limit per task = M - A - (S + K) / N.
+At the exact limit, manual and assisted totals are equal. Below it,
+the model shows positive time savings. If the limit is negative, the
+assisted workflow costs more time even with zero review and repair.
+If entering two decimal places, round this limit down to hundredths
+of a minute before using it as your maximum input.
+Review and repair limit for this window, minutes per task:
+
 Quality check: not yet checked / met / not met
 What was checked, against which source or independent example?
 What failed or needed repair?

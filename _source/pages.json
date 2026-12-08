@@ -1355,11 +1355,11 @@
     "path": "/technology/ai-time-savings/",
     "title": "AI Workflow Time Calculator",
     "seo_title": "AI Workflow Time Savings Calculator | Nolan Kido",
-    "description": "Estimate net time saved or lost with this free AI workflow calculator. Compare manual and AI-assisted work, including setup, review, repairs, and upkeep.",
+    "description": "Estimate net time saved or lost after setup, human review, repairs, and upkeep. Find the review time limit for breaking even with your manual workflow.",
     "kicker": "Technology / A practical calculator",
     "source": "technology/ai-time-savings.html",
-    "updated": "2026-11-18",
-    "revision": "Added a source-linked small-business review-reply time comparison with real historical case timings, missing manual measures and transparent fictional break-even arithmetic."
+    "updated": "2026-12-07",
+    "revision": "Explained the break-even review and repair limit, illustrated it with a six-task example, and updated the calculator result and worksheet to match."
   },
   {
     "id": "ai-workflow-pilot",
