@@ -11,6 +11,7 @@ import unittest
 
 from test_site import ROOT, build
 import player_sitemap
+from sitemap_contract import NS
 
 
 class ManualPlayerSitemapTests(unittest.TestCase):
@@ -27,8 +28,8 @@ class ManualPlayerSitemapTests(unittest.TestCase):
         generated = build.build_outputs()[Path('sitemap.xml')]
         committed = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
         self.assertEqual(generated, committed)
-        urls = [node.text for node in ET.fromstring(generated).iter()
-                if node.tag.endswith('}loc')]
+        sitemap = ET.fromstring(generated)
+        urls = [node.text for node in sitemap.findall(f'{NS}url/{NS}loc')]
         self.assertEqual(urls.count(player_sitemap.URL), 1)
         self.assertEqual(len(urls), len(set(urls)))
         self.assertEqual(len(urls), len([p for p in build.public_pages() if not p.get('noindex')]) + 9)

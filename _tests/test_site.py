@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('build', ROOT / '_scripts/build.py')
 build = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build)
+from sitemap_contract import NS
 
 class Page(HTMLParser):
     def __init__(self, content):
@@ -102,7 +103,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(set(links), {'https://nolankido.com' + p['path'] for p in notes})
         self.assertEqual(len(links), len(notes))
         sitemap = ET.fromstring(self.outputs[Path('sitemap.xml')])
-        urls = [e.text for e in sitemap.iter() if e.tag.endswith('}loc')]
+        urls = [e.text for e in sitemap.findall(f'{NS}url/{NS}loc')]
         expected = {'https://nolankido.com' + p['path'] for p in self.manifest if not p.get('noindex')}
         manual = build.player_sitemap.record(ROOT)
         if manual is not None:
