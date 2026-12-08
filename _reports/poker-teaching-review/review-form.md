@@ -1,7 +1,7 @@
 # Blank reviewer response
 
-Material commit: `c931c3dd7074bbcd9eb7b9f530c64055ba702119`.
-Packet fingerprint: `f969ca2f4dd917bbc008a5d1148298e2e0184b685c74d44c78024f4ae9e7be56`.
+Material commit: `727d2d7f9b35cf286cb608967ba7b493b45cd6b8`.
+Packet fingerprint: `5d121ea74765621e05de5dfd554deadc5d0ba2334abb5749adaa5c42f53eac6b`.
 Prepared 2026-12-08 UTC. **Human review: pending.**
 
 Complete a copy outside this public repository. Name and contact details are optional for private coordination; publish only an approved summary.
@@ -53,7 +53,7 @@ Copy this block for each issue. Material severity covers wrong cards, action, pa
 ## Final disposition
 
 - All 18 criteria inspected? (yes/no; list omissions):
-- Were the six full lesson articles, 12 short examples, eight final-hand stops, river price comparison and six guided scenes inspected? List omissions.
+- Were the six full lesson articles, 12 short examples, eight final-hand stops, river price comparison, river call self-check and six guided scenes inspected? List omissions.
 - Open material issues:
 - Open teaching issues and proposed treatment:
 - Unresolved disagreements:
