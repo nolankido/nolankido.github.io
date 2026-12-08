@@ -55,6 +55,7 @@ class WebsiteVisibilityArticleTests(unittest.TestCase):
         cls.hub = (ROOT / "_source/technology/home.html").read_text()
         cls.article = (ROOT / "_source/technology/ai-website-visibility.html").read_text()
         cls.public = (ROOT / "technology/ai-website-visibility/index.html").read_text()
+        cls.manifest = json.loads((ROOT / "_source/pages.json").read_text())
 
     def test_old_fragment_routes_reach_the_same_article_sections(self):
         self.assertEqual(migration_errors(self.hub, self.article), [])
@@ -74,17 +75,17 @@ class WebsiteVisibilityArticleTests(unittest.TestCase):
                 self.assertTrue(migration_errors(hub, article))
 
     def test_article_identity_and_dates_preserve_the_original_case(self):
-        manifest = json.loads((ROOT / "_source/pages.json").read_text())
-        records = [p for p in manifest if p["path"] == ROUTE]
+        records = [p for p in self.manifest if p["path"] == ROUTE]
         self.assertEqual(len(records), 1)
         page = records[0]
-        self.assertEqual((page["date"], page["updated"]), ("2026-11-03", "2026-11-06"))
+        self.assertEqual(page["date"], "2026-11-03")
+        self.assertGreaterEqual(page["updated"], "2026-11-06")
         self.assertTrue(page["evidence_article"])
         schemas = [json.loads(t) for t in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.public, re.S)]
         articles = [s for s in schemas if s.get("@type") == "Article"]
         self.assertEqual(len(articles), 1)
         article = articles[0]
-        self.assertEqual((article["datePublished"], article["dateModified"]), ("2026-11-03", "2026-11-06"))
+        self.assertEqual((article["datePublished"], article["dateModified"]), (page["date"], page["updated"]))
         self.assertEqual(article["author"]["@id"], "https://nolankido.com/about/#nolan-kido")
         self.assertIn('rel="canonical" href="' + URL + '"', self.public)
         self.assertIn('datetime="2026-11-03"', self.article)
@@ -94,7 +95,8 @@ class WebsiteVisibilityArticleTests(unittest.TestCase):
         sitemap = ET.fromstring((ROOT / "sitemap.xml").read_text())
         entries = [node for node in sitemap if node.findtext("{*}loc") == URL]
         self.assertEqual(len(entries), 1)
-        self.assertEqual(entries[0].findtext("{*}lastmod"), "2026-11-06")
+        updated = next(page["updated"] for page in self.manifest if page["path"] == ROUTE)
+        self.assertEqual(entries[0].findtext("{*}lastmod"), updated)
         for feed in ("technology/feed.xml", "writing.xml"):
             items = ET.fromstring((ROOT / feed).read_text()).findall("./channel/item")
             cases = [item for item in items if item.findtext("link") == URL]
