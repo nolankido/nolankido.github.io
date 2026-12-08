@@ -27,7 +27,7 @@ def check_download(page, snippets):
 
 
 def main():
-    metrics = {'viewport_checks': 0, 'native_downloads': 0,
+    metrics = {'viewport_checks': 0, 'native_downloads': 0, 'tie_presets': 0,
                'stale_result_guards': 0, 'no_script_fallbacks': 0}
     errors = []
     with sync_playwright() as pw:
@@ -46,6 +46,7 @@ def main():
                 requests = []
                 page.on('request', lambda request: requests.append(request.url))
                 page.goto(BASE + ROUTE, wait_until='load')
+                initial_requests = len(requests)
                 expect(page.locator('#payback-form')).to_be_visible()
                 expect(page.locator('#payback-fallback')).to_be_hidden()
                 expect(page.locator('#payback-result')).to_be_hidden()
@@ -84,8 +85,24 @@ def main():
                                       'Unavailable: not affordable at start',
                                       'tie threshold: not applicable'])
                 metrics['native_downloads'] += 1
+
+                page.locator('#payback-preset-45').press('Enter')
+                expect(page.locator('#payback-result-title')).to_be_focused()
+                expect(page.locator('#payback-bank')).to_have_value('25')
+                expect(page.locator('#payback-taps')).to_have_value('45')
+                expect(page.locator('#payback-no-buy')).to_have_text('70')
+                expect(page.locator('#payback-pencil-final')).to_have_text('105')
+                expect(page.locator('#payback-routine-final')).to_have_text('105')
+                expect(page.locator('#payback-winner')).to_contain_text('These paths tie.')
+                check_download(page, ['Planned taps after purchase (N): 45',
+                                      'Highest available final balance: 105 sparks',
+                                      'Routine minus pencil: 0 sparks. The upgrades tie.'])
+                metrics['tie_presets'] += 1
+                metrics['native_downloads'] += 1
                 assert page.evaluate('document.documentElement.scrollWidth') <= width + 1
-                assert all(request.startswith(BASE) for request in requests), requests
+                external_initial = {url for url in requests[:initial_requests] if not url.startswith(BASE)}
+                assert external_initial <= {'https://cloud.umami.is/script.js'}, external_initial
+                assert all(url.startswith(BASE) for url in requests[initial_requests:]), requests
                 assert context.cookies() == []
                 assert page.evaluate('localStorage.length + sessionStorage.length') == 0
                 context.close()
@@ -98,6 +115,9 @@ def main():
                 page.goto(BASE + ROUTE, wait_until='load')
                 expect(page.locator('#payback-form')).to_be_hidden()
                 expect(page.locator('#payback-fallback')).to_be_visible()
+                tie_row = page.locator('.payback-table tr').filter(has_text='45 taps')
+                expect(tie_row).to_be_visible()
+                assert tie_row.get_by_role('cell').all_text_contents() == ['70', '105', '105', 'Pencil and routine tie']
                 expect(page.locator('a[href="/downloads/incremental-upgrade-payback-worksheet.md"]')).to_be_visible()
                 assert page.evaluate('document.documentElement.scrollWidth') <= width + 1
                 metrics['no_script_fallbacks'] += 1

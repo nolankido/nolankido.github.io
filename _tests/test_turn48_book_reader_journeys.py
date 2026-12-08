@@ -5,6 +5,7 @@ the site-only exercises must never be represented as book excerpts.
 """
 from __future__ import annotations
 
+from hashlib import sha256
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -15,11 +16,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 CSS = ROOT / "assets/book-reader-journey.css"
-CSS_URLS = {
-    "one-workflow-at-a-time": "/assets/book-reader-journey.css?v=20261124-turn111",
-    "how-to-play-no-limit-texas-holdem": "/assets/book-reader-journey.css?v=20261124-turn111",
-    "ai-works-human-decides": "/assets/book-reader-journey.css?v=20261124-turn111",
-}
+CSS_URL = "/assets/book-reader-journey.css?v=" + sha256(CSS.read_bytes()).hexdigest()[:12]
 PAGES = (
     {"slug": "one-workflow-at-a-time", "class": "page-book-one-workflow-at-a-time",
      "reader": "ai-book-reader", "example": "ai-book-first-exercise",
@@ -86,7 +83,7 @@ class BookReaderJourneyTests(unittest.TestCase):
                 source = (ROOT / "_source/books" / (item["slug"] + ".html")).read_text(encoding="utf-8")
                 public = (ROOT / "books" / item["slug"] / "index.html").read_text(encoding="utf-8")
                 self.assertEqual(source, public)
-                self.assertEqual(source.count('href="' + CSS_URLS[item["slug"]] + '"'), 1)
+                self.assertEqual(source.count('href="' + CSS_URL + '"'), 1)
                 self.assertNotIn(chr(0x2014), public)
         self.assertEqual({p["slug"] for p in book_pages.published(ROOT)},
                          {p["slug"] for p in PAGES})
@@ -166,6 +163,7 @@ class BookReaderJourneyTests(unittest.TestCase):
     def test_catalog_paths_and_existing_companions_stay_distinct(self):
         html = (ROOT / "books/index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (ROOT / "_source/books/index.html").read_text(encoding="utf-8"))
+        self.assertEqual(html.count('href="' + CSS_URL + '"'), 1)
         for item in PAGES:
             with self.subTest(slug=item["slug"]):
                 book = "/books/" + item["slug"] + "/"

@@ -52,6 +52,12 @@
 .tenbb-page [id]{scroll-margin-top:6rem}
 .tenbb-page .tenbb-scope{border-left:4px solid #b33a43;padding:.2rem 1rem}
 .tenbb-page .tenbb-cite{font-size:.9em}
+@media (max-width: 620px) {
+  .tenbb-page .nav-links a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
 @media(max-width:700px){.tenbb-page .tenbb-chapters{columns:1}.tenbb-page .tenbb-table table{min-width:36rem}.tenbb-page .tenbb-math{font-size:.8rem}}
 @media print{.tenbb-page .tenbb-chapters{columns:1}.tenbb-page details{break-inside:avoid}.tenbb-page details:not([open])>*:not(summary){display:block!important}.site-header,.site-bar,.subsite-bar,footer{display:none!important}}
 </style>

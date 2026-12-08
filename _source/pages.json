@@ -380,10 +380,11 @@
     "path": "/creative/incremental-upgrade-payback/",
     "title": "Which incremental-game upgrade pays back first?",
     "seo_title": "Incremental Game Upgrade Payback Calculator | Nolan Kido",
-    "description": "Compare click and idle upgrades with a free browser-local payback calculator. Explore the exact break-even math, worked examples, and a blank balancing worksheet.",
+    "description": "Use this free calculator to compare click and idle upgrade payback. Try three worked examples, including the exact 45-tap tie, and get a blank balancing worksheet.",
     "kicker": "Game design / Upgrade economics",
     "source": "creative/incremental-upgrade-payback.html",
     "date": "2026-11-13",
+    "updated": "2026-12-07",
     "creative_article": true
   },
   {
@@ -1263,14 +1264,14 @@
   {
     "id": "poker-study-calculators",
     "path": "/poker/study-calculators/",
-    "title": "Check the calculation. Keep the assumptions.",
+    "title": "Poker Study Calculators",
     "seo_title": "Poker Calculators: Pot Odds, Bluffs & Pot-Limit Raises | Nolan Kido",
-    "description": "Three local-only, study-purpose calculators for call thresholds, pure-bluff fold rates and pot-limit raise accounting.",
+    "description": "Use free poker study calculators for pot odds, break-even bluff rates and pot-limit raise sizes. See worked examples with no sign-up.",
     "kicker": "Poker / Study utilities",
     "source": "poker/study-calculators.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-10-08"
+    "updated": "2026-12-07"
   },
   {
     "id": "poker-resource-quality",

@@ -359,7 +359,11 @@ def build_outputs() -> dict[Path, str]:
                            'author': {'@type': 'Person', '@id': site['url'] + '/about/#nolan-kido',
                                       'name': site['name'], 'url': site['url'] + '/about/'}})
             extra += f'\n  <meta property="article:published_time" content="{p["date"]}">'
-            header = header.replace('</section>', f'<p class="note-meta">Published <time datetime="{p["date"]}">{date_label(p["date"])}</time> · Original creative guide</p></section>', 1)
+            article_dates = f'Published <time datetime="{p["date"]}">{date_label(p["date"])}</time>'
+            if p.get('updated'):
+                extra += f'\n  <meta property="article:modified_time" content="{p["updated"]}">'
+                article_dates += f' · Updated <time datetime="{p["updated"]}">{date_label(p["updated"])}</time>'
+            header = header.replace('</section>', f'<p class="note-meta">{article_dates} · Original creative guide</p></section>', 1)
         if p['id'] == 'incremental-game-loop':
             for asset, kind in [('incremental-game-loop.css', 'style'), ('incremental-game-loop.js', 'script')]:
                 version = hashlib.sha256((ROOT / 'assets' / asset).read_bytes()).hexdigest()[:12]
