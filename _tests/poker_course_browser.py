@@ -73,6 +73,12 @@ def river_practice_route(page, origin, width):
     expect(page.locator('#river-call-self-check')).to_be_in_viewport()
     mixed = page.locator('#check-river-call-models')
     expect(mixed.locator(':scope > div')).to_be_hidden()
+    with page.expect_download() as event:
+        enter(page, page.locator('section[aria-labelledby="river-call-self-check"] a[download]'))
+    card = event.value
+    assert card.suggested_filename == 'poker-beginner-study-card.txt'
+    assert Path(card.path()).read_bytes() == (ROOT / 'downloads/poker-beginner-study-card.txt').read_bytes()
+    expect(mixed.locator(':scope > div')).to_be_hidden()
     enter(page, mixed.locator('summary'))
     expect(mixed.locator(':scope > div')).to_be_visible()
     expect(mixed.locator(':scope > div')).to_contain_text('compared with folding')

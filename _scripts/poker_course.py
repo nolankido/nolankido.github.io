@@ -2,14 +2,17 @@
 from html import escape
 from hashlib import sha256
 from pathlib import Path
+from textwrap import fill
 import json
 import re
 import poker_practice
 import poker_lessons
 import poker_final_hands
+from poker_read_time import PlainText
 
 ROUTE = '/poker/free-poker-learning-path/'
 DATA = '_source/poker/beginner-course.json'
+OVERVIEW_SOURCE = '_source/poker/beginner-learning-path.html'
 CSS = 'assets/poker-course.css'
 SCRIPT = 'assets/poker-course.js'
 LESSONS = (
@@ -158,6 +161,15 @@ def lesson_support(page, body, root):
     return body.replace(anchor, end + anchor, 1)
 
 
+def river_call_prompt(root):
+    source = (root / OVERVIEW_SOURCE).read_text(encoding='utf-8')
+    prompt = re.search(r'<div id="river-call-prompt">(.*?)</div>', source, re.S)
+    paragraphs = re.findall(r'<p\b[^>]*>(.*?)</p>', prompt[1], re.S) if prompt else []
+    if not paragraphs:
+        raise ValueError('The course overview needs the river call prompt for the study card')
+    return '\n\n'.join(fill(''.join(PlainText(p).parts), width=76) for p in paragraphs)
+
+
 def workbook(root):
     data = load(root)
     short_lessons = poker_lessons.load(root, [r['slug'] for r in data['lessons']])
@@ -204,12 +216,18 @@ def workbook(root):
         river += [f'{number}. {label}', 'https://nolankido.com' + href, '']
     river += ['One assumption that changed my answer ____________________',
               'The exercise I want to retry ____________________', '',
-              'RIVER SELF-CHECK',
-              'https://nolankido.com' + ROUTE + '#river-call-self-check',
-              'Extra chips to call and break-even share ____________________',
-              'Model A expected share and gain or loss ____________________',
-              'Model B expected share and gain or loss ____________________',
-              'What changed between the models ____________________', '']
+              'RIVER SELF-CHECK', '', river_call_prompt(root), '',
+              'Extra chips to call __________________________________________',
+              'Final pot after calling ______________________________________',
+              'Break-even share _____________________________________________', '',
+              'Model A expected share _______________________________________',
+              'Model A chip gain or loss compared with folding ______________', '',
+              'Model B expected share _______________________________________',
+              'Model B chip gain or loss compared with folding ______________', '',
+              'Why the models give different answers',
+              '_' * 76, '_' * 76, '',
+              'Check your reasoning online',
+              'https://nolankido.com' + ROUTE + '#river-call-self-check', '']
     return '\n'.join(lines) + poker_final_hands.workbook(root) + '\n'.join(river)
 
 

@@ -209,6 +209,15 @@ class PokerCourseTests(unittest.TestCase):
                        if s['anchor'] == 'river-call-self-check')
         self.assertIn('In model B, give the tying hands weight 4', passage)
         notes = self.outputs[Path('downloads/poker-beginner-study-card.txt')].split('RIVER SELF-CHECK\n', 1)[1]
+        prompt = exercise.find('div[@id="river-call-prompt"]')
+        paragraphs = [''.join(p.itertext()) for p in prompt.findall('p')]
+        self.assertEqual(len(paragraphs), 3)
+        self.assertEqual([' '.join(p.split()) for p in notes.strip().split('\n\n')[:3]], paragraphs)
+        self.assertLess(notes.index('Break-even share'), notes.index('Model A expected share'))
+        self.assertLess(notes.index('Model A chip gain or loss'), notes.index('Model B expected share'))
+        self.assertLess(notes.index('Model B chip gain or loss'), notes.index('Check your reasoning online'))
+        download = exercise.find('.//a[@download]')
+        self.assertEqual(download.get('href'), '/downloads/poker-beginner-study-card.txt')
         self.assertIn('https://nolankido.com' + course.ROUTE + '#river-call-self-check', notes)
         for worked_value in ('24%', '20%', '25%', '0.5 chips'):
             self.assertNotIn(worked_value, passage)
