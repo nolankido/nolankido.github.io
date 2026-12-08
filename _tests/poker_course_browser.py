@@ -64,6 +64,23 @@ def river_practice_route(page, origin, width):
     expect(page).to_have_url(course_url)
     expect(page.locator('#river-practice')).to_be_in_viewport()
 
+    # The last answer also leads to a fresh problem, with its own answer closed.
+    enter(page, links.last)
+    page.wait_for_url(origin + exercises[-1][0], wait_until='load')
+    enter(page, answer.locator('summary'))
+    enter(page, answer.locator(f'a[href="{ROUTE}#river-call-self-check"]'))
+    expect(page).to_have_url(origin + ROUTE + '#river-call-self-check')
+    expect(page.locator('#river-call-self-check')).to_be_in_viewport()
+    mixed = page.locator('#check-river-call-models')
+    expect(mixed.locator(':scope > div')).to_be_hidden()
+    enter(page, mixed.locator('summary'))
+    expect(mixed.locator(':scope > div')).to_be_visible()
+    expect(mixed.locator(':scope > div')).to_contain_text('compared with folding')
+    reflow(page)
+    enter(page, mixed.get_by_role('link', name='review the weight of a tying hand'))
+    expect(page).to_have_url(origin + '/poker/ranges-for-beginners/#weight-a-tie')
+    expect(page.locator('#check-tie-weight > div')).to_be_hidden()
+
 
 def reveal_short_answer(page):
     # Same-document section navigation preserves native disclosure state.

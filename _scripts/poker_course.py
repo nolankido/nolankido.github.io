@@ -203,7 +203,13 @@ def workbook(root):
     for number, (label, href) in enumerate(RIVER_PRACTICE, 1):
         river += [f'{number}. {label}', 'https://nolankido.com' + href, '']
     river += ['One assumption that changed my answer ____________________',
-              'The exercise I want to retry ____________________', '']
+              'The exercise I want to retry ____________________', '',
+              'RIVER SELF-CHECK',
+              'https://nolankido.com' + ROUTE + '#river-call-self-check',
+              'Extra chips to call and break-even share ____________________',
+              'Model A expected share and gain or loss ____________________',
+              'Model B expected share and gain or loss ____________________',
+              'What changed between the models ____________________', '']
     return '\n'.join(lines) + poker_final_hands.workbook(root) + '\n'.join(river)
 
 

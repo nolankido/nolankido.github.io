@@ -30,7 +30,8 @@ class TeachingReviewTests(unittest.TestCase):
         committed = packet.capture(ROOT, scope['material_commit'])
         self.assertEqual(scope['source_files'], committed['source_files'])
         self.assertEqual(scope['tda_record'], committed['tda_record'])
-        self.assertEqual(len(scope['source_files']), 14)
+        self.assertEqual(len(scope['source_files']), 15)
+        self.assertIn('_source/poker/beginner-learning-path.html', scope['source_files'])
         self.assertEqual(scope['human_review'], 'pending')
         rubric = packet.read(ROOT, packet.FOLDER / 'rubric.json')['skills']
         self.assertEqual([s['id'] for s in rubric], ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'])

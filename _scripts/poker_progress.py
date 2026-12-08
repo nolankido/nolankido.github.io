@@ -33,6 +33,7 @@ COMPATIBLE_REVISIONS = {
     'b07434d6b3802a63b37097a6474b381191e4a1f0d86f479b2a43cce65963b12b': '80c6c4b591183755bcdc573487f72782c9b33094',
     '015c0e983410f4deb82b6d48d4b1b0081eaf4753f5c729b3cc3e95c20dd3b065': '7135616b587631ce3f39eb6cbdfe85c588b9540e',
     '4b4a9543a67f2db90a522b99420cd4b290e3b0b2ccd754e401b0cc3db43bbcc0': '29edc907052141e115c62f09fe2d8bc0441cd940',
+    'f5d48b1a153ad3de03cb886d207faf8ffca86f32dc420bc7fdce02e7a3ed16fe': 'd2ab0a926cfb627ecbb61a7593abe791e872b3db',
 }
 STATES = (
     ('not-started', 'Not started'),
@@ -48,7 +49,7 @@ def config(root):
     material = {}
     for name in ['beginner-course.json', 'course-lessons.json', 'final-hands.json']:
         material[name] = json.loads((root / '_source/poker' / name).read_text(encoding='utf-8'))
-    for name in [r['slug'] + '.html' for r in course['lessons']] + ['beginner-checkpoint.html']:
+    for name in [r['slug'] + '.html' for r in course['lessons']] + ['beginner-checkpoint.html', 'beginner-learning-path.html']:
         material[name] = (root / '_source/poker' / name).read_text(encoding='utf-8')
     for path in ['_scripts/poker_course.py', '_scripts/poker_lessons.py', '_scripts/poker_final_hands.py']:
         material[path] = (root / path).read_text(encoding='utf-8')

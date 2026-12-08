@@ -172,7 +172,7 @@ class PokerCourseTests(unittest.TestCase):
             self.assertEqual(plan.get('href'), '/poker/study/#plan-river-' + href.split('#', 1)[1])
             self.assertEqual(plan.get('aria-describedby'), exercise.get('id'))
         sheet = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
-        river_notes = sheet.split('FIVE RIVER EXERCISES\n', 1)[1]
+        river_notes = sheet.split('FIVE RIVER EXERCISES\n', 1)[1].split('\nRIVER SELF-CHECK\n', 1)[0]
         self.assertEqual([line for line in river_notes.splitlines() if line.startswith('https://')],
                          ['https://nolankido.com' + href for href in expected])
         for href in expected:
@@ -180,6 +180,39 @@ class PokerCourseTests(unittest.TestCase):
             self.assertIn(f'id="{anchor}"', self.outputs[build.output_path(path)])
         self.assertIn(['river-practice', 'Practice five river decisions'], build.search_sections.headings(page))
         self.assertNotIn('2.4 chips more than folding', river_notes)
+
+    def test_river_self_check_combines_raise_price_and_weighted_ties(self):
+        start, bet, raised_to = 14, 6, 18
+        call = raised_to - bet
+        final_pot = start + bet + raised_to + call
+        price = Fraction(call, final_pot)
+        shares = [(1 + Fraction(ties, 2)) / (1 + ties + 7) for ties in (2, 4)]
+        self.assertLess(shares[0], price)
+        self.assertGreater(shares[1], price)
+        self.assertEqual([final_pot * share - call for share in shares], [-2, Fraction(1, 2)])
+
+        page = self.outputs[build.output_path(course.ROUTE)]
+        exercise = document(page).find('.//section[@aria-labelledby="river-call-self-check"]')
+        answer = exercise.find('details')
+        self.assertEqual(answer.get('id'), 'check-river-call-models')
+        self.assertNotIn('open', answer.attrib)
+        results = ' '.join(answer.itertext())
+        self.assertIn(f'{call} / {final_pot} = {float(price):.0%}', results)
+        for share in shares:
+            self.assertIn(f'= {float(share):.0%}', results)
+            self.assertIn(f'{abs(float(final_pot * share - call)):g} chips', results)
+        self.assertEqual({link.get('href') for link in answer.iter('a')}, {
+            '/poker/practice-room/#price-after-raise', '/poker/ranges-for-beginners/#weight-a-tie',
+        })
+        record = next(p for p in self.pages if p['path'] == course.ROUTE)
+        passage = next(s['text'] for s in poker_finder.guide_sections(ROOT, record, {})
+                       if s['anchor'] == 'river-call-self-check')
+        self.assertIn('In model B, give the tying hands weight 4', passage)
+        notes = self.outputs[Path('downloads/poker-beginner-study-card.txt')].split('RIVER SELF-CHECK\n', 1)[1]
+        self.assertIn('https://nolankido.com' + course.ROUTE + '#river-call-self-check', notes)
+        for worked_value in ('24%', '20%', '25%', '0.5 chips'):
+            self.assertNotIn(worked_value, passage)
+            self.assertNotIn(worked_value, notes)
 
     def test_search_reaches_each_guided_scene_without_solution_spoilers(self):
         page = next(p for p in self.pages if p['path'] == course.ROUTE)

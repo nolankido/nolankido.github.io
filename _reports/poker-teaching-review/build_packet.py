@@ -22,7 +22,8 @@ SLUGS = ('first-decisions', 'starting-hand-decisions', 'first-flop-decisions',
          'turn-and-river-decisions', 'ranges-for-beginners', 'betting-with-a-purpose')
 INPUTS = ('_source/poker/beginner-course.json', '_source/poker/course-lessons.json',
           '_source/poker/final-hands.json', '_source/poker/free-poker-learning-path.html',
-          '_source/poker/beginner-checkpoint.html', '_scripts/poker_course.py',
+          '_source/poker/beginner-checkpoint.html', '_source/poker/beginner-learning-path.html',
+          '_scripts/poker_course.py',
           '_scripts/poker_lessons.py', '_scripts/poker_final_hands.py',
           *('_source/poker/' + slug + '.html' for slug in SLUGS))
 INSTRUMENTS = ('rubric.json', 'README.md', 'build_packet.py')
@@ -382,6 +383,10 @@ def documents(root, scope):
     tasks = {r['task'] for r in evidence['cases']}
     if any(task not in tasks for s in rubric for task in s['tasks']):
         raise ValueError('Rubric links to an absent task')
+    packet += ['## River call self-check', '',
+               'Pinned source: ' + link(scope, '_source/poker/beginner-learning-path.html'),
+               'Public route: https://nolankido.com/poker/free-poker-learning-path/#river-call-self-check', '',
+               'Recompute the extra call, final pot and both expected shares. Check that changing only the tie weight flips the comparison with folding.', '']
     key += ['## Independent recomputation from structured fields', '',
             'Rank tuples are category followed by category-relevant ranks or kickers. Categories run 0 high card through 8 straight flush. Numeric ranks run 2 through 14 (ace). Preflop cards have no five-card rank.', '',
             '| Task | Recomputed facts |', '| --- | --- |']
@@ -396,7 +401,7 @@ def documents(root, scope):
              '- Proposed correction and why:', '- Author response:', '- Reviewer disagreement and resolution:',
              '- Corrected commit, retest evidence and reviewer recheck:', '- Status (open / resolved / deferred with reason):', '',
              '## Final disposition', '', '- All 18 criteria inspected? (yes/no; list omissions):',
-             '- Were the six full lesson articles, 12 short examples, eight final-hand stops, river price comparison and six guided scenes inspected? List omissions.',
+             '- Were the six full lesson articles, 12 short examples, eight final-hand stops, river price comparison, river call self-check and six guided scenes inspected? List omissions.',
              '- Open material issues:', '- Open teaching issues and proposed treatment:',
              '- Unresolved disagreements:', '- Accept this exact material scope / request revisions / incomplete:',
              '- Reviewer confirmation and date:',
