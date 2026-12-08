@@ -189,8 +189,8 @@ class BoardStraightLessonTests(unittest.TestCase):
             self.assertEqual(content.count('href="' + HREF + '"'), 1)
             self.assertGreaterEqual(content.count('href="/poker/hand-rankings/"'), 1)
             self.assertIn('id="walkthrough"', content)
-        self.assertEqual(poker_library.minutes(self.basics_source), 4)
-        self.assertIn("About 4 min read", self.basics_public)
+        minutes = poker_library.minutes(self.basics_source)
+        self.assertIn(f"About {minutes} min read", self.basics_public)
 
     def test_reading_times_and_release_runner_stay_consistent(self):
         self.assertEqual(poker_library.minutes(self.hand_source), 5)

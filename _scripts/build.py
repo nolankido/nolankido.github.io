@@ -61,6 +61,7 @@ import practical_navigation
 import case_evidence
 import time_examples
 import visibility_projects
+from sitemap_contract import IMAGE, IMAGE_LOC, IMAGE_NS
 import player_sitemap
 import tenbb_companion
 import book_pages
@@ -582,6 +583,7 @@ def build_outputs() -> dict[Path, str]:
         ET.SubElement(item, 'pubDate').text = format_datetime(date_value(p['date']), usegmt=True)
     ET.indent(rss, space='  ')
     outputs[Path('feed.xml')] = '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(rss, encoding='unicode') + '\n'
+    ET.register_namespace('image', IMAGE_NS)
     sitemap = ET.Element('urlset', {'xmlns': 'http://www.sitemaps.org/schemas/sitemap/0.9'})
     for p in pages:
         if not p.get('noindex'):
@@ -589,6 +591,13 @@ def build_outputs() -> dict[Path, str]:
             ET.SubElement(item, 'loc').text = site['url'] + p['path']
             if p.get('updated') or p.get('date'):
                 ET.SubElement(item, 'lastmod').text = p.get('updated', p.get('date'))
+            if p.get('poker_comic'):
+                sources = visibility_projects.Images(outputs[output_path(p['path'])]).sources
+                artwork = sorted(src for src in sources if src and Path(src).parent == Path('/assets/poker/comics'))
+                if not artwork or any(not (ROOT / src.lstrip('/')).is_file() for src in artwork):
+                    raise ValueError('Sitemap artwork must exist and appear on its comic page: ' + p['path'])
+                for src in artwork:
+                    ET.SubElement(ET.SubElement(item, IMAGE), IMAGE_LOC).text = site['url'] + src
     book_pages.add_to_sitemap(sitemap, ROOT)
     player_sitemap.add_to_sitemap(sitemap, ROOT)
     local_laptop_case.add_to_sitemap(sitemap, ROOT)

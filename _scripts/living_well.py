@@ -354,7 +354,7 @@ def weekly_reset_start(entry: dict) -> str:
             'No account or AI call is needed.</p></aside>')
 
 
-def article(entry: dict, entries: list[dict]) -> str:
+def article(entry: dict, entries: list[dict], root: Path) -> str:
     by_slug = {e['slug']: e for e in entries}
     body = '<article class="lw-article" aria-label="' + escape(entry['title'], quote=True) + '"><div class="article-body shell prose"><p class="article-lead">' + entry['lead'] + '</p>'
     body += weekly_reset_start(entry)
@@ -376,6 +376,7 @@ def article(entry: dict, entries: list[dict]) -> str:
     body += '<h2 id="one-question">One question to take with you</h2><p>' + entry['question'] + '</p>'
     body += '<p class="editorial-note">Prepared with AI assistance. These are editorial reflections and practical guides, not accounts of Nolan\'s personal experiences. Illustrative examples are hypothetical; sources and their context are identified where used. <a href="/living-well/editorial-standards/">Read the editorial standards</a>.</p>'
     body += source_notes(entry)
+    body += directory.links_from_guide(root, entry['slug'])
     if entry.get('related'):
         body += '<nav class="lw-next" aria-label="Related Living Well reading"><h2>Continue with a related question</h2>' + ''.join('<p>' + link(slug, by_slug[slug]['title']) + '</p>' for slug in entry['related'][:2]) + '</nav>'
     body += '<nav class="article-navigation" aria-label="After this article"><a href="/living-well/">Living Well home</a><a href="/living-well/topics/' + entry['topic'] + '/">More in this subject</a><a href="/contact/">Send a correction</a></nav></div></article>'
@@ -390,7 +391,7 @@ def render(page: dict, root: Path) -> str:
     entries = load(root)
     by_slug = {e['slug']: e for e in entries}
     if page.get('living_well_entry'):
-        return article(by_slug[page['living_well_entry']], entries)
+        return article(by_slug[page['living_well_entry']], entries, root)
     if page.get('living_well_topic'):
         topic = next(t for t in TOPICS if t[0] == page['living_well_topic'])
         sequence = [by_slug[s] for s in topic[4]]

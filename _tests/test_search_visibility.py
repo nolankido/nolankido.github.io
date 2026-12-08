@@ -279,4 +279,24 @@ class SearchVisibilityTests(unittest.TestCase):
             self.assertEqual(report['errors'], [
                 '/poker/10bb/: Google text snippet blocked by googlebot meta (max-snippet:0)'])
 
+    def test_search_audit_requires_accessible_standalone_share_image(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            complete_audit_fixture(root, ROOT, [])
+            target = root / 'poker/10bb/index.html'
+            raw = target.read_text(encoding='utf-8')
+            mutations = (
+                (r'<meta property="og:image:alt"[^>]*>', '',
+                 'Sharing images need matching, nonempty alternative text'),
+                (r'(<meta property="og:image:width" content=")1200', r'\g<1>600',
+                 'Sharing image metadata must declare a 1200 by 630 PNG'),
+            )
+            for pattern, replacement, error in mutations:
+                with self.subTest(pattern=pattern):
+                    changed, count = re.subn(pattern, replacement, raw)
+                    self.assertEqual(count, 1)
+                    target.write_text(changed, encoding='utf-8')
+                    self.assertEqual(check_search.audit(root, [], self.site['url'])['errors'],
+                                     ['/poker/10bb/: ' + error])
+
 if __name__=='__main__':unittest.main()

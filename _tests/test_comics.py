@@ -12,6 +12,8 @@ import build
 import check_live
 import comics_history as history
 import getting_started_history
+from sitemap_contract import IMAGE, IMAGE_LOC, NS
+from visibility_projects import Images
 
 class ComicsTests(unittest.TestCase):
     @classmethod
@@ -48,5 +50,23 @@ class ComicsTests(unittest.TestCase):
         for path in ['/assets/poker/comics/learn-no-limit-holdem.jpg', '/assets/poker-comics.css']:
             self.assertEqual(targets[path], (200, (ROOT / path.lstrip('/')).read_bytes()))
         self.assertEqual(sha256((ROOT/'assets/poker/comics/learn-no-limit-holdem.jpg').read_bytes()).hexdigest(), history.change()['new_files']['assets/poker/comics/learn-no-limit-holdem.jpg'])
+
+    def test_sitemap_associates_each_comic_with_its_visible_artwork(self):
+        origin = 'https://nolankido.com'
+        paths = check_live.targets()
+        expected = {}
+        for page in build.public_pages():
+            if page.get('poker_comic') and not page.get('noindex'):
+                html = self.outputs[build.output_path(page['path'])]
+                artwork = sorted(src for src in Images(html).sources if src and src.startswith('/assets/poker/comics/'))
+                self.assertTrue(artwork)
+                for src in artwork:
+                    self.assertEqual(paths[src], (200, (ROOT / src.lstrip('/')).read_bytes()))
+                expected[origin + page['path']] = [origin + src for src in artwork]
+        self.assertTrue(expected)
+        sitemap = ET.fromstring(self.outputs[Path('sitemap.xml')])
+        found = {row.findtext(NS + 'loc'): [entry.findtext(IMAGE_LOC) for entry in row.findall(IMAGE)]
+                 for row in sitemap if row.findall(IMAGE)}
+        self.assertEqual(found, expected)
 
 if __name__ == '__main__': unittest.main()

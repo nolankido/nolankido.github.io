@@ -121,6 +121,20 @@ def tiles(root: Path) -> str:
         + '</a></h3><p>' + escape(t['description']) + '</p></article>' for t in read(root)['tasks']) + '</div>'
 
 
+def links_from_guide(root: Path, slug: str) -> str:
+    """Return links to tasks that already recommend this reading."""
+    if not (root / CATALOG).exists():
+        return ''
+    tasks = [task for task in read(root)['tasks'] if slug in task['guides']]
+    if not tasks:
+        return ''
+    links = ''.join('<li><a href="' + route(task['id']) + '">' + escape(task['title']) + '</a></li>'
+                    for task in tasks)
+    return ('<aside class="lw-callout" aria-labelledby="related-task-resources">'
+            '<p id="related-task-resources"><strong>Compare resources by task</strong></p>'
+            '<ul>' + links + '</ul></aside>')
+
+
 def header(root: Path, page: dict) -> str:
     css = '/assets/living-well-directory.css?v=' + sha256((root / 'assets/living-well-directory.css').read_bytes()).hexdigest()[:12]
     out = '\n  <link rel="stylesheet" href="' + css + '">'

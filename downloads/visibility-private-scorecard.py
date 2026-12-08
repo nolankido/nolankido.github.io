@@ -16,14 +16,17 @@ import sys
 
 ORIGIN = "https://nolankido.com"
 GSC_PROPERTIES = {"sc-domain:nolankido.com", "https://nolankido.com/"}
+AI_SEARCH_IMPRESSIONS = "gsc_ai_search_impressions"
+AI_SEARCH_CLICKS = "gsc_ai_search_clicks"
 SOURCES = {
-    "gsc_ai_search_impressions": GSC_PROPERTIES,
+    AI_SEARCH_IMPRESSIONS: GSC_PROPERTIES,
+    AI_SEARCH_CLICKS: GSC_PROPERTIES,
     "gsc_ai_discover_impressions": GSC_PROPERTIES,
     "bing_ai_citations": {"https://nolankido.com/", "https://nolankido.com"},
     "umami_ai_referral_pageviews": {"nolankido.com"},
 }
 WEB_METRICS = ("gsc_web_clicks", "gsc_web_impressions", "technology_exported_page_clicks")
-GOOGLE_AI_METRICS = frozenset({"gsc_ai_search_impressions", "gsc_ai_discover_impressions"})
+GOOGLE_AI_METRICS = frozenset({AI_SEARCH_IMPRESSIONS, AI_SEARCH_CLICKS, "gsc_ai_discover_impressions"})
 
 
 class IntakeError(ValueError):
@@ -42,20 +45,11 @@ def report_month(month: str) -> None:
         raise IntakeError("future reporting month is not valid")
 
 
-def read_dashboard(path: Path | None, month: str) -> dict:
-    if path is None:
-        return {}
-    try:
-        obj = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, ValueError) as exc:
-        raise IntakeError("cannot read valid dashboard JSON") from exc
-    if not isinstance(obj, dict) or set(obj) != {"month", "metrics"} or obj["month"] != month:
-        raise IntakeError("dashboard JSON month or keys do not match")
-    metrics = obj["metrics"]
+def validate_dashboard(metrics: object) -> None:
     if not isinstance(metrics, dict) or set(metrics) - set(SOURCES):
         raise IntakeError("dashboard metric keys are invalid")
     for name, item in metrics.items():
-        if not isinstance(item, dict) or item.get("status") not in {"observed", "unavailable"}:
+        if not isinstance(item, dict) or item.get("status") not in ("observed", "unavailable"):
             raise IntakeError("dashboard metric status must be observed or unavailable")
         if item["status"] == "unavailable":
             if set(item) != {"status"}:
@@ -71,11 +65,40 @@ def read_dashboard(path: Path | None, month: str) -> dict:
             expected.add("display_zero_confirmed")
         if (set(item) != expected
                 or not count(item["value"])
+                or not isinstance(item["property"], str)
                 or item["property"] not in SOURCES[name]
                 or item["period_verified"] is not True
                 or (google_ai_zero and item["display_zero_confirmed"] is not True)):
             raise IntakeError("observed dashboard counts require verified property, period and genuine numeric zero display")
-    return metrics
+
+
+def read_dashboard(path: Path | None, month: str) -> dict:
+    if path is None:
+        return {}
+    try:
+        obj = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError) as exc:
+        raise IntakeError("cannot read valid dashboard JSON") from exc
+    if not isinstance(obj, dict) or set(obj) != {"month", "metrics"} or obj["month"] != month:
+        raise IntakeError("dashboard JSON month or keys do not match")
+    validate_dashboard(obj["metrics"])
+    return obj["metrics"]
+
+
+def ai_search_ctr(dashboard: dict, same_scope_confirmed: bool) -> dict:
+    clicks = dashboard[AI_SEARCH_CLICKS]
+    impressions = dashboard.get(AI_SEARCH_IMPRESSIONS, {})
+    click_count = clicks.get("value")
+    impression_count = impressions.get("value")
+    if click_count is None or not impression_count:
+        return {"value": None, "status": "not_available"}
+    if same_scope_confirmed is not True or clicks["property"] != impressions["property"]:
+        return {"value": None, "status": "source_unconfirmed"}
+    try:
+        percent = round(100 * click_count / impression_count, 2)
+    except OverflowError as exc:
+        raise IntakeError("AI Search CTR is too large to represent") from exc
+    return {"value": percent, "status": "calculated_from_confirmed_counts"}
 
 
 def read_gsc(path: Path | None, month: str) -> dict | None:
@@ -98,22 +121,16 @@ def read_gsc(path: Path | None, month: str) -> dict | None:
 
 
 def make_scorecard(month: str, dashboard: dict, gsc: dict | None,
-                   gsc_property: str | None, gsc_filters_confirmed: bool) -> dict:
+                   gsc_property: str | None, gsc_filters_confirmed: bool, *,
+                   ai_search_same_scope_confirmed: bool = False) -> dict:
     report_month(month)
+    validate_dashboard(dashboard)
     if gsc_property is not None and gsc_property not in GSC_PROPERTIES:
         raise IntakeError("GSC property must name the site's exact verified property")
     if gsc_filters_confirmed and (gsc is None or gsc_property is None):
         raise IntakeError("cannot confirm GSC filters without a summary and property")
     if gsc is not None and (gsc_property is None or gsc["month"] != month):
         raise IntakeError("GSC summary and named property are required and must match month")
-    # Preserve the zero-evidence invariant even if a caller bypasses the CLI
-    # reader and calls make_scorecard directly with its own in-memory records.
-    for name in GOOGLE_AI_METRICS:
-        item = dashboard.get(name)
-        if (item is not None and item.get("status") == "observed"
-                and type(item.get("value")) is int and item["value"] == 0
-                and item.get("display_zero_confirmed") is not True):
-            raise IntakeError("Google AI numeric zero requires confirmation from the original display")
     out = {}
     for name in WEB_METRICS:
         raw = None
@@ -129,13 +146,15 @@ def make_scorecard(month: str, dashboard: dict, gsc: dict | None,
         out[name] = {"value": raw if status == "observed_export" else None, "status": status}
     for name in SOURCES:
         item = dashboard.get(name)
+        if name == AI_SEARCH_CLICKS and item is None:
+            continue
         if item is None:
             out[name] = {"value": None, "status": "not_collected"}
         elif item["status"] == "unavailable":
             out[name] = {"value": None, "status": "report_unavailable"}
         else:
             out[name] = {"value": item["value"], "status": "observed_operator_confirmed"}
-    return {
+    result = {
         "month": month, "site": ORIGIN,
         "metrics": out,
         "gsc_property_confirmed_by_operator": gsc_property if gsc_filters_confirmed else None,
@@ -150,6 +169,11 @@ def make_scorecard(month: str, dashboard: dict, gsc: dict | None,
             "This report cannot establish indexing, a citation by ChatGPT, conversion value or causal lift.",
         ],
     }
+    if AI_SEARCH_CLICKS in out:
+        out["gsc_ai_search_ctr_percent"] = ai_search_ctr(dashboard, ai_search_same_scope_confirmed)
+        result["limitations"].append(
+            "Google AI Search activity is included in overall Web Search. AI Search CTR uses counts from the same verified property and report scope.")
+    return result
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -161,13 +185,16 @@ def main(argv: list[str] | None = None) -> int:
                         help="Operator checked matching original GSC property, Web filter, month and data maturity")
     parser.add_argument("--dashboard-json", type=Path,
                         help="Private JSON of independently verified Google AI, Bing AI and Umami dashboard counts")
+    parser.add_argument("--gsc-ai-search-same-scope-confirmed", action="store_true",
+                        help="Operator confirmed that the Google AI Search clicks and impressions use the same property, dates and filters")
     args = parser.parse_args(argv)
     try:
         report_month(args.month)
         dashboard = read_dashboard(args.dashboard_json, args.month)
         gsc = read_gsc(args.gsc_summary, args.month)
         output = make_scorecard(args.month, dashboard, gsc, args.gsc_property,
-                                args.gsc_filters_confirmed)
+                                args.gsc_filters_confirmed,
+                                ai_search_same_scope_confirmed=args.gsc_ai_search_same_scope_confirmed)
     except IntakeError as exc:
         print(f"Visibility intake error: {exc}", file=sys.stderr)
         return 2

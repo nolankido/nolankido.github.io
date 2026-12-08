@@ -3,8 +3,9 @@ from collections import defaultdict
 import re
 
 SINGLETONS = frozenset({'description', 'og:url', 'og:title', 'og:description',
-                        'og:image', 'twitter:image', 'twitter:title',
-                        'twitter:description'})
+                        'og:image', 'og:image:type', 'og:image:width', 'og:image:height',
+                        'og:image:alt', 'twitter:card', 'twitter:image', 'twitter:image:alt',
+                        'twitter:title', 'twitter:description'})
 SNIPPET_BLOCKERS = frozenset({'nosnippet', 'max-snippet:0'})
 INDEX_BLOCKERS = frozenset({'noindex', 'none'})
 RULES_WITH_VALUES = frozenset({'max-snippet', 'max-image-preview', 'max-video-preview',
@@ -68,3 +69,22 @@ def inspect_metadata(meta, *, expected_noindex):
             if snippet_blockers:
                 errors.append(f'Google text snippet blocked by {name} meta ({", ".join(sorted(snippet_blockers))})')
     return {name: values[-1] for name, values in fields.items() if values}, global_noindex, errors
+
+
+def share_preview_errors(values, origin):
+    """Check the site's large share-card metadata on an indexable page."""
+    errors = []
+    image = values.get('og:image', '')
+    if not re.fullmatch(re.escape(origin) + r'/assets/social/[a-z0-9-]+\.png', image):
+        errors.append('Sharing image must use an absolute URL for a local social PNG')
+    if values.get('twitter:image') != image:
+        errors.append('Sharing images must agree')
+    alt = values.get('og:image:alt', '')
+    if not alt.strip() or values.get('twitter:image:alt') != alt:
+        errors.append('Sharing images need matching, nonempty alternative text')
+    format_and_size = (values.get('og:image:type'), values.get('og:image:width'), values.get('og:image:height'))
+    if format_and_size != ('image/png', '1200', '630'):
+        errors.append('Sharing image metadata must declare a 1200 by 630 PNG')
+    if values.get('twitter:card') != 'summary_large_image':
+        errors.append('Sharing card must declare summary_large_image')
+    return errors

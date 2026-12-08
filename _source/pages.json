@@ -417,14 +417,14 @@
     "path": "/poker/holdem-basics/",
     "title": "One hand, from deal to showdown.",
     "seo_title": "Texas Hold'em Rules: Deal to Showdown | Nolan Kido",
-    "description": "Follow a complete hand, learn who acts when, and see why winning the pot is different from winning the same amount in profit.",
+    "description": "Learn the four Texas Hold’em betting rounds, when community cards are dealt, and who acts first. Follow a complete hand with every pot total.",
     "kicker": "Poker / Viewer library",
     "source": "poker/holdem-basics.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-10-14",
+    "updated": "2026-12-07",
     "poker_guide": true,
-    "revision": "Connected this short viewer guide to the complete beginner Hold’em guide and foundation lessons."
+    "revision": "Added a betting-round reference and explained how checks, all-ins, and folds affect which streets are dealt."
   },
   {
     "id": "poker-hand-rankings",
@@ -1700,7 +1700,7 @@
     "date": "2026-11-03",
     "updated": "2026-12-07",
     "evidence_article": true,
-    "revision": "Updated the Google AI Search reporting guidance to cover clicks, impressions, and CTR, with a worked example and a check for unavailable values in exports."
+    "revision": "Updated the Google AI Search reporting guidance and added an offline scorecard option for clicks and CTR based on matching report counts."
   },
   {
     "id": "ai-poker-video-evidence",

@@ -16,6 +16,11 @@ SPEC.loader.exec_module(scorecard)
 class PrivateScorecardTests(unittest.TestCase):
     MONTH = '2026-10'
 
+    def ai_search_metrics(self):
+        observed = {'status': 'observed', 'property': 'sc-domain:nolankido.com', 'period_verified': True}
+        return {'gsc_ai_search_clicks': {**observed, 'value': 12},
+                'gsc_ai_search_impressions': {**observed, 'value': 240}}
+
     def write_json(self, data):
         target = Path(self.tmp.name) / 'private.json'
         target.write_text(json.dumps(data), encoding='utf-8')
@@ -31,6 +36,8 @@ class PrivateScorecardTests(unittest.TestCase):
         out = scorecard.make_scorecard(self.MONTH, {}, None, None, False)
         self.assertTrue(all(item['value'] is None and item['status'] == 'not_collected'
                             for item in out['metrics'].values()))
+        self.assertNotIn('gsc_ai_search_clicks', out['metrics'])
+        self.assertNotIn('gsc_ai_search_ctr_percent', out['metrics'])
         self.assertFalse(out['tool_checked_dashboard_authentication'])
 
     def test_dashboard_observations_keep_sources_separate(self):
@@ -49,9 +56,11 @@ class PrivateScorecardTests(unittest.TestCase):
         self.assertEqual(result['bing_ai_citations']['value'], 3)
         self.assertIsNone(result['umami_ai_referral_pageviews']['value'])
         self.assertEqual(result['gsc_ai_discover_impressions']['status'], 'not_collected')
+        self.assertNotIn('gsc_ai_search_clicks', result)
+        self.assertNotIn('gsc_ai_search_ctr_percent', result)
 
     def test_google_ai_zero_requires_exact_numeric_dashboard_display(self):
-        for metric in ('gsc_ai_search_impressions', 'gsc_ai_discover_impressions'):
+        for metric in ('gsc_ai_search_impressions', 'gsc_ai_search_clicks', 'gsc_ai_discover_impressions'):
             item = {'status': 'observed', 'value': 0,
                     'property': 'sc-domain:nolankido.com', 'period_verified': True}
             with self.subTest(metric=metric, scenario='no UI proof'), self.assertRaises(scorecard.IntakeError):
@@ -83,7 +92,7 @@ class PrivateScorecardTests(unittest.TestCase):
                 self.MONTH, missing, None, None, False)['metrics'][metric]['value'])
 
     def test_direct_scorecard_caller_cannot_bypass_google_ai_zero_proof(self):
-        for name in ('gsc_ai_search_impressions', 'gsc_ai_discover_impressions'):
+        for name in ('gsc_ai_search_impressions', 'gsc_ai_search_clicks', 'gsc_ai_discover_impressions'):
             raw = {'status': 'observed', 'value': 0,
                    'property': 'sc-domain:nolankido.com', 'period_verified': True}
             with self.subTest(name=name), self.assertRaises(scorecard.IntakeError):
@@ -92,6 +101,59 @@ class PrivateScorecardTests(unittest.TestCase):
                 self.MONTH, {name: {**raw, 'display_zero_confirmed': True}},
                 None, None, False)
             self.assertEqual(safe['metrics'][name]['value'], 0)
+
+    def test_ai_search_ctr_uses_confirmed_counts_without_adding_to_web(self):
+        dashboard = self.ai_search_metrics()
+        gsc = {'month': self.MONTH, 'values': {'property_web_clicks': 80,
+                                              'property_web_impressions': 1600}}
+        result = scorecard.make_scorecard(self.MONTH, dashboard, gsc, 'sc-domain:nolankido.com', True,
+                                          ai_search_same_scope_confirmed=True)['metrics']
+        self.assertEqual(result['gsc_ai_search_clicks']['value'], 12)
+        self.assertEqual(result['gsc_ai_search_impressions']['value'], 240)
+        self.assertEqual(result['gsc_ai_search_ctr_percent'],
+                         {'value': 5.0, 'status': 'calculated_from_confirmed_counts'})
+        self.assertEqual(result['gsc_web_clicks']['value'], 80)
+        self.assertEqual(result['gsc_web_impressions']['value'], 1600)
+
+    def test_ai_search_ctr_requires_explicit_confirmation_and_matching_properties(self):
+        dashboard = self.ai_search_metrics()
+        unconfirmed = scorecard.make_scorecard(self.MONTH, dashboard, None, None, False)['metrics']
+        self.assertEqual(unconfirmed['gsc_ai_search_ctr_percent'],
+                         {'value': None, 'status': 'source_unconfirmed'})
+        dashboard['gsc_ai_search_clicks']['property'] = 'https://nolankido.com/'
+        mismatched = scorecard.make_scorecard(self.MONTH, dashboard, None, None, False,
+                                              ai_search_same_scope_confirmed=True)['metrics']
+        self.assertEqual(mismatched['gsc_ai_search_clicks']['value'], 12)
+        self.assertEqual(mismatched['gsc_ai_search_ctr_percent'],
+                         {'value': None, 'status': 'source_unconfirmed'})
+
+    def test_ai_search_ctr_handles_observed_zero_and_unavailable_counts(self):
+        dashboard = self.ai_search_metrics()
+        dashboard['gsc_ai_search_clicks'].update(value=0, display_zero_confirmed=True)
+        result = scorecard.make_scorecard(self.MONTH, dashboard, None, None, False,
+                                          ai_search_same_scope_confirmed=True)['metrics']
+        self.assertEqual(result['gsc_ai_search_ctr_percent'],
+                         {'value': 0.0, 'status': 'calculated_from_confirmed_counts'})
+        for metric, counts in (
+            ('gsc_ai_search_impressions', {'status': 'unavailable'}),
+            ('gsc_ai_search_impressions', {**dashboard['gsc_ai_search_impressions'],
+                                            'value': 0, 'display_zero_confirmed': True}),
+            ('gsc_ai_search_clicks', {'status': 'unavailable'}),
+        ):
+            with self.subTest(metric=metric, counts=counts):
+                result = scorecard.make_scorecard(self.MONTH, {**dashboard, metric: counts}, None, None, False,
+                                                  ai_search_same_scope_confirmed=True)['metrics']
+                self.assertEqual(result['gsc_ai_search_ctr_percent'], {'value': None, 'status': 'not_available'})
+
+    def test_cli_reads_ai_search_clicks_and_reports_ctr_privately(self):
+        path = self.write_json({'month': self.MONTH, 'metrics': self.ai_search_metrics()})
+        p = subprocess.run([sys.executable, str(SCRIPT), '--month', self.MONTH, '--dashboard-json', str(path),
+                            '--gsc-ai-search-same-scope-confirmed'],
+                           text=True, capture_output=True, check=True)
+        got = json.loads(p.stdout)['metrics']
+        self.assertEqual(got['gsc_ai_search_clicks']['value'], 12)
+        self.assertEqual(got['gsc_ai_search_ctr_percent']['value'], 5.0)
+        self.assertNotIn(str(path), p.stdout)
 
     def test_bing_and_umami_zero_counts_do_not_claim_google_display_proof(self):
         for metric, property_name in (

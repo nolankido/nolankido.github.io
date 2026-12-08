@@ -83,6 +83,18 @@ class DirectoryTests(unittest.TestCase):
             for slug in task['guides']:
                 self.assertIn('/living-well/' + slug + '/', html)
 
+    def test_readings_link_back_to_their_selected_task_comparisons(self):
+        for entry in lw.load(ROOT):
+            slug = entry['slug']
+            expected = [(directory.route(task['id']), escape(task['title']))
+                        for task in self.extra['tasks'] if slug in task['guides']]
+            html = self.outputs[build.output_path('/living-well/' + slug + '/')]
+            main = html.split('<main', 1)[1].split('</main>', 1)[0]
+            with self.subTest(slug=slug):
+                self.assertEqual(re.findall(r'<a href="(/living-well/tasks/[^"]+/)">([^<]+)</a>', main),
+                                 expected)
+                self.assertEqual(main.count('id="related-task-resources"'), int(bool(expected)))
+
     def test_new_routes_are_collections_with_sitemap_and_live_checks(self):
         self.assertEqual(len(self.pages), 10)
         for page in self.pages:

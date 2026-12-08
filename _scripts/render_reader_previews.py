@@ -7,6 +7,7 @@ import json
 from PIL import Image, ImageDraw, ImageFont
 import build
 import reader_previews
+import tenbb_companion
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -64,10 +65,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--regular', default='DejaVuSans.ttf')
     parser.add_argument('--bold', default='DejaVuSans-Bold.ttf')
+    parser.add_argument('--tenbb', action='store_true', help='Render the standalone 10 BB Playbook card only')
     args = parser.parse_args()
+    fonts = {'regular': args.regular, 'bold': args.bold}
+    if args.tenbb:
+        card = render({'id': 'poker-10bb', 'path': tenbb_companion.ROUTE,
+                       'title': 'The 10 Big Blind Tournament Playbook'}, fonts)
+        print('Rendered', card['src'])
+        return
     retained = set(json.loads((ROOT / '_source/presentation.json').read_text())['pages'])
     pages = [p for p in build.public_pages() if reader_previews.eligible(p) and p['id'] not in retained]
-    records = {p['id']: render(p, {'regular': args.regular, 'bold': args.bold}) for p in pages}
+    records = {p['id']: render(p, fonts) for p in pages}
     (ROOT / reader_previews.SOURCE).write_text(json.dumps({'version': 1, 'pages': records}, indent=2, ensure_ascii=False) + '\n')
     print('Rendered', len(records), 'reader previews; retained every existing card.')
 
