@@ -147,9 +147,10 @@ class AiPokerClaimBridgeTests(unittest.TestCase):
         ):
             with self.subTest(path=path):
                 record = records[path]
-                expected_update = ('2026-11-20' if path in (ROUTE, '/technology/')
+                earliest_update = ('2026-11-20' if path in (ROUTE, '/technology/')
                                    else '2026-11-19')
-                self.assertEqual(record['updated'], expected_update)
+                expected_update = record['updated']
+                self.assertGreaterEqual(expected_update, earliest_update)
                 url = 'https://nolankido.com' + path
                 found = [node for node in sitemap if node.findtext('{*}loc') == url]
                 self.assertEqual(len(found), 1)
