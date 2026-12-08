@@ -1,5 +1,6 @@
 """Turn and river teaching correctness and independent preservation of all prior content."""
 from copy import deepcopy
+from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -82,7 +83,7 @@ class RiverTests(unittest.TestCase):
 
     def test_six_native_exercises_and_accessible_cards(self):
         tags = Tags(self.source).items
-        questions = [a for tag, a in tags if tag == 'details']
+        questions = [a for tag, a in tags if tag == 'details' and 'viewer-question' in a.get('class', '').split()]
         self.assertEqual([a['id'] for a in questions], ['check-' + c for c in CHECKS])
         self.assertTrue(all('open' not in a for a in questions))
         self.assertEqual(len([a for tag, a in tags if tag == 'h2']), 8)
@@ -135,7 +136,6 @@ class RiverTests(unittest.TestCase):
         self.assertIn('Your equity is <strong>50%</strong>', self.source)
 
     def test_river_call_and_shared_pot_accounting_with_fractional_equity(self):
-        from fractions import Fraction
         initial_pot, stack, bet = 24, 60, 12
         current = initial_pot + bet; final = current + bet; remaining = stack - bet
         self.assertEqual((current, final, remaining), (36, 48, 48))
@@ -153,6 +153,29 @@ class RiverTests(unittest.TestCase):
                        'A call does not ask the bettor to fold', 'there is no sixth',
                        'only when the required action is complete']:
             self.assertIn(phrase.lower(), self.source.lower())
+
+    def test_mixed_outcomes_count_half_the_ties_without_revealing_the_answer_in_search(self):
+        wins, ties, losses = 2, 2, 6
+        call, final_pot = 12, 48
+        outcomes = wins + ties + losses
+        equity = (wins + Fraction(ties, 2)) / outcomes
+        threshold = Fraction(call, final_pot)
+        returned = equity * final_pot
+        gain = returned - call
+        self.assertLess(Fraction(wins, outcomes), threshold)
+        self.assertGreater(equity, threshold)
+        lesson = self.current_outputs[build.output_path(ROUTE)]
+        panel = next(a for tag, a in Tags(lesson).items if tag == 'details' and a.get('id') == 'check-mixed-share')
+        self.assertNotIn('open', panel)
+        answer = re.search(r'id="check-mixed-share"[^>]*>.*?<div>(.*?)</div>\s*</details>', lesson, re.S)[1]
+        for phrase in (f'{float(equity * 100):g}%', f'{float(threshold * 100):g}%',
+                       f'{float(returned):g} chips', f'{float(gain):g} chips more than folding'):
+            self.assertIn(phrase, answer)
+        page = next(p for p in build.public_pages() if p['path'] == ROUTE)
+        passage = next(section['text'] for section in build.poker_finder.guide_sections(ROOT, page, {})
+                       if section['anchor'] == 'shared-pot')
+        self.assertIn('ten equally weighted outcomes', passage)
+        self.assertNotIn(f'{float(gain):g} chips more than folding', passage)
 
     def test_navigation_search_schema_and_exact_live_bytes(self):
         for path in ['poker/first-flop-decisions/index.html', 'poker/library/index.html',

@@ -13,6 +13,34 @@ ROUTE = '/poker/turn-and-river-decisions/'
 SPACING = '* {line-height:1.5 !important;letter-spacing:.12em !important;word-spacing:.16em !important} p {margin-bottom:2em !important}'
 
 
+def mixed_share_practice(page, origin, width):
+    page.set_viewport_size({'width': width, 'height': 900})
+    page.goto(origin + '/poker/practice-room/#price-after-raise')
+    retry = page.locator('#price-after-raise-retry')
+    retry.locator('summary').focus()
+    page.keyboard.press('Enter')
+    destination = ROUTE + '#mixed-pot-share'
+    link = retry.locator(f'a[href="{destination}"]')
+    page.keyboard.press('Tab')
+    expect(link).to_be_focused()
+    page.keyboard.press('Enter')
+    page.wait_for_url(origin + destination, wait_until='load')
+    expect(page.locator('#mixed-pot-share')).to_be_in_viewport()
+    example = page.locator('[aria-labelledby="mixed-pot-share"]')
+    expect(example.locator('p').first).to_contain_text('you win twice, tie twice, and lose six times')
+    answer = example.locator('details')
+    expect(answer.locator('div')).to_be_hidden()
+    page.keyboard.press('Tab')
+    expect(answer.locator('summary')).to_be_focused()
+    page.keyboard.press('Enter')
+    expect(answer.locator('div')).to_be_visible()
+    expect(answer.locator('div')).to_contain_text('2.4 chips more than folding')
+    page.add_style_tag(content=SPACING)
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    page.keyboard.press('Enter')
+    expect(answer.locator('div')).to_be_hidden()
+
+
 def main():
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
@@ -98,6 +126,8 @@ def main():
                 report['arrivals'] += 1
             assert context.cookies() == []
             assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
+            mixed_share_practice(page, origin, 320)
+            mixed_share_practice(page, origin, 1440)
             offline = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 900})
             offline.route('**/*', lambda r: r.continue_() if urlsplit(r.request.url).hostname == '127.0.0.1' else r.abort())
             static = offline.new_page()
@@ -107,6 +137,8 @@ def main():
             static.locator('#check-check summary').focus(); static.keyboard.press('Enter')
             expect(static.locator('#check-check div')).to_contain_text('final betting round is complete')
             assert static.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+            mixed_share_practice(static, origin, 320)
+            mixed_share_practice(static, origin, 1440)
             assert not errors, errors
             browser.close()
     finally:
