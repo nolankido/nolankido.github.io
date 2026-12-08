@@ -151,6 +151,28 @@ class PokerCourseTests(unittest.TestCase):
         self.assertNotIn('That matches the explanation', sheet)
         self.assertNotIn('Your stack finishes at 129', sheet)
 
+    def test_river_practice_route_and_study_card_share_all_five_destinations(self):
+        expected = [
+            '/poker/beginner-checkpoint/#course-hand-call-comparison',
+            '/poker/practice-room/#price-after-raise',
+            '/poker/turn-and-river-decisions/#mixed-pot-share',
+            '/poker/ranges-for-beginners/#weight-a-tie',
+            '/poker/betting-with-a-purpose/#when-a-tie-folds',
+        ]
+        page = self.outputs[build.output_path(course.ROUTE)]
+        route = next(section for section in document(page).iter('section')
+                     if section.get('aria-labelledby') == 'river-practice')
+        self.assertEqual([link.get('href') for link in route.find('ol').iter('a')], expected)
+        sheet = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
+        river_notes = sheet.split('FIVE RIVER EXERCISES\n', 1)[1]
+        self.assertEqual([line for line in river_notes.splitlines() if line.startswith('https://')],
+                         ['https://nolankido.com' + href for href in expected])
+        for href in expected:
+            path, anchor = href.split('#', 1)
+            self.assertIn(f'id="{anchor}"', self.outputs[build.output_path(path)])
+        self.assertIn(['river-practice', 'Practice five river decisions'], build.search_sections.headings(page))
+        self.assertNotIn('2.4 chips more than folding', river_notes)
+
     def test_search_reaches_each_guided_scene_without_solution_spoilers(self):
         page = next(p for p in self.pages if p['path'] == course.ROUTE)
         sections = poker_finder.guide_sections(ROOT, page, build.poker_content.load(ROOT))

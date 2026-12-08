@@ -20,6 +20,13 @@ LESSONS = (
     ('ranges-for-beginners', 'Your first range'),
     ('betting-with-a-purpose', 'Betting with a purpose'),
 )
+RIVER_PRACTICE = (
+    ('Compare two river call prices', '/poker/beginner-checkpoint/#course-hand-call-comparison'),
+    ('Price a call after a raise', '/poker/practice-room/#price-after-raise'),
+    ('Count wins and ties in a river call', '/poker/turn-and-river-decisions/#mixed-pot-share'),
+    ('Change the weight of a tying hand', '/poker/ranges-for-beginners/#weight-a-tie'),
+    ('Compare betting and checking against a tying hand', '/poker/betting-with-a-purpose/#when-a-tie-folds'),
+)
 
 
 def load(root):
@@ -188,7 +195,12 @@ def workbook(root):
               'Completing this card does not establish profitable play or readiness to risk money.',
               'Fictional practice is enough. Do not upload private hand notes or identifying information.',
               'Prepared with AI assistance. October 15, 2026. Blank educational worksheet.', '']
-    return '\n'.join(lines) + poker_final_hands.workbook(root)
+    river = ['', 'FIVE RIVER EXERCISES', 'Give your reason before opening each answer.', '']
+    for number, (label, href) in enumerate(RIVER_PRACTICE, 1):
+        river += [f'{number}. {label}', 'https://nolankido.com' + href, '']
+    river += ['One assumption that changed my answer ____________________',
+              'The exercise I want to retry ____________________', '']
+    return '\n'.join(lines) + poker_final_hands.workbook(root) + '\n'.join(river)
 
 
 def overview(root, source):
@@ -196,7 +208,12 @@ def overview(root, source):
     if source.count(marker) != 1:
         raise ValueError('Course overview needs one workbook preview marker')
     preview = '<details class="poker-details" id="course-workbook-preview"><summary>Preview the complete blank study card</summary><div><pre class="worksheet-preview">' + escape(workbook(root)) + '</pre></div></details>'
-    return source.replace(marker, preview, 1)
+    river_marker = '<!-- River practice links -->'
+    if source.count(river_marker) != 1:
+        raise ValueError('Course overview needs one river practice link list')
+    river_links = '<ol>' + ''.join(f'<li><a href="{escape(href, quote=True)}">{escape(label)}</a></li>'
+                                  for label, href in RIVER_PRACTICE) + '</ol>'
+    return source.replace(marker, preview, 1).replace(river_marker, river_links, 1)
 
 
 def entry(page, header, body):

@@ -320,3 +320,24 @@ Without looking, I could explain:
 One repair and the section to revisit:
 On my later attempt, what changed:
 These are self-check notes, not a skill score. No answers are sent to the website.
+
+FIVE RIVER EXERCISES
+Give your reason before opening each answer.
+
+1. Compare two river call prices
+https://nolankido.com/poker/beginner-checkpoint/#course-hand-call-comparison
+
+2. Price a call after a raise
+https://nolankido.com/poker/practice-room/#price-after-raise
+
+3. Count wins and ties in a river call
+https://nolankido.com/poker/turn-and-river-decisions/#mixed-pot-share
+
+4. Change the weight of a tying hand
+https://nolankido.com/poker/ranges-for-beginners/#weight-a-tie
+
+5. Compare betting and checking against a tying hand
+https://nolankido.com/poker/betting-with-a-purpose/#when-a-tie-folds
+
+One assumption that changed my answer ____________________
+The exercise I want to retry ____________________

@@ -32,6 +32,39 @@ def reflow(page):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
 
 
+def river_practice_route(page, origin, width):
+    exercises = (
+        ('/poker/beginner-checkpoint/#course-hand-call-comparison', '#course-hand-call-comparison-answer'),
+        ('/poker/practice-room/#price-after-raise', '#price-after-raise + p + details'),
+        ('/poker/turn-and-river-decisions/#mixed-pot-share', '#check-mixed-share'),
+        ('/poker/ranges-for-beginners/#weight-a-tie', '#check-tie-weight'),
+        ('/poker/betting-with-a-purpose/#when-a-tie-folds', '#check-tie-response'),
+    )
+    page.set_viewport_size({'width': width, 'height': 900})
+    course_url = origin + ROUTE + '#river-practice'
+    page.goto(origin + ROUTE + '#course-finish')
+    enter(page, page.locator('section[aria-labelledby="course-finish"] a[href="#river-practice"]'))
+    expect(page).to_have_url(course_url)
+    links = page.locator('section[aria-labelledby="river-practice"] ol a')
+    expect(links).to_have_count(5)
+    for index, (href, answer_selector) in enumerate(exercises):
+        page.goto(course_url)
+        expect(page.locator('#river-practice')).to_be_in_viewport()
+        reflow(page)
+        link = links.nth(index)
+        expect(link).to_have_attribute('href', href)
+        enter(page, link)
+        page.wait_for_url(origin + href, wait_until='load')
+        expect(page.locator('#' + href.split('#', 1)[1])).to_be_in_viewport()
+        answer = page.locator(answer_selector)
+        expect(answer.locator('summary')).to_be_visible()
+        expect(answer.locator(':scope > div')).to_be_hidden()
+    enter(page, answer.locator('summary'))
+    enter(page, answer.locator(f'a[href="{ROUTE}#river-practice"]'))
+    expect(page).to_have_url(course_url)
+    expect(page.locator('#river-practice')).to_be_in_viewport()
+
+
 def reveal_short_answer(page):
     # Same-document section navigation preserves native disclosure state.
     answer = page.locator('#course-lesson-answer')
@@ -258,6 +291,7 @@ def main():
             expect(page.locator('[data-choice-note]:visible')).to_have_count(18)
             expect(page.locator('[data-course-check]:visible')).to_have_count(0)
             page.emulate_media(media='screen')
+            river_practice_route(page, origin, 1440)
             assert context.cookies() == []
             assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
             for scripting in [False, True]:
@@ -291,6 +325,8 @@ def main():
                     expect(native).to_have_url(origin + expected)
                     native.wait_for_load_state('domcontentloaded')
                     reflow(native)
+                if not scripting:
+                    river_practice_route(native, origin, 320)
                 fallback.close()
                 report['fallbacks'] += 1
             assert not errors, errors
