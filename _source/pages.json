@@ -458,13 +458,14 @@
     "path": "/poker/tournaments/",
     "title": "How a tournament unfolds.",
     "seo_title": "How Poker Tournaments Work: Blinds and Payouts | Nolan Kido",
-    "description": "Understand the changing blinds, the money bubble, re-entries, and the difference between a large chip stack and a cash result.",
+    "description": "Learn how tournament blinds and big blind antes affect the pot and the cost of a call. Understand the money bubble, payouts, and re-entries.",
     "kicker": "Poker / Viewer library",
     "source": "poker/tournaments.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-10-05",
-    "poker_guide": true
+    "updated": "2026-12-09",
+    "poker_guide": true,
+    "revision": "Added a worked big blind ante example showing the starting pot, the amount owed after a raise, and the resulting flop pot."
   },
   {
     "id": "poker-poker-math",
