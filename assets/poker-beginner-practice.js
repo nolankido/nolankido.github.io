@@ -15,7 +15,8 @@
     const cases = [...unit.querySelectorAll('[data-drill-case]')];
     return cases.length !== 3 || !unit.querySelector('[data-drill-model]') || !unit.querySelector('[data-drill-example-button]') || cases.some(el =>
       el.querySelectorAll('input[type="radio"]').length !== 3 || !['0', '1', '2'].includes(el.dataset.answer) ||
-      !el.querySelector('[data-drill-answer]') || !el.querySelector('[data-drill-status]') || !el.querySelector('[data-drill-choices]') ||
+      !el.querySelector('[data-drill-answer]') || !el.querySelector('[data-drill-alternative]') ||
+      !el.querySelector('[data-drill-status]') || !el.querySelector('[data-drill-choices]') ||
       !el.querySelector('[data-drill-check]') || !el.querySelector('[data-drill-unsure]') || !el.querySelector('[data-drill-retry]') || !el.querySelector('[data-drill-choices-button]'));
   })) return;
   const all = units.flatMap(unit => [...unit.querySelectorAll('[data-drill-case]')].map(el => ({
@@ -34,7 +35,7 @@
       item.lastMatch = null;
       item.skipped = false;
       item.revisit = false;
-      item.example = !mixed;
+      item.example = false;
     }
     item.el.querySelectorAll('input').forEach(input => { input.checked = false; });
     const answer = item.el.querySelector('[data-drill-answer]');
@@ -48,6 +49,8 @@
   const show = focus => {
     const item = queue[current];
     const lastQuestion = current === queue.length - 1;
+    const model = item.unit.querySelector('[data-drill-model]');
+    if (!complete && model.open && !model.hidden) item.example = true;
     all.forEach(other => { other.el.hidden = complete || other !== item; });
     units.forEach(unit => { unit.hidden = complete || unit !== item.unit; });
     summary.hidden = !complete;
@@ -65,7 +68,7 @@
     });
     if (focus) scrollToItem(complete ? summary : item.el);
   };
-  const start = (unit, index, useMixed, focus) => {
+  const start = (unit, { index = 0, useMixed = false, exampleFirst = !useMixed, focus = false } = {}) => {
     mixed = useMixed; complete = false; fromReview = false;
     if (mixed) {
       set = (set + 1) % 3;
@@ -75,8 +78,8 @@
     all.forEach(item => reset(item, true));
     units.forEach(el => {
       const model = el.querySelector('[data-drill-model]');
-      model.hidden = mixed; model.open = !mixed;
-      el.querySelector('[data-drill-example-button]').hidden = !mixed;
+      model.hidden = !exampleFirst; model.open = exampleFirst;
+      el.querySelector('[data-drill-example-button]').hidden = exampleFirst;
     });
     review.replaceChildren();
     show(focus);
@@ -166,13 +169,8 @@
         li.append(' ', attempt);
       }
       if (mixed && item.revisit) {
-        const skillQuestions = all.filter(question => question.unit === item.unit);
-        const alternative = skillQuestions[(skillQuestions.indexOf(item) + 1) % skillQuestions.length];
-        const followup = document.createElement('a');
-        followup.href = location.pathname + '#' + alternative.el.id;
-        followup.target = '_blank';
-        followup.rel = 'noopener';
-        followup.textContent = 'Try a different question (new tab)';
+        const followup = item.el.querySelector('[data-drill-alternative]').cloneNode(true);
+        followup.removeAttribute('data-drill-alternative');
         li.append(' ', followup);
       }
       return li;
@@ -199,21 +197,20 @@
     item.skipped = item.lastMatch === null;
     advance();
   });
-  mix.addEventListener('click', () => start(null, 0, true, true));
+  mix.addEventListener('click', () => start(null, { useMixed: true, focus: true }));
   const fragment = focus => {
     const target = document.getElementById(location.hash.slice(1));
     const unit = target && (target.matches('[data-drill-unit]') ? target : target.closest('[data-drill-unit]'));
     if (!unit || !units.includes(unit)) return false;
     const cases = all.filter(item => item.unit === unit);
-    const index = Math.max(0, cases.findIndex(item => item.el === target));
-    start(unit, index, false, false);
+    const index = cases.findIndex(item => item.el === target);
+    start(unit, { index, exampleFirst: index < 0 });
     requestAnimationFrame(() => scrollToItem(target, focus));
     return true;
   };
   root.querySelectorAll('[data-drill-skill]').forEach(link => link.addEventListener('click', () => {
     if (link.hash === location.hash) fragment(true);
   }));
-  start(units[0], 0, false, false);
-  fragment(false);
+  if (!fragment(false)) start(units[0]);
   addEventListener('hashchange', () => fragment(true));
 })();

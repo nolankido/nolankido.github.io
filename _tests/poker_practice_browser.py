@@ -26,38 +26,38 @@ def choose(page, item, value):
     page.keyboard.press('Space')
 
 
-def check_lesson_tab(page, link, origin, href):
+def check_link_tab(page, link, origin, href):
     parent_url = page.url
     expect(link).to_have_attribute('href', href)
     with page.context.expect_page() as opening:
         enter(page, link)
-    lesson = opening.value
+    destination = opening.value
     try:
-        expect(lesson).to_have_url(origin + href)
+        expect(destination).to_have_url(origin + href)
         fragment = urlsplit(href).fragment
         if fragment:
-            expect(lesson.locator('#' + fragment)).to_be_in_viewport()
-        assert lesson.evaluate('window.opener === null')
+            expect(destination.locator('#' + fragment)).to_be_in_viewport()
+        assert destination.evaluate('window.opener === null')
     finally:
-        lesson.close()
+        destination.close()
     expect(page).to_have_url(parent_url)
 
 
-def check_different_question(page, row, origin, case):
+def check_different_question(page, link, origin, case):
     fragment = '#exercise-' + case['id']
-    link = row.get_by_role('link', name=DIFFERENT_QUESTION)
     expect(link).to_have_attribute('href', ROUTE + fragment)
     parent_url = page.url
-    rows = page.locator('[data-drill-review-list] > li')
-    results = rows.all_inner_texts()
     with page.context.expect_page() as opening:
         enter(page, link)
     fresh = opening.value
     try:
         expect(fresh).to_have_url(origin + ROUTE + fragment)
+        expect(fresh.locator('[data-drill-room]')).to_have_class('drill-room drills-enhanced')
         expect(fresh.locator('[data-drill-case]:visible')).to_have_id(fragment[1:])
         case_view = fresh.locator(fragment)
         expect(case_view.locator('h3')).to_be_in_viewport()
+        expect(fresh.locator('[data-drill-model]:visible')).to_have_count(0)
+        expect(fresh.locator('[data-drill-example-button]:visible')).to_be_visible()
         expect(case_view.locator('[data-drill-choices]')).to_be_hidden()
         expect(case_view.locator('[data-drill-answer]')).to_be_hidden()
         expect(case_view.locator('input:checked')).to_have_count(0)
@@ -69,8 +69,6 @@ def check_different_question(page, row, origin, case):
     finally:
         fresh.close()
     expect(page).to_have_url(parent_url)
-    expect(page.locator('#practice-review-title')).to_be_visible()
-    assert rows.all_inner_texts() == results
 
 
 def check_practice_skips(page, origin):
@@ -131,7 +129,12 @@ def check_recap_retries(page, origin):
         page.goto('about:blank')
         page.goto(origin + ROUTE + '#exercise-' + cases[2]['id'])
         last = page.locator('#exercise-' + cases[2]['id'])
+        skill = page.locator('#practice-calls')
+        model = skill.locator('[data-drill-model]')
+        worked_example = skill.get_by_role('button', name='See the worked example')
         expect(last).to_be_visible()
+        expect(model).to_be_hidden()
+        expect(worked_example).to_be_visible()
         enter(page, last.locator('[data-drill-choices-button]'))
         choose(page, last, cases[2]['correct'])
         enter(page, last.locator('[data-drill-check]'))
@@ -140,7 +143,7 @@ def check_recap_retries(page, origin):
         expect(rows).to_have_count(3)
         expect(rows.nth(0)).to_contain_text('No answer recorded')
         expect(rows.nth(1)).to_contain_text('No answer recorded')
-        expect(rows.nth(2)).to_contain_text('Choice matched')
+        expect(rows.nth(2)).to_contain_text('Choice matched without an example shown')
 
         first = page.locator('#exercise-' + cases[0]['id'])
         enter(page, rows.nth(0).get_by_role('button', name='Try question 1'))
@@ -152,11 +155,14 @@ def check_recap_retries(page, origin):
         expect(rows.nth(0)).to_contain_text('No answer recorded')
 
         enter(page, rows.nth(0).get_by_role('button', name='Try question 1'))
+        enter(page, worked_example)
+        expect(model).to_have_attribute('open', '')
+        expect(model.locator('summary')).to_be_focused()
         enter(page, first.locator('[data-drill-choices-button]'))
         choose(page, first, cases[0]['correct'])
         enter(page, first.locator('[data-drill-check]'))
         enter(page, back)
-        expect(rows.nth(0)).to_contain_text('Choice matched')
+        expect(rows.nth(0)).to_contain_text('Choice matched; an example was shown')
         expect(rows.nth(1)).to_contain_text('No answer recorded')
 
         second = page.locator('#exercise-' + cases[1]['id'])
@@ -318,8 +324,8 @@ def main():
                         enter(page, skill.locator('[data-drill-example-button]'))
                         model = skill.locator('[data-drill-model]')
                         expect(model).to_be_visible()
-                        check_lesson_tab(page, model.get_by_role('link', name='Read the full stage explanation (new tab)'),
-                                         origin, '/poker/' + unit['lesson'] + '/')
+                        check_link_tab(page, model.get_by_role('link', name='Read the full stage explanation (new tab)'),
+                                       origin, '/poker/' + unit['lesson'] + '/')
                         expect(model).to_have_attribute('open', '')
                         expect(page.locator('[data-drill-progress]')).to_contain_text('Mixed set 1 of 3: question 1 of 6')
                         enter(page, item.locator('[data-drill-unsure]'))
@@ -331,12 +337,15 @@ def main():
                         enter(page, item.locator('[data-drill-check]'))
                         expect(item.locator('[data-drill-status]')).to_contain_text('Compare your reason')
                         answer = item.locator('[data-drill-answer]')
-                        check_lesson_tab(page, answer.get_by_role('link', name='Revisit the exact lesson section (new tab)'),
-                                         origin, case['repair'])
+                        check_link_tab(page, answer.get_by_role('link', name='Revisit the exact lesson section (new tab)'),
+                                       origin, case['repair'])
+                        check_different_question(page, answer.get_by_role('link', name=DIFFERENT_QUESTION),
+                                                 origin, unit['cases'][1])
                         expect(answer).to_have_attribute('open', '')
                         expect(item.locator('input:checked')).to_have_value(str(wrong))
                         expect(item.locator('[data-drill-note]:visible')).to_contain_text(case['choices'][wrong][1])
                         report['lesson_tabs'] += 2
+                        report['different_questions'] += 1
                     elif index == 2 and set_number == 0:
                         enter(page, item.locator('[data-drill-unsure]'))
                     else:
@@ -352,8 +361,8 @@ def main():
                     expect(rows.get_by_role('link', name=DIFFERENT_QUESTION)).to_have_count(2)
                     first_case = UNITS[3]['cases'][0]
                     results = rows.all_inner_texts()
-                    check_lesson_tab(page, rows.first.get_by_role('link', name=REVIEW_LESSON, exact=True),
-                                     origin, first_case['repair'])
+                    check_link_tab(page, rows.first.get_by_role('link', name=REVIEW_LESSON, exact=True),
+                                   origin, first_case['repair'])
                     expect(page.locator('#practice-review-title')).to_be_visible()
                     assert rows.all_inner_texts() == results
                     report['lesson_tabs'] += 1
@@ -368,10 +377,14 @@ def main():
                     enter(page, page.get_by_role('button', name='Back to review'))
                     expect(rows.first).to_contain_text('Choice matched on the latest attempt')
                     assert rows.all_inner_texts()[1:] == results[1:]
+                    results = rows.all_inner_texts()
                     for row, alternative in ((rows.first, UNITS[3]['cases'][1]),
                                              (rows.nth(2), UNITS[5]['cases'][0])):
-                        check_different_question(page, row, origin, alternative)
+                        check_different_question(page, row.get_by_role('link', name=DIFFERENT_QUESTION),
+                                                 origin, alternative)
                         report['different_questions'] += 1
+                    expect(page.locator('#practice-review-title')).to_be_visible()
+                    assert rows.all_inner_texts() == results
                 else:
                     expect(rows.get_by_role('link', name=DIFFERENT_QUESTION)).to_have_count(0)
                     expect(page.locator('[data-drill-review-list]')).to_contain_text('without an example shown')
@@ -403,6 +416,7 @@ def main():
             enter(page, link)
             expect(page.locator('[data-drill-room]')).to_have_class('drill-room drills-enhanced')
             expect(page.locator('[data-drill-case]:visible')).to_have_id('exercise-flop-call')
+            expect(page.locator('[data-drill-model]:visible')).to_have_count(0)
             check_recap_retries(page, origin)
             check_practice_skips(page, origin)
             assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0') and context.cookies() == []
@@ -413,6 +427,10 @@ def main():
                 native.goto(origin + ROUTE)
                 expect(native.locator('[data-drill-case]:visible')).to_have_count(18)
                 expect(native.locator('[data-drill-model]:visible')).to_have_count(6)
+                expect(native.locator('[data-drill-model][open]')).to_have_count(0)
+                model = native.locator('#practice-calls [data-drill-model]')
+                enter(native, model.locator('summary'))
+                expect(model.locator('div').first).to_be_visible()
                 expect(native.locator('[data-drill-check]:visible')).to_have_count(0)
                 expect(native.locator('[data-drill-skip]')).to_be_hidden()
                 for ident in ['blind-call','four-hearts','winning-proof']:
@@ -420,8 +438,10 @@ def main():
                     enter(native, answer.locator('summary'))
                     expect(answer.locator('div')).to_be_visible()
                 first_answer = native.locator('#exercise-blind-call [data-drill-answer]')
-                check_lesson_tab(native, first_answer.get_by_role('link', name='Revisit the exact lesson section (new tab)'),
-                                 origin, UNITS[0]['cases'][0]['repair'])
+                check_link_tab(native, first_answer.get_by_role('link', name='Revisit the exact lesson section (new tab)'),
+                               origin, UNITS[0]['cases'][0]['repair'])
+                check_link_tab(native, first_answer.get_by_role('link', name=DIFFERENT_QUESTION),
+                               origin, ROUTE + '#exercise-' + UNITS[0]['cases'][1]['id'])
                 expect(first_answer).to_have_attribute('open', '')
                 report['lesson_tabs'] += 1
                 assert native.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
@@ -431,7 +451,7 @@ def main():
             browser.close()
     finally:
         server.shutdown(); server.server_close()
-    print('PASS: worked examples, 18 changed questions at four widths, three mixed sets, skip and recap retries, practice-preserving lesson tabs, different questions from mixed recaps, lesson/search arrivals, print, native fallbacks and privacy.')
+    print('PASS: worked examples, 18 changed questions at four widths, three mixed sets, skip and recap retries, practice-preserving lesson tabs, fresh questions from feedback and recaps, lesson/search arrivals, print, native fallbacks and privacy.')
     print(json.dumps(report, indent=2))
 
 

@@ -63,13 +63,14 @@ def render(root):
     links = ''.join(f'<a href="#practice-{u["id"]}" data-drill-skill="{u["id"]}">{escape(u["title"])}</a>' for u in data['units'])
     for number, unit in enumerate(data['units'], 1):
         model = unit['example']
-        example = ('<details class="poker-details drill-model" data-drill-model open><summary>Learn the idea and see a worked example</summary><div>'
+        example = ('<details class="poker-details drill-model" data-drill-model><summary>Learn the idea and see a worked example</summary><div>'
                    f'<p>{escape(unit["rule"])}</p><p><strong>Worked example:</strong> {escape(model["prompt"])}</p>' + card_state(model) +
                    f'<p>{escape(model["reason"])}</p><p><a href="/poker/{unit["lesson"]}/" target="_blank" rel="noopener">'
                    'Read the full stage explanation (new tab)</a>.</p></div></details>')
         cases = []
-        for case in unit['cases']:
+        for index, case in enumerate(unit['cases']):
             ident = 'exercise-' + case['id']
+            alternative = unit['cases'][(index + 1) % len(unit['cases'])]['id']
             choices = ''.join(f'<li><label for="{ident}-{i}"><input hidden type="radio" id="{ident}-{i}" name="{ident}" value="{i}"><span>{escape(label)}</span></label></li>' for i, (label, _) in enumerate(case['choices']))
             notes = ''.join(f'<p data-drill-note="{i}"><strong>{chr(65+i)}.</strong> {escape(note)}</p>' for i, (_, note) in enumerate(case['choices']))
             cases.append(f'<article class="drill-case" id="{ident}" data-drill-case data-answer="{case["correct"]}">'
@@ -83,10 +84,14 @@ def render(root):
                          '<details class="poker-details" data-drill-answer><summary>Explanation and the exact lesson to revisit</summary><div>'
                          f'<p>{escape(case["reason"])}</p>{notes}'
                          f'<p><a data-drill-repair href="{case["repair"]}" target="_blank" rel="noopener">'
-                         'Revisit the exact lesson section (new tab)</a>.</p></div></details></article>')
+                         'Revisit the exact lesson section (new tab)</a>.</p>'
+                         f'<p><a data-drill-alternative href="{ROUTE}#exercise-{alternative}" target="_blank" rel="noopener">'
+                         'Try a different question (new tab)</a>.</p></div></details></article>')
         units.append(f'<section class="drill-unit" id="practice-{unit["id"]}" data-drill-unit="{unit["id"]}" aria-labelledby="practice-{unit["id"]}-title">'
                      f'<h2 id="practice-{unit["id"]}-title" tabindex="-1">{number}. {escape(unit["title"])}</h2>{example}'
-                     '<button type="button" data-drill-example-button data-drill-enhanced hidden>See the worked example</button>' + ''.join(cases) + '</section>')
+                     + ''.join(cases) +
+                     '<button type="button" data-drill-example-button data-drill-enhanced hidden>'
+                     'See the worked example</button></section>')
     return ('<section class="drill-room" aria-labelledby="practice-room-title" data-drill-room>'
             '<h2 id="practice-room-title">Choose one idea to practice</h2>'
             '<nav class="drill-skill-nav" aria-label="Beginner practice skills">' + links + '</nav>'
