@@ -61,6 +61,8 @@
   const summary = byId('progress-summary'), revisitList = byId('progress-revisit-list'), revisitEmpty = byId('progress-revisit-empty');
   const storageDetails = byId('progress-storage'), rememberInput = byId('progress-remember'), storageStatus = byId('progress-storage-status');
   const forget = byId('progress-forget'), reset = byId('progress-reset');
+  const resetReview = byId('progress-reset-review'), resetTitle = byId('progress-reset-title');
+  const cancelReset = byId('progress-cancel-reset'), confirmReset = byId('progress-confirm-reset');
   const transfer = byId('progress-transfer'), download = byId('progress-download'), exportText = byId('progress-export-text');
   const openRestore = byId('progress-open-restore'), restoreHeading = byId('progress-restore-heading');
   const selectExport = byId('progress-select-export'), fileInput = byId('progress-import-file'), pasteInput = byId('progress-import-text');
@@ -74,7 +76,8 @@
   if (![next, resume, status, summary, revisitList, revisitEmpty, storageDetails, rememberInput, storageStatus, forget, reset,
     transfer, download, exportText, selectExport, fileInput, pasteInput, reviewPaste, transferStatus, preview, previewTitle,
     previewSummary, previewLessons, previewSaving, applyImport, cancelPreview, fallback, ...fields].every(Boolean)) return;
-  const exportLinks = [download, backupDownload].filter(Boolean);
+  const exportLinks = [download, backupDownload, byId('progress-reset-backup')].filter(Boolean);
+  const exportFallbacks = [selectBackupText, byId('progress-reset-backup-text')].filter(Boolean);
   const destinations = new Map(config.destinations.map(item => [item.id, item]));
   const labels = new Map(config.states.map(item => [item.id, item.label]));
   const key = config.storageKey;
@@ -118,7 +121,7 @@
       link.hidden = true;
       link.removeAttribute('href');
     }
-    if (selectBackupText) selectBackupText.hidden = false;
+    for (const button of exportFallbacks) button.hidden = false;
     const previous = exportURL;
     exportURL = undefined;
     downloadAvailable = false;
@@ -133,7 +136,7 @@
         link.href = exportURL;
         link.hidden = false;
       }
-      if (selectBackupText) selectBackupText.hidden = true;
+      for (const button of exportFallbacks) button.hidden = true;
       downloadAvailable = true;
     } catch (_) {
       releaseExport();
@@ -147,7 +150,15 @@
     link.setAttribute('aria-label', text + ' (opens in a new tab)');
     parent.appendChild(link);
   }
+  function closeResetReview() {
+    if (!resetReview || resetReview.hidden) return;
+    const focusedReview = resetReview.contains(document.activeElement);
+    resetReview.hidden = true;
+    reset.setAttribute('aria-expanded', 'false');
+    if (focusedReview) reset.focus();
+  }
   function renderState() {
+    closeResetReview();
     config.lessons.forEach((lesson, index) => {
       fields[index].value = state.lessons[lesson.id];
       const printable = byId('progress-print-' + lesson.id);
@@ -212,8 +223,8 @@
     }
     renderState();
   }
-  function checkBeforeChange() {
-    if (!remember) return true;
+  function checkBeforeChange(checkSavedCopy = remember) {
+    if (!checkSavedCopy) return true;
     try {
       const raw = readSaved();
       if (raw !== expectedRaw) { externalChange(raw); return false; }
@@ -313,7 +324,24 @@
     rememberInput.checked = remember;
   });
   forget.addEventListener('click', () => removeSavedCopy(false));
-  reset.addEventListener('click', () => { removeSavedCopy(true); next.focus(); });
+  function resetProgress() {
+    if (!checkBeforeChange(true)) return;
+    removeSavedCopy(true);
+    next.focus();
+  }
+  if (resetReview && resetTitle && cancelReset && confirmReset) {
+    reset.addEventListener('click', () => {
+      resetReview.hidden = false;
+      reset.setAttribute('aria-expanded', 'true');
+      resetTitle.focus();
+    });
+    cancelReset.addEventListener('click', closeResetReview);
+    confirmReset.addEventListener('click', () => {
+      if (!resetReview.hidden) resetProgress();
+    });
+  } else {
+    reset.addEventListener('click', resetProgress);
+  }
 
   function renderImportSummary(record) {
     const currentTask = destinations.get(state.next).label;
@@ -417,11 +445,12 @@
     source.focus();
   });
   function selectExportText() {
+    transfer.open = true;
     exportText.focus(); exportText.select();
     transferStatus.textContent = 'The complete progress text is selected. Use your device’s Copy command to keep a copy.';
   }
   selectExport.addEventListener('click', selectExportText);
-  selectBackupText?.addEventListener('click', selectExportText);
+  for (const button of exportFallbacks) button.addEventListener('click', selectExportText);
   for (const link of exportLinks) {
     link.addEventListener('click', event => {
       if (!downloadAvailable || !exportURL) {

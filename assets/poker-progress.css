@@ -1,11 +1,14 @@
 /* Study Desk only. The course and its teaching controls are unchanged. */
 #course-progress .section-content { min-width:0; }
-#course-progress [data-progress-enhanced][hidden], #progress-import-preview[hidden], #progress-download[hidden], #progress-import-backup[hidden], #progress-import-backup-text[hidden], #progress-revisit-empty[hidden], #progress-fallback[hidden] { display:none!important; }
+#course-progress [data-progress-enhanced][hidden], #progress-revisit-empty[hidden], #progress-fallback[hidden],
+#progress-import-preview[hidden], #progress-import-backup[hidden], #progress-import-backup-text[hidden],
+#progress-reset-review[hidden], #progress-reset-backup[hidden], #progress-reset-backup-text[hidden],
+#progress-download[hidden] { display:none!important; }
 #course-progress select, #course-progress textarea, #course-progress input[type="file"] { box-sizing:border-box; width:100%; max-width:100%; min-width:0; min-height:44px; padding:10px; color:var(--basalt); background:var(--paper-light); border:1px solid var(--line-dark); font:inherit; }
 #course-progress select { white-space:normal; }
 #course-progress textarea { display:block; resize:vertical; line-height:1.5; }
 #course-progress label { display:block; margin:10px 0 8px; font-weight:600; }
-#course-progress button, #progress-download, #progress-import-backup { box-sizing:border-box; min-height:44px; padding:10px 14px; white-space:normal; font:inherit; cursor:pointer; }
+#course-progress button, #progress-download, #progress-import-backup, #progress-reset-backup { box-sizing:border-box; min-height:44px; padding:10px 14px; white-space:normal; font:inherit; cursor:pointer; }
 #course-progress a, #course-progress p, #course-progress h3 { overflow-wrap:anywhere; }
 #course-progress :where(a,button,input,select,textarea,summary,h3):focus-visible { outline:3px solid var(--red); outline-offset:4px; }
 .progress-next { padding:18px; margin:24px 0 16px; background:var(--paper-light); border:1px solid var(--line-dark); }
@@ -34,8 +37,8 @@
 #progress-transfer h3 { margin-top:24px; }
 #progress-transfer h3:first-child { margin-top:8px; }
 #progress-review-import { margin-top:12px; }
-#progress-import-preview { padding:16px; margin-top:20px; border:1px solid var(--line-dark); }
-#progress-import-preview h3 { margin-top:0; }
+#progress-import-preview, #progress-reset-review { padding:16px; margin-top:20px; border:1px solid var(--line-dark); }
+#progress-import-preview h3, #progress-reset-review h3 { margin-top:0; }
 #progress-import-lessons { padding-left:20px; }
 @media(max-width:760px) {
   .progress-lessons { grid-template-columns:minmax(0,1fr); gap:0; }

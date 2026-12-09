@@ -220,9 +220,18 @@ def stored(page):
     return json.loads(text) if text is not None else None
 
 
-def reset(page):
+def review_reset(page):
     open_details(page, '#progress-storage')
     enter(page, page.locator('#progress-reset'))
+    expect(page.locator('#progress-reset')).to_have_attribute('aria-expanded', 'true')
+    expect(page.locator('#progress-reset-review')).to_be_visible()
+    expect(page.locator('#progress-reset-title')).to_be_focused()
+
+
+def reset(page):
+    review_reset(page)
+    enter(page, page.locator('#progress-confirm-reset'))
+    expect(page.locator('#progress-reset-review')).to_be_hidden()
 
 
 def request_watch(page):
@@ -907,7 +916,27 @@ def check_storage(browser, origin, errors, report):
         assert len([call for call in page.evaluate('__progressTest.calls') if call['op'] == 'set']) == writes
         remember(page)
         page.evaluate('__progressTest.put("unrelated-browser-record", "keep this")')
+        before_reset = state(page)
+        review_reset(page)
+        reflow(page, 'review reset')
+        assert_state(page, before_reset)
+        assert stored(page) == before_reset
+        with page.expect_download() as pending:
+            enter(page, page.locator('#progress-reset-backup'))
+        backup = pending.value
+        assert backup.suggested_filename == 'poker-foundations-progress-backup.json'
+        assert backup.failure() is None
+        assert json.loads(Path(backup.path()).read_bytes()) == before_reset
+        expect(page.locator('#progress-reset-review')).to_be_visible()
+        enter(page, page.locator('#progress-cancel-reset'))
+        expect(page.locator('#progress-reset-review')).to_be_hidden()
+        expect(page.locator('#progress-reset')).to_have_attribute('aria-expanded', 'false')
+        expect(page.locator('#progress-reset')).to_be_focused()
+        expect(page.locator('#progress-remember')).to_be_checked()
+        assert_state(page, before_reset)
+        assert stored(page) == before_reset
         reset(page)
+        expect(page.locator('#progress-next')).to_be_focused()
         assert_state(page, baseline)
         expect(page.locator('#progress-remember')).not_to_be_checked()
         assert stored(page) is None
@@ -1164,6 +1193,39 @@ def check_cross_tab(browser, origin, errors, report):
             expect(page.locator('#' + target)).to_be_visible()
             assert_state(page, baseline)
             assert stored(page) is None
+        mark(page, LESSONS[0], 'working')
+        remember(page)
+        companion.reload()
+        companion.wait_for_load_state('networkidle')
+        expect(companion.locator('#progress-remember')).to_be_checked()
+        page.evaluate('__progressTest.holdStorage = true')
+        review_reset(page)
+        mark(companion, LESSONS[3], 'practiced')
+        latest = state(companion)
+        enter(page, page.locator('#progress-confirm-reset'))
+        expect(page.locator('#progress-reset-review')).to_be_hidden()
+        expect(page.locator('#progress-reset')).to_be_focused()
+        expect(page.locator('#progress-remember')).to_be_checked()
+        expect(page.locator('#progress-status')).to_contain_text('Progress updated in another tab')
+        assert_state(page, latest)
+        assert stored(page) == latest
+        page.evaluate('__progressTest.holdStorage = false; __progressTest.deliverStorage()')
+
+        reset(companion)
+        expect(page.locator('#progress-remember')).not_to_be_checked()
+        mark(page, LESSONS[0], 'revisit')
+        temporary = state(page)
+        page.evaluate('__progressTest.holdStorage = true')
+        review_reset(page)
+        mark(companion, LESSONS[1], 'practiced')
+        remember(companion)
+        latest = state(companion)
+        enter(page, page.locator('#progress-confirm-reset'))
+        expect(page.locator('#progress-reset-review')).to_be_hidden()
+        expect(page.locator('#progress-remember')).not_to_be_checked()
+        expect(page.locator('#progress-status')).to_contain_text('A different saved record is available in this browser')
+        assert_state(page, temporary)
+        assert stored(page) == latest
         report['cross_tab'] += 1
     finally:
         context.close()
@@ -1274,6 +1336,13 @@ def check_export_recovery(browser, origin, errors, report):
                 content = export_json(page, download=False)
                 select_export(page, content)
                 assert page.get_by_label('Complete progress file', exact=True).count() == 1
+                enter(page, page.locator('#progress-transfer > summary'))
+                review_reset(page)
+                expect(page.locator('#progress-reset-backup')).to_be_hidden()
+                assert page.locator('#progress-reset-backup').get_attribute('href') is None
+                select_export(page, content, button='#progress-reset-backup-text')
+                expect(page.locator('#progress-reset-review')).to_be_visible()
+                enter(page, page.locator('#progress-cancel-reset'))
                 candidate = state(page)
                 candidate['lessons'][LESSONS[3]] = 'revisit'
                 paste_import(page, json_text(candidate))
@@ -1297,6 +1366,7 @@ def check_export_recovery(browser, origin, errors, report):
                 assert recovered != content
                 active = page.locator('#progress-download').get_attribute('href')
                 expect(page.locator('#progress-import-backup')).to_have_attribute('href', active)
+                expect(page.locator('#progress-reset-backup')).to_have_attribute('href', active)
                 objects = page.evaluate('({created: __progressTest.created, revoked: __progressTest.revoked})')
                 assert all(url == active or url in objects['revoked'] for url in objects['created'])
                 private_actions(context, page, observed)
