@@ -146,9 +146,9 @@
         } else {
           text.textContent = item.example ? 'Choice matched; an example was shown.' : 'Choice matched without an example shown. Explain it again later.';
         }
-        const repair = document.createElement('a');
-        repair.href = item.el.querySelector('[data-drill-repair]').getAttribute('href');
-        repair.textContent = 'Review this idea';
+        const repair = item.el.querySelector('[data-drill-repair]').cloneNode();
+        repair.removeAttribute('data-drill-repair');
+        repair.textContent = 'Review this idea (new tab)';
         li.append(' ', repair);
       }
       if (item.lastMatch === null || item.revisit) {

@@ -13,6 +13,7 @@ from learning_path_browser import SPACING
 ROUTE = '/poker/beginner-practice/'
 UNITS = json.loads((ROOT / '_source/poker/beginner-practice.json').read_text())['units']
 DIFFERENT_QUESTION = 'Try a different question (new tab)'
+REVIEW_LESSON = 'Review this idea (new tab)'
 
 
 def enter(page, element):
@@ -23,6 +24,23 @@ def enter(page, element):
 def choose(page, item, value):
     item.locator('input[value="' + str(value) + '"]').focus()
     page.keyboard.press('Space')
+
+
+def check_lesson_tab(page, link, origin, href):
+    parent_url = page.url
+    expect(link).to_have_attribute('href', href)
+    with page.context.expect_page() as opening:
+        enter(page, link)
+    lesson = opening.value
+    try:
+        expect(lesson).to_have_url(origin + href)
+        fragment = urlsplit(href).fragment
+        if fragment:
+            expect(lesson.locator('#' + fragment)).to_be_in_viewport()
+        assert lesson.evaluate('window.opener === null')
+    finally:
+        lesson.close()
+    expect(page).to_have_url(parent_url)
 
 
 def check_different_question(page, row, origin, case):
@@ -83,7 +101,7 @@ def check_practice_skips(page, origin):
         expect(title).to_be_focused()
         expect(rows).to_have_count(len(cases))
         expect(rows.filter(has_text='Skipped for now')).to_have_count(len(cases))
-        expect(rows.get_by_role('link', name='Review this idea')).to_have_count(0)
+        expect(rows.get_by_role('link', name=REVIEW_LESSON, exact=True)).to_have_count(0)
         expect(rows.get_by_role('link', name=DIFFERENT_QUESTION)).to_have_count(0)
         expect(page.locator('[data-drill-skip]')).to_be_hidden()
 
@@ -153,7 +171,7 @@ def check_recap_retries(page, origin):
 
         retry = rows.nth(1).get_by_role('button', name='Retry question 2')
         other_rows = [rows.nth(index).inner_text() for index in (0, 2)]
-        repair = rows.nth(1).get_by_role('link', name='Review this idea')
+        repair = rows.nth(1).get_by_role('link', name=REVIEW_LESSON, exact=True)
         expect(repair).to_have_attribute('href', cases[1]['repair'])
         for finish_retry in (False, True):
             enter(page, retry)
@@ -188,7 +206,7 @@ def main():
     shots = Path(os.environ['SCREENSHOT_DIR']) if os.environ.get('SCREENSHOT_DIR') else None
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
-    report = {'changed_questions': 0, 'mixed_questions': 0, 'different_questions': 0,
+    report = {'changed_questions': 0, 'mixed_questions': 0, 'different_questions': 0, 'lesson_tabs': 0,
               'lesson_arrivals': 0, 'fallbacks': 0, 'axe': []}
     errors = []
     try:
@@ -296,15 +314,29 @@ def main():
                     expect(item).to_be_visible()
                     expect(page.locator('#practice-' + unit['id'] + ' [data-drill-model]')).to_be_hidden()
                     if index == 0 and set_number == 0:
-                        enter(page, page.locator('#practice-' + unit['id'] + ' [data-drill-example-button]'))
-                        expect(page.locator('#practice-' + unit['id'] + ' [data-drill-model]')).to_be_visible()
+                        skill = page.locator('#practice-' + unit['id'])
+                        enter(page, skill.locator('[data-drill-example-button]'))
+                        model = skill.locator('[data-drill-model]')
+                        expect(model).to_be_visible()
+                        check_lesson_tab(page, model.get_by_role('link', name='Read the full stage explanation (new tab)'),
+                                         origin, '/poker/' + unit['lesson'] + '/')
+                        expect(model).to_have_attribute('open', '')
+                        expect(page.locator('[data-drill-progress]')).to_contain_text('Mixed set 1 of 3: question 1 of 6')
                         enter(page, item.locator('[data-drill-unsure]'))
                         expect(item.locator('[data-drill-status]')).to_contain_text('idea to revisit')
                         expect(item.locator('[data-drill-note]:visible')).to_have_count(0)
                         enter(page, item.locator('[data-drill-choices-button]'))
-                        choose(page, item, (case['correct'] + 1) % 3)
+                        wrong = (case['correct'] + 1) % 3
+                        choose(page, item, wrong)
                         enter(page, item.locator('[data-drill-check]'))
                         expect(item.locator('[data-drill-status]')).to_contain_text('Compare your reason')
+                        answer = item.locator('[data-drill-answer]')
+                        check_lesson_tab(page, answer.get_by_role('link', name='Revisit the exact lesson section (new tab)'),
+                                         origin, case['repair'])
+                        expect(answer).to_have_attribute('open', '')
+                        expect(item.locator('input:checked')).to_have_value(str(wrong))
+                        expect(item.locator('[data-drill-note]:visible')).to_contain_text(case['choices'][wrong][1])
+                        report['lesson_tabs'] += 2
                     elif index == 2 and set_number == 0:
                         enter(page, item.locator('[data-drill-unsure]'))
                     else:
@@ -318,8 +350,13 @@ def main():
                 if set_number == 0:
                     expect(rows.first).to_contain_text('Revisit')
                     expect(rows.get_by_role('link', name=DIFFERENT_QUESTION)).to_have_count(2)
-                    other_rows = rows.all_inner_texts()[1:]
                     first_case = UNITS[3]['cases'][0]
+                    results = rows.all_inner_texts()
+                    check_lesson_tab(page, rows.first.get_by_role('link', name=REVIEW_LESSON, exact=True),
+                                     origin, first_case['repair'])
+                    expect(page.locator('#practice-review-title')).to_be_visible()
+                    assert rows.all_inner_texts() == results
+                    report['lesson_tabs'] += 1
                     enter(page, rows.first.get_by_role('button', name='Retry question 1'))
                     first_question = page.locator('#exercise-' + first_case['id'])
                     expect(first_question.locator('h3')).to_be_focused()
@@ -330,7 +367,7 @@ def main():
                     enter(page, first_question.locator('[data-drill-check]'))
                     enter(page, page.get_by_role('button', name='Back to review'))
                     expect(rows.first).to_contain_text('Choice matched on the latest attempt')
-                    assert rows.all_inner_texts()[1:] == other_rows
+                    assert rows.all_inner_texts()[1:] == results[1:]
                     for row, alternative in ((rows.first, UNITS[3]['cases'][1]),
                                              (rows.nth(2), UNITS[5]['cases'][0])):
                         check_different_question(page, row, origin, alternative)
@@ -382,6 +419,11 @@ def main():
                     answer = native.locator('#exercise-' + ident + ' [data-drill-answer]')
                     enter(native, answer.locator('summary'))
                     expect(answer.locator('div')).to_be_visible()
+                first_answer = native.locator('#exercise-blind-call [data-drill-answer]')
+                check_lesson_tab(native, first_answer.get_by_role('link', name='Revisit the exact lesson section (new tab)'),
+                                 origin, UNITS[0]['cases'][0]['repair'])
+                expect(first_answer).to_have_attribute('open', '')
+                report['lesson_tabs'] += 1
                 assert native.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
                 fallback.close()
                 report['fallbacks'] += 1
@@ -389,7 +431,7 @@ def main():
             browser.close()
     finally:
         server.shutdown(); server.server_close()
-    print('PASS: worked examples, 18 changed questions at four widths, three mixed sets, skip and recap retries, different questions from mixed recaps, lesson/search arrivals, print, native fallbacks and privacy.')
+    print('PASS: worked examples, 18 changed questions at four widths, three mixed sets, skip and recap retries, practice-preserving lesson tabs, different questions from mixed recaps, lesson/search arrivals, print, native fallbacks and privacy.')
     print(json.dumps(report, indent=2))
 
 

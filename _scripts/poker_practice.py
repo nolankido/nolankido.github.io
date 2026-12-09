@@ -65,7 +65,8 @@ def render(root):
         model = unit['example']
         example = ('<details class="poker-details drill-model" data-drill-model open><summary>Learn the idea and see a worked example</summary><div>'
                    f'<p>{escape(unit["rule"])}</p><p><strong>Worked example:</strong> {escape(model["prompt"])}</p>' + card_state(model) +
-                   f'<p>{escape(model["reason"])}</p><p><a href="/poker/{unit["lesson"]}/">Read the full stage explanation</a>.</p></div></details>')
+                   f'<p>{escape(model["reason"])}</p><p><a href="/poker/{unit["lesson"]}/" target="_blank" rel="noopener">'
+                   'Read the full stage explanation (new tab)</a>.</p></div></details>')
         cases = []
         for case in unit['cases']:
             ident = 'exercise-' + case['id']
@@ -80,7 +81,9 @@ def render(root):
                          '<div class="drill-checks" data-drill-enhanced hidden><button type="button" data-drill-check>Check answer</button><button type="button" data-drill-unsure>I’m not sure</button><button type="button" data-drill-retry>Try this question again</button></div>'
                          '<p data-drill-status role="status" aria-live="polite"></p>'
                          '<details class="poker-details" data-drill-answer><summary>Explanation and the exact lesson to revisit</summary><div>'
-                         f'<p>{escape(case["reason"])}</p>{notes}<p><a data-drill-repair href="{case["repair"]}">Revisit the exact lesson section</a>.</p></div></details></article>')
+                         f'<p>{escape(case["reason"])}</p>{notes}'
+                         f'<p><a data-drill-repair href="{case["repair"]}" target="_blank" rel="noopener">'
+                         'Revisit the exact lesson section (new tab)</a>.</p></div></details></article>')
         units.append(f'<section class="drill-unit" id="practice-{unit["id"]}" data-drill-unit="{unit["id"]}" aria-labelledby="practice-{unit["id"]}-title">'
                      f'<h2 id="practice-{unit["id"]}-title" tabindex="-1">{number}. {escape(unit["title"])}</h2>{example}'
                      '<button type="button" data-drill-example-button data-drill-enhanced hidden>See the worked example</button>' + ''.join(cases) + '</section>')
