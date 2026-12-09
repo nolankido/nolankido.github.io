@@ -449,6 +449,9 @@
   <url>
     <loc>https://nolankido.com/technology/rightsreceipt-ai-licensing/</loc>
     <lastmod>2026-11-13</lastmod>
+    <image:image>
+      <image:loc>https://nolankido.com/assets/projects/rightsreceipt-harbor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nolankido.com/technology/checking-ai-website-changes/</loc>
@@ -529,10 +532,16 @@
   <url>
     <loc>https://nolankido.com/technology/ai-book-continuity-checker/</loc>
     <lastmod>2026-12-06</lastmod>
+    <image:image>
+      <image:loc>https://nolankido.com/assets/projects/preflight-holmes-report.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nolankido.com/technology/dinner-on-time/</loc>
     <lastmod>2026-10-27</lastmod>
+    <image:image>
+      <image:loc>https://nolankido.com/assets/projects/dinner-on-time-preview.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nolankido.com/technology/ai-weekly-reset/</loc>
