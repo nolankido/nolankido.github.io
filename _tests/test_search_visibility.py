@@ -19,6 +19,7 @@ import poker_content
 import public_identity
 import presentation
 import search_visibility as search
+from sitemap_contract import IMAGE, IMAGE_LOC, NS
 import visibility_discovery_history
 import turn12_cross_platform_history
 from search_audit_fixture import complete_audit_fixture
@@ -125,7 +126,11 @@ class SearchVisibilityTests(unittest.TestCase):
         actual_images = {
             'ai-book-continuity-checker': ('/assets/projects/preflight-holmes-report.png', 1200, 1349),
             'dinner-on-time': ('/assets/projects/dinner-on-time-preview.jpg', 2400, 1396),
+            'rightsreceipt-case': ('/assets/projects/rightsreceipt-harbor.svg', 1200, 720),
         }
+        sitemap = ET.fromstring(self.outputs[Path('sitemap.xml')])
+        sitemap_images = {row.findtext(NS + 'loc'): [entry.findtext(IMAGE_LOC) for entry in row.findall(IMAGE)]
+                          for row in sitemap if row.findall(IMAGE)}
         seen = set()
         for p in self.pages:
             document=check_search.Document(self.outputs[build.output_path(p['path'])])
@@ -141,6 +146,7 @@ class SearchVisibilityTests(unittest.TestCase):
                     self.assertEqual(len(visible), 1)
                     self.assertEqual((visible[0].get('width'), visible[0].get('height')), (str(width), str(height)))
                     self.assertTrue((ROOT / path.lstrip('/')).is_file())
+                    self.assertEqual(sitemap_images.get(schema['url']), [image['url']])
                     seen.add(p['id'])
                 else:
                     self.assertNotIn('image', schema)

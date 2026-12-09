@@ -66,7 +66,8 @@ class ComicsTests(unittest.TestCase):
         self.assertTrue(expected)
         sitemap = ET.fromstring(self.outputs[Path('sitemap.xml')])
         found = {row.findtext(NS + 'loc'): [entry.findtext(IMAGE_LOC) for entry in row.findall(IMAGE)]
-                 for row in sitemap if row.findall(IMAGE)}
+                 for row in sitemap
+                 if row.findall(IMAGE) and row.findtext(NS + 'loc').startswith(origin + '/poker/comics/')}
         self.assertEqual(found, expected)
 
 if __name__ == '__main__': unittest.main()

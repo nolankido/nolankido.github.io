@@ -1698,9 +1698,9 @@
     "kicker": "Technology / Recorded website case",
     "source": "technology/ai-website-visibility.html",
     "date": "2026-11-03",
-    "updated": "2026-12-08",
+    "updated": "2026-12-09",
     "evidence_article": true,
-    "revision": "Added a Search Console workflow for reviewing a canonical URL mismatch, aligning duplicate-page signals and checking the indexed result after a recrawl."
+    "revision": "Added a worked comparison of Search Console chart totals and exported query rows, including privacy filtering and row limits."
   },
   {
     "id": "ai-poker-video-evidence",

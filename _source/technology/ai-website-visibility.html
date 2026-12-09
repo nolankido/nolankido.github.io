@@ -47,6 +47,16 @@
     <p>For this site’s monthly audit, the <a href="/downloads/visibility-private-scorecard.py" download>offline visibility scorecard (Python)</a> records AI Search clicks and calculates CTR after you confirm both counts came from the same report scope. The <a href="https://github.com/nolankido/nolankido.github.io/blob/main/_reports/visibility-sprint/seo-geo-measurement-v1.md#record-google-ai-search-clicks-and-ctr">private scorecard instructions</a> include the fictional input above.</p>
   </div>
 </section>
+<section class="section folio-row" aria-labelledby="search-console-query-totals">
+  <div class="section-meta"><p class="section-label">Google Search Console / Web Search</p></div>
+  <div class="section-content prose">
+    <h2 class="section-title" id="search-console-query-totals">Why don’t Search Console query clicks add up to the chart total?</h2>
+    <p>Google leaves anonymized queries out of the Queries table to protect privacy. Their clicks still count in the Web Search chart unless you filter by query. Row limits can also leave queries out of an export.</p>
+    <p>Suppose the chart shows <strong>120 clicks</strong> and the exported query rows add up to <strong>90</strong> for the same property, date range, search type, and filters. Record 120 chart clicks, 90 clicks in the exported rows, and a gap of <strong>30 clicks</strong>. The size of the gap alone can’t tell you how much came from privacy filtering or row limits.</p>
+    <p>Use the chart for totals and the query rows to compare visible terms. An include-by-query filter and its matching exclude filter both omit anonymized queries. When comparing months, keep the same filters and save the chart and query exports together.</p>
+    <p>Try the <a href="#search-console-sample">offline Search Console checker sample</a> to see how to keep chart and table totals separate. <a href="https://developers.google.com/search/blog/2022/10/performance-data-deep-dive">Read Google’s explanation of privacy filtering and row limits</a>.</p>
+  </div>
+</section>
 <section class="section folio-row" id="site-visibility-sprint-outcome" aria-labelledby="site-visibility-sprint-outcome-title">
   <div class="section-meta"><p class="section-label">November 19, 2026 / 25-turn sprint readout</p></div>
   <div class="section-content prose">

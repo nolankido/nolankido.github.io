@@ -596,8 +596,14 @@ def build_outputs() -> dict[Path, str]:
                 artwork = sorted(src for src in sources if src and Path(src).parent == Path('/assets/poker/comics'))
                 if not artwork or any(not (ROOT / src.lstrip('/')).is_file() for src in artwork):
                     raise ValueError('Sitemap artwork must exist and appear on its comic page: ' + p['path'])
-                for src in artwork:
-                    ET.SubElement(ET.SubElement(item, IMAGE), IMAGE_LOC).text = site['url'] + src
+            elif p['id'] in visibility_projects.IMAGES:
+                # The article schema already checks that this image exists and is displayed.
+                src, *_ = visibility_projects.IMAGES[p['id']]
+                artwork = [src]
+            else:
+                continue
+            for src in artwork:
+                ET.SubElement(ET.SubElement(item, IMAGE), IMAGE_LOC).text = site['url'] + src
     book_pages.add_to_sitemap(sitemap, ROOT)
     player_sitemap.add_to_sitemap(sitemap, ROOT)
     local_laptop_case.add_to_sitemap(sitemap, ROOT)
