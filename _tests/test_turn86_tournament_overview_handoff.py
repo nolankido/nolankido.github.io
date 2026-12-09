@@ -79,9 +79,14 @@ class Turn86TournamentToTenBB(unittest.TestCase):
             self.assertIn('href="' + route + '"', public_nav)
         self.assertIn('rel="canonical" href="https://nolankido.com/poker/tournaments/"', self.public)
         self.assertIn('<meta property="article:published_time" content="2026-10-05">', self.public)
-        self.assertIn('<meta property="article:modified_time" content="2026-10-05">', self.public)
-        self.assertEqual(len(re.findall(r'<loc>https://nolankido.com/poker/tournaments/</loc>',
-                                        (ROOT / "sitemap.xml").read_text(encoding="utf-8"))), 1)
+        page = next(p for p in build.public_pages() if p["id"] == "poker-tournaments")
+        updated = page["updated"]
+        self.assertGreaterEqual(updated, "2026-10-05")
+        self.assertIn(f'<meta property="article:modified_time" content="{updated}">', self.public)
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        loc = "<loc>https://nolankido.com/poker/tournaments/</loc>"
+        self.assertEqual(sitemap.count(loc), 1)
+        self.assertRegex(sitemap, re.escape(loc) + r"\s*" + re.escape(f"<lastmod>{updated}</lastmod>"))
 
     def test_navigation_does_not_change_searchable_article_or_spoil_answers(self):
         self.assertEqual(self.source.count(NEW_HEAD), 1)
