@@ -900,14 +900,14 @@
     "path": "/poker/evaluating-poker-advice/",
     "title": "Read poker advice without borrowing its certainty.",
     "seo_title": "How to Evaluate Poker Solver Advice & Charts | Nolan Kido",
-    "description": "Evaluate poker solver charts, videos and tournament advice. Check a 10 BB bubble example where chip pot odds and modeled ICM prize equity differ, and audit an AI answer about the call.",
+    "description": "Learn what GTO means in poker and check solver assumptions. Follow a 10 BB bubble example where chip pot odds and modeled ICM prize equity differ.",
     "kicker": "Poker / Study resources",
     "source": "poker/evaluating-poker-advice.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-11-19",
+    "updated": "2026-12-08",
     "poker_guide": true,
-    "revision": "Linked the independently reproducible four-player bubble example to a new AI-answer claim audit while preserving chip-price, classic-ICM and unknown-hand boundaries."
+    "revision": "Defined GTO and linked solver assumptions to the worked comparison of chip and prize thresholds."
   },
   {
     "id": "poker-live-tournament-guide",
