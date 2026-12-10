@@ -35,8 +35,11 @@ QUESTION_NEXT = {
     for unit in json.loads((ROOT / '_source/poker/beginner-practice.json').read_text())['units']
     for case in unit['cases']
 }
+RETRY_NEXT = {
+    'retry:' + label: f'/poker/beginner-checkpoint/#retry-{label}-question' for label in PRACTICE.values()
+}
 NEXT = ('foundations', 'checkpoint', 'checkpoint-hand-b') + tuple(
-    value for lesson in LESSONS for value in ('read:' + lesson, 'practice:' + lesson)) + tuple(RIVER_NEXT) + tuple(QUESTION_NEXT)
+    value for lesson in LESSONS for value in ('read:' + lesson, 'practice:' + lesson)) + tuple(RIVER_NEXT) + tuple(QUESTION_NEXT) + tuple(RETRY_NEXT)
 
 # Retain real browser storage, Blob URLs and File reads. Only explicit failure
 # cases are replaced, and all clipboard calls stay in this isolated test context.
@@ -191,6 +194,8 @@ def expected_url(token):
         return RIVER_NEXT[token][0]
     if token in QUESTION_NEXT:
         return QUESTION_NEXT[token]
+    if token in RETRY_NEXT:
+        return RETRY_NEXT[token]
     if token == 'foundations':
         return '/poker/free-poker-learning-path/'
     if token == 'checkpoint':
@@ -760,6 +765,9 @@ def check_navigation(browser, origin, errors, report):
                 expect(destination.locator('#' + fragment + ' h3')).to_be_in_viewport()
                 expect(destination.locator('#' + fragment + ' [data-drill-answer]')).to_be_hidden()
                 expect(destination.locator('[data-drill-model]:visible')).to_have_count(0)
+            if token in RETRY_NEXT:
+                expect(destination.locator('#' + fragment)).to_be_in_viewport()
+                expect(destination.locator('#' + fragment + ' + details > div')).to_be_hidden()
             if token == 'read:' + LESSONS[0]:
                 answer = destination.locator('#course-lesson-answer')
                 enter(destination, answer.locator('summary'))
@@ -938,6 +946,64 @@ def check_question_plan(browser, origin, errors, report):
             expect(answer).to_have_attribute('open', '')
             expect(source).to_have_url(exercise)
             report['question_plans'] += 1
+        finally:
+            context.close()
+
+
+def check_checkpoint_retry_plan(browser, origin, errors, report):
+    token = 'retry:four'
+    prompt = '#retry-four-question'
+    plan_id = '#plan-checkpoint-retry-four'
+    for scripting in (True, False):
+        context, source = local_context(browser, errors, width=320, scripting=scripting)
+        try:
+            source_url = origin + '/poker/beginner-checkpoint/#situation-four'
+            source.goto(source_url)
+            first_answer = source.locator('#answer-four')
+            enter(source, first_answer.locator('summary'))
+            with source.expect_popup() as opening:
+                enter(source, first_answer.get_by_role('link', name='Plan the changed question for later (new tab)'))
+            desk = opening.value
+            watch_errors(desk, errors)
+            expect(desk).to_have_url(origin + ROUTE + plan_id)
+            plan = desk.locator(plan_id)
+            expect(plan).to_be_in_viewport()
+            expect(desk.locator('.progress-question-plan:visible')).to_have_count(1)
+            assert desk.evaluate('window.opener === null')
+            reflow(desk, 'checkpoint retry plan')
+            if scripting:
+                expect(desk.locator('#progress-next')).to_be_visible()
+                assert state(desk)['next'] == 'read:' + LESSONS[0] and stored(desk) is None
+                assert all(call['op'] == 'get' for call in desk.evaluate('__progressTest.calls'))
+                mark(desk, LESSONS[3], 'revisit')
+                original = state(desk)
+                enter(desk, plan.get_by_role('button', name='Choose as my next task'))
+                selected = {**original, 'next': token}
+                assert_state(desk, selected)
+                assert stored(desk) is None
+                assert json.loads(export_json(desk)) == selected
+                remember(desk)
+                desk.reload()
+                expect(desk.locator('#progress-next')).to_be_visible()
+                assert_state(desk, selected)
+                assert stored(desk) == selected
+                launch = desk.locator('#progress-resume')
+            else:
+                expect(plan.get_by_role('button')).to_have_count(0)
+                launch = plan.get_by_role('link')
+            with desk.expect_popup() as opening:
+                enter(desk, launch)
+            resumed = opening.value
+            watch_errors(resumed, errors)
+            expect(resumed).to_have_url(origin + RETRY_NEXT[token])
+            expect(resumed.locator(prompt)).to_be_in_viewport()
+            expect(resumed.locator(prompt)).to_be_focused()
+            expect(resumed.locator('#retry-four > div')).to_be_hidden()
+            resumed.keyboard.press('Tab')
+            expect(resumed.locator('#retry-four > summary')).to_be_focused()
+            expect(first_answer).to_have_attribute('open', '')
+            expect(source).to_have_url(source_url)
+            report['checkpoint_retry_plans'] += 1
         finally:
             context.close()
 
@@ -1531,7 +1597,7 @@ def main():
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
     errors = []
-    report = {'layouts': 0, 'navigation': 0, 'lesson_pauses': 0, 'hand_b_plans': 0, 'river_plans': 0, 'question_plans': 0,
+    report = {'layouts': 0, 'navigation': 0, 'lesson_pauses': 0, 'hand_b_plans': 0, 'river_plans': 0, 'question_plans': 0, 'checkpoint_retry_plans': 0,
               'import_flows': 0, 'earlier_records': 0, 'rejected_imports': 0,
               'storage': 0, 'cross_tab': 0, 'read_races': 0, 'export_failures': 0, 'fallbacks': 0}
     try:
@@ -1547,6 +1613,7 @@ def main():
                 check_hand_b_plan(browser, origin, errors, report)
                 check_river_resume(browser, origin, errors, report)
                 check_question_plan(browser, origin, errors, report)
+                check_checkpoint_retry_plan(browser, origin, errors, report)
                 check_imports(browser, origin, errors, report)
                 check_earlier_progress(browser, origin, errors, report)
                 check_storage(browser, origin, errors, report)

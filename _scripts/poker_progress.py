@@ -3,6 +3,7 @@ from hashlib import sha256
 from html import escape
 import json
 
+import poker_checkpoint
 import poker_course
 import poker_final_hands
 import poker_practice
@@ -87,6 +88,10 @@ def config(root):
          'href': poker_practice.ROUTE + '#exercise-' + case['id']}
         for unit in practice['units'] for case in unit['cases']
     )
+    for lesson in lessons:
+        _, label = poker_checkpoint.REPAIR_RETURNS[f'/poker/{lesson["id"]}/']
+        destinations.append({'id': 'retry:' + label, 'label': 'Checkpoint retry for “' + lesson['title'] + '”',
+                             'href': poker_checkpoint.retry_url(label)})
     return {'format': FORMAT, 'version': VERSION, 'course': COURSE, 'revision': revision,
             'compatibleRevisions': list(COMPATIBLE_REVISIONS),
             'storageKey': STORAGE_KEY, 'maxBytes': MAX_BYTES,
@@ -119,7 +124,8 @@ def render(root):
             f'<p class="progress-state-print" id="progress-print-{ident}">Your note: Not started</p></li>'
         )
     next_choices, exercise_plans = [], []
-    exercise_choices = {'river': [], 'question': []}
+    exercise_groups = {'river': 'River practice', 'question': 'Practice room questions', 'retry': 'Checkpoint retries'}
+    exercise_choices = {kind: [] for kind in exercise_groups}
     for item in data['destinations']:
         ident = escape(item['id'], quote=True)
         option = f'<option value="{ident}">{escape(item["label"])}</option>'
@@ -128,20 +134,26 @@ def render(root):
             next_choices.append(option)
             continue
         exercise_choices[kind].append(option)
-        plan = poker_course.river_plan_anchor(item['href']) if kind == 'river' else poker_practice.plan_anchor(case_id)
+        if kind == 'river':
+            plan = poker_course.river_plan_anchor(item['href'])
+        elif kind == 'retry':
+            plan = poker_checkpoint.retry_plan_anchor(case_id)
+        else:
+            plan = poker_practice.plan_anchor(case_id)
         plan = escape(plan, quote=True)
         exercise = new_tab_link(item['href'], item['label'], f' id="{plan}-exercise"')
         persistence = ('<p class="small-copy" data-progress-enhanced hidden>Use device saving or download a progress file '
-                       'to keep your choice for a later visit.</p>') if kind == 'question' else ''
+                       'to keep your choice for a later visit.</p>') if kind != 'river' else ''
+        panel_class = 'progress-river-plan' if kind == 'river' else 'progress-question-plan'
         exercise_plans.append(
-            f'<div class="progress-{kind}-plan" id="{plan}"><p>{exercise}</p>'
+            f'<div class="{panel_class}" id="{plan}"><p>{exercise}</p>'
             '<p class="progress-state-control" data-progress-enhanced hidden>'
             f'<button type="button" value="{ident}" data-progress-next aria-describedby="{plan}-exercise">'
             'Choose as my next task</button></p>' + persistence + '</div>'
         )
     next_options = ''.join(next_choices) + ''.join(
         f'<optgroup label="{label}">' + ''.join(exercise_choices[kind]) + '</optgroup>'
-        for kind, label in (('river', 'River practice'), ('question', 'Practice room questions'))
+        for kind, label in exercise_groups.items()
     )
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
     first = data['destinations'][0]

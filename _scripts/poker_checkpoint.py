@@ -17,9 +17,24 @@ REPAIR_RETURNS = {
 LESSONS = set(REPAIR_RETURNS)
 MARKER = '<!-- Beginner checkpoint workbook -->'
 RETRY_PROMPT = re.compile(
-    r'(?m)^<p>(<strong>Changed situation[^\n]+</p>\n)'
-    r'(?=<details class="poker-details viewer-question" id="(retry-[a-z]+)">)'
+    r'</div></details>\n<p>(<strong>Changed situation[^\n]+</p>\n)'
+    r'(?=<details class="poker-details viewer-question" id="retry-([a-z]+)">)'
 )
+
+
+def retry_url(label):
+    return ROUTE + '#retry-' + label + '-question'
+
+
+def retry_plan_anchor(label):
+    return 'plan-checkpoint-retry-' + label
+
+
+def plan_retry(match):
+    prompt, label = match.groups()
+    return (f'<p><a href="/poker/study/#{retry_plan_anchor(label)}" target="_blank" rel="noopener">'
+            'Plan the changed question for later (new tab)</a>.</p></div></details>\n'
+            f'<p id="retry-{label}-question" tabindex="-1">{prompt}')
 
 
 def decorate(page, body, root):
@@ -33,12 +48,10 @@ def decorate(page, body, root):
         final_marker = '<!-- Connected final hands -->'
         if body.count(final_marker) != 1:
             raise ValueError('Checkpoint needs one connected final exercise')
-        expected = ['retry-' + label for _, label in REPAIR_RETURNS.values()]
+        expected = [label for _, label in REPAIR_RETURNS.values()]
         if [match[2] for match in RETRY_PROMPT.finditer(body)] != expected:
             raise ValueError('Each checkpoint retry must follow its changed question')
-        body = RETRY_PROMPT.sub(
-            r'<p id="\2-question" tabindex="-1">\1', body
-        )
+        body = RETRY_PROMPT.sub(plan_retry, body)
         final_exercise = poker_final_hands.render(root, poker_beginner_path.poker_course.cards)
         later_visit = ('<p><a href="/poker/study/#progress-hand-b">Plan Hand B in the Study Desk</a>'
                        ' for a later visit.</p>')
@@ -54,7 +67,7 @@ def decorate(page, body, root):
     if page['path'] in LESSONS:
         repair, label = REPAIR_RETURNS[page['path']]
         heading = re.compile(rf'<h2 id="{repair}">[^\n]+?</h2>')
-        practice_link = f'<a href="{ROUTE}#retry-{label}-question">try the changed checkpoint question</a>'
+        practice_link = f'<a href="{retry_url(label)}">try the changed checkpoint question</a>'
         if repair == 'catching-a-bluff':
             practice_link += f' or <a href="{ROUTE}#course-hand-call-comparison">compare the two river call prices</a>'
         return_prompt = f'<p>After reviewing this section, {practice_link}.</p>'

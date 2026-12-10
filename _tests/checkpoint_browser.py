@@ -33,6 +33,10 @@ def repair_retries(page, origin, report):
             page.goto(origin + ROUTE + '#situation-' + label)
             feedback = page.locator('#answer-' + label)
             enter(page, feedback.locator('summary'))
+            plan = feedback.get_by_role('link', name='Plan the changed question for later (new tab)')
+            expect(plan).to_have_attribute('href', '/poker/study/#plan-checkpoint-retry-' + label)
+            expect(plan).to_have_attribute('target', '_blank')
+            expect(page.locator('#retry-' + label + ' > div')).to_be_hidden()
             repair = f'/poker/{slug}/#{fragment}'
             enter(page, feedback.locator(f'a[href="{repair}"]'))
             page.wait_for_url(origin + repair, wait_until='load')
