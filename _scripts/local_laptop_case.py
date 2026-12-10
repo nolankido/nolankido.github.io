@@ -16,7 +16,7 @@ SOURCE = Path("_source/technology/local-ai-gaming-laptop.html")
 OUTPUT = Path("technology/local-ai-gaming-laptop/index.html")
 TOOL = Path("downloads/local-ai-loopback-check.py")
 PUBLISHED = "2026-11-02"
-MODIFIED = "2026-12-07"
+MODIFIED = "2026-12-10"
 PERSON = "https://nolankido.com/about/#nolan-kido"
 
 

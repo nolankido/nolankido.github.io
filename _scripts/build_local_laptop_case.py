@@ -26,7 +26,7 @@ URL = "https://nolankido.com/technology/local-ai-gaming-laptop/"
 TITLE = "Running Local AI on a Gaming Laptop | Nolan Kido"
 HEADLINE = "Running local AI on an 18-inch gaming laptop."
 DESCRIPTION = ("Run local AI on a Windows gaming laptop with Ollama or LM Studio. "
-               "Check CPU and GPU loading, protect your inputs, and run a repeatable test.")
+               "Check GPU loading and measure tokens per second with a repeatable local test.")
 PERSON = "https://nolankido.com/about/#nolan-kido"
 SNAPSHOT_CSS = Path("assets/standalone-evidence-snapshot.css")
 OLD_TITLE = "Local AI Test Results: Timing, Errors & Limits | Nolan Kido"

@@ -5,12 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Running Local AI on a Gaming Laptop | Nolan Kido</title>
-  <meta name="description" content="Run local AI on a Windows gaming laptop with Ollama or LM Studio. Check CPU and GPU loading, protect your inputs, and run a repeatable test.">
+  <meta name="description" content="Run local AI on a Windows gaming laptop with Ollama or LM Studio. Check GPU loading and measure tokens per second with a repeatable local test.">
   <meta name="theme-color" content="#111b16">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:site_name" content="Nolan Kido">
   <meta property="og:title" content="Running Local AI on a Gaming Laptop | Nolan Kido">
-  <meta property="og:description" content="Run local AI on a Windows gaming laptop with Ollama or LM Studio. Check CPU and GPU loading, protect your inputs, and run a repeatable test.">
+  <meta property="og:description" content="Run local AI on a Windows gaming laptop with Ollama or LM Studio. Check GPU loading and measure tokens per second with a repeatable local test.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nolankido.com/technology/local-ai-gaming-laptop/">
   <meta property="og:locale" content="en_US">
@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://nolankido.com/assets/social/practical-ai.png">
   <meta name="twitter:image:alt" content="Nolan Kido. Practical AI for real life. Useful tools, clear checks, and your judgment.">
   <meta name="twitter:title" content="Running Local AI on a Gaming Laptop | Nolan Kido">
-  <meta name="twitter:description" content="Run local AI on a Windows gaming laptop with Ollama or LM Studio. Check CPU and GPU loading, protect your inputs, and run a repeatable test.">
+  <meta name="twitter:description" content="Run local AI on a Windows gaming laptop with Ollama or LM Studio. Check GPU loading and measure tokens per second with a repeatable local test.">
   <link rel="canonical" href="https://nolankido.com/technology/local-ai-gaming-laptop/">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="/assets/site-core.css?v=10383d71aabb">
   
   <meta property="article:published_time" content="2026-11-02">
-  <meta property="article:modified_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-10">
   <link rel="alternate" type="application/rss+xml" title="Nolan Kido | Practical AI writing" href="/technology/feed.xml">
   <link rel="stylesheet" href="/assets/page-sharing.css?v=2632f6372419">
   <script defer src="/assets/page-sharing.js?v=3c95f5f6edcb"></script>
@@ -42,7 +42,7 @@
   <link rel="stylesheet" href="/assets/practical-discovery.css?v=e98c03c74139">
   <link rel="stylesheet" href="/assets/workflow-evidence.css?v=a70fff8e63b0">
   <link rel="stylesheet" href="/assets/search-visibility.css?v=c5a767619d13">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Running Local AI on a Gaming Laptop | Nolan Kido", "url": "https://nolankido.com/technology/local-ai-gaming-laptop/", "description": "Run local AI on a Windows gaming laptop with Ollama or LM Studio. Check CPU and GPU loading, protect your inputs, and run a repeatable test.", "isPartOf": {"@type": "WebSite", "@id": "https://nolankido.com/#website", "name": "Nolan Kido", "url": "https://nolankido.com/", "publisher": {"@type": "Person", "@id": "https://nolankido.com/about/#nolan-kido", "name": "Nolan Kido", "url": "https://nolankido.com/about/"}}, "headline": "Running local AI on an 18-inch gaming laptop.", "datePublished": "2026-11-02", "@id": "https://nolankido.com/technology/local-ai-gaming-laptop/#article", "inLanguage": "en-US", "author": {"@type": "Person", "@id": "https://nolankido.com/about/#nolan-kido", "name": "Nolan Kido", "url": "https://nolankido.com/about/"}, "publisher": {"@type": "Person", "@id": "https://nolankido.com/about/#nolan-kido", "name": "Nolan Kido", "url": "https://nolankido.com/about/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nolankido.com/technology/local-ai-gaming-laptop/#webpage", "url": "https://nolankido.com/technology/local-ai-gaming-laptop/", "breadcrumb": {"@type": "BreadcrumbList", "@id": "https://nolankido.com/technology/local-ai-gaming-laptop/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nolankido.com/"}, {"@type": "ListItem", "position": 2, "name": "Technology", "item": "https://nolankido.com/technology/"}, {"@type": "ListItem", "position": 3, "name": "Running local AI on an 18-inch gaming laptop.", "item": "https://nolankido.com/technology/local-ai-gaming-laptop/"}]}}, "dateModified": "2026-12-07"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Running Local AI on a Gaming Laptop | Nolan Kido", "url": "https://nolankido.com/technology/local-ai-gaming-laptop/", "description": "Run local AI on a Windows gaming laptop with Ollama or LM Studio. Check GPU loading and measure tokens per second with a repeatable local test.", "isPartOf": {"@type": "WebSite", "@id": "https://nolankido.com/#website", "name": "Nolan Kido", "url": "https://nolankido.com/", "publisher": {"@type": "Person", "@id": "https://nolankido.com/about/#nolan-kido", "name": "Nolan Kido", "url": "https://nolankido.com/about/"}}, "headline": "Running local AI on an 18-inch gaming laptop.", "datePublished": "2026-11-02", "@id": "https://nolankido.com/technology/local-ai-gaming-laptop/#article", "inLanguage": "en-US", "author": {"@type": "Person", "@id": "https://nolankido.com/about/#nolan-kido", "name": "Nolan Kido", "url": "https://nolankido.com/about/"}, "publisher": {"@type": "Person", "@id": "https://nolankido.com/about/#nolan-kido", "name": "Nolan Kido", "url": "https://nolankido.com/about/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nolankido.com/technology/local-ai-gaming-laptop/#webpage", "url": "https://nolankido.com/technology/local-ai-gaming-laptop/", "breadcrumb": {"@type": "BreadcrumbList", "@id": "https://nolankido.com/technology/local-ai-gaming-laptop/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nolankido.com/"}, {"@type": "ListItem", "position": 2, "name": "Technology", "item": "https://nolankido.com/technology/"}, {"@type": "ListItem", "position": 3, "name": "Running local AI on an 18-inch gaming laptop.", "item": "https://nolankido.com/technology/local-ai-gaming-laptop/"}]}}, "dateModified": "2026-12-10"}</script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="51bfd4d7-08ac-4299-924b-621af60fa7f1" data-domains="nolankido.com,www.nolankido.com" data-do-not-track="true" data-exclude-search="true" data-exclude-hash="true"></script>
   <link rel="stylesheet" href="/assets/standalone-evidence-snapshot.css?v=4d4a2419fc13">
 </head>
@@ -58,7 +58,7 @@
   
   <main id="main" class="ledger" tabindex="-1">
 <nav class="search-breadcrumb shell" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/technology/">Technology</a></li><li><span aria-current="page">Running local AI on an 18-inch gaming laptop.</span></li></ol></nav>
-    <section class="page-hero shell"><p class="page-kicker">Technology / Local AI / Windows</p><h1 class="page-title">Running local AI on an 18-inch gaming laptop.</h1><p class="note-meta">Published <time datetime="2026-11-02">November 2, 2026</time> · Updated <time datetime="2026-12-07">December 7, 2026</time> · Practical guide · No measured laptop benchmark</p><p class="search-author">By <a href="/about/" rel="author">Nolan Kido</a> · <a href="/start-here/#reading-this-site">About this writing</a></p><p class="evidence-top-jump"><a href="#laptop-snapshot-title">Jump to evidence summary</a></p></section>
+    <section class="page-hero shell"><p class="page-kicker">Technology / Local AI / Windows</p><h1 class="page-title">Running local AI on an 18-inch gaming laptop.</h1><p class="note-meta">Published <time datetime="2026-11-02">November 2, 2026</time> · Updated <time datetime="2026-12-10">December 10, 2026</time> · Practical guide · No measured laptop benchmark</p><p class="search-author">By <a href="/about/" rel="author">Nolan Kido</a> · <a href="/start-here/#reading-this-site">About this writing</a></p><p class="evidence-top-jump"><a href="#laptop-snapshot-title">Jump to evidence summary</a></p></section>
 <article class="local-laptop-case" aria-labelledby="local-laptop-intro">
 <section class="section folio-row" aria-labelledby="local-laptop-intro">
   <div class="section-meta"><p class="section-label">Local AI / Windows / Practical workflow</p></div>
@@ -175,11 +175,21 @@ Invoke-RestMethod http://127.0.0.1:1234/v1/models</code></pre>
     <div class="worksheet">
       <pre><code>py -3 downloads/local-ai-loopback-check.py --model gemma3:4b</code></pre>
     </div>
-    <p>This script prints a small JSON record with the model name, a fingerprint of the fixed prompt, measured request wall time, and token-generation counters if the runtime returns them. It records a hash of the generated text instead of echoing the output. A matching output hash is not a quality score. <strong>Human quality review remains marked not performed</strong> until someone examines the actual response against the expected facts and independently records the judgment.</p>
+    <p>This script prints a small JSON record with the model name, a fingerprint of the fixed prompt, measured request wall time, and token-generation counters if the runtime returns them. <a href="#laptop-ollama-token-rate">See how to read tokens per second and wall time</a>. It records a hash of the generated text instead of echoing the output. A matching output hash is not a quality score. <strong>Human quality review remains marked not performed</strong> until someone examines the actual response against the expected facts and independently records the judgment.</p>
     <p>The code has a safe <code>--dry-run</code> mode that I tested without a model. A mocked loopback response also exercised the request, fixed prompt, and token-rate calculation. <strong>I did not run it on my gaming laptop for this publication.</strong> I am not asserting a real 2026 laptop measurement, even if another public benchmark happens to use a similarly named model.</p>
     <p><strong>New: compare without inventing a benchmark.</strong> <a href="/downloads/local-hosted-ai-comparison-protocol.md" download>Download the local-versus-hosted testing protocol (.md)</a> and <a href="/downloads/local-hosted-ai-comparison-blank.csv" download>empty trial worksheet (.csv)</a>. Both use the same synthetic note and require separately recorded, human-reviewed results for each model. For a deliberate review of a local model reply, append <code>--show-output</code> to the script command. It shows only the response to the fixed fictional prompt and does not convert a dry run into a benchmark. <strong>No paired laptop-versus-hosted result has been measured yet.</strong></p>
     <p><strong>What to save privately after a real session:</strong> model and exact digest, runtime and driver versions, measured RAM and VRAM, quantization, context limit, prompt fingerprint, temperature, response token limit, cold versus warm runs, wall time, generation time, number of output tokens, manual quality result, and notable errors. Do not upload real prompt contents when a fingerprint and a reviewable redacted sample will do.</p>
     <p>If a command fails, preserve the error category and configuration rather than assigning a zero duration. A failed load, an API timeout, a truncated answer, and an answer containing wrong facts are four distinct outcomes.</p>
+  </div>
+</section>
+
+<section class="section folio-row" aria-labelledby="laptop-ollama-token-rate">
+  <div class="section-meta"><p class="section-label">Ollama / Timing</p></div>
+  <div class="section-content prose">
+    <h2 id="laptop-ollama-token-rate">How do you calculate Ollama tokens per second?</h2>
+    <p>Divide the number of output tokens by the time Ollama spent generating them. In the API response, <code>eval_count</code> is the output token count and <code>eval_duration</code> is generation time in nanoseconds. Divide the duration by one billion to convert it to seconds. See the <a href="https://docs.ollama.com/api/generate">Ollama Generate API reference</a>.</p>
+    <p>In a hypothetical run, Ollama generates 120 tokens in 6,000,000,000 nanoseconds. That is 6 seconds of generation, so the rate is <strong>120 ÷ 6 = 20 output tokens per second</strong>.</p>
+    <p>The <a href="#laptop-measure">loopback test</a> reports that rate as <code>tokens_per_second</code> and the elapsed request time as <code>wall_seconds</code>. If the request took 11 seconds from start to finish, record 11 seconds of wall time alongside the rate. Wall time can include model loading, prompt processing, and request overhead. Track human review and repair separately when <a href="/technology/ai-time-savings/">comparing whole-task time</a>.</p>
   </div>
 </section>
 
