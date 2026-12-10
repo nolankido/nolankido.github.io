@@ -14,11 +14,11 @@ REPAIR_RETURNS = {
     '/poker/ranges-for-beginners/': ('known-and-possible', 'five'),
     '/poker/betting-with-a-purpose/': ('value', 'six'),
 }
-LESSONS = set(REPAIR_RETURNS)
+RETRY_REPAIRS = {label: f'{route}#{section}' for route, (section, label) in REPAIR_RETURNS.items()}
 MARKER = '<!-- Beginner checkpoint workbook -->'
-RETRY_PROMPT = re.compile(
-    r'</div></details>\n<p>(<strong>Changed situation[^\n]+</p>\n)'
-    r'(?=<details class="poker-details viewer-question" id="retry-([a-z]+)">)'
+RETRY_BLOCK = re.compile(
+    r'(?m)</div></details>\n<p>(?P<prompt><strong>Changed situation[^\n]+</p>\n)'
+    r'(?P<answer><details class="poker-details viewer-question" id="retry-(?P<label>[a-z]+)">[^\n]+)</div></details>$'
 )
 
 
@@ -30,11 +30,13 @@ def retry_plan_anchor(label):
     return 'plan-checkpoint-retry-' + label
 
 
-def plan_retry(match):
-    prompt, label = match.groups()
+def render_retry(match):
+    label = match['label']
     return (f'<p><a href="/poker/study/#{retry_plan_anchor(label)}" target="_blank" rel="noopener">'
             'Plan the changed question for later (new tab)</a>.</p></div></details>\n'
-            f'<p id="retry-{label}-question" tabindex="-1">{prompt}')
+            f'<p id="retry-{label}-question" tabindex="-1">{match["prompt"]}{match["answer"]}'
+            f'<p>Still unsure? <a href="{RETRY_REPAIRS[label]}">Review this step in the lesson</a>, '
+            'then try the changed question again.</p></div></details>')
 
 
 def decorate(page, body, root):
@@ -48,10 +50,9 @@ def decorate(page, body, root):
         final_marker = '<!-- Connected final hands -->'
         if body.count(final_marker) != 1:
             raise ValueError('Checkpoint needs one connected final exercise')
-        expected = [label for _, label in REPAIR_RETURNS.values()]
-        if [match[2] for match in RETRY_PROMPT.finditer(body)] != expected:
+        if [match['label'] for match in RETRY_BLOCK.finditer(body)] != list(RETRY_REPAIRS):
             raise ValueError('Each checkpoint retry must follow its changed question')
-        body = RETRY_PROMPT.sub(plan_retry, body)
+        body = RETRY_BLOCK.sub(render_retry, body)
         final_exercise = poker_final_hands.render(root, poker_beginner_path.poker_course.cards)
         later_visit = ('<p><a href="/poker/study/#progress-hand-b">Plan Hand B in the Study Desk</a>'
                        ' for a later visit.</p>')
@@ -64,7 +65,7 @@ def decorate(page, body, root):
         if body.count(anchor) != 1 or 'id="beginner-next-step"' in body:
             raise ValueError('Checkpoint route requires one original study-plan anchor')
         return body.replace(anchor, (root / '_source/poker/beginner-checkpoint-route.html').read_text(encoding='utf-8') + anchor, 1)
-    if page['path'] in LESSONS:
+    if page['path'] in REPAIR_RETURNS:
         repair, label = REPAIR_RETURNS[page['path']]
         heading = re.compile(rf'<h2 id="{repair}">[^\n]+?</h2>')
         practice_link = f'<a href="{retry_url(label)}">try the changed checkpoint question</a>'

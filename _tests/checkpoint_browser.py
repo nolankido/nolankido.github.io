@@ -59,6 +59,19 @@ def repair_retries(page, origin, report):
             expect(answer.locator('div')).to_be_visible()
             report['repair_retry'] += 1
 
+            review = answer.get_by_role('link', name='Review this step in the lesson')
+            expect(review).to_have_attribute('href', repair)
+            enter(page, review)
+            page.wait_for_url(origin + repair, wait_until='load')
+            expect(page.locator('#' + fragment)).to_be_in_viewport()
+            enter(page, page.locator(f'main a[href="{retry}"]'))
+            page.wait_for_url(origin + retry, wait_until='load')
+            expect(prompt).to_be_in_viewport()
+            expect(prompt).to_be_focused()
+            expect(page.locator('#answer-' + label + ' > div')).to_be_hidden()
+            expect(answer.locator('div')).to_be_hidden()
+            report['retry_repair'] += 1
+
 
 def final_hands(page, report, shots=None, width=390):
     expect(page.locator('.course-final details[open]')).to_have_count(0)
@@ -198,7 +211,7 @@ def main():
     origin = 'http://127.0.0.1:' + str(server.server_port)
     shots = Path(os.environ['SCREENSHOT_DIR']) if os.environ.get('SCREENSHOT_DIR') else None
     if shots: shots.mkdir(parents=True,exist_ok=True)
-    report = {'viewport_checks':0,'keyboard_answers':0,'lesson_arrivals':0,'search_arrivals':0,'repair_retry':0,'connected_stops':0,'river_comparisons':0,'axe':[]}
+    report = {'viewport_checks':0,'keyboard_answers':0,'lesson_arrivals':0,'search_arrivals':0,'repair_retry':0,'retry_repair':0,'connected_stops':0,'river_comparisons':0,'axe':[]}
     errors = []
     try:
         with sync_playwright() as pw:
@@ -306,7 +319,7 @@ def main():
             assert static.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
             assert not errors,errors;browser.close()
     finally:server.shutdown();server.server_close()
-    print('PASS: twelve native answers, six lesson invitations, course/search discovery, repair/retry, exact private workbook, feedback prompts and no-JavaScript reading.')
+    print('PASS: twelve native answers, six lesson invitations, course/search discovery, retry-to-lesson returns, exact private workbook, feedback prompts and no-JavaScript reading.')
     print(json.dumps(report,indent=2))
 
 
