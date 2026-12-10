@@ -17,7 +17,7 @@
       <li><strong>Check the snippet directives.</strong> Review the page's robots meta tag and <code>X-Robots-Tag</code> response header. Google treats <code>nosnippet</code> and <code>max-snippet:0</code> as instructions to suppress the text snippet. Record what the live page serves and whether that restriction is intentional. <a href="https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag#nosnippet">Google's snippet rules</a>.</li>
       <li><strong>Review site inclusion.</strong> In Search Console, open <strong>Settings</strong> and choose <strong>Search generative AI</strong>. Record the property's inclusion setting. If the property inherits the setting, check the parent property's choice. This control covers AI Overviews and AI Mode. <a href="https://support.google.com/webmasters/answer/16908024">Google's inclusion control guide</a>.</li>
     </ol>
-    <p>If Google chose a different URL, <a href="#google-canonical-mismatch">compare the two pages and their canonical signals</a>. Keep the inspected URLs, date and findings together. To see whether an AI answer actually links to the page, record the displayed links with the <a href="#ai-citation-offline-audit">eight-question citation audit</a>.</p>
+    <p>If the page is missing from the index, <a href="#search-console-indexing-status">check whether Google has crawled it</a>. If Google chose a different URL, <a href="#google-canonical-mismatch">compare the two pages and their canonical signals</a>. Keep the inspected URLs, date and findings together. To see whether an AI answer actually links to the page, record the displayed links with the <a href="#ai-citation-offline-audit">eight-question citation audit</a>.</p>
   </div>
 </section>
 <section class="section folio-row" aria-labelledby="google-canonical-mismatch">
@@ -31,6 +31,18 @@
       <li><strong>Check the fix after a recrawl.</strong> Run <strong>Test live URL</strong>, then open <strong>View tested page</strong> to check the canonical tag in the current HTML. Return to the indexed report after Google recrawls the page to see which URL it selected.</li>
     </ol>
     <p>See <a href="https://support.google.com/webmasters/answer/9012289">Google’s URL Inspection documentation</a> and <a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">its guide to consolidating duplicate URLs</a>.</p>
+  </div>
+</section>
+<section class="section folio-row" aria-labelledby="search-console-indexing-status">
+  <div class="section-meta"><p class="section-label">Google Search Console / Crawl status</p></div>
+  <div class="section-content prose">
+    <h2 class="section-title" id="search-console-indexing-status">What do Search Console’s “currently not indexed” statuses mean?</h2>
+    <p>Both statuses mean the URL is missing from Google’s index. The difference is whether Google has fetched the page.</p>
+    <ul>
+      <li><strong>Discovered - currently not indexed.</strong> Google knows the URL and has yet to crawl it. For a page you want indexed, confirm the exact URL is in your sitemap and has a crawlable internal link. If this affects several important pages, look for slow or failed requests in your server logs.</li>
+      <li><strong>Crawled - currently not indexed.</strong> Google fetched the URL and hasn’t indexed it. Check the last crawl date in URL Inspection. If you’ve since changed the page, test the live URL and check its rendered content and indexing directives. If another URL shows the same content, review your <a href="#google-canonical-mismatch">canonical signals</a>.</li>
+    </ul>
+    <p>A successful live test confirms current access. Return to the indexed verdict after Google recrawls the page. See <a href="https://support.google.com/webmasters/answer/7440203">Google’s Page indexing report documentation</a>.</p>
   </div>
 </section>
 <section class="section folio-row" aria-labelledby="google-ai-performance-report">

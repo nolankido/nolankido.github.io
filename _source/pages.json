@@ -1699,9 +1699,9 @@
     "kicker": "Technology / Recorded website case",
     "source": "technology/ai-website-visibility.html",
     "date": "2026-11-03",
-    "updated": "2026-12-09",
+    "updated": "2026-12-10",
     "evidence_article": true,
-    "revision": "Added a worked comparison of Search Console chart totals and exported query rows, including privacy filtering and row limits."
+    "revision": "Explained the difference between discovered and crawled URLs that Google has yet to index, with checks for each status."
   },
   {
     "id": "ai-poker-video-evidence",
