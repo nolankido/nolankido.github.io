@@ -62,7 +62,10 @@ def card_state(record):
 
 
 def render(root):
+    from poker_course import load as load_course
+
     data = load(root)
+    checkpoint_links = {lesson['slug']: lesson['practice'] for lesson in load_course(root)['lessons']}
     units = []
     links = ''.join(f'<a href="#practice-{u["id"]}" data-drill-skill="{u["id"]}">{escape(u["title"])}</a>' for u in data['units'])
     for number, unit in enumerate(data['units'], 1):
@@ -93,7 +96,9 @@ def render(root):
                          'Try a different question (new tab)</a>.</p>'
                          f'<p><a data-drill-plan href="/poker/study/#{plan_anchor(case["id"])}" target="_blank" rel="noopener">'
                          'Plan this question for later (new tab)</a>.</p></div></details></article>')
-        units.append(f'<section class="drill-unit" id="practice-{unit["id"]}" data-drill-unit="{unit["id"]}" aria-labelledby="practice-{unit["id"]}-title">'
+        checkpoint = escape(checkpoint_links[unit['lesson']], quote=True)
+        units.append(f'<section class="drill-unit" id="practice-{unit["id"]}" data-drill-unit="{unit["id"]}" '
+                     f'data-drill-checkpoint="{checkpoint}" aria-labelledby="practice-{unit["id"]}-title">'
                      f'<h2 id="practice-{unit["id"]}-title" tabindex="-1">{number}. {escape(unit["title"])}</h2>{example}'
                      + ''.join(cases) +
                      '<button type="button" data-drill-example-button data-drill-enhanced hidden>'
@@ -110,7 +115,9 @@ def render(root):
             '<button type="button" data-drill-skip>Skip for now</button></nav>'
             '<section class="drill-review" data-drill-summary hidden aria-labelledby="practice-review-title"><h2 id="practice-review-title" tabindex="-1">Choose what to revisit</h2>'
             '<p>Use these notes about this visit to pick one idea to explain again later. A matching choice still needs a reason in your own words.</p><ul data-drill-review-list></ul>'
-            '<p>Keep one gap and its lesson link on your <a href="/downloads/poker-beginner-study-card.txt" download>private study card</a>. The <a href="/poker/beginner-checkpoint/">beginner checkpoint</a> offers separate situations to try later.</p></section></section>')
+            '<p><a data-drill-checkpoint-link href="/poker/beginner-checkpoint/" target="_blank" rel="noopener">'
+            'Try the beginner checkpoint (new tab)</a></p>'
+            '<p>Keep one gap and its lesson link on your <a href="/downloads/poker-beginner-study-card.txt" download>private study card</a>.</p></section></section>')
 
 
 def head(page, root):

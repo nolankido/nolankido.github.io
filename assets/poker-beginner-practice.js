@@ -11,14 +11,17 @@
   const mix = root.querySelector('[data-drill-mix]');
   const summary = root.querySelector('[data-drill-summary]');
   const review = root.querySelector('[data-drill-review-list]');
-  if (units.length !== 6 || !progress || !back || !next || !skip || !mix || !summary || !review || units.some(unit => {
+  const checkpointLink = root.querySelector('[data-drill-checkpoint-link]');
+  if (units.length !== 6 || !progress || !back || !next || !skip || !mix || !summary || !review || !checkpointLink || units.some(unit => {
     const cases = [...unit.querySelectorAll('[data-drill-case]')];
-    return cases.length !== 3 || !unit.querySelector('[data-drill-model]') || !unit.querySelector('[data-drill-example-button]') || cases.some(el =>
+    return cases.length !== 3 || !unit.dataset.drillCheckpoint || !unit.querySelector('[data-drill-model]') ||
+      !unit.querySelector('[data-drill-example-button]') || cases.some(el =>
       el.querySelectorAll('input[type="radio"]').length !== 3 || !['0', '1', '2'].includes(el.dataset.answer) ||
       !el.querySelector('[data-drill-answer]') || !el.querySelector('[data-drill-alternative]') || !el.querySelector('[data-drill-plan]') ||
       !el.querySelector('[data-drill-status]') || !el.querySelector('[data-drill-choices]') ||
       !el.querySelector('[data-drill-check]') || !el.querySelector('[data-drill-unsure]') || !el.querySelector('[data-drill-retry]') || !el.querySelector('[data-drill-choices-button]'));
   })) return;
+  const checkpointHome = checkpointLink.getAttribute('href');
   const all = units.flatMap(unit => [...unit.querySelectorAll('[data-drill-case]')].map(el => ({
     el, unit, answered: false, lastMatch: null, skipped: false, revisit: false, example: false
   })));
@@ -133,6 +136,8 @@
   const showReview = () => {
     complete = true;
     fromReview = false;
+    checkpointLink.href = mixed ? checkpointHome : queue[current].unit.dataset.drillCheckpoint;
+    checkpointLink.textContent = mixed ? 'Try the beginner checkpoint (new tab)' : 'Try the checkpoint question for this skill (new tab)';
     const rows = queue.map((item, index) => {
       const li = document.createElement('li');
       const label = document.createElement('strong');

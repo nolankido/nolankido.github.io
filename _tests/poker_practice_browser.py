@@ -12,6 +12,10 @@ from learning_path_browser import SPACING
 
 ROUTE = '/poker/beginner-practice/'
 UNITS = json.loads((ROOT / '_source/poker/beginner-practice.json').read_text())['units']
+CHECKPOINT_LINKS = {
+    lesson['slug']: lesson['practice']
+    for lesson in json.loads((ROOT / '_source/poker/beginner-course.json').read_text())['lessons']
+}
 DIFFERENT_QUESTION = 'Try a different question (new tab)'
 REVIEW_LESSON = 'Review this idea (new tab)'
 
@@ -69,6 +73,31 @@ def check_different_question(page, link, origin, case):
     finally:
         fresh.close()
     expect(page).to_have_url(parent_url)
+
+
+def check_checkpoint_handoff(page, link, origin, href):
+    parent_url = page.url
+    rows = page.locator('[data-drill-review-list] > li')
+    results = rows.all_inner_texts()
+    with page.context.expect_page() as opening:
+        enter(page, link)
+    checkpoint = opening.value
+    try:
+        expect(checkpoint).to_have_url(origin + href)
+        question = checkpoint.locator('#' + urlsplit(href).fragment)
+        expect(question).to_be_in_viewport()
+        scene = question.locator('..')
+        expect(scene.locator('details')).to_have_count(2)
+        expect(scene.locator('details[open]')).to_have_count(0)
+        answer = scene.locator('details').first
+        enter(checkpoint, answer.locator('summary'))
+        expect(answer.locator('div')).to_be_visible()
+        assert checkpoint.evaluate('window.opener === null')
+    finally:
+        checkpoint.close()
+    expect(page).to_have_url(parent_url)
+    expect(page.locator('#practice-review-title')).to_be_visible()
+    assert rows.all_inner_texts() == results
 
 
 def check_practice_skips(page, origin):
@@ -217,7 +246,7 @@ def main():
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
     report = {'changed_questions': 0, 'mixed_questions': 0, 'different_questions': 0, 'lesson_tabs': 0,
-              'lesson_arrivals': 0, 'fallbacks': 0, 'axe': []}
+              'lesson_arrivals': 0, 'checkpoint_handoffs': 0, 'fallbacks': 0, 'axe': []}
     errors = []
     try:
         with sync_playwright() as pw:
@@ -293,6 +322,13 @@ def main():
                     expect(root.locator('[data-drill-review-list] > li')).to_have_count(3)
                     expect(root.locator('[data-drill-review-list] > li').first).to_contain_text('Revisit')
                     expect(root.locator('[data-drill-review-list] > li').nth(1)).to_contain_text('an example was shown')
+                    checkpoint = root.get_by_role('link', name='Try the checkpoint question for this skill (new tab)')
+                    href = CHECKPOINT_LINKS[unit['lesson']]
+                    expect(checkpoint).to_have_attribute('href', href)
+                    expect(checkpoint).to_have_attribute('target', '_blank')
+                    if width == 320:
+                        check_checkpoint_handoff(page, checkpoint, origin, href)
+                        report['checkpoint_handoffs'] += 1
                     # Reopening the current native fragment must start a new visit too.
                     enter(page, root.locator('[data-drill-skill="' + unit['id'] + '"]'))
                     expect(active.locator('h2')).to_be_focused()
@@ -360,6 +396,8 @@ def main():
                     report['mixed_questions'] += 1
                 rows = page.locator('[data-drill-review-list] > li')
                 expect(rows).to_have_count(6)
+                checkpoint = page.get_by_role('link', name='Try the beginner checkpoint (new tab)')
+                expect(checkpoint).to_have_attribute('href', '/poker/beginner-checkpoint/')
                 if set_number == 0:
                     expect(rows.first).to_contain_text('Revisit')
                     expect(rows.get_by_role('link', name=DIFFERENT_QUESTION)).to_have_count(2)
@@ -457,7 +495,7 @@ def main():
             browser.close()
     finally:
         server.shutdown(); server.server_close()
-    print('PASS: worked examples, 18 changed questions at four widths, three mixed sets, skip and recap retries, practice-preserving lesson tabs, fresh questions from feedback and recaps, lesson/search arrivals, print, native fallbacks and privacy.')
+    print('PASS: worked examples, 18 changed questions at four widths, three mixed sets, skip and recap retries, practice-preserving lesson tabs, fresh questions from feedback and recaps, matching checkpoint handoffs, lesson/search arrivals, print, native fallbacks and privacy.')
     print(json.dumps(report, indent=2))
 
 
