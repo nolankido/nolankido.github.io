@@ -57,12 +57,26 @@
       <li><strong>Define one task and the simpler alternative.</strong> For example, draft a reply to a fictional customer review without sending it. Write the expected output, required facts, prohibited promises, and a stop condition. Use a <a href="/technology/task-brief/">task brief</a> so the manual and assisted runs aim at the same result.</li>
       <li><strong>Set the quality threshold first.</strong> Decide what constitutes an acceptable draft, who can approve it, and how errors will be recorded. The checker uses <code>accepted</code>, <code>rejected</code>, and <code>unreviewed</code>; those are labels supplied by the reviewer, not automatic assessments.</li>
       <li><strong>Choose representative, permitted cases.</strong> Include ordinary requests and realistic difficult cases. Avoid selecting only tasks where the AI is likely to look good. Use public or synthetic inputs when practicing. Do not enter patient data, private reviews, or confidential business documents in this downloadable example.</li>
-      <li><strong>Observe both paths.</strong> For a paired exercise, complete the same bounded case manually and with AI, recording actual minutes for each stage. Alternate or randomize which method comes first when possible, and document any learning effect. Doing the same task twice can itself change the result; a small paired exercise is not a randomized production study.</li>
+      <li><strong>Observe both paths.</strong> For a paired exercise, complete the same bounded case manually and with AI, recording actual minutes for each stage. <a href="#pilot-order-effects">Vary which method goes first</a> to see whether familiarity with the case gives the second run an advantage.</li>
       <li><strong>Capture the cost of checking.</strong> Log every AI preparation minute, human review, repair, failed attempt, and blocked wait. Count a rejected output's time too. Enter one-time setup and total upkeep for the chosen window separately. Use those times to <a href="/technology/ai-time-savings/#ai-review-time-limit">calculate how much review time the workflow can afford</a>. If the usual method also fails the quality threshold, record and resolve that rather than assuming it is perfect.</li>
       <li><strong>Evaluate quality and time separately.</strong> Compare totals only when the outputs reach the same acceptance standard. Look for differences by difficulty and error type. Keep the manual fallback and decide whether to stop, revise, or expand the test. An early positive average does not establish future reliability.</li>
     </ol>
     <p>Measure <strong>active effort</strong> consistently. Include waiting only when it prevents other productive work, and never count the same minutes twice. The pilot's <em>measurement cost</em>, including doing both versions just to evaluate them, is separate from a forecast of future routine work. If claiming a net payoff from running the pilot, account for that trial expense too.</p>
     <p>These are my proposed steps for a low-risk first trial, not a prescribed statistical design or regulatory standard. NIST's <a href="https://airc.nist.gov/airmf-resources/playbook/measure/">AI RMF Measure Playbook</a> independently emphasizes defining evaluation criteria, documenting methods, and checking performance in conditions similar to intended use. NIST does not certify the worksheet or the arithmetic checker below.</p>
+  </div>
+</section>
+
+<section class="section folio-row" aria-labelledby="pilot-order-effects">
+  <div class="section-meta"><p class="section-label">Trial design</p></div>
+  <div class="section-content prose">
+    <h2 class="section-title" id="pilot-order-effects">How do you control for order effects in an AI workflow pilot?</h2>
+    <p>The second run may be faster because the operator already knows the case. Have the same operator complete each case both manually and with AI. Split which method goes first across cases of similar difficulty. A fictional pilot with four customer replies could use this run order.</p>
+    <ul>
+      <li>For <strong>two routine replies</strong>, run one manually first and the other with AI first.</li>
+      <li>For <strong>two replies that involve policy exceptions</strong>, run one manually first and the other with AI first.</li>
+    </ul>
+    <p>Start each run with the same permitted source material and a blank draft. Keep the first output out of the second run. Use the same quality checks for both outputs and record the run order in your case notes alongside the <a href="#pilot-kit">timing log</a>.</p>
+    <p>Compare the time differences for cases run in each order. If whichever method goes second tends to win, repeat the pilot with fresh cases before counting that difference as time saved.</p>
   </div>
 </section>
 

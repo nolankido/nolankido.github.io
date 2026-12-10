@@ -36,10 +36,11 @@ class AIWorkflowPilotTests(unittest.TestCase):
         article = json.loads(match.group(1))
         self.assertEqual(article['@type'], 'Article')
         self.assertEqual(article['datePublished'], '2026-11-13')
+        self.assertEqual(article['dateModified'], matches[0]['updated'])
         self.assertIn('href="/assets/visibility-projects.css?v=', html)
         self.assertNotIn('\u2014', html)
-        for anchor in ('pilot-answer', 'pilot-recorded-gap', 'pilot-protocol', 'pilot-example',
-                       'pilot-kit', 'pilot-decision'):
+        for anchor in ('pilot-answer', 'pilot-recorded-gap', 'pilot-protocol', 'pilot-order-effects',
+                       'pilot-example', 'pilot-kit', 'pilot-decision'):
             with self.subTest(anchor=anchor):
                 self.assertEqual(html.count('id="' + anchor + '"'), 1)
         root = ET.fromstring((ROOT / 'sitemap.xml').read_text(encoding='utf-8'))
@@ -47,7 +48,7 @@ class AIWorkflowPilotTests(unittest.TestCase):
         sitemap_hits = [entry for entry in root.findall(namespace + 'url')
                         if entry.findtext(namespace + 'loc') == 'https://nolankido.com' + ROUTE]
         self.assertEqual(len(sitemap_hits), 1)
-        self.assertEqual(sitemap_hits[0].findtext(namespace + 'lastmod'), '2026-11-13')
+        self.assertEqual(sitemap_hits[0].findtext(namespace + 'lastmod'), matches[0]['updated'])
         self.assertIn(ROUTE, (ROOT / 'find/index.html').read_text(encoding='utf-8'))
         self.assertIn(ROUTE, (ROOT / 'technology/feed.xml').read_text(encoding='utf-8'))
 
