@@ -114,11 +114,21 @@ Invoke-RestMethod http://127.0.0.1:1234/v1/models</code></pre>
     <div class="worksheet">
       <pre><code>py -3 downloads/local-ai-loopback-check.py --model gemma3:4b</code></pre>
     </div>
-    <p>This script prints a small JSON record with the model name, a fingerprint of the fixed prompt, measured request wall time, and token-generation counters if the runtime returns them. It records a hash of the generated text instead of echoing the output. A matching output hash is not a quality score. <strong>Human quality review remains marked not performed</strong> until someone examines the actual response against the expected facts and independently records the judgment.</p>
+    <p>This script prints a small JSON record with the model name, a fingerprint of the fixed prompt, measured request wall time, and token-generation counters if the runtime returns them. <a href="#laptop-ollama-token-rate">See how to read tokens per second and wall time</a>. It records a hash of the generated text instead of echoing the output. A matching output hash is not a quality score. <strong>Human quality review remains marked not performed</strong> until someone examines the actual response against the expected facts and independently records the judgment.</p>
     <p>The code has a safe <code>--dry-run</code> mode that I tested without a model. A mocked loopback response also exercised the request, fixed prompt, and token-rate calculation. <strong>I did not run it on my gaming laptop for this publication.</strong> I am not asserting a real 2026 laptop measurement, even if another public benchmark happens to use a similarly named model.</p>
     <p><strong>New: compare without inventing a benchmark.</strong> <a href="/downloads/local-hosted-ai-comparison-protocol.md" download>Download the local-versus-hosted testing protocol (.md)</a> and <a href="/downloads/local-hosted-ai-comparison-blank.csv" download>empty trial worksheet (.csv)</a>. Both use the same synthetic note and require separately recorded, human-reviewed results for each model. For a deliberate review of a local model reply, append <code>--show-output</code> to the script command. It shows only the response to the fixed fictional prompt and does not convert a dry run into a benchmark. <strong>No paired laptop-versus-hosted result has been measured yet.</strong></p>
     <p><strong>What to save privately after a real session:</strong> model and exact digest, runtime and driver versions, measured RAM and VRAM, quantization, context limit, prompt fingerprint, temperature, response token limit, cold versus warm runs, wall time, generation time, number of output tokens, manual quality result, and notable errors. Do not upload real prompt contents when a fingerprint and a reviewable redacted sample will do.</p>
     <p>If a command fails, preserve the error category and configuration rather than assigning a zero duration. A failed load, an API timeout, a truncated answer, and an answer containing wrong facts are four distinct outcomes.</p>
+  </div>
+</section>
+
+<section class="section folio-row" aria-labelledby="laptop-ollama-token-rate">
+  <div class="section-meta"><p class="section-label">Ollama / Timing</p></div>
+  <div class="section-content prose">
+    <h2 id="laptop-ollama-token-rate">How do you calculate Ollama tokens per second?</h2>
+    <p>Divide the number of output tokens by the time Ollama spent generating them. In the API response, <code>eval_count</code> is the output token count and <code>eval_duration</code> is generation time in nanoseconds. Divide the duration by one billion to convert it to seconds. See the <a href="https://docs.ollama.com/api/generate">Ollama Generate API reference</a>.</p>
+    <p>In a hypothetical run, Ollama generates 120 tokens in 6,000,000,000 nanoseconds. That is 6 seconds of generation, so the rate is <strong>120 ÷ 6 = 20 output tokens per second</strong>.</p>
+    <p>The <a href="#laptop-measure">loopback test</a> reports that rate as <code>tokens_per_second</code> and the elapsed request time as <code>wall_seconds</code>. If the request took 11 seconds from start to finish, record 11 seconds of wall time alongside the rate. Wall time can include model loading, prompt processing, and request overhead. Track human review and repair separately when <a href="/technology/ai-time-savings/">comparing whole-task time</a>.</p>
   </div>
 </section>
 

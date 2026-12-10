@@ -202,7 +202,7 @@
     <item>
       <title>Running local AI on an 18-inch gaming laptop.</title>
       <link>https://nolankido.com/technology/local-ai-gaming-laptop/</link>
-      <description>Run local AI on a Windows gaming laptop with Ollama or LM Studio. Check CPU and GPU loading, protect your inputs, and run a repeatable test.</description>
+      <description>Run local AI on a Windows gaming laptop with Ollama or LM Studio. Check GPU loading and measure tokens per second with a repeatable local test.</description>
       <guid isPermaLink="true">https://nolankido.com/technology/local-ai-gaming-laptop/</guid>
       <pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/technology/feed.xml">Nolan Kido | Practical AI writing</source>
