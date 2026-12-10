@@ -101,6 +101,10 @@ def check_practice_skips(page, origin):
         expect(rows.filter(has_text='Skipped for now')).to_have_count(len(cases))
         expect(rows.get_by_role('link', name=REVIEW_LESSON, exact=True)).to_have_count(0)
         expect(rows.get_by_role('link', name=DIFFERENT_QUESTION)).to_have_count(0)
+        for row, case in zip(rows.all(), cases):
+            plan = row.get_by_role('link', name='Plan this question for later (new tab)')
+            expect(plan).to_have_attribute('href', '/poker/study/#plan-exercise-' + case['id'])
+            expect(plan).to_have_attribute('target', '_blank')
         expect(page.locator('[data-drill-skip]')).to_be_hidden()
 
         enter(page, rows.first.get_by_role('button', name='Try question 1', exact=True))
@@ -361,6 +365,8 @@ def main():
                     expect(rows.get_by_role('link', name=DIFFERENT_QUESTION)).to_have_count(2)
                     first_case = UNITS[3]['cases'][0]
                     results = rows.all_inner_texts()
+                    plan = rows.first.get_by_role('link', name='Plan this question for later (new tab)')
+                    expect(plan).to_have_attribute('href', '/poker/study/#plan-exercise-' + first_case['id'])
                     check_link_tab(page, rows.first.get_by_role('link', name=REVIEW_LESSON, exact=True),
                                    origin, first_case['repair'])
                     expect(page.locator('#practice-review-title')).to_be_visible()

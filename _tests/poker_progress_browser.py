@@ -30,8 +30,13 @@ RIVER_NEXT = {
     'river:when-a-tie-folds': ('/poker/betting-with-a-purpose/#when-a-tie-folds', '#check-tie-response'),
     RIVER_RETRY: ('/poker/free-poker-learning-path/#river-raise-retry', '#check-river-raise-retry'),
 }
+QUESTION_NEXT = {
+    'question:' + case['id']: '/poker/beginner-practice/#exercise-' + case['id']
+    for unit in json.loads((ROOT / '_source/poker/beginner-practice.json').read_text())['units']
+    for case in unit['cases']
+}
 NEXT = ('foundations', 'checkpoint', 'checkpoint-hand-b') + tuple(
-    value for lesson in LESSONS for value in ('read:' + lesson, 'practice:' + lesson)) + tuple(RIVER_NEXT)
+    value for lesson in LESSONS for value in ('read:' + lesson, 'practice:' + lesson)) + tuple(RIVER_NEXT) + tuple(QUESTION_NEXT)
 
 # Retain real browser storage, Blob URLs and File reads. Only explicit failure
 # cases are replaced, and all clipboard calls stay in this isolated test context.
@@ -184,6 +189,8 @@ def state(page):
 def expected_url(token):
     if token in RIVER_NEXT:
         return RIVER_NEXT[token][0]
+    if token in QUESTION_NEXT:
+        return QUESTION_NEXT[token]
     if token == 'foundations':
         return '/poker/free-poker-learning-path/'
     if token == 'checkpoint':
@@ -748,6 +755,11 @@ def check_navigation(browser, origin, errors, report):
                 answer = destination.locator(RIVER_NEXT[token][1])
                 expect(answer.locator('summary')).to_be_visible()
                 expect(answer.locator(':scope > div')).to_be_hidden()
+            if token in QUESTION_NEXT:
+                expect(destination.locator('[data-drill-case]:visible')).to_have_count(1)
+                expect(destination.locator('#' + fragment + ' h3')).to_be_in_viewport()
+                expect(destination.locator('#' + fragment + ' [data-drill-answer]')).to_be_hidden()
+                expect(destination.locator('[data-drill-model]:visible')).to_have_count(0)
             if token == 'read:' + LESSONS[0]:
                 answer = destination.locator('#course-lesson-answer')
                 enter(destination, answer.locator('summary'))
@@ -856,6 +868,78 @@ def check_river_resume(browser, origin, errors, report):
         expect(page.locator('#progress-resume')).to_be_focused()
     finally:
         context.close()
+
+
+def check_question_plan(browser, origin, errors, report):
+    case_id = 'new-street'
+    token = 'question:' + case_id
+    exercise = origin + QUESTION_NEXT[token]
+    plan_id = '#plan-exercise-' + case_id
+    for scripting in (True, False):
+        context, source = local_context(browser, errors, width=320, scripting=scripting)
+        try:
+            source.goto(exercise)
+            item = source.locator('#exercise-' + case_id)
+            answer = item.locator('[data-drill-answer]')
+            enter(source, item.locator('[data-drill-unsure]') if scripting else answer.locator('summary'))
+            with source.expect_popup() as opening:
+                enter(source, answer.get_by_role('link', name='Plan this question for later (new tab)'))
+            desk = opening.value
+            watch_errors(desk, errors)
+            expect(desk).to_have_url(origin + ROUTE + plan_id)
+            plan = desk.locator(plan_id)
+            expect(plan).to_be_in_viewport()
+            expect(desk.locator('.progress-question-plan:visible')).to_have_count(1)
+            assert desk.evaluate('window.opener === null')
+            reflow(desk, 'practice question plan')
+            if scripting:
+                expect(desk.locator('#progress-next')).to_be_visible()
+                before = state(desk)
+                assert before['next'] == 'read:' + LESSONS[0]
+                assert stored(desk) is None
+                assert all(call['op'] == 'get' for call in desk.evaluate('__progressTest.calls'))
+                enter(desk, plan.get_by_role('button', name='Choose as my next task'))
+                selected = {**before, 'next': token}
+                assert_state(desk, selected)
+                assert stored(desk) is None
+                expect(desk.locator('#progress-resume')).to_be_focused()
+                exported = export_json(desk)
+                assert json.loads(exported) == selected
+                remember(desk)
+                desk.goto(origin + ROUTE)
+                desk.reload()
+                expect(desk.locator('#progress-next')).to_be_visible()
+                assert_state(desk, selected)
+                assert stored(desk) == selected
+                expect(desk.locator('.progress-question-plan:visible')).to_have_count(0)
+                launch = desk.locator('#progress-resume')
+            else:
+                expect(plan.get_by_role('button')).to_have_count(0)
+                launch = plan.get_by_role('link')
+            with desk.expect_popup() as opening:
+                enter(desk, launch)
+            resumed = opening.value
+            watch_errors(resumed, errors)
+            expect(resumed).to_have_url(exercise)
+            expect(resumed.locator('#exercise-' + case_id + ' h3')).to_be_in_viewport()
+            expect(resumed.locator('#exercise-' + case_id + ' [data-drill-answer] > div')).to_be_hidden()
+            if scripting:
+                expect(resumed.locator('[data-drill-model]:visible')).to_have_count(0)
+                assert stored(desk) == selected
+                remember(desk, False)
+                desk.reload()
+                expect(desk.locator('#progress-next')).to_be_visible()
+                assert_state(desk, before)
+                import_file(desk, exported)
+                expect(desk.locator('#progress-import-summary')).to_contain_text('A new betting round')
+                apply_import(desk)
+                assert_state(desk, selected)
+                assert stored(desk) is None
+            expect(answer).to_have_attribute('open', '')
+            expect(source).to_have_url(exercise)
+            report['question_plans'] += 1
+        finally:
+            context.close()
 
 
 def check_storage(browser, origin, errors, report):
@@ -1447,7 +1531,7 @@ def main():
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
     errors = []
-    report = {'layouts': 0, 'navigation': 0, 'lesson_pauses': 0, 'hand_b_plans': 0, 'river_plans': 0,
+    report = {'layouts': 0, 'navigation': 0, 'lesson_pauses': 0, 'hand_b_plans': 0, 'river_plans': 0, 'question_plans': 0,
               'import_flows': 0, 'earlier_records': 0, 'rejected_imports': 0,
               'storage': 0, 'cross_tab': 0, 'read_races': 0, 'export_failures': 0, 'fallbacks': 0}
     try:
@@ -1462,6 +1546,7 @@ def main():
                 check_lesson_pause(browser, origin, errors, report)
                 check_hand_b_plan(browser, origin, errors, report)
                 check_river_resume(browser, origin, errors, report)
+                check_question_plan(browser, origin, errors, report)
                 check_imports(browser, origin, errors, report)
                 check_earlier_progress(browser, origin, errors, report)
                 check_storage(browser, origin, errors, report)

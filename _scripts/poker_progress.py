@@ -5,6 +5,7 @@ import json
 
 import poker_course
 import poker_final_hands
+import poker_practice
 
 
 ROUTE = '/poker/study/'
@@ -38,6 +39,7 @@ COMPATIBLE_REVISIONS = {
     '636068642085a35e00cb71f585fdbf462c6da05aa608e9a344f5ea39b16478a7': 'c5f5d6c0ddc69972da463adc25a4b6d9f0afbfe3',
     'a4aa1ac1c73448d8c4e53995d1845acc0070609e628b8c7a7e431c3ab593def5': 'f71c7598d3849d1dceaf43a82e6af598a2c824fc',
     'f251c5474a2a869aa3970213b3072487c17fca6f135659d14d89600453101df8': '031d212861066c7292045cc5c0814d8fb49266a9',
+    '7067bae53fd6ef2632af2bc9b01025bcd2f8a3e23f7cc534263fa43627d624d6': 'c1dc935376edd7e26cc02beb9c3cc54ca3092d86',
 }
 STATES = (
     ('not-started', 'Not started'),
@@ -50,7 +52,8 @@ STATES = (
 def config(root):
     """Bind marks to the canonical route and the instructional material it uses."""
     course = poker_course.load(root)
-    material = {}
+    practice = poker_practice.load(root)
+    material = {'beginner-practice.json': practice}
     for name in ['beginner-course.json', 'course-lessons.json', 'final-hands.json']:
         material[name] = json.loads((root / '_source/poker' / name).read_text(encoding='utf-8'))
     for name in [r['slug'] + '.html' for r in course['lessons']] + ['beginner-checkpoint.html', 'beginner-learning-path.html']:
@@ -78,6 +81,11 @@ def config(root):
     destinations.extend(
         {'id': 'river:' + href.split('#', 1)[1], 'label': label, 'href': href}
         for label, href in (*poker_course.RIVER_PRACTICE, poker_course.RIVER_RETRY)
+    )
+    destinations.extend(
+        {'id': 'question:' + case['id'], 'label': 'Practice “' + case['title'] + '”',
+         'href': poker_practice.ROUTE + '#exercise-' + case['id']}
+        for unit in practice['units'] for case in unit['cases']
     )
     return {'format': FORMAT, 'version': VERSION, 'course': COURSE, 'revision': revision,
             'compatibleRevisions': list(COMPATIBLE_REVISIONS),
@@ -110,23 +118,31 @@ def render(root):
             f'<button type="button" value="read:{ident}" data-progress-next aria-describedby="progress-title-{ident}">Read this lesson next</button></div>'
             f'<p class="progress-state-print" id="progress-print-{ident}">Your note: Not started</p></li>'
         )
-    next_choices, river_choices, river_plans = [], [], []
+    next_choices, exercise_plans = [], []
+    exercise_choices = {'river': [], 'question': []}
     for item in data['destinations']:
         ident = escape(item['id'], quote=True)
         option = f'<option value="{ident}">{escape(item["label"])}</option>'
-        if not item['id'].startswith('river:'):
+        kind, _, case_id = item['id'].partition(':')
+        if kind not in exercise_choices:
             next_choices.append(option)
             continue
-        river_choices.append(option)
-        plan = escape(poker_course.river_plan_anchor(item['href']), quote=True)
+        exercise_choices[kind].append(option)
+        plan = poker_course.river_plan_anchor(item['href']) if kind == 'river' else poker_practice.plan_anchor(case_id)
+        plan = escape(plan, quote=True)
         exercise = new_tab_link(item['href'], item['label'], f' id="{plan}-exercise"')
-        river_plans.append(
-            f'<div class="progress-river-plan" id="{plan}"><p>{exercise}</p>'
+        persistence = ('<p class="small-copy" data-progress-enhanced hidden>Use device saving or download a progress file '
+                       'to keep your choice for a later visit.</p>') if kind == 'question' else ''
+        exercise_plans.append(
+            f'<div class="progress-{kind}-plan" id="{plan}"><p>{exercise}</p>'
             '<p class="progress-state-control" data-progress-enhanced hidden>'
             f'<button type="button" value="{ident}" data-progress-next aria-describedby="{plan}-exercise">'
-            'Choose as my next task</button></p></div>'
+            'Choose as my next task</button></p>' + persistence + '</div>'
         )
-    next_options = ''.join(next_choices) + '<optgroup label="River practice">' + ''.join(river_choices) + '</optgroup>'
+    next_options = ''.join(next_choices) + ''.join(
+        f'<optgroup label="{label}">' + ''.join(exercise_choices[kind]) + '</optgroup>'
+        for kind, label in (('river', 'River practice'), ('question', 'Practice room questions'))
+    )
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
     first = data['destinations'][0]
     return (
@@ -135,7 +151,7 @@ def render(root):
         '<h2 class="section-title" id="progress-heading">Your next Poker Foundations task.</h2>'
         '<p>Keep a place in the six lessons and choose what to revisit. These marks are your own notes, not a skill score. Reading a page or answering an exercise does not change them.</p>'
         '<p class="small-copy">Lesson and practice links open in a new tab so this desk stays open. Use these tools before or after play.</p>'
-        '<div class="progress-next">' + ''.join(river_plans) +
+        '<div class="progress-next">' + ''.join(exercise_plans) +
         '<div id="progress-next-field" data-progress-enhanced hidden><label for="progress-next">What would you like to do next?</label>'
         f'<select id="progress-next">{next_options}</select></div>'
         '<p>' + new_tab_link(first['href'], first['label'], ' class="button" id="progress-resume"') + '</p>'

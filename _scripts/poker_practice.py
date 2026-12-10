@@ -19,6 +19,10 @@ def lesson_link(slug):
     return ROUTE + '#practice-' + UNITS[LESSONS.index(slug)]
 
 
+def plan_anchor(case_id):
+    return 'plan-exercise-' + case_id
+
+
 def load(root):
     data = json.loads((root / DATA).read_text(encoding='utf-8'))
     if data.get('version') != 1 or [(u['id'], u['lesson']) for u in data['units']] != list(zip(UNITS, LESSONS)):
@@ -86,7 +90,9 @@ def render(root):
                          f'<p><a data-drill-repair href="{case["repair"]}" target="_blank" rel="noopener">'
                          'Revisit the exact lesson section (new tab)</a>.</p>'
                          f'<p><a data-drill-alternative href="{ROUTE}#exercise-{alternative}" target="_blank" rel="noopener">'
-                         'Try a different question (new tab)</a>.</p></div></details></article>')
+                         'Try a different question (new tab)</a>.</p>'
+                         f'<p><a data-drill-plan href="/poker/study/#{plan_anchor(case["id"])}" target="_blank" rel="noopener">'
+                         'Plan this question for later (new tab)</a>.</p></div></details></article>')
         units.append(f'<section class="drill-unit" id="practice-{unit["id"]}" data-drill-unit="{unit["id"]}" aria-labelledby="practice-{unit["id"]}-title">'
                      f'<h2 id="practice-{unit["id"]}-title" tabindex="-1">{number}. {escape(unit["title"])}</h2>{example}'
                      + ''.join(cases) +

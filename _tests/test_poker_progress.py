@@ -128,7 +128,7 @@ class PokerProgressTests(unittest.TestCase):
     def test_compatible_revisions_keep_existing_progress_fields_and_destinations(self):
         current = build.poker_progress.config(ROOT)
         destinations = {item['id']: item['href'] for item in current['destinations']}
-        original_ids = {ident for ident in destinations if not ident.startswith('river:')} - {'checkpoint-hand-b'}
+        original_ids = {ident for ident in destinations if not ident.startswith(('river:', 'question:'))} - {'checkpoint-hand-b'}
         revisions = current['compatibleRevisions']
         self.assertTrue(revisions)
         for revision in revisions:
@@ -159,7 +159,8 @@ class PokerProgressTests(unittest.TestCase):
         retry = {'id': 'river:river-raise-retry', 'label': 'Retry with a larger raise', 'href': retry_url}
         self.assertEqual([(item['label'], item['href']) for item in river[:-1]], list(build.poker_course.RIVER_PRACTICE))
         self.assertEqual(river[-1], retry)
-        self.assertEqual(current['destinations'], expected.pop('destinations') + [retry])
+        self.assertEqual([item for item in current['destinations'] if not item['id'].startswith('question:')],
+                         expected.pop('destinations') + [retry])
         previous_revision = expected.pop('revision')
         archived_revisions = expected.pop('compatibleRevisions')
         self.assertIn(previous_revision, current['compatibleRevisions'])
@@ -181,6 +182,29 @@ class PokerProgressTests(unittest.TestCase):
             self.assertEqual(panel.tags('button')[0]['value'], item['id'])
         course_page = self.outputs[build.output_path(retry_url.split('#', 1)[0])]
         self.assertIn('href="/poker/study/#plan-river-raise-retry">Plan this retry in the Study Desk</a>', course_page)
+
+    def test_each_practice_question_has_a_matching_study_desk_plan(self):
+        practice = build.poker_practice
+        study = self.outputs[Path('poker/study/index.html')]
+        room = self.outputs[build.output_path(practice.ROUTE)]
+        group = re.search(r'<optgroup label="Practice room questions">(.*?)</optgroup>', study, re.S)
+        self.assertIsNotNone(group)
+        questions = [case for unit in practice.load(ROOT)['units'] for case in unit['cases']]
+        self.assertEqual([option['value'] for option in Page(group[1]).tags('option')],
+                         ['question:' + case['id'] for case in questions])
+        for case in questions:
+            case_id = case['id']
+            with self.subTest(case=case_id):
+                plan_id = 'plan-exercise-' + case_id
+                panel = re.search(rf'<div class="progress-question-plan" id="{plan_id}">(.*?)</div>', study)
+                answer = re.search(rf'<article class="drill-case" id="exercise-{case_id}".*?</article>', room, re.S)
+                self.assertIsNotNone(panel)
+                self.assertIsNotNone(answer)
+                self.assertEqual(Page(panel[1]).tags('a')[0]['href'], practice.ROUTE + '#exercise-' + case_id)
+                self.assertEqual(Page(panel[1]).tags('button')[0]['value'], 'question:' + case_id)
+                plan = next(link for link in Page(answer[0]).tags('a') if 'data-drill-plan' in link)
+                self.assertEqual(plan['href'], '/poker/study/#' + plan_id)
+                self.assertEqual(plan['target'], '_blank')
 
     def test_teaching_review_remains_pending_with_the_same_mechanical_evidence(self):
         folder = '_reports/poker-teaching-review'

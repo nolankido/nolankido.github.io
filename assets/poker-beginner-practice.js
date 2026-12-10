@@ -15,7 +15,7 @@
     const cases = [...unit.querySelectorAll('[data-drill-case]')];
     return cases.length !== 3 || !unit.querySelector('[data-drill-model]') || !unit.querySelector('[data-drill-example-button]') || cases.some(el =>
       el.querySelectorAll('input[type="radio"]').length !== 3 || !['0', '1', '2'].includes(el.dataset.answer) ||
-      !el.querySelector('[data-drill-answer]') || !el.querySelector('[data-drill-alternative]') ||
+      !el.querySelector('[data-drill-answer]') || !el.querySelector('[data-drill-alternative]') || !el.querySelector('[data-drill-plan]') ||
       !el.querySelector('[data-drill-status]') || !el.querySelector('[data-drill-choices]') ||
       !el.querySelector('[data-drill-check]') || !el.querySelector('[data-drill-unsure]') || !el.querySelector('[data-drill-retry]') || !el.querySelector('[data-drill-choices-button]'));
   })) return;
@@ -166,7 +166,9 @@
           fromReview = true;
           show(true);
         });
-        li.append(' ', attempt);
+        const plan = item.el.querySelector('[data-drill-plan]').cloneNode(true);
+        plan.removeAttribute('data-drill-plan');
+        li.append(' ', attempt, ' ', plan);
       }
       if (mixed && item.revisit) {
         const followup = item.el.querySelector('[data-drill-alternative]').cloneNode(true);
