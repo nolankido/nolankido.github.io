@@ -37,11 +37,11 @@ class AIWorkflowPilotTests(unittest.TestCase):
         self.assertEqual(article['datePublished'], '2026-11-13')
         public_page = next(page for page in build.public_pages() if page['path'] == ROUTE)
         revised = public_page.get('updated', public_page['date'])
-        self.assertEqual(article.get('dateModified', article['datePublished']), revised)
+        self.assertEqual(article['dateModified'], revised)
         self.assertIn('href="/assets/visibility-projects.css?v=', html)
         self.assertNotIn('\u2014', html)
-        for anchor in ('pilot-answer', 'pilot-recorded-gap', 'pilot-protocol', 'pilot-example',
-                       'pilot-kit', 'pilot-decision'):
+        for anchor in ('pilot-answer', 'pilot-recorded-gap', 'pilot-protocol', 'pilot-order-effects',
+                       'pilot-example', 'pilot-kit', 'pilot-decision'):
             with self.subTest(anchor=anchor):
                 self.assertEqual(html.count('id="' + anchor + '"'), 1)
         root = ET.fromstring((ROOT / 'sitemap.xml').read_text(encoding='utf-8'))

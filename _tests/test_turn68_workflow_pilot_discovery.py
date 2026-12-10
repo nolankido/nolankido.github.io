@@ -129,11 +129,10 @@ class Turn68WorkflowPilotDiscovery(unittest.TestCase):
                 self.assertEqual(public.count('rel="canonical" href="https://nolankido.com' + route + '"'), 1)
         xml = ET.fromstring((ROOT / "sitemap.xml").read_text(encoding="utf-8"))
         self.assertEqual(len(list(xml)), 231)
-        for route in ("/", "/start-here/"):
+        for route in ("/", "/start-here/", "/technology/ai-workflow-pilot/"):
             rows = [node for node in xml if node.findtext("{*}loc") == "https://nolankido.com" + route]
             self.assertEqual(len(rows), 1)
             self.assertEqual(rows[0].findtext("{*}lastmod"), by_path[route]["updated"])
-        self.assertEqual(by_path["/technology/ai-workflow-pilot/"]["updated"], "2026-11-20")
 
     def test_current_generator_produces_both_unchanged_public_shapes(self):
         outputs = build.build_outputs()
