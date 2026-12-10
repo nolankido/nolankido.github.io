@@ -445,12 +445,12 @@
     "path": "/poker/betting-and-pots/",
     "title": "Bets, calls, and side pots.",
     "seo_title": "Poker Betting: Calls, Raises and Side Pots | Nolan Kido",
-    "description": "Read the amount a player actually adds, understand why a short stack can still win, and keep the pot separate from the size of a wager.",
+    "description": "See how calls and raises change the pot. Follow worked examples of side pots, uncalled chip refunds, and what happens to chips when a player folds.",
     "kicker": "Poker / Viewer library",
     "source": "poker/betting-and-pots.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-10-05",
+    "updated": "2026-12-10",
     "poker_guide": true
   },
   {
