@@ -59,6 +59,10 @@ def repair_retries(page, origin, report):
             expect(answer.locator('div')).to_be_visible()
             report['repair_retry'] += 1
 
+            hand_a = answer.get_by_role('link', name='Start Hand A (new tab)', exact=True)
+            expect(hand_a).to_have_attribute('href', ROUTE + '#course-hand')
+            expect(hand_a).to_have_attribute('target', '_blank')
+
             review = answer.get_by_role('link', name='Review this step in the lesson')
             expect(review).to_have_attribute('href', repair)
             enter(page, review)
@@ -71,6 +75,38 @@ def repair_retries(page, origin, report):
             expect(page.locator('#answer-' + label + ' > div')).to_be_hidden()
             expect(answer.locator('div')).to_be_hidden()
             report['retry_repair'] += 1
+
+
+def retry_to_hand_a(page, origin, report):
+    source_url = origin + ROUTE + '#retry-four-question'
+    destination = origin + ROUTE + '#course-hand'
+    page.goto(source_url)
+    # The next attempt should begin clean even if this tab already revealed a hand.
+    preflop = page.locator('#course-hand-a-preflop-answer')
+    enter(page, preflop.locator('summary'))
+    expect(preflop.locator(':scope > div')).to_be_visible()
+    retry = page.locator('#retry-four')
+    expect(retry.locator(':scope > div')).to_be_hidden()
+    enter(page, retry.locator('summary'))
+    with page.context.expect_page() as opening:
+        enter(page, retry.get_by_role('link', name='Start Hand A (new tab)', exact=True))
+    fresh = opening.value
+    try:
+        expect(fresh).to_have_url(destination)
+        expect(fresh.locator('#course-hand')).to_be_in_viewport()
+        expect(fresh.locator('#course-hand-a-preflop')).to_be_visible()
+        expect(fresh.locator('.course-final details[open]')).to_have_count(0)
+        expect(fresh.locator('#course-hand-a-ending > div')).to_be_hidden()
+        assert fresh.evaluate('window.opener === null')
+        enter(fresh, fresh.locator('#course-hand-a-preflop-answer > summary'))
+        expect(fresh.locator('#course-hand-a-preflop-answer > div')).to_be_visible()
+        expect(fresh.locator('#course-hand-a-flop > div')).to_be_hidden()
+        expect(fresh.locator('#course-hand-a-ending > div')).to_be_hidden()
+    finally:
+        fresh.close()
+    expect(page).to_have_url(source_url)
+    expect(retry.locator(':scope > div')).to_be_visible()
+    report['retry_to_hand_a'] += 1
 
 
 def final_hands(page, report, shots=None, width=390):
@@ -211,7 +247,7 @@ def main():
     origin = 'http://127.0.0.1:' + str(server.server_port)
     shots = Path(os.environ['SCREENSHOT_DIR']) if os.environ.get('SCREENSHOT_DIR') else None
     if shots: shots.mkdir(parents=True,exist_ok=True)
-    report = {'viewport_checks':0,'keyboard_answers':0,'lesson_arrivals':0,'search_arrivals':0,'repair_retry':0,'retry_repair':0,'connected_stops':0,'river_comparisons':0,'axe':[]}
+    report = {'viewport_checks':0,'keyboard_answers':0,'lesson_arrivals':0,'search_arrivals':0,'repair_retry':0,'retry_repair':0,'retry_to_hand_a':0,'connected_stops':0,'river_comparisons':0,'axe':[]}
     errors = []
     try:
         with sync_playwright() as pw:
@@ -265,6 +301,7 @@ def main():
             link.focus();page.keyboard.press('Enter');expect(page).to_have_url(origin+ROUTE)
             report['lesson_arrivals']+=1
             repair_retries(page, origin, report)
+            retry_to_hand_a(page, origin, report)
             for route,field,result in [('/poker/library/','#library-search','#library-grid'),('/poker/find/','#finder-search','main'),('/find/','#find-query','main')]:
                 page.goto(origin+route);page.locator(field).fill('beginner checkpoint');page.locator(field).press('Enter')
                 link=page.locator(result+' a[href="'+ROUTE+'"]:visible').first
@@ -301,6 +338,7 @@ def main():
             expect(static).to_have_url(origin+ROUTE)
             final_hands(static,report)
             repair_retries(static, origin, report)
+            retry_to_hand_a(static, origin, report)
             river_comparison_repair(static, origin)
             river_raise_practice(static, origin)
             static.goto(origin + ROUTE)
@@ -319,7 +357,7 @@ def main():
             assert static.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
             assert not errors,errors;browser.close()
     finally:server.shutdown();server.server_close()
-    print('PASS: twelve native answers, six lesson invitations, course/search discovery, retry-to-lesson returns, exact private workbook, feedback prompts and no-JavaScript reading.')
+    print('PASS: twelve native answers, six lesson invitations, course/search discovery, retry-to-lesson returns, fresh Hand A from retry feedback, exact private workbook, feedback prompts and no-JavaScript reading.')
     print(json.dumps(report,indent=2))
 
 

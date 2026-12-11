@@ -36,7 +36,8 @@ def render_retry(match):
             'Plan the changed question for later (new tab)</a>.</p></div></details>\n'
             f'<p id="retry-{label}-question" tabindex="-1">{match["prompt"]}{match["answer"]}'
             f'<p>Still unsure? <a href="{RETRY_REPAIRS[label]}">Review this step in the lesson</a>, '
-            'then try the changed question again.</p></div></details>')
+            'then try the changed question again.</p>'
+            f'<p><a href="{ROUTE}#course-hand" target="_blank" rel="noopener">Start Hand A (new tab)</a></p></div></details>')
 
 
 def decorate(page, body, root):
