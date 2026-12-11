@@ -12,11 +12,14 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / '_scripts'))
-import beginner_history
 import build
 import check_live
 import site_find
 import answer_review_history as history
+from release_snapshot import git_archive_files
+
+
+ANSWER_REVIEW_RELEASE = 'f35b1504ee921a02785bbc0402eff8fb817c8876'
 
 
 class AnswerReviewTests(unittest.TestCase):
@@ -26,31 +29,36 @@ class AnswerReviewTests(unittest.TestCase):
         cls.pages = build.public_pages()
         cls.html = cls.outputs[build.output_path(history.ROUTE)]
         cls.baseline = json.loads((ROOT / '_tests/answer-review-baseline.json').read_text())
+        paths = {'_source/pages.json'}.union(
+            *(cls.baseline[key] for key in ('files', 'bodies', 'feeds')))
+        cls.published = git_archive_files(ANSWER_REVIEW_RELEASE, paths)
 
     def test_original_files_and_identity_are_preserved_after_declared_insertions(self):
         for path, expected in self.baseline['files'].items():
-            actual = history.before(path, (ROOT / path).read_bytes())
+            actual = history.before(path, self.published[path])
             self.assertEqual(sha256(actual).hexdigest(), expected, path)
-        self.assertEqual(json.loads(history.before('_source/pages.json', (ROOT / '_source/pages.json').read_text())), self.baseline['manifest'])
+        self.assertEqual(json.loads(history.before('_source/pages.json', self.published['_source/pages.json'])), self.baseline['manifest'])
 
     def test_all_original_page_bodies_are_preserved(self):
         for path, expected in self.baseline['bodies'].items():
-            restored = history.before(path, self.outputs[Path(path)])
+            restored = history.before(path, self.published[path].decode('utf-8'))
             body = re.search(r'<body\b[^>]*>(.*?)</body>', restored, re.S)[1]
             self.assertEqual(sha256(body.encode()).hexdigest(), expected, path)
 
     def test_predecessor_view_does_not_hide_an_unmarked_article_change(self):
         path = 'notes/trustworthy-tools/index.html'
-        changed = self.outputs[Path(path)].replace('A claim small enough to check', 'An unreviewed new claim', 1)
+        published = self.published[path].decode('utf-8')
+        changed = published.replace('A claim small enough to check', 'An unreviewed new claim', 1)
+        self.assertNotEqual(changed, published)
         restored = history.before(path, changed)
         body = re.search(r'<body\b[^>]*>(.*?)</body>', restored, re.S)[1]
+        self.assertIn('An unreviewed new claim', body)
         self.assertNotEqual(sha256(body.encode()).hexdigest(), self.baseline['bodies'][path])
 
     def test_historical_feed_entries_keep_every_field_and_each_feed_scope(self):
-        historical_outputs = beginner_history.outputs(self.outputs)
         url = 'https://nolankido.com' + history.ROUTE
         for path, original in self.baseline['feeds'].items():
-            items = ET.fromstring(historical_outputs[Path(path)]).findall('./channel/item')
+            items = ET.fromstring(self.published[path]).findall('./channel/item')
             now = {i.findtext('guid'): ET.tostring(i, encoding='unicode') for i in items}
             self.assertEqual({k: v for k, v in now.items() if k != url}, original, path)
             self.assertEqual(sum(i.findtext('guid') == url for i in items), int(path in {'technology/feed.xml', 'writing.xml'}))
@@ -119,8 +127,10 @@ class AnswerReviewTests(unittest.TestCase):
         self.assertEqual(scripts, ['/assets/page-sharing.js?v=' + sha256((ROOT / 'assets/page-sharing.js').read_bytes()).hexdigest()[:12], 'https://cloud.umami.is/script.js'])
         for p in self.pages:
             self.assertEqual('/assets/answer-review.css?' in self.outputs[build.output_path(p['path'])], p['path'] == history.ROUTE)
-        for path in [history.ROUTE, '/assets/answer-review.css', '/downloads/ai-answer-review.txt', '/assets/social/check-ai-answers.png']:
-            self.assertEqual(check_live.targets()[path][0], 200)
+        targets = check_live.targets()
+        self.assertEqual(targets[history.ROUTE], (200, self.html.encode('utf-8')))
+        for path in ['assets/answer-review.css', 'downloads/ai-answer-review.txt', 'assets/social/check-ai-answers.png']:
+            self.assertEqual(targets['/' + path], (200, (ROOT / path).read_bytes()))
 
 
 if __name__ == '__main__':

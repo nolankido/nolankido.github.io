@@ -21,7 +21,25 @@ LESSONS = ('first-decisions', 'starting-hand-decisions', 'first-flop-decisions',
            'turn-and-river-decisions', 'ranges-for-beginners', 'betting-with-a-purpose')
 STATES = ('not-started', 'working', 'practiced', 'revisit')
 PRACTICE = dict(zip(LESSONS, ('one', 'two', 'three', 'four', 'five', 'six')))
-NEXT = ('foundations', 'checkpoint') + tuple(value for lesson in LESSONS for value in ('read:' + lesson, 'practice:' + lesson))
+RIVER_RETRY = 'river:river-raise-retry'
+RIVER_NEXT = {
+    'river:course-hand-call-comparison': ('/poker/beginner-checkpoint/#course-hand-call-comparison', '#course-hand-call-comparison-answer'),
+    'river:price-after-raise': ('/poker/practice-room/#price-after-raise', '#price-after-raise + p + details'),
+    'river:mixed-pot-share': ('/poker/turn-and-river-decisions/#mixed-pot-share', '#check-mixed-share'),
+    'river:weight-a-tie': ('/poker/ranges-for-beginners/#weight-a-tie', '#check-tie-weight'),
+    'river:when-a-tie-folds': ('/poker/betting-with-a-purpose/#when-a-tie-folds', '#check-tie-response'),
+    RIVER_RETRY: ('/poker/free-poker-learning-path/#river-raise-retry', '#check-river-raise-retry'),
+}
+QUESTION_NEXT = {
+    'question:' + case['id']: '/poker/beginner-practice/#exercise-' + case['id']
+    for unit in json.loads((ROOT / '_source/poker/beginner-practice.json').read_text())['units']
+    for case in unit['cases']
+}
+RETRY_NEXT = {
+    'retry:' + label: f'/poker/beginner-checkpoint/#retry-{label}-question' for label in PRACTICE.values()
+}
+NEXT = ('foundations', 'checkpoint', 'checkpoint-hand-b') + tuple(
+    value for lesson in LESSONS for value in ('read:' + lesson, 'practice:' + lesson)) + tuple(RIVER_NEXT) + tuple(QUESTION_NEXT) + tuple(RETRY_NEXT)
 
 # Retain real browser storage, Blob URLs and File reads. Only explicit failure
 # cases are replaced, and all clipboard calls stay in this isolated test context.
@@ -172,10 +190,18 @@ def state(page):
 
 
 def expected_url(token):
+    if token in RIVER_NEXT:
+        return RIVER_NEXT[token][0]
+    if token in QUESTION_NEXT:
+        return QUESTION_NEXT[token]
+    if token in RETRY_NEXT:
+        return RETRY_NEXT[token]
     if token == 'foundations':
         return '/poker/free-poker-learning-path/'
     if token == 'checkpoint':
         return '/poker/beginner-checkpoint/'
+    if token == 'checkpoint-hand-b':
+        return '/poker/beginner-checkpoint/#course-hand-b'
     kind, lesson = token.split(':', 1)
     return '/poker/' + lesson + '/#course-first-pass-title' if kind == 'read' else '/poker/beginner-checkpoint/#situation-' + PRACTICE[lesson]
 
@@ -206,9 +232,18 @@ def stored(page):
     return json.loads(text) if text is not None else None
 
 
-def reset(page):
+def review_reset(page):
     open_details(page, '#progress-storage')
     enter(page, page.locator('#progress-reset'))
+    expect(page.locator('#progress-reset')).to_have_attribute('aria-expanded', 'true')
+    expect(page.locator('#progress-reset-review')).to_be_visible()
+    expect(page.locator('#progress-reset-title')).to_be_focused()
+
+
+def reset(page):
+    review_reset(page)
+    enter(page, page.locator('#progress-confirm-reset'))
+    expect(page.locator('#progress-reset-review')).to_be_hidden()
 
 
 def request_watch(page):
@@ -245,8 +280,8 @@ def export_json(page, download=True):
     return content
 
 
-def select_export(page, content):
-    enter(page, page.locator('#progress-select-export'))
+def select_export(page, content, button='#progress-select-export'):
+    enter(page, page.locator(button))
     text = page.locator('#progress-export-text')
     expect(text).to_be_focused()
     expect(text).to_have_value(content)
@@ -264,6 +299,15 @@ def import_file(page, content, name='poker-progress.json', pending=False):
         page.wait_for_function('completed => __progressTest.finishedReads > completed', arg=completed)
     if len(data) > 8192:
         assert page.evaluate('__progressTest.readCount') == calls, 'Oversized files must be rejected before reading'
+
+
+def open_restore(page):
+    enter(page, page.get_by_role('button', name='Restore a progress file', exact=True))
+    heading = page.locator('#progress-restore-heading')
+    expect(heading).to_be_focused()
+    expect(heading).to_be_in_viewport()
+    page.keyboard.press('Tab')
+    expect(page.locator('#progress-import-file')).to_be_focused()
 
 
 def paste_import(page, content):
@@ -391,9 +435,39 @@ def check_imports(browser, origin, errors, report):
         candidate['lessons'][LESSONS[2]] = 'revisit'
         candidate['lessons'][LESSONS[4]] = 'practiced'
         candidate['next'] = 'practice:' + LESSONS[2]
+        expect(page.locator('#progress-transfer')).not_to_have_attribute('open', '')
+        open_restore(page)
+        expect(page.locator('#progress-import-preview')).to_be_hidden()
+        assert_state(page, before)
         import_file(page, json_text(candidate))
         expect(page.locator('#progress-import-preview')).to_be_visible()
-        expect(page.locator('#progress-import-lessons > li')).to_have_count(6)
+        expect(page.locator('#progress-import-summary')).to_have_text(
+            'Next task would change from “Read lesson 1: Cards, actions and the pot” '
+            'to “Practice lesson 3: Your first decisions after the flop”.'
+        )
+        expect(page.locator('#progress-import-lessons > li')).to_have_text([
+            'Cards, actions and the pot would change from Working on it to Not started.',
+            'Your first decisions after the flop would change from Not started to Revisit.',
+            'Your first range would change from Not started to Practiced.',
+        ])
+        keep_next = page.get_by_role('checkbox', name='Keep my current next task')
+        expect(keep_next).not_to_be_checked()
+        keep_next.press('Space')
+        expect(page.locator('#progress-import-summary')).to_have_text(
+            'You’ll keep “Read lesson 1: Cards, actions and the pot” as your next task.'
+        )
+        expect(page.locator('#progress-apply-import')).to_have_text('Restore lesson notes')
+        assert_state(page, before)
+        assert stored(page) is None
+        with page.expect_download() as event:
+            enter(page, page.get_by_role('link', name='Download current progress backup'))
+        backup = event.value
+        assert backup.suggested_filename == 'poker-foundations-progress-backup.json'
+        assert backup.failure() is None
+        backup_bytes = Path(backup.path()).read_bytes()
+        assert json.loads(backup_bytes) == before
+        expect(page.locator('#progress-import-preview')).to_be_visible()
+        expect(keep_next).to_be_checked()
         assert_state(page, before)
         assert stored(page) is None
         enter(page, page.locator('#progress-cancel-import'))
@@ -401,6 +475,15 @@ def check_imports(browser, origin, errors, report):
         assert_state(page, before)
         paste_import(page, json_text(candidate))
         expect(page.locator('#progress-import-preview')).to_be_visible()
+        expect(keep_next).not_to_be_checked()
+        keep_next.press('Space')
+        apply_import(page)
+        notes_only = {**candidate, 'next': before['next']}
+        assert_state(page, notes_only)
+        assert stored(page) is None
+        paste_import(page, json_text(candidate))
+        expect(keep_next).not_to_be_checked()
+        expect(page.locator('#progress-apply-import')).to_have_text('Replace the current record')
         apply_import(page)
         assert_state(page, candidate)
         expect(page.locator('#progress-remember')).not_to_be_checked()
@@ -419,13 +502,234 @@ def check_imports(browser, origin, errors, report):
         exact = json_text(candidate).encode()
         import_file(page, exact + b' ' * (8192 - len(exact)))
         expect(page.locator('#progress-import-preview')).to_be_visible()
+        expect(page.locator('#progress-import-summary')).to_have_text(
+            'The next task matches your current choice of “Practice lesson 3: Your first decisions after the flop”. '
+            'All six lesson notes match your current record.'
+        )
+        expect(page.locator('#progress-import-lessons')).to_be_hidden()
+        expect(keep_next).to_be_hidden()
         enter(page, page.locator('#progress-cancel-import'))
         paste_import(page, '{"answer":"private-import-marker"}')
         expect(page.locator('#progress-import-preview')).not_to_be_visible()
         assert_state(page, candidate)
         assert 'private-import-marker' not in export_json(page)
+        import_file(page, backup_bytes, name=backup.suggested_filename)
+        apply_import(page)
+        assert_state(page, before)
+        assert stored(page) is None
         private_actions(context, page, observed)
         report['import_flows'] += 1
+    finally:
+        context.close()
+
+
+def check_earlier_progress(browser, origin, errors, report):
+    context, page = progress_page(browser, origin, errors)
+    try:
+        observed = request_watch(page)
+        baseline = state(page)
+        config = json.loads(page.locator('#poker-progress-data').text_content())
+        earlier = copy.deepcopy(baseline)
+        earlier['revision'] = config['compatibleRevisions'][0]
+        assert earlier['revision'] != baseline['revision']
+        earlier['lessons'][LESSONS[0]] = 'practiced'
+        earlier['lessons'][LESSONS[1]] = 'revisit'
+        earlier['next'] = 'practice:' + LESSONS[1]
+        raw = json_text(earlier)
+        restored = {**earlier, 'revision': baseline['revision']}
+
+        paste_import(page, raw)
+        preview = page.locator('#progress-import-preview')
+        expect(preview).to_contain_text('from an earlier version')
+        assert_state(page, baseline)
+        enter(page, page.locator('#progress-cancel-import'))
+        expect(preview).not_to_be_visible()
+        assert_state(page, baseline)
+        import_file(page, raw)
+        expect(preview).to_contain_text('from an earlier version')
+        apply_import(page)
+        assert_state(page, restored)
+        expect(page.locator('#progress-remember')).not_to_be_checked()
+        hand_b = {**earlier, 'revision': config['compatibleRevisions'][-1], 'next': 'checkpoint-hand-b'}
+        import_file(page, json_text(hand_b))
+        expect(preview).to_contain_text('Try checkpoint Hand B')
+        expect(preview).to_contain_text('from an earlier version')
+        apply_import(page)
+        assert_state(page, {**hand_b, 'revision': baseline['revision']})
+        private_actions(context, page, observed)
+        report['earlier_records'] += 2
+    finally:
+        context.close()
+
+    # Seed only once so reload exercises the current record written by the page.
+    init = ('if (!__progressTest.get(' + json.dumps(KEY) + ')) '
+            '__progressTest.put(' + json.dumps(KEY) + ', ' + json.dumps(raw) + ');')
+    context, page = progress_page(browser, origin, errors, init=init)
+    try:
+        observed = request_watch(page)
+        assert_state(page, earlier)
+        expect(page.locator('#progress-status')).to_contain_text('from an earlier version')
+        expect(page.locator('#progress-remember')).to_be_checked()
+        assert page.evaluate('key => __progressTest.get(key)', KEY) == raw
+        assert all(call['op'] != 'set' for call in page.evaluate('__progressTest.calls'))
+
+        mark(page, LESSONS[2], 'working')
+        restored['lessons'][LESSONS[2]] = 'working'
+        assert_state(page, restored)
+        assert stored(page) == restored
+        private_actions(context, page, observed, saved=True)
+        page.reload()
+        page.wait_for_load_state('networkidle')
+        assert_state(page, restored)
+        expect(page.locator('#progress-status')).not_to_contain_text('from an earlier version')
+        report['earlier_records'] += 1
+    finally:
+        context.close()
+
+
+def check_lesson_pause(browser, origin, errors, report):
+    lesson = LESSONS[2]
+    lesson_url = origin + expected_url('read:' + lesson)
+    anchor = 'progress-title-' + lesson
+    study_url = origin + ROUTE + '#' + anchor
+    for saving, width in ((False, 320), (True, 1280)):
+        context, page = progress_page(browser, origin, errors, width)
+        try:
+            if saving:
+                mark(page, LESSONS[0], 'practiced')
+                page.locator('#progress-next').select_option('practice:' + LESSONS[0])
+                remember(page)
+            initial = state(page)
+            page.goto(lesson_url)
+            enter(page, page.locator('.course-lesson-next').get_by_role('link', name='Pause at this lesson'))
+            expect(page).to_have_url(study_url)
+            page.wait_for_load_state('networkidle')
+            heading = page.locator('#' + anchor)
+            expect(heading).to_be_in_viewport()
+            assert_state(page, initial)
+            assert stored(page) == (initial if saving else None)
+            assert all(call['op'] != 'set' for call in page.evaluate('__progressTest.calls'))
+
+            observed = request_watch(page)
+            button = heading.locator('..').get_by_role('button', name='Read this lesson next')
+            enter(page, button)
+            selected = {**initial, 'next': 'read:' + lesson}
+            assert_state(page, selected)
+            expect(page.locator('#progress-resume')).to_be_focused()
+            expect(page.locator('#progress-status')).to_contain_text('Saved on this device' if saving else 'Kept in this page')
+            assert stored(page) == (selected if saving else None)
+            reflow(page, ('lesson pause', width))
+            private_actions(context, page, observed, saved=saving)
+
+            with page.expect_popup() as pending:
+                page.keyboard.press('Enter')
+            resumed = pending.value
+            expect(resumed).to_have_url(lesson_url)
+            expect(resumed.locator('#course-first-pass-title')).to_be_visible()
+            if saving:
+                optional = '.course-first-pass .course-lesson-options'
+                open_details(resumed, optional)
+                practice_url = expected_url('practice:' + lesson)
+                enter(resumed, resumed.locator(optional).locator(f'a[href="{practice_url}"]'))
+                expect(resumed).to_have_url(origin + practice_url)
+                enter(resumed, resumed.locator('#answer-three > summary'))
+                repair = '/poker/first-flop-decisions/#made-and-drawing'
+                enter(resumed, resumed.locator(f'#answer-three a[href="{repair}"]'))
+                expect(resumed).to_have_url(origin + repair)
+                retry = '/poker/beginner-checkpoint/#retry-three-question'
+                enter(resumed, resumed.locator(f'main a[href="{retry}"]'))
+                expect(resumed).to_have_url(origin + retry)
+                expect(resumed.locator('#retry-three-question')).to_be_in_viewport()
+                expect(resumed.locator('#retry-three > div')).to_be_hidden()
+                enter(resumed, resumed.locator('#retry-three > summary'))
+                expect(resumed.locator('#retry-three > div')).to_be_visible()
+                assert stored(resumed) == selected
+            resumed.close()
+            report['lesson_pauses'] += 1
+        finally:
+            context.close()
+
+    context, page = local_context(browser, errors, width=320, scripting=False)
+    try:
+        page.goto(lesson_url)
+        enter(page, page.locator('.course-stage-end').get_by_role('link', name='Pause at this lesson'))
+        expect(page).to_have_url(study_url)
+        heading = page.locator('#' + anchor)
+        expect(heading).to_be_in_viewport()
+        row = heading.locator('..')
+        expect(row.get_by_role('link', name='Read lesson (opens in a new tab)')).to_have_attribute('href', expected_url('read:' + lesson))
+        expect(row.locator('button[data-progress-next]')).not_to_be_visible()
+        report['lesson_pauses'] += 1
+    finally:
+        context.close()
+
+
+def check_hand_b_plan(browser, origin, errors, report):
+    checkpoint = origin + '/poker/beginner-checkpoint/#course-hand-a-ending'
+    desk = origin + ROUTE + '#progress-hand-b'
+    hand_b = origin + expected_url('checkpoint-hand-b')
+    for saving, width in ((False, 320), (True, 1280)):
+        context, page = progress_page(browser, origin, errors, width)
+        try:
+            if saving:
+                mark(page, LESSONS[0], 'practiced')
+                remember(page)
+            initial = state(page)
+            page.goto(checkpoint)
+            enter(page, page.get_by_role('link', name='Plan Hand B in the Study Desk'))
+            expect(page).to_have_url(desk)
+            plan = page.locator('#progress-hand-b')
+            expect(plan).to_be_in_viewport()
+            assert_state(page, initial)
+            assert stored(page) == (initial if saving else None)
+            assert all(call['op'] != 'set' for call in page.evaluate('__progressTest.calls'))
+
+            observed = request_watch(page)
+            enter(page, plan.get_by_role('button', name='Choose Hand B as my next task'))
+            selected = {**initial, 'next': 'checkpoint-hand-b'}
+            assert_state(page, selected)
+            expect(page.locator('#progress-resume')).to_be_focused()
+            assert stored(page) == (selected if saving else None)
+            private_actions(context, page, observed, saved=saving)
+            if saving:
+                page.reload()
+                assert_state(page, selected)
+                expect(page.locator('#progress-status')).to_contain_text('Restored your saved marks and next task')
+            else:
+                assert json.loads(export_json(page, download=False)) == selected
+
+            with page.expect_popup() as opening:
+                enter(page, page.locator('#progress-resume'))
+            resumed = opening.value
+            expect(resumed).to_have_url(hand_b)
+            panel = resumed.locator('#course-hand-b')
+            expect(panel.locator(':scope > summary')).to_be_in_viewport()
+            expect(panel.locator('#course-hand-b-preflop')).to_be_hidden()
+            enter(resumed, panel.locator(':scope > summary'))
+            expect(panel.locator('#course-hand-b-preflop')).to_be_visible()
+            expect(panel.locator('details[open]')).to_have_count(0)
+            assert stored(resumed) == (selected if saving else None)
+            resumed.close()
+            report['hand_b_plans'] += 1
+        finally:
+            context.close()
+
+    context, page = local_context(browser, errors, width=320, scripting=False)
+    try:
+        page.goto(checkpoint)
+        enter(page, page.get_by_role('link', name='Plan Hand B in the Study Desk'))
+        expect(page).to_have_url(desk)
+        plan = page.locator('#progress-hand-b')
+        expect(plan.get_by_role('button')).to_have_count(0)
+        with page.expect_popup() as opening:
+            enter(page, plan.get_by_role('link', name='open Hand B (opens in a new tab)'))
+        resumed = opening.value
+        expect(resumed).to_have_url(hand_b)
+        expect(resumed.locator('#course-hand-b-preflop')).to_be_hidden()
+        enter(resumed, resumed.locator('#course-hand-b > summary'))
+        expect(resumed.locator('#course-hand-b-preflop')).to_be_visible()
+        expect(resumed.locator('#course-hand-b details[open]')).to_have_count(0)
+        report['hand_b_plans'] += 1
     finally:
         context.close()
 
@@ -451,6 +755,19 @@ def check_navigation(browser, origin, errors, report):
             fragment = urlsplit(expected_url(token)).fragment
             if fragment:
                 expect(destination.locator('#' + fragment)).to_be_visible()
+            if token in RIVER_NEXT:
+                expect(destination.locator('#' + fragment)).to_be_in_viewport()
+                answer = destination.locator(RIVER_NEXT[token][1])
+                expect(answer.locator('summary')).to_be_visible()
+                expect(answer.locator(':scope > div')).to_be_hidden()
+            if token in QUESTION_NEXT:
+                expect(destination.locator('[data-drill-case]:visible')).to_have_count(1)
+                expect(destination.locator('#' + fragment + ' h3')).to_be_in_viewport()
+                expect(destination.locator('#' + fragment + ' [data-drill-answer]')).to_be_hidden()
+                expect(destination.locator('[data-drill-model]:visible')).to_have_count(0)
+            if token in RETRY_NEXT:
+                expect(destination.locator('#' + fragment)).to_be_in_viewport()
+                expect(destination.locator('#' + fragment + ' + details > div')).to_be_hidden()
             if token == 'read:' + LESSONS[0]:
                 answer = destination.locator('#course-lesson-answer')
                 enter(destination, answer.locator('summary'))
@@ -469,8 +786,230 @@ def check_navigation(browser, origin, errors, report):
         context.close()
 
 
+def check_river_resume(browser, origin, errors, report):
+    context, page = progress_page(browser, origin, errors, width=320)
+    try:
+        initial = state(page)
+        expect(page.locator('.progress-river-plan:visible')).to_have_count(0)
+        group = page.locator('#progress-next optgroup[label="River practice"] option')
+        assert group.evaluate_all('items => items.map(item => item.value)') == list(RIVER_NEXT)
+
+        course = origin + '/poker/free-poker-learning-path/#river-practice'
+        for token, (href, _) in RIVER_NEXT.items():
+            fragment = 'plan-river-' + token.split(':', 1)[1].removeprefix('river-')
+            if token == RIVER_RETRY:
+                page.goto(origin + href)
+                link = page.get_by_role('link', name='Plan this retry in the Study Desk')
+            else:
+                page.goto(course)
+                row = page.locator('section[aria-labelledby="river-practice"] ol > li').filter(
+                    has=page.locator(f'a[href="{href}"]'))
+                link = row.get_by_role('link', name='Plan for later')
+            enter(page, link)
+            expect(page).to_have_url(origin + ROUTE + '#' + fragment)
+            plan = page.locator('#' + fragment)
+            expect(page.locator('.progress-river-plan:visible')).to_have_count(1)
+            expect(plan).to_be_in_viewport()
+            expect(plan.get_by_role('link')).to_have_attribute('href', href)
+            expect(plan.get_by_role('button')).to_have_attribute('value', token)
+            assert_state(page, initial)
+            assert stored(page) is None
+            report['river_plans'] += 1
+
+        observed = request_watch(page)
+        enter(page, plan.get_by_role('button', name='Choose as my next task'))
+        selected = {**initial, 'next': token}
+        assert_state(page, selected)
+        expect(page.locator('#progress-resume')).to_be_focused()
+        assert stored(page) is None
+        saved_file = export_json(page)
+        private_actions(context, page, observed)
+
+        remember(page)
+        page.goto(origin + '/poker/free-poker-learning-path/')
+        enter(page, page.get_by_role('link', name='Resume in the Study Desk'))
+        expect(page).to_have_url(origin + ROUTE + '#progress-resume')
+        resume = page.locator('#progress-resume')
+        expect(resume).to_be_in_viewport()
+        assert_state(page, selected)
+        assert stored(page) == selected
+        assert all(call['op'] != 'set' for call in page.evaluate('__progressTest.calls'))
+        with page.expect_popup() as pending:
+            enter(page, resume)
+        resumed = pending.value
+        expect(resumed).to_have_url(origin + expected_url(RIVER_RETRY))
+        expect(resumed.locator('#river-raise-retry')).to_be_in_viewport()
+        expect(resumed.locator('#check-river-raise-retry > div')).to_be_hidden()
+        resumed.close()
+
+        page.goto(origin + ROUTE + '#plan-river-weight-a-tie')
+        page.reload()
+        plan = page.locator('#plan-river-weight-a-tie')
+        expect(plan).to_be_in_viewport()
+        assert_state(page, selected)
+        assert stored(page) == selected
+        assert all(call['op'] != 'set' for call in page.evaluate('__progressTest.calls'))
+        enter(page, plan.get_by_role('button', name='Choose as my next task'))
+        replanned = {**initial, 'next': 'river:weight-a-tie'}
+        assert_state(page, replanned)
+        assert stored(page) == replanned
+
+        reset(page)
+        assert_state(page, initial)
+        assert stored(page) is None
+        config = json.loads(page.locator('#poker-progress-data').text_content())
+        open_restore(page)
+        assert_state(page, initial)
+        earlier = {**replanned, 'revision': config['compatibleRevisions'][-1]}
+        import_file(page, json_text(earlier))
+        expect(page.locator('#progress-import-preview')).to_contain_text('from an earlier version')
+        apply_import(page)
+        assert_state(page, replanned)
+        assert stored(page) is None
+        import_file(page, saved_file)
+        expect(page.locator('#progress-import-preview')).to_contain_text('Retry with a larger raise')
+        apply_import(page)
+        assert_state(page, selected)
+        assert stored(page) is None
+        expect(page.locator('#progress-next')).to_be_focused()
+        page.keyboard.press('Tab')
+        expect(page.locator('#progress-resume')).to_be_focused()
+    finally:
+        context.close()
+
+
+def check_question_plan(browser, origin, errors, report):
+    case_id = 'new-street'
+    token = 'question:' + case_id
+    exercise = origin + QUESTION_NEXT[token]
+    plan_id = '#plan-exercise-' + case_id
+    for scripting in (True, False):
+        context, source = local_context(browser, errors, width=320, scripting=scripting)
+        try:
+            source.goto(exercise)
+            item = source.locator('#exercise-' + case_id)
+            answer = item.locator('[data-drill-answer]')
+            enter(source, item.locator('[data-drill-unsure]') if scripting else answer.locator('summary'))
+            with source.expect_popup() as opening:
+                enter(source, answer.get_by_role('link', name='Plan this question for later (new tab)'))
+            desk = opening.value
+            watch_errors(desk, errors)
+            expect(desk).to_have_url(origin + ROUTE + plan_id)
+            plan = desk.locator(plan_id)
+            expect(plan).to_be_in_viewport()
+            expect(desk.locator('.progress-question-plan:visible')).to_have_count(1)
+            assert desk.evaluate('window.opener === null')
+            reflow(desk, 'practice question plan')
+            if scripting:
+                expect(desk.locator('#progress-next')).to_be_visible()
+                before = state(desk)
+                assert before['next'] == 'read:' + LESSONS[0]
+                assert stored(desk) is None
+                assert all(call['op'] == 'get' for call in desk.evaluate('__progressTest.calls'))
+                enter(desk, plan.get_by_role('button', name='Choose as my next task'))
+                selected = {**before, 'next': token}
+                assert_state(desk, selected)
+                assert stored(desk) is None
+                expect(desk.locator('#progress-resume')).to_be_focused()
+                exported = export_json(desk)
+                assert json.loads(exported) == selected
+                remember(desk)
+                desk.goto(origin + ROUTE)
+                desk.reload()
+                expect(desk.locator('#progress-next')).to_be_visible()
+                assert_state(desk, selected)
+                assert stored(desk) == selected
+                expect(desk.locator('.progress-question-plan:visible')).to_have_count(0)
+                launch = desk.locator('#progress-resume')
+            else:
+                expect(plan.get_by_role('button')).to_have_count(0)
+                launch = plan.get_by_role('link')
+            with desk.expect_popup() as opening:
+                enter(desk, launch)
+            resumed = opening.value
+            watch_errors(resumed, errors)
+            expect(resumed).to_have_url(exercise)
+            expect(resumed.locator('#exercise-' + case_id + ' h3')).to_be_in_viewport()
+            expect(resumed.locator('#exercise-' + case_id + ' [data-drill-answer] > div')).to_be_hidden()
+            if scripting:
+                expect(resumed.locator('[data-drill-model]:visible')).to_have_count(0)
+                assert stored(desk) == selected
+                remember(desk, False)
+                desk.reload()
+                expect(desk.locator('#progress-next')).to_be_visible()
+                assert_state(desk, before)
+                import_file(desk, exported)
+                expect(desk.locator('#progress-import-summary')).to_contain_text('A new betting round')
+                apply_import(desk)
+                assert_state(desk, selected)
+                assert stored(desk) is None
+            expect(answer).to_have_attribute('open', '')
+            expect(source).to_have_url(exercise)
+            report['question_plans'] += 1
+        finally:
+            context.close()
+
+
+def check_checkpoint_retry_plan(browser, origin, errors, report):
+    token = 'retry:four'
+    prompt = '#retry-four-question'
+    plan_id = '#plan-checkpoint-retry-four'
+    for scripting in (True, False):
+        context, source = local_context(browser, errors, width=320, scripting=scripting)
+        try:
+            source_url = origin + '/poker/beginner-checkpoint/#situation-four'
+            source.goto(source_url)
+            first_answer = source.locator('#answer-four')
+            enter(source, first_answer.locator('summary'))
+            with source.expect_popup() as opening:
+                enter(source, first_answer.get_by_role('link', name='Plan the changed question for later (new tab)'))
+            desk = opening.value
+            watch_errors(desk, errors)
+            expect(desk).to_have_url(origin + ROUTE + plan_id)
+            plan = desk.locator(plan_id)
+            expect(plan).to_be_in_viewport()
+            expect(desk.locator('.progress-question-plan:visible')).to_have_count(1)
+            assert desk.evaluate('window.opener === null')
+            reflow(desk, 'checkpoint retry plan')
+            if scripting:
+                expect(desk.locator('#progress-next')).to_be_visible()
+                assert state(desk)['next'] == 'read:' + LESSONS[0] and stored(desk) is None
+                assert all(call['op'] == 'get' for call in desk.evaluate('__progressTest.calls'))
+                mark(desk, LESSONS[3], 'revisit')
+                original = state(desk)
+                enter(desk, plan.get_by_role('button', name='Choose as my next task'))
+                selected = {**original, 'next': token}
+                assert_state(desk, selected)
+                assert stored(desk) is None
+                assert json.loads(export_json(desk)) == selected
+                remember(desk)
+                desk.reload()
+                expect(desk.locator('#progress-next')).to_be_visible()
+                assert_state(desk, selected)
+                assert stored(desk) == selected
+                launch = desk.locator('#progress-resume')
+            else:
+                expect(plan.get_by_role('button')).to_have_count(0)
+                launch = plan.get_by_role('link')
+            with desk.expect_popup() as opening:
+                enter(desk, launch)
+            resumed = opening.value
+            watch_errors(resumed, errors)
+            expect(resumed).to_have_url(origin + RETRY_NEXT[token])
+            expect(resumed.locator(prompt)).to_be_in_viewport()
+            expect(resumed.locator(prompt)).to_be_focused()
+            expect(resumed.locator('#retry-four > div')).to_be_hidden()
+            resumed.keyboard.press('Tab')
+            expect(resumed.locator('#retry-four > summary')).to_be_focused()
+            expect(first_answer).to_have_attribute('open', '')
+            expect(source).to_have_url(source_url)
+            report['checkpoint_retry_plans'] += 1
+        finally:
+            context.close()
+
+
 def check_storage(browser, origin, errors, report):
-    context, page = progress_page(browser, origin, errors)
+    context, page = progress_page(browser, origin, errors, width=320)
     try:
         baseline = state(page)
         mark(page, LESSONS[0], 'working')
@@ -499,21 +1038,55 @@ def check_storage(browser, origin, errors, report):
         assert len([call for call in page.evaluate('__progressTest.calls') if call['op'] == 'set']) == writes
         candidate = copy.deepcopy(expected)
         candidate['lessons'][LESSONS[3]] = 'practiced'
+        candidate['next'] = RIVER_RETRY
         import_file(page, json_text(candidate))
         assert stored(page) == expected
+        keep_next = page.get_by_role('checkbox', name='Keep my current next task')
+        keep_next.press('Space')
+        expect(page.locator('#progress-import-summary')).to_contain_text('You’ll keep “Try the beginner checkpoint”')
+        reflow(page, 'keep current next task')
+        assert stored(page) == expected
         apply_import(page)
+        restored = {**candidate, 'next': expected['next']}
         expect(page.locator('#progress-remember')).to_be_checked()
-        assert stored(page) == candidate
+        assert_state(page, restored)
+        assert stored(page) == restored
+        private_actions(context, page, observed, saved=True)
+        page.reload()
+        page.wait_for_load_state('networkidle')
+        assert_state(page, restored)
+        expect(page.locator('#progress-remember')).to_be_checked()
+        observed = request_watch(page)
         remember(page, False)
         expect(page.locator('#progress-remember')).not_to_be_checked()
         assert stored(page) is None
-        assert_state(page, candidate)
+        assert_state(page, restored)
         writes = len([call for call in page.evaluate('__progressTest.calls') if call['op'] == 'set'])
         mark(page, LESSONS[5], 'working')
         assert len([call for call in page.evaluate('__progressTest.calls') if call['op'] == 'set']) == writes
         remember(page)
         page.evaluate('__progressTest.put("unrelated-browser-record", "keep this")')
+        before_reset = state(page)
+        review_reset(page)
+        reflow(page, 'review reset')
+        assert_state(page, before_reset)
+        assert stored(page) == before_reset
+        with page.expect_download() as pending:
+            enter(page, page.locator('#progress-reset-backup'))
+        backup = pending.value
+        assert backup.suggested_filename == 'poker-foundations-progress-backup.json'
+        assert backup.failure() is None
+        assert json.loads(Path(backup.path()).read_bytes()) == before_reset
+        expect(page.locator('#progress-reset-review')).to_be_visible()
+        enter(page, page.locator('#progress-cancel-reset'))
+        expect(page.locator('#progress-reset-review')).to_be_hidden()
+        expect(page.locator('#progress-reset')).to_have_attribute('aria-expanded', 'false')
+        expect(page.locator('#progress-reset')).to_be_focused()
+        expect(page.locator('#progress-remember')).to_be_checked()
+        assert_state(page, before_reset)
+        assert stored(page) == before_reset
         reset(page)
+        expect(page.locator('#progress-next')).to_be_focused()
         assert_state(page, baseline)
         expect(page.locator('#progress-remember')).not_to_be_checked()
         assert stored(page) is None
@@ -770,6 +1343,39 @@ def check_cross_tab(browser, origin, errors, report):
             expect(page.locator('#' + target)).to_be_visible()
             assert_state(page, baseline)
             assert stored(page) is None
+        mark(page, LESSONS[0], 'working')
+        remember(page)
+        companion.reload()
+        companion.wait_for_load_state('networkidle')
+        expect(companion.locator('#progress-remember')).to_be_checked()
+        page.evaluate('__progressTest.holdStorage = true')
+        review_reset(page)
+        mark(companion, LESSONS[3], 'practiced')
+        latest = state(companion)
+        enter(page, page.locator('#progress-confirm-reset'))
+        expect(page.locator('#progress-reset-review')).to_be_hidden()
+        expect(page.locator('#progress-reset')).to_be_focused()
+        expect(page.locator('#progress-remember')).to_be_checked()
+        expect(page.locator('#progress-status')).to_contain_text('Progress updated in another tab')
+        assert_state(page, latest)
+        assert stored(page) == latest
+        page.evaluate('__progressTest.holdStorage = false; __progressTest.deliverStorage()')
+
+        reset(companion)
+        expect(page.locator('#progress-remember')).not_to_be_checked()
+        mark(page, LESSONS[0], 'revisit')
+        temporary = state(page)
+        page.evaluate('__progressTest.holdStorage = true')
+        review_reset(page)
+        mark(companion, LESSONS[1], 'practiced')
+        remember(companion)
+        latest = state(companion)
+        enter(page, page.locator('#progress-confirm-reset'))
+        expect(page.locator('#progress-reset-review')).to_be_hidden()
+        expect(page.locator('#progress-remember')).not_to_be_checked()
+        expect(page.locator('#progress-status')).to_contain_text('A different saved record is available in this browser')
+        assert_state(page, temporary)
+        assert stored(page) == latest
         report['cross_tab'] += 1
     finally:
         context.close()
@@ -880,9 +1486,25 @@ def check_export_recovery(browser, origin, errors, report):
                 content = export_json(page, download=False)
                 select_export(page, content)
                 assert page.get_by_label('Complete progress file', exact=True).count() == 1
+                enter(page, page.locator('#progress-transfer > summary'))
+                review_reset(page)
+                expect(page.locator('#progress-reset-backup')).to_be_hidden()
+                assert page.locator('#progress-reset-backup').get_attribute('href') is None
+                select_export(page, content, button='#progress-reset-backup-text')
+                expect(page.locator('#progress-reset-review')).to_be_visible()
+                enter(page, page.locator('#progress-cancel-reset'))
                 candidate = state(page)
                 candidate['lessons'][LESSONS[3]] = 'revisit'
                 paste_import(page, json_text(candidate))
+                expect(page.locator('#progress-import-summary')).to_contain_text('The next task matches')
+                expect(page.locator('#progress-import-lessons > li')).to_have_text([
+                    'The turn, river and showdown would change from Not started to Revisit.',
+                ])
+                expect(page.locator('#progress-import-backup')).to_be_hidden()
+                assert page.locator('#progress-import-backup').get_attribute('href') is None
+                select_export(page, content, button='#progress-import-backup-text')
+                expect(page.locator('#progress-import-preview')).to_be_visible()
+                reflow(page, ('restore backup', fault, replacement))
                 apply_import(page)
                 assert_state(page, candidate)
                 assert stored(page) is None
@@ -893,6 +1515,8 @@ def check_export_recovery(browser, origin, errors, report):
                 recovered = export_json(page)
                 assert recovered != content
                 active = page.locator('#progress-download').get_attribute('href')
+                expect(page.locator('#progress-import-backup')).to_have_attribute('href', active)
+                expect(page.locator('#progress-reset-backup')).to_have_attribute('href', active)
                 objects = page.evaluate('({created: __progressTest.created, revoked: __progressTest.revoked})')
                 assert all(url == active or url in objects['revoked'] for url in objects['created'])
                 private_actions(context, page, observed)
@@ -907,10 +1531,12 @@ def check_fallbacks(browser, origin, errors, report):
         if mode == 'blocked-script':
             context.route('**/poker-progress.js*', lambda route: route.abort())
         try:
-            load(page, origin)
+            page.goto(origin + '/poker/free-poker-learning-path/')
+            enter(page, page.get_by_role('link', name='Resume in the Study Desk'))
+            expect(page).to_have_url(origin + ROUTE + '#progress-resume')
             expect(page.locator('#course-progress')).to_be_visible()
             expect(page.locator('#progress-fallback')).to_be_visible()
-            expect(page.locator('#progress-resume')).to_be_visible()
+            expect(page.locator('#progress-resume')).to_be_in_viewport()
             assert page.locator('#course-progress select:visible, #course-progress input:visible, #course-progress textarea:visible, #course-progress button:visible').count() == 0
             assert page.locator('#course-progress [data-progress-read]:visible').count() == 6
             assert page.locator('#course-progress [data-progress-practice]:visible').count() == 6
@@ -928,6 +1554,35 @@ def check_fallbacks(browser, origin, errors, report):
             with page.expect_download() as pending:
                 enter(page, page.locator('#course-progress a[download][href="/downloads/poker-beginner-study-card.txt"]'))
             assert Path(pending.value.path()).read_bytes() == (ROOT / 'downloads/poker-beginner-study-card.txt').read_bytes()
+            enter(page, page.locator('#progress-fallback a'))
+            expect(page).to_have_url(origin + '/poker/free-poker-learning-path/#river-practice')
+            enter(page, page.locator('section[aria-labelledby="river-practice"] ol > li').nth(1)
+                  .get_by_role('link', name='Plan for later'))
+            expect(page).to_have_url(origin + ROUTE + '#plan-river-price-after-raise')
+            plan = page.locator('#plan-river-price-after-raise')
+            expect(plan).to_be_in_viewport()
+            expect(plan.get_by_role('button')).to_have_count(0)
+            with page.expect_popup() as pending:
+                enter(page, plan.get_by_role('link', name='Price a call after a raise (opens in a new tab)'))
+            destination = pending.value
+            expect(destination).to_have_url(origin + expected_url('river:price-after-raise'))
+            expect(destination.locator('#price-after-raise')).to_be_in_viewport()
+            expect(destination.locator('#price-after-raise + p + details').locator(':scope > div')).to_be_hidden()
+            destination.close()
+            retry_url, answer = RIVER_NEXT[RIVER_RETRY]
+            page.goto(origin + retry_url)
+            enter(page, page.get_by_role('link', name='Plan this retry in the Study Desk'))
+            expect(page).to_have_url(origin + ROUTE + '#plan-river-raise-retry')
+            retry_plan = page.locator('#plan-river-raise-retry')
+            expect(retry_plan).to_be_in_viewport()
+            expect(retry_plan.get_by_role('button')).to_have_count(0)
+            with page.expect_popup() as pending:
+                enter(page, retry_plan.get_by_role('link', name='Retry with a larger raise (opens in a new tab)'))
+            destination = pending.value
+            expect(destination).to_have_url(origin + retry_url)
+            expect(destination.locator('#river-raise-retry')).to_be_in_viewport()
+            expect(destination.locator(answer + ' > div')).to_be_hidden()
+            destination.close()
             report['fallbacks'] += 1
         finally:
             context.close()
@@ -942,7 +1597,8 @@ def main():
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
     errors = []
-    report = {'layouts': 0, 'navigation': 0, 'import_flows': 0, 'rejected_imports': 0,
+    report = {'layouts': 0, 'navigation': 0, 'lesson_pauses': 0, 'hand_b_plans': 0, 'river_plans': 0, 'question_plans': 0, 'checkpoint_retry_plans': 0,
+              'import_flows': 0, 'earlier_records': 0, 'rejected_imports': 0,
               'storage': 0, 'cross_tab': 0, 'read_races': 0, 'export_failures': 0, 'fallbacks': 0}
     try:
         with sync_playwright() as playwright:
@@ -953,7 +1609,13 @@ def main():
             try:
                 check_ui(browser, origin, errors, report, shots)
                 check_navigation(browser, origin, errors, report)
+                check_lesson_pause(browser, origin, errors, report)
+                check_hand_b_plan(browser, origin, errors, report)
+                check_river_resume(browser, origin, errors, report)
+                check_question_plan(browser, origin, errors, report)
+                check_checkpoint_retry_plan(browser, origin, errors, report)
                 check_imports(browser, origin, errors, report)
+                check_earlier_progress(browser, origin, errors, report)
                 check_storage(browser, origin, errors, report)
                 check_cross_tab(browser, origin, errors, report)
                 check_read_races(browser, origin, errors, report)

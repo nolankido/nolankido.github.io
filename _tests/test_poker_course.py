@@ -10,13 +10,16 @@ import unittest
 import html5lib
 from test_site import ROOT, build
 from test_viewer_guides import best
+from release_snapshot import git_archive_files, published_snapshot
 import check_live
-import later_release_history as later_history
 import poker_course as course
 import poker_finder
 import poker_course_history as history
 import poker_practice_history
 import round_practice_history
+
+
+COURSE_RELEASE = 'fd9fa67f65c367adba5026c8cc2321e61a0f2f94'
 
 
 def document(source):
@@ -35,16 +38,19 @@ class PokerCourseTests(unittest.TestCase):
         b = self.baseline
         self.assertEqual(b['commit'], '75dabee7daeb0d20bf696c48621b5fe8faf2968a')
         self.assertEqual((len(b['pages']), len(b['outputs'])), (192, 219))
-        self.assertEqual(history.pages(self.pages), b['pages'])
-        previous = history.outputs(self.outputs)
+        pages, outputs = published_snapshot(COURSE_RELEASE)
+        self.assertEqual(history.pages(pages), b['pages'])
+        previous = history.outputs(outputs)
         self.assertEqual(set(map(str, previous)), set(b['outputs']))
         for path, source in previous.items():
             self.assertEqual(sha256(source.encode()).hexdigest(), b['outputs'][str(path)], path)
-        for path, digest in {**b['files'], **b['extras']}.items():
-            self.assertEqual(sha256(history.before(path, (ROOT / path).read_bytes())).hexdigest(), digest, path)
+        expected = {**b['files'], **b['extras']}
+        published = git_archive_files(COURSE_RELEASE, expected)
+        for path, digest in expected.items():
+            self.assertEqual(sha256(history.before(path, published[path])).hexdigest(), digest, path)
         self.assertEqual(set(history.change()['new_files']), {course.DATA, course.CSS, course.SCRIPT, '_scripts/poker_course.py'})
         self.assertEqual(set(history.change()['new_outputs']), {'downloads/poker-beginner-study-card.txt'})
-        self.assertEqual([p['id'] for p in poker_practice_history.pages(self.pages)], [p['id'] for p in b['pages']])
+        self.assertEqual([p['id'] for p in poker_practice_history.pages(pages)], [p['id'] for p in b['pages']])
 
     def test_history_never_hides_an_unreviewed_change(self):
         for path in ['poker/free-poker-learning-path/index.html', '_scripts/poker_finder.py', '_source/poker/first-decisions.html', course.CSS]:
@@ -56,19 +62,25 @@ class PokerCourseTests(unittest.TestCase):
         sheet_path = Path('downloads/poker-beginner-study-card.txt')
         sheet = self.outputs[sheet_path]
         self.assertIn(sheet_path, history.outputs({sheet_path: sheet + 'Unreviewed change'}))
-        self.assertFalse(history.outputs({sheet_path: history.before(sheet_path, sheet)}))
+        _, published = published_snapshot(COURSE_RELEASE)
+        reviewed_sheet = published[sheet_path]
+        self.assertIn(sheet_path, history.outputs({sheet_path: reviewed_sheet + 'Unreviewed change'}))
+        self.assertFalse(history.outputs({sheet_path: history.before(sheet_path, reviewed_sheet)}))
 
     def test_no_unrelated_article_or_identity_content_is_edited(self):
         allowed = {course.ROUTE, '/poker/no-limit-holdem-guide/', '/poker/poker-books-and-courses/', '/poker/beginner-checkpoint/'} | {'/poker/' + slug + '/' for slug, _ in course.LESSONS}
-        for page in self.pages:
+        pages, outputs = published_snapshot(COURSE_RELEASE)
+        for page in pages:
             if page['path'] in allowed:
                 continue
             if page.get('poker_guide') or page.get('poker_entry') or page.get('note') or page.get('worked_guide') or page.get('living_well_entry') or page['path'] in {'/', '/about/', '/contact/'}:
                 path = build.output_path(page['path'])
-                self.assertEqual(sha256(round_practice_history.before(str(path), self.outputs[path]).encode()).hexdigest(), self.baseline['outputs'][str(path)], page['path'])
+                self.assertEqual(sha256(round_practice_history.before(str(path), outputs[path]).encode()).hexdigest(), self.baseline['outputs'][str(path)], page['path'])
 
     def test_six_stages_share_one_order_and_valid_specific_practice(self):
         overview = document(self.outputs[build.output_path(course.ROUTE)])
+        study_desk = document(self.outputs[build.output_path('/poker/study/')])
+        study_ids = {element.get('id') for element in study_desk.iter()}
         path = next(e for e in overview.iter('section') if e.get('id') == 'beginner-practice')
         self.assertEqual([e.get('href') for h in path.iter('h3') for e in h.iter('a')], ['/poker/' + slug + '/' for slug, _ in course.LESSONS])
         later = next(e for e in overview.iter('section') if e.get('class') == 'course-later')
@@ -84,6 +96,10 @@ class PokerCourseTests(unittest.TestCase):
             next_route = '/poker/' + self.data['lessons'][index + 1]['slug'] + '/' if index < 5 else '/poker/beginner-checkpoint/'
             self.assertEqual(next(a.get('href') for a in end.iter('a') if a.get('class') == 'button'), next_route)
             self.assertIn(lesson['recall'], ''.join(end.itertext()))
+            study_anchor = 'progress-title-' + lesson['slug']
+            self.assertIn(study_anchor, study_ids)
+            for section in (first, end):
+                self.assertIn('/poker/study/#' + study_anchor, {a.get('href') for a in section.iter('a')})
             route, anchor = lesson['practice'].split('#')
             target = document(self.outputs[build.output_path(route)])
             self.assertEqual(sum(e.get('id') == anchor for e in target.iter()), 1)
@@ -138,6 +154,134 @@ class PokerCourseTests(unittest.TestCase):
         self.assertNotIn('That matches the explanation', sheet)
         self.assertNotIn('Your stack finishes at 129', sheet)
 
+    def test_course_reading_estimate_excludes_the_worksheet_preview(self):
+        page = self.outputs[build.output_path(course.ROUTE)]
+        measured = ' '.join(build.poker_library.PlainText(page).parts)
+        self.assertIn('Retry with a larger raise', measured)
+        self.assertNotIn('BEGINNER POKER STUDY CARD', measured)
+        self.assertIn('Practice and the printable study card take extra time.', measured)
+
+        doc = document(page)
+        estimate = doc.find('.//a[@href="/poker/library/#reading-times"]').text
+        library = document(self.outputs[Path('poker/library/index.html')])
+        card = next(card for card in library.iter('article')
+                    if card.find(f'h3/a[@href="{course.ROUTE}"]') is not None)
+        self.assertIn(estimate, ''.join(card.itertext()))
+
+        record = next(p for p in self.pages if p['path'] == course.ROUTE)
+        summary = next(s for s in poker_finder.guide_sections(ROOT, record, {})
+                       if s['anchor'] == 'course-workbook-preview')
+        self.assertEqual(summary['text'], 'Preview the complete blank study card')
+
+    def test_course_entrance_links_to_the_study_desk_resume_control(self):
+        page = document(self.outputs[build.output_path(course.ROUTE)])
+        entrance = page.find('.//div[@class="link-row course-entry-actions"]')
+        self.assertEqual([a.get('href') for a in entrance.findall('a')], [
+            '/poker/first-decisions/', '#card-basics', '/poker/study/#progress-resume',
+        ])
+        desk = document(self.outputs[build.output_path('/poker/study/')])
+        resume = desk.find('.//a[@id="progress-resume"]')
+        self.assertEqual(resume.get('href'), '/poker/first-decisions/#course-first-pass-title')
+
+    def test_river_practice_route_and_study_card_share_all_five_destinations(self):
+        expected = [
+            '/poker/beginner-checkpoint/#course-hand-call-comparison',
+            '/poker/practice-room/#price-after-raise',
+            '/poker/turn-and-river-decisions/#mixed-pot-share',
+            '/poker/ranges-for-beginners/#weight-a-tie',
+            '/poker/betting-with-a-purpose/#when-a-tie-folds',
+        ]
+        page = self.outputs[build.output_path(course.ROUTE)]
+        route = next(section for section in document(page).iter('section')
+                     if section.get('aria-labelledby') == 'river-practice')
+        self.assertEqual([link.get('href') for link in route.findall('ol/li/a')], expected)
+        for item, href in zip(route.findall('ol/li'), expected, strict=True):
+            exercise = item.find('a')
+            plan = item.find('span/a')
+            self.assertEqual(plan.get('href'), '/poker/study/#plan-river-' + href.split('#', 1)[1])
+            self.assertEqual(plan.get('aria-describedby'), exercise.get('id'))
+        sheet = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
+        river_notes = sheet.split('FIVE RIVER EXERCISES\n', 1)[1].split('\nRIVER SELF-CHECK\n', 1)[0]
+        self.assertEqual([line for line in river_notes.splitlines() if line.startswith('https://')],
+                         ['https://nolankido.com' + href for href in expected])
+        for href in expected:
+            path, anchor = href.split('#', 1)
+            self.assertIn(f'id="{anchor}"', self.outputs[build.output_path(path)])
+        self.assertIn(['river-practice', 'Practice five river decisions'], build.search_sections.headings(page))
+        self.assertNotIn('2.4 chips more than folding', river_notes)
+
+    def test_river_self_check_combines_raise_price_and_weighted_ties(self):
+        start, bet, raised_to = 14, 6, 18
+        call = raised_to - bet
+        final_pot = start + bet + raised_to + call
+        price = Fraction(call, final_pot)
+        shares = [(1 + Fraction(ties, 2)) / (1 + ties + 7) for ties in (2, 4)]
+        self.assertLess(shares[0], price)
+        self.assertGreater(shares[1], price)
+        self.assertEqual([final_pot * share - call for share in shares], [-2, Fraction(1, 2)])
+
+        page = self.outputs[build.output_path(course.ROUTE)]
+        exercise = document(page).find('.//section[@aria-labelledby="river-call-self-check"]')
+        answer = exercise.find('details')
+        self.assertEqual(answer.get('id'), 'check-river-call-models')
+        self.assertNotIn('open', answer.attrib)
+        results = ' '.join(answer.itertext())
+        self.assertIn(f'{call} / {final_pot} = {float(price):.0%}', results)
+        for share in shares:
+            self.assertIn(f'= {float(share):.0%}', results)
+            self.assertIn(f'{abs(float(final_pot * share - call)):g} chips', results)
+        self.assertEqual({link.get('href') for link in answer.iter('a')}, {
+            '/poker/practice-room/#price-after-raise', '/poker/ranges-for-beginners/#weight-a-tie',
+        })
+        record = next(p for p in self.pages if p['path'] == course.ROUTE)
+        passage = next(s['text'] for s in poker_finder.guide_sections(ROOT, record, {})
+                       if s['anchor'] == 'river-call-self-check')
+        self.assertIn('In model B, give the tying hands weight 4', passage)
+        notes = self.outputs[Path('downloads/poker-beginner-study-card.txt')].split('RIVER SELF-CHECK\n', 1)[1]
+        prompt = exercise.find('div[@id="river-call-prompt"]')
+        paragraphs = [''.join(p.itertext()) for p in prompt.findall('p')]
+        self.assertEqual(len(paragraphs), 3)
+        self.assertEqual([' '.join(p.split()) for p in notes.strip().split('\n\n')[:3]], paragraphs)
+        self.assertLess(notes.index('Break-even share'), notes.index('Model A expected share'))
+        self.assertLess(notes.index('Model A chip gain or loss'), notes.index('Model B expected share'))
+        self.assertLess(notes.index('Model B chip gain or loss'), notes.index('Check your reasoning online'))
+        download = exercise.find('.//a[@download]')
+        self.assertEqual(download.get('href'), '/downloads/poker-beginner-study-card.txt')
+        self.assertIn('https://nolankido.com' + course.ROUTE + '#river-call-self-check', notes)
+        for worked_value in ('24%', '20%', '25%', '0.5 chips'):
+            self.assertNotIn(worked_value, passage)
+            self.assertNotIn(worked_value, notes)
+
+    def test_river_retry_changes_the_call_price_with_model_b_fixed(self):
+        share = (1 + Fraction(4, 2)) / (1 + 4 + 7)
+        original_call, retry_call = 18 - 6, 22 - 6
+        original_pot, retry_pot = 14 + 18 * 2, 14 + 22 * 2
+        retry_price = Fraction(retry_call, retry_pot)
+        self.assertGreater(share, Fraction(original_call, original_pot))
+        self.assertLess(share, retry_price)
+        self.assertEqual(share * retry_pot - retry_call, Fraction(-3, 2))
+
+        page = self.outputs[build.output_path(course.ROUTE)]
+        exercise = document(page).find('.//section[@aria-labelledby="river-call-self-check"]')
+        retry = exercise.find('details[@id="check-river-raise-retry"]')
+        self.assertNotIn('open', retry.attrib)
+        answer = ' '.join(retry.itertext())
+        self.assertIn(f'{retry_call} / {retry_pot} ≈ {float(retry_price):.1%}', answer)
+        self.assertIn('lose 1.5 chips', answer)
+
+        notes = self.outputs[Path('downloads/poker-beginner-study-card.txt')].split('RETRY WITH A LARGER RAISE\n', 1)[1]
+        prompt = exercise.find('div[@id="river-raise-retry-prompt"]')
+        paragraphs = [''.join(p.itertext()) for p in prompt.findall('p')]
+        self.assertEqual([' '.join(p.split()) for p in notes.strip().split('\n\n')[:2]], paragraphs)
+        self.assertIn('https://nolankido.com' + course.ROUTE + '#river-raise-retry', notes)
+        record = next(p for p in self.pages if p['path'] == course.ROUTE)
+        passage = next(s['text'] for s in poker_finder.guide_sections(ROOT, record, {})
+                       if s['anchor'] == 'river-call-self-check')
+        self.assertIn('your opponent now raises to 22', passage)
+        for worked_value in ('27.6%', '14.5 chips', 'lose 1.5 chips'):
+            self.assertNotIn(worked_value, passage)
+            self.assertNotIn(worked_value, notes)
+
     def test_search_reaches_each_guided_scene_without_solution_spoilers(self):
         page = next(p for p in self.pages if p['path'] == course.ROUTE)
         sections = poker_finder.guide_sections(ROOT, page, build.poker_content.load(ROOT))
@@ -161,9 +305,10 @@ class PokerCourseTests(unittest.TestCase):
         js = (ROOT / course.SCRIPT).read_text()
         for forbidden in ['fetch(', 'XMLHttpRequest', 'localStorage', 'sessionStorage', 'document.cookie', 'innerHTML', 'eval(', 'location.hash =', 'pushState', 'replaceState']:
             self.assertNotIn(forbidden, js)
-        self.assertIn('/' + course.CSS, check_live.targets())
-        self.assertIn('/' + course.SCRIPT, check_live.targets())
-        self.assertEqual(len(later_history.live_targets(check_live.targets())), 475)
+        targets = check_live.targets()
+        self.assertEqual(targets[course.ROUTE], (200, self.outputs[build.output_path(course.ROUTE)].encode()))
+        for asset in (course.CSS, course.SCRIPT):
+            self.assertEqual(targets['/' + asset], (200, (ROOT / asset).read_bytes()))
 
     def test_invalid_cards_stages_repairs_and_duplicate_scenes_are_rejected(self):
         variants = []

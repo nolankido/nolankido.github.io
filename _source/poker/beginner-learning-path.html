@@ -41,5 +41,49 @@
 <section class="viewer-example" aria-labelledby="course-finish"><h2 id="course-finish">Finish the course. Choose your next step.</h2>
 <p>After the six lessons, <a href="/poker/beginner-checkpoint/#course-hand">explain one complete hand at the beginner checkpoint</a> with the lessons closed. Give a reason at each street before opening feedback or the result. Hand A connects the six skills; try the changed Hand B on a later visit. Individual checkpoint questions remain available when you want to practice one skill.</p>
 <p>If an explanation is still difficult, follow its repair link and try again. If you can explain the changed situation, choose one next task below. There is no certificate or required purchase.</p>
+<p>Want to work on river decisions? <a href="#river-practice">Choose from five connected river exercises</a>.</p>
 <ul><li><strong>Keep practicing:</strong> use <a href="/poker/beginner-practice/">one mixed set in the beginner practice room</a>, then keep one question to revisit.</li><li><strong>Prepare for a first game:</strong> use the <a href="/poker/getting-started/">first-session guide</a> to choose a format and check its procedures and full cost. You can keep practicing without a wager.</li><li><strong>Follow a video:</strong> open the <a href="/poker/start-here/">poker viewer guide</a> and describe one hand before looking at its result.</li><li><strong>Study further:</strong> choose <a href="/poker/cash-game-study-path/">the cash-game study path</a> or <a href="/poker/first-live-tournament/">first live tournament preparation</a> when you have a question in that format.</li><li><strong>After the basics:</strong> <a href="/poker/10bb/#six-checks">Written 10 BB Playbook: six fictional ICM checks</a>, not a real-hand solver verdict.</li></ul>
 <p><a href="/contact/">Tell me which explanation was unclear</a>. Include the lesson and the point where you got stuck; keep your private study notes to yourself.</p></section>
+<section class="viewer-example" aria-labelledby="river-practice">
+<h2 id="river-practice">Practice five river decisions</h2>
+<p>Start with one exercise and give your reason before opening its answer. Follow the links in order to work from the price of a call to the choice between checking and betting.</p>
+<!-- River practice links -->
+<p><a href="/downloads/poker-beginner-study-card.txt" download>Keep the list on the blank study card (TXT)</a> and write down one assumption that changed your answer.</p>
+<p>Use “Plan for later” beside an exercise to choose it as your next task in the Study Desk.</p>
+<p>After practicing, try the <a href="#river-call-self-check">river call self-check</a>.</p>
+</section>
+<section class="viewer-example" aria-labelledby="river-call-self-check">
+<h2 id="river-call-self-check">River call self-check</h2>
+<div id="river-call-prompt">
+<p>Try this with the worked examples closed. You’re heads-up on the river with 14 chips in the pot. You bet 6, and your opponent raises to 18. Calling ends the betting. There are no fees or side pots, and a tie splits the pot equally.</p>
+<p>Use two fictional models of the opponent’s raising range. In model A, the weights are 1 for hands you beat, 2 for hands you tie and 7 for hands you lose to. In model B, give the tying hands weight 4 and keep the other weights fixed.</p>
+<p>How many more chips must you call, and what share of the final pot breaks even? For each model, work out the share you expect and how many chips calling gains or loses on average compared with folding. Explain why the two models give different answers.</p>
+</div>
+<p><a href="/downloads/poker-beginner-study-card.txt" download>Download the study card (TXT)</a> to try this self-check offline.</p>
+<details class="poker-details" id="check-river-call-models">
+<summary>Check your price and both range models</summary>
+<div>
+<p>You add <strong>18 − 6 = 12 chips</strong>. The pot waiting for your call is 14 + 6 + 18 = 38 chips. The call makes it 50 chips, so the break-even share is <strong>12 / 50 = 24%</strong> in both models.</p>
+<ul>
+<li>In model A, your expected share is <strong>(1 + 2 × ½) / 10 = 20%</strong>. Your average payout is 0.20 × 50 = 10 chips. After paying 12 to call, you lose <strong>2 chips</strong> compared with folding.</li>
+<li>In model B, your expected share is <strong>(1 + 4 × ½) / 12 = 25%</strong>. Your average payout is 0.25 × 50 = 12.5 chips. After paying 12 to call, you gain <strong>0.5 chips</strong> compared with folding.</li>
+</ul>
+<p>Adding tie weight changes both the half shares in the numerator and the total weight in the denominator. The wager and break-even price stay the same. These weights model two assumptions about the same raise.</p>
+<p>If your price differed, <a href="/poker/practice-room/#price-after-raise">review a call after a raise</a>. If your expected share differed, <a href="/poker/ranges-for-beginners/#weight-a-tie">review the weight of a tying hand</a>.</p>
+</div>
+</details>
+<h3 id="river-raise-retry">Retry with a larger raise</h3>
+<div id="river-raise-retry-prompt">
+<p>Try this on a later visit. You’re heads-up on the river with 14 chips in the pot. You bet 6, and your opponent now raises to 22. Calling ends the betting. There are no fees or side pots, and a tie splits the pot equally.</p>
+<p>Keep model B’s weights of 1 for hands you beat, 4 for hands you tie and 7 for hands you lose to. How much more must you call, and what’s the final pot? Compare your expected share with the break-even share. How many chips does calling gain or lose on average compared with folding? Would you choose the same action as in model B at the first price?</p>
+</div>
+<p><a href="/poker/study/#plan-river-raise-retry">Plan this retry in the Study Desk</a>.</p>
+<details class="poker-details" id="check-river-raise-retry">
+<summary>Check the larger raise</summary>
+<div>
+<p>You add <strong>22 − 6 = 16 chips</strong>. The pot is 14 + 6 + 22 = 42 before the call and 58 after it. The break-even share is <strong>16 / 58 ≈ 27.6%</strong>.</p>
+<p>Model B still gives you a quarter of the pot on average. That’s 0.25 × 58 = 14.5 chips back. After paying 16 to call, you <strong>lose 1.5 chips</strong> compared with folding.</p>
+<p>The larger raise pushes the price above your expected share. Keeping the weights fixed isolates the price change. When reviewing a real hand, ask whether a different raise size would also change the range you expect.</p>
+</div>
+</details>
+</section>

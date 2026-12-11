@@ -104,6 +104,39 @@ class FinalHandTests(unittest.TestCase):
             for ending in hand['ending']:
                 self.assertNotIn(ending, searchable)
 
+    def test_equal_river_calls_compare_different_pots_without_spoiling_the_workbook(self):
+        start_pots = [sum(hand['stops'][-2]['paid']) for hand in self.hands]
+        bet = self.hands[0]['stops'][-1]['wager']
+        self.assertEqual((start_pots, bet), ([21, 28], 7))
+        final_pots = [pot + bet + bet for pot in start_pots]
+        self.assertEqual([Fraction(bet, pot) for pot in final_pots], [Fraction(1, 5), Fraction(1, 6)])
+        html = self.outputs[build.output_path(final.ROUTE)]
+        doc = html5lib.parse(html, namespaceHTMLElements=False)
+        exercise = next(section for section in doc.iter('section')
+                        if section.get('aria-labelledby') == 'course-hand-call-comparison')
+        prompt = exercise.find('p[2]').text
+        answer = exercise.find('details')
+        self.assertNotIn('open', answer.attrib)
+        feedback = ' '.join(answer.itertext())
+        for value in ('7 ÷ 35, or 20%', '7 ÷ 42, or about 16.7%', 'including ties'):
+            self.assertIn(value, feedback)
+            self.assertNotIn(value, prompt)
+        workbook = (ROOT / 'downloads/poker-beginner-study-card.txt').read_text()
+        self.assertIn(prompt, workbook)
+        self.assertIn(final.ROUTE + '#course-hand-call-comparison', workbook)
+        self.assertIn(final.CALL_PRICE_PRACTICE, workbook)
+        self.assertIn(final.CALL_PRICE_PRACTICE, {link.get('href') for link in answer.iter('a')})
+        self.assertNotIn('7 ÷ 42', workbook)
+        self.assertNotIn('23.5%', workbook)
+        page = next(page for page in build.public_pages() if page['path'] == final.ROUTE)
+        passages = {entry['anchor']: entry['text'] for entry in poker_finder.guide_sections(ROOT, page, {})}
+        self.assertIn(prompt, passages['course-hand-call-comparison'])
+        self.assertNotIn(prompt, passages['course-hand'])
+        self.assertNotIn('7 ÷ 42', ' '.join(passages.values()))
+        self.assertIn(['course-hand-call-comparison', exercise.find('h2').text], build.search_sections.headings(html))
+        outline = next(nav for nav in doc.iter('nav') if nav.get('aria-label') == 'On this page')
+        self.assertEqual([link.get('href') for link in outline.iter('a')].count('#course-hand-call-comparison'), 1)
+
     def test_paper_prompts_match_the_page_without_solutions_or_revealed_opponents(self):
         paper = final.workbook(ROOT)
         self.assertIn(paper, poker_course.workbook(ROOT))

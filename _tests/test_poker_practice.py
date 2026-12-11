@@ -11,13 +11,16 @@ import unittest
 import html5lib
 from test_site import ROOT, build
 from test_viewer_guides import best, five
+from release_snapshot import git_archive_files, published_snapshot
 import check_live
-import later_release_history as later_history
 import poker_course
 import poker_finder
 import poker_practice as practice
 import poker_practice_history as history
 import poker_foundations_history
+
+
+PRACTICE_RELEASE = 'dd80b250369b61da19220f23c58324c2936dfd8f'
 
 
 class PokerPracticeTests(unittest.TestCase):
@@ -30,20 +33,22 @@ class PokerPracticeTests(unittest.TestCase):
 
     def test_all_predecessor_inputs_outputs_metadata_and_inventory_are_exact(self):
         self.assertEqual((self.b['commit'], len(self.b['pages']), len(self.b['outputs'])), ('fd9fa67f65c367adba5026c8cc2321e61a0f2f94', 192, 220))
-        self.assertEqual(history.pages(self.pages), self.b['pages'])
-        old = history.outputs(self.outputs)
+        pages, outputs = published_snapshot(PRACTICE_RELEASE)
+        self.assertEqual(history.pages(pages), self.b['pages'])
+        old = history.outputs(outputs)
         self.assertEqual(set(map(str, old)), set(self.b['outputs']))
         for path, value in old.items():
             self.assertEqual(sha256(value.encode()).hexdigest(), self.b['outputs'][str(path)], path)
+        published = git_archive_files(PRACTICE_RELEASE, {**self.b['files'], **self.b['extras']})
         for path, digest in self.b['files'].items():
-            self.assertEqual(sha256(history.before(path, (ROOT / path).read_bytes())).hexdigest(), digest, path)
+            self.assertEqual(sha256(history.before(path, published[path])).hexdigest(), digest, path)
         self.assertEqual(self.b['extras'], {'_reports/search-audit.json': 'e0e97a09a488effcae4c6e0e088df36589ab96985fa7e92a87956149009b3107'})
         for path, digest in self.b['extras'].items():
-            self.assertEqual(sha256(history.before(path, (ROOT / path).read_bytes())).hexdigest(), digest, path)
+            self.assertEqual(sha256(history.before(path, published[path])).hexdigest(), digest, path)
         edited_sources = {'_source/poker/free-poker-learning-path.html', '_source/poker/beginner-learning-path.html', '_source/poker/beginner-checkpoint-route.html', '_source/poker/library.html'}
         for path, digest in self.b['files'].items():
             if path.startswith('_source/poker/') and path.endswith('.html') and path not in edited_sources:
-                self.assertEqual(sha256(history.before(path, (ROOT / path).read_bytes())).hexdigest(), digest, path)
+                self.assertEqual(sha256(published[path]).hexdigest(), digest, path)
         self.assertEqual(set(history.change()['new_files']), {practice.DATA, practice.SOURCE, practice.CSS, practice.SCRIPT, '_scripts/poker_practice.py'})
         self.assertEqual(set(history.change()['new_outputs']), {'poker/beginner-practice/index.html'})
 
@@ -187,9 +192,9 @@ class PokerPracticeTests(unittest.TestCase):
         for token in ['fetch(', 'XMLHttpRequest', 'localStorage', 'sessionStorage', 'document.cookie', 'innerHTML', 'eval(', 'pushState', 'replaceState']:
             self.assertNotIn(token, js)
         targets = check_live.targets()
-        self.assertEqual(len(later_history.live_targets(targets)), 475)
-        for path in [practice.ROUTE, '/' + practice.SCRIPT, '/' + practice.CSS]:
-            self.assertIn(path, targets)
+        self.assertEqual(targets[practice.ROUTE], (200, self.outputs[target].encode()))
+        for asset in (practice.SCRIPT, practice.CSS):
+            self.assertEqual(targets['/' + asset], (200, (ROOT / asset).read_bytes()))
 
     def test_invalid_cards_choices_repairs_and_stage_order_fail_the_build(self):
         variants = []

@@ -4,15 +4,14 @@ from __future__ import annotations
 
 import csv
 import json
-from pathlib import Path
 import re
 import subprocess
 import sys
 import unittest
 from xml.etree import ElementTree as ET
 
+from test_site import ROOT, build
 
-ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / 'technology/ai-workflow-pilot/index.html'
 ROUTE = '/technology/ai-workflow-pilot/'
 SCRIPT = ROOT / 'downloads/ai-workflow-pilot-audit.py'
@@ -36,7 +35,9 @@ class AIWorkflowPilotTests(unittest.TestCase):
         article = json.loads(match.group(1))
         self.assertEqual(article['@type'], 'Article')
         self.assertEqual(article['datePublished'], '2026-11-13')
-        self.assertEqual(article['dateModified'], matches[0]['updated'])
+        public_page = next(page for page in build.public_pages() if page['path'] == ROUTE)
+        revised = public_page.get('updated', public_page['date'])
+        self.assertEqual(article['dateModified'], revised)
         self.assertIn('href="/assets/visibility-projects.css?v=', html)
         self.assertNotIn('\u2014', html)
         for anchor in ('pilot-answer', 'pilot-recorded-gap', 'pilot-protocol', 'pilot-order-effects',
@@ -48,7 +49,7 @@ class AIWorkflowPilotTests(unittest.TestCase):
         sitemap_hits = [entry for entry in root.findall(namespace + 'url')
                         if entry.findtext(namespace + 'loc') == 'https://nolankido.com' + ROUTE]
         self.assertEqual(len(sitemap_hits), 1)
-        self.assertEqual(sitemap_hits[0].findtext(namespace + 'lastmod'), matches[0]['updated'])
+        self.assertEqual(sitemap_hits[0].findtext(namespace + 'lastmod'), revised)
         self.assertIn(ROUTE, (ROOT / 'find/index.html').read_text(encoding='utf-8'))
         self.assertIn(ROUTE, (ROOT / 'technology/feed.xml').read_text(encoding='utf-8'))
 

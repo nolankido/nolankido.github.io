@@ -13,6 +13,9 @@ from learning_path_browser import position, SPACING
 ROUTE = '/poker/beginner-checkpoint/'
 LESSONS = ['first-decisions','starting-hand-decisions','first-flop-decisions',
            'turn-and-river-decisions','ranges-for-beginners','betting-with-a-purpose']
+REPAIRS = ('chips-owed', 'position', 'made-and-drawing', 'catching-a-bluff',
+           'known-and-possible', 'value')
+LABELS = ('one', 'two', 'three', 'four', 'five', 'six')
 
 
 def enter(page, locator):
@@ -21,6 +24,89 @@ def enter(page, locator):
     expect(locator).to_be_focused()
     expect(locator).to_be_in_viewport()
     page.keyboard.press('Enter')
+
+
+def repair_retries(page, origin, report):
+    for width in (320, 1440):
+        page.set_viewport_size({'width': width, 'height': 900})
+        for slug, fragment, label in zip(LESSONS, REPAIRS, LABELS):
+            page.goto(origin + ROUTE + '#situation-' + label)
+            feedback = page.locator('#answer-' + label)
+            enter(page, feedback.locator('summary'))
+            plan = feedback.get_by_role('link', name='Plan the changed question for later (new tab)')
+            expect(plan).to_have_attribute('href', '/poker/study/#plan-checkpoint-retry-' + label)
+            expect(plan).to_have_attribute('target', '_blank')
+            expect(page.locator('#retry-' + label + ' > div')).to_be_hidden()
+            repair = f'/poker/{slug}/#{fragment}'
+            enter(page, feedback.locator(f'a[href="{repair}"]'))
+            page.wait_for_url(origin + repair, wait_until='load')
+            expect(page.locator('#' + fragment)).to_be_in_viewport()
+
+            answer_id = 'retry-' + label
+            prompt_id = answer_id + '-question'
+            retry = ROUTE + '#' + prompt_id
+            enter(page, page.locator(f'main a[href="{retry}"]'))
+            page.wait_for_url(origin + retry, wait_until='load')
+            prompt = page.locator('#' + prompt_id)
+            expect(prompt).to_be_in_viewport()
+            expect(prompt).to_be_focused()
+            expect(prompt).to_contain_text('Changed situation')
+            answer = page.locator('#' + answer_id)
+            expect(answer.locator('div')).to_be_hidden()
+            page.keyboard.press('Tab')
+            expect(answer.locator('summary')).to_be_focused()
+            page.keyboard.press('Enter')
+            expect(answer.locator('div')).to_be_visible()
+            report['repair_retry'] += 1
+
+            hand_a = answer.get_by_role('link', name='Start Hand A (new tab)', exact=True)
+            expect(hand_a).to_have_attribute('href', ROUTE + '#course-hand')
+            expect(hand_a).to_have_attribute('target', '_blank')
+
+            review = answer.get_by_role('link', name='Review this step in the lesson')
+            expect(review).to_have_attribute('href', repair)
+            enter(page, review)
+            page.wait_for_url(origin + repair, wait_until='load')
+            expect(page.locator('#' + fragment)).to_be_in_viewport()
+            enter(page, page.locator(f'main a[href="{retry}"]'))
+            page.wait_for_url(origin + retry, wait_until='load')
+            expect(prompt).to_be_in_viewport()
+            expect(prompt).to_be_focused()
+            expect(page.locator('#answer-' + label + ' > div')).to_be_hidden()
+            expect(answer.locator('div')).to_be_hidden()
+            report['retry_repair'] += 1
+
+
+def retry_to_hand_a(page, origin, report):
+    source_url = origin + ROUTE + '#retry-four-question'
+    destination = origin + ROUTE + '#course-hand'
+    page.goto(source_url)
+    # The next attempt should begin clean even if this tab already revealed a hand.
+    preflop = page.locator('#course-hand-a-preflop-answer')
+    enter(page, preflop.locator('summary'))
+    expect(preflop.locator(':scope > div')).to_be_visible()
+    retry = page.locator('#retry-four')
+    expect(retry.locator(':scope > div')).to_be_hidden()
+    enter(page, retry.locator('summary'))
+    with page.context.expect_page() as opening:
+        enter(page, retry.get_by_role('link', name='Start Hand A (new tab)', exact=True))
+    fresh = opening.value
+    try:
+        expect(fresh).to_have_url(destination)
+        expect(fresh.locator('#course-hand')).to_be_in_viewport()
+        expect(fresh.locator('#course-hand-a-preflop')).to_be_visible()
+        expect(fresh.locator('.course-final details[open]')).to_have_count(0)
+        expect(fresh.locator('#course-hand-a-ending > div')).to_be_hidden()
+        assert fresh.evaluate('window.opener === null')
+        enter(fresh, fresh.locator('#course-hand-a-preflop-answer > summary'))
+        expect(fresh.locator('#course-hand-a-preflop-answer > div')).to_be_visible()
+        expect(fresh.locator('#course-hand-a-flop > div')).to_be_hidden()
+        expect(fresh.locator('#course-hand-a-ending > div')).to_be_hidden()
+    finally:
+        fresh.close()
+    expect(page).to_have_url(source_url)
+    expect(retry.locator(':scope > div')).to_be_visible()
+    report['retry_to_hand_a'] += 1
 
 
 def final_hands(page, report, shots=None, width=390):
@@ -54,6 +140,105 @@ def final_hands(page, report, shots=None, width=390):
         enter(page,ending.locator('summary'))
         expect(ending.locator('div')).to_contain_text('600 counters')
         expect(ending.locator('div')).to_contain_text('does not')
+    comparison = page.locator('#course-hand-call-comparison-answer')
+    solution = comparison.locator(':scope > div')
+    expect(solution).to_be_hidden()
+    enter(page, comparison.locator('summary'))
+    expect(solution).to_contain_text('7 ÷ 35, or 20%')
+    expect(solution).to_contain_text('7 ÷ 42, or about 16.7%')
+    expect(solution.get_by_role('link', name='Revisit the river call explanation')).to_have_attribute(
+        'href', '/poker/turn-and-river-decisions/#catching-a-bluff')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    report['river_comparisons'] += 1
+
+
+def comparison_arrivals(page, origin):
+    anchor = '#course-hand-call-comparison'
+    destination = ROUTE + anchor
+    for width in (320, 1440):
+        page.set_viewport_size({'width': width, 'height': 900})
+        for route, field, result in (
+            ('/poker/find/', '#finder-search', '.finder-jump'),
+            ('/find/', '#find-query', '.find-section-matches'),
+        ):
+            page.goto(origin + route)
+            query = page.locator(field)
+            query.fill('river call prices')
+            query.press('Enter')
+            link = page.locator(f'{result} a[href="{destination}"]:visible')
+            expect(link).to_be_visible()
+            enter(page, link)
+            expect(page).to_have_url(origin + destination)
+            expect(page.get_by_role('heading', name='Compare the two river call prices', level=2)).to_be_in_viewport()
+            expect(page.locator(anchor + '-answer > div')).to_be_hidden()
+
+
+def river_comparison_repair(page, origin):
+    comparison = ROUTE + '#course-hand-call-comparison'
+    repair = '/poker/turn-and-river-decisions/#catching-a-bluff'
+    page.goto(origin + comparison)
+    answer = page.locator('#course-hand-call-comparison-answer')
+    enter(page, answer.locator('summary'))
+    enter(page, answer.locator(f'a[href="{repair}"]'))
+    page.wait_for_url(origin + repair, wait_until='load')
+    expect(page.locator('#catching-a-bluff')).to_be_in_viewport()
+    practice = page.locator('#catching-a-bluff + p')
+    expect(practice.locator(f'a[href="{ROUTE}#retry-four-question"]')).to_be_visible()
+    enter(page, practice.get_by_role('link', name='compare the two river call prices'))
+    page.wait_for_url(origin + comparison, wait_until='load')
+    expect(page.locator('#course-hand-call-comparison')).to_be_in_viewport()
+    expect(answer.locator(':scope > div')).to_be_hidden()
+    page.keyboard.press('Tab')
+    expect(answer.locator('summary')).to_be_focused()
+    page.keyboard.press('Enter')
+    expect(answer.locator(':scope > div')).to_contain_text('7 ÷ 42, or about 16.7%')
+
+
+def river_raise_practice(page, origin):
+    comparison = ROUTE + '#course-hand-call-comparison'
+    practice = '/poker/practice-room/#price-after-raise'
+    for width in (320, 1440):
+        page.set_viewport_size({'width': width, 'height': 900})
+        page.goto(origin + comparison)
+        # A same-document fragment jump retains any panels opened by the previous check.
+        page.reload()
+        answer = page.locator('#course-hand-call-comparison-answer')
+        expect(answer.locator(':scope > div')).to_be_hidden()
+        enter(page, answer.locator('summary'))
+        link = answer.locator(f'a[href="{practice}"]')
+        expect(link).to_be_visible()
+        enter(page, link)
+        page.wait_for_url(origin + practice, wait_until='load')
+        expect(page.locator('#price-after-raise')).to_be_in_viewport()
+        expect(page.locator('#price-after-raise + p')).to_contain_text('what pot share makes a call break even?')
+        feedback = page.locator('#price-after-raise + p + details')
+        retry = page.locator('#price-after-raise-retry')
+        expect(feedback.locator('div')).to_be_hidden()
+        expect(retry.locator('summary')).to_be_visible()
+        expect(retry.locator('div')).to_be_hidden()
+        page.keyboard.press('Tab')
+        expect(feedback.locator('summary')).to_be_focused()
+        page.keyboard.press('Enter')
+        expect(feedback.locator('div')).to_be_visible()
+        expect(feedback.locator('div')).to_contain_text('8 / 34 = 23.5%')
+        page.keyboard.press('Tab')
+        back = feedback.locator(f'a[href="{comparison}"]')
+        expect(back).to_be_focused()
+        expect(back).to_be_in_viewport()
+        page.keyboard.press('Tab')
+        expect(retry.locator('summary')).to_be_focused()
+        expect(retry.locator('div')).to_be_hidden()
+        page.keyboard.press('Enter')
+        expect(retry.locator('div')).to_be_visible()
+        expect(retry.locator('div')).to_contain_text('11 / 40 = 27.5%')
+        page.keyboard.press('Enter')
+        expect(retry.locator('div')).to_be_hidden()
+        page.keyboard.press('Shift+Tab')
+        expect(back).to_be_focused()
+        page.keyboard.press('Enter')
+        page.wait_for_url(origin + comparison, wait_until='load')
+        expect(page.locator('#course-hand-call-comparison')).to_be_in_viewport()
+        expect(answer.locator(':scope > div')).to_be_hidden()
 
 
 def main():
@@ -62,7 +247,7 @@ def main():
     origin = 'http://127.0.0.1:' + str(server.server_port)
     shots = Path(os.environ['SCREENSHOT_DIR']) if os.environ.get('SCREENSHOT_DIR') else None
     if shots: shots.mkdir(parents=True,exist_ok=True)
-    report = {'viewport_checks':0,'keyboard_answers':0,'lesson_arrivals':0,'search_arrivals':0,'repair_retry':0,'connected_stops':0,'axe':[]}
+    report = {'viewport_checks':0,'keyboard_answers':0,'lesson_arrivals':0,'search_arrivals':0,'repair_retry':0,'retry_repair':0,'retry_to_hand_a':0,'connected_stops':0,'river_comparisons':0,'axe':[]}
     errors = []
     try:
         with sync_playwright() as pw:
@@ -115,19 +300,17 @@ def main():
             link=page.locator('#beginner-next-step a[href="'+ROUTE+'"]')
             link.focus();page.keyboard.press('Enter');expect(page).to_have_url(origin+ROUTE)
             report['lesson_arrivals']+=1
-            page.locator('#answer-one summary').focus();page.keyboard.press('Enter')
-            link=page.locator('#answer-one a[href="/poker/first-decisions/#chips-owed"]')
-            link.focus();page.keyboard.press('Enter');page.wait_for_url(origin+'/poker/first-decisions/#chips-owed',wait_until='load');expect(page).to_have_url(origin+'/poker/first-decisions/#chips-owed')
-            link=page.locator('aside[aria-labelledby="beginner-checkpoint-invite"] a[href="'+ROUTE+'"]')
-            expect(link).to_be_visible();link.press('Enter')
-            page.wait_for_url(origin+ROUTE,wait_until='load');expect(page).to_have_url(origin+ROUTE)
-            page.locator('#retry-one summary').focus();page.keyboard.press('Enter')
-            expect(page.locator('#retry-one div')).to_contain_text('5 - 0 = 5');report['repair_retry']+=1
+            repair_retries(page, origin, report)
+            retry_to_hand_a(page, origin, report)
             for route,field,result in [('/poker/library/','#library-search','#library-grid'),('/poker/find/','#finder-search','main'),('/find/','#find-query','main')]:
                 page.goto(origin+route);page.locator(field).fill('beginner checkpoint');page.locator(field).press('Enter')
                 link=page.locator(result+' a[href="'+ROUTE+'"]:visible').first
                 link.focus();page.keyboard.press('Enter');expect(page).to_have_url(origin+ROUTE)
                 report['search_arrivals']+=1
+            comparison_arrivals(page, origin)
+            river_comparison_repair(page, origin)
+            river_raise_practice(page, origin)
+            page.goto(origin + ROUTE)
             with page.expect_download() as event:page.locator('main a[download][href="/downloads/poker-beginner-checkpoint.txt"]').click()
             download=event.value
             assert download.suggested_filename=='poker-beginner-checkpoint.txt'
@@ -154,6 +337,17 @@ def main():
             static.locator('#beginner-next-step a[href="'+ROUTE+'"]').focus();static.keyboard.press('Enter')
             expect(static).to_have_url(origin+ROUTE)
             final_hands(static,report)
+            repair_retries(static, origin, report)
+            retry_to_hand_a(static, origin, report)
+            river_comparison_repair(static, origin)
+            river_raise_practice(static, origin)
+            static.goto(origin + ROUTE)
+            outline = static.locator('.reader-outline').first
+            enter(static, outline.locator('summary'))
+            enter(static, outline.locator('a[href="#course-hand-call-comparison"]'))
+            expect(static).to_have_url(origin + ROUTE + '#course-hand-call-comparison')
+            expect(static.locator('#course-hand-call-comparison')).to_be_in_viewport()
+            expect(static.locator('#course-hand-call-comparison-answer > div')).to_be_hidden()
             static.locator('#answer-four summary').focus();static.keyboard.press('Enter')
             expect(static.locator('#answer-four div')).to_contain_text('8 / 40 = 20%')
             static.locator('#retry-four summary').focus();static.keyboard.press('Enter')
@@ -163,7 +357,7 @@ def main():
             assert static.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
             assert not errors,errors;browser.close()
     finally:server.shutdown();server.server_close()
-    print('PASS: twelve native answers, six lesson invitations, course/search discovery, repair/retry, exact private workbook, feedback prompts and no-JavaScript reading.')
+    print('PASS: twelve native answers, six lesson invitations, course/search discovery, retry-to-lesson returns, fresh Hand A from retry feedback, exact private workbook, feedback prompts and no-JavaScript reading.')
     print(json.dumps(report,indent=2))
 
 

@@ -13,6 +13,34 @@ ROUTE = '/poker/ranges-for-beginners/'
 SPACING = '* {line-height:1.5 !important;letter-spacing:.12em !important;word-spacing:.16em !important} p {margin-bottom:2em !important}'
 
 
+def tie_weight_practice(page, origin):
+    destination = ROUTE + '#weight-a-tie'
+    for width in (320, 1440):
+        page.set_viewport_size({'width': width, 'height': 900})
+        page.goto(origin + '/poker/turn-and-river-decisions/#mixed-pot-share')
+        source = page.locator('#check-mixed-share')
+        source.locator('summary').focus()
+        page.keyboard.press('Enter')
+        link = source.locator(f'a[href="{destination}"]')
+        page.keyboard.press('Tab')
+        expect(link).to_be_focused()
+        page.keyboard.press('Enter')
+        page.wait_for_url(origin + destination, wait_until='load')
+        expect(page.locator('#weight-a-tie')).to_be_in_viewport()
+        expect(page.locator('#weight-a-tie + p + p')).to_contain_text('Add K♦ Q♣ to the model')
+        answer = page.locator('#check-tie-weight')
+        expect(answer.locator('div')).to_be_hidden()
+        page.keyboard.press('Tab')
+        expect(answer.locator('summary')).to_be_focused()
+        page.keyboard.press('Enter')
+        expect(answer.locator('div')).to_be_visible()
+        expect(answer.locator('li').nth(0)).to_contain_text('22.2%, below the call price')
+        expect(answer.locator('li').nth(1)).to_contain_text('27.3%, above the call price')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        page.keyboard.press('Enter')
+        expect(answer.locator('div')).to_be_hidden()
+
+
 def main():
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
@@ -98,6 +126,7 @@ def main():
                 report['arrivals'] += 1
             assert context.cookies() == []
             assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
+            tie_weight_practice(page, origin)
             offline = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 900})
             offline.route('**/*', lambda r: r.continue_() if urlsplit(r.request.url).hostname == '127.0.0.1' else r.abort())
             static = offline.new_page()
@@ -108,6 +137,7 @@ def main():
             static.locator('#check-remove summary').focus(); static.keyboard.press('Enter')
             expect(static.locator('#check-remove div')).to_contain_text('not an additional known card')
             assert static.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+            tie_weight_practice(static, origin)
             assert not errors, errors
             browser.close()
     finally:

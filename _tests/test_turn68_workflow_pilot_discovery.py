@@ -14,6 +14,7 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "_scripts"))
 import build
+from poker_read_time import PlainText
 
 PILOT = "/technology/ai-workflow-pilot/#pilot-protocol"
 HOME_SOURCE = Path("_source/home.html")
@@ -86,13 +87,17 @@ class Turn68WorkflowPilotDiscovery(unittest.TestCase):
                 self.assertEqual(Elements(public).links.count(PILOT), 1)
 
     def test_real_worksheet_and_quality_protocol_without_client_claims(self):
-        self.assertEqual(Elements(self.pilot).ids.count("pilot-protocol"), 1)
+        elements = Elements(self.pilot)
+        self.assertEqual(elements.ids.count("pilot-protocol"), 1)
+        self.assertIn("/downloads/ai-workflow-pilot-blank.csv", elements.links)
+        intro = re.search(r'<section\b[^>]*aria-labelledby="pilot-answer"[^>]*>(.*?)</section>', self.pilot, re.S)
+        self.assertIsNotNone(intro)
+        disclosure = " ".join("".join(PlainText(intro[1]).parts).split())
         for expected in (
             "a completely fictional six-case demonstration",
-            "/downloads/ai-workflow-pilot-blank.csv",
-            "<strong>not</strong> a report that my clients adopted AI",
+            "not a report that my clients adopted AI",
         ):
-            self.assertIn(expected, self.pilot)
+            self.assertIn(expected, disclosure)
         for source in (self.home_source, self.start_source):
             self.assertNotIn("clients saved", contextual_block(
                 source, HOME_CLASS if source == self.home_source else START_CLASS))

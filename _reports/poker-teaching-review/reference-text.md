@@ -1,14 +1,14 @@
 # Full source-article text for the reviewer
 
-Material commit: `8505785a02c2565e3dd97215f8ce7dc63aa6db43`.
-Packet fingerprint: `0ab8f0afd7bb03e99c1c09f6900f1625a74aa8cff15e4da3779a1f0969501495`.
-Prepared 2026-10-16 UTC. **Human review: pending.**
+Material commit: `3687a72c095a3e2c00bbf1e250d7aaa364cddadb`.
+Packet fingerprint: `59a06276e307d21a1c7b90fe151529dfd3b7439af6a616ae68fa72c2762f53b7`.
+Prepared 2026-12-08 UTC. **Human review: pending.**
 
 Plain text extraction from the six source articles. The short-lesson additions and final hands are in packet.md. Follow source links when table layout or a diagram matters; this text extraction is not an accessibility audit.
 
 ## first-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/8505785a02c2565e3dd97215f8ce7dc63aa6db43/_source/poker/first-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/3687a72c095a3e2c00bbf1e250d7aaa364cddadb/_source/poker/first-decisions.html
 
 Knowing the hand rankings is a start. The next step is looking at a table and understanding what you can do, what it costs, and what your cards actually make. Work through one small decision at a time.
 
@@ -264,7 +264,7 @@ Continue the free learning pathAll Poker guidesSend a correction
 
 ## starting-hand-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/8505785a02c2565e3dd97215f8ce7dc63aa6db43/_source/poker/starting-hand-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/3687a72c095a3e2c00bbf1e250d7aaa364cddadb/_source/poker/starting-hand-decisions.html
 
 “Should I play these cards?” becomes a much better question when you can describe the table around them. Learn how position, earlier action, the price and stack depth change what a starting hand can do. Then use eight small exercises to practice seeing those differences.
 
@@ -360,7 +360,7 @@ Exercise 3: Can one unopened-pot chart answer both king-queen scenes?
 
 No. Scene A is unopened. Scene B already has a raiser and a caller, and calling would cost you 6 because you have posted nothing. You also have three players behind. The earlier actions change the situation and the ranges you would need to consider. A call is not proof of a weak hand, and a raise does not identify one exact strong hand.
 
-Always read the action heading of a reference. “Cutoff, unopened” is not the same question as “cutoff, facing a raise and a call.” Also distinguish opening a pot from defending a blind. A chart cell has meaning inside its stated situation, not everywhere those two ranks appear.
+Always read the action heading of a reference. “Cutoff, unopened” is not the same question as “cutoff, facing a raise and a call.” Also distinguish opening a pot from defending a blind. A chart cell has meaning inside its stated situation, not everywhere those two ranks appear. The preflop response workshop develops this into counted fold, call, three-bet and four-bet examples.
 
 <a id="ref-starting-hand-decisions-price-and-action"></a>
 
@@ -438,31 +438,29 @@ Later costs can move the other way, too. You might make a pair or a low flush, c
 
 #### [study-record] 8. Build a complete decision before looking for an answer
 
-Use this final fictional scene. Six players are in a fictional no-limit hold'em cash game with blinds 1/2, no ante and no fees. You are the button with ace-jack of spades. Starting stacks before posting: you 150, cutoff 60, small blind 200, big blind 400. The first two players fold. The cutoff raises to 6. It is your turn.
+Same A♠ J♠, same button, different action. Six-handed fictional cash game, blinds 1/2, no ante or fees. Starting stacks before blinds: you 150, cutoff 60, small blind 200, big blind 400. Two early seats fold. In scene A the cutoff raises to 6. In scene B the cutoff folds. You act next in both scenes.
 
-Before opening the answer, write the current pot, your additional call, the players behind, your starting stack in BB and your effective starting stack against each remaining opponent. Then name what you still do not know. You are reconstructing a study problem; the example has no prescribed best action.
+Before revealing the answer, write the pot and cost to enter in each scene. Who still acts? Which effective stacks matter? Do not choose an action from the hole cards alone.
 
 <a id="ref-starting-hand-decisions-check-record"></a>
 
-Exercise 8: Reveal the complete preflop study record
+Exercise 8: Compare a cutoff raise with an unopened button pot
 
-- Pot now: 9 chips: the cutoff's 6, small blind's 1 and big blind's 2.
+- Same cards and seat: A♠ J♠ on the button. Your starting stack is 150 / 2 = 75 BB.
 
-- Your call now: 6. You have posted nothing. If you call, the pot becomes 15 before the blinds respond.
+- Scene A, facing a raise: Cutoff's 6 plus posted blinds 1 and 2 makes a 9-chip pot. Calling costs 6 and creates 15 before either blind responds. You cannot check.
 
-- Players behind: small blind and big blind. A call does not close the action.
+- Scene B, unopened: Cutoff folded, leaving posted blinds 1 + 2 = 3. Calling the live big blind costs 2, creating 5 before either blind responds. No voluntary raise has occurred; your first raise would be an open-raise.
 
-- Your starting depth: 150 / 2 = 75 BB.
+- Still to act: Both blinds can respond in either scene. A call does not guarantee a flop because a blind can raise.
 
-- Effective starting depths: 30 BB against the cutoff; 75 BB against each blind.
+- Effective starting stacks: In A, 60 chips = 30 BB against the cutoff, and 150 = 75 BB against either blind. In B, the cutoff folded, so only the 75-BB comparisons with the blinds remain.
 
-- Known action: cutoff open-raised to 3 BB after two folds. You are on the button with ace-jack suited.
+- Unknown: Opponents' ranges, their response frequencies, and future board cards. An unopened-pot chart cannot answer the already-raised scene.
 
-- Unknown: opponents' private cards, their actual ranges, how the blinds will respond and future shared cards. No prior behavioral evidence was supplied.
+The arithmetic describes price and action order, not an optimal fold, call or raise. Try the free preflop-response workshop for other changed-action scenarios.
 
-A useful strategy reference must address this game and action, including the short opener and deeper blinds. If its setup uses equal stacks, a different raise size, fees or an ante, note the mismatch. One attractive ace-jack cell is not enough evidence to transfer its answer here.
-
-The progress is being able to explain why this is a particular decision, instead of asking whether ace-jack is always a good hand. To study choices next, use how to read a preflop chart. To understand what earlier action can and cannot tell you, continue with ranges and reasons for betting.
+Explain both scenes from memory. Compare the pot, price, who remains and the assumptions missing from any strategy reference. A later win or loss cannot validate the preflop decision.
 
 <a id="ref-starting-hand-decisions-study-template"></a>
 
@@ -496,6 +494,8 @@ Study question: one decision, a reference matching the setup, and any mismatch t
 
 A useful completion check: explain the last scene without reading its answer, then change just one input and describe what needs reconsidering. Do not grade yourself by a later pot won or lost. You can keep practicing without money; learning these concepts is not proof of a winning strategy. Safer-play and support resources are available without an account.
 
+Optional: the author’s beginner Hold’em book page explains position.
+
 <a id="ref-starting-hand-decisions-guide-sources"></a>
 
 #### [guide-sources] Sources and limits
@@ -510,7 +510,7 @@ Review the first decisionsLearn to read preflop chartsContinue the free learning
 
 ## first-flop-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/8505785a02c2565e3dd97215f8ce7dc63aa6db43/_source/poker/first-flop-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/3687a72c095a3e2c00bbf1e250d7aaa364cddadb/_source/poker/first-flop-decisions.html
 
 The flop gives you three new cards and a new decision. Start by naming what you have, what could change, whose turn it is and what continuing would cost. These eight lessons turn those questions into a repeatable way to study a hand.
 
@@ -573,6 +573,8 @@ No. You can check behind or bet. Checking behind completes this heads-up flop ro
 If you bet, the action is called a continuation bet, or c-bet. That name describes the sequence; it does not tell us whether your bet is for value or a bluff. The big blind's check is also not a revealed hand. Strong hands, draws and weak hands can all legally check.
 
 Checking is an active choice. It may preserve a hand's chance to win at showdown while avoiding a new bet, but it also lets another shared card arrive. Whether that tradeoff is useful depends on the situation. A bet can be raised, and a check by the first player does not necessarily end the round when other players still have a turn.
+
+When you are ready to connect this action order to preflop three-betting, reconstruct a cutoff-versus-button three-bet flop. The button can check behind after the cutoff checks, or make a continuation bet that the cutoff may call, fold against or check-raise.
 
 Before studying strategy, say the available actions correctly. Facing a bet, checking is no longer an option; your choices are fold, call or make a permitted raise. Rules for short all-ins can complicate raising rights. The betting guide handles those mechanics.
 
@@ -748,7 +750,7 @@ Review starting-hand decisionsExplore board readingContinue the free learning pa
 
 ## turn-and-river-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/8505785a02c2565e3dd97215f8ce7dc63aa6db43/_source/poker/turn-and-river-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/3687a72c095a3e2c00bbf1e250d7aaa364cddadb/_source/poker/turn-and-river-decisions.html
 
 The turn leaves one card to come. The river leaves none. That small change transforms the questions worth asking: what can still improve, what already wins at showdown, and what a bet or call could actually accomplish.
 
@@ -777,6 +779,8 @@ Try the shared straight
 #### [turn-reset] 1. Re-read the hand when the turn arrives
 
 The turn is the fourth community card. There is one more shared card to come if the hand continues. Before thinking about another bet, separate three observations: your best hand now, the improvement you are still drawing to, and the hands the new board makes possible for someone else.
+
+For a deeper, fully counted betting example, compare turn check-backs and second barrels after a three-bet pot flop bet and call. The worked 100 BB cash model shows how the pot and remaining stacks change without claiming a particular line is optimal.
 
 #### The king changes the description
 
@@ -894,7 +898,7 @@ A complete study answer names the price and the missing evidence: “Calling cos
 
 #### [shared-pot] 6. No outright wins can still mean a share of the pot
 
-Use a final, separate heads-up river example. Your cards are two of clubs and three of diamonds. The board has the highest possible straight, with no suit appearing more than twice. Both players are still eligible for the same pot.
+Use a separate heads-up river example. Your cards are two of clubs and three of diamonds. The board has the highest possible straight, with no suit appearing more than twice. Both players are still eligible for the same pot.
 
 #### The board supplies all five cards
 
@@ -915,6 +919,26 @@ Calling adds 12 and makes 48. Your half is 24, including the 12 you just paid. R
 This is not the full hand's profit: earlier contributions are outside the snapshot. Actual deductions can change a split pot's accounting. The example illustrates equity as pot share, not a universal instruction to call any bet on any board that looks coordinated.
 
 For a heads-up river model with wins, losses and equal splits, equity is the chance of winning outright plus half the chance of tying. On this board the first term is zero and the second is half of 100%. Other pot structures require their own accounting. The pot-odds workshop explains the general comparison.
+
+<a id="ref-turn-and-river-decisions-mixed-pot-share"></a>
+
+#### [mixed-pot-share] Count wins and ties in a river call
+
+On a different heads-up river, calling costs 12 chips and makes a final pot of 48. In a fictional model with ten equally weighted outcomes, you win twice, tie twice, and lose six times. Each tie splits the pot equally. The call ends the betting, and there are no deductions.
+
+What share of the final pot do you expect? How many chips does calling gain or lose on average compared with folding now?
+
+<a id="ref-turn-and-river-decisions-check-mixed-share"></a>
+
+Check the expected pot share
+
+Count a full share for a win and a half share for a tie. Two wins and two half shares give (2 + 2 × ½) / 10 = 30% of the final pot on average. A call needs 12 / 48 = 25% to break even.
+
+Your average return is 0.30 × 48 = 14.4 chips. After paying 12 to call, you gain 2.4 chips more than folding on average in this model.
+
+Next, see what happens when a tying hand is more likely.
+
+When the earlier streets were three-bet, the final price can be dramatically larger. The 100 BB three-bet river example compares an 18 BB lead into a 55.5 BB pot with a check-back, a 24 BB river bet and a separate all-in branch. It separates a 19.67% mathematical call price from the unobserved mix of value and bluff hands that would determine whether calling is worthwhile.
 
 <a id="ref-turn-and-river-decisions-next-practice"></a>
 
@@ -946,7 +970,7 @@ Review flop decisionsContinue to the river Decision LabExplore beginner lessonsS
 
 ## ranges-for-beginners
 
-https://github.com/nolankido/nolankido.github.io/blob/8505785a02c2565e3dd97215f8ce7dc63aa6db43/_source/poker/ranges-for-beginners.html
+https://github.com/nolankido/nolankido.github.io/blob/3687a72c095a3e2c00bbf1e250d7aaa364cddadb/_source/poker/ranges-for-beginners.html
 
 “They might have aces” names one possibility. It does not explain what else the opponent could hold, which hands your cards beat, or how often each hand takes this action. A range is a way to make those missing parts visible.
 
@@ -1088,6 +1112,28 @@ This does not establish the opponent's actual bluff rate or the best action amon
 
 Do not quietly turn “could be a bluff” into “is as common as every value hand.” Conversely, removing every bluff without evidence is also an assumption. When you cannot justify frequencies, preserve that limitation. A precise calculation conditional on uncertain inputs remains uncertain as a description of the real decision.
 
+<a id="ref-ranges-for-beginners-weight-a-tie"></a>
+
+#### [weight-a-tie] Change the weight of a tying hand
+
+You still hold K♥ Q♦ on K♠ 9♣ 5♥ 3♦ 2♣. A river call costs 20 chips and makes a final pot of 80. In this fictional model, the three hands that beat you each have weight 1, and the one hand you beat has weight 0.5.
+
+Add K♦ Q♣ to the model. Compare its best five cards with yours. Then give it weight 1 in one calculation and weight 2 in the other. What share of the final pot do you expect in each case? Does each share clear the 25% call price?
+
+<a id="ref-ranges-for-beginners-check-tie-weight"></a>
+
+Check what changes when the tie is more likely
+
+Both hands make K-K-Q-9-5. When the opponent has K♦ Q♣, you receive half of the final pot.
+
+- At weight 1, the tie contributes 0.5 alongside the winning weight of 0.5. The total weight is 4.5, so your share is (0.5 + 0.5) / 4.5 ≈ 22.2%, below the call price.
+
+- At weight 2, the tie contributes 1 alongside the winning weight of 0.5. The total weight is 5.5, so your share is (0.5 + 1) / 5.5 ≈ 27.3%, above the call price.
+
+The cards and the call price stay fixed. The comparison with folding depends on how often the tying hand is assumed to bet.
+
+Next, compare checking and betting when a hand can tie.
+
 <a id="ref-ranges-for-beginners-one-reveal"></a>
 
 #### [one-reveal] 6. One revealed hand does not validate the whole range
@@ -1134,7 +1180,7 @@ Return to the beginner pathStudy combinationsTry the river Decision LabSend a co
 
 ## betting-with-a-purpose
 
-https://github.com/nolankido/nolankido.github.io/blob/8505785a02c2565e3dd97215f8ce7dc63aa6db43/_source/poker/betting-with-a-purpose.html
+https://github.com/nolankido/nolankido.github.io/blob/3687a72c095a3e2c00bbf1e250d7aaa364cddadb/_source/poker/betting-with-a-purpose.html
 
 “I have a good hand” describes your cards. “I want a worse hand to call this amount” explains a reason to bet. Learning the difference makes both your own study notes and a commentator's explanation easier to question.
 
@@ -1231,6 +1277,30 @@ Exercise 4: You still beat three hands. Does that preserve the benefit of bettin
 No. Checking now has the higher value in this model. Three folds each return the existing 40 net of your own returned bet, while the only call loses 10: (40 + 40 - 10 + 40) / 4 = 27.5. Checking still averages 30. Betting is 2.5 chips worse than checking, even though it wins the pot in three of the four alternatives.
 
 The useful lesson without arithmetic is that a bet which drives out all the worse hands and receives only a better call can damage your result. “I usually have the best hand” is not a complete value-betting argument. Which hands continue, and how often, can reverse the comparison.
+
+<a id="ref-betting-with-a-purpose-when-a-tie-folds"></a>
+
+#### [when-a-tie-folds] Compare betting and checking against a tying hand
+
+You hold Q♥ J♦ on Q♠ 8♣ 5♥ 3♦ 2♣. There are 40 chips in the pot. Your opponent checks, and you act last. You can check to end the betting or bet 10. Both players cover the bet, and this fictional model has no raises, fees or side pots.
+
+The opponent has one of four equally likely hands. Q♣ T♦ and A♣ K♦ fold to the bet, and 8♥ 8♦ calls. Compare a model where Q♦ J♣ calls with one where it folds. How many chips do you average from checking and from betting in each model? Subtract any new chips you put in.
+
+<a id="ref-betting-with-a-purpose-check-tie-response"></a>
+
+Check the chips you keep after each response
+
+Q♦ J♣ ties your Q-Q-J-8-5. If you check, you win 40 against each worse hand, split 40 with Q♦ J♣ and receive 0 against the eights. Your average is (40 + 40 + 20 + 0) / 4 = 25 chips.
+
+When you bet and Q♦ J♣ calls, you receive 30 from the 60-chip pot. Subtract your 10-chip bet and you keep 20, the same as checking against that hand. If Q♦ J♣ folds, your bet comes back and you keep the existing 40.
+
+- If Q♦ J♣ calls, betting averages (40 + 40 + 20 − 10) / 4 = 22.5 chips.
+
+- If Q♦ J♣ folds, betting averages (40 + 40 + 40 − 10) / 4 = 27.5 chips.
+
+Checking comes out ahead in the first model. Betting comes out ahead in the second. The assumed response of the tying hand changes which action gains more chips.
+
+Try the river self-check to price a raise and weigh a tie, or return to the river practice list.
 
 <a id="ref-betting-with-a-purpose-size"></a>
 

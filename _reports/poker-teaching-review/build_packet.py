@@ -22,7 +22,8 @@ SLUGS = ('first-decisions', 'starting-hand-decisions', 'first-flop-decisions',
          'turn-and-river-decisions', 'ranges-for-beginners', 'betting-with-a-purpose')
 INPUTS = ('_source/poker/beginner-course.json', '_source/poker/course-lessons.json',
           '_source/poker/final-hands.json', '_source/poker/free-poker-learning-path.html',
-          '_source/poker/beginner-checkpoint.html', '_scripts/poker_course.py',
+          '_source/poker/beginner-checkpoint.html', '_source/poker/beginner-learning-path.html',
+          '_scripts/poker_course.py',
           '_scripts/poker_lessons.py', '_scripts/poker_final_hands.py',
           *('_source/poker/' + slug + '.html' for slug in SLUGS))
 INSTRUMENTS = ('rubric.json', 'README.md', 'build_packet.py')
@@ -135,7 +136,8 @@ def audit(root):
             if case.get('candidates'):
                 row['candidate_comparisons'] = [comparison(cards[:2], cards[2:], c['values']) for c in case['candidates']]
             rows.append(row)
-    for hand in read(root, '_source/poker/final-hands.json')['hands']:
+    hands = read(root, '_source/poker/final-hands.json')['hands']
+    for hand in hands:
         all_cards = hand['hero'] + hand['board'] + hand['opponent']
         if [len(hand[k]) for k in ['hero', 'board', 'opponent']] != [2, 5, 2] or len(set(all_cards)) != 9:
             raise ValueError('Duplicate final-hand cards')
@@ -177,6 +179,17 @@ def audit(root):
         rows.append({'task': hand['id'].upper() + '-showdown', 'pot_awarded': sum(paid),
                      'hero_rank': hero, 'opponent_rank': opponent, 'winner_seat': winner,
                      'ending_stacks': stacks, 'hero_net': stacks[hand['hero_seat']] - 100})
+    bet = hands[0]['stops'][-1]['wager']
+    comparison_rows = []
+    for hand in hands:
+        turn, river = hand['stops'][-2:]
+        pot = sum(turn['paid'])
+        if pot + river['street_paid'] + river['wager'] != sum(river['paid']):
+            raise ValueError('The pre-bet river pot conflicts with the turn ledger')
+        final_pot = pot + bet + bet
+        comparison_rows.append({'hand': hand['id'].upper(), 'pot_before_bet': pot,
+                                'pot_after_call': final_pot, 'break_even_share': str(Fraction(bet, final_pot))})
+    rows.append({'task': 'AB-river-price', 'bet_and_call': bet, 'hands': comparison_rows})
     guided = read(root, '_source/poker/beginner-course.json')['hand']
     if len(set(guided['hero'] + guided['opponent'] + guided['board'])) != 9:
         raise ValueError('Duplicate guided-hand cards')
@@ -287,6 +300,7 @@ def documents(root, scope):
         raise ValueError('Review requires six skills with three criteria each')
     course = read(root, '_source/poker/beginner-course.json')
     hands = read(root, '_source/poker/final-hands.json')['hands']
+    evidence = audit(root)
     packet = ['# Poker Foundations: independent teaching review', '', *stamp(scope),
               'Read README.md for the review protocol. Work through the prompts before opening answer-key.md. Use reference-text.md to inspect the complete source-article text. This is a reviewer packet with fictional examples, not a beginner outcome study.', '',
               'Card codes: T=ten, J=jack, Q=queen, K=king, A=ace; s=spades, h=hearts, d=diamonds, c=clubs. Candidates are separate alternatives.', '']
@@ -341,6 +355,20 @@ def documents(root, scope):
             for paragraph in stop['answer']: key.extend([paragraph, ''])
         key += ['## ' + hand['id'].upper() + '-showdown', '', 'Opponent: ' + ', '.join(hand['opponent']) + '.', '']
         for paragraph in hand['ending']: key.extend([paragraph, ''])
+    comparison_case = next(row for row in evidence['cases'] if row['task'] == 'AB-river-price')
+    bet = comparison_case['bet_and_call']
+    a, b = comparison_case['hands']
+    comparison_url = 'https://nolankido.com/poker/beginner-checkpoint/#course-hand-call-comparison'
+    packet += ['## AB-river-price', '',
+               f'Start both rivers before the bet, with {a["pot_before_bet"]} counters in Hand A and {b["pot_before_bet"]} in Hand B. '
+               f'The opponent bets {bet} in both hands and calling ends the betting. '
+               'Calculate the break-even share in each hand and explain the difference.', '',
+               f'[Published comparison]({comparison_url})', '']
+    key += ['## AB-river-price', '']
+    for hand in (a, b):
+        key += [f'Hand {hand["hand"]} gives {bet} / {hand["pot_after_call"]} = {hand["break_even_share"]}.', '']
+    key += ['The larger final pot requires a smaller break-even share for the same call. An estimate of equity still needs assumptions about the opponent’s possible hands.',
+            '', repair_exhibit(root, scope, '/poker/turn-and-river-decisions/#catching-a-bluff'), '']
     packet += ['## Guided hand: inspect the recognition choices and feedback', '',
                'Hero: ' + ', '.join(course['hand']['hero']) + '. Read each scene before the key; later cards and the opponent are revealed only where the scene does so.', '']
     for scene in course['hand']['scenes']:
@@ -352,10 +380,15 @@ def documents(root, scope):
                 '', *['- **' + chr(65 + i) + ':** ' + reason for i, (_, reason) in enumerate(scene['choices'])], '']
         if scene.get('extra'): key += [scene['extra'], '']
         key += [repair_exhibit(root, scope, scene['repair']), '']
-    evidence = audit(root)
     tasks = {r['task'] for r in evidence['cases']}
     if any(task not in tasks for s in rubric for task in s['tasks']):
         raise ValueError('Rubric links to an absent task')
+    packet += ['## River call self-check', '',
+               'Pinned source: ' + link(scope, '_source/poker/beginner-learning-path.html'),
+               'Public route: https://nolankido.com/poker/free-poker-learning-path/#river-call-self-check', '',
+               'Recompute the extra call, final pot and both expected shares. Check that changing only the tie weight flips the comparison with folding.', '',
+               'Retry: https://nolankido.com/poker/free-poker-learning-path/#river-raise-retry', '',
+               'Verify the changed call price and expected chip result. The retry holds the range fixed and changes the raise size.', '']
     key += ['## Independent recomputation from structured fields', '',
             'Rank tuples are category followed by category-relevant ranks or kickers. Categories run 0 high card through 8 straight flush. Numeric ranks run 2 through 14 (ace). Preflop cards have no five-card rank.', '',
             '| Task | Recomputed facts |', '| --- | --- |']
@@ -370,7 +403,7 @@ def documents(root, scope):
              '- Proposed correction and why:', '- Author response:', '- Reviewer disagreement and resolution:',
              '- Corrected commit, retest evidence and reviewer recheck:', '- Status (open / resolved / deferred with reason):', '',
              '## Final disposition', '', '- All 18 criteria inspected? (yes/no; list omissions):',
-             '- All six full lesson articles, 12 short examples, eight final-hand stops and six guided scenes inspected? (yes/no; list omissions):',
+             '- Were the six full lesson articles, 12 short examples, eight final-hand stops, river price comparison, river call self-check and six guided scenes inspected? List omissions.',
              '- Open material issues:', '- Open teaching issues and proposed treatment:',
              '- Unresolved disagreements:', '- Accept this exact material scope / request revisions / incomplete:',
              '- Reviewer confirmation and date:',
@@ -416,7 +449,7 @@ def main():
     else:
         if args.material_commit: parser.error('--material-commit is only used with --write')
         check(ROOT)
-    print('PASS: six-skill packet, 18 review criteria and 28 mechanical evidence rows; human review pending.')
+    print('PASS: six-skill packet, 18 review criteria and 29 mechanical evidence rows; human review pending.')
 
 
 if __name__ == '__main__': main()

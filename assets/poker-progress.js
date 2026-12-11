@@ -25,12 +25,13 @@
     try { value = JSON.parse(text); } catch (_) { throw new Error('This is not a readable progress file. Copy the complete exported text or choose a progress file.'); }
     if (!exactKeys(value, recordKeys) || value.format !== config.format || value.course !== config.course
       || value.version !== config.version) throw new Error('This progress format is not supported by this page.');
-    if (value.revision !== config.revision) throw new Error('This record belongs to different course material and cannot be restored to this version.');
+    if (value.revision !== config.revision && !config.compatibleRevisions?.includes(value.revision)) throw new Error('This record belongs to different course material and cannot be restored to this version.');
     const lessonIds = config.lessons.map(lesson => lesson.id);
     const states = new Set(config.states.map(state => state.id));
     if (!exactKeys(value.lessons, lessonIds) || !lessonIds.every(id => states.has(value.lessons[id]))
       || !config.destinations.some(destination => destination.id === value.next)) throw new Error('The record contains an unknown lesson, note or next task.');
     const result = blankRecord(config);
+    result.revision = value.revision;
     result.next = value.next;
     for (const id of lessonIds) result.lessons[id] = value.lessons[id];
     return result;
@@ -44,11 +45,13 @@
   let config;
   try {
     config = JSON.parse(configElement.textContent);
+    const compatibleRevisions = config.compatibleRevisions ?? [];
     if (config.format !== 'nolan-kido-poker-progress' || config.version !== 1 || config.course !== 'poker-foundations'
       || !/^[a-f0-9]{64}$/.test(config.revision) || config.storageKey !== 'nolan-kido:poker-foundations:progress:v1'
-      || config.maxBytes !== 8192 || config.lessons.length !== 6 || config.destinations.length !== 14
+      || !Array.isArray(compatibleRevisions) || !compatibleRevisions.every(revision => typeof revision === 'string' && /^[a-f0-9]{64}$/.test(revision))
+      || config.maxBytes !== 8192 || config.lessons.length !== 6 || !Array.isArray(config.destinations)
       || new Set(config.lessons.map(lesson => lesson.id)).size !== 6
-      || new Set(config.destinations.map(item => item.id)).size !== 14
+      || new Set(config.destinations.map(item => item.id)).size !== config.destinations.length
       || !Array.isArray(config.states) || config.states.map(item => item.id).join(',') !== 'not-started,working,practiced,revisit'
       || !config.destinations.every(item => typeof item.href === 'string' && /^\/poker\/[a-z0-9-]+\/(?:#[a-z0-9-]+)?$/.test(item.href))
       || !config.destinations.some(item => item.id === config.defaultNext)) return;
@@ -58,16 +61,23 @@
   const summary = byId('progress-summary'), revisitList = byId('progress-revisit-list'), revisitEmpty = byId('progress-revisit-empty');
   const storageDetails = byId('progress-storage'), rememberInput = byId('progress-remember'), storageStatus = byId('progress-storage-status');
   const forget = byId('progress-forget'), reset = byId('progress-reset');
+  const resetReview = byId('progress-reset-review'), resetTitle = byId('progress-reset-title');
+  const cancelReset = byId('progress-cancel-reset'), confirmReset = byId('progress-confirm-reset');
   const transfer = byId('progress-transfer'), download = byId('progress-download'), exportText = byId('progress-export-text');
+  const openRestore = byId('progress-open-restore'), restoreHeading = byId('progress-restore-heading');
   const selectExport = byId('progress-select-export'), fileInput = byId('progress-import-file'), pasteInput = byId('progress-import-text');
   const reviewPaste = byId('progress-review-import'), transferStatus = byId('progress-transfer-status');
   const preview = byId('progress-import-preview'), previewTitle = byId('progress-import-preview-title');
   const previewSummary = byId('progress-import-summary'), previewLessons = byId('progress-import-lessons'), previewSaving = byId('progress-import-saving');
+  const keepImportNext = byId('progress-import-keep-next'), importNextChoice = byId('progress-import-next-choice');
+  const backupDownload = byId('progress-import-backup'), selectBackupText = byId('progress-import-backup-text');
   const applyImport = byId('progress-apply-import'), cancelPreview = byId('progress-cancel-import'), fallback = byId('progress-fallback');
   const fields = config.lessons.map(lesson => byId('progress-status-' + lesson.id));
   if (![next, resume, status, summary, revisitList, revisitEmpty, storageDetails, rememberInput, storageStatus, forget, reset,
     transfer, download, exportText, selectExport, fileInput, pasteInput, reviewPaste, transferStatus, preview, previewTitle,
     previewSummary, previewLessons, previewSaving, applyImport, cancelPreview, fallback, ...fields].every(Boolean)) return;
+  const exportLinks = [download, backupDownload, byId('progress-reset-backup')].filter(Boolean);
+  const exportFallbacks = [selectBackupText, byId('progress-reset-backup-text')].filter(Boolean);
   const destinations = new Map(config.destinations.map(item => [item.id, item]));
   const labels = new Map(config.states.map(item => [item.id, item.label]));
   const key = config.storageKey;
@@ -82,6 +92,7 @@
   let downloadAvailable = false;
 
   const readSaved = () => window.localStorage.getItem(key);
+  const earlierNotes = 'These marks are from an earlier version of Poker Foundations. Review them with the current lessons.';
   function showStorage(message, open = false) {
     storageStatus.textContent = message;
     if (open) storageDetails.open = true;
@@ -98,6 +109,7 @@
     previewSummary.textContent = '';
     previewLessons.replaceChildren();
     previewSaving.textContent = '';
+    if (keepImportNext) keepImportNext.checked = false;
     if (wasPending && message) transferStatus.textContent = message;
     if (focusedPreview) {
       const target = transfer.open ? source : transfer.querySelector('summary');
@@ -105,8 +117,11 @@
     }
   }
   function releaseExport() {
-    download.hidden = true;
-    download.removeAttribute('href');
+    for (const link of exportLinks) {
+      link.hidden = true;
+      link.removeAttribute('href');
+    }
+    for (const button of exportFallbacks) button.hidden = false;
     const previous = exportURL;
     exportURL = undefined;
     downloadAvailable = false;
@@ -117,8 +132,11 @@
     exportText.value = serializeRecord(state);
     try {
       exportURL = URL.createObjectURL(new Blob([exportText.value], {type: 'application/json;charset=utf-8'}));
-      download.href = exportURL;
-      download.hidden = false;
+      for (const link of exportLinks) {
+        link.href = exportURL;
+        link.hidden = false;
+      }
+      for (const button of exportFallbacks) button.hidden = true;
       downloadAvailable = true;
     } catch (_) {
       releaseExport();
@@ -132,7 +150,15 @@
     link.setAttribute('aria-label', text + ' (opens in a new tab)');
     parent.appendChild(link);
   }
+  function closeResetReview() {
+    if (!resetReview || resetReview.hidden) return;
+    const focusedReview = resetReview.contains(document.activeElement);
+    resetReview.hidden = true;
+    reset.setAttribute('aria-expanded', 'false');
+    if (focusedReview) reset.focus();
+  }
   function renderState() {
+    closeResetReview();
     config.lessons.forEach((lesson, index) => {
       fields[index].value = state.lessons[lesson.id];
       const printable = byId('progress-print-' + lesson.id);
@@ -183,7 +209,8 @@
         if (wasRemembered) {
           state = replacement;
           showStorage('The saved marks and next task were updated in another tab.');
-          status.textContent = 'Progress updated in another tab. Review the current record before continuing.';
+          status.textContent = 'Progress updated in another tab. ' + (state.revision === config.revision
+            ? 'Review the current record before continuing.' : earlierNotes);
         } else {
           showStorage('A saved record changed in another tab. This page stays temporary. Reload to load the saved copy, or explicitly remember the record shown here.', true);
           status.textContent = 'Your open-page marks are unchanged. A different saved record is available in this browser.';
@@ -196,8 +223,8 @@
     }
     renderState();
   }
-  function checkBeforeChange() {
-    if (!remember) return true;
+  function checkBeforeChange(checkSavedCopy = remember) {
+    if (!checkSavedCopy) return true;
     try {
       const raw = readSaved();
       if (raw !== expectedRaw) { externalChange(raw); return false; }
@@ -220,13 +247,15 @@
     }
   }
   function changeRecord(change, message) {
-    if (!checkBeforeChange()) return;
+    if (!checkBeforeChange()) return false;
     stateRevision += 1;
     invalidateImport('Your record changed. Review the import again before replacing anything.');
     change();
+    state.revision = config.revision;
     saveCurrent();
     renderState();
     status.textContent = message + (remember ? ' Saved on this device.' : ' Kept in this page.');
+    return true;
   }
   function removeSavedCopy(resetMarks) {
     remember = false;
@@ -261,11 +290,14 @@
     if (!labels.has(value)) { renderState(); return; }
     changeRecord(() => { state.lessons[lesson.id] = value; }, lesson.title + ': ' + labels.get(value) + '.');
   }));
-  next.addEventListener('change', () => {
-    const value = next.value;
-    if (!destinations.has(value)) { renderState(); return; }
-    changeRecord(() => { state.next = value; }, 'Next task updated.');
-  });
+  function chooseNext(value) {
+    if (!destinations.has(value)) { renderState(); return false; }
+    return changeRecord(() => { state.next = value; }, 'Next task updated.');
+  }
+  next.addEventListener('change', () => chooseNext(next.value));
+  root.querySelectorAll('button[data-progress-next]').forEach(button => button.addEventListener('click', () => {
+    if (chooseNext(button.value)) resume.focus();
+  }));
   rememberInput.addEventListener('change', () => {
     const enabling = rememberInput.checked;
     stateRevision += 1;
@@ -273,10 +305,15 @@
     if (!enabling) { removeSavedCopy(false); return; }
     try {
       expectedRaw = readSaved();
-      const text = serializeRecord(state);
+      const saved = {...state, revision: config.revision};
+      const text = serializeRecord(saved);
       window.localStorage.setItem(key, text);
       expectedRaw = text;
       remember = true;
+      if (state.revision !== saved.revision) {
+        state = saved;
+        refreshExport();
+      }
       showStorage('Your six marks and next task are saved in this browser. Changes update this copy while Remember is checked.');
       status.textContent = 'Remember on this device is on. Only your marks and next task are saved.';
     } catch (_) {
@@ -287,30 +324,71 @@
     rememberInput.checked = remember;
   });
   forget.addEventListener('click', () => removeSavedCopy(false));
-  reset.addEventListener('click', () => { removeSavedCopy(true); next.focus(); });
+  function resetProgress() {
+    if (!checkBeforeChange(true)) return;
+    removeSavedCopy(true);
+    next.focus();
+  }
+  if (resetReview && resetTitle && cancelReset && confirmReset) {
+    reset.addEventListener('click', () => {
+      resetReview.hidden = false;
+      reset.setAttribute('aria-expanded', 'true');
+      resetTitle.focus();
+    });
+    cancelReset.addEventListener('click', closeResetReview);
+    confirmReset.addEventListener('click', () => {
+      if (!resetReview.hidden) resetProgress();
+    });
+  } else {
+    reset.addEventListener('click', resetProgress);
+  }
 
+  function renderImportSummary(record) {
+    const currentTask = destinations.get(state.next).label;
+    const proposedTask = destinations.get(record.next).label;
+    let taskSummary = `Next task would change from “${currentTask}” to “${proposedTask}”.`;
+    if (record.next === state.next) taskSummary = `The next task matches your current choice of “${currentTask}”.`;
+    else if (keepImportNext?.checked) taskSummary = `You’ll keep “${currentTask}” as your next task.`;
+    previewSummary.textContent = taskSummary
+      + (previewLessons.hidden ? ' All six lesson notes match your current record.' : '')
+      + (record.revision === config.revision ? '' : ' ' + earlierNotes);
+    applyImport.textContent = keepImportNext?.checked ? 'Restore lesson notes' : 'Replace the current record';
+  }
   function previewRecord(record, source, ticket, revision) {
     if (ticket !== importTicket || revision !== stateRevision) return;
     pendingImport = {record, source, ticket, revision};
-    previewSummary.textContent = 'Next task: ' + destinations.get(record.next).label + '.';
     previewLessons.replaceChildren();
     for (const lesson of config.lessons) {
+      const current = state.lessons[lesson.id], proposed = record.lessons[lesson.id];
+      if (current === proposed) continue;
       const item = document.createElement('li');
-      item.textContent = lesson.title + ': ' + labels.get(record.lessons[lesson.id]);
+      item.textContent = `${lesson.title} would change from ${labels.get(current)} to ${labels.get(proposed)}.`;
       previewLessons.appendChild(item);
     }
+    previewLessons.hidden = !previewLessons.childElementCount;
+    if (importNextChoice) importNextChoice.hidden = record.next === state.next;
+    renderImportSummary(record);
     previewSaving.textContent = remember
       ? 'Remember on this device is currently on. Replacing also updates its saved copy.'
       : 'Remember on this device is off. Replacing keeps the imported record in this page and does not enable saving.';
     preview.hidden = false;
     transfer.open = true;
-    transferStatus.textContent = 'Review the marks below before replacing your current record.';
+    transferStatus.textContent = 'Review this copy before replacing your current record.';
     if (document.activeElement === source) previewTitle.focus();
   }
   function importFailure(error) {
     transfer.open = true;
     transferStatus.textContent = error.message + ' Your current record is unchanged.';
   }
+  if (openRestore && restoreHeading) {
+    openRestore.addEventListener('click', () => {
+      transfer.open = true;
+      restoreHeading.focus();
+    });
+  }
+  keepImportNext?.addEventListener('change', () => {
+    if (pendingImport) renderImportSummary(pendingImport.record);
+  });
   reviewPaste.addEventListener('click', () => {
     invalidateImport();
     try { previewRecord(parseRecord(pasteInput.value, config), reviewPaste, importTicket, stateRevision); }
@@ -345,14 +423,17 @@
     if (!pendingImport || pendingImport.ticket !== importTicket || pendingImport.revision !== stateRevision) return;
     const imported = pendingImport.record;
     if (!checkBeforeChange()) return;
+    const keepCurrentTask = keepImportNext?.checked;
+    const selectedTask = keepCurrentTask ? state.next : imported.next;
     invalidateImport();
     stateRevision += 1;
-    state = imported;
+    state = {...imported, next: selectedTask, revision: config.revision};
     pasteInput.value = '';
     fileInput.value = '';
     saveCurrent();
     renderState();
-    const outcome = remember ? 'Progress replaced and saved on this device.' : 'Progress replaced in this page. Device saving is off.';
+    const action = keepCurrentTask ? 'Lesson notes restored' : 'Progress replaced';
+    const outcome = remember ? action + ' and saved on this device.' : action + ' in this page. Device saving is off.';
     status.textContent = outcome;
     transferStatus.textContent = outcome + (downloadAvailable ? '' : ' A download is unavailable; select and copy the complete export text to keep it.');
     next.focus();
@@ -363,18 +444,23 @@
     transferStatus.textContent = 'Import canceled. Your current record is unchanged.';
     source.focus();
   });
-  selectExport.addEventListener('click', () => {
+  function selectExportText() {
+    transfer.open = true;
     exportText.focus(); exportText.select();
     transferStatus.textContent = 'The complete progress text is selected. Use your device’s Copy command to keep a copy.';
-  });
-  download.addEventListener('click', event => {
-    if (!downloadAvailable || !exportURL) {
-      event.preventDefault();
-      transferStatus.textContent = 'A download is unavailable. Select and copy the complete progress text instead.';
-      return;
-    }
-    transferStatus.textContent = 'Download requested. If no file appears, select and copy the complete progress text.';
-  });
+  }
+  selectExport.addEventListener('click', selectExportText);
+  for (const button of exportFallbacks) button.addEventListener('click', selectExportText);
+  for (const link of exportLinks) {
+    link.addEventListener('click', event => {
+      if (!downloadAvailable || !exportURL) {
+        event.preventDefault();
+        transferStatus.textContent = 'A download is unavailable. Select and copy the complete progress text instead.';
+        return;
+      }
+      transferStatus.textContent = 'Download requested. If no file appears, select and copy the complete progress text.';
+    });
+  }
   window.addEventListener('storage', event => {
     if (event.key !== key && event.key !== null) return;
     try {
@@ -414,7 +500,8 @@
         state = parseRecord(expectedRaw, config);
         remember = true;
         showStorage('Your saved marks and next task were restored. Changes update this copy while Remember is checked.');
-        status.textContent = 'Restored your saved marks and next task from this browser.';
+        status.textContent = 'Restored your saved marks and next task from this browser.'
+          + (state.revision === config.revision ? '' : ' ' + earlierNotes);
       } catch (error) {
         showStorage(error.message + ' The saved copy has not been changed. Remove it to start over, or review a compatible progress file.', true);
         status.textContent = 'Saved progress was not loaded. Your open-page record starts blank and device saving is off.';

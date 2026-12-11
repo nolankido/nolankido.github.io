@@ -89,7 +89,8 @@
   const cards = Array.from(grid.querySelectorAll('[data-finder-card]')).map((el, index) => ({
     el, index, kind: el.dataset.kind, topics: new Set((el.dataset.topics || '').split(' ')), text: el.dataset.search || '', body: Array.from(el.querySelectorAll('[data-finder-passage]')).map(p => p.dataset.heading + ' ' + p.textContent).join(' '), title: el.querySelector('h3').textContent, searchTitle: el.dataset.searchTitle || '',
     passages: Array.from(el.querySelectorAll('[data-finder-passage]')).map(p => ({heading: p.dataset.heading, anchor: p.dataset.anchor, text: p.textContent})),
-    url: el.querySelector('h3 a').getAttribute('href')
+    url: el.querySelector('h3 a').getAttribute('href'),
+    saveButton: el.querySelector('.finder-save')
   })).map(prepare);
   if (!cards.length) return;
   const shelf = document.getElementById('finder-shelf');
@@ -100,11 +101,18 @@
   const shelfStatus = document.getElementById('finder-shelf-status');
   const shelfPreview = document.getElementById('finder-shelf-preview');
   const shelfText = document.getElementById('finder-shelf-text');
-  const chosen = new Set();
+  const shelfRestore = document.getElementById('finder-restore');
+  const shelfFile = document.getElementById('finder-shelf-file');
+  const restoreStatus = document.getElementById('finder-restore-status');
+  const studyTitle = '# My poker study list';
+  const studyLimit = 12;
+  const publicStudyURL = href => href.startsWith('/') ? 'https://nolankido.com' + href : href;
+  const chosen = new Map();
   let exportURL;
   let exportText = '';
   let shelfRevision = 0;
   let copyAttempt = 0;
+  let restoreAttempt = 0;
   function releaseExport() {
     shelfDownload.hidden = true;
     shelfDownload.removeAttribute('href');
@@ -118,6 +126,18 @@
     shelfPreview.open = true;
     if (select) { shelfText.focus(); shelfText.select(); }
   }
+  function studyDestination(card, section) {
+    const id = card.el.dataset.id;
+    if (!section) return {key: id, href: card.url};
+    return {key: id + '#' + section.anchor, href: card.url + '#' + section.anchor, heading: section.heading};
+  }
+  function refreshSaveButton(card) {
+    if (!card.saveButton) return;
+    const saved = chosen.has(card.matchingSection?.key || card.el.dataset.id);
+    card.saveButton.setAttribute('aria-pressed', String(saved));
+    const target = card.matchingSection ? ' section' : '';
+    card.saveButton.textContent = saved ? 'Remove' + target + ' from study list' : 'Add' + target + ' to study list';
+  }
   function renderShelf(focusIndex) {
     if (![shelf, shelfList, shelfCount, shelfDownload, shelfCopy, shelfStatus, shelfPreview, shelfText].every(Boolean)) return;
     shelfRevision += 1;
@@ -126,35 +146,33 @@
     shelfStatus.textContent = '';
     shelf.hidden = chosen.size === 0;
     shelfList.replaceChildren();
-    const lines = ['# My poker study list', '', 'Public links selected on Nolan Kido Poker. This is a snapshot, not a new source review.', ''];
-    for (const card of cards) {
-      const button = card.el.querySelector('.finder-save');
-      if (button) { button.setAttribute('aria-pressed', String(chosen.has(card.el.dataset.id))); button.textContent = chosen.has(card.el.dataset.id) ? 'Remove from study list' : 'Add to study list'; }
-      if (!chosen.has(card.el.dataset.id)) continue;
+    const lines = [studyTitle, '', 'Public links selected on Nolan Kido Poker. This is a snapshot, not a new source review.', ''];
+    cards.forEach(refreshSaveButton);
+    const entries = Array.from(chosen.values()).sort((a, b) => a.card.index - b.card.index);
+    for (const saved of entries) {
+      const card = saved.card;
       const sourceLink = card.el.querySelector('h3 a');
+      const title = saved.heading ? sourceLink.textContent + ' · ' + saved.heading : sourceLink.textContent;
       const li = document.createElement('li'), link = document.createElement('a');
-      link.textContent = sourceLink.textContent; link.setAttribute('href', card.url); li.appendChild(link);
+      link.textContent = title; link.setAttribute('href', saved.href); li.appendChild(link);
       const remove = document.createElement('button'), index = shelfList.children.length;
       remove.type = 'button'; remove.className = 'finder-shelf-remove'; remove.textContent = 'Remove';
       remove.dataset.finderRemove = card.el.dataset.id;
-      remove.setAttribute('aria-label', 'Remove ' + sourceLink.textContent + ' from study list');
-      remove.addEventListener('click', () => { chosen.delete(card.el.dataset.id); renderShelf(index); });
+      remove.setAttribute('aria-label', 'Remove ' + title + ' from study list');
+      remove.addEventListener('click', () => { chosen.delete(saved.key); renderShelf(index); });
       li.appendChild(remove); shelfList.appendChild(li);
-      const url = card.url.startsWith('/') ? 'https://nolankido.com' + card.url : card.url;
-      lines.push('## ' + sourceLink.textContent, '', url, '');
+      lines.push('## ' + title, '', publicStudyURL(saved.href), '');
       for (const para of Array.from(card.el.children).filter(el => el.tagName === 'P' && !el.classList.contains('finder-excerpt') && !el.classList.contains('finder-jump'))) {
         const details = para.cloneNode(true);
         for (const link of details.querySelectorAll('a[href]')) {
-          const href = link.getAttribute('href');
-          const address = href.startsWith('/') ? 'https://nolankido.com' + href : href;
-          link.textContent = '[' + link.textContent + '](' + address + ')';
+          link.textContent = '[' + link.textContent + '](' + publicStudyURL(link.getAttribute('href')) + ')';
         }
         lines.push(details.textContent, '');
       }
     }
     exportText = chosen.size ? lines.join('\n') : '';
     shelfText.value = exportText;
-    shelfCount.textContent = chosen.size + ' of 12 places used. This list clears when the page reloads; download or copy it to keep it.';
+    shelfCount.textContent = `${chosen.size} of ${studyLimit} places used. Download this list to reopen it after reloading the page.`;
     if (chosen.size) {
       try {
         exportURL = URL.createObjectURL(new Blob([exportText], {type: 'text/markdown;charset=utf-8'}));
@@ -172,19 +190,79 @@
       else input.focus();
     }
   }
+  function restoreStudyLinks(urls) {
+    const catalogue = new Map();
+    for (const card of cards) {
+      const sections = card.passages.filter(section => section.anchor);
+      for (const section of [null, ...sections]) {
+        const entry = studyDestination(card, section);
+        catalogue.set(publicStudyURL(entry.href), {...entry, card});
+      }
+    }
+    let restored = 0, alreadySaved = 0, unavailable = 0, noRoom = 0;
+    for (const url of new Set(urls)) {
+      const entry = catalogue.get(url);
+      if (!entry) unavailable += 1;
+      else if (chosen.has(entry.key)) alreadySaved += 1;
+      else if (chosen.size === studyLimit) noRoom += 1;
+      else {
+        chosen.set(entry.key, entry);
+        restored += 1;
+      }
+    }
+    if (restored) renderShelf();
+    const messages = [`Restored ${restored} ${restored === 1 ? 'link' : 'links'}.`];
+    if (alreadySaved) messages.push(`${alreadySaved} already on your list.`);
+    if (unavailable) messages.push(`${unavailable} unavailable in Poker Find.`);
+    if (noRoom) messages.push(`The list is full. ${noRoom} could not fit.`);
+    restoreStatus.textContent = messages.join(' ');
+  }
+  async function restoreStudyList() {
+    const attempt = ++restoreAttempt;
+    const file = shelfFile.files[0];
+    shelfFile.value = '';
+    if (!file) return;
+    restoreStatus.textContent = '';
+    if (file.size > 64 * 1024) {
+      restoreStatus.textContent = 'Choose a study list file up to 64 KB.';
+      return;
+    }
+    let text;
+    try {
+      text = await file.text();
+    } catch (_) {
+      if (attempt === restoreAttempt) restoreStatus.textContent = 'Unable to read this file. Try selecting it again.';
+      return;
+    }
+    if (attempt !== restoreAttempt) return;
+    // Read only the URL under each export heading. Titles and notes come from the public catalogue.
+    const [title] = text.trimStart().split(/\r?\n/, 1);
+    const urls = Array.from(text.matchAll(/^## [^\r\n]+\r?\n(?:[ \t]*\r?\n)*(https?:\/\/\S+)[ \t]*$/gm), match => match[1]);
+    if (title !== studyTitle || !urls.length) {
+      restoreStatus.textContent = 'Choose a Markdown study list from Poker Find.';
+      return;
+    }
+    restoreStudyLinks(urls);
+  }
   if ([shelf, shelfList, shelfCount, shelfDownload, shelfCopy, shelfStatus, shelfPreview, shelfText].every(Boolean)) {
     shelf.hidden = true;
+    if (shelfRestore && shelfFile && restoreStatus) {
+      shelfRestore.hidden = false;
+      shelfFile.addEventListener('change', restoreStudyList);
+    }
     cards.forEach(card => {
-      const button = card.el.querySelector('.finder-save');
+      const button = card.saveButton;
       if (!button) return;
       button.hidden = false;
       button.addEventListener('click', () => {
-        const id = card.el.dataset.id;
-        if (chosen.has(id)) chosen.delete(id);
-        else if (chosen.size < 12) chosen.add(id);
-        else {
+        const destination = card.matchingSection || studyDestination(card);
+        const key = destination.key;
+        if (chosen.has(key)) chosen.delete(key);
+        else if (chosen.size < studyLimit) {
+          chosen.set(key, {...destination, card});
+        } else {
           copyAttempt += 1;
-          shelfCount.textContent = '12 of 12 places used. Remove an item below before adding another.';
+          shelfCount.textContent = `${studyLimit} of ${studyLimit} places used. Remove an item below before adding another.`;
           shelfStatus.textContent = '';
           shelfList.querySelector('.finder-shelf-remove').focus();
           return;
@@ -219,7 +297,13 @@
       }
       shelfStatus.textContent = 'Download requested. If no file appears, copy the list or use the complete text below.';
     });
-    document.getElementById('finder-shelf-clear').addEventListener('click', () => {chosen.clear(); renderShelf(); input.focus();});
+    document.getElementById('finder-shelf-clear').addEventListener('click', () => {
+      restoreAttempt += 1;
+      if (restoreStatus) restoreStatus.textContent = '';
+      chosen.clear();
+      renderShelf();
+      input.focus();
+    });
     window.addEventListener('pagehide', event => { if (!event.persisted) releaseExport(); });
     renderShelf();
   }
@@ -251,21 +335,23 @@
       const found = groups.length && selected;
       excerpt.hidden = !found;
       // A matching passage without an anchor has no honest section jump.
-      jump.hidden = !found || !selected.anchor;
+      card.matchingSection = found && selected.anchor ? studyDestination(card, selected) : null;
+      jump.hidden = !card.matchingSection;
+      refreshSaveButton(card);
+      const link = jump.querySelector('a');
+      if (card.matchingSection) {
+        link.setAttribute('href', card.matchingSection.href);
+        link.textContent = 'Read: ' + card.matchingSection.heading;
+      } else {
+        link.removeAttribute('href');
+        link.textContent = '';
+      }
       if (found) {
         const text = selected.text.replace(/\s+/g, ' ').trim();
         const hit = text.split(/(?<=[.!?])\s+/)
           .map(sentence => ({sentence, score: groups.reduce((n, group) => n + (group.some(term => includes(normalize(sentence), term)) ? 1 : 0), 0)}))
           .sort((a, b) => b.score - a.score)[0].sentence || text;
         excerpt.textContent = 'In this guide: ' + hit.slice(0, 320) + (hit.length > 320 ? '…' : '');
-        const link = jump.querySelector('a');
-        if (selected.anchor) {
-          link.setAttribute('href', card.url + '#' + selected.anchor);
-          link.textContent = 'Read: ' + selected.heading;
-        } else {
-          link.removeAttribute('href');
-          link.textContent = '';
-        }
       }
     }
     // Reorder real nodes only; neither queries nor source text are parsed as HTML.

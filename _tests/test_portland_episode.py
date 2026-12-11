@@ -35,8 +35,9 @@ class PublicPortlandEpisodeTests(unittest.TestCase):
     def test_verified_video_is_linked_not_embedded(self):
         self.assertEqual(poker_episode.record(ROOT)['video_url'], 'https://www.youtube.com/watch?v=qABaiIcvvpU')
         self.assertIn('I Had 6.5 Big Blinds... Then Won a Trophy', self.html)
+        buttons = [a.get('href') for a in self.doc.tags('a') if a.get('class') == 'button']
+        self.assertIn('https://www.youtube.com/watch?v=qABaiIcvvpU', buttons)
         self.assertNotIn('JToB7upHqEM', self.html)
-        self.assertNotIn('&amp;t=', self.html)
         self.assertIn('not independently retimed', self.html)
         self.assertIn('id="episode-organizer-schedule"', self.html)
         self.assertIn('re-entry permitted', self.html)

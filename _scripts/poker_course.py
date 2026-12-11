@@ -2,14 +2,17 @@
 from html import escape
 from hashlib import sha256
 from pathlib import Path
+from textwrap import fill
 import json
 import re
 import poker_practice
 import poker_lessons
 import poker_final_hands
+from poker_read_time import PlainText
 
 ROUTE = '/poker/free-poker-learning-path/'
 DATA = '_source/poker/beginner-course.json'
+OVERVIEW_SOURCE = '_source/poker/beginner-learning-path.html'
 CSS = 'assets/poker-course.css'
 SCRIPT = 'assets/poker-course.js'
 LESSONS = (
@@ -20,6 +23,18 @@ LESSONS = (
     ('ranges-for-beginners', 'Your first range'),
     ('betting-with-a-purpose', 'Betting with a purpose'),
 )
+RIVER_PRACTICE = (
+    ('Compare two river call prices', '/poker/beginner-checkpoint/#course-hand-call-comparison'),
+    ('Price a call after a raise', '/poker/practice-room/#price-after-raise'),
+    ('Count wins and ties in a river call', '/poker/turn-and-river-decisions/#mixed-pot-share'),
+    ('Change the weight of a tying hand', '/poker/ranges-for-beginners/#weight-a-tie'),
+    ('Compare betting and checking against a tying hand', '/poker/betting-with-a-purpose/#when-a-tie-folds'),
+)
+RIVER_RETRY = ('Retry with a larger raise', ROUTE + '#river-raise-retry')
+
+
+def river_plan_anchor(href):
+    return 'plan-river-' + href.split('#', 1)[1].removeprefix('river-')
 
 
 def load(root):
@@ -119,6 +134,7 @@ def lesson_support(page, body, root):
     round_practice = f'<p><a href="{ROUTE}#round-practice-{round_case}">Rehearse the actions with counters</a>. Choose the moves yourself and track who still needs a turn.</p>' if round_case else ''
     next_route = '/poker/' + routes[index+1]['slug'] + '/' if index+1 < len(routes) else '/poker/beginner-checkpoint/'
     next_label = 'Next lesson: ' + routes[index+1]['title'] if index+1 < len(routes) else 'Next: try the beginner checkpoint'
+    study_link = '/poker/study/#progress-title-' + lesson['slug']
     optional = (f'<p>Use a full section when it answers your question:</p><ul>{links}</ul>'
                 f'<p>Choose one extra practice task when useful.</p>{card_practice}{round_practice}'
                 f'<p><a href="{poker_practice.lesson_link(lesson["slug"])}">See another worked example, then try three changed questions</a>.</p>'
@@ -126,7 +142,7 @@ def lesson_support(page, body, root):
     short = poker_lessons.load(root, [r['slug'] for r in routes])[index]
     first = ('<section class="course-first-pass" aria-labelledby="course-first-pass-title"><h2 id="course-first-pass-title">Start with the short lesson.</h2>'
              f'<p><strong>Stage {index+1} of 6:</strong> {escape(lesson["goal"])}</p>'
-             + poker_lessons.render(short, cards, next_route, next_label, optional, page['revision'], page['updated']) + '</section>'
+             + poker_lessons.render(short, cards, next_route, next_label, optional, page['revision'], page['updated'], study_link=study_link) + '</section>'
              '<h2 id="lesson-reference">Full explanation and more examples</h2>')
     anchor = '<p class="article-lead">'
     if body.count(anchor) != 1 or 'id="course-first-pass-title"' in body:
@@ -137,11 +153,21 @@ def lesson_support(page, body, root):
     end = ('<aside class="course-stage-end" aria-labelledby="course-stage-end-title"><h2 id="course-stage-end-title">Pause, explain, then choose the next step</h2>'
            f'<p>Close the explanation and try this from memory: {escape(lesson["recall"])}</p>'
            f'<p>Compare your reason with <a href="{lesson["practice"]}">a fresh practice situation</a>. If a part is unclear, use its repair link and return later.</p>'
-           f'<nav aria-label="Continue the six-stage course"><a class="button" href="{next_route}">{escape(next_label)}</a><a href="{prev_route}">Previous stage or course overview</a><a href="{ROUTE}#beginner-practice">Six-stage map</a></nav></aside>')
+           f'<nav aria-label="Continue the six-stage course"><a class="button" href="{next_route}">{escape(next_label)}</a>'
+           f'<a href="{study_link}">Pause at this lesson</a><a href="{prev_route}">Previous stage or course overview</a>'
+           f'<a href="{ROUTE}#beginner-practice">Six-stage map</a></nav></aside>')
     anchor = '<nav class="article-navigation"'
     if body.count(anchor) != 1:
         raise ValueError('A course lesson needs one original continuation')
     return body.replace(anchor, end + anchor, 1)
+
+
+def worksheet_prompt(source, prompt_id):
+    prompt = re.search(rf'<div id="{re.escape(prompt_id)}">(.*?)</div>', source, re.S)
+    paragraphs = re.findall(r'<p\b[^>]*>(.*?)</p>', prompt[1], re.S) if prompt else []
+    if not paragraphs:
+        raise ValueError(f'The course overview needs study-card prompt {prompt_id}')
+    return '\n\n'.join(fill(''.join(PlainText(p).parts), width=76) for p in paragraphs)
 
 
 def workbook(root):
@@ -185,15 +211,57 @@ def workbook(root):
               'Completing this card does not establish profitable play or readiness to risk money.',
               'Fictional practice is enough. Do not upload private hand notes or identifying information.',
               'Prepared with AI assistance. October 15, 2026. Blank educational worksheet.', '']
-    return '\n'.join(lines) + poker_final_hands.workbook(root)
+    overview_source = (root / OVERVIEW_SOURCE).read_text(encoding='utf-8')
+    river = ['', 'FIVE RIVER EXERCISES', 'Give your reason before opening each answer.', '']
+    for number, (label, href) in enumerate(RIVER_PRACTICE, 1):
+        river += [f'{number}. {label}', 'https://nolankido.com' + href, '']
+    river += ['One assumption that changed my answer ____________________',
+              'The exercise I want to retry ____________________', '',
+              'RIVER SELF-CHECK', '', worksheet_prompt(overview_source, 'river-call-prompt'), '',
+              'Extra chips to call __________________________________________',
+              'Final pot after calling ______________________________________',
+              'Break-even share _____________________________________________', '',
+              'Model A expected share _______________________________________',
+              'Model A chip gain or loss compared with folding ______________', '',
+              'Model B expected share _______________________________________',
+              'Model B chip gain or loss compared with folding ______________', '',
+              'Why the models give different answers',
+              '_' * 76, '_' * 76, '',
+              'Check your reasoning online',
+              'https://nolankido.com' + ROUTE + '#river-call-self-check', '',
+              RIVER_RETRY[0].upper(), '', worksheet_prompt(overview_source, 'river-raise-retry-prompt'), '',
+              'Extra chips to call __________________________________________',
+              'Final pot after calling ______________________________________',
+              'Expected share and break-even share __________________________', '',
+              'Chip gain or loss compared with folding',
+              '_' * 76, '',
+              'What explains your comparison with folding',
+              '_' * 76, '_' * 76, '',
+              'Check the retry online',
+              'https://nolankido.com' + RIVER_RETRY[1], '']
+    return '\n'.join(lines) + poker_final_hands.workbook(root) + '\n'.join(river)
 
 
 def overview(root, source):
     marker = '<!-- Course workbook preview -->'
     if source.count(marker) != 1:
         raise ValueError('Course overview needs one workbook preview marker')
-    preview = '<details class="poker-details" id="course-workbook-preview"><summary>Preview the complete blank study card</summary><div><pre class="worksheet-preview">' + escape(workbook(root)) + '</pre></div></details>'
-    return source.replace(marker, preview, 1)
+    preview = ('<details class="poker-details" id="course-workbook-preview" data-reading-optional="true">'
+               '<summary>Preview the complete blank study card</summary><div><pre class="worksheet-preview">'
+               + escape(workbook(root)) + '</pre></div></details>')
+    river_marker = '<!-- River practice links -->'
+    if source.count(river_marker) != 1:
+        raise ValueError('Course overview needs one river practice link list')
+    river_rows = []
+    for label, href in RIVER_PRACTICE:
+        plan = escape(river_plan_anchor(href), quote=True)
+        river_rows.append(
+            f'<li><a id="{plan}-exercise" href="{escape(href, quote=True)}">{escape(label)}</a> '
+            f'<span class="small-copy">· <a href="/poker/study/#{plan}" '
+            f'aria-describedby="{plan}-exercise">Plan for later</a></span></li>'
+        )
+    river_links = '<ol>' + ''.join(river_rows) + '</ol>'
+    return source.replace(marker, preview, 1).replace(river_marker, river_links, 1)
 
 
 def entry(page, header, body):

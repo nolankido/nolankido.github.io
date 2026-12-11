@@ -307,7 +307,97 @@ My explanation before the result:
 One thing the result shows; one thing it does not establish:
 Reveal only afterward: https://nolankido.com/poker/beginner-checkpoint/#course-hand-b-ending
 
+COMPARE THE TWO RIVER CALL PRICES
+Try this after Hand B.
+Start the river with 21 counters in Hand A’s pot and 28 in Hand B’s. In this exercise the opponent bets 7 counters in each hand, and calling ends the betting. How much of the final pot must you expect to win to break even in each hand? Explain what changes even though both calls cost the same.
+Hand A’s break-even share:
+Hand B’s break-even share:
+What made the prices differ:
+Compare: https://nolankido.com/poker/beginner-checkpoint/#course-hand-call-comparison
+Practice a river call after a raise at https://nolankido.com/poker/practice-room/#price-after-raise
+
 Without looking, I could explain:
 One repair and the section to revisit:
 On my later attempt, what changed:
 These are self-check notes, not a skill score. No answers are sent to the website.
+
+FIVE RIVER EXERCISES
+Give your reason before opening each answer.
+
+1. Compare two river call prices
+https://nolankido.com/poker/beginner-checkpoint/#course-hand-call-comparison
+
+2. Price a call after a raise
+https://nolankido.com/poker/practice-room/#price-after-raise
+
+3. Count wins and ties in a river call
+https://nolankido.com/poker/turn-and-river-decisions/#mixed-pot-share
+
+4. Change the weight of a tying hand
+https://nolankido.com/poker/ranges-for-beginners/#weight-a-tie
+
+5. Compare betting and checking against a tying hand
+https://nolankido.com/poker/betting-with-a-purpose/#when-a-tie-folds
+
+One assumption that changed my answer ____________________
+The exercise I want to retry ____________________
+
+RIVER SELF-CHECK
+
+Try this with the worked examples closed. You’re heads-up on the river with
+14 chips in the pot. You bet 6, and your opponent raises to 18. Calling ends
+the betting. There are no fees or side pots, and a tie splits the pot
+equally.
+
+Use two fictional models of the opponent’s raising range. In model A, the
+weights are 1 for hands you beat, 2 for hands you tie and 7 for hands you
+lose to. In model B, give the tying hands weight 4 and keep the other
+weights fixed.
+
+How many more chips must you call, and what share of the final pot breaks
+even? For each model, work out the share you expect and how many chips
+calling gains or loses on average compared with folding. Explain why the two
+models give different answers.
+
+Extra chips to call __________________________________________
+Final pot after calling ______________________________________
+Break-even share _____________________________________________
+
+Model A expected share _______________________________________
+Model A chip gain or loss compared with folding ______________
+
+Model B expected share _______________________________________
+Model B chip gain or loss compared with folding ______________
+
+Why the models give different answers
+____________________________________________________________________________
+____________________________________________________________________________
+
+Check your reasoning online
+https://nolankido.com/poker/free-poker-learning-path/#river-call-self-check
+
+RETRY WITH A LARGER RAISE
+
+Try this on a later visit. You’re heads-up on the river with 14 chips in the
+pot. You bet 6, and your opponent now raises to 22. Calling ends the
+betting. There are no fees or side pots, and a tie splits the pot equally.
+
+Keep model B’s weights of 1 for hands you beat, 4 for hands you tie and 7
+for hands you lose to. How much more must you call, and what’s the final
+pot? Compare your expected share with the break-even share. How many chips
+does calling gain or lose on average compared with folding? Would you choose
+the same action as in model B at the first price?
+
+Extra chips to call __________________________________________
+Final pot after calling ______________________________________
+Expected share and break-even share __________________________
+
+Chip gain or loss compared with folding
+____________________________________________________________________________
+
+What explains your comparison with folding
+____________________________________________________________________________
+____________________________________________________________________________
+
+Check the retry online
+https://nolankido.com/poker/free-poker-learning-path/#river-raise-retry

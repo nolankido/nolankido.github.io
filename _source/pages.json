@@ -740,7 +740,7 @@
     "source": "poker/practice-room.html",
     "section": "poker",
     "date": "2026-10-06",
-    "updated": "2026-10-06",
+    "updated": "2026-12-07",
     "poker_guide": true
   },
   {
@@ -1499,9 +1499,9 @@
     "source": "poker/turn-and-river-decisions.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-10-15",
+    "updated": "2026-12-07",
     "poker_guide": true,
-    "revision": "Added a short course lesson with a worked example, a changed situation to explain and a direct next lesson; the full reference remains below."
+    "revision": "Added a river call exercise with wins, ties and losses to practice counting your share of a tied pot."
   },
   {
     "id": "poker-ranges-for-beginners",
@@ -1513,9 +1513,9 @@
     "source": "poker/ranges-for-beginners.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-10-15",
+    "updated": "2026-12-07",
     "poker_guide": true,
-    "revision": "Added a short course lesson with a worked example, a changed situation to explain and a direct next lesson; the full reference remains below."
+    "revision": "Added a practice case comparing two weights for the same tying hand at a fixed river call price."
   },
   {
     "id": "poker-betting-with-a-purpose",
@@ -1527,9 +1527,9 @@
     "source": "poker/betting-with-a-purpose.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-10-15",
+    "updated": "2026-12-07",
     "poker_guide": true,
-    "revision": "Added a short course lesson with a worked example, a changed situation to explain and a direct next lesson; the full reference remains below."
+    "revision": "Added a river practice case comparing checking with betting when a tying hand can call or fold."
   },
   {
     "id": "poker-beginner-checkpoint",
@@ -1541,9 +1541,9 @@
     "source": "poker/beginner-checkpoint.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-10-16",
+    "updated": "2026-12-06",
     "poker_guide": true,
-    "revision": "Added two connected final hands with explanations at each street, precise repairs and a changed later attempt in the private-use study card."
+    "revision": "Added a river call comparison with the same bet in both final hands."
   },
   {
     "id": "poker-no-limit-holdem-guide",
@@ -1581,7 +1581,7 @@
     "source": "poker/getting-started.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-10-14",
+    "updated": "2026-12-06",
     "poker_guide": true
   },
   {
