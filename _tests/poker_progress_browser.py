@@ -38,13 +38,13 @@ QUESTION_NEXT = {
 RETRY_NEXT = {
     'retry:' + label: f'/poker/beginner-checkpoint/#retry-{label}-question' for label in PRACTICE.values()
 }
-HAND_A_NEXT = {
-    'hand-a:' + street: f'/poker/beginner-checkpoint/#course-hand-a-{street}'
-    for street in ('preflop', 'flop', 'turn', 'river')
+HAND_STREET_NEXT = {
+    f'hand-{hand}:{street}': f'/poker/beginner-checkpoint/#course-hand-{hand}-{street}'
+    for hand in ('a', 'b') for street in ('preflop', 'flop', 'turn', 'river')
 }
 NEXT = ('foundations', 'checkpoint', 'checkpoint-hand-b') + tuple(
     value for lesson in LESSONS for value in ('read:' + lesson, 'practice:' + lesson)
-) + tuple(RIVER_NEXT) + tuple(QUESTION_NEXT) + tuple(RETRY_NEXT) + tuple(HAND_A_NEXT)
+) + tuple(RIVER_NEXT) + tuple(QUESTION_NEXT) + tuple(RETRY_NEXT) + tuple(HAND_STREET_NEXT)
 
 # Retain real browser storage, Blob URLs and File reads. Only explicit failure
 # cases are replaced, and all clipboard calls stay in this isolated test context.
@@ -201,8 +201,8 @@ def expected_url(token):
         return QUESTION_NEXT[token]
     if token in RETRY_NEXT:
         return RETRY_NEXT[token]
-    if token in HAND_A_NEXT:
-        return HAND_A_NEXT[token]
+    if token in HAND_STREET_NEXT:
+        return HAND_STREET_NEXT[token]
     if token == 'foundations':
         return '/poker/free-poker-learning-path/'
     if token == 'checkpoint':
@@ -775,9 +775,11 @@ def check_navigation(browser, origin, errors, report):
             if token in RETRY_NEXT:
                 expect(destination.locator('#' + fragment)).to_be_in_viewport()
                 expect(destination.locator('#' + fragment + ' + details > div')).to_be_hidden()
-            if token in HAND_A_NEXT:
+            if token in HAND_STREET_NEXT:
                 expect(destination.locator('#' + fragment)).to_be_in_viewport()
-                expect(destination.locator('.course-final details[open]')).to_have_count(0)
+                open_panels = destination.locator('.course-final details[open]')
+                expected_open = ['course-hand-b'] if token.startswith('hand-b:') else []
+                assert open_panels.evaluate_all('panels => panels.map(panel => panel.id)') == expected_open
             if token == 'read:' + LESSONS[0]:
                 answer = destination.locator('#course-lesson-answer')
                 enter(destination, answer.locator('summary'))
@@ -1018,15 +1020,16 @@ def check_checkpoint_retry_plan(browser, origin, errors, report):
             context.close()
 
 
-def check_hand_a_plan(browser, origin, errors, report):
-    token = 'hand-a:flop'
-    hand = origin + HAND_A_NEXT[token]
-    plan_id = '#plan-hand-a-flop'
+def check_hand_street_plan(browser, origin, errors, report, hand):
+    token = f'hand-{hand}:flop'
+    exercise = origin + HAND_STREET_NEXT[token]
+    hand_id = f'#course-hand-{hand}'
+    plan_id = f'#plan-hand-{hand}-flop'
     for scripting in (True, False):
         context, source = local_context(browser, errors, width=320, scripting=scripting)
         try:
-            source.goto(hand)
-            flop = source.locator('#course-hand-a-flop')
+            source.goto(exercise)
+            flop = source.locator(hand_id + '-flop')
             enter(source, flop.locator(':scope > summary'))
             with source.expect_popup() as opening:
                 enter(source, flop.get_by_role('link', name='Plan this decision (new tab)'))
@@ -1036,7 +1039,7 @@ def check_hand_a_plan(browser, origin, errors, report):
             plan = desk.locator(plan_id)
             expect(plan).to_be_in_viewport()
             expect(desk.locator('.progress-question-plan:visible')).to_have_count(1)
-            reflow(desk, 'Hand A decision plan')
+            reflow(desk, f'Hand {hand.upper()} decision plan')
             if scripting:
                 expect(desk.locator('#progress-next')).to_be_visible()
                 original = state(desk)
@@ -1060,18 +1063,20 @@ def check_hand_a_plan(browser, origin, errors, report):
                 enter(desk, launch)
             resumed = opening.value
             watch_errors(resumed, errors)
-            expect(resumed).to_have_url(hand)
-            next_flop = resumed.locator('#course-hand-a-flop')
+            expect(resumed).to_have_url(exercise)
+            next_flop = resumed.locator(hand_id + '-flop')
             expect(next_flop.locator(':scope > summary')).to_be_in_viewport()
-            expect(resumed.locator('.course-final details[open]')).to_have_count(0)
+            open_panels = resumed.locator('.course-final details[open]')
+            expected_open = ['course-hand-b'] if hand == 'b' else []
+            assert open_panels.evaluate_all('panels => panels.map(panel => panel.id)') == expected_open
             enter(resumed, next_flop.locator(':scope > summary'))
             expect(next_flop.locator('h4')).to_be_visible()
             expect(next_flop.locator('.course-final-answer > div')).to_be_hidden()
-            expect(resumed.locator('#course-hand-a-turn > div')).to_be_hidden()
-            expect(resumed.locator('#course-hand-a-ending > div')).to_be_hidden()
+            expect(resumed.locator(hand_id + '-turn > div')).to_be_hidden()
+            expect(resumed.locator(hand_id + '-ending > div')).to_be_hidden()
             expect(flop).to_have_attribute('open', '')
-            expect(source).to_have_url(hand)
-            report['hand_a_plans'] += 1
+            expect(source).to_have_url(exercise)
+            report['hand_street_plans'] += 1
         finally:
             context.close()
 
@@ -1665,7 +1670,7 @@ def main():
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
     errors = []
-    report = {'layouts': 0, 'navigation': 0, 'lesson_pauses': 0, 'hand_a_plans': 0, 'hand_b_plans': 0, 'river_plans': 0, 'question_plans': 0, 'checkpoint_retry_plans': 0,
+    report = {'layouts': 0, 'navigation': 0, 'lesson_pauses': 0, 'hand_street_plans': 0, 'hand_b_plans': 0, 'river_plans': 0, 'question_plans': 0, 'checkpoint_retry_plans': 0,
               'import_flows': 0, 'earlier_records': 0, 'rejected_imports': 0,
               'storage': 0, 'cross_tab': 0, 'read_races': 0, 'export_failures': 0, 'fallbacks': 0}
     try:
@@ -1679,7 +1684,8 @@ def main():
                 check_navigation(browser, origin, errors, report)
                 check_lesson_pause(browser, origin, errors, report)
                 check_hand_b_plan(browser, origin, errors, report)
-                check_hand_a_plan(browser, origin, errors, report)
+                for hand in ('a', 'b'):
+                    check_hand_street_plan(browser, origin, errors, report, hand)
                 check_river_resume(browser, origin, errors, report)
                 check_question_plan(browser, origin, errors, report)
                 check_checkpoint_retry_plan(browser, origin, errors, report)

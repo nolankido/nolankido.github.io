@@ -93,8 +93,9 @@ def config(root):
         destinations.append({'id': 'retry:' + label, 'label': 'Checkpoint retry for “' + lesson['title'] + '”',
                              'href': poker_checkpoint.retry_url(label)})
     destinations.extend(
-        {'id': 'hand-a:' + street, 'label': f'Hand A {street} decision', 'href': poker_checkpoint.hand_a_street_url(street)}
-        for street in poker_checkpoint.HAND_A_STREETS
+        {'id': f'hand-{hand}:{street}', 'label': f'Hand {hand.upper()} {street} decision',
+         'href': poker_checkpoint.hand_street_url(hand, street)}
+        for hand in poker_checkpoint.HAND_IDS for street in poker_checkpoint.HAND_STREETS
     )
     return {'format': FORMAT, 'version': VERSION, 'course': COURSE, 'revision': revision,
             'compatibleRevisions': list(COMPATIBLE_REVISIONS),
@@ -129,7 +130,8 @@ def render(root):
         )
     next_choices, exercise_plans = [], []
     exercise_groups = {'river': 'River practice', 'question': 'Practice room questions',
-                       'retry': 'Checkpoint retries', 'hand-a': 'Hand A decisions'}
+                       'retry': 'Checkpoint retries'}
+    exercise_groups.update((f'hand-{hand}', f'Hand {hand.upper()} decisions') for hand in poker_checkpoint.HAND_IDS)
     exercise_choices = {kind: [] for kind in exercise_groups}
     for item in data['destinations']:
         ident = escape(item['id'], quote=True)
@@ -143,8 +145,8 @@ def render(root):
             plan = poker_course.river_plan_anchor(item['href'])
         elif kind == 'retry':
             plan = poker_checkpoint.retry_plan_anchor(case_id)
-        elif kind == 'hand-a':
-            plan = poker_checkpoint.hand_a_plan_anchor(case_id)
+        elif kind.startswith('hand-'):
+            plan = poker_checkpoint.hand_plan_anchor(kind.removeprefix('hand-'), case_id)
         else:
             plan = poker_practice.plan_anchor(case_id)
         plan = escape(plan, quote=True)

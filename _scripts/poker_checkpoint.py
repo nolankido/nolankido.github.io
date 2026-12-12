@@ -6,7 +6,8 @@ import poker_final_hands
 
 ROUTE = '/poker/beginner-checkpoint/'
 SHEET = 'downloads/poker-beginner-checkpoint.txt'
-HAND_A_STREETS = ('preflop', 'flop', 'turn', 'river')
+HAND_IDS = ('a', 'b')
+HAND_STREETS = ('preflop', 'flop', 'turn', 'river')
 REPAIR_RETURNS = {
     '/poker/first-decisions/': ('chips-owed', 'one'),
     '/poker/starting-hand-decisions/': ('position', 'two'),
@@ -31,12 +32,12 @@ def retry_plan_anchor(label):
     return 'plan-checkpoint-retry-' + label
 
 
-def hand_a_street_url(street):
-    return ROUTE + '#course-hand-a-' + street
+def hand_street_url(hand, street):
+    return f'{ROUTE}#course-hand-{hand}-{street}'
 
 
-def hand_a_plan_anchor(street):
-    return 'plan-hand-a-' + street
+def hand_plan_anchor(hand, street):
+    return f'plan-hand-{hand}-{street}'
 
 
 def render_retry(match):
@@ -66,16 +67,17 @@ def decorate(page, body, root):
         final_exercise = poker_final_hands.render(root, poker_beginner_path.poker_course.cards)
         final_exercise = final_exercise.replace(
             'Answers stay with you; this exercise has no form, saved progress or automatic grade.',
-            'Your answers stay with you. The Study Desk can save the Hand A decision you choose to revisit.',
+            'Your answers stay with you. The Study Desk can save the decision you choose to revisit.',
             1,
         )
-        for street in HAND_A_STREETS:
-            answer = f'<details class="poker-details course-final-answer" id="course-hand-a-{street}-answer">'
-            if final_exercise.count(answer) != 1:
-                raise ValueError(f'Hand A needs one decision at {street}')
-            plan = (f'<p><a href="/poker/study/#{hand_a_plan_anchor(street)}" target="_blank" rel="noopener">'
-                    'Plan this decision (new tab)</a></p>')
-            final_exercise = final_exercise.replace(answer, plan + answer, 1)
+        for hand in HAND_IDS:
+            for street in HAND_STREETS:
+                answer = f'<details class="poker-details course-final-answer" id="course-hand-{hand}-{street}-answer">'
+                if final_exercise.count(answer) != 1:
+                    raise ValueError(f'Hand {hand.upper()} needs one decision at {street}')
+                plan = (f'<p><a href="/poker/study/#{hand_plan_anchor(hand, street)}" target="_blank" rel="noopener">'
+                        'Plan this decision (new tab)</a></p>')
+                final_exercise = final_exercise.replace(answer, plan + answer, 1)
         later_visit = ('<p><a href="/poker/study/#progress-hand-b">Plan Hand B in the Study Desk</a>'
                        ' for a later visit.</p>')
         return body.replace(final_marker, final_exercise + later_visit, 1).replace(MARKER, preview, 1)
