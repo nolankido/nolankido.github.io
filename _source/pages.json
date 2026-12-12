@@ -1363,8 +1363,8 @@
     "description": "Estimate net time saved or lost after setup, human review, repairs, and upkeep. Find the review time limit for breaking even with your manual workflow.",
     "kicker": "Technology / A practical calculator",
     "source": "technology/ai-time-savings.html",
-    "updated": "2026-12-07",
-    "revision": "Explained the break-even review and repair limit, illustrated it with a six-task example, and updated the calculator result and worksheet to match."
+    "updated": "2026-12-12",
+    "revision": "Added a worked time comparison that includes a rejected AI draft and the manual redo."
   },
   {
     "id": "ai-workflow-pilot",
