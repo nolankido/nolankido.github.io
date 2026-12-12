@@ -83,20 +83,40 @@ class WorkshopTests(unittest.TestCase):
         document = html5lib.parse(self.texts['practice-room'], namespaceHTMLElements=False)
         retry = next(panel for panel in document.iter('details') if panel.get('id') == 'price-after-raise-retry')
         self.assertNotIn('open', retry.attrib)
-        pot, bet, increase = 12, 3, 11
-        raise_total = bet + increase
-        call = raise_total - bet
-        current_pot = pot + bet + raise_total
-        final_pot = current_pot + call
-        percent = 100 * Fraction(call, final_pot)
-        answer = ''.join(retry.find('div').itertext())
-        for phrase in (f'{raise_total} BB total', f'{call} BB more', f'= {current_pot} BB',
-                       f'{final_pot} BB', f'{call} / {final_pot} = {float(percent):g}%'):
-            self.assertIn(phrase, answer)
+        table = retry.find('.//table')
+        self.assertIsNotNone(table)
+        columns = table.findall('thead/tr/th')
+        self.assertEqual([cell.text for cell in columns], ['Step', 'Raise to 11 BB', 'Raise by 11 BB'])
+        self.assertTrue(all(cell.get('scope') == 'col' for cell in columns))
+        rows = table.findall('tbody/tr')
+        self.assertEqual([row.find('th').text for row in rows], [
+            'Opponent’s total wager', 'Pot before your call', 'Extra to call',
+            'Final pot after calling', 'Break-even pot share',
+        ])
+        self.assertTrue(all(row.find('th').get('scope') == 'row' for row in rows))
+        pot, bet, raise_amount = 12, 3, 11
+        expected = []
+        for raise_total, display_total in ((raise_amount, f'{raise_amount} BB'),
+                                           (bet + raise_amount, f'{bet} + {raise_amount} = {bet + raise_amount} BB')):
+            call = raise_total - bet
+            current_pot = pot + bet + raise_total
+            final_pot = current_pot + call
+            percent = 100 * Fraction(call, final_pot)
+            equality = '=' if (percent * 10).denominator == 1 else '≈'
+            expected.append([
+                display_total,
+                f'{pot} + {bet} + {raise_total} = {current_pot} BB',
+                f'{raise_total} − {bet} = {call} BB',
+                f'{current_pot} + {call} = {final_pot} BB',
+                f'{call} / {final_pot} {equality} {float(percent):.1f}%',
+            ])
+        self.assertEqual([[cell.text for cell in row.findall('td')] for row in rows],
+                         [list(values) for values in zip(*expected)])
         indexed = next(section['text'] for section in poker_finder.guide_sections(ROOT, page, {})
                        if section['anchor'] == 'price-check-title')
         self.assertIn('raises by 11 BB', indexed)
-        self.assertNotIn(f'{float(percent):g}%', indexed)
+        self.assertNotIn('23.5%', indexed)
+        self.assertNotIn('27.5%', indexed)
 
     def test_downloads_are_blank_private_use_and_live_checked(self):
         study = self.outputs[Path('poker/study/index.html')]
