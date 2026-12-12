@@ -35,6 +35,7 @@ section_queries = [
     ('what should I bring to my first live poker tournament', '/poker/first-live-tournament/#registration'),
     ('how much does a poker tournament cost', '/poker/tournament-trip-budget/#three-numbers'),
     ('poker tournament budget worksheet', '/poker/tournament-trip-budget/#worksheet'),
+    ('how to calculate stack to pot ratio', '/poker/position-and-stacks/#stack-to-pot'),
 ]
 server=None
 if not OFFLINE:

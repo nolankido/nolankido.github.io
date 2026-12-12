@@ -511,14 +511,14 @@
     "path": "/poker/position-and-stacks/",
     "title": "Why does the seat matter?",
     "seo_title": "Poker Position, Effective Stacks and SPR | Nolan Kido",
-    "description": "Follow position, heads-up action order, effective stacks and stack-to-pot ratio without mistaking a seat label for a strategy.",
+    "description": "Learn poker position and heads-up action order. Calculate stack-to-pot ratio (SPR) from chips remaining and pot size with worked examples.",
     "kicker": "Poker / Viewer library",
     "source": "poker/position-and-stacks.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-10-16",
+    "updated": "2026-12-12",
     "poker_guide": true,
-    "revision": "Corrected the TDA rules reference and rechecked its current edition; other source-review dates and teaching examples are unchanged."
+    "revision": "Added a worked flop SPR calculation from starting stacks and actual preflop contributions."
   },
   {
     "id": "poker-reading-the-board",
