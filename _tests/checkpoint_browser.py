@@ -155,6 +155,45 @@ def final_hands(page, report, shots=None, width=390):
     report['river_comparisons'] += 1
 
 
+def hand_b_comparison_plan(page, origin, report, *, scripting=True):
+    comparison = ROUTE + '#course-hand-call-comparison'
+    plan_id = '#plan-river-course-hand-call-comparison'
+    page.set_viewport_size({'width': 1440 if scripting else 320, 'height': 900})
+    page.goto('about:blank')
+    page.goto(origin + ROUTE + '#course-hand-b-ending')
+    ending = page.locator('#course-hand-b-ending')
+    expect(ending.locator(':scope > div')).to_be_hidden()
+    enter(page, ending.locator(':scope > summary'))
+    enter(page, ending.get_by_role('link', name='Compare the two river call prices', exact=True))
+    expect(page).to_have_url(origin + comparison)
+    expect(page.locator('#course-hand-call-comparison')).to_be_in_viewport()
+    expect(page.locator('#course-hand-call-comparison-answer > div')).to_be_hidden()
+
+    with page.context.expect_page() as opening:
+        enter(page, page.get_by_role('link', name='Plan this comparison (new tab)', exact=True))
+    desk = opening.value
+    try:
+        expect(desk).to_have_url(origin + '/poker/study/' + plan_id)
+        plan = desk.locator(plan_id)
+        expect(plan).to_be_in_viewport()
+        expect(plan.get_by_role('link')).to_have_attribute('href', comparison)
+        assert desk.evaluate('window.opener === null')
+        choose = plan.get_by_role('button', name='Choose as my next task')
+        if scripting:
+            expect(choose).to_have_attribute('value', 'river:course-hand-call-comparison')
+            enter(desk, choose)
+            expect(desk.locator('#progress-resume')).to_have_attribute('href', comparison)
+            assert desk.evaluate('localStorage.length === 0')
+        else:
+            expect(choose).to_have_count(0)
+    finally:
+        desk.close()
+    expect(page).to_have_url(origin + comparison)
+    expect(ending.locator(':scope > div')).to_be_visible()
+    expect(page.locator('#course-hand-call-comparison-answer > div')).to_be_hidden()
+    report['hand_b_comparison_plans'] += 1
+
+
 def comparison_arrivals(page, origin):
     anchor = '#course-hand-call-comparison'
     destination = ROUTE + anchor
@@ -250,7 +289,7 @@ def main():
     origin = 'http://127.0.0.1:' + str(server.server_port)
     shots = Path(os.environ['SCREENSHOT_DIR']) if os.environ.get('SCREENSHOT_DIR') else None
     if shots: shots.mkdir(parents=True,exist_ok=True)
-    report = {'viewport_checks':0,'keyboard_answers':0,'lesson_arrivals':0,'search_arrivals':0,'repair_retry':0,'retry_repair':0,'retry_to_hand_a':0,'connected_stops':0,'river_comparisons':0,'axe':[]}
+    report = {'viewport_checks':0,'keyboard_answers':0,'lesson_arrivals':0,'search_arrivals':0,'repair_retry':0,'retry_repair':0,'retry_to_hand_a':0,'connected_stops':0,'river_comparisons':0,'hand_b_comparison_plans':0,'axe':[]}
     errors = []
     try:
         with sync_playwright() as pw:
@@ -311,6 +350,7 @@ def main():
                 link.focus();page.keyboard.press('Enter');expect(page).to_have_url(origin+ROUTE)
                 report['search_arrivals']+=1
             comparison_arrivals(page, origin)
+            hand_b_comparison_plan(page, origin, report)
             river_comparison_repair(page, origin)
             river_raise_practice(page, origin)
             page.goto(origin + ROUTE)
@@ -342,6 +382,7 @@ def main():
             final_hands(static,report)
             repair_retries(static, origin, report)
             retry_to_hand_a(static, origin, report)
+            hand_b_comparison_plan(static, origin, report, scripting=False)
             river_comparison_repair(static, origin)
             river_raise_practice(static, origin)
             static.goto(origin + ROUTE)
@@ -360,7 +401,7 @@ def main():
             assert static.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
             assert not errors,errors;browser.close()
     finally:server.shutdown();server.server_close()
-    print('PASS: twelve native answers, six lesson invitations, course/search discovery, retry-to-lesson returns, fresh Hand A from retry feedback, exact private workbook, feedback prompts and no-JavaScript reading.')
+    print('PASS: twelve native answers, six lesson invitations, course/search discovery, retry-to-lesson returns, fresh Hand A, Hand B comparison plans, exact private workbook, feedback prompts and no-JavaScript reading.')
     print(json.dumps(report,indent=2))
 
 

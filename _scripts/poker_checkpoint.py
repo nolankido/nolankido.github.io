@@ -8,6 +8,7 @@ ROUTE = '/poker/beginner-checkpoint/'
 SHEET = 'downloads/poker-beginner-checkpoint.txt'
 HAND_IDS = ('a', 'b')
 HAND_STREETS = ('preflop', 'flop', 'turn', 'river')
+RIVER_COMPARISON = 'course-hand-call-comparison'
 REPAIR_RETURNS = {
     '/poker/first-decisions/': ('chips-owed', 'one'),
     '/poker/starting-hand-decisions/': ('position', 'two'),
@@ -78,6 +79,18 @@ def decorate(page, body, root):
                 plan = (f'<p><a href="/poker/study/#{hand_plan_anchor(hand, street)}" target="_blank" rel="noopener">'
                         'Plan this decision (new tab)</a></p>')
                 final_exercise = final_exercise.replace(answer, plan + answer, 1)
+        ending = re.compile(r'(<details class="poker-details course-final-ending" id="course-hand-b-ending">.*?)</div></details>', re.S)
+        compare = f'<p><a href="#{RIVER_COMPARISON}">Compare the two river call prices</a></p>'
+        final_exercise, count = ending.subn(r'\g<1>' + compare + '</div></details>', final_exercise)
+        if count != 1:
+            raise ValueError('Hand B needs one scripted result before the river comparison')
+        comparison_answer = f'<details class="poker-details" id="{RIVER_COMPARISON}-answer">'
+        if final_exercise.count(comparison_answer) != 1:
+            raise ValueError('The river comparison needs one answer panel')
+        comparison_plan = poker_beginner_path.poker_course.river_plan_anchor(f'{ROUTE}#{RIVER_COMPARISON}')
+        plan = (f'<p><a href="/poker/study/#{comparison_plan}" target="_blank" rel="noopener">'
+                'Plan this comparison (new tab)</a></p>')
+        final_exercise = final_exercise.replace(comparison_answer, plan + comparison_answer, 1)
         later_visit = ('<p><a href="/poker/study/#progress-hand-b">Plan Hand B in the Study Desk</a>'
                        ' for a later visit.</p>')
         return body.replace(final_marker, final_exercise + later_visit, 1).replace(MARKER, preview, 1)
@@ -94,7 +107,7 @@ def decorate(page, body, root):
         heading = re.compile(rf'<h2 id="{repair}">[^\n]+?</h2>')
         practice_link = f'<a href="{retry_url(label)}">try the changed checkpoint question</a>'
         if repair == 'catching-a-bluff':
-            practice_link += f' or <a href="{ROUTE}#course-hand-call-comparison">compare the two river call prices</a>'
+            practice_link += f' or <a href="{ROUTE}#{RIVER_COMPARISON}">compare the two river call prices</a>'
         return_prompt = f'<p>After reviewing this section, {practice_link}.</p>'
         body, count = heading.subn(r'\g<0>\n' + return_prompt, body)
         if count != 1:
