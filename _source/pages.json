@@ -695,13 +695,13 @@
     "id": "poker-range-combinations",
     "path": "/poker/range-combinations/",
     "title": "From possible hands to weighted ranges.",
-    "seo_title": "Range Combinations Workshop | Nolan Kido",
-    "description": "Count physical combinations, remove known cards, weight betting frequencies and test a fictional river range.",
+    "seo_title": "Texas Hold’em Hand Combinations & Range Counting | Nolan Kido",
+    "description": "Count 1,326 Texas Hold’em starting-hand combinations across 169 chart labels. See how blockers and betting frequencies change a fictional poker range.",
     "kicker": "Poker / After-play study",
     "source": "poker/range-combinations.html",
     "section": "poker",
     "date": "2026-10-06",
-    "updated": "2026-10-06",
+    "updated": "2026-12-12",
     "poker_guide": true
   },
   {
