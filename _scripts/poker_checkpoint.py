@@ -84,13 +84,15 @@ def decorate(page, body, root):
         final_exercise, count = ending.subn(r'\g<1>' + compare + '</div></details>', final_exercise)
         if count != 1:
             raise ValueError('Hand B needs one scripted result before the river comparison')
-        comparison_answer = f'<details class="poker-details" id="{RIVER_COMPARISON}-answer">'
-        if final_exercise.count(comparison_answer) != 1:
-            raise ValueError('The river comparison needs one answer panel')
+        comparison_answer = re.compile(
+            rf'(<details class="poker-details" id="{RIVER_COMPARISON}-answer">.*?</div></details>)', re.S
+        )
         comparison_plan = poker_beginner_path.poker_course.river_plan_anchor(f'{ROUTE}#{RIVER_COMPARISON}')
         plan = (f'<p><a href="/poker/study/#{comparison_plan}" target="_blank" rel="noopener">'
                 'Plan this comparison (new tab)</a></p>')
-        final_exercise = final_exercise.replace(comparison_answer, plan + comparison_answer, 1)
+        final_exercise, count = comparison_answer.subn(r'\g<1>' + plan, final_exercise)
+        if count != 1:
+            raise ValueError('The river comparison needs one answer panel')
         later_visit = ('<p><a href="/poker/study/#progress-hand-b">Plan Hand B in the Study Desk</a>'
                        ' for a later visit.</p>')
         return body.replace(final_marker, final_exercise + later_visit, 1).replace(MARKER, preview, 1)
