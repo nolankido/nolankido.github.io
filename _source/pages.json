@@ -1674,7 +1674,9 @@
     "kicker": "Technology / Everyday planning case",
     "source": "technology/dinner-on-time.html",
     "date": "2026-10-27",
-    "evidence_article": true
+    "updated": "2026-12-12",
+    "evidence_article": true,
+    "revision": "Added a fictional rescheduling test with expected times, an acceptance step, and a reload check."
   },
   {
     "id": "ai-weekly-reset",
