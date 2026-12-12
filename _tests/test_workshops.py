@@ -90,7 +90,7 @@ class WorkshopTests(unittest.TestCase):
         self.assertTrue(all(cell.get('scope') == 'col' for cell in columns))
         rows = table.findall('tbody/tr')
         self.assertEqual([row.find('th').text for row in rows], [
-            'Opponent’s total wager', 'Pot before your call', 'Extra to call',
+            'Total wager', 'Pot before your call', 'Extra to call',
             'Final pot after calling', 'Break-even pot share',
         ])
         self.assertTrue(all(row.find('th').get('scope') == 'row' for row in rows))
