@@ -121,6 +121,10 @@ def final_hands(page, report, shots=None, width=390):
             answer=stop.locator('.course-final-answer')
             expect(answer.locator('div')).to_be_hidden()
             expect(stop.locator('h4')).to_be_visible()
+            if hand == 'a':
+                plan = stop.get_by_role('link', name='Plan this decision (new tab)')
+                expect(plan).to_have_attribute('href', '/poker/study/#plan-hand-a-' + street)
+                expect(plan).to_have_attribute('target', '_blank')
             if shots and hand=='a' and street=='flop' and width in [390,1440]:
                 position(page,stop.locator('h4'))
                 page.screenshot(path=str(shots/f'final-hand-cards-{width}.png'))

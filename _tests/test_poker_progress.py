@@ -128,7 +128,8 @@ class PokerProgressTests(unittest.TestCase):
     def test_compatible_revisions_keep_existing_progress_fields_and_destinations(self):
         current = build.poker_progress.config(ROOT)
         destinations = {item['id']: item['href'] for item in current['destinations']}
-        original_ids = {ident for ident in destinations if not ident.startswith(('river:', 'question:', 'retry:'))} - {'checkpoint-hand-b'}
+        additions = ('river:', 'question:', 'retry:', 'hand-a:')
+        original_ids = {ident for ident in destinations if not ident.startswith(additions)} - {'checkpoint-hand-b'}
         revisions = current['compatibleRevisions']
         self.assertTrue(revisions)
         for revision in revisions:
@@ -159,7 +160,7 @@ class PokerProgressTests(unittest.TestCase):
         retry = {'id': 'river:river-raise-retry', 'label': 'Retry with a larger raise', 'href': retry_url}
         self.assertEqual([(item['label'], item['href']) for item in river[:-1]], list(build.poker_course.RIVER_PRACTICE))
         self.assertEqual(river[-1], retry)
-        self.assertEqual([item for item in current['destinations'] if not item['id'].startswith(('question:', 'retry:'))],
+        self.assertEqual([item for item in current['destinations'] if not item['id'].startswith(('question:', 'retry:', 'hand-a:'))],
                          expected.pop('destinations') + [retry])
         previous_revision = expected.pop('revision')
         archived_revisions = expected.pop('compatibleRevisions')
@@ -226,6 +227,25 @@ class PokerProgressTests(unittest.TestCase):
                 self.assertEqual(Page(panel[1]).tags('button')[0]['value'], 'retry:' + label)
                 self.assertEqual(checkpoint.count(f'id="{prompt_id}"'), 1)
                 self.assertIn('/poker/study/#' + plan_id, [link['href'] for link in Page(feedback[0]).tags('a')])
+
+    def test_hand_a_plans_match_all_four_decision_stops(self):
+        study = self.outputs[Path('poker/study/index.html')]
+        checkpoint = self.outputs[Path('poker/beginner-checkpoint/index.html')]
+        group = re.search(r'<optgroup label="Hand A decisions">(.*?)</optgroup>', study, re.S)
+        streets = ('preflop', 'flop', 'turn', 'river')
+        self.assertIsNotNone(group)
+        self.assertEqual([option['value'] for option in Page(group[1]).tags('option')],
+                         ['hand-a:' + street for street in streets])
+        for street in streets:
+            with self.subTest(street=street):
+                plan_id = 'plan-hand-a-' + street
+                stop_id = 'course-hand-a-' + street
+                panel = re.search(rf'<div class="progress-question-plan" id="{plan_id}">(.*?)</div>', study)
+                self.assertIsNotNone(panel)
+                self.assertEqual(Page(panel[1]).tags('a')[0]['href'], '/poker/beginner-checkpoint/#' + stop_id)
+                self.assertEqual(Page(panel[1]).tags('button')[0]['value'], 'hand-a:' + street)
+                self.assertIn(f'id="{stop_id}"', checkpoint)
+                self.assertEqual(checkpoint.count(f'href="/poker/study/#{plan_id}"'), 1)
 
     def test_teaching_review_remains_pending_with_the_same_mechanical_evidence(self):
         folder = '_reports/poker-teaching-review'
