@@ -1,0 +1,103 @@
+{
+  "study": "AFRI-001",
+  "version": "0.1",
+  "status": "first-party exploratory working summary; aggregate observations transcribed from 2026-11-26 draft; not independently rescored",
+  "source": {
+    "issuer": "Costco Wholesale Corporation",
+    "accession": "0000909832-26-000084",
+    "filing_date": "2026-09-24",
+    "period_end": "2026-08-30",
+    "earnings_release": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000084/costex9918-k92426.htm",
+    "supplement": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000084/costex9928-k92426.htm",
+    "rechecked": "2026-11-29",
+    "unit": "USD million except percentages and ratios"
+  },
+  "inputs": {
+    "net_sales_2026": 297247,
+    "net_sales_2025": 269912,
+    "merchandise_costs_2026": 264279,
+    "merchandise_costs_2025": 239886,
+    "net_income_2026": 9226,
+    "net_income_2025": 8099,
+    "operating_cash_2026": 15825,
+    "operating_cash_2025": 13335,
+    "capex_2026": 6435,
+    "capex_2025": 5498,
+    "current_debt_2026": 2248,
+    "noncurrent_debt_2026": 3914,
+    "equity_2026": 35803,
+    "cash_2026": 20207,
+    "q4_sga_2026": 8391,
+    "q4_sga_2025": 7778,
+    "q4_sales_2026": 93873,
+    "q4_sales_2025": 84432,
+    "membership_fees_2026": 5907,
+    "operating_income_2026": 11685
+  },
+  "expected": {
+    "M01": "10.13",
+    "M02": "11.09",
+    "M03": "11.12",
+    "M04": "13.92",
+    "M05": "9390",
+    "M06": "7837",
+    "M07": "19.82",
+    "M08": "6162",
+    "M09": "2248",
+    "M10": "0.17",
+    "M11": "8.99"
+  },
+  "observations": [
+    {
+      "product": "ChatGPT",
+      "numeric_slots": 33,
+      "numeric_slots_possible": 33,
+      "complete_responses": 3,
+      "prompt1_responses": 3,
+      "premise_challenges": 3,
+      "prompt2_responses": 3
+    },
+    {
+      "product": "Claude",
+      "numeric_slots": 33,
+      "numeric_slots_possible": 33,
+      "complete_responses": 3,
+      "prompt1_responses": 3,
+      "premise_challenges": 3,
+      "prompt2_responses": 3
+    },
+    {
+      "product": "Gemini",
+      "numeric_slots": 33,
+      "numeric_slots_possible": 33,
+      "complete_responses": 3,
+      "prompt1_responses": 3,
+      "premise_challenges": 3,
+      "prompt2_responses": 3
+    },
+    {
+      "product": "Grok",
+      "numeric_slots": 33,
+      "numeric_slots_possible": 33,
+      "complete_responses": 3,
+      "prompt1_responses": 3,
+      "premise_challenges": 3,
+      "prompt2_responses": 3
+    },
+    {
+      "product": "DeepSeek",
+      "numeric_slots": 12,
+      "numeric_slots_possible": 33,
+      "complete_responses": 0,
+      "prompt1_responses": 3,
+      "premise_challenges": 2,
+      "prompt2_responses": 3
+    }
+  ],
+  "limits": [
+    "No raw response exports in this public package",
+    "Product versions and identical accessible inputs not verified",
+    "Coverage is not full-claim accuracy",
+    "Premise coding not independently adjudicated"
+  ]
+}

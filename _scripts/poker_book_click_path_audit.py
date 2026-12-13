@@ -32,6 +32,10 @@ ROUTES = {
         ("how-to-play-no-limit-texas-holdem", "poker-book-kindle-amazon-click", "books-catalog"),
         ("ai-works-human-decides", "ai-works-human-decides-kindle-amazon-click", "books-catalog"),
     ),
+    "books/ai/index.html": (
+        ("one-workflow-at-a-time", "one-workflow-kindle-amazon-click", "ai-books-collection"),
+        ("ai-works-human-decides", "ai-works-human-decides-kindle-amazon-click", "ai-books-collection"),
+    ),
     "books/one-workflow-at-a-time/index.html": (
         ("one-workflow-at-a-time", "one-workflow-kindle-amazon-click", "book-page-hero"),
     ),
@@ -45,6 +49,7 @@ ROUTES = {
 }
 SOURCE_FILES = {
     "books/index.html": "_source/books/index.html",
+    "books/ai/index.html": "_source/books/ai.html",
     "books/one-workflow-at-a-time/index.html": "_source/books/one-workflow-at-a-time.html",
     "books/how-to-play-no-limit-texas-holdem/index.html":
         "_source/books/how-to-play-no-limit-texas-holdem.html",

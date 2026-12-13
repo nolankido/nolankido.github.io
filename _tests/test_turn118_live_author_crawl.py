@@ -40,7 +40,13 @@ class Response(BytesIO):
 class LiveAuthorCrawlTests(unittest.TestCase):
     def test_author_catalog_and_each_book_are_required(self):
         self.assertIn('/bio/', audit.SAMPLE)
-        self.assertEqual(len(audit.BOOK_ROUTES), 4)
+        self.assertEqual(set(audit.BOOK_ROUTES), {
+            '/books/', '/books/ai/', '/books/one-workflow-at-a-time/',
+            '/books/how-to-play-no-limit-texas-holdem/', '/books/ai-works-human-decides/',
+            '/books/the-definitive-guide-to-icm/',
+        })
+        self.assertTrue({'/technology/ai-research/', '/technology/ai-research/afri/',
+                         '/technology/ai-research/afri-001-costco/'}.issubset(audit.SAMPLE))
         self.assertTrue(set(audit.BOOK_ROUTES).issubset(audit.SAMPLE))
         paths = ['/', *audit.BOOK_ROUTES]
         self.assertEqual(audit.assess(paths, [row(p) for p in paths], priority=paths, excluded=[])[0], [])

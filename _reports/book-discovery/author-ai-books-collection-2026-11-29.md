@@ -1,0 +1,7 @@
+# AI author and book discovery sprint, Turn 3
+
+Date: November 29, 2026. New canonical: /books/ai/. The page compares two existing AI titles by reader need, supplies the existing author-provided Kindle destinations, links to first-party guides and worksheets, and distinguishes the original constructed 80-versus-87-minute exercise from actual research or book excerpts. It uses a two-item CollectionPage tied to the established Nolan Kido Person and existing Book entities; the full catalog and author graph still have four books. No new retailer metadata, published title, rating, cover or ranking is asserted.
+
+Integrated with the standalone source builder, validated registry, sitemap, native Find and section search, exact-byte/HTML5 release inventories, homepage, full catalog and technology hub. Connector assertions checked canonical, unique route and entity parity, core editorial page paths in the sitemap, existing Amazon destinations, identical source/public content and exercise arithmetic. Added focused regression expectations, but did not run the full repository suite.
+
+Local git ls-remote could not resolve github.com. This is a candidate commit, not production publication. Run the actual deterministic build, search audit regeneration, HTML5 and browser checks; inherited audit snapshot remains stale and manifest-driven outputs need full local regeneration. No GitHub Actions or new paid service. Search impact and retailer availability are unmeasured.

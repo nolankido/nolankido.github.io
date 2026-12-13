@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nolankido.com/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/start-here/</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://nolankido.com/about/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/about/accounting-research/</loc>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://nolankido.com/bio/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/privacy/</loc>
@@ -110,11 +110,23 @@
   </url>
   <url>
     <loc>https://nolankido.com/technology/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nolankido.com/technology/ai-research/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nolankido.com/technology/ai-research/afri/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nolankido.com/technology/ai-research/afri-001-costco/</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/creative/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/creative/incremental-game-loop/</loc>
@@ -414,7 +426,7 @@
   </url>
   <url>
     <loc>https://nolankido.com/notes/keep-the-judgment/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/technology/task-brief/</loc>
@@ -882,7 +894,7 @@
   </url>
   <url>
     <loc>https://nolankido.com/books/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/books/one-workflow-at-a-time/</loc>
@@ -895,6 +907,14 @@
   <url>
     <loc>https://nolankido.com/books/ai-works-human-decides/</loc>
     <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://nolankido.com/books/the-definitive-guide-to-icm/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nolankido.com/books/ai/</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/poker/nolan-kido/</loc>

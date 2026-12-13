@@ -102,7 +102,7 @@ class BookDiscoveryCheckoutTests(unittest.TestCase):
         report = check_search.audit(ROOT, build.public_pages(), book_pages.ORIGIN)
         self.assertEqual(report['status'], 'pass', report['errors'])
         self.assertEqual(report['manual_book_pages'], len(book_pages.BOOKS))
-        self.assertEqual(report['manual_book_hubs'], 1)
+        self.assertEqual(report['manual_book_hubs'], 2)
         self.assertIn('discovery_errors(', (ROOT / '_scripts/check_search.py').read_text(encoding='utf-8'))
 
 

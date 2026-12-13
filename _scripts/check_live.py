@@ -78,6 +78,11 @@ def targets(root: Path = ROOT) -> dict[str, tuple[int, bytes]]:
         if hub['route'] in result:
             raise ValueError('Books catalog duplicates a manifest or manual route')
         result[hub['route']] = (200, (root / book_pages.HUB_OUTPUT).read_bytes())
+    ai_hub = book_pages.ai_hub_record(root)
+    if ai_hub is not None:
+        if ai_hub['route'] in result:
+            raise ValueError('AI books collection duplicates a manifest or manual route')
+        result[ai_hub['route']] = (200, (root / book_pages.AI_HUB_OUTPUT).read_bytes())
     approved_tenbb = tenbb_companion.record(root)
     if approved_tenbb['route'] in result:
         raise ValueError('Standalone 10 BB Playbook duplicates a manifest or manual route')
@@ -102,7 +107,10 @@ def targets(root: Path = ROOT) -> dict[str, tuple[int, bytes]]:
                'downloads/incremental-game-first-minute-playtest.md']
     assets += ['assets/incremental-upgrade-payback.css', 'assets/incremental-upgrade-payback.js',
                'downloads/incremental-upgrade-payback-worksheet.md']
-    assets += ['downloads/ai-search-visibility-monthly-worksheet.md']
+    assets += ['downloads/ai-search-visibility-monthly-worksheet.md',
+               'downloads/ai-financial-analysis-benchmark-protocol.md',
+               'downloads/afri-001-costco-reference.json', 'downloads/afri-001-intended-prompts.md', 'downloads/afri-001-verify.py',
+               'downloads/afri-study-register.json', 'downloads/afri-citation-reproduction-guide.md', 'downloads/ai-research-evidence-matrix.json']
     assets += ['downloads/review-reply-owner-approval-checklist.md', 'downloads/review-reply-time-break-even.md']
     assets += ['downloads/ai-citation-panel-audit.py',
                'downloads/ai-citation-panel-blank.csv',
@@ -132,7 +140,9 @@ def targets(root: Path = ROOT) -> dict[str, tuple[int, bytes]]:
                'assets/social/ai-time-savings.png',
                'assets/social/reader-poker-no-limit-holdem-guide.png',
                'assets/social/reader-creative.png',
-               'assets/social/keep-the-judgment.png']
+               'assets/social/practical-ai.png',
+               'assets/social/keep-the-judgment.png',
+               'assets/social/reader-poker-tournament-equity.png']
     assets += ['assets/practical-ai-path.css', 'downloads/practical-ai-workbook.txt']
     assets += ['assets/visibility-projects.css', 'assets/projects/preflight-holmes-report.png',
                'downloads/book-continuity-editorial-review-log.md',

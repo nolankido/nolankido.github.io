@@ -18,10 +18,13 @@ from html.parser import HTMLParser
 
 BASE = "https://nolankido.com"
 BOOK_ROUTES = ("/books/", "/books/one-workflow-at-a-time/",
-               "/books/how-to-play-no-limit-texas-holdem/", "/books/ai-works-human-decides/")
+               "/books/how-to-play-no-limit-texas-holdem/", "/books/ai-works-human-decides/",
+               "/books/the-definitive-guide-to-icm/", "/books/ai/")
 SAMPLE = [
     "/", "/about/", "/bio/", *BOOK_ROUTES,
     "/technology/", "/technology/check-ai-answers/",
+    "/technology/ai-research/", "/technology/ai-research/afri/",
+    "/technology/ai-research/afri-001-costco/",
     "/technology/local-ai-review-replies/", "/technology/local-ai-gaming-laptop/",
     "/technology/review-reply-evidence-audit/", "/technology/ai-book-continuity-checker/",
     "/technology/rightsreceipt-ai-licensing/", "/poker/", "/poker/library/",

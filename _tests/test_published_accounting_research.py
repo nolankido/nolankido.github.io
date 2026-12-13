@@ -81,10 +81,361 @@ class PublishedAccountingResearchTests(unittest.TestCase):
         pages = {p['path']: p for p in json.loads(read('_source/pages.json'))}
         sitemap = ET.fromstring(read('sitemap.xml'))
         dated = {url.findtext('{*}loc'): url.findtext('{*}lastmod') for url in sitemap}
-        for route in ('/', '/about/', '/projects/'):
-            self.assertEqual(pages[route]['updated'], '2026-11-13')
-            self.assertEqual(dated['https://nolankido.com' + route], '2026-11-13')
+        # These pages received later reviewed content revisions; the original
+        # accounting explanation's publication date is a different contract.
+        reviewed = {'/': '2026-11-29', '/about/': '2026-11-29',
+                    '/projects/': '2026-11-18'}
+        for route, revision in reviewed.items():
+            with self.subTest(route=route):
+                self.assertEqual(pages[route]['updated'], revision)
+                self.assertEqual(dated['https://nolankido.com' + route], revision)
+        self.assertEqual(pages[ROUTE]['date'], '2026-11-13')
+        self.assertEqual(dated['https://nolankido.com' + ROUTE], '2026-11-13')
         self.assertNotIn('date', pages['/about/'])
+
+
+    def test_research_overview_links_to_distinct_evidence_types(self):
+        hub = '_source/technology/ai-research.html'
+        public = 'technology/ai-research/index.html'
+        targets = {
+            ROUTE: 'about/accounting-research/index.html',
+            '/technology/ai-research/afri-001-costco/#afri-001-answer-key':
+                'technology/ai-research/afri-001-costco/index.html',
+            '/downloads/afri-001-verify.py': 'downloads/afri-001-verify.py',
+        }
+        blocks = []
+        for path in (hub, public):
+            text = read(path)
+            start = text.index('id="ai-research-overview"')
+            overview = text[start:text.index('</section>', start)]
+            matches = re.findall(r'<p><strong>Choose the evidence that fits your question:</strong>.*?</p>',
+                                 overview, re.S)
+            self.assertEqual(len(matches), 1, path)
+            block = matches[0]
+            blocks.append(block)
+            for target in targets:
+                self.assertIn('href="' + target + '"', block, path)
+            for boundary in ('not an AI study', 'first-party AI financial research',
+                             'not independent scoring of the AI responses'):
+                self.assertIn(boundary, block, path)
+        self.assertEqual(blocks[0], blocks[1])
+        for href, file in targets.items():
+            self.assertTrue((ROOT / file).is_file(), href)
+            if '#' in href:
+                route, fragment = href.split('#', 1)
+                content = read(file)
+                self.assertEqual(content.count('id="' + fragment + '"'), 1)
+                self.assertIn('rel="canonical" href="https://nolankido.com' + route + '"', content)
+            elif not href.startswith('/downloads/'):
+                self.assertIn('rel="canonical" href="https://nolankido.com' + href + '"', read(file))
+
+
+    def test_ai_research_metadata_matches_working_report_and_find(self):
+        route = '/technology/ai-research/'
+        origin = 'https://nolankido.com'
+        pages = json.loads(read('_source/pages.json'))
+        page = next(p for p in pages if p['path'] == route)
+        title = 'AI Research by Nolan Kido | Finance and AI Benchmarks'
+        description = ('Nolan Kido’s AI research covers model tests, manuscript benchmarks, '
+                       'verification methods and AFRI-001, a provisional study of Costco FY2026 analysis.')
+        self.assertEqual(page['seo_title'], title)
+        self.assertEqual(page['description'], description)
+        html = read('technology/ai-research/index.html')
+        self.assertIn('<title>' + title + '</title>', html)
+        for attr in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
+            self.assertEqual(html.count('<meta ' + attr + ' content="' + description + '">'), 1)
+        for attr in ('property="og:title"', 'name="twitter:title"'):
+            self.assertEqual(html.count('<meta ' + attr + ' content="' + title + '">'), 1)
+        schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',
+                                      html, re.S).group(1))
+        self.assertEqual(schema['@type'], 'CollectionPage')
+        self.assertEqual(schema['name'], title)
+        self.assertEqual(schema['description'], description)
+        self.assertEqual(schema['@id'], origin + route + '#webpage')
+        self.assertEqual(schema['about'], {'@id': origin + '/about/#nolan-kido'})
+        parts = [('/technology/ai-research/afri/', '#series'),
+                 ('/technology/ai-research/afri-001-costco/', '#report')]
+        self.assertEqual(schema['hasPart'], [{'@id': origin + p + frag} for p, frag in parts])
+        for path, fragment in parts:
+            target = read(path.strip('/') + '/index.html')
+            target_schema = json.loads(re.search(
+                r'<script type="application/ld\+json">(.*?)</script>', target, re.S).group(1))
+            self.assertEqual(target_schema['mainEntity']['@id'], origin + path + fragment)
+        cards = re.findall(r'<li class="find-item"[^>]*>.*?</li>', read('find/index.html'), re.S)
+        matching = [c for c in cards if '<h3><a href="' + route + '">' in c]
+        self.assertEqual(len(matching), 1)
+        self.assertIn('data-search-title="' + title + '"', matching[0])
+        self.assertIn('<p class="find-description">' + description + '</p>', matching[0])
+
+
+    def test_afri_download_metadata_matches_public_assets(self):
+        import sys
+        sys.path.insert(0, str(ROOT / '_scripts'))
+        import afri_assets
+        from html.parser import HTMLParser
+
+        class Downloads(HTMLParser):
+            def __init__(self, html):
+                super().__init__()
+                self.hrefs = set()
+                self.feed(html)
+
+            def handle_starttag(self, tag, attrs):
+                values = dict(attrs)
+                if tag == 'a' and 'download' in values:
+                    self.hrefs.add(values.get('href'))
+
+        origin = 'https://nolankido.com'
+        base = '/technology/ai-research/'
+        register = json.loads(read('downloads/afri-study-register.json'))
+        study = register['studies'][0]
+        self.assertEqual(study['study_id'], 'AFRI-001')
+        self.assertFalse(study['raw_response_exports_in_package'])
+        self.assertFalse(study['independent_response_adjudication'])
+        expected = {
+            'afri-series': {
+                'afri-study-register.json': 'CreativeWork',
+                'ai-financial-analysis-benchmark-protocol.md': 'CreativeWork',
+                'afri-citation-reproduction-guide.md': 'CreativeWork',
+            },
+            'afri-001-costco': {
+                'afri-001-intended-prompts.md': 'CreativeWork',
+                'afri-001-costco-reference.json': 'Dataset',
+                'afri-001-verify.py': 'SoftwareSourceCode',
+            },
+        }
+        for page, slug in (('afri-series', 'afri'), ('afri-001-costco', 'afri-001-costco')):
+            with self.subTest(page=page):
+                html = read((base + slug).lstrip('/') + '/index.html')
+                schema = json.loads(re.search(
+                    r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
+                parts = schema['mainEntity']['hasPart']
+                if page == 'afri-series':
+                    self.assertEqual(parts[0], {'@id': study['entity_id']})
+                    parts = parts[1:]
+                self.assertEqual(parts, afri_assets.parts(page, origin))
+                self.assertEqual(len(parts), len(expected[page]))
+                self.assertEqual({n['url'].rsplit('/', 1)[1]: n['@type'] for n in parts},
+                                 expected[page])
+                for node in parts:
+                    self.assertEqual(node['@id'], node['url'])
+                    self.assertTrue(node['url'].startswith(origin + '/downloads/'))
+                    path = node['url'][len(origin):]
+                    self.assertIn(path, Downloads(html).hrefs)
+                    self.assertTrue((ROOT / path.lstrip('/')).is_file())
+                if page == 'afri-001-costco':
+                    self.assertEqual([n['url'] for n in parts], study['assets'])
+                    dataset = next(n for n in parts if n['@type'] == 'Dataset')
+                    self.assertEqual(dataset['version'], study['version'])
+                    self.assertEqual(dataset['distribution'], {
+                        '@type': 'DataDownload', 'contentUrl': dataset['url'],
+                        'encodingFormat': 'application/json'})
+                    self.assertIn('no raw response exports', dataset['description'])
+                    self.assertIn('independently rescored results', dataset['description'])
+                    code = next(n for n in parts if n['@type'] == 'SoftwareSourceCode')
+                    self.assertEqual(code['programmingLanguage'], 'Python')
+                    self.assertIn('no network, model calls or response grading', code['description'])
+                else:
+                    protocol = next(n for n in parts if n['url'].endswith('protocol.md'))
+                    self.assertIn('not preregistration', protocol['description'])
+                    self.assertIn('comparative model results', protocol['description'])
+        first = afri_assets.parts('afri-001-costco', origin)
+        first[1]['distribution']['contentUrl'] = 'mutated'
+        self.assertEqual(afri_assets.parts('afri-001-costco', origin)[1]['distribution']['contentUrl'],
+                         study['assets'][1])
+
+
+    def test_afri_citation_guide_preserves_study_version_and_evidence(self):
+        origin = 'https://nolankido.com'
+        route = '/downloads/afri-citation-reproduction-guide.md'
+        guide = read(route.lstrip('/'))
+        register = json.loads(read('downloads/afri-study-register.json'))
+        study = register['studies'][0]
+        self.assertIn('Guide version 1.0', guide)
+        self.assertIn(study['title'], guide)
+        self.assertIn('working summary v' + study['version'], guide)
+        self.assertIn(study['url'], guide)
+        self.assertIn(register['series']['url'], guide)
+        self.assertFalse(study['peer_reviewed'])
+        self.assertFalse(study['independent_response_adjudication'])
+        self.assertFalse(study['raw_response_exports_in_package'])
+        for path in study['assets']:
+            self.assertIn(path, guide)
+            self.assertTrue((ROOT / path[len(origin):].lstrip('/')).is_file())
+        for token in ('py -3 afri-001-verify.py', 'python3 afri-001-verify.py',
+                      'coverage is not accuracy', 'Raw response exports are not in the public package',
+                      'The date of this guide is not a new study date',
+                      'not independent source validation', 'November 29, 2026'):
+            self.assertIn(token, guide)
+        for page in ('_source/technology/afri-series.html',
+                     '_source/technology/afri-001-costco.html',
+                     'technology/ai-research/afri/index.html',
+                     'technology/ai-research/afri-001-costco/index.html'):
+            html = read(page)
+            self.assertEqual(html.count('href="' + route + '" download'), 1, page)
+        report = read('technology/ai-research/afri-001-costco/index.html')
+        for fragment in ('afri-001-answer-key', 'afri-001-evidence'):
+            self.assertEqual(report.count('id="' + fragment + '"'), 1)
+            self.assertIn(study['url'] + '#' + fragment, guide)
+
+
+    def test_ai_research_methodology_and_editorial_boundaries(self):
+        from html.parser import HTMLParser
+
+        class Links(HTMLParser):
+            def __init__(self, markup):
+                super().__init__(convert_charrefs=True)
+                self.hrefs = []
+                self.feed(markup)
+
+            def handle_starttag(self, tag, attrs):
+                values = dict(attrs)
+                if tag == 'a' and 'href' in values:
+                    self.hrefs.append(values['href'])
+
+        def section(path, ident):
+            text = read(path)
+            start = text.index('aria-labelledby="' + ident + '"')
+            return text[start:text.index('</section>', start)]
+
+        hub = '_source/technology/ai-research.html'
+        public = 'technology/ai-research/index.html'
+        steps = (
+            'Define the question and unit of analysis.',
+            'Freeze and trace the evidence.',
+            'Record the actual execution.',
+            'Score distinct outcomes.',
+            'Check and review independently where possible.',
+            'Publish versioned, bounded claims.',
+        )
+        links = {
+            '/technology/ai-workflow-pilot/': 'technology/ai-workflow-pilot/index.html',
+            '/technology/check-ai-answers/#review-stop-rules': 'technology/check-ai-answers/index.html',
+            '/technology/ai-research/afri-001-costco/#afri-001-evidence':
+                'technology/ai-research/afri-001-costco/index.html',
+            '/technology/ai-research/afri/#afri-series-standards':
+                'technology/ai-research/afri/index.html',
+            '/downloads/afri-citation-reproduction-guide.md':
+                'downloads/afri-citation-reproduction-guide.md',
+        }
+        blocks = []
+        for path in (hub, public):
+            body = section(path, 'ai-research-standards')
+            start = body.index('<p><strong>Research methodology and editorial standards:</strong>')
+            end = body.index('<p><strong>Suggested citation for this index:</strong>')
+            block = body[start:end]
+            blocks.append(block)
+            items = re.findall(r'<li><strong>(.*?)</strong>', block)
+            self.assertEqual(tuple(items), steps, path)
+            for phrase in ('prospective standards', 'not an independent trial',
+                           'not verified delivered inputs', 'first-party or independently adjudicated',
+                           'passing an automated test is not approval',
+                           '144 of 165 expected numerical slots supplied',
+                           'not an independently measured accuracy rate',
+                           'does not independently rescore those responses',
+                           'Reserve peer-reviewed status for actual peer review'):
+                # Match the reviewed language, including its specific input-equivalence boundary.
+                if phrase == 'not verified delivered inputs':
+                    phrase = 'rather than treating intended inputs as verified delivered inputs'
+                self.assertIn(phrase, block, path)
+            for href in links:
+                self.assertEqual(Links(block).hrefs.count(href), 1, path)
+        self.assertEqual(blocks[0], blocks[1])
+        for href, file in links.items():
+            self.assertTrue((ROOT / file).is_file(), href)
+            if '#' in href:
+                fragment = href.split('#', 1)[1]
+                self.assertEqual(read(file).count('id="' + fragment + '"'), 1, href)
+        for path in ('_source/technology/afri-series.html',
+                     'technology/ai-research/afri/index.html'):
+            body = section(path, 'afri-series-standards')
+            self.assertEqual(Links(body).hrefs.count('/technology/ai-research/#ai-research-standards'), 1)
+
+
+    def test_research_evidence_matrix_matches_download_and_targets(self):
+        from html.parser import HTMLParser
+
+        class Matrix(HTMLParser):
+            def __init__(self, markup):
+                super().__init__(convert_charrefs=True)
+                self.in_matrix = False
+                self.row = None
+                self.cell = None
+                self.rows = {}
+                self.feed(markup)
+
+            def handle_starttag(self, tag, attrs):
+                values = dict(attrs)
+                if tag == 'table' and values.get('id') == 'ai-research-evidence-matrix':
+                    self.in_matrix = True
+                if not self.in_matrix:
+                    return
+                if tag == 'tr' and 'data-evidence-key' in values:
+                    self.row = values['data-evidence-key']
+                    if self.row in self.rows:
+                        raise ValueError('Duplicate matrix key')
+                    self.rows[self.row] = {'cells': [], 'links': []}
+                elif self.row is not None and tag in ('th', 'td'):
+                    self.cell = []
+                elif self.row is not None and tag == 'a':
+                    self.rows[self.row]['links'].append(values['href'])
+
+            def handle_data(self, data):
+                if self.cell is not None:
+                    self.cell.append(data)
+
+            def handle_endtag(self, tag):
+                if not self.in_matrix:
+                    return
+                if tag in ('td', 'th') and self.cell is not None:
+                    self.rows[self.row]['cells'].append(' '.join(''.join(self.cell).split()))
+                    self.cell = None
+                elif tag == 'tr':
+                    self.row = None
+                elif tag == 'table':
+                    self.in_matrix = False
+
+        path = 'downloads/ai-research-evidence-matrix.json'
+        data = json.loads(read(path))
+        self.assertEqual(data['schema_version'], 1)
+        self.assertEqual(data['version'], '1.0')
+        self.assertEqual(data['origin'], 'https://nolankido.com')
+        self.assertIn('not quality rankings', data['scope'])
+        records = data['records']
+        keys = [r['key'] for r in records]
+        self.assertEqual(keys, ['accounting-publication', 'preflight', 'local-gemma',
+                                'reply-template', 'website-repair', 'AFRI-001',
+                                'workflow-pilot', 'local-hosted', 'financial-protocol', 'answer-review'])
+        self.assertEqual(len(keys), len(set(keys)))
+        for filename in ('_source/technology/ai-research.html', 'technology/ai-research/index.html'):
+            html = read(filename)
+            self.assertEqual(html.count('id="ai-research-evidence-matrix"'), 1)
+            self.assertEqual(html.count('href="/' + path + '" download'), 1)
+            matrix = Matrix(html).rows
+            self.assertEqual(list(matrix), keys)
+            for row in records:
+                actual = matrix[row['key']]
+                self.assertEqual(actual['cells'], [
+                    row['title'], row['kind'], row['material'] + '. ' + row['asset']['label'], row['limit']])
+                self.assertEqual(actual['links'], [row['route'], row['asset']['url']])
+        for row in records:
+            for url in (row['route'], row['asset']['url']):
+                route, _, fragment = url.partition('#')
+                self.assertTrue(route.startswith('/') and not route.startswith('//'))
+                target = ROOT / route.lstrip('/')
+                if route.endswith('/'):
+                    target = target / 'index.html'
+                self.assertTrue(target.is_file(), url)
+                if fragment:
+                    self.assertEqual(target.read_text(encoding='utf-8').count('id="' + fragment + '"'), 1, url)
+        by_key = {row['key']: row for row in records}
+        for key, boundary in [('accounting-publication', 'not an AI study'),
+                              ('reply-template', 'Zero model calls'),
+                              ('AFRI-001', 'not independently rescored'),
+                              ('workflow-pilot', 'Fictional example'),
+                              ('local-hosted', 'No matched comparative trials'),
+                              ('financial-protocol', 'No comparative model results')]:
+            self.assertIn(boundary, by_key[key]['limit'])
 
 
 if __name__ == '__main__':

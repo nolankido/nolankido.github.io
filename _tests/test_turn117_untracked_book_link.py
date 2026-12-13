@@ -1,4 +1,4 @@
-"""Offline fixture tests for the six native book links, with one untracked route."""
+"""Offline fixture tests for the eight native book links, with one untracked route."""
 import json
 from pathlib import Path
 import sys
@@ -59,21 +59,26 @@ class UntrackedBookLinkTests(unittest.TestCase):
         self.assertIn(old, original)
         self.pair(path, original.replace(old, new, 1))
 
-    def test_six_native_contracts_and_separate_tracking_counts(self):
+    def test_eight_native_contracts_and_separate_tracking_counts(self):
         report = audit.audit(self.root)
         self.assertEqual(report['status'], 'pass', report['errors'])
-        self.assertEqual((report['link_contracts_expected'], report['link_contracts_verified']), (6, 6))
-        self.assertEqual((report['tracked_link_contracts_expected'], report['tracked_link_contracts_verified']), (5, 5))
+        self.assertEqual((report['link_contracts_expected'], report['link_contracts_verified']), (8, 8))
+        self.assertEqual((report['tracked_link_contracts_expected'], report['tracked_link_contracts_verified']), (7, 7))
         self.assertEqual((report['untracked_link_contracts_expected'], report['untracked_link_contracts_verified']), (1, 1))
-        self.assertEqual(len(report['routes']), 4)
+        self.assertEqual(len(report['routes']), 5)
         for key in ('analytics_events_received', 'amazon_detail_page_verified', 'attribution_tag_available', 'kdp_attributed_orders'):
             self.assertIsNone(report[key])
+
+    def test_ai_collection_rejects_unapproved_event_source(self):
+        self.modify('books/ai/index.html', 'data-umami-event-source="ai-books-collection"',
+                    'data-umami-event-source="unapproved-placement"')
+        self.assertEqual(audit.audit(self.root)['status'], 'fail')
 
     def test_untracked_link_is_required(self):
         self.modify(THIRD, URLS['ai-works-human-decides'], 'https://example.invalid/')
         report = audit.audit(self.root)
         self.assertEqual(report['status'], 'fail')
-        self.assertEqual(report['link_contracts_expected'], 6)
+        self.assertEqual(report['link_contracts_expected'], 8)
         self.assertEqual(report['untracked_link_contracts_verified'], 0)
 
     def test_untracked_link_rejects_event_and_event_source_even_without_script(self):
@@ -108,12 +113,12 @@ class UntrackedBookLinkTests(unittest.TestCase):
         self.modify(THIRD, '</body>', f'<a href="{url}" rel="noopener noreferrer">Duplicate</a></body>')
         self.assertEqual(audit.audit(self.root)['status'], 'fail')
 
-    def test_missing_third_page_is_not_a_five_link_pass(self):
+    def test_missing_third_page_is_not_a_seven_link_pass(self):
         (self.root / THIRD).unlink()
         report = audit.audit(self.root)
         self.assertEqual(report['status'], 'fail')
-        self.assertEqual(report['link_contracts_expected'], 6)
-        self.assertEqual(report['link_contracts_verified'], 5)
+        self.assertEqual(report['link_contracts_expected'], 8)
+        self.assertEqual(report['link_contracts_verified'], 7)
 
 
 if __name__ == '__main__':

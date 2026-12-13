@@ -9,24 +9,72 @@ from __future__ import annotations
 import argparse
 from contextlib import nullcontext
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+AUDIT_SNAPSHOT = '_reports/search-audit.json'
 
 
 class RebuildError(RuntimeError):
     pass
 
 
-def git(root: Path, *args: str, capture: bool = False) -> str:
+def git(root: Path, *args: str, capture: bool = False, env=None) -> str:
     done = subprocess.run(['git', '-C', str(root), *args], check=False,
-                          text=True, stdout=subprocess.PIPE if capture else None)
+                          text=True, stdout=subprocess.PIPE if capture else None, env=env)
     if done.returncode:
         raise RebuildError(f'Git exit {done.returncode}: {" ".join(args)}')
     return (done.stdout or '').strip()
+
+
+def snapshot_tree(root: Path, head: str) -> str:
+    """Record the publishable worktree bytes without changing the real index.
+
+    Include tracked and unignored new files, with Git's normal staging rules.
+    The later launcher must compare its staged tree to this exact identifier.
+    This is a content checkpoint, not a signature or a concurrent-writer lock.
+    """
+    if git(root, 'rev-parse', 'HEAD', capture=True) != head:
+        raise RebuildError('Unexpected commit movement before tree snapshot')
+    with tempfile.TemporaryDirectory(prefix='site-validation-index-') as folder:
+        env = os.environ.copy()
+        env['GIT_INDEX_FILE'] = str(Path(folder) / 'index')
+        git(root, 'read-tree', head, env=env)
+        git(root, 'add', '-A', '--', '.', env=env)
+        tree = git(root, 'write-tree', capture=True, env=env)
+    if not re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', tree):
+        raise RebuildError('Cannot identify validated worktree tree')
+    if git(root, 'rev-parse', 'HEAD', capture=True) != head:
+        raise RebuildError('Unexpected commit movement during tree snapshot')
+    return tree
+
+
+def require_acceptance_preserved_tree(root: Path, before: str, after: str) -> None:
+    """Only the existing regular search-audit report may change during acceptance."""
+    raw = git(root, 'diff-tree', '--no-commit-id', '--raw', '-r', '-z',
+              '--no-renames', before, after, capture=True)
+    if not raw:
+        return
+    fields = raw.split('\0')
+    if fields[-1] != '' or len(fields[:-1]) % 2:
+        raise RebuildError('Cannot identify changes during acceptance')
+    unexpected = []
+    for metadata, path in zip(fields[0:-1:2], fields[1:-1:2]):
+        parts = metadata.split()
+        # Require a content modification, not creation, deletion, file-mode
+        # change or a replacement of the report by a different file type.
+        if (path == AUDIT_SNAPSHOT and len(parts) == 5
+                and parts[0] == ':' + parts[1] and parts[1] in ('100644', '100755')
+                and parts[4] == 'M'):
+            continue
+        unexpected.append(path)
+    if unexpected:
+        raise RebuildError('Acceptance changed candidate files: ' + ', '.join(repr(p) for p in unexpected))
 
 
 def python(root: Path, *args: str) -> None:
@@ -72,7 +120,7 @@ def rebuild(root: Path, destination: Path, *, expected_head: str | None = None,
                 log.write(json.dumps({'event': event, **fields}, ensure_ascii=True) + '\n')
                 log.flush()
 
-        record('started', version=1, head=head, worktree=str(destination),
+        record('started', version=2, head=head, worktree=str(destination),
                scope='local release validation only; no deployment')
         step = 'create detached worktree'
         try:
@@ -82,6 +130,10 @@ def rebuild(root: Path, destination: Path, *, expected_head: str | None = None,
             record('step_pass', step=step)
             for command in (('_scripts/build_books.py',), ('_scripts/build.py',),
                             ('_scripts/prepare_local_release.py', '--apply')):
+                if command[0] == '_scripts/prepare_local_release.py':
+                    step = 'record pre-acceptance tree'
+                    pre_acceptance_tree = snapshot_tree(destination, head)
+                    record('acceptance_baseline', tree=pre_acceptance_tree)
                 step = ' '.join(command)
                 record('step_started', step=step)
                 python(destination, *command)
@@ -90,7 +142,12 @@ def rebuild(root: Path, destination: Path, *, expected_head: str | None = None,
             if git(destination, 'rev-parse', 'HEAD', capture=True) != head:
                 raise RebuildError('Unexpected commit movement during validation')
             status = git(destination, 'status', '--porcelain=v1', capture=True)
+            step = 'record validated tree'
+            tree = snapshot_tree(destination, head)
+            step = 'verify acceptance preserved candidate tree'
+            require_acceptance_preserved_tree(destination, pre_acceptance_tree, tree)
             record('finished', status='pass', head=head, worktree_status=status,
+                   pre_acceptance_tree=pre_acceptance_tree, validated_tree=tree,
                    deployment_verified=False)
         except BaseException as exc:
             record('finished', status='blocked', head=head, step=step,

@@ -36,5 +36,59 @@ class HomepageResearchSourceTests(unittest.TestCase):
         self.assertEqual(section.count(MANUSCRIPT), 1)
 
 
+    def test_homepage_ai_research_intro_is_early_bounded_and_source_linked(self):
+        import re
+        from html.parser import HTMLParser
+
+        class Links(HTMLParser):
+            def __init__(self, html):
+                super().__init__(convert_charrefs=True)
+                self.hrefs = []
+                self.ids = []
+                self.feed(html)
+
+            def handle_starttag(self, tag, attrs):
+                values = dict(attrs)
+                if tag == 'a' and values.get('href'):
+                    self.hrefs.append(values['href'])
+                if values.get('id'):
+                    self.ids.append(values['id'])
+
+        routes = [
+            '/technology/ai-research/',
+            '/technology/ai-research/#ai-research-evidence-matrix',
+            '/technology/ai-research/afri/',
+            '/technology/ai-research/afri-001-costco/',
+            '/books/ai/#ai-books-choose',
+        ]
+        blocks = []
+        for path in ('_source/home.html', 'index.html'):
+            html = (ROOT / path).read_text(encoding='utf-8')
+            matches = re.findall(r'<div class="home-ai-research-intro">.*?</div>', html, re.S)
+            self.assertEqual(len(matches), 1, path)
+            block = matches[0]
+            blocks.append(block)
+            self.assertLess(html.index('id="ai-in-real-life-title"'), html.index(block))
+            self.assertLess(html.index(block), html.index('<div class="identity-readings">'))
+            self.assertEqual(Links(block).hrefs, routes)
+            self.assertEqual(block.count('<p>'), 3)
+            for phrase in ('recorded model tests', 'proposed studies',
+                           'provisional Costco FY2026 working report',
+                           'reproducible financial reference calculations',
+                           'not independently rescored or peer reviewed',
+                           'AI Works, Human Decides', 'One Workflow at a Time',
+                           'not independent book reviews'):
+                self.assertIn(phrase, block, path)
+        self.assertEqual(blocks[0], blocks[1])
+        for href in routes:
+            route, _, fragment = href.partition('#')
+            path = ROOT / route.lstrip('/') / 'index.html'
+            html = path.read_text(encoding='utf-8')
+            self.assertEqual(html.count(
+                'rel="canonical" href="https://nolankido.com' + route + '"'), 1)
+            if fragment:
+                self.assertEqual(Links(html).ids.count(fragment), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "version": "1.0",
+  "prepared": "2026-12-03",
+  "collection": "https://nolankido.com/technology/ai-research/",
+  "origin": "https://nolankido.com",
+  "scope": "The ten distinct research records and methods indexed in the research hub, including related accounting scholarship. Evidence types are descriptive, not quality rankings. This is a discovery index, not a new study, aggregate performance measure, or complete publication bibliography.",
+  "records": [
+    {
+      "key": "accounting-publication",
+      "title": "2012 governmental accounting research",
+      "kind": "Peer-reviewed accounting publication",
+      "route": "/about/accounting-research/",
+      "material": "Publisher DOI and MIT manuscript record",
+      "asset": {
+        "label": "Original publication citation",
+        "url": "/about/accounting-research/#research-sources"
+      },
+      "limit": "Accounting scholarship, not an AI study or current affiliation."
+    },
+    {
+      "key": "preflight",
+      "title": "Preflight manuscript continuity benchmark",
+      "kind": "First-party recorded benchmark",
+      "route": "/technology/ai-book-continuity-checker/#continuity-results",
+      "material": "Recorded scoring and pinned project sources",
+      "asset": {
+        "label": "Public case",
+        "url": "/technology/ai-book-continuity-checker/"
+      },
+      "limit": "Revised scoring of the same output; not general editing accuracy."
+    },
+    {
+      "key": "local-gemma",
+      "title": "Review Reply Writer local Gemma test",
+      "kind": "First-party recorded model execution",
+      "route": "/technology/local-ai-test-record/",
+      "material": "Three fictional cases, timing and linked outputs",
+      "asset": {
+        "label": "Machine-readable record",
+        "url": "/downloads/local-ai-test-record.json"
+      },
+      "limit": "No matched hosted comparison, human usefulness assessment or manual baseline."
+    },
+    {
+      "key": "reply-template",
+      "title": "Review Reply Writer template evaluation",
+      "kind": "Deterministic software control",
+      "route": "/technology/local-ai-review-replies/#reply-evaluation-results",
+      "material": "Thirty fictional scenarios and offline audit",
+      "asset": {
+        "label": "Separate evidence audit",
+        "url": "/technology/review-reply-evidence-audit/"
+      },
+      "limit": "Zero model calls; not a model trial or measured customer-reply quality."
+    },
+    {
+      "key": "website-repair",
+      "title": "AI-assisted website repair",
+      "kind": "Documented engineering case",
+      "route": "/technology/checking-ai-website-changes/#case-evidence",
+      "material": "Historical defect, correction and checks",
+      "asset": {
+        "label": "Historical evidence JSON",
+        "url": "/downloads/website-check-evidence.json"
+      },
+      "limit": "Specific test-coverage example; no measured productivity gain or general reliability rate."
+    },
+    {
+      "key": "AFRI-001",
+      "title": "AFRI-001 Costco FY2026",
+      "kind": "First-party working report v0.1",
+      "route": "/technology/ai-research/afri-001-costco/",
+      "material": "Rechecked financial reference values, intended prompts and provisional aggregate counts",
+      "asset": {
+        "label": "Citation and reproduction guide",
+        "url": "/downloads/afri-citation-reproduction-guide.md"
+      },
+      "limit": "Raw responses not in public package; counts not independently rescored; no universal ranking."
+    },
+    {
+      "key": "workflow-pilot",
+      "title": "Small-business AI workflow pilot",
+      "kind": "Prospective method with fictional example",
+      "route": "/technology/ai-workflow-pilot/",
+      "material": "Matched-quality workflow comparison and teaching example",
+      "asset": {
+        "label": "Workflow pilot method",
+        "url": "/technology/ai-workflow-pilot/"
+      },
+      "limit": "Fictional example; no observed client productivity or return on investment."
+    },
+    {
+      "key": "local-hosted",
+      "title": "Local versus hosted AI comparison",
+      "kind": "Proposed protocol",
+      "route": "/technology/ai-research/#ai-research-protocols",
+      "material": "Fixed-prompt protocol and blank trial log",
+      "asset": {
+        "label": "Comparison protocol",
+        "url": "/downloads/local-hosted-ai-comparison-protocol.md"
+      },
+      "limit": "No matched comparative trials established."
+    },
+    {
+      "key": "financial-protocol",
+      "title": "AI financial analysis benchmark protocol",
+      "kind": "Proposed protocol with constructed calibration",
+      "route": "/technology/ai-research/#ai-research-finance",
+      "material": "Prospective financial task design and calibration example",
+      "asset": {
+        "label": "Benchmark protocol",
+        "url": "/downloads/ai-financial-analysis-benchmark-protocol.md"
+      },
+      "limit": "No comparative model results; not preregistration for AFRI-001."
+    },
+    {
+      "key": "answer-review",
+      "title": "AI answer review and stop rules",
+      "kind": "Educational verification method",
+      "route": "/technology/check-ai-answers/#review-stop-rules",
+      "material": "Source-linked review rules and examples",
+      "asset": {
+        "label": "Review guide",
+        "url": "/technology/check-ai-answers/"
+      },
+      "limit": "Method and examples, not a measured model accuracy rate or human approval."
+    }
+  ]
+}

@@ -12,7 +12,8 @@ from book_metadata import validate_page_identity
 ORIGIN = 'https://nolankido.com'
 PERSON = ORIGIN + '/about/#nolan-kido'
 ROUTES = ('/books/', '/books/one-workflow-at-a-time/',
-          '/books/how-to-play-no-limit-texas-holdem/', '/books/ai-works-human-decides/')
+          '/books/how-to-play-no-limit-texas-holdem/', '/books/ai-works-human-decides/',
+          '/books/the-definitive-guide-to-icm/')
 
 
 def fixture(route):

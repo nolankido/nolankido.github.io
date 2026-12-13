@@ -187,6 +187,7 @@ class BookEditionAuditTests(unittest.TestCase):
             "one-workflow-at-a-time": "ai-book-edition-evidence",
             "how-to-play-no-limit-texas-holdem": "poker-book-edition-evidence",
             "ai-works-human-decides": "human-decides-edition-evidence",
+            "the-definitive-guide-to-icm": "icm-book-edition-evidence",
         }
         for item in book_pages.BOOKS:
             with self.subTest(slug=item["slug"]):
@@ -195,10 +196,14 @@ class BookEditionAuditTests(unittest.TestCase):
                 s, p = source.read_text(encoding="utf-8"), page.read_text(encoding="utf-8")
                 self.assertEqual(s, p)
                 self.assertEqual(s.count('id="' + anchor[item["slug"]] + '"'), 1)
-                for doc in ("nolan-kido-book-edition-verification.md",
-                            "nolan-kido-book-edition-evidence.json"):
-                    self.assertIn('href="/downloads/' + doc + '" download', s)
-                self.assertIn("not independently verified", s)
+                self.assertIn('href="/downloads/nolan-kido-book-edition-verification.md" download', s)
+                if item["slug"] == "the-definitive-guide-to-icm":
+                    self.assertIn("Author-confirmed Kindle eBook publication", s)
+                    self.assertIn("No purchase link is inferred.", s)
+                    self.assertNotIn('href="https://www.amazon.com/', s)
+                else:
+                    self.assertIn('href="/downloads/nolan-kido-book-edition-evidence.json" download', s)
+                    self.assertIn("not independently verified", s)
                 self.assertIn("not an official cover of this book", s)
                 if item["slug"] == "how-to-play-no-limit-texas-holdem":
                     self.assertEqual(s.count("https://www.amazon.com/Play-Limit-Texas-Holdem-Poker-ebook/dp/B0HSB98324"), 1)
@@ -208,7 +213,7 @@ class BookEditionAuditTests(unittest.TestCase):
                     self.assertIn('id="human-decides-amazon-cta"', s)
                     self.assertNotIn("B0HRQNCP7Y", s)
                     self.assertNotIn("B0HSB98324", s)
-                else:
+                elif item["slug"] == "one-workflow-at-a-time":
                     self.assertNotIn("B0HSB98324", s)
                     self.assertEqual(s.count("https://www.amazon.com/One-Workflow-Time-Nolan-Kido-ebook/dp/B0HRQNCP7Y"), 1)
                     self.assertIn('id="one-workflow-amazon-cta"', s)
@@ -222,7 +227,7 @@ class BookEditionAuditTests(unittest.TestCase):
 
     def test_existing_books_build_and_sitemap_contract_preserved(self):
         self.assertIsNotNone(book_pages.hub_record(ROOT))
-        self.assertEqual(len(book_pages.published(ROOT)), 3)
+        self.assertEqual(len(book_pages.published(ROOT)), len(book_pages.BOOKS))
         xml = ElementTree.parse(ROOT / "sitemap.xml")
         urls = [x.text for x in xml.findall("{*}url/{*}loc")]
         for route in ("/books/", *(book_pages.route(p) for p in book_pages.BOOKS)):

@@ -84,8 +84,8 @@ class ByteParityControls(unittest.TestCase):
         self.assertEqual(books.hub_record(self.root)['url'], books.HUB_URL)
         sitemap = ET.Element('urlset')
         books.add_to_sitemap(sitemap, self.root)
-        self.assertEqual(len(sitemap), 4)
-        self.assertEqual(len(books.find_entries(self.root)), 4)
+        self.assertEqual(len(sitemap), len(books.BOOKS) + 1)
+        self.assertEqual(len(books.find_entries(self.root)), len(books.BOOKS) + 1)
 
     def test_line_ending_only_drift_in_book_is_rejected(self):
         source, target = pairs()[1]

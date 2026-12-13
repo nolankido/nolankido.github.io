@@ -1,0 +1,11 @@
+# Author-discovery release: Turn 34 historical freshness and identity contracts
+
+Reviewed December 2, 2026. Parent candidate `3f0e1e220014c45453daf3d5fe19837361fea185`; main `b7a354a752da816b11ebf5771b25cd3417ca0f76`.
+
+Two older test modules confuse the latest checkout with a historical release: Turn 14 sitemap freshness (November 3) and Turn 24 identity-claims history (November 4). Use the existing reviewed_release reader with the original release commit, path, and blob digest. The new provenance assertions also pin each original parent and both Git trees. Retain all original historical content, byte-rewind, exact-date, route-preservation and unknown-mutation checks. Exercise unknown mutations on both historical and current files. Do not introduce another fixture loader or edit an old ledger.
+
+The current checks separately require canonical and schema/sitemap date agreement for Home, About, Technology and Poker, retaining ProfilePage's deliberate omission of a day-only dateModified; and source/public JSON-LD agreement.
+
+Connector-side verification: both original release-parent links and all 22 historical path-to-blob mappings (8 pairs for Turn 14, 3 for Turn 24) match the untruncated committed Git trees. About was unchanged in the original Turn 14 release. Nine independent static checks passed: original manifest route preservation, only the four reviewed manifest changes, original sitemap route preservation, only the four reviewed sitemap dates, original schema dates, current sitemap dates, current schema dates, historical identity JSON equality and current identity JSON equality. Both original sitemap versions contain 199 unique routes. The current four hub dates are November 29 for Home/About/Technology and November 20 for Poker. These checks are not the execution of the amended Python suites.
+
+Direct Git ls-remote failed before checkout with DNS resolution error (exit 128). Full repository checkout, amended historical tests, deterministic build, search audit regeneration, HTML5/browser and production GET verification remain outstanding. No public content, original fixture, historical helper, search snapshot, main ref, Actions or production deployment changed.

@@ -31,7 +31,27 @@ class ManualPlayerSitemapTests(unittest.TestCase):
                 if node.tag.endswith('}loc')]
         self.assertEqual(urls.count(player_sitemap.URL), 1)
         self.assertEqual(len(urls), len(set(urls)))
-        self.assertEqual(len(urls), len([p for p in build.public_pages() if not p.get('noindex')]) + 9)
+        # This independent reviewed inventory guards exact URLs, not just a total.
+        # An omitted standalone record must not be masked by an unrelated extra URL.
+        manifest = {'https://nolankido.com' + p['path'] for p in build.public_pages()
+                    if not p.get('noindex')}
+        standalone = {'https://nolankido.com' + route for route in (
+            '/books/',
+            '/books/one-workflow-at-a-time/',
+            '/books/how-to-play-no-limit-texas-holdem/',
+            '/books/ai-works-human-decides/',
+            '/books/the-definitive-guide-to-icm/',
+            '/books/ai/',
+            '/poker/nolan-kido/',
+            '/poker/episodes/portland-meadows-ep1/',
+            '/poker/episodes/portland-meadows-standoff/',
+            '/poker/episodes/reserve-day-1/',
+            '/technology/local-ai-gaming-laptop/',
+            '/technology/review-reply-evidence-audit/',
+            '/poker/10bb/',
+        )}
+        self.assertFalse(manifest & standalone)
+        self.assertEqual(set(urls), manifest | standalone)
         route = next(node for node in ET.fromstring(generated) if any(
             child.tag.endswith('}loc') and child.text == player_sitemap.URL for child in node))
         modified = [child.text for child in route if child.tag.endswith('}lastmod')]

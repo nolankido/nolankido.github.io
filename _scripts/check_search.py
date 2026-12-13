@@ -8,7 +8,6 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from copy import deepcopy
-from html.parser import HTMLParser
 import json
 import re
 from pathlib import Path
@@ -24,44 +23,36 @@ import local_laptop_case
 import reply_audit_case
 import book_pages
 from book_discovery_audit import discovery_errors
-from search_metadata_contract import inspect_metadata
+from search_metadata_contract import inspect_metadata, SchemaDocument
 from sitemap_contract import inspect_sitemap
 from search_visibility import UTILITY_IDS, BreadcrumbLinks
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class Document(HTMLParser):
+class Document(SchemaDocument):
     def __init__(self, content: str):
-        super().__init__(convert_charrefs=True)
         self.elements = []
         self.title = ''
         self.h1 = ''
-        self.schemas = []
         self.capture = None
-        self.schema_text = ''
-        self.feed(content)
+        super().__init__(content)
 
     def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
         attrs = dict(attrs)
         self.elements.append((tag, attrs))
         if tag in {'title', 'h1'}:
             self.capture = tag
-        elif tag == 'script' and attrs.get('type') == 'application/ld+json':
-            self.capture = 'schema'
-            self.schema_text = ''
 
     def handle_data(self, data):
-        if self.capture == 'schema':
-            self.schema_text += data
-        elif self.capture in {'title', 'h1'}:
+        super().handle_data(data)
+        if self.capture in {'title', 'h1'}:
             setattr(self, self.capture, getattr(self, self.capture) + data)
 
     def handle_endtag(self, tag):
-        if tag == 'script' and self.capture == 'schema':
-            self.schemas.append(json.loads(self.schema_text))
-            self.capture = None
-        elif tag == self.capture:
+        super().handle_endtag(tag)
+        if tag == self.capture:
             self.capture = None
 
     def tags(self, tag):
@@ -138,6 +129,18 @@ def audit(root: Path, pages: list[dict], origin: str) -> dict:
         totals['manual_book_hubs'] += 1
         book_discovery_records.append({'url': book_hub['url'], 'title': book_pages.HUB_TITLE,
                                        'description': book_pages.HUB_DESCRIPTION, 'modified': book_hub['modified']})
+    try:
+        ai_hub = book_pages.ai_hub_record(root)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        errors.append('AI books collection: ' + str(exc))
+        ai_hub = None
+    if ai_hub is not None:
+        if ai_hub['url'] in expected_indexed:
+            errors.append('AI books collection duplicates an indexed canonical')
+        expected_indexed.add(ai_hub['url'])
+        totals['manual_book_hubs'] += 1
+        book_discovery_records.append({'url': ai_hub['url'], 'title': book_pages.AI_HUB_TITLE,
+                                       'description': book_pages.AI_HUB_DESCRIPTION, 'modified': ai_hub['modified']})
     try:
         playbook = tenbb_companion.record(root)
     except (OSError, ValueError, KeyError, TypeError) as exc:
