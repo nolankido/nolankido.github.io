@@ -28,8 +28,10 @@ def mixed_share_practice(page, origin, width):
     expect(page.locator('#mixed-pot-share')).to_be_in_viewport()
     example = page.locator('[aria-labelledby="mixed-pot-share"]')
     expect(example.locator('p').first).to_contain_text('you win twice, tie twice, and lose six times')
-    answer = example.locator('details')
+    answer = example.locator('#check-mixed-share')
+    retry_answer = example.locator('#check-mixed-share-retry')
     expect(answer.locator('div')).to_be_hidden()
+    expect(retry_answer.locator('div')).to_be_hidden()
     page.keyboard.press('Tab')
     expect(answer.locator('summary')).to_be_focused()
     page.keyboard.press('Enter')
@@ -43,6 +45,12 @@ def mixed_share_practice(page, origin, width):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
     page.keyboard.press('Enter')
     expect(answer.locator('div')).to_be_hidden()
+    retry_answer.locator('summary').focus()
+    page.keyboard.press('Enter')
+    expect(retry_answer.locator('div')).to_be_visible()
+    expect(retry_answer.locator('div')).to_contain_text('12 − 12 = 0 chips')
+    expect(answer.locator('div')).to_be_hidden()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
 
 
 def main():
