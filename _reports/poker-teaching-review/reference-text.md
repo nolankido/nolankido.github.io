@@ -1,14 +1,14 @@
 # Full source-article text for the reviewer
 
-Material commit: `2ede92a0cb1ee33c2243d2089651011b2d0906bd`.
-Packet fingerprint: `599510a3ba188c927ce9c36c71286c12b7a7226e3e39dd49e8748a24a92269ba`.
+Material commit: `173c26ca1218db6ede5f7b55098ae6cc33446fcc`.
+Packet fingerprint: `d1771dc10b2a55cb5d4a832b905666db9263d34ca7e8a5b4a067d085c7600cd9`.
 Prepared 2026-12-13 UTC. **Human review: pending.**
 
 Plain text extraction from the six source articles. The short-lesson additions and final hands are in packet.md. Follow source links when table layout or a diagram matters; this text extraction is not an accessibility audit.
 
 ## first-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/2ede92a0cb1ee33c2243d2089651011b2d0906bd/_source/poker/first-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/173c26ca1218db6ede5f7b55098ae6cc33446fcc/_source/poker/first-decisions.html
 
 Knowing the hand rankings is a start. The next step is looking at a table and understanding what you can do, what it costs, and what your cards actually make. Work through one small decision at a time.
 
@@ -264,7 +264,7 @@ Continue the free learning pathAll Poker guidesSend a correction
 
 ## starting-hand-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/2ede92a0cb1ee33c2243d2089651011b2d0906bd/_source/poker/starting-hand-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/173c26ca1218db6ede5f7b55098ae6cc33446fcc/_source/poker/starting-hand-decisions.html
 
 “Should I play these cards?” becomes a much better question when you can describe the table around them. Learn how position, earlier action, the price and stack depth change what a starting hand can do. Then use eight small exercises to practice seeing those differences.
 
@@ -510,7 +510,7 @@ Review the first decisionsLearn to read preflop chartsContinue the free learning
 
 ## first-flop-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/2ede92a0cb1ee33c2243d2089651011b2d0906bd/_source/poker/first-flop-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/173c26ca1218db6ede5f7b55098ae6cc33446fcc/_source/poker/first-flop-decisions.html
 
 The flop gives you three new cards and a new decision. Start by naming what you have, what could change, whose turn it is and what continuing would cost. These eight lessons turn those questions into a repeatable way to study a hand.
 
@@ -750,7 +750,7 @@ Review starting-hand decisionsExplore board readingContinue the free learning pa
 
 ## turn-and-river-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/2ede92a0cb1ee33c2243d2089651011b2d0906bd/_source/poker/turn-and-river-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/173c26ca1218db6ede5f7b55098ae6cc33446fcc/_source/poker/turn-and-river-decisions.html
 
 The turn leaves one card to come. The river leaves none. That small change transforms the questions worth asking: what can still improve, what already wins at showdown, and what a bet or call could actually accomplish.
 
@@ -984,7 +984,7 @@ Review flop decisionsContinue to the river Decision LabExplore beginner lessonsS
 
 ## ranges-for-beginners
 
-https://github.com/nolankido/nolankido.github.io/blob/2ede92a0cb1ee33c2243d2089651011b2d0906bd/_source/poker/ranges-for-beginners.html
+https://github.com/nolankido/nolankido.github.io/blob/173c26ca1218db6ede5f7b55098ae6cc33446fcc/_source/poker/ranges-for-beginners.html
 
 “They might have aces” names one possibility. It does not explain what else the opponent could hold, which hands your cards beat, or how often each hand takes this action. A range is a way to make those missing parts visible.
 
@@ -1194,7 +1194,7 @@ Return to the beginner pathStudy combinationsTry the river Decision LabSend a co
 
 ## betting-with-a-purpose
 
-https://github.com/nolankido/nolankido.github.io/blob/2ede92a0cb1ee33c2243d2089651011b2d0906bd/_source/poker/betting-with-a-purpose.html
+https://github.com/nolankido/nolankido.github.io/blob/173c26ca1218db6ede5f7b55098ae6cc33446fcc/_source/poker/betting-with-a-purpose.html
 
 “I have a good hand” describes your cards. “I want a worse hand to call this amount” explains a reason to bet. Learning the difference makes both your own study notes and a commentator's explanation easier to question.
 
@@ -1315,6 +1315,22 @@ When you bet and Q♦ J♣ calls, you receive 30 from the 60-chip pot. Subtract 
 Checking comes out ahead in the first model. Betting comes out ahead in the second. The assumed response of the tying hand changes which action gains more chips.
 
 Try the river self-check to price a raise and weigh a tie, or return to the river practice list.
+
+<a id="ref-betting-with-a-purpose-tie-folds-half-the-time"></a>
+
+What if the tying hand folds half the time?
+
+Keep the four hands equally likely and the bet at 10 chips. When the opponent holds Q♦ J♣, suppose they fold half the time and call half the time. The other three hands respond as before. How much does betting gain or lose on average compared with checking?
+
+<a id="ref-betting-with-a-purpose-check-half-tie-folds"></a>
+
+Check the result when the tying hand sometimes folds
+
+When the opponent holds Q♦ J♣, a call leaves you with 20 chips after subtracting your bet and a fold leaves you with 40. The two responses are equally likely for that hand, so you average (20 + 40) / 2 = 30 chips against it.
+
+Across the four hands, betting averages (40 + 40 + 30 − 10) / 4 = 25 chips. Checking still averages 25 chips, so the two actions are worth the same in this model.
+
+Folding out the tie gains 20 chips over checking when it happens. The tying hand appears one quarter of the time and folds in half of those cases, so that gain happens in one eighth of all cases and adds 2.5 chips on average. The eights call and cost you 10 chips one quarter of the time, subtracting 2.5 chips on average. The changes cancel.
 
 <a id="ref-betting-with-a-purpose-size"></a>
 
