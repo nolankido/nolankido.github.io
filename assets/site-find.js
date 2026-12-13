@@ -2,12 +2,17 @@
 (() => {
   'use strict';
   const stops = new Set(['a', 'an', 'the', 'and', 'of', 'to', 'for', 'in', 'on', 'with', 'how', 'do', 'i', 'my', 'is', 'can', 'what', 'who']);
-  const normalize = value => String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const normalize = value => String(value)
+    .normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, '')
+    // Preserve one search term for a number written with grouping commas.
+    .replace(/(^|[^\w,])(\d{1,3}(?:,\d{3})+)(?!\w|,\d)/g,
+      (_, separator, number) => separator + number.replace(/,/g, ''))
+    .replace(/[^a-z0-9]+/g, ' ').trim();
   const words = value => normalize(value).split(/\s+/).filter(Boolean);
   const stem = value => value.length > 5 && value.endsWith('ies') ? value.slice(0, -3) + 'y' : value.length > 4 && value.endsWith('s') && !value.endsWith('ss') ? value.slice(0, -1) : value;
   const terms = value => [...new Set(words(String(value).slice(0, 180)).filter(t => !stops.has(t)).map(stem))];
   const containsTerm = (candidates, term, acronyms) => {
-    const allowPrefix = term.length >= 3 && !acronyms?.has(term);
+    const allowPrefix = term.length >= 3 && !/^\d+$/.test(term) && !acronyms?.has(term);
     return candidates.some(word => word === term || (allowPrefix && word.startsWith(term)));
   };
   // Use only the canonical local destination already present in each result.
