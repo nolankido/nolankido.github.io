@@ -96,6 +96,21 @@ def river_practice_route(page, origin, width):
     expect(retry.locator(':scope > div')).to_contain_text('lose 1.5 chips')
     expect(mixed.locator(':scope > div')).to_be_hidden()
     reflow(page)
+    next_check = '/poker/beginner-checkpoint/#course-hand-same-share'
+    enter(page, retry.locator(f'a[href="{next_check}"]'))
+    page.wait_for_url(origin + next_check, wait_until='load')
+    expect(page.locator('#course-hand-same-share')).to_be_in_viewport()
+    expect(page.locator('#course-hand-call-comparison-answer > div')).to_be_hidden()
+    transfer = page.locator('#course-hand-same-share-answer')
+    expect(transfer.locator(':scope > div')).to_be_hidden()
+    page.keyboard.press('Tab')
+    expect(transfer.locator('summary')).to_be_focused()
+    page.keyboard.press('Enter')
+    expect(transfer.locator(':scope > div')).to_be_visible()
+    expect(transfer.locator(':scope > div')).to_contain_text('−0.7 chips')
+    expect(transfer.locator(':scope > div')).to_contain_text('+0.56 chips')
+    expect(page.locator('#course-hand-call-comparison-answer > div')).to_be_hidden()
+    reflow(page)
 
 
 def reveal_short_answer(page):

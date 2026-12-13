@@ -316,6 +316,13 @@ What made the prices differ:
 Compare: https://nolankido.com/poker/beginner-checkpoint/#course-hand-call-comparison
 Practice a river call after a raise at https://nolankido.com/poker/practice-room/#price-after-raise
 
+TRY THE SAME EXPECTED SHARE IN BOTH HANDS
+Use the same two pots and 7-chip calls. For this exercise, assume your expected share of each final pot is 18%, including any ties. How many chips does each call gain or lose on average compared with folding? Explain why the answers differ.
+Hand A’s gain or loss compared with folding:
+Hand B’s gain or loss compared with folding:
+Why the same share leads to different answers:
+Compare: https://nolankido.com/poker/beginner-checkpoint/#course-hand-same-share
+
 Without looking, I could explain:
 One repair and the section to revisit:
 On my later attempt, what changed:

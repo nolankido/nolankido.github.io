@@ -137,6 +137,24 @@ class FinalHandTests(unittest.TestCase):
         outline = next(nav for nav in doc.iter('nav') if nav.get('aria-label') == 'On this page')
         self.assertEqual([link.get('href') for link in outline.iter('a')].count('#course-hand-call-comparison'), 1)
 
+        share = Fraction(18, 100)
+        payouts = [share * pot for pot in final_pots]
+        self.assertEqual([payout - bet for payout in payouts], [Fraction(-7, 10), Fraction(14, 25)])
+        self.assertLess(share, Fraction(bet, final_pots[0]))
+        self.assertGreater(share, Fraction(bet, final_pots[1]))
+        retry_prompt = exercise.findall('p')[-1].text
+        self.assertIn(f'{float(share):.0%}, including any ties', retry_prompt)
+        retry = exercise.find('details[@id="course-hand-same-share-answer"]')
+        self.assertNotIn('open', retry.attrib)
+        retry_answer = ' '.join(retry.itertext())
+        self.assertIn(retry_prompt, workbook)
+        self.assertIn(final.ROUTE + '#course-hand-same-share', workbook)
+        self.assertIn(retry_prompt, passages['course-hand-call-comparison'])
+        for value in ('= 6.3 chips', '= 7.56 chips', '−0.7 chips', '+0.56 chips'):
+            self.assertIn(value, retry_answer)
+            self.assertNotIn(value, workbook)
+            self.assertNotIn(value, ' '.join(passages.values()))
+
     def test_paper_prompts_match_the_page_without_solutions_or_revealed_opponents(self):
         paper = final.workbook(ROOT)
         self.assertIn(paper, poker_course.workbook(ROOT))

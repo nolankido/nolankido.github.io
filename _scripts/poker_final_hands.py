@@ -7,6 +7,8 @@ import re
 DATA = '_source/poker/final-hands.json'
 ROUTE = '/poker/beginner-checkpoint/'
 CALL_PRICE_PRACTICE = '/poker/practice-room/#price-after-raise'
+RIVER_SHARE_ANCHOR = 'course-hand-same-share'
+RIVER_SHARE_HEADING = 'Try the same expected share in both hands'
 SEATS = ['first seat', 'next seat', 'cutoff', 'button', 'small blind', 'big blind']
 
 
@@ -69,16 +71,30 @@ def compare_river_calls(hands):
         'How much of the final pot must you expect to win to break even in each hand? '
         'Explain what changes even though both calls cost the same.'
     )
+    share = Fraction(18, 100)
+    share_prompt = (
+        f'Use the same two pots and {bet}-chip calls. For this exercise, assume your expected share of each '
+        f'final pot is {float(share):.0%}, including any ties. How many chips does each call gain or lose '
+        'on average compared with folding? Explain why the answers differ.'
+    )
     workings = []
+    share_workings = []
     for hand, pot in zip(hands, pots):
+        label = f'Hand {hand["id"].upper()}'
         final_pot = pot + 2 * bet
         percentage = Fraction(100 * bet, final_pot)
         price = f'{percentage.numerator}%' if percentage.denominator == 1 else f'about {float(percentage):.1f}%'
         workings.append(
-            f'Hand {hand["id"].upper()}: {pot} in the pot + {bet} bet + {bet} call = {final_pot}. '
+            f'{label}: {pot} in the pot + {bet} bet + {bet} call = {final_pot}. '
             f'The break-even share is {bet} ÷ {final_pot}, or {price}.'
         )
-    return prompt, workings
+        payout = share * final_pot
+        gain = f'{float(payout - bet):+g}'.replace('-', '−')
+        share_workings.append(
+            f'{label} returns {float(share):g} × {final_pot} = {float(payout):g} chips on average. '
+            f'Subtract the {bet}-chip call for {gain} chips compared with folding.'
+        )
+    return prompt, workings, share_prompt, share_workings
 
 
 def render(root, cards):
@@ -105,7 +121,7 @@ def render(root, cards):
         ending = '<details class="poker-details course-final-ending" id="' + hid + '-ending"><summary>After all four explanations: reveal the scripted result</summary><div>' + cards(hand['opponent']) + paragraphs(hand['ending']) + '</div></details>'
         content = '<h3 id="' + hid + '-title">' + escape(hand['title']) + '</h3>' + ''.join(stops) + ending
         panels.append(('<section aria-labelledby="' + hid + '-title">' + content + '</section>') if hand['id'] == 'a' else '<details class="poker-details course-final-return" id="' + hid + '"><summary>On a later visit: try Hand B with the lessons closed</summary><div>' + content + '</div></details>')
-    prompt, workings = compare_river_calls(hands)
+    prompt, workings, share_prompt, share_workings = compare_river_calls(hands)
     comparison = (
         '<section class="viewer-example" aria-labelledby="course-hand-call-comparison">'
         '<h2 id="course-hand-call-comparison">Compare the two river call prices</h2>'
@@ -115,7 +131,12 @@ def render(root, cards):
         '<p>The same call needs a smaller share of a larger final pot. To judge a call, you still need an estimate of '
         'the share your hand can win against the opponent’s possible hands, including ties.</p>'
         '<p><a href="/poker/turn-and-river-decisions/#catching-a-bluff">Revisit the river call explanation</a>, '
-        f'or <a href="{CALL_PRICE_PRACTICE}">practice a river call after you’ve already bet</a>.</p></div></details></section>'
+        f'or <a href="{CALL_PRICE_PRACTICE}">practice a river call after you’ve already bet</a>.</p></div></details>'
+        f'<h3 id="{RIVER_SHARE_ANCHOR}">{RIVER_SHARE_HEADING}</h3>' + paragraphs([share_prompt]) +
+        f'<details class="poker-details" id="{RIVER_SHARE_ANCHOR}-answer">'
+        '<summary>Check what each call gains or loses</summary><div>' + paragraphs(share_workings) +
+        '<p>The same share returns more chips from the larger pot in Hand B. The return there covers the call. '
+        'Hand A’s return falls short. The 18% share is a supplied assumption for both examples.</p></div></details></section>'
     )
     return ('<section class="course-final" aria-labelledby="course-hand"><h2 id="course-hand">Finish with a complete hand.</h2>'
             '<p>After the six lessons, close them and try Hand A. Say or write your reason at each stop before opening feedback. Then continue to the next street. Later cards and the result start closed so you can reason from what is known at that moment. These are fixed fictional lines, not recommended betting sequences.</p>'
@@ -146,11 +167,15 @@ def workbook(root):
             lines += [stop['prompt'], 'My first explanation:', 'One correction after comparing:', 'Compare: https://nolankido.com' + ROUTE + '#' + anchor + '-answer']
         lines += ['', 'My explanation before the result:', 'One thing the result shows; one thing it does not establish:',
                   'Reveal only afterward: https://nolankido.com' + ROUTE + '#course-hand-' + hand['id'] + '-ending', '']
-    prompt, _ = compare_river_calls(hands)
+    prompt, _, share_prompt, _ = compare_river_calls(hands)
     lines += ['COMPARE THE TWO RIVER CALL PRICES', 'Try this after Hand B.', prompt,
               'Hand A’s break-even share:', 'Hand B’s break-even share:', 'What made the prices differ:',
               'Compare: https://nolankido.com' + ROUTE + '#course-hand-call-comparison',
               'Practice a river call after a raise at https://nolankido.com' + CALL_PRICE_PRACTICE, '',
+              RIVER_SHARE_HEADING.upper(), share_prompt,
+              'Hand A’s gain or loss compared with folding:', 'Hand B’s gain or loss compared with folding:',
+              'Why the same share leads to different answers:',
+              'Compare: https://nolankido.com' + ROUTE + '#' + RIVER_SHARE_ANCHOR, '',
               'Without looking, I could explain:', 'One repair and the section to revisit:', 'On my later attempt, what changed:',
               'These are self-check notes, not a skill score. No answers are sent to the website.', '']
     return '\n'.join(lines)
