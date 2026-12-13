@@ -39,6 +39,16 @@ def tie_response_practice(page, origin):
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
         page.keyboard.press('Enter')
         expect(answer.locator('div')).to_be_hidden()
+        retry = page.locator('#check-half-tie-folds')
+        expect(retry.locator('div')).to_be_hidden()
+        page.keyboard.press('Tab')
+        expect(retry.locator('summary')).to_be_focused()
+        page.keyboard.press('Enter')
+        expect(retry.locator('div')).to_contain_text('= 25 chips')
+        expect(retry.locator('div')).to_contain_text('one eighth of all cases')
+        expect(retry.locator('div')).to_be_visible()
+        expect(answer.locator('div')).to_be_hidden()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
 
 
 def main():

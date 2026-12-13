@@ -154,11 +154,29 @@ class BettingPurposeTests(unittest.TestCase):
         answer = re.search(r'id="check-tie-response"[^>]*>.*?<div>(.*?)</div>\s*</details>', lesson, re.S)[1]
         for result in (checking, tie_calls, tie_folds):
             self.assertIn(f'= {float(result):g} chips', answer)
+        tie_probability = Fraction(1, len(shares))
+        conditional_fold = Fraction(1, 2)
+        tie_fold_probability = tie_probability * conditional_fold
+        average_against_tie = conditional_fold * pot + (1 - conditional_fold) * net_called[2]
+        tie_gain = tie_fold_probability * (pot - net_called[2])
+        call_loss = -tie_probability * net_called[3]
+        mixed = (pot + pot + average_against_tie + net_called[3]) / len(shares)
+        self.assertEqual(tie_fold_probability, Fraction(1, 8))
+        self.assertEqual(tie_gain, call_loss)
+        self.assertEqual(mixed, checking)
+        retry = next(a for tag, a in Tags(lesson).items if tag == 'details' and a.get('id') == 'check-half-tie-folds')
+        self.assertNotIn('open', retry)
+        retry_answer = re.search(r'id="check-half-tie-folds"[^>]*>.*?<div>(.*?)</div>\s*</details>', lesson, re.S)[1]
+        for phrase in (f'= {float(average_against_tie):g} chips', f'= {float(mixed):g} chips',
+                       'one eighth of all cases', f'subtracting {float(call_loss):g} chips on average'):
+            self.assertIn(phrase, retry_answer)
         page = next(p for p in build.public_pages() if p['path'] == ROUTE)
         passage = next(section['text'] for section in build.poker_finder.guide_sections(ROOT, page, {})
                        if section['anchor'] == 'value')
         self.assertIn('Compare a model where Q♦ J♣ calls with one where it folds', passage)
+        self.assertIn('suppose they fold half the time and call half the time', passage)
         self.assertNotIn(f'= {float(tie_folds):g} chips', passage)
+        self.assertNotIn('one eighth of all cases', passage)
 
     def test_seven_answers_and_discovery_work_without_new_runtime(self):
         tags = Tags(self.source).items
