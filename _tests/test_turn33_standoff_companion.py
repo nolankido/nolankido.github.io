@@ -161,7 +161,11 @@ class StandOffCompanionTests(unittest.TestCase):
         self.assertEqual(manual[0]["kind"], "episode")
         self.assertEqual(manual[0]["interests"], ["poker"])
         self.assertEqual(manual[0]["date"], "2026-11-04")
-        self.assertIn('id="browse-poker"><summary>Poker <span class="find-group-count" hidden>(111)</span>', find)
+        poker_entry_count = sum(entry["home"] == "poker" for entry in entries)
+        self.assertIn(
+            f'id="browse-poker"><summary>Poker <span class="find-group-count" hidden>({poker_entry_count})</span>',
+            find,
+        )
         self.assertEqual(find, (ROOT / "find/index.html").read_text(encoding="utf-8"))
 
     def test_sitemap_live_targets_and_feeds_have_one_public_article_each(self):
