@@ -1444,8 +1444,8 @@
     "section": "technology",
     "worked_guide": true,
     "date": "2026-10-12",
-    "updated": "2026-12-08",
-    "revision": "Added a worked comparison of percentage-point and relative percent changes, including how to handle a zero baseline."
+    "updated": "2026-12-13",
+    "revision": "Corrected the NIST citation’s PDF page link and explained how to cite printed and PDF page numbers."
   },
   {
     "id": "poker-first-decisions",

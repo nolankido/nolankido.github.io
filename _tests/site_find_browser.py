@@ -38,6 +38,7 @@ section_queries = [
     ('how to calculate stack to pot ratio', '/poker/position-and-stacks/#stack-to-pot'),
     ('how many starting hands are there in texas holdem', '/poker/range-combinations/#starting-combos'),
     ('1326 poker hands', '/poker/range-combinations/#starting-combos'),
+    ('pdf page numbers', '/technology/check-ai-answers/#review-pdf-page-numbers'),
 ]
 server=None
 if not OFFLINE:
