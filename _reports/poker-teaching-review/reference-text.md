@@ -1,14 +1,14 @@
 # Full source-article text for the reviewer
 
-Material commit: `3687a72c095a3e2c00bbf1e250d7aaa364cddadb`.
-Packet fingerprint: `59a06276e307d21a1c7b90fe151529dfd3b7439af6a616ae68fa72c2762f53b7`.
-Prepared 2026-12-08 UTC. **Human review: pending.**
+Material commit: `2ede92a0cb1ee33c2243d2089651011b2d0906bd`.
+Packet fingerprint: `599510a3ba188c927ce9c36c71286c12b7a7226e3e39dd49e8748a24a92269ba`.
+Prepared 2026-12-13 UTC. **Human review: pending.**
 
 Plain text extraction from the six source articles. The short-lesson additions and final hands are in packet.md. Follow source links when table layout or a diagram matters; this text extraction is not an accessibility audit.
 
 ## first-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/3687a72c095a3e2c00bbf1e250d7aaa364cddadb/_source/poker/first-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/2ede92a0cb1ee33c2243d2089651011b2d0906bd/_source/poker/first-decisions.html
 
 Knowing the hand rankings is a start. The next step is looking at a table and understanding what you can do, what it costs, and what your cards actually make. Work through one small decision at a time.
 
@@ -264,7 +264,7 @@ Continue the free learning pathAll Poker guidesSend a correction
 
 ## starting-hand-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/3687a72c095a3e2c00bbf1e250d7aaa364cddadb/_source/poker/starting-hand-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/2ede92a0cb1ee33c2243d2089651011b2d0906bd/_source/poker/starting-hand-decisions.html
 
 “Should I play these cards?” becomes a much better question when you can describe the table around them. Learn how position, earlier action, the price and stack depth change what a starting hand can do. Then use eight small exercises to practice seeing those differences.
 
@@ -510,7 +510,7 @@ Review the first decisionsLearn to read preflop chartsContinue the free learning
 
 ## first-flop-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/3687a72c095a3e2c00bbf1e250d7aaa364cddadb/_source/poker/first-flop-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/2ede92a0cb1ee33c2243d2089651011b2d0906bd/_source/poker/first-flop-decisions.html
 
 The flop gives you three new cards and a new decision. Start by naming what you have, what could change, whose turn it is and what continuing would cost. These eight lessons turn those questions into a repeatable way to study a hand.
 
@@ -750,7 +750,7 @@ Review starting-hand decisionsExplore board readingContinue the free learning pa
 
 ## turn-and-river-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/3687a72c095a3e2c00bbf1e250d7aaa364cddadb/_source/poker/turn-and-river-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/2ede92a0cb1ee33c2243d2089651011b2d0906bd/_source/poker/turn-and-river-decisions.html
 
 The turn leaves one card to come. The river leaves none. That small change transforms the questions worth asking: what can still improve, what already wins at showdown, and what a bet or call could actually accomplish.
 
@@ -938,6 +938,20 @@ Your average return is 0.30 × 48 = 14.4 chips. After paying 12 to call, you gai
 
 Next, see what happens when a tying hand is more likely.
 
+<a id="ref-turn-and-river-decisions-mixed-pot-share-retry"></a>
+
+Change one win to a tie
+
+Keep the 12-chip call, the 48-chip final pot, and the same assumptions. Of the ten equally weighted outcomes, change one win to a tie. What is your expected pot share now? How many chips does calling gain or lose on average compared with folding?
+
+<a id="ref-turn-and-river-decisions-check-mixed-share-retry"></a>
+
+Check the changed outcome mix
+
+One win and three ties give (1 + 3 × ½) / 10 = 25% of the final pot on average. The expected return is 0.25 × 48 = 12 chips. After the 12-chip call, the gain relative to folding is 12 − 12 = 0 chips. Calling breaks even in this model.
+
+Both models return chips in four outcomes. Changing one full share to a half share lowers the average return by 2.4 chips.
+
 When the earlier streets were three-bet, the final price can be dramatically larger. The 100 BB three-bet river example compares an 18 BB lead into a 55.5 BB pot with a check-back, a 24 BB river bet and a separate all-in branch. It separates a 19.67% mathematical call price from the unobserved mix of value and bluff hands that would determine whether calling is worthwhile.
 
 <a id="ref-turn-and-river-decisions-next-practice"></a>
@@ -970,7 +984,7 @@ Review flop decisionsContinue to the river Decision LabExplore beginner lessonsS
 
 ## ranges-for-beginners
 
-https://github.com/nolankido/nolankido.github.io/blob/3687a72c095a3e2c00bbf1e250d7aaa364cddadb/_source/poker/ranges-for-beginners.html
+https://github.com/nolankido/nolankido.github.io/blob/2ede92a0cb1ee33c2243d2089651011b2d0906bd/_source/poker/ranges-for-beginners.html
 
 “They might have aces” names one possibility. It does not explain what else the opponent could hold, which hands your cards beat, or how often each hand takes this action. A range is a way to make those missing parts visible.
 
@@ -1180,7 +1194,7 @@ Return to the beginner pathStudy combinationsTry the river Decision LabSend a co
 
 ## betting-with-a-purpose
 
-https://github.com/nolankido/nolankido.github.io/blob/3687a72c095a3e2c00bbf1e250d7aaa364cddadb/_source/poker/betting-with-a-purpose.html
+https://github.com/nolankido/nolankido.github.io/blob/2ede92a0cb1ee33c2243d2089651011b2d0906bd/_source/poker/betting-with-a-purpose.html
 
 “I have a good hand” describes your cards. “I want a worse hand to call this amount” explains a reason to bet. Learning the difference makes both your own study notes and a commentator's explanation easier to question.
 
