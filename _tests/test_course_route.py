@@ -51,6 +51,28 @@ class CourseRouteTests(unittest.TestCase):
         self.assertEqual([a.get('href') for h in course.iter('h3') for a in h.iter('a')],['/poker/'+slug+'/' for slug,_ in poker_course.LESSONS])
         self.assertLess(len(re.sub('<[^>]+>',' ',self.html.split('id="beginner-practice"')[0]).split()),1000)
 
+    def test_course_schema_uses_the_visible_lesson_map_and_author(self):
+        schemas = [json.loads(script.text) for script in self.doc.iter('script')
+                   if script.get('type') == 'application/ld+json']
+        self.assertEqual(len(schemas), 1)
+        article = schemas[0]
+        course = article['mainEntity']
+        self.assertEqual(article['@type'], 'Article')
+        self.assertEqual(course['@type'], 'Course')
+        self.assertEqual(course['name'], 'Poker Foundations')
+        self.assertEqual(course['@id'], article['url'] + '#course')
+        self.assertEqual(course['url'], article['url'])
+        self.assertEqual(course['provider']['@id'], article['author']['@id'])
+        self.assertIs(course['isAccessibleForFree'], True)
+        lesson_map = next(e for e in self.doc.iter('section') if e.get('id') == 'beginner-practice')
+        visible = [(link.get('href'), ''.join(link.itertext()))
+                   for heading in lesson_map.iter('h3') for link in heading.iter('a')]
+        lessons = course['hasPart']
+        self.assertEqual(len(lessons), 6)
+        self.assertEqual([lesson['position'] for lesson in lessons], list(range(1, 7)))
+        self.assertEqual([(lesson['url'], lesson['name']) for lesson in lessons],
+                         [('https://nolankido.com' + href, name) for href, name in visible])
+
     def test_optional_menu_and_card_basics_provide_real_continuations(self):
         menu=next(e for e in self.doc.iter('section') if e.get('class')=='course-tool-menu')
         choices=next(menu.iter('ul'))
