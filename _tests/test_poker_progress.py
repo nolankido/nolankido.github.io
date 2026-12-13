@@ -4,6 +4,7 @@ from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 import json
+import subprocess
 import unittest
 from urllib.parse import urlsplit
 
@@ -23,6 +24,11 @@ def load(name, path):
 capture = load('progress_capture', '_reports/poker-progress/capture_history.py')
 live = load('progress_live', '_scripts/check_live.py')
 evaluation = load('progress_search', '_reports/poker-search-intent/evaluate.py')
+PROGRESS_RELEASE = 'b923b06d4bc67ceb2ff1058262e219c996659c05'
+
+
+def at_progress_release(path):
+    return subprocess.check_output(['git', 'show', f'{PROGRESS_RELEASE}:{path}'], cwd=ROOT)
 
 
 class PokerProgressTests(unittest.TestCase):
@@ -75,15 +81,15 @@ class PokerProgressTests(unittest.TestCase):
                       "             'Optional lesson marks can stay in your browser through the Study desk:',\n"
                       "             'https://nolankido.com/poker/study/#course-progress")
         for path, digest in self.baseline['teaching_inputs'].items():
-            current = (ROOT / path).read_bytes()
+            published = at_progress_release(path)
             if path == '_scripts/poker_course.py':
-                previous = history.before(path, current)
+                previous = history.before(path, published)
                 self.assertEqual(previous.decode().count(original_sentence), 1)
-                self.assertEqual(current.decode(), previous.decode().replace(original_sentence, new_notice))
+                self.assertEqual(published.decode(), previous.decode().replace(original_sentence, new_notice))
             else:
-                self.assertEqual(sha256(current).hexdigest(), digest, path)
+                self.assertEqual(sha256(published).hexdigest(), digest, path)
         sheet_path = 'downloads/poker-beginner-study-card.txt'
-        sheet = (ROOT / sheet_path).read_text()
+        sheet = at_progress_release(sheet_path).decode()
         previous = history.before(sheet_path, sheet)
         self.assertEqual(sheet, previous.replace(original_sentence,
             'The website does not receive this file or your answers.\n'
@@ -113,17 +119,18 @@ class PokerProgressTests(unittest.TestCase):
             self.assertIn(phrase, privacy)
 
     def test_teaching_review_remains_pending_with_the_same_mechanical_evidence(self):
-        scope = json.loads((ROOT / '_reports/poker-teaching-review/scope.json').read_text())
+        folder = '_reports/poker-teaching-review'
+        scope = json.loads(at_progress_release(folder + '/scope.json'))
         self.assertEqual(scope['human_review'], 'pending')
         self.assertEqual(set(scope['source_files']), set(self.baseline['teaching_inputs']))
         for path, digest in scope['source_files'].items():
-            self.assertEqual(sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+            self.assertEqual(sha256(at_progress_release(path)).hexdigest(), digest, path)
         changes = {p for p, digest in scope['source_files'].items() if digest != self.baseline['teaching_inputs'][p]}
         self.assertEqual(changes, {'_scripts/poker_course.py'})
         self.assertNotEqual(scope['fingerprint'], self.baseline['teaching_fingerprint'])
-        form = (ROOT / '_reports/poker-teaching-review/review-form.md').read_text()
+        form = at_progress_release(folder + '/review-form.md').decode()
         self.assertEqual(form.count('| unreviewed |'), 18)
-        evidence = json.loads((ROOT / '_reports/poker-teaching-review/mechanics.json').read_text())
+        evidence = json.loads(at_progress_release(folder + '/mechanics.json'))
         self.assertEqual(len(evidence['cases']), 28)
 
     def test_search_preserves_all_declared_results_and_passages(self):

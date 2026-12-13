@@ -1,6 +1,6 @@
 # Poker Foundations: teaching-review handoff
 
-Roadmap cycle 2, prepared October 16, 2026 UTC (October 15 in Hawaii).
+Roadmap cycle 2. The [scope record](scope.json) identifies the current material commit and packet fingerprint.
 
 **Status: prepared for a qualified human reviewer. Human review is pending.**
 The mechanics evidence is an AI-prepared independent cross-check. No reviewer
@@ -58,6 +58,16 @@ conflicts. Playing experience alone does not establish teaching expertise.
 | [mechanics.json](mechanics.json) | 28 reproducible mechanical evidence rows; no human approval or optimal-action score |
 | [rubric.json](rubric.json) | Authored acceptance criteria, misconception checks and cross-task mappings |
 | [build_packet.py](build_packet.py) | Standard-library generator and stale-packet check; no network requests |
+
+## Changes since the October 16 packet
+
+- The course overview adds an optional link to the author's beginner book page. [Course overview](https://nolankido.com/poker/free-poker-learning-path/)
+- Lesson 2 now ends its worked exercises with the same button hand facing a cutoff raise and an unopened pot. During review, check the 9 versus 3 chips in the middle, the 6 versus 2 chips to call, and which players still act. [Lesson 2 exercise](reference-text.md#ref-starting-hand-decisions-check-record)
+- Lessons 3 and 4 link to worked three-bet pot examples for further study. The linked workshops are outside this packet's teaching review. [Flop action order](reference-text.md#ref-first-flop-decisions-whose-turn) · [Turn example](reference-text.md#ref-turn-and-river-decisions-turn-reset) · [River example](reference-text.md#ref-turn-and-river-decisions-shared-pot)
+
+The 18 rubric criteria and 28 mechanical evidence rows carry forward. Use the
+new blank form for this snapshot. The earlier packet is available in the
+[October release](https://github.com/nolankido/nolankido.github.io/tree/b923b06d4bc67ceb2ff1058262e219c996659c05/_reports/poker-teaching-review).
 
 The scope includes the course configuration, all six article sources, the
 overview and checkpoint sources, and their three teaching renderers. It pins the

@@ -1,21 +1,21 @@
 {
   "version": 1,
-  "material_commit": "8505785a02c2565e3dd97215f8ce7dc63aa6db43",
-  "prepared_utc": "2026-10-16",
+  "material_commit": "b7a354a752da816b11ebf5771b25cd3417ca0f76",
+  "prepared_utc": "2026-12-07",
   "human_review": "pending",
   "source_files": {
     "_source/poker/beginner-course.json": "99246f90e90d074262005b871693b8f43fbfb4f198a8b6ea37ec65f13eda42e4",
     "_source/poker/course-lessons.json": "517594e06e86b8fd28fb27147f24943bfbe2e0cc98abf536304b456f7481a628",
     "_source/poker/final-hands.json": "82cc67cdc3fee7443ac001080dc37688f22ee82e67cc55e919b90c80da7bf04c",
-    "_source/poker/free-poker-learning-path.html": "51cf9fb08da150f8301a97eddc39760146a28efbe45fa4cafc9c9b6dafe087b6",
+    "_source/poker/free-poker-learning-path.html": "b2a4cf35086bd9be0be86e60e871bec27e1b098e32259f7bf2c1cd89f71cad81",
     "_source/poker/beginner-checkpoint.html": "cf657e86912bb1b6867422781648577ecc7762ed2e3f4c903313385dfe2bfd31",
     "_scripts/poker_course.py": "e14ca35ebcd4e652160a9819f574289ee5a1e14b3bda5b1100f97aa7f9c194fc",
     "_scripts/poker_lessons.py": "934f7658058a778693a096cb2e323833cd20e9b3d4244fe80c6b89838100834e",
     "_scripts/poker_final_hands.py": "2523ea5089d261cb995f98ec27dc384f423b0abc7f7788ca370a89f9132d37f0",
     "_source/poker/first-decisions.html": "d3cb4a41627b6406c30d6d5f2723a4722121db837a87b661a582fb4609c354f1",
-    "_source/poker/starting-hand-decisions.html": "0f38aaad548b6b78a35ad13943246426da72bc30f69b473f2cd4e449c3bdc443",
-    "_source/poker/first-flop-decisions.html": "00ed7bf081c5002e918a4014e9d9d39de65bd0f14ae45a2edce1c0e9c0e83b55",
-    "_source/poker/turn-and-river-decisions.html": "78295c8a6ecc44184da5735062ffdfa0e0fa091a59a5da79994e8f1246c50815",
+    "_source/poker/starting-hand-decisions.html": "59978d52076151e577930189fc3cb2c1f3fc3ea81e9176d65bdf5cc5912356c9",
+    "_source/poker/first-flop-decisions.html": "42daabd4204d4c3d3e5617fde7328e6652d119f3fc507866f92af9fd53f61dda",
+    "_source/poker/turn-and-river-decisions.html": "4e50201156c14fa3a0712ee64038c68d961b33b7a37c9686305ef924f64680af",
     "_source/poker/ranges-for-beginners.html": "9883dfb63b661fe47470acf00f4ca6e4180428f9d7409fd4360063efd935acf2",
     "_source/poker/betting-with-a-purpose.html": "280777ff4e01332fee12798bc51c3f98286e56232872da584742c9e543289f80"
   },
@@ -40,8 +40,8 @@
   },
   "instrument_files": {
     "rubric.json": "a17ef8fc7193871b7add9b28b542bdd16b19b6e38ce1bda0a71af6544481f1c5",
-    "README.md": "f125c6c7dd543a6a18b93e4be35b356fa32bef17fccb7593ec071235640ccd35",
+    "README.md": "fb13a3386b001c557955bf68d56f21c589f5374ebbd3fe8e7fe5ed5a057d2862",
     "build_packet.py": "31834f51901e30eaadaca50faac19324a7fbae7d7dc90d9c22c59816f72951bf"
   },
-  "fingerprint": "0ab8f0afd7bb03e99c1c09f6900f1625a74aa8cff15e4da3779a1f0969501495"
+  "fingerprint": "1da5ef2a3af432a501cbe6f5babf2f7e4cb98712c6b0b2013017b37cbfde8073"
 }
