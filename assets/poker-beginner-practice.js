@@ -18,7 +18,7 @@
       !el.querySelector('[data-drill-check]') || !el.querySelector('[data-drill-unsure]') || !el.querySelector('[data-drill-retry]') || !el.querySelector('[data-drill-choices-button]'));
   })) return;
   const all = units.flatMap(unit => [...unit.querySelectorAll('[data-drill-case]')].map(el => ({el, unit, answered: false, revisit: false, example: false})));
-  let queue = [], current = 0, mixed = false, set = -1, complete = false;
+  let queue = [], current = 0, mixed = false, set = -1, complete = false, fromReview = false;
   const scrollToItem = (el, focus = true) => {
     const title = el.matches('h2,h3') ? el : el.querySelector('h2, h3');
     if (focus && title) title.focus({preventScroll: true});
@@ -42,8 +42,9 @@
     all.forEach(other => { other.el.hidden = complete || other !== item; });
     units.forEach(unit => { unit.hidden = complete || unit !== item.unit; });
     summary.hidden = !complete;
-    back.hidden = complete; next.hidden = complete;
-    back.disabled = current === 0; next.disabled = !item.answered;
+    back.hidden = complete; next.hidden = complete || fromReview;
+    back.disabled = !fromReview && current === 0; next.disabled = !item.answered;
+    back.textContent = fromReview ? 'Back to review' : 'Previous question';
     next.textContent = current === queue.length - 1 ? 'Review this visit' : 'Next question';
     progress.textContent = complete ? 'This visit is ready to review. Choose one idea to revisit later.' :
       (mixed ? 'Mixed set ' + (set + 1) + ' of 3' : 'One-skill practice') + ': question ' + (current + 1) + ' of ' + queue.length + '.';
@@ -54,7 +55,7 @@
     if (focus) scrollToItem(complete ? summary : item.el);
   };
   const start = (unit, index, useMixed, focus) => {
-    mixed = useMixed; complete = false;
+    mixed = useMixed; complete = false; fromReview = false;
     if (mixed) {
       set = (set + 1) % 3;
       queue = [3, 0, 5, 2, 1, 4].map(i => all.filter(item => item.unit === units[i])[(set + i) % 3]);
@@ -112,24 +113,47 @@
     unit.querySelector('[data-drill-example-button]').hidden = true;
     model.querySelector('summary').focus();
   }));
-  back.addEventListener('click', () => { if (current > 0) { current--; show(true); } });
-  next.addEventListener('click', () => {
-    if (!queue[current].answered) return;
-    if (current + 1 < queue.length) { current++; show(true); return; }
+  const showReview = () => {
     complete = true;
-    const rows = queue.map(item => {
+    fromReview = false;
+    const rows = queue.map((item, index) => {
       const li = document.createElement('li');
       const label = document.createElement('strong');
       label.textContent = item.el.querySelector('h3').textContent + ': ';
       const text = document.createElement('span');
+      li.append(label, text);
+      if (!item.answered) {
+        text.textContent = 'No answer recorded. ';
+        const attempt = document.createElement('button');
+        attempt.type = 'button';
+        attempt.textContent = 'Try question ' + (index + 1);
+        attempt.addEventListener('click', () => {
+          current = index;
+          complete = false;
+          fromReview = true;
+          show(true);
+        });
+        li.append(attempt);
+        return li;
+      }
       text.textContent = item.revisit ? 'Revisit after an uncertain or different answer. ' : item.example ? 'Choice matched; an example was shown. ' : 'Choice matched without an example shown. Explain it again later. ';
       const repair = document.createElement('a');
       repair.href = item.el.querySelector('[data-drill-repair]').getAttribute('href');
       repair.textContent = 'Review this idea';
-      li.append(label, text, repair); return li;
+      li.append(repair);
+      return li;
     });
     review.replaceChildren(...rows);
     show(true);
+  };
+  back.addEventListener('click', () => {
+    if (fromReview) { showReview(); return; }
+    if (current > 0) { current--; show(true); }
+  });
+  next.addEventListener('click', () => {
+    if (!queue[current].answered) return;
+    if (current + 1 < queue.length) { current++; show(true); return; }
+    showReview();
   });
   mix.addEventListener('click', () => start(null, 0, true, true));
   const fragment = focus => {
