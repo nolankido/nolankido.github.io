@@ -1,0 +1,22 @@
+/* Turn 09: scoped reader-first author catalog. */
+.sg-book-entry{margin:20px 0 0;max-width:70rem}
+.sg-book-entry p{max-width:65ch;color:#41584a;margin:0 0 10px;line-height:1.55}
+.sg-book-jumps{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sg-book-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border:1px solid #bacbbb;border-radius:6px;background:#eef3eb;color:#17372b;text-decoration:none;font:650 .9rem/1.4 system-ui,sans-serif;overflow-wrap:anywhere}
+.sg-book-collections{display:grid;gap:22px;margin:20px 0 0;min-width:0}
+.sg-book-collection{min-width:0;border:1px solid #c4d2c5;border-radius:12px;background:#edf2e9;padding:clamp(12px,2vw,24px);scroll-margin-top:120px}
+.sg-book-collection .sg-book-label{font:700 .76rem/1.45 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#42664d;margin:0 0 6px}
+.sg-book-collection .sg-book-description{font:400 1rem/1.55 system-ui,sans-serif;color:#3d5143;margin:0 0 16px;max-width:64ch}
+.sg-book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;min-width:0}
+.sg-book-grid>.note-entry,.sg-book-icm-route{min-width:0;margin:0;padding:clamp(15px,2.4vw,25px);border:1px solid #c7d4c9;border-radius:9px;background:#fffefa;overflow-wrap:anywhere}
+.sg-book-grid>.note-entry .note-category,.sg-book-icm-route .note-category{font:700 .72rem/1.4 system-ui,sans-serif;color:#45694f;letter-spacing:.045em;text-transform:uppercase;margin:0 0 9px}
+.sg-book-grid>.note-entry h3,.sg-book-icm-route h3{font:650 clamp(1.18rem,2vw,1.55rem)/1.25 system-ui,sans-serif;margin:0 0 13px;color:#18382a}
+.sg-book-grid>.note-entry h3 a,.sg-book-icm-route h3 a{color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.sg-book-grid>.note-entry p:not(.note-category),.sg-book-icm-route p:not(.note-category){font:400 .95rem/1.6 system-ui,sans-serif;color:#344b3c;margin:0 0 12px;max-width:100%}
+.sg-book-grid>.note-entry a[href^="https://www.amazon.com/"]{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;margin:4px 0;border-radius:6px;background:#214638;color:#fff;font-weight:650;text-decoration:none;text-align:center;overflow-wrap:anywhere;max-width:100%}
+.sg-book-grid>.note-entry a:not([href^="https://www.amazon.com/"]),.sg-book-icm-route a{color:#17583b;text-decoration:underline;text-underline-offset:3px}
+.sg-book-icm-route .sg-book-icm-action{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+.sg-book-jumps a:hover,.sg-book-grid a:hover{text-decoration:underline}
+.sg-book-entry a:focus-visible,.sg-book-collections a:focus-visible{outline:3px solid #97511f;outline-offset:3px}
+@media(max-width:700px){.sg-book-grid{grid-template-columns:minmax(0,1fr)}.sg-book-jumps{gap:6px}.sg-book-collection{scroll-margin-top:100px}}
+@media(prefers-reduced-motion:reduce){.sg-book-collection{scroll-behavior:auto}}

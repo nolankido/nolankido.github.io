@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-04",
+  "status": "review_candidate_not_production",
+  "scope": "Four publicly described or candidate-catalog works; private publishing plans excluded. Work identity is separate from edition verification.",
+  "person_id": "https://nolankido.com/about/#nolan-kido",
+  "historical_ledger": {
+    "path": "downloads/nolan-kido-book-edition-evidence.json",
+    "blob": "86b6fac3405b56e6a7cfb03102cb66da42fbd91e",
+    "reviewed_on": "2026-11-22",
+    "preserve": true
+  },
+  "verification": {
+    "assertions": 80,
+    "observations": [
+      {
+        "branch": "main",
+        "commit": "b7a354a752da816b11ebf5771b25cd3417ca0f76",
+        "catalog_blob": "7cca05ac07cf764c92fe117b6f305a3f03584e8a",
+        "person_blob": "ce6321f904f562f96ff181f81ec17a64fafb316b",
+        "sitemap_blob": "8b574901426b33e507fe102a0377ed3185fcb99e",
+        "registered_books": 3
+      },
+      {
+        "branch": "pr483",
+        "commit": "e319934e4def688120695ad5f659898822078490",
+        "catalog_blob": "407772dc5c19dbfeb5396da0478c5aa4efb74c87",
+        "person_blob": "e687e5df6203f1c43f6d6a9bf7e1ac9975e6a485",
+        "sitemap_blob": "84ae961c01a562c4e826a85c96cc383e749a7839",
+        "registered_books": 3
+      },
+      {
+        "branch": "pr484",
+        "commit": "195c2a44f444bed90461bf6256fb552455e2d62c",
+        "catalog_blob": "2237d37755f3a5f598c708d2cbc3de2b4287a71c",
+        "person_blob": "880b2da6dc2b1b7603b02f54035b0107ba416b26",
+        "sitemap_blob": "9ae221e00d2e7095ccf79fa142b0430012c7be88",
+        "registered_books": 4
+      }
+    ],
+    "retailer_retrieval": "Three exact Amazon URLs inaccessible via web retrieval; no matching exact ICM retailer page established.",
+    "retail_verified_formats": 0,
+    "approved_covers": 0
+  },
+  "works": [
+    {
+      "work_id": "one-workflow-at-a-time",
+      "title": "One Workflow at a Time",
+      "author": "Nolan Kido",
+      "canonical_path": "/books/one-workflow-at-a-time/",
+      "book_id": "https://nolankido.com/books/one-workflow-at-a-time/#book",
+      "category": "practical_ai",
+      "site_state": {
+        "main": "author_page",
+        "pr483": "author_page",
+        "pr484": "author_page"
+      },
+      "companion_routes": [
+        "/technology/ai-workflow-pilot/#pilot-protocol",
+        "/technology/ai-time-savings/",
+        "/downloads/one-workflow-ai-pilot-worksheet.md"
+      ],
+      "formats": [
+        {
+          "format": "kindle_ebook",
+          "retailer_verification": "not_verified",
+          "author_evidence": "author_supplied_link",
+          "author_supplied_product_url": "https://www.amazon.com/One-Workflow-Time-Nolan-Kido-ebook/dp/B0HRQNCP7Y",
+          "author_supplied_asin": "B0HRQNCP7Y",
+          "verified_retailer_url": null,
+          "verified_asin": null,
+          "verified_isbn13": null,
+          "approved_cover_asset": null,
+          "verified_publication_date": null
+        },
+        {
+          "format": "paperback",
+          "retailer_verification": "not_verified",
+          "author_evidence": "not_established",
+          "author_supplied_product_url": null,
+          "author_supplied_asin": null,
+          "verified_retailer_url": null,
+          "verified_asin": null,
+          "verified_isbn13": null,
+          "approved_cover_asset": null,
+          "verified_publication_date": null
+        },
+        {
+          "format": "hardcover",
+          "retailer_verification": "not_verified",
+          "author_evidence": "not_established",
+          "author_supplied_product_url": null,
+          "author_supplied_asin": null,
+          "verified_retailer_url": null,
+          "verified_asin": null,
+          "verified_isbn13": null,
+          "approved_cover_asset": null,
+          "verified_publication_date": null
+        }
+      ],
+      "checked_page_blob": "2c0dc711450205c5916b57f155dad62f46abd310"
+    },
+    {
+      "work_id": "how-to-play-no-limit-texas-holdem",
+      "title": "How to Play No-Limit Texas Hold’em",
+      "author": "Nolan Kido",
+      "canonical_path": "/books/how-to-play-no-limit-texas-holdem/",
+      "book_id": "https://nolankido.com/books/how-to-play-no-limit-texas-holdem/#book",
+      "category": "poker",
+      "site_state": {
+        "main": "author_page",
+        "pr483": "author_page",
+        "pr484": "author_page"
+      },
+      "companion_routes": [
+        "/poker/free-poker-learning-path/",
+        "/poker/beginner-practice/",
+        "/downloads/holdem-river-call-check-worksheet.md"
+      ],
+      "formats": [
+        {
+          "format": "kindle_ebook",
+          "retailer_verification": "not_verified",
+          "author_evidence": "author_supplied_link",
+          "author_supplied_product_url": "https://www.amazon.com/Play-Limit-Texas-Holdem-Poker-ebook/dp/B0HSB98324",
+          "author_supplied_asin": "B0HSB98324",
+          "verified_retailer_url": null,
+          "verified_asin": null,
+          "verified_isbn13": null,
+          "approved_cover_asset": null,
+          "verified_publication_date": null
+        },
+        {
+          "format": "paperback",
+          "retailer_verification": "not_verified",
+          "author_evidence": "not_established",
+          "author_supplied_product_url": null,
+          "author_supplied_asin": null,
+          "verified_retailer_url": null,
+          "verified_asin": null,
+          "verified_isbn13": null,
+          "approved_cover_asset": null,
+          "verified_publication_date": null
+        },
+        {
+          "format": "hardcover",
+          "retailer_verification": "not_verified",
+          "author_evidence": "not_established",
+          "author_supplied_product_url": null,
+          "author_supplied_asin": null,
+          "verified_retailer_url": null,
+          "verified_asin": null,
+          "verified_isbn13": null,
+          "approved_cover_asset": null,
+          "verified_publication_date": null
+        }
+      ],
+      "checked_page_blob": "0d0e12a904fcb72c8113ac71f7ec514b427d7e0c"
+    },
+    {
+      "work_id": "ai-works-human-decides",
+      "title": "AI Works, Human Decides",
+      "author": "Nolan Kido",
+      "canonical_path": "/books/ai-works-human-decides/",
+      "book_id": "https://nolankido.com/books/ai-works-human-decides/#book",
+      "category": "practical_ai",
+      "site_state": {
+        "main": "author_page",
+        "pr483": "author_page",
+        "pr484": "author_page"
+      },
+      "companion_routes": [
+        "/technology/task-brief/",
+        "/technology/check-ai-answers/#review-stop-rules",
+        "/downloads/ai-human-decision-review-worksheet.md"
+      ],
+      "formats": [
+        {
+          "format": "kindle_ebook",
+          "retailer_verification": "not_verified",
+          "author_evidence": "author_supplied_link",
+          "author_supplied_product_url": "https://www.amazon.com/Works-Human-Decides-Nolan-Kido-ebook/dp/B0HSF8K76R",
+          "author_supplied_asin": "B0HSF8K76R",
+          "verified_retailer_url": null,
+          "verified_asin": null,
+          "verified_isbn13": null,
+          "approved_cover_asset": null,
+          "verified_publication_date": null
+        },
+        {
+          "format": "paperback",
+          "retailer_verification": "not_verified",
+          "author_evidence": "not_established",
+          "author_supplied_product_url": null,
+          "author_supplied_asin": null,
+          "verified_retailer_url": null,
+          "verified_asin": null,
+          "verified_isbn13": null,
+          "approved_cover_asset": null,
+          "verified_publication_date": null
+        },
+        {
+          "format": "hardcover",
+          "retailer_verification": "not_verified",
+          "author_evidence": "not_established",
+          "author_supplied_product_url": null,
+          "author_supplied_asin": null,
+          "verified_retailer_url": null,
+          "verified_asin": null,
+          "verified_isbn13": null,
+          "approved_cover_asset": null,
+          "verified_publication_date": null
+        }
+      ],
+      "checked_page_blob": "80a502aa4c555be4fead45e30f8df137124c1008"
+    },
+    {
+      "work_id": "the-definitive-guide-to-icm",
+      "title": "The Definitive Guide to ICM",
+      "author": "Nolan Kido",
+      "canonical_path": "/books/the-definitive-guide-to-icm/",
+      "book_id": "https://nolankido.com/books/the-definitive-guide-to-icm/#book",
+      "category": "poker",
+      "site_state": {
+        "main": "not_listed",
+        "pr483": "publication_notice",
+        "pr484": "author_page"
+      },
+      "companion_routes": [
+        "/poker/tournament-equity/",
+        "/poker/short-stack-decisions/",
+        "/poker/10bb/"
+      ],
+      "formats": [
+        {
+          "format": "kindle_ebook",
+          "retailer_verification": "not_verified",
+          "author_evidence": "author_reported_publication",
+          "author_supplied_product_url": null,
+          "author_supplied_asin": null,
+          "verified_retailer_url": null,
+          "verified_asin": null,
+          "verified_isbn13": null,
+          "approved_cover_asset": null,
+          "verified_publication_date": null
+        },
+        {
+          "format": "paperback",
+          "retailer_verification": "not_verified",
+          "author_evidence": "not_established",
+          "author_supplied_product_url": null,
+          "author_supplied_asin": null,
+          "verified_retailer_url": null,
+          "verified_asin": null,
+          "verified_isbn13": null,
+          "approved_cover_asset": null,
+          "verified_publication_date": null
+        },
+        {
+          "format": "hardcover",
+          "retailer_verification": "not_verified",
+          "author_evidence": "not_established",
+          "author_supplied_product_url": null,
+          "author_supplied_asin": null,
+          "verified_retailer_url": null,
+          "verified_asin": null,
+          "verified_isbn13": null,
+          "approved_cover_asset": null,
+          "verified_publication_date": null
+        }
+      ],
+      "checked_page_blob": "7519aa60c269183e6835cc5d9aab08224c2c4310"
+    }
+  ]
+}

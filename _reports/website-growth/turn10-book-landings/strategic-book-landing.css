@@ -1,0 +1,17 @@
+/* Turn 10: scoped reader-first book landing pages. */
+.sg-book-landing{background:#edf2e9;border:1px solid #c5d3c6;border-radius:14px;padding:clamp(18px,4vw,44px);min-width:0;box-sizing:border-box;color:#19392c}
+.sg-book-landing .page-kicker{color:#42664d}
+.sg-book-landing .page-title{color:#19392c;font-family:Georgia,serif;font-size:clamp(2rem,5vw,4rem);line-height:1.12;letter-spacing:-.035em;overflow-wrap:anywhere;max-width:24ch}
+.sg-book-landing .entry-summary{color:#304d3d;max-width:65ch;line-height:1.5}
+.sg-book-landing .sg-book-fit{margin:12px 0 16px;max-width:65ch;color:#284a37;font:400 1rem/1.55 system-ui,sans-serif}
+.sg-book-landing .sg-book-fit strong{font-weight:700;color:#19392c}
+.sg-book-landing .sg-book-byline{margin:10px 0;color:#344b3c;font:400 .95rem/1.5 system-ui,sans-serif}
+.sg-book-landing a:not(.book-amazon-link):not(.poker-book-amazon-link):not(.button){color:#174f38;text-decoration:underline;text-underline-offset:3px}
+.sg-book-landing .book-amazon-link,.sg-book-landing .poker-book-amazon-link,.sg-book-landing .link-row .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:7px;background:#214638;color:#fff;border:1px solid #214638;font:700 .95rem/1.4 system-ui,sans-serif;text-align:center;text-decoration:none;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}
+.sg-book-landing .book-retail-cta,.sg-book-landing .poker-book-retail-cta{margin:14px 0 8px}
+.sg-book-landing .book-retail-cta .small-copy,.sg-book-landing .poker-book-retail-cta .small-copy{display:block;margin-top:7px;max-width:64ch;color:#3e5246;line-height:1.5}
+.sg-book-landing .sg-book-next{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0;align-items:center}
+.sg-book-landing .sg-book-next a,.sg-book-landing .poker-book-free-start a,.sg-book-landing .link-row .text-link{display:inline-flex;align-items:center;min-height:44px;padding:5px 0;font:650 .95rem/1.4 system-ui,sans-serif;overflow-wrap:anywhere}
+.sg-book-landing a:focus-visible{outline:3px solid #995220;outline-offset:3px}
+.sg-book-landing .poker-book-hero-outcomes{max-width:72ch}
+@media(max-width:560px){.sg-book-landing{padding:18px}.sg-book-landing .book-amazon-link,.sg-book-landing .poker-book-amazon-link,.sg-book-landing .link-row .button{width:100%}.sg-book-landing .sg-book-next{gap:0 12px}}
