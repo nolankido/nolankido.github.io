@@ -484,13 +484,14 @@
     "id": "poker-glossary",
     "path": "/poker/glossary/",
     "title": "Poker terms, in plain language.",
-    "seo_title": "Poker terms, in plain language | Nolan Kido Poker",
-    "description": "Forty-eight short entries grouped by what you are trying to understand. Use the topic links, or your browser’s Find command, to look up a word without reading everything.",
+    "seo_title": "Poker Glossary: 48 Terms and Abbreviations | Nolan Kido",
+    "description": "Look up 48 poker terms, including BB, UTG, check-raise and pot odds. Learn how to read stack sizes in big blinds and tell a blind from an ante.",
     "kicker": "Poker / Viewer library",
     "source": "poker/glossary.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-10-05",
+    "updated": "2026-12-14",
+    "revision": "Added a big blind stack example and expanded position abbreviations.",
     "poker_guide": true
   },
   {

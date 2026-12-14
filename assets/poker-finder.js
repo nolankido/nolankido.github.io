@@ -49,7 +49,9 @@
   }
   function prepare(card) {
     // Public search titles supplement the visible heading; they do not replace it.
-    return {...card, title: normalize(card.title), searchTitle: normalize(card.searchTitle || ''),
+    // Slash-separated glossary labels name alternatives such as "BB / big blind".
+    const termTitles = card.kind === 'glossary' ? card.title.split('/').map(normalize) : [];
+    return {...card, termTitles, title: normalize(card.title), searchTitle: normalize(card.searchTitle || ''),
       text: normalize(card.text + ' ' + (card.searchTitle || '')), body: normalize(card.body),
       passages: card.passages.map(p => ({...p, headingWords: normalize(p.heading), words: normalize(p.text + ' ' + p.heading)}))};
   }
@@ -63,12 +65,13 @@
   function score(card, search) {
     if (search.active && !search.groups.length) return -1;
     if (!search.groups.every(g => g.some(t => includes(card.text + ' ' + card.body, t)))) return -1;
+    const phrase = search.query.join(' ');
     const focused = passage(card, search);
     const sectionScore = focused ? search.groups.filter(g => g.some(t => includes(focused.headingWords, t))).length * 8
       + (search.groups.every(g => g.some(t => includes(focused.words, t))) ? 12 : 0) : 0;
     return search.groups.reduce((n, g) => n + (g.some(t => includes(card.title, t)) ? 20 : g.some(t => includes(card.searchTitle, t)) ? 8 : g.some(t => includes(card.text, t)) ? 5 : 1), 0)
-      + (search.query.length && card.title === search.query.join(' ') ? 50
-        : search.query.length > 1 && (' ' + card.searchTitle + ' ').includes(' ' + search.query.join(' ') + ' ') ? 25 : 0)
+      + (phrase && (card.title === phrase || card.termTitles.includes(phrase)) ? 50
+        : search.query.length > 1 && (' ' + card.searchTitle + ' ').includes(' ' + phrase + ' ') ? 25 : 0)
       + (search.hints.some(t => includes(card.title, t)) ? 40 : search.hints.some(t => includes(card.searchTitle, t)) ? 16 : 0)
       + (card.kind === 'glossary' && search.groups.some(g => g.some(t => includes(card.title, t))) ? 12 : 0) + sectionScore;
   }

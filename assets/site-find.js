@@ -10,7 +10,14 @@
     .replace(/[^a-z0-9]+/g, ' ').trim();
   const words = value => normalize(value).split(/\s+/).filter(Boolean);
   const stem = value => value.length > 5 && value.endsWith('ies') ? value.slice(0, -3) + 'y' : value.length > 4 && value.endsWith('s') && !value.endsWith('ss') ? value.slice(0, -1) : value;
-  const terms = value => [...new Set(words(String(value).slice(0, 180)).filter(t => !stops.has(t)).map(stem))];
+  // Strip only the question frame. Keep "mean" searchable in math queries.
+  const definitionQuery = text => /^what does (.+) mean( in poker)?$/.exec(text);
+  function terms(value) {
+    const text = normalize(String(value).slice(0, 180));
+    const definition = definitionQuery(text);
+    const query = definition ? definition[1] + (definition[2] || '') : text;
+    return [...new Set(query.split(' ').filter(t => t && !stops.has(t)).map(stem))];
+  }
   const containsTerm = (candidates, term, acronyms) => {
     const allowPrefix = term.length >= 3 && !/^\d+$/.test(term) && !acronyms?.has(term);
     return candidates.some(word => word === term || (allowPrefix && word.startsWith(term)));
@@ -35,6 +42,11 @@
     const needles = terms(query);
     if (!normalize(query)) return String(query).trim() ? -1 : 0;
     if (!needles.length) return -1;
+    if (record.path === '/poker/glossary/') {
+      const definition = definitionQuery(normalize(String(query).slice(0, 180)));
+      if (definition && (record.sections || []).some(([, label]) =>
+        label.split('/').some(term => normalize(term) === definition[1]))) return 1100;
+    }
     const title = words(record.title).map(stem);
     const all = [...title, ...words(record.description + ' ' + record.subjects).map(stem)];
     const aliases = words(record.aliases || '').map(stem);
