@@ -317,9 +317,9 @@ Compare: https://nolankido.com/poker/beginner-checkpoint/#course-hand-call-compa
 Practice a river call after a raise at https://nolankido.com/poker/practice-room/#price-after-raise
 
 TRY THE SAME EXPECTED SHARE IN BOTH HANDS
-Use the same two pots and 7-chip calls. For this exercise, assume your expected share of each final pot is 18%, including any ties. How many chips does each call gain or lose on average compared with folding? Explain why the answers differ.
-Hand A’s gain or loss compared with folding:
-Hand B’s gain or loss compared with folding:
+Hand A starts the river with 21 chips in the pot and Hand B starts with 28. In each hand your only opponent bets 7 chips. Calling costs 7 chips and ends the betting. There are no fees or side pots. Assume your expected share of each final pot is 18%, including any ties. How many chips does each call gain or lose on average compared with folding? Explain why the answers differ.
+Hand A    Final pot ______    Average return ______    Gain or loss ______
+Hand B    Final pot ______    Average return ______    Gain or loss ______
 Why the same share leads to different answers:
 Compare: https://nolankido.com/poker/beginner-checkpoint/#course-hand-same-share
 

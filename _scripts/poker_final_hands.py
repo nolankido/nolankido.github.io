@@ -73,12 +73,13 @@ def compare_river_calls(hands):
     )
     share = Fraction(18, 100)
     share_prompt = (
-        f'Use the same two pots and {bet}-chip calls. For this exercise, assume your expected share of each '
+        f'Hand A starts the river with {pots[0]} chips in the pot and Hand B starts with {pots[1]}. '
+        f'In each hand your only opponent bets {bet} chips. Calling costs {bet} chips and ends the betting. '
+        'There are no fees or side pots. Assume your expected share of each '
         f'final pot is {float(share):.0%}, including any ties. How many chips does each call gain or lose '
         'on average compared with folding? Explain why the answers differ.'
     )
     workings = []
-    share_workings = []
     for hand, pot in zip(hands, pots):
         label = f'Hand {hand["id"].upper()}'
         final_pot = pot + 2 * bet
@@ -88,13 +89,37 @@ def compare_river_calls(hands):
             f'{label}: {pot} in the pot + {bet} bet + {bet} call = {final_pot}. '
             f'The break-even share is {bet} ÷ {final_pot}, or {price}.'
         )
-        payout = share * final_pot
-        gain = f'{float(payout - bet):+g}'.replace('-', '−')
-        share_workings.append(
-            f'{label} returns {float(share):g} × {final_pot} = {float(payout):g} chips on average. '
-            f'Subtract the {bet}-chip call for {gain} chips compared with folding.'
-        )
-    return prompt, workings, share_prompt, share_workings
+    return prompt, workings, share_prompt, river_share_answer(pots, bet, share)
+
+
+def river_share_answer(pots, bet, share):
+    facing = [pot + bet for pot in pots]
+    final = [pot + bet for pot in facing]
+    payouts = [pot * share for pot in final]
+    gains = [f'{float(payout - bet):+.2f}'.replace('-', '−') for payout in payouts]
+    rows = [
+        ('Before your call', facing),
+        ('After your call', final),
+        (f'{float(share):.0%} of final pot', [f'{float(payout):.2f}' for payout in payouts]),
+        ('Call cost', [bet, bet]),
+        ('Net vs. folding', gains),
+    ]
+    body = ''.join(
+        f'<tr><th scope="row">{label}</th><td>{a}</td><td>{b}</td></tr>'
+        for label, (a, b) in rows
+    )
+    difference = final[1] - final[0]
+    return (
+        '<table class="viewer-table"><caption>Average return and cost in chips</caption>'
+        '<thead><tr><th scope="col">Step</th><th scope="col">Hand A</th><th scope="col">Hand B</th></tr></thead>'
+        f'<tbody>{body}</tbody></table>'
+        f'<p>Subtract the {bet}-chip call from each average return. A negative result means calling '
+        'loses chips compared with folding. A positive result means it gains chips.</p>'
+        f'<p>Hand B has {difference} more chips in the final pot. Your share of those extra chips is '
+        f'<strong>{float(share):g} × {difference} = {float(share * difference):.2f} chips</strong>. '
+        f'The call costs the same in both hands, so the whole difference carries through to the result '
+        f'({gains[0]} chips in Hand A and {gains[1]} chips in Hand B).</p>'
+    )
 
 
 def render(root, cards):
@@ -121,7 +146,7 @@ def render(root, cards):
         ending = '<details class="poker-details course-final-ending" id="' + hid + '-ending"><summary>After all four explanations: reveal the scripted result</summary><div>' + cards(hand['opponent']) + paragraphs(hand['ending']) + '</div></details>'
         content = '<h3 id="' + hid + '-title">' + escape(hand['title']) + '</h3>' + ''.join(stops) + ending
         panels.append(('<section aria-labelledby="' + hid + '-title">' + content + '</section>') if hand['id'] == 'a' else '<details class="poker-details course-final-return" id="' + hid + '"><summary>On a later visit: try Hand B with the lessons closed</summary><div>' + content + '</div></details>')
-    prompt, workings, share_prompt, share_workings = compare_river_calls(hands)
+    prompt, workings, share_prompt, share_answer = compare_river_calls(hands)
     comparison = (
         '<section class="viewer-example" aria-labelledby="course-hand-call-comparison">'
         '<h2 id="course-hand-call-comparison">Compare the two river call prices</h2>'
@@ -133,10 +158,14 @@ def render(root, cards):
         '<p><a href="/poker/turn-and-river-decisions/#catching-a-bluff">Revisit the river call explanation</a>, '
         f'or <a href="{CALL_PRICE_PRACTICE}">practice a river call after you’ve already bet</a>.</p></div></details>'
         f'<h3 id="{RIVER_SHARE_ANCHOR}">{RIVER_SHARE_HEADING}</h3>' + paragraphs([share_prompt]) +
+        f'<details class="poker-details" id="{RIVER_SHARE_ANCHOR}-hint">'
+        '<summary>Hint for choosing the right pot</summary>'
+        '<div><p>Add the opponent’s bet and your call to the starting pot. Multiply that final pot by '
+        'your expected share to find the average amount you get back. Subtract the cost of calling once '
+        'to compare with folding.</p></div></details>'
         f'<details class="poker-details" id="{RIVER_SHARE_ANCHOR}-answer">'
-        '<summary>Check what each call gains or loses</summary><div>' + paragraphs(share_workings) +
-        '<p>The same share returns more chips from the larger pot in Hand B. The return there covers the call. '
-        'Hand A’s return falls short. The 18% share is a supplied assumption for both examples.</p></div></details></section>'
+        '<summary>Check what each call gains or loses</summary>'
+        f'<div>{share_answer}</div></details></section>'
     )
     return ('<section class="course-final" aria-labelledby="course-hand"><h2 id="course-hand">Finish with a complete hand.</h2>'
             '<p>After the six lessons, close them and try Hand A. Say or write your reason at each stop before opening feedback. Then continue to the next street. Later cards and the result start closed so you can reason from what is known at that moment. These are fixed fictional lines, not recommended betting sequences.</p>'
@@ -173,7 +202,8 @@ def workbook(root):
               'Compare: https://nolankido.com' + ROUTE + '#course-hand-call-comparison',
               'Practice a river call after a raise at https://nolankido.com' + CALL_PRICE_PRACTICE, '',
               RIVER_SHARE_HEADING.upper(), share_prompt,
-              'Hand A’s gain or loss compared with folding:', 'Hand B’s gain or loss compared with folding:',
+              'Hand A    Final pot ______    Average return ______    Gain or loss ______',
+              'Hand B    Final pot ______    Average return ______    Gain or loss ______',
               'Why the same share leads to different answers:',
               'Compare: https://nolankido.com' + ROUTE + '#' + RIVER_SHARE_ANCHOR, '',
               'Without looking, I could explain:', 'One repair and the section to revisit:', 'On my later attempt, what changed:',

@@ -143,15 +143,34 @@ class FinalHandTests(unittest.TestCase):
         self.assertLess(share, Fraction(bet, final_pots[0]))
         self.assertGreater(share, Fraction(bet, final_pots[1]))
         retry_prompt = exercise.findall('p')[-1].text
+        self.assertIn(f'Hand A starts the river with {start_pots[0]} chips in the pot and Hand B starts with {start_pots[1]}', retry_prompt)
+        self.assertIn(f'Calling costs {bet} chips and ends the betting', retry_prompt)
         self.assertIn(f'{float(share):.0%}, including any ties', retry_prompt)
+        hint = exercise.find('details[@id="course-hand-same-share-hint"]')
+        self.assertNotIn('open', hint.attrib)
+        hint_text = ' '.join(hint.itertext())
+        self.assertIn('Add the opponent’s bet and your call', hint_text)
         retry = exercise.find('details[@id="course-hand-same-share-answer"]')
         self.assertNotIn('open', retry.attrib)
         retry_answer = ' '.join(retry.itertext())
+        table = retry.find('div/table')
+        self.assertEqual([h.text for h in table.findall('thead/tr/th[@scope="col"]')], ['Step', 'Hand A', 'Hand B'])
+        rows = {row.find('th[@scope="row"]').text: [cell.text for cell in row.findall('td')]
+                for row in table.findall('tbody/tr')}
+        self.assertEqual(rows, {
+            'Before your call': [str(pot + bet) for pot in start_pots],
+            'After your call': [str(pot) for pot in final_pots],
+            '18% of final pot': [f'{float(amount):.2f}' for amount in payouts],
+            'Call cost': [str(bet), str(bet)],
+            'Net vs. folding': ['−0.70', '+0.56'],
+        })
         self.assertIn(retry_prompt, workbook)
+        self.assertEqual(workbook.count('Average return ______'), 2)
         self.assertIn(final.ROUTE + '#course-hand-same-share', workbook)
         self.assertIn(retry_prompt, passages['course-hand-call-comparison'])
-        for value in ('= 6.3 chips', '= 7.56 chips', '−0.7 chips', '+0.56 chips'):
+        for value in ('6.30', '7.56', '−0.70 chips', '+0.56 chips', '0.18 × 7 = 1.26 chips'):
             self.assertIn(value, retry_answer)
+            self.assertNotIn(value, hint_text)
             self.assertNotIn(value, workbook)
             self.assertNotIn(value, ' '.join(passages.values()))
 
