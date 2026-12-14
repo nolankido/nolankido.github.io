@@ -118,6 +118,22 @@ class ViewerGuidesTests(unittest.TestCase):
         self.assertEqual(five('As 2d 3h 4s 5c'.split()),(4,5))
         self.assertEqual(five('Qs Kd Ah 2s 3c'.split())[0],0)
 
+    def test_flush_comparison_uses_the_fifth_card_then_plays_the_board(self):
+        page = self.outputs[Path('poker/hand-rankings/index.html')]
+        section = page.split('<h2 id="flush-tie">', 1)[1].split('<h2', 1)[0]
+        cards = re.findall(r'[2-9TJQKA][♥♣♦♠]', section)
+        board, hero, other = cards[:5], cards[5:7], cards[7:9]
+        self.assertEqual(cards[9:], ['4♥', '3♥', board[-1], '7♥'])
+        for river, scores in [
+            (board[-1], [(5,14,11,8,5,4), (5,14,11,8,5,3)]),
+            (cards[-1], [(5,14,11,8,7,5)] * 2),
+        ]:
+            community = board[:4] + [river]
+            self.assertEqual(len(set(community + hero + other)), 9)
+            self.assertEqual([best(community + hand) for hand in (hero, other)], scores)
+        self.assertIn('<strong>You win</strong> on the fifth card', section)
+        self.assertIn('<strong>you tie</strong>. Both play A-J-8-7-5', section)
+
     def test_four_showdown_answers_are_independently_correct(self):
         text=self.outputs[Path('poker/hand-rankings/index.html')]
         cases=[a for _,a in Tags(text).items if 'data-winner' in a]

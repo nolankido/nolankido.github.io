@@ -150,12 +150,12 @@ class BoardStraightLessonTests(unittest.TestCase):
                                            'data-b-variant="Jd Kd"', 1)
         self.assertTrue(audit_errors(changed))
 
-    def test_five_nav_destinations_and_fragment_are_true(self):
+    def test_nav_destinations_and_fragments_are_true(self):
         nav = re.search(r'<nav class="poker-jump" aria-label="On this page">(.*?)</nav>',
                         self.hand_public, re.S)
         self.assertIsNotNone(nav)
         links = re.findall(r'href="#([^"]+)"', nav.group(1))
-        self.assertEqual(links, ["rankings", "ties", ANCHOR, "compare", "practice-next"])
+        self.assertEqual(links, ["rankings", "ties", ANCHOR, "flush-tie", "compare", "practice-next"])
         for target in links:
             self.assertEqual(self.hand_public.count('id="' + target + '"'), 1)
 

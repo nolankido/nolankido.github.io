@@ -431,14 +431,14 @@
     "path": "/poker/hand-rankings/",
     "title": "Which hand wins?",
     "seo_title": "Poker Hand Rankings: Which Hand Wins? | Nolan Kido",
-    "description": "A visual reference to the ten familiar hand labels, followed by the kicker, shared-board, and ace-low situations that often confuse new viewers.",
+    "description": "Compare Texas Hold'em hands with an illustrated ranking chart. See which kickers count, how to compare two flushes and when players split the pot.",
     "kicker": "Poker / Viewer library",
     "source": "poker/hand-rankings.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-10-27",
+    "updated": "2026-12-14",
     "poker_guide": true,
-    "revision": "Connected the showdown explanations to the existing card-building practice and a private correction note."
+    "revision": "Added two flush comparisons with different river cards."
   },
   {
     "id": "poker-betting-and-pots",
