@@ -74,17 +74,28 @@
 </details>
 <h3 id="river-raise-retry">Retry with a larger raise</h3>
 <div id="river-raise-retry-prompt">
-<p>Try this on a later visit. You’re heads-up on the river with 14 chips in the pot. You bet 6, and your opponent now raises to 22. Calling ends the betting. There are no fees or side pots, and a tie splits the pot equally.</p>
-<p>Keep model B’s weights of 1 for hands you beat, 4 for hands you tie and 7 for hands you lose to. How much more must you call, and what’s the final pot? Compare your expected share with the break-even share. How many chips does calling gain or lose on average compared with folding? Would you choose the same action as in model B at the first price?</p>
+<p>You’re heads-up on the river with 14 chips in the pot. You bet 6. Compare a raise to 18 with a raise to 22. Calling ends the betting. There are no fees or side pots, and a tie splits the pot equally.</p>
+<p>Use model B for both raises. Give weight 1 to hands you beat, 4 to hands you tie and 7 to hands you lose to. For each raise, find the extra chips to call and the final pot. Compare your expected share with the break-even share. How much does calling gain or lose on average compared with folding?</p>
 </div>
 <p><a href="/poker/study/#plan-river-raise-retry">Plan this retry in the Study Desk</a>.</p>
 <details class="poker-details" id="check-river-raise-retry">
-<summary>Check the larger raise</summary>
+<summary>Compare the two raises</summary>
 <div>
-<p>You add <strong>22 − 6 = 16 chips</strong>. The pot is 14 + 6 + 22 = 42 before the call and 58 after it. The break-even share is <strong>16 / 58 ≈ 27.6%</strong>.</p>
-<p>Model B still gives you a quarter of the pot on average. That’s 0.25 × 58 = 14.5 chips back. After paying 16 to call, you <strong>lose 1.5 chips</strong> compared with folding.</p>
-<p>The larger raise pushes the price above your expected share. Keeping the weights fixed isolates the price change. When reviewing a real hand, ask whether a different raise size would also change the range you expect.</p>
-<p>Next, <a href="/poker/beginner-checkpoint/#course-hand-same-share">compare the same expected share in two different pots</a> at the checkpoint.</p>
+<p>The tying hands have weight 4 and pay half the pot. Add half that weight to the winning weight of 1, then divide by the total weight of 12. You expect <strong>(1 + 4 × ½) / 12 = 25%</strong> of the final pot. Your 6 chips already count toward either call.</p>
+<p><strong>Raise to 18.</strong> You add 18 − 6 = 12 chips. The final pot is 14 + 18 + 18 = 50 chips. You need 12 / 50 = 24% to break even. Your average return is 0.25 × 50 = 12.5 chips, so you <strong>gain 0.5 chips</strong> compared with folding.</p>
+<p><strong>Raise to 22.</strong> You add 22 − 6 = 16 chips. The final pot is 14 + 22 + 22 = 58 chips. You need <strong>16 / 58 ≈ 27.6%</strong> to break even. Your average return is 0.25 × 58 = 14.5 chips, so you <strong>lose 1.5 chips</strong> compared with folding.</p>
+<p>The bigger raise adds 4 chips to the cost of calling. Your share of the 8 extra chips in the final pot is only 2 chips. This comparison assumes the same range at both prices.</p>
 </div>
 </details>
+<div id="river-break-even-prompt">
+<p>Which raise total between 18 and 22 makes calling exactly break even? Keep the starting pot, your bet and model B’s weights fixed. Try one whole-chip increase at a time.</p>
+</div>
+<details class="poker-details" id="check-river-break-even">
+<summary>Check the break-even raise</summary>
+<div>
+<p>Each extra chip your opponent puts in costs you one more chip to call. Those two chips add only half a chip to your average return at a quarter share. That uses up the half-chip gain from calling a raise to 18 in just one step.</p>
+<p>At a <strong>raise to 19</strong>, you call 19 − 6 = 13 chips. The final pot is 14 + 19 + 19 = 52 chips. Your average return exactly covers the call, so <strong>0.25 × 52 − 13 = 0 chips</strong>.</p>
+</div>
+</details>
+<p>Next, <a href="/poker/beginner-checkpoint/#course-hand-same-share">compare the same expected share in two different pots</a> at the checkpoint.</p>
 </section>

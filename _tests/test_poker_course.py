@@ -260,14 +260,26 @@ class PokerCourseTests(unittest.TestCase):
         self.assertGreater(share, Fraction(original_call, original_pot))
         self.assertLess(share, retry_price)
         self.assertEqual(share * retry_pot - retry_call, Fraction(-3, 2))
+        gains = {total: share * (14 + 2 * total) - (total - 6) for total in range(18, 23)}
+        self.assertEqual([total for total, gain in gains.items() if gain == 0], [19])
+        for total in range(19, 23):
+            self.assertEqual(gains[total] - gains[total - 1], Fraction(-1, 2))
 
         page = self.outputs[build.output_path(course.ROUTE)]
         exercise = document(page).find('.//section[@aria-labelledby="river-call-self-check"]')
         retry = exercise.find('details[@id="check-river-raise-retry"]')
         self.assertNotIn('open', retry.attrib)
         answer = ' '.join(retry.itertext())
+        self.assertIn('12 / 50 = 24%', answer)
+        self.assertIn('gain 0.5 chips', answer)
         self.assertIn(f'{retry_call} / {retry_pot} ≈ {float(retry_price):.1%}', answer)
         self.assertIn('lose 1.5 chips', answer)
+        boundary = exercise.find('details[@id="check-river-break-even"]')
+        self.assertNotIn('open', boundary.attrib)
+        solution = ' '.join(boundary.itertext())
+        for value in ('raise to 19', '19 − 6 = 13', '0.25 × 52 − 13 = 0 chips'):
+            self.assertIn(value, solution)
+            self.assertNotIn(value, answer)
 
         notes = self.outputs[Path('downloads/poker-beginner-study-card.txt')].split('RETRY WITH A LARGER RAISE\n', 1)[1]
         prompt = exercise.find('div[@id="river-raise-retry-prompt"]')
@@ -277,8 +289,13 @@ class PokerCourseTests(unittest.TestCase):
         record = next(p for p in self.pages if p['path'] == course.ROUTE)
         passage = next(s['text'] for s in poker_finder.guide_sections(ROOT, record, {})
                        if s['anchor'] == 'river-call-self-check')
-        self.assertIn('your opponent now raises to 22', passage)
-        for worked_value in ('27.6%', '14.5 chips', 'lose 1.5 chips'):
+        self.assertIn('Compare a raise to 18 with a raise to 22', paragraphs[0])
+        question = exercise.find('div[@id="river-break-even-prompt"]/p').text
+        self.assertIn(question, passage)
+        self.assertIn(question, ' '.join(notes.split()))
+        for total in ('18', '22', '______'):
+            self.assertIn(f'Raise to {total}    Extra to call', notes)
+        for worked_value in ('27.6%', '14.5 chips', 'lose 1.5 chips', 'raise to 19', '0.25 × 52'):
             self.assertNotIn(worked_value, passage)
             self.assertNotIn(worked_value, notes)
 
