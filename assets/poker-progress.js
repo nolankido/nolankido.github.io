@@ -25,12 +25,13 @@
     try { value = JSON.parse(text); } catch (_) { throw new Error('This is not a readable progress file. Copy the complete exported text or choose a progress file.'); }
     if (!exactKeys(value, recordKeys) || value.format !== config.format || value.course !== config.course
       || value.version !== config.version) throw new Error('This progress format is not supported by this page.');
-    if (value.revision !== config.revision) throw new Error('This record belongs to different course material and cannot be restored to this version.');
+    if (value.revision !== config.revision && !config.compatibleRevisions?.includes(value.revision)) throw new Error('This record belongs to different course material and cannot be restored to this version.');
     const lessonIds = config.lessons.map(lesson => lesson.id);
     const states = new Set(config.states.map(state => state.id));
     if (!exactKeys(value.lessons, lessonIds) || !lessonIds.every(id => states.has(value.lessons[id]))
       || !config.destinations.some(destination => destination.id === value.next)) throw new Error('The record contains an unknown lesson, note or next task.');
     const result = blankRecord(config);
+    result.revision = value.revision;
     result.next = value.next;
     for (const id of lessonIds) result.lessons[id] = value.lessons[id];
     return result;
@@ -44,8 +45,10 @@
   let config;
   try {
     config = JSON.parse(configElement.textContent);
+    const compatibleRevisions = config.compatibleRevisions ?? [];
     if (config.format !== 'nolan-kido-poker-progress' || config.version !== 1 || config.course !== 'poker-foundations'
       || !/^[a-f0-9]{64}$/.test(config.revision) || config.storageKey !== 'nolan-kido:poker-foundations:progress:v1'
+      || !Array.isArray(compatibleRevisions) || !compatibleRevisions.every(revision => typeof revision === 'string' && /^[a-f0-9]{64}$/.test(revision))
       || config.maxBytes !== 8192 || config.lessons.length !== 6 || config.destinations.length !== 14
       || new Set(config.lessons.map(lesson => lesson.id)).size !== 6
       || new Set(config.destinations.map(item => item.id)).size !== 14
@@ -82,6 +85,7 @@
   let downloadAvailable = false;
 
   const readSaved = () => window.localStorage.getItem(key);
+  const earlierNotes = 'These marks are from an earlier version of Poker Foundations. Review them with the current lessons.';
   function showStorage(message, open = false) {
     storageStatus.textContent = message;
     if (open) storageDetails.open = true;
@@ -183,7 +187,8 @@
         if (wasRemembered) {
           state = replacement;
           showStorage('The saved marks and next task were updated in another tab.');
-          status.textContent = 'Progress updated in another tab. Review the current record before continuing.';
+          status.textContent = 'Progress updated in another tab. ' + (state.revision === config.revision
+            ? 'Review the current record before continuing.' : earlierNotes);
         } else {
           showStorage('A saved record changed in another tab. This page stays temporary. Reload to load the saved copy, or explicitly remember the record shown here.', true);
           status.textContent = 'Your open-page marks are unchanged. A different saved record is available in this browser.';
@@ -224,6 +229,7 @@
     stateRevision += 1;
     invalidateImport('Your record changed. Review the import again before replacing anything.');
     change();
+    state.revision = config.revision;
     saveCurrent();
     renderState();
     status.textContent = message + (remember ? ' Saved on this device.' : ' Kept in this page.');
@@ -273,10 +279,15 @@
     if (!enabling) { removeSavedCopy(false); return; }
     try {
       expectedRaw = readSaved();
-      const text = serializeRecord(state);
+      const saved = {...state, revision: config.revision};
+      const text = serializeRecord(saved);
       window.localStorage.setItem(key, text);
       expectedRaw = text;
       remember = true;
+      if (state.revision !== saved.revision) {
+        state = saved;
+        refreshExport();
+      }
       showStorage('Your six marks and next task are saved in this browser. Changes update this copy while Remember is checked.');
       status.textContent = 'Remember on this device is on. Only your marks and next task are saved.';
     } catch (_) {
@@ -292,7 +303,8 @@
   function previewRecord(record, source, ticket, revision) {
     if (ticket !== importTicket || revision !== stateRevision) return;
     pendingImport = {record, source, ticket, revision};
-    previewSummary.textContent = 'Next task: ' + destinations.get(record.next).label + '.';
+    previewSummary.textContent = 'Next task: ' + destinations.get(record.next).label + '.'
+      + (record.revision === config.revision ? '' : ' ' + earlierNotes);
     previewLessons.replaceChildren();
     for (const lesson of config.lessons) {
       const item = document.createElement('li');
@@ -347,7 +359,7 @@
     if (!checkBeforeChange()) return;
     invalidateImport();
     stateRevision += 1;
-    state = imported;
+    state = {...imported, revision: config.revision};
     pasteInput.value = '';
     fileInput.value = '';
     saveCurrent();
@@ -414,7 +426,8 @@
         state = parseRecord(expectedRaw, config);
         remember = true;
         showStorage('Your saved marks and next task were restored. Changes update this copy while Remember is checked.');
-        status.textContent = 'Restored your saved marks and next task from this browser.';
+        status.textContent = 'Restored your saved marks and next task from this browser.'
+          + (state.revision === config.revision ? '' : ' ' + earlierNotes);
       } catch (error) {
         showStorage(error.message + ' The saved copy has not been changed. Remove it to start over, or review a compatible progress file.', true);
         status.textContent = 'Saved progress was not loaded. Your open-page record starts blank and device saving is off.';
