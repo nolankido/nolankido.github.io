@@ -18,6 +18,11 @@ def inspect_sitemap(path: Path):
         tree = ET.parse(path).getroot()
     except (OSError, ET.ParseError, ValueError) as exc:
         return ET.Element(NS + 'urlset'), [], ['Cannot read sitemap XML: ' + str(exc)]
+    return inspect_sitemap_tree(tree)
+
+
+def inspect_sitemap_tree(tree: ET.Element):
+    """Apply the same reviewed XML contract to local and fetched documents."""
     errors = []
     locations = []
     if tree.tag != NS + 'urlset':

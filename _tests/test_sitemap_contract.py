@@ -82,6 +82,22 @@ class SitemapContractTests(unittest.TestCase):
             self.assertEqual(urls, [])
             self.assertTrue(errors[0].startswith('Cannot read sitemap XML:'))
 
+    def test_parsed_tree_and_local_file_use_identical_contract(self):
+        from sitemap_contract import inspect_sitemap_tree
+        for xml in (
+            self.wrap(self.row(extra='<lastmod>2026-11-28</lastmod>')),
+            self.wrap(self.row(extra='<lastmod>2026-02-30</lastmod>')),
+            self.wrap(self.row() + '<unexpected/>'),
+            self.wrap('<url><loc xmlns="https://example.invalid/">' + ORIGIN + '/</loc></url>'),
+        ):
+            with self.subTest(xml=xml):
+                tree = ET.fromstring(xml)
+                before = ET.tostring(tree)
+                _, parsed_urls, parsed_errors = inspect_sitemap_tree(tree)
+                _, file_urls, file_errors = self.inspect(xml)
+                self.assertEqual((parsed_urls, parsed_errors), (file_urls, file_errors))
+                self.assertEqual(ET.tostring(tree), before)
+
     def test_duplicate_urls_remain_visible_for_inventory_comparison(self):
         _, urls, errors = self.inspect(self.wrap(self.row() + self.row()))
         self.assertEqual(errors, [])
