@@ -34,8 +34,11 @@ def load(root: Path, pages: list[dict]) -> dict:
     ids = [item['id'] for item in nav]
     if len(ids) != len(set(ids)):
         raise ValueError('Identity navigation needs unique destinations')
+    published = set(by_path)
+    if (root / '_source/books/index.html').is_file():
+        published.add('/books/')
     for item in nav:
-        if '/' + item['id'] + '/' not in by_path:
+        if '/' + item['id'] + '/' not in published:
             raise ValueError('Identity navigation must point to a published page')
     selected = config.get('selected')
     if not isinstance(selected, list) or len(selected) != 3 or any(
@@ -67,6 +70,8 @@ def load(root: Path, pages: list[dict]) -> dict:
 
 def navigation(config: dict, page: dict) -> str:
     section = page.get('section') or ('notes' if page.get('note') else page['id'])
+    if any(page['path'] == '/' + item['id'] + '/' for item in config['navigation']):
+        section = page['path'].strip('/')
     links = []
     for item in config['navigation']:
         route = '/' + item['id'] + '/'

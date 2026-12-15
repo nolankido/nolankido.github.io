@@ -30,7 +30,7 @@
 @media (max-width: 620px) {
   .nav { flex-wrap: wrap; padding-block: 8px; gap: 4px 14px; }
   .nav-links { flex: 1; display: grid; grid-template-columns: auto auto auto; justify-content: end; gap: 2px 12px; }
-  .nav-links a { white-space: nowrap; }
+  .nav-links a { white-space: normal; overflow-wrap: anywhere; }
   .nav-links li:nth-child(4) { grid-column: 2; justify-self: end; }
   .nav-links li:last-child { grid-column: 3; justify-self: end; }
   .nav-links li:last-child a { padding: 0; background: transparent; color: var(--basalt); text-decoration: underline; }
@@ -100,7 +100,7 @@
 .destination-living-well p { max-width: 64ch; }
 @media (max-width: 620px) {
   .nav-links li:nth-child(4), .nav-links li:last-child { grid-column: auto; justify-self: auto; }
-  .nav-links { grid-template-columns: repeat(3, minmax(0, auto)); gap: 2px 12px; }
+  .nav-links { grid-template-columns: repeat(3, minmax(0, max-content)); gap: 2px 12px; }
 }
 @media (max-width: 400px) {
   .nav { flex-direction: column; align-items: stretch; }

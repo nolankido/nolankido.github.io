@@ -1,8 +1,9 @@
-"""Technology-first hierarchy and small, honest subject destinations."""
+"""Shared topic hierarchy and small, honest subject destinations."""
 from html.parser import HTMLParser
 from pathlib import Path
 import json
 import sys
+import re
 import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / '_scripts'))
@@ -33,17 +34,19 @@ class GatewayTests(unittest.TestCase):
         self.assertIn('/notes/', home)
 
     def test_shared_navigation_keeps_the_same_hierarchy(self):
-        for path, html in build.build_outputs().items():
+        outputs = build.build_outputs()
+        for path, html in outputs.items():
             if path.suffix != '.html':
                 continue
             nav = html.split('<ul class="nav-links">')[1].split('</ul>')[0]
             with self.subTest(path=str(path)):
-                self.assertLess(nav.index('/technology/'), nav.index('/poker/'))
-                self.assertLess(nav.index('/poker/'), nav.index('/creative/'))
-                self.assertIn('Creative Work</a>', nav)
+                self.assertEqual(re.findall(r'href="([^"]+)"', nav), [
+                    '/poker/', '/technology/', '/ai-in-real-life/', '/projects/', '/books/', '/about/'
+                ])
+                self.assertIn('Creative Work</a>', html.split('aria-label="Footer navigation"')[1])
                 self.assertNotIn('/notes/', nav)
-        for section in ['technology', 'creative']:
-            self.assertIn('href="/' + section + '/" aria-current="page"', build.build_outputs()[Path(section + '/index.html')])
+        for section in ['poker', 'technology', 'ai-in-real-life', 'projects', 'about']:
+            self.assertIn('href="/' + section + '/" aria-current="page"', outputs[Path(section + '/index.html')])
 
     def test_new_overviews_describe_actual_scope(self):
         outputs = build.build_outputs()

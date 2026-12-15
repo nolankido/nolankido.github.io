@@ -45,11 +45,11 @@ def home_errors(html: str) -> list[str]:
     nav = match[0]
     routes = re.findall(r'<a\b[^>]*href="([^"]+)"', nav)
     errors = []
-    if routes != [REPAIR, TOOL, "#home-proof-title"]:
-        errors.append("First-screen tasks do not prefer documented AI repair, free tool, and evidence")
+    if routes != ["/poker/", "/technology/", "/ai-in-real-life/"]:
+        errors.append("Expected poker, practical AI and AI in real life")
     if nav.count('class="button"') != 1 or nav.count('class="text-link"') != 2:
         errors.append("Need one primary action and two secondary actions")
-    if "Inspect a documented AI repair" not in nav or "Try a free AI tool" not in nav:
+    if any(label not in nav for label in ("Explore poker", "Practical AI", "AI in real life")):
         errors.append("No clear task-based link labels")
     if len(re.findall(r'<a\b', nav)) != 3:
         errors.append("Too many hero choices")
@@ -113,11 +113,10 @@ class FirstScreenIdentityTests(unittest.TestCase):
         self.assertIn("AI Works, Human Decides", home)
         self.assertIn("AI Works, Human Decides", about)
 
-    def test_home_and_about_keep_reviewed_bibliography_revision(self):
+    def test_home_and_about_share_positioning_revision(self):
         pages = {p["path"]: p for p in json.loads(text("_source/pages.json"))}
-        # The pilot-route and original proof dates were superseded by Turn 108.
-        self.assertEqual(pages["/"]["updated"], "2026-11-24")
-        self.assertEqual(pages["/about/"]["updated"], "2026-11-24")
+        self.assertEqual(pages["/"]["updated"], "2026-12-15")
+        self.assertEqual(pages["/about/"]["updated"], "2026-12-15")
 
     def test_existing_shared_accessible_link_style_without_custom_js(self):
         css = text("assets/site-core.css")
@@ -129,8 +128,8 @@ class FirstScreenIdentityTests(unittest.TestCase):
 
     def test_removed_main_action_or_wrong_target_fails(self):
         home, about = text("index.html"), text("about/index.html")
-        self.assertTrue(home_errors(home.replace(REPAIR, "/missing-repair/", 1)))
-        self.assertTrue(home_errors(home.replace('href="#home-proof-title"', 'href="#missing-proof"', 1)))
+        self.assertTrue(home_errors(home.replace('class="button" href="/poker/"', 'class="button" href="/missing/"', 1)))
+        self.assertTrue(home_errors(home.replace('id="home-proof-title"', 'id="missing-proof"', 1)))
         self.assertTrue(about_errors(about.replace(PROJECT_EVIDENCE, "/missing-project/", 1)))
         self.assertTrue(about_errors(about.replace('class="button"', 'class="text-link"', 1)))
 
