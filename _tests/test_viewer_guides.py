@@ -118,6 +118,22 @@ class ViewerGuidesTests(unittest.TestCase):
         self.assertEqual(five('As 2d 3h 4s 5c'.split()),(4,5))
         self.assertEqual(five('Qs Kd Ah 2s 3c'.split())[0],0)
 
+    def test_flush_comparison_uses_the_fifth_card_then_plays_the_board(self):
+        page = self.outputs[Path('poker/hand-rankings/index.html')]
+        section = page.split('<h2 id="flush-tie">', 1)[1].split('<h2', 1)[0]
+        cards = re.findall(r'[2-9TJQKA][♥♣♦♠]', section)
+        board, hero, other = cards[:5], cards[5:7], cards[7:9]
+        self.assertEqual(cards[9:], ['4♥', '3♥', board[-1], '7♥'])
+        for river, scores in [
+            (board[-1], [(5,14,11,8,5,4), (5,14,11,8,5,3)]),
+            (cards[-1], [(5,14,11,8,7,5)] * 2),
+        ]:
+            community = board[:4] + [river]
+            self.assertEqual(len(set(community + hero + other)), 9)
+            self.assertEqual([best(community + hand) for hand in (hero, other)], scores)
+        self.assertIn('<strong>You win</strong> on the fifth card', section)
+        self.assertIn('<strong>you tie</strong>. Both play A-J-8-7-5', section)
+
     def test_four_showdown_answers_are_independently_correct(self):
         text=self.outputs[Path('poker/hand-rankings/index.html')]
         cases=[a for _,a in Tags(text).items if 'data-winner' in a]
@@ -155,6 +171,28 @@ class ViewerGuidesTests(unittest.TestCase):
             self.assertIn(phrase,text)
         board='Qd 7c 2s 9h 3d'.split()
         self.assertGreater(best('As Qs'.split()+board),best('Qh Jh'.split()+board))
+
+    def test_checking_requires_nothing_to_call_on_this_street(self):
+        primer = self.outputs[Path('poker/betting-and-pots/index.html')]
+        actions = primer.split('<h2 id="actions">', 1)[1].split('<h2', 1)[0]
+        self.assertIn('You can check only when you have nothing to call.', actions)
+        self.assertIn('raise</strong> if permitted', actions)
+        self.assertIn('href="/poker/holdem-basics/#walkthrough"', actions)
+        self.assertIn('href="/poker/betting-and-pots/#actions"',
+                      self.outputs[Path('poker/glossary/index.html')])
+
+        # Compare both button actions against the posted blind, then start a new street.
+        blind = int(re.search(r'you post (\d+) in the big blind', actions)[1])
+        limp = int(re.search(r'The button calls (\d+)', actions)[1])
+        raised = int(re.search(r'The button raises to (\d+)', actions)[1])
+        self.assertEqual(limp - blind, 0)
+        self.assertIn('You can check and see the flop or raise.', actions)
+        self.assertIn(f'{raised} − {blind} = {raised - blind} to call. You cannot check.', actions)
+        flop = int(re.search(r'opens the betting with (\d+)', actions)[1])
+        self.assertIn(f'Calling costs the full {flop}', actions)
+        hand = self.outputs[Path('poker/holdem-basics/index.html')].split('id="walkthrough"', 1)[1]
+        self.assertIn(f'posted {blind}, so calls another {raised - blind}', hand)
+        self.assertIn(f'button bets {flop} and the big blind calls {flop}', hand)
 
     def test_side_pots_call_and_tournament_arithmetic(self):
         main=1000*3; side=(2500-1000)*2; refund=4000-2500

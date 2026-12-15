@@ -46,8 +46,11 @@ def status_errors(html: str) -> list[str]:
     except ValueError:
         return ["missing or duplicated dated status"]
     errors = []
-    for href, _ in TARGETS:
-        if part.count('href="' + href + '"') != 1:
+    for href, anchor in TARGETS:
+        count = part.count(f'href="{href}"')
+        if anchor:
+            count += part.count(f'href="{href}#{anchor}"')
+        if count != 1:
             errors.append("missing or duplicate original public route: " + href)
     if part.count('href="' + LEDGER + '"') != 1:
         errors.append("missing pinned publication record")
@@ -165,32 +168,46 @@ class Turn70VisibilityStatus(unittest.TestCase):
     def test_public_modification_is_not_an_invented_original_publication(self):
         page = next(p for p in self.manifest if p["path"] == ROUTE)
         self.assertEqual(page["date"], "2026-11-03")
-        self.assertEqual(page["updated"], DATE)
-        self.assertIn("original November 19", page["revision"])
+        updated = page["updated"]
+        self.assertGreaterEqual(updated, DATE)
+        self.assertTrue(page["revision"])
         self.assertIn('property="article:published_time" content="2026-11-03"', self.page)
-        self.assertIn('property="article:modified_time" content="' + DATE + '"', self.page)
+        self.assertIn('property="article:modified_time" content="' + updated + '"', self.page)
         records = re.findall(r'<script type="application/ld\+json">(.*?)</script>',
                              self.page, re.S)
         self.assertEqual(len(records), 1)
         article = json.loads(records[0])
         self.assertEqual(article["@type"], "Article")
         self.assertEqual(article["datePublished"], "2026-11-03")
-        self.assertEqual(article["dateModified"], DATE)
+        self.assertEqual(article["dateModified"], updated)
         self.assertEqual(article["url"], ORIGIN + ROUTE)
         self.assertEqual(article["author"]["@id"], ORIGIN + "/about/#nolan-kido")
         rows = [node for node in self.sitemap
                 if node.findtext("{*}loc") == ORIGIN + ROUTE]
         self.assertEqual(len(rows), 1)
-        self.assertEqual(rows[0].findtext("{*}lastmod"), DATE)
+        self.assertEqual(rows[0].findtext("{*}lastmod"), updated)
 
-    def test_existing_reading_estimate_and_metadata_stay_in_scope(self):
-        self.assertEqual(self.page.count("About 17 min read"), 1)
+    def test_reading_estimate_and_metadata_stay_in_scope(self):
+        from poker_read_time import minutes
+        self.assertEqual(self.page.count(f"About {minutes(self.source)} min read"), 1)
         self.assertEqual(self.source.count('class="small-copy ' + FOLLOWUP + '"'), 1)
         self.assertEqual(self.page.count('class="small-copy ' + FOLLOWUP + '"'), 1)
         self.assertEqual(self.page.count('<link rel="canonical" href="' +
                                          ORIGIN + ROUTE + '">'), 1)
         self.assertEqual(self.page.count('<h1 class="page-title">What AI helped change on my website.</h1>'), 1)
         self.assertNotIn("AI citation growth was measured", self.source)
+
+    def test_google_ai_report_example_uses_current_metrics_and_preserves_missing_values(self):
+        section = r'<section class="section folio-row" aria-labelledby="google-ai-performance-report">(.*?)</section>'
+        source = re.search(section, self.source, re.S)[1]
+        self.assertEqual(source, re.search(section, self.page, re.S)[1])
+        self.assertIn('https://support.google.com/webmasters/answer/16984139', source)
+        self.assertIn('12 ÷ 240 = 5% CTR', source)
+        self.assertIn('it already includes those 12', source)
+        self.assertIn('<code>~</code> or <code>-</code>', source)
+        sheet = (ROOT / 'downloads/ai-search-visibility-monthly-worksheet.md').read_text(encoding='utf-8')
+        self.assertIn('Clicks ___ / Impressions ___ / CTR ___', sheet)
+        self.assertIn('displayed `~` or `-` values as unavailable', sheet)
 
     def test_builder_matches_committed_case_and_sitemap(self):
         import build

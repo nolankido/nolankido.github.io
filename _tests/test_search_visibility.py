@@ -19,6 +19,7 @@ import poker_content
 import public_identity
 import presentation
 import search_visibility as search
+from sitemap_contract import IMAGE, IMAGE_LOC, NS
 import visibility_discovery_history
 import turn12_cross_platform_history
 from search_audit_fixture import complete_audit_fixture
@@ -125,7 +126,11 @@ class SearchVisibilityTests(unittest.TestCase):
         actual_images = {
             'ai-book-continuity-checker': ('/assets/projects/preflight-holmes-report.png', 1200, 1349),
             'dinner-on-time': ('/assets/projects/dinner-on-time-preview.jpg', 2400, 1396),
+            'rightsreceipt-case': ('/assets/projects/rightsreceipt-harbor.svg', 1200, 720),
         }
+        sitemap = ET.fromstring(self.outputs[Path('sitemap.xml')])
+        sitemap_images = {row.findtext(NS + 'loc'): [entry.findtext(IMAGE_LOC) for entry in row.findall(IMAGE)]
+                          for row in sitemap if row.findall(IMAGE)}
         seen = set()
         for p in self.pages:
             document=check_search.Document(self.outputs[build.output_path(p['path'])])
@@ -141,6 +146,7 @@ class SearchVisibilityTests(unittest.TestCase):
                     self.assertEqual(len(visible), 1)
                     self.assertEqual((visible[0].get('width'), visible[0].get('height')), (str(width), str(height)))
                     self.assertTrue((ROOT / path.lstrip('/')).is_file())
+                    self.assertEqual(sitemap_images.get(schema['url']), [image['url']])
                     seen.add(p['id'])
                 else:
                     self.assertNotIn('image', schema)
@@ -152,6 +158,29 @@ class SearchVisibilityTests(unittest.TestCase):
         self.assertTrue(app['isAccessibleForFree'])
         self.assertNotIn('offers',app)
         self.assertNotIn('aggregateRating',app)
+
+    def test_browser_tools_credit_the_shared_site_creator(self):
+        about = check_search.Document(self.outputs[Path('about/index.html')]).schemas[0]
+        person_id = about['mainEntity']['@id']
+        applications = {
+            '/technology/task-brief/': 'WebApplication',
+            '/technology/should-i-use-ai/': 'WebApplication',
+            '/technology/ai-time-savings/': 'WebApplication',
+            '/poker/study-calculators/': 'WebApplication',
+            '/creative/incremental-game-loop/': 'SoftwareApplication',
+            '/creative/incremental-upgrade-payback/': 'SoftwareApplication',
+        }
+        for route, app_type in applications.items():
+            with self.subTest(route=route):
+                html = self.outputs[build.output_path(route)]
+                app = check_search.Document(html).schemas[0]['mainEntity']
+                self.assertEqual(app['@type'], app_type)
+                self.assertEqual(app['url'], self.site['url'] + route)
+                self.assertEqual(app['creator']['@id'], person_id)
+                self.assertTrue(app['isAccessibleForFree'])
+                self.assertNotIn('aggregateRating', app)
+        poker = self.outputs[Path('poker/study-calculators/index.html')]
+        self.assertIn('<a href="/about/" rel="author">Nolan Kido</a>', poker)
 
     def test_new_evidence_routes_reuse_real_work(self):
         tech=self.outputs[Path('technology/index.html')]
@@ -226,6 +255,7 @@ class SearchVisibilityTests(unittest.TestCase):
                 ('<meta name="robots" content="noindex"><meta name="robots" content="index,follow">',
                  'Duplicate search metadata (robots)'),
                 ('<meta name="Googlebot" content="noindex">', 'crawl policy (googlebot)'),
+                ('<meta name="robots" content="nosnippet">', 'Google text snippet blocked by robots meta (nosnippet)'),
                 ('<meta property="og:title" content="Unreviewed title">', 'Duplicate search metadata (og:title)'),
             )
             for added, expected in mutations:
@@ -240,5 +270,40 @@ class SearchVisibilityTests(unittest.TestCase):
             target.write_text(changed, encoding='utf-8')
             self.assertIn('/: Twitter title must match search title',
                           check_search.audit(root, [page], self.site['url'])['errors'])
+
+    def test_search_audit_rejects_snippet_blocker_on_standalone_page(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            complete_audit_fixture(root, ROOT, [])
+            origin = self.site['url']
+            self.assertEqual(check_search.audit(root, [], origin)['errors'], [])
+            target = root / 'poker/10bb/index.html'
+            raw = target.read_text(encoding='utf-8')
+            tag = '<meta name="googlebot" content="max-snippet:0">'
+            target.write_text(raw.replace('</head>', tag + '</head>', 1), encoding='utf-8')
+            report = check_search.audit(root, [], origin)
+            self.assertEqual(report['status'], 'fail')
+            self.assertEqual(report['errors'], [
+                '/poker/10bb/: Google text snippet blocked by googlebot meta (max-snippet:0)'])
+
+    def test_search_audit_requires_accessible_standalone_share_image(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            complete_audit_fixture(root, ROOT, [])
+            target = root / 'poker/10bb/index.html'
+            raw = target.read_text(encoding='utf-8')
+            mutations = (
+                (r'<meta property="og:image:alt"[^>]*>', '',
+                 'Sharing images need matching, nonempty alternative text'),
+                (r'(<meta property="og:image:width" content=")1200', r'\g<1>600',
+                 'Sharing image metadata must declare a 1200 by 630 PNG'),
+            )
+            for pattern, replacement, error in mutations:
+                with self.subTest(pattern=pattern):
+                    changed, count = re.subn(pattern, replacement, raw)
+                    self.assertEqual(count, 1)
+                    target.write_text(changed, encoding='utf-8')
+                    self.assertEqual(check_search.audit(root, [], self.site['url'])['errors'],
+                                     ['/poker/10bb/: ' + error])
 
 if __name__=='__main__':unittest.main()

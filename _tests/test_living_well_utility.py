@@ -22,6 +22,8 @@ SLUGS = {
     'reflection-with-your-judgment-intact', 'did-the-tool-actually-help',
 }
 OLD_READING_DIGEST = '79d2ae896b9ac0cdaf5ae2d585b5022107a6477c051a4a83bac5fd0a511ce0bb'
+DOCUMENT_GUIDE = 'find-the-document-you-need'
+NAPS2_OCR = 'https://www.naps2.com/doc/ocr'
 
 class UtilityTests(unittest.TestCase):
     @classmethod
@@ -44,6 +46,9 @@ class UtilityTests(unittest.TestCase):
                 previous = self.previous[slug]
                 if slug in {'technology-for-real-life','did-the-tool-actually-help'}:
                     self.assertEqual(previous['updated'], '2026-10-14'); self.assertTrue(previous['revision'])
+                elif slug == DOCUMENT_GUIDE:
+                    self.assertEqual(e['updated'], '2026-12-07')
+                    self.assertTrue(e['revision'])
                 else: self.assertNotIn('updated', previous)
                 if slug in subsequent_changes.SLUGS:
                     self.assertEqual(e['updated'], '2026-10-28')
@@ -89,13 +94,24 @@ class UtilityTests(unittest.TestCase):
             self.assertIn('Prepared with AI assistance', page)
             for s in e.get('sources', []):
                 self.assertTrue(s['url'].startswith('https://'))
-                self.assertEqual(s['checked'], '2026-10-10')
+                self.assertEqual(s['checked'], e['updated'] if s['url'] == NAPS2_OCR else '2026-10-10')
                 self.assertIn('href="' + escape(s['url'], quote=True) + '"', page)
                 self.assertIn(escape(s['note']), page)
                 self.assertIn('href="#sources-and-context"', page)
             self.assertNotRegex(page, r'<(?:form|input|textarea|iframe)\b')
             self.assertEqual(re.findall(r'<script[^>]+src="([^"]+)"', page), ['/assets/page-sharing.js?v=' + hashlib.sha256((ROOT / 'assets/page-sharing.js').read_bytes()).hexdigest()[:12], 'https://cloud.umami.is/script.js'])
             self.assertNotIn(chr(0x2014), page)
+
+    def test_scanned_pdf_steps_and_verification_worksheet_are_connected(self):
+        route = '/living-well/' + DOCUMENT_GUIDE + '/'
+        entry = self.entries[DOCUMENT_GUIDE]
+        page = self.outputs[build.output_path(route)]
+        self.assertIn('<h2 id="part-6">How do you make a scanned PDF searchable?</h2>', page)
+        self.assertIn('<h2 id="part-5">Keep access and recovery simple</h2>', page)
+        self.assertIn('href="' + route + '#part-6"', self.outputs[Path('living-well/make-digital-reading-easier/index.html')])
+        self.assertIn('"dateModified": "' + entry['updated'] + '"', page)
+        sheet = self.outputs[Path('downloads/living-well-' + DOCUMENT_GUIDE + '.txt')]
+        self.assertIn('Printed word found by searching the saved PDF, if needed:', sheet)
 
     def test_illustrative_arithmetic_counts_setup_checking_and_maintenance(self):
         original = 6 * 5

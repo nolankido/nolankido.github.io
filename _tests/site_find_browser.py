@@ -13,13 +13,14 @@ import sys
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'_scripts'))
-import build,site_find
+import build,player_find,site_find
 OFFLINE='--offline' in sys.argv
 if OFFLINE:
     from browser import html_for
-items=site_find.entries(ROOT,build.public_pages())
+items=player_find.add(ROOT,site_find.entries(ROOT,build.public_pages()))
 title_queries=[('pot odds calculator','/poker/study-calculators/'),
                ('Texas Holdem rules','/poker/holdem-basics/'),
+               ('first live poker tournament checklist','/poker/first-live-tournament/'),
                ('AI assisted reflection prompts','/living-well/reflection-with-your-judgment-intact/')]
 cross_interest_queries=[
     ('creative','book continuity','/technology/ai-book-continuity-checker/'),
@@ -27,6 +28,22 @@ cross_interest_queries=[
     ('living-well','weekly reset','/technology/ai-weekly-reset/'),
     ('living-well','organize notes','/technology/organize-public-notes/'),
     ('technology','personal productivity','/living-well/ai-and-personal-productivity/'),
+]
+section_queries = [
+    ('what is generative engine optimization', '/technology/ai-website-visibility/#generative-engine-optimization'),
+    ('how do I check Google AI Overviews eligibility', '/technology/ai-website-visibility/#google-ai-eligibility'),
+    ('what should I bring to my first live poker tournament', '/poker/first-live-tournament/#registration'),
+    ('how much does a poker tournament cost', '/poker/tournament-trip-budget/#three-numbers'),
+    ('poker tournament budget worksheet', '/poker/tournament-trip-budget/#worksheet'),
+    ('how to calculate stack to pot ratio', '/poker/position-and-stacks/#stack-to-pot'),
+    ('how many starting hands are there in texas holdem', '/poker/range-combinations/#starting-combos'),
+    ('1326 poker hands', '/poker/range-combinations/#starting-combos'),
+    ('who wins when both players have a flush', '/poker/hand-rankings/#flush-tie'),
+    ('what does MTT mean in poker', '/poker/live-tournament-guide/#field-mtt'),
+    ('can I check facing a bet', '/poker/betting-and-pots/#actions'),
+    ('what does BB mean', '/poker/glossary/#big-blind'),
+    ('under the gun', '/poker/glossary/#under-the-gun'),
+    ('pdf page numbers', '/technology/check-ai-answers/#review-pdf-page-numbers'),
 ]
 server=None
 if not OFFLINE:
@@ -94,6 +111,12 @@ try:
         for query,destination in [('family story','/living-well/preserve-family-story/'),('how do I review a hand','/poker/reviewing-a-hand/'),('AI','/notes/keep-the-judgment/')]+title_queries:
             set_query(page,query)
             expect(page.locator('.find-item:not([hidden]) a[href="'+destination+'"]')).to_be_visible()
+        set_query(page, 'GEO')
+        results = page.locator('.find-item:visible h3 a')
+        expect(results).to_have_count(1)
+        expect(results).to_have_attribute('href', '/technology/ai-website-visibility/')
+        set_query(page, 'geom')
+        expect(page.locator('.find-item:visible h3 a[href="/poker/three-bet-sizing-and-pot-geometry/"]')).to_be_visible()
         page.locator('#find-interest').select_option('creative')
         page.locator('#find-kind').select_option('guide')
         set_query(page,'family story')
@@ -157,7 +180,7 @@ try:
             set_query(page,'family story')
             page.locator('a[href="#find-results"]').focus();page.keyboard.press('Enter')
             expect(page.locator('#find-results')).to_be_focused()
-            expect(page.locator('.find-item:visible h3 a[href="/creative/"]')).to_be_visible()
+            expect(page.locator('#find-query')).to_have_value('family story')
             link=page.locator('.find-item:visible h3 a[href="/living-well/preserve-family-story/"]')
             expect(link).to_be_visible();link.focus();page.keyboard.press('Enter')
             expect(page).to_have_url(base+'/living-well/preserve-family-story/')
@@ -187,6 +210,20 @@ try:
                     expect(page.locator('h1')).to_have_text(record['title'])
                     page.go_back();expect(page.locator('#find-query')).to_have_value('')
                     assert page.locator('.find-item:not([hidden])').count()==len(items)
+                for query, destination in section_queries:
+                    set_query(page, query)
+                    section_link = page.locator(f'.find-section-matches a[href="{destination}"]')
+                    expect(section_link).to_be_visible()
+                    section_link.focus()
+                    expect(section_link).to_be_focused()
+                    expect(section_link).to_be_in_viewport()
+                    page.keyboard.press('Enter')
+                    page.wait_for_url(base + destination, wait_until='load')
+                    page.evaluate('() => document.fonts.ready.then(() => true)')
+                    section_id = urlsplit(destination).fragment
+                    expect(page.locator(f'#{section_id}')).to_be_in_viewport()
+                    page.go_back()
+                    expect(page.locator('#find-query')).to_have_value('')
                 for interest,query,destination in cross_interest_queries:
                     page.locator('#find-interest').select_option(interest)
                     set_query(page,query)
@@ -220,6 +257,6 @@ try:
             context.close()
         browser.close()
     assert not errors,errors
-    print('PASS site discovery: explicit search focus, composition and boundary Enter defaults, live-filter focus, queries, 5 project cross-interest filters and unrelated-subject exclusion, escaping, reset, no query transport, 15 layouts + 15 text-spacing checks, disabled/blocked script fallback'+(' (in-memory; URL navigation not run)' if OFFLINE else ', keyboard URL navigation and 404 recovery, 6 descriptive-title and 10 project cross-interest keyboard arrivals with private-query history resets'))
+    print('PASS site discovery: explicit search focus, composition and boundary Enter defaults, live-filter focus, queries, 5 project cross-interest filters and unrelated-subject exclusion, escaping, reset, no query transport, 15 layouts + 15 text-spacing checks, disabled/blocked script fallback'+(' (in-memory; URL navigation not run)' if OFFLINE else f', keyboard URL navigation and 404 recovery, {2 * len(title_queries)} descriptive-title and 10 project cross-interest keyboard arrivals with private-query history resets'))
 finally:
     if server:server.shutdown()

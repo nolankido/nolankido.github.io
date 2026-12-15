@@ -178,7 +178,7 @@
     <item>
       <title>What AI helped change on my website.</title>
       <link>https://nolankido.com/technology/ai-website-visibility/</link>
-      <description>Did 25 SEO and AI visibility improvements work? Nolan Kido separates verified live files from unmeasured search clicks and citations, with a free follow-up method.</description>
+      <description>Audit AI answer citations with a free offline checker. Read Google AI Search clicks, impressions, and CTR alongside a documented 25-turn website project.</description>
       <guid isPermaLink="true">https://nolankido.com/technology/ai-website-visibility/</guid>
       <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/technology/feed.xml">Nolan Kido | Practical AI writing</source>
@@ -202,7 +202,7 @@
     <item>
       <title>Running local AI on an 18-inch gaming laptop.</title>
       <link>https://nolankido.com/technology/local-ai-gaming-laptop/</link>
-      <description>A practical Windows guide to Ollama and LM Studio on an MSI gaming laptop: setup, privacy boundaries, repeatable tests, and what remains unmeasured.</description>
+      <description>Run local AI on a Windows gaming laptop with Ollama or LM Studio. Check GPU loading and measure tokens per second with a repeatable local test.</description>
       <guid isPermaLink="true">https://nolankido.com/technology/local-ai-gaming-laptop/</guid>
       <pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/technology/feed.xml">Nolan Kido | Practical AI writing</source>
@@ -210,7 +210,7 @@
     <item>
       <title>Using AI to check continuity across a book series.</title>
       <link>https://nolankido.com/technology/ai-book-continuity-checker/</link>
-      <description>Can AI find book continuity errors? Nolan Kido's Preflight test found 8 of 20 planted changes after rescoring. See its misses and a free author review log.</description>
+      <description>See how Preflight traces possible book continuity errors to source passages. In one test, it found 8 of 20 planted changes after rescoring.</description>
       <guid isPermaLink="true">https://nolankido.com/technology/ai-book-continuity-checker/</guid>
       <pubDate>Tue, 27 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/technology/feed.xml">Nolan Kido | Practical AI writing</source>
@@ -234,7 +234,7 @@
     <item>
       <title>Building a local AI review reply tool.</title>
       <link>https://nolankido.com/technology/local-ai-review-replies/</link>
-      <description>Can AI safely draft customer review replies? Nolan Kido's Review Reply Writer separates customer details, owner policy and final approval. Free checklist.</description>
+      <description>See how Review Reply Writer drafts customer review replies with Gemma and Ollama. Free checklist for reviewing and approving the exact reply before posting.</description>
       <guid isPermaLink="true">https://nolankido.com/technology/local-ai-review-replies/</guid>
       <pubDate>Tue, 27 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/technology/feed.xml">Nolan Kido | Practical AI writing</source>
@@ -274,7 +274,7 @@
     <item>
       <title>What does a $400 poker tournament really cost?</title>
       <link>https://nolankido.com/poker/tournament-trip-budget/</link>
-      <description>Plan a poker tournament trip budget: three worked $400 WSOP Circuit examples separate entry fees, travel, hotels, meals, re-entry reserves, time and actual profit.</description>
+      <description>Estimate poker tournament costs with a free budget worksheet and three $400 WSOP Circuit examples covering travel, hotels, meals and re-entry reserves.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/tournament-trip-budget/</guid>
       <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>
@@ -418,7 +418,7 @@
     <item>
       <title>How to check an AI answer.</title>
       <link>https://nolankido.com/technology/check-ai-answers/</link>
-      <description>Check AI answers, citations, math and code against independent evidence. Includes a sourced Google AI Overviews example, a fictional poker-call claim audit and a private checklist.</description>
+      <description>Use a free AI fact-checking checklist to verify citations, recalculate math, and test code. Follow worked examples and download the one-page checklist.</description>
       <guid isPermaLink="true">https://nolankido.com/technology/check-ai-answers/</guid>
       <pubDate>Mon, 12 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/technology/feed.xml">Nolan Kido | Practical AI writing</source>
@@ -426,7 +426,7 @@
     <item>
       <title>Check an AI summary against its source.</title>
       <link>https://nolankido.com/technology/check-ai-summary/</link>
-      <description>Check an AI summary claim by claim. Compare a fictional source, six annotated problems, and a repaired draft, then use the free source-review checklist.</description>
+      <description>Check an AI summary for unsupported claims and omissions. Follow six annotated problems, compare repaired drafts, and download the source-review checklist.</description>
       <guid isPermaLink="true">https://nolankido.com/technology/check-ai-summary/</guid>
       <pubDate>Mon, 12 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/technology/feed.xml">Nolan Kido | Practical AI writing</source>
@@ -466,7 +466,7 @@
     <item>
       <title>Find the document you need without uploading your whole life</title>
       <link>https://nolankido.com/living-well/find-the-document-you-need/</link>
-      <description>A small, privacy-conscious method for capturing, naming, finding, and checking an ordinary document before asking AI to interpret it.</description>
+      <description>Find and check ordinary documents, make scanned PDFs searchable with OCR, and keep a simple filename and private index.</description>
       <guid isPermaLink="true">https://nolankido.com/living-well/find-the-document-you-need/</guid>
       <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/living-well/feed.xml">Nolan Kido Living Well</source>
@@ -746,7 +746,7 @@
     <item>
       <title>Read poker advice without borrowing its certainty.</title>
       <link>https://nolankido.com/poker/evaluating-poker-advice/</link>
-      <description>Evaluate poker solver charts, videos and tournament advice. Check a 10 BB bubble example where chip pot odds and modeled ICM prize equity differ, and audit an AI answer about the call.</description>
+      <description>Learn what GTO means in poker and check solver assumptions. Follow a 10 BB bubble example where chip pot odds and modeled ICM prize equity differ.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/evaluating-poker-advice/</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>
@@ -770,7 +770,7 @@
     <item>
       <title>Your first live tournament, without the guesswork.</title>
       <link>https://nolankido.com/poker/first-live-tournament/</link>
-      <description>Prepare for registration, finding your seat, asking procedural questions, and leaving with one useful observation.</description>
+      <description>Use a six-step checklist for your first live poker tournament. Check costs, registration, seating and table procedures with a free event planner.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/first-live-tournament/</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>
@@ -786,7 +786,7 @@
     <item>
       <title>The live tournament field guide.</title>
       <link>https://nolankido.com/poker/live-tournament-guide/</link>
-      <description>Seven practical guides for choosing an event, preparing for tournament day, recording completed hands and evaluating study resources.</description>
+      <description>Learn how a multi-table tournament (MTT) works. Use eight guides to compare costs, register, handle table moves and review hands after play.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/live-tournament-guide/</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>
@@ -834,7 +834,7 @@
     <item>
       <title>Poker math: the right number for the right question.</title>
       <link>https://nolankido.com/poker/poker-math-reference/</link>
-      <description>Compare call prices, pure-bluff thresholds, minimum defense frequency and pot-limit raises with exact worked examples and a portable reference.</description>
+      <description>Work through pot odds, bluff thresholds, minimum defense frequency, pot-limit raises, and a straight and flush combo draw.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/poker-math-reference/</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>
@@ -912,9 +912,9 @@
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>
     </item>
     <item>
-      <title>Check the calculation. Keep the assumptions.</title>
+      <title>Poker Study Calculators</title>
       <link>https://nolankido.com/poker/study-calculators/</link>
-      <description>Three local-only, study-purpose calculators for call thresholds, pure-bluff fold rates and pot-limit raise accounting.</description>
+      <description>Use free poker study calculators for pot odds, break-even bluff rates and pot-limit raise sizes. See worked examples with no sign-up.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/study-calculators/</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>
@@ -962,7 +962,7 @@
     <item>
       <title>Pot odds, with the assumptions visible.</title>
       <link>https://nolankido.com/poker/pot-odds-workshop/</link>
-      <description>Price calls and raises, distinguish draw probabilities from equity, and test the assumptions behind a bluff or call.</description>
+      <description>Calculate the equity needed to call from the call amount and final pot. Work through fictional poker hands with bets, raises, draws and bluffs.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/pot-odds-workshop/</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>
@@ -978,7 +978,7 @@
     <item>
       <title>From possible hands to weighted ranges.</title>
       <link>https://nolankido.com/poker/range-combinations/</link>
-      <description>Count physical combinations, remove known cards, weight betting frequencies and test a fictional river range.</description>
+      <description>Count 1,326 Texas Hold’em starting-hand combinations across 169 chart labels. See how blockers and betting frequencies change a fictional poker range.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/range-combinations/</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>
@@ -1058,7 +1058,7 @@
     <item>
       <title>Bets, calls, and side pots.</title>
       <link>https://nolankido.com/poker/betting-and-pots/</link>
-      <description>Read the amount a player actually adds, understand why a short stack can still win, and keep the pot separate from the size of a wager.</description>
+      <description>Learn when you can check in Texas Hold’em and how much to call when facing a bet. Follow examples of raises, side pots, folded chips and uncalled bets.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/betting-and-pots/</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>
@@ -1074,7 +1074,7 @@
     <item>
       <title>Poker terms, in plain language.</title>
       <link>https://nolankido.com/poker/glossary/</link>
-      <description>Forty-eight short entries grouped by what you are trying to understand. Use the topic links, or your browser’s Find command, to look up a word without reading everything.</description>
+      <description>Look up 48 poker terms, including BB, UTG, check-raise and pot odds. Learn how to read stack sizes in big blinds and tell a blind from an ante.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/glossary/</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>
@@ -1082,7 +1082,7 @@
     <item>
       <title>Which hand wins?</title>
       <link>https://nolankido.com/poker/hand-rankings/</link>
-      <description>A visual reference to the ten familiar hand labels, followed by the kicker, shared-board, and ace-low situations that often confuse new viewers.</description>
+      <description>Compare Texas Hold'em hands with an illustrated ranking chart. See which kickers count, how to compare two flushes and when players split the pot.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/hand-rankings/</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>
@@ -1090,7 +1090,7 @@
     <item>
       <title>One hand, from deal to showdown.</title>
       <link>https://nolankido.com/poker/holdem-basics/</link>
-      <description>Follow a complete hand, learn who acts when, and see why winning the pot is different from winning the same amount in profit.</description>
+      <description>Learn the four Texas Hold’em betting rounds, when community cards are dealt, and who acts first. Follow a complete hand with every pot total.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/holdem-basics/</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>
@@ -1106,7 +1106,7 @@
     <item>
       <title>Why does the seat matter?</title>
       <link>https://nolankido.com/poker/position-and-stacks/</link>
-      <description>Follow position, heads-up action order, effective stacks and stack-to-pot ratio without mistaking a seat label for a strategy.</description>
+      <description>Learn poker position and heads-up action order. Calculate stack-to-pot ratio (SPR) from chips remaining and pot size with worked examples.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/position-and-stacks/</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>
@@ -1146,7 +1146,7 @@
     <item>
       <title>What is happening at the table?</title>
       <link>https://nolankido.com/poker/table-etiquette/</link>
-      <description>Understand floor calls, chip declarations, the clock and spectator boundaries without judging an entire live hand from a short edited clip.</description>
+      <description>Learn when one oversized chip counts as a call or a bet, why dealers call the floor, and how clocks and spectator rules work in live tournament poker.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/table-etiquette/</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>
@@ -1162,7 +1162,7 @@
     <item>
       <title>How a tournament unfolds.</title>
       <link>https://nolankido.com/poker/tournaments/</link>
-      <description>Understand the changing blinds, the money bubble, re-entries, and the difference between a large chip stack and a cash result.</description>
+      <description>Learn how tournament blinds and big blind antes affect the pot and the cost of a call. Understand the money bubble, payouts, and re-entries.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/tournaments/</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>

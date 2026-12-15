@@ -38,6 +38,10 @@ const tie = calculate({...example, seconds:35});
 assert.equal(tie.pencil, tie.routine);
 assert.deepEqual(tie.leaders, ['Buy sharper pencil', 'Buy daily routine']);
 assert.match(formatScenario({...example, seconds:35}, tie), /The upgrades tie/);
+const oneMinuteTie = calculate({...example, taps:45});
+assert.deepEqual([oneMinuteTie.noBuy, oneMinuteTie.pencil, oneMinuteTie.routine], [70, 105, 105]);
+assert.equal(calculate({...example, taps:44}).routineMinusPencil, 1);
+assert.equal(calculate({...example, taps:46}).routineMinusPencil, -1);
 
 const none = calculate({...example, bank:5});
 assert.equal(none.noBuy, 25);

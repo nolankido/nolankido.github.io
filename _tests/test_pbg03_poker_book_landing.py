@@ -5,6 +5,7 @@ actual browser geometry; it verifies structures and invariants only.
 """
 from __future__ import annotations
 
+from hashlib import sha256
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -74,6 +75,8 @@ class PokerBookLandingTests(unittest.TestCase):
     def setUpClass(cls):
         cls.html = read(BOOK)
         cls.css = read(STYLE)
+        version = sha256((ROOT / STYLE).read_bytes()).hexdigest()[:12]
+        cls.css_href = f'href="/{STYLE}?v={version}"'
 
     def test_poker_book_source_and_public_bytes_are_identical(self):
         self.assertEqual(read(SOURCE), self.html)
@@ -146,9 +149,7 @@ class PokerBookLandingTests(unittest.TestCase):
             self.assertNotIn(invalid, book)
 
     def test_320px_reflow_and_accessible_focus_are_supported_by_css(self):
-        self.assertEqual(
-            self.html.count('href="/assets/book-reader-journey.css?v=20261124-turn111"'),
-            1)
+        self.assertEqual(self.html.count(self.css_href), 1)
         for token in (".page-book-how-to-play-no-limit-texas-holdem",
                       ".poker-book-free-start a:focus-visible",
                       "min-height: 44px", "@media (max-width: 760px)",
@@ -162,7 +163,7 @@ class PokerBookLandingTests(unittest.TestCase):
         other = read("books/one-workflow-at-a-time/index.html")
         self.assertNotIn("poker-book-hero-actions", other)
         self.assertIn("B0HRQNCP7Y", other)
-        self.assertIn('href="/assets/book-reader-journey.css?v=20261124-turn111"', other)
+        self.assertIn(self.css_href, other)
 
     def test_negative_controls_detect_bad_amazon_link_and_missing_example(self):
         self.assertTrue(audit_problems(self.html.replace(AMAZON, "https://example.invalid/", 1)))

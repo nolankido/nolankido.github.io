@@ -14,6 +14,8 @@ import local_laptop_case
 import reply_audit_case
 import book_pages
 import tenbb_companion
+from search_metadata_contract import google_header_blockers
+from sitemap_contract import inspect_sitemap
 import time
 import urllib.error
 import urllib.request
@@ -136,6 +138,7 @@ def targets(root: Path = ROOT) -> dict[str, tuple[int, bytes]]:
     assets += ['assets/practical-ai-path.css', 'downloads/practical-ai-workbook.txt']
     assets += ['assets/visibility-projects.css', 'assets/projects/preflight-holmes-report.png',
                'downloads/book-continuity-editorial-review-log.md',
+               'downloads/preflight-quote-coverage.py',
                'assets/projects/preflight-LICENSE.txt', 'assets/projects/dinner-on-time-preview.jpg',
                'assets/projects/rightsreceipt-harbor.svg',
                'downloads/rightsreceipt-local-software-acceptance.md',
@@ -216,6 +219,7 @@ def targets(root: Path = ROOT) -> dict[str, tuple[int, bytes]]:
     assets += ['assets/nolan-kido-identity.jsonld']
     sharing = build.presentation.load(root, pages)
     assets += sorted({card['src'].lstrip('/') for card in [sharing['default'], *sharing['pages'].values()]})
+    assets.append(tenbb_companion.PREVIEW)
     catalog = build.poker_content.load(root)
     assets += sorted({e['image']['src'].lstrip('/') for e in catalog['entries'] if e.get('image')})
     for path in assets:
@@ -235,6 +239,7 @@ class SameOriginRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def check(route: str, expected: tuple[int, bytes]) -> tuple[bool, str]:
+    """Verify the registered GET response and Google search policy for sitemap URLs."""
     if not route.startswith('/') or route.startswith('//') or '?' in route or '#' in route:
         return False, 'Invalid local route'
     request = urllib.request.Request(ORIGIN + route + '?release-check=' + str(time.time_ns()), headers={
@@ -249,6 +254,7 @@ def check(route: str, expected: tuple[int, bytes]) -> tuple[bool, str]:
         with response:
             status, body = response.code, response.read(LIMIT + 1)
             final_url = urlsplit(response.geturl())
+            robots_headers = response.headers.get_all('X-Robots-Tag', ()) if status == 200 else ()
         if status != expected[0]:
             return False, 'HTTP ' + str(status) + ', expected ' + str(expected[0])
         # Same-origin redirects may still serve identical bytes from another
@@ -259,6 +265,13 @@ def check(route: str, expected: tuple[int, bytes]) -> tuple[bool, str]:
             return False, 'HTTP ' + str(status) + '; final URL changed registered route'
         if body != expected[1]:
             return False, 'Response bytes do not match the checked-out release'
+        blockers = google_header_blockers(robots_headers)
+        if blockers:
+            _, canonicals, sitemap_errors = inspect_sitemap(ROOT / 'sitemap.xml')
+            if sitemap_errors:
+                return False, 'Cannot verify X-Robots-Tag against the release sitemap: ' + sitemap_errors[0]
+            if ORIGIN + route in canonicals:
+                return False, f'HTTP {status}; X-Robots-Tag blocks Google indexing or snippets ({", ".join(blockers)})'
         return True, 'HTTP ' + str(status) + '; exact release bytes'
     except (OSError, urllib.error.URLError) as error:
         return False, type(error).__name__

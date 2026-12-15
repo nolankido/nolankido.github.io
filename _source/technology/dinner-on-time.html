@@ -33,7 +33,21 @@
     </ul>
     <p>The fifty-minute disruption is an input. The later serving target is a choice. Comparing the affected future steps makes that choice easier to inspect: the person can ask what moves, what remains underway, and whether the proposal still fits the meal they want to make.</p>
     <p>Readiness needs its own answer. A timer reaching its estimate cannot establish that a person has finished the task. Keeping a confirmation separate from the clock is a useful pattern for household plans, project checklists, and any workflow where the software has only part of the information.</p>
-    <p>A saved recap serves a different purpose again. It gives the person something to inspect after leaving and returning. Recovery belongs in the design of a useful tool because interruptions are part of using it.</p>
+    <p>A saved recap serves a different purpose again. It gives the person something to inspect after leaving and returning. Recovery belongs in the design of a useful tool because interruptions are part of using it. <a href="#dinner-reschedule-test">Try a rescheduling test with exact times</a>.</p>
+  </div>
+</section>
+<section class="section folio-row" aria-labelledby="dinner-reschedule-test">
+  <div class="section-meta"><p class="section-label">Worked test / Fictional schedule</p></div>
+  <div class="section-content prose">
+    <h2 id="dinner-reschedule-test">How do you test a scheduling app after a delay?</h2>
+    <p>Set a delay with a result you can calculate by hand. Check the new times, the progress already recorded, and when the new target takes effect.</p>
+    <p>In this fictional schedule, prep started at <strong>6:00 p.m.</strong> and is on track to finish by 6:10. The 15-minute oven step is scheduled for 6:10. Plating takes 5 minutes after the oven step, so serving is set for <strong>6:30 p.m.</strong> At 6:05, mark the oven unavailable until 6:25.</p>
+    <ol>
+      <li><strong>Check the new proposal.</strong> The oven step can now run from 6:25 to 6:40. Plating can finish at <strong>6:45 p.m.</strong> The recorded 6:00 prep start stays intact.</li>
+      <li><strong>Check the decision.</strong> Keep 6:30 as the last accepted target while showing 6:45 as the proposed target. Accept 6:45 and confirm that it becomes the active target.</li>
+      <li><strong>Check recovery.</strong> Reload the planner. The recap should show the accepted 6:45 target and the original 6:00 prep start.</li>
+    </ol>
+    <p>Use these expected results as <a href="/technology/task-brief/#brief-acceptance-criteria">acceptance criteria in a task brief</a> before asking AI to help build or change a planner.</p>
   </div>
 </section>
 <section class="section folio-row" aria-labelledby="dinner-method">

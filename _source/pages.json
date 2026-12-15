@@ -368,10 +368,12 @@
     "path": "/creative/incremental-game-loop/",
     "title": "Build and test an incremental game's first minute.",
     "seo_title": "Incremental Game Design: First-Minute Pacing Lab | Nolan Kido",
-    "description": "Try a free browser-based incremental game design demo, inspect its click and idle upgrade math, and use a blank first-minute playtest worksheet to test pacing.",
+    "description": "Try a free incremental game design demo, compare click and idle upgrades, and track passive production ticks with a first-minute playtest worksheet.",
     "kicker": "Game design / Original playable demonstration",
     "source": "creative/incremental-game-loop.html",
     "date": "2026-11-13",
+    "updated": "2026-12-07",
+    "revision": "Added a passive production tick counter and a worked example for tab switching during a playtest.",
     "creative_article": true
   },
   {
@@ -380,10 +382,11 @@
     "path": "/creative/incremental-upgrade-payback/",
     "title": "Which incremental-game upgrade pays back first?",
     "seo_title": "Incremental Game Upgrade Payback Calculator | Nolan Kido",
-    "description": "Compare click and idle upgrades with a free browser-local payback calculator. Explore the exact break-even math, worked examples, and a blank balancing worksheet.",
+    "description": "Use this free calculator to compare click and idle upgrade payback. Try three worked examples, including the exact 45-tap tie, and get a blank balancing worksheet.",
     "kicker": "Game design / Upgrade economics",
     "source": "creative/incremental-upgrade-payback.html",
     "date": "2026-11-13",
+    "updated": "2026-12-07",
     "creative_article": true
   },
   {
@@ -414,40 +417,41 @@
     "path": "/poker/holdem-basics/",
     "title": "One hand, from deal to showdown.",
     "seo_title": "Texas Hold'em Rules: Deal to Showdown | Nolan Kido",
-    "description": "Follow a complete hand, learn who acts when, and see why winning the pot is different from winning the same amount in profit.",
+    "description": "Learn the four Texas Hold’em betting rounds, when community cards are dealt, and who acts first. Follow a complete hand with every pot total.",
     "kicker": "Poker / Viewer library",
     "source": "poker/holdem-basics.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-10-14",
+    "updated": "2026-12-07",
     "poker_guide": true,
-    "revision": "Connected this short viewer guide to the complete beginner Hold’em guide and foundation lessons."
+    "revision": "Added a betting-round reference and explained how checks, all-ins, and folds affect which streets are dealt."
   },
   {
     "id": "poker-hand-rankings",
     "path": "/poker/hand-rankings/",
     "title": "Which hand wins?",
     "seo_title": "Poker Hand Rankings: Which Hand Wins? | Nolan Kido",
-    "description": "A visual reference to the ten familiar hand labels, followed by the kicker, shared-board, and ace-low situations that often confuse new viewers.",
+    "description": "Compare Texas Hold'em hands with an illustrated ranking chart. See which kickers count, how to compare two flushes and when players split the pot.",
     "kicker": "Poker / Viewer library",
     "source": "poker/hand-rankings.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-10-27",
+    "updated": "2026-12-14",
     "poker_guide": true,
-    "revision": "Connected the showdown explanations to the existing card-building practice and a private correction note."
+    "revision": "Added two flush comparisons with different river cards."
   },
   {
     "id": "poker-betting-and-pots",
     "path": "/poker/betting-and-pots/",
     "title": "Bets, calls, and side pots.",
     "seo_title": "Poker Betting: Calls, Raises and Side Pots | Nolan Kido",
-    "description": "Read the amount a player actually adds, understand why a short stack can still win, and keep the pot separate from the size of a wager.",
+    "description": "Learn when you can check in Texas Hold’em and how much to call when facing a bet. Follow examples of raises, side pots, folded chips and uncalled bets.",
     "kicker": "Poker / Viewer library",
     "source": "poker/betting-and-pots.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-10-05",
+    "updated": "2026-12-14",
+    "revision": "Added examples of when the big blind can check and how the amount to call changes on the flop.",
     "poker_guide": true
   },
   {
@@ -455,13 +459,14 @@
     "path": "/poker/tournaments/",
     "title": "How a tournament unfolds.",
     "seo_title": "How Poker Tournaments Work: Blinds and Payouts | Nolan Kido",
-    "description": "Understand the changing blinds, the money bubble, re-entries, and the difference between a large chip stack and a cash result.",
+    "description": "Learn how tournament blinds and big blind antes affect the pot and the cost of a call. Understand the money bubble, payouts, and re-entries.",
     "kicker": "Poker / Viewer library",
     "source": "poker/tournaments.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-10-05",
-    "poker_guide": true
+    "updated": "2026-12-09",
+    "poker_guide": true,
+    "revision": "Added a worked big blind ante example showing the starting pot, the amount owed after a raise, and the resulting flop pot."
   },
   {
     "id": "poker-poker-math",
@@ -480,13 +485,14 @@
     "id": "poker-glossary",
     "path": "/poker/glossary/",
     "title": "Poker terms, in plain language.",
-    "seo_title": "Poker terms, in plain language | Nolan Kido Poker",
-    "description": "Forty-eight short entries grouped by what you are trying to understand. Use the topic links, or your browser’s Find command, to look up a word without reading everything.",
+    "seo_title": "Poker Glossary: 48 Terms and Abbreviations | Nolan Kido",
+    "description": "Look up 48 poker terms, including BB, UTG, check-raise and pot odds. Learn how to read stack sizes in big blinds and tell a blind from an ante.",
     "kicker": "Poker / Viewer library",
     "source": "poker/glossary.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-10-05",
+    "updated": "2026-12-14",
+    "revision": "Added a big blind stack example and expanded position abbreviations.",
     "poker_guide": true
   },
   {
@@ -507,14 +513,14 @@
     "path": "/poker/position-and-stacks/",
     "title": "Why does the seat matter?",
     "seo_title": "Poker Position, Effective Stacks and SPR | Nolan Kido",
-    "description": "Follow position, heads-up action order, effective stacks and stack-to-pot ratio without mistaking a seat label for a strategy.",
+    "description": "Learn poker position and heads-up action order. Calculate stack-to-pot ratio (SPR) from chips remaining and pot size with worked examples.",
     "kicker": "Poker / Viewer library",
     "source": "poker/position-and-stacks.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-10-16",
+    "updated": "2026-12-12",
     "poker_guide": true,
-    "revision": "Corrected the TDA rules reference and rechecked its current edition; other source-review dates and teaching examples are unchanged."
+    "revision": "Added a worked flop SPR calculation from starting stacks and actual preflop contributions."
   },
   {
     "id": "poker-reading-the-board",
@@ -559,15 +565,15 @@
     "id": "poker-table-etiquette",
     "path": "/poker/table-etiquette/",
     "title": "What is happening at the table?",
-    "seo_title": "What is happening at the table? | Nolan Kido Poker",
-    "description": "Understand floor calls, chip declarations, the clock and spectator boundaries without judging an entire live hand from a short edited clip.",
+    "seo_title": "Poker Table Etiquette: One-Chip Rule and Floor Calls | Nolan Kido",
+    "description": "Learn when one oversized chip counts as a call or a bet, why dealers call the floor, and how clocks and spectator rules work in live tournament poker.",
     "kicker": "Poker / Viewer library",
     "source": "poker/table-etiquette.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-10-16",
+    "updated": "2026-12-08",
     "poker_guide": true,
-    "revision": "Corrected the TDA rules reference and rechecked its current edition; other source-review dates and teaching examples are unchanged."
+    "revision": "Explained the tournament one-chip rule with examples of calling a bet and opening the betting on the flop."
   },
   {
     "id": "poker-follow-along",
@@ -587,8 +593,8 @@
     "id": "poker-pot-odds-workshop",
     "path": "/poker/pot-odds-workshop/",
     "title": "Pot odds, with the assumptions visible.",
-    "seo_title": "Pot Odds Workshop | Nolan Kido",
-    "description": "Price calls and raises, distinguish draw probabilities from equity, and test the assumptions behind a bluff or call.",
+    "seo_title": "How to Calculate Pot Odds: Formula & Examples | Nolan Kido",
+    "description": "Calculate the equity needed to call from the call amount and final pot. Work through fictional poker hands with bets, raises, draws and bluffs.",
     "kicker": "Poker / After-play study",
     "source": "poker/pot-odds-workshop.html",
     "section": "poker",
@@ -691,13 +697,13 @@
     "id": "poker-range-combinations",
     "path": "/poker/range-combinations/",
     "title": "From possible hands to weighted ranges.",
-    "seo_title": "Range Combinations Workshop | Nolan Kido",
-    "description": "Count physical combinations, remove known cards, weight betting frequencies and test a fictional river range.",
+    "seo_title": "Texas Hold’em Hand Combinations & Range Counting | Nolan Kido",
+    "description": "Count 1,326 Texas Hold’em starting-hand combinations across 169 chart labels. See how blockers and betting frequencies change a fictional poker range.",
     "kicker": "Poker / After-play study",
     "source": "poker/range-combinations.html",
     "section": "poker",
     "date": "2026-10-06",
-    "updated": "2026-10-06",
+    "updated": "2026-12-12",
     "poker_guide": true
   },
   {
@@ -816,8 +822,8 @@
     "id": "poker-first-live-tournament",
     "path": "/poker/first-live-tournament/",
     "title": "Your first live tournament, without the guesswork.",
-    "seo_title": "Your first live tournament, without the guesswork | Nolan Kido Poker",
-    "description": "Prepare for registration, finding your seat, asking procedural questions, and leaving with one useful observation.",
+    "seo_title": "First Live Poker Tournament Checklist | Nolan Kido",
+    "description": "Use a six-step checklist for your first live poker tournament. Check costs, registration, seating and table procedures with a free event planner.",
     "kicker": "Poker / Live tournament field guide",
     "source": "poker/first-live-tournament.html",
     "section": "poker",
@@ -897,26 +903,27 @@
     "path": "/poker/evaluating-poker-advice/",
     "title": "Read poker advice without borrowing its certainty.",
     "seo_title": "How to Evaluate Poker Solver Advice & Charts | Nolan Kido",
-    "description": "Evaluate poker solver charts, videos and tournament advice. Check a 10 BB bubble example where chip pot odds and modeled ICM prize equity differ, and audit an AI answer about the call.",
+    "description": "Learn what GTO means in poker and check solver assumptions. Follow a 10 BB bubble example where chip pot odds and modeled ICM prize equity differ.",
     "kicker": "Poker / Study resources",
     "source": "poker/evaluating-poker-advice.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-11-19",
+    "updated": "2026-12-08",
     "poker_guide": true,
-    "revision": "Linked the independently reproducible four-player bubble example to a new AI-answer claim audit while preserving chip-price, classic-ICM and unknown-hand boundaries."
+    "revision": "Defined GTO and linked solver assumptions to the worked comparison of chip and prize thresholds."
   },
   {
     "id": "poker-live-tournament-guide",
     "path": "/poker/live-tournament-guide/",
     "title": "The live tournament field guide.",
-    "seo_title": "The live tournament field guide | Nolan Kido Poker",
-    "description": "Seven practical guides for choosing an event, preparing for tournament day, recording completed hands and evaluating study resources.",
+    "seo_title": "Live Poker Tournament Guide: MTT Basics and Planning | Nolan Kido",
+    "description": "Learn how a multi-table tournament (MTT) works. Use eight guides to compare costs, register, handle table moves and review hands after play.",
     "kicker": "Poker / Practical preparation",
     "source": "poker/live-tournament-guide.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-10-08"
+    "updated": "2026-12-15",
+    "revision": "Explained multi-table tournaments with a 24-player example and corrected the guide count."
   },
   {
     "id": "poker-tournament-checklists",
@@ -1064,12 +1071,13 @@
     "path": "/poker/poker-math-reference/",
     "title": "Poker math: the right number for the right question.",
     "seo_title": "Poker math: the right number for the right question | Nolan Kido Poker",
-    "description": "Compare call prices, pure-bluff thresholds, minimum defense frequency and pot-limit raises with exact worked examples and a portable reference.",
+    "description": "Work through pot odds, bluff thresholds, minimum defense frequency, pot-limit raises, and a straight and flush combo draw.",
     "kicker": "Poker / Practical reference",
     "source": "poker/poker-math-reference.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-10-08",
+    "updated": "2026-12-07",
+    "revision": "Added a turn example that counts overlapping straight and flush completions and checks the winning rivers against a face-up hand.",
     "poker_guide": true
   },
   {
@@ -1263,14 +1271,14 @@
   {
     "id": "poker-study-calculators",
     "path": "/poker/study-calculators/",
-    "title": "Check the calculation. Keep the assumptions.",
+    "title": "Poker Study Calculators",
     "seo_title": "Poker Calculators: Pot Odds, Bluffs & Pot-Limit Raises | Nolan Kido",
-    "description": "Three local-only, study-purpose calculators for call thresholds, pure-bluff fold rates and pot-limit raise accounting.",
+    "description": "Use free poker study calculators for pot odds, break-even bluff rates and pot-limit raise sizes. See worked examples with no sign-up.",
     "kicker": "Poker / Study utilities",
     "source": "poker/study-calculators.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-10-08"
+    "updated": "2026-12-07"
   },
   {
     "id": "poker-resource-quality",
@@ -1343,22 +1351,23 @@
     "path": "/technology/task-brief/",
     "title": "Build a clearer AI task brief.",
     "seo_title": "AI Task Brief Builder & Prompt Template | Nolan Kido",
-    "description": "Build a free AI task brief with an editable meeting example, clear outcomes, permitted inputs, checks and boundaries. Preview, copy, or save as text.",
+    "description": "Build a free AI task brief with an editable meeting example, a citation prompt, and a worked pass/fail check. Copy or save your brief as text.",
     "kicker": "Technology / A practical tool",
     "source": "technology/task-brief.html",
-    "updated": "2026-11-11"
+    "updated": "2026-12-08",
+    "revision": "Added a worked example of writing acceptance criteria for an AI draft, including a receipt check and an unresolved approval."
   },
   {
     "id": "ai-time-savings",
     "section": "technology",
     "path": "/technology/ai-time-savings/",
-    "title": "Does AI actually save you time?",
-    "seo_title": "AI Time Savings Calculator: Count the Full Workflow | Nolan Kido",
-    "description": "Does AI actually save time after review and repairs? Compare full workflow costs with Nolan Kido's free calculator and a source-bounded review-reply example.",
+    "title": "AI Workflow Time Calculator",
+    "seo_title": "AI Workflow Time Savings Calculator | Nolan Kido",
+    "description": "Estimate net time saved or lost after setup, human review, repairs, and upkeep. Find the review time limit for breaking even with your manual workflow.",
     "kicker": "Technology / A practical calculator",
     "source": "technology/ai-time-savings.html",
-    "updated": "2026-11-18",
-    "revision": "Added a source-linked small-business review-reply time comparison with real historical case timings, missing manual measures and transparent fictional break-even arithmetic."
+    "updated": "2026-12-12",
+    "revision": "Added a worked time comparison that includes a rejected AI draft and the manual redo."
   },
   {
     "id": "ai-workflow-pilot",
@@ -1370,7 +1379,7 @@
     "kicker": "Technology / Reproducible pilot guide",
     "source": "technology/ai-workflow-pilot.html",
     "date": "2026-11-13",
-    "updated": "2026-11-20",
+    "updated": "2026-12-10",
     "worked_guide": true
   },
   {
@@ -1405,11 +1414,12 @@
     "path": "/technology/check-ai-summary/",
     "title": "Check an AI summary against its source.",
     "seo_title": "How to Check an AI Summary: Worked Example | Nolan Kido",
-    "description": "Check an AI summary claim by claim. Compare a fictional source, six annotated problems, and a repaired draft, then use the free source-review checklist.",
+    "description": "Check an AI summary for unsupported claims and omissions. Follow six annotated problems, compare repaired drafts, and download the source-review checklist.",
     "kicker": "Technology / Worked guide",
     "source": "technology/check-ai-summary.html",
     "date": "2026-10-12",
-    "updated": "2026-11-21",
+    "updated": "2026-12-07",
+    "revision": "Added a worked example of an accurate summary that omitted a sharing restriction and updated the checklist to record each consequential omission.",
     "worked_guide": true
   },
   {
@@ -1431,14 +1441,14 @@
     "path": "/technology/check-ai-answers/",
     "title": "How to check an AI answer.",
     "seo_title": "How to Check AI Answers: Facts, Math & Code | Nolan Kido",
-    "description": "Check AI answers, citations, math and code against independent evidence. Includes a sourced Google AI Overviews example, a fictional poker-call claim audit and a private checklist.",
+    "description": "Use a free AI fact-checking checklist to verify citations, recalculate math, and test code. Follow worked examples and download the one-page checklist.",
     "kicker": "Practical AI / Verification",
     "source": "technology/check-ai-answers.html",
     "section": "technology",
     "worked_guide": true,
     "date": "2026-10-12",
-    "updated": "2026-11-20",
-    "revision": "Added a source-linked four-case AI reliability and stop-rule matrix with a downloadable decision worksheet, separating repairable flaws, missing authority, and manual alternatives."
+    "updated": "2026-12-13",
+    "revision": "Corrected the NIST citation’s PDF page link and explained how to cite printed and PDF page numbers."
   },
   {
     "id": "poker-first-decisions",
@@ -1581,8 +1591,8 @@
     "id": "poker-tournament-trip-budget",
     "path": "/poker/tournament-trip-budget/",
     "title": "What does a $400 poker tournament really cost?",
-    "seo_title": "$400 Poker Tournament Trip Budget | Nolan Kido",
-    "description": "Plan a poker tournament trip budget: three worked $400 WSOP Circuit examples separate entry fees, travel, hotels, meals, re-entry reserves, time and actual profit.",
+    "seo_title": "Poker Tournament Costs & Budget Worksheet | Nolan Kido",
+    "description": "Estimate poker tournament costs with a free budget worksheet and three $400 WSOP Circuit examples covering travel, hotels, meals and re-entry reserves.",
     "find_aliases": ["WSOPC"],
     "kicker": "Poker / Tournament planning",
     "source": "poker/tournament-trip-budget.html",
@@ -1634,8 +1644,8 @@
     "section": "technology",
     "path": "/technology/local-ai-review-replies/",
     "title": "Building a local AI review reply tool.",
-    "seo_title": "Local AI Review Replies with Gemma & Ollama | Nolan Kido",
-    "description": "Can AI safely draft customer review replies? Nolan Kido's Review Reply Writer separates customer details, owner policy and final approval. Free checklist.",
+    "seo_title": "Draft Customer Review Replies with Local AI | Nolan Kido",
+    "description": "See how Review Reply Writer drafts customer review replies with Gemma and Ollama. Free checklist for reviewing and approving the exact reply before posting.",
     "kicker": "Technology / Local AI project",
     "source": "technology/local-ai-review-replies.html",
     "date": "2026-10-27",
@@ -1648,14 +1658,14 @@
     "section": "technology",
     "path": "/technology/ai-book-continuity-checker/",
     "title": "Using AI to check continuity across a book series.",
-    "seo_title": "AI Book Continuity Checker: Preflight Case | Nolan Kido",
-    "description": "Can AI find book continuity errors? Nolan Kido's Preflight test found 8 of 20 planted changes after rescoring. See its misses and a free author review log.",
+    "seo_title": "AI Manuscript Continuity Checker: Preflight Case | Nolan Kido",
+    "description": "See how Preflight traces possible book continuity errors to source passages. In one test, it found 8 of 20 planted changes after rescoring.",
     "kicker": "Technology / AI for creative work",
     "source": "technology/ai-book-continuity-checker.html",
     "date": "2026-10-27",
     "evidence_article": true,
-    "updated": "2026-11-18",
-    "revision": "Added an answer-first assessment of the Holmes benchmark and a practical source-first editorial decision log, with links from Technology and Creative Work."
+    "updated": "2026-12-06",
+    "revision": "Added a reproducible quote-coverage replay of the archived Holmes benchmark, including per-plant results and its limits."
   },
   {
     "id": "dinner-on-time",
@@ -1667,7 +1677,9 @@
     "kicker": "Technology / Everyday planning case",
     "source": "technology/dinner-on-time.html",
     "date": "2026-10-27",
-    "evidence_article": true
+    "updated": "2026-12-12",
+    "evidence_article": true,
+    "revision": "Added a fictional rescheduling test with expected times, an acceptance step, and a reload check."
   },
   {
     "id": "ai-weekly-reset",
@@ -1687,14 +1699,14 @@
     "path": "/technology/ai-website-visibility/",
     "title": "What AI helped change on my website.",
     "seo_title": "AI Website Improvements: A Documented Case | Nolan Kido",
-    "description": "Did 25 SEO and AI visibility improvements work? Nolan Kido separates verified live files from unmeasured search clicks and citations, with a free follow-up method.",
+    "description": "Audit AI answer citations with a free offline checker. Read Google AI Search clicks, impressions, and CTR alongside a documented 25-turn website project.",
     "find_aliases": ["SEO", "GEO"],
     "kicker": "Technology / Recorded website case",
     "source": "technology/ai-website-visibility.html",
     "date": "2026-11-03",
-    "updated": "2026-11-21",
+    "updated": "2026-12-10",
     "evidence_article": true,
-    "revision": "Retained the original November 19, 25-turn results and added a dated follow-up showing the live 230-URL sitemap and three reachable public learning paths, without implying search or AI citation growth."
+    "revision": "Explained the difference between discovered and crawled URLs that Google has yet to index, with checks for each status."
   },
   {
     "id": "ai-poker-video-evidence",

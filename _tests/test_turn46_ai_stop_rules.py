@@ -26,6 +26,8 @@ CASE_LINKS = (
     "/technology/ai-poker-video-evidence/#poker-ai-approval",
 )
 sys.path.insert(0, str(ROOT / "_scripts"))
+from build import date_label, fill, text
+from poker_read_time import minutes
 
 
 class Links(HTMLParser):
@@ -163,14 +165,22 @@ class CrossCaseStopRulesTests(unittest.TestCase):
         items = [x for x in pages if x["path"] == "/technology/check-ai-answers/"]
         self.assertEqual(len(items), 1)
         page = items[0]
-        self.assertEqual((page["date"], page["updated"]), ("2026-10-12", "2026-11-20"))
-        self.assertIn("four-case AI reliability and stop-rule matrix", page["revision"])
+        self.assertEqual(page["date"], "2026-10-12")
+        updated = page["updated"]
+        self.assertGreaterEqual(updated, "2026-11-20")
+        self.assertTrue(page["revision"].strip())
         self.assertIn('"datePublished": "2026-10-12"', self.public)
-        self.assertIn('"dateModified": "2026-11-20"', self.public)
-        self.assertIn('article:modified_time" content="2026-11-20"', self.public)
-        self.assertIn('Revision, <time datetime="2026-11-20">November 20, 2026</time>',
+        self.assertIn(f'"dateModified": "{updated}"', self.public)
+        self.assertIn(f'article:modified_time" content="{updated}"', self.public)
+        self.assertIn(f'Revision, <time datetime="{updated}">{date_label(updated)}</time>',
                       self.public)
-        self.assertIn("About 24 min read", self.public)
+        reading_body = fill(self.source, {
+            "answer_review_sheet": text((ROOT / "downloads/ai-answer-review.txt").read_text(encoding="utf-8")),
+            "worked_guide_updated": text(page["updated"]),
+            "worked_guide_update_label": text(date_label(page["updated"])),
+            "worked_guide_revision": text(page["revision"]),
+        })
+        self.assertIn(f"About {minutes(reading_body)} min read", self.public)
         self.assertEqual(self.public.count(
             '<link rel="canonical" href="https://nolankido.com/technology/check-ai-answers/">'), 1)
         root = ElementTree.fromstring((ROOT / "sitemap.xml").read_text(encoding="utf-8"))

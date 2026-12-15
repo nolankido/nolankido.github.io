@@ -81,13 +81,29 @@ class SearchPublicTitlesTests(unittest.TestCase):
         packed = json.loads(re.search(r'id="find-section-data">(.*?)</script>', self.outputs[Path('find/index.html')], re.S)[1])
         sections = {('/'+g+'/'+s if g else '/'):[[v[i],packed['labels'][v[i+1]] if type(v[i+1]) is int else v[i+1]] for i in range(0,len(v),2)] for g,entries in packed['pages'].items() for s,v in entries.items()}
         rows = [dict(r, searchTitle=r['search_title'], subjects=' '.join(r['interests']), sections=sections[r['path']]) for r in self.items]
-        old = history.before('assets/site-find.js', (ROOT / 'assets/site-find.js').read_text())
+        commit = self.baseline['commit']
+        old = subprocess.check_output(['git', 'show', f'{commit}:assets/site-find.js'], cwd=ROOT)
+        self.assertEqual(sha256(old).hexdigest(), self.baseline['files']['assets/site-find.js'])
+        original_html = subprocess.check_output(['git', 'show', f'{commit}:find/index.html'], cwd=ROOT, text=True)
+        original_sections = json.loads(re.search(r'id="find-section-data">(.*?)</script>', original_html, re.S)[1])
+        cases = [('pot odds calculator', '/poker/study-calculators/'),
+                 ('Texas Holdem rules', '/poker/holdem-basics/'),
+                 ('AI assisted reflection prompts', '/living-well/reflection-with-your-judgment-intact/')]
+        paths = {path for _, path in cases}
+        legacy_copy = {page['path']: {'title': page['title'], 'description': page['description'],
+                                      'sections': original_sections.get(page['path'], [])}
+                       for page in self.baseline['pages'] if page['path'] in paths}
         code = r'''
 const assert=require('node:assert/strict'),vm=require('node:vm');
-const {rows,old}=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
+const {rows,old,cases,legacyCopy}=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
 const current=require('./assets/site-find.js'),context={module:{exports:{}}};vm.runInNewContext(old,context);
-const cases=[['pot odds calculator','/poker/study-calculators/'],['Texas Holdem rules','/poker/holdem-basics/'],['AI assisted reflection prompts','/living-well/reflection-with-your-judgment-intact/']];
-for(const [query,path] of cases){const row=rows.find(r=>r.path===path);assert.equal(context.module.exports.score(row,query),-1,path);assert(current.score(row,query)>=750,path);}
+for (const [query, path] of cases) {
+ const row = rows.find(item => item.path === path);
+ assert(legacyCopy[path], path);
+ const originalRow = {...row, ...legacyCopy[path]};
+ assert.equal(context.module.exports.score(originalRow, query), -1, path);
+ assert(current.score(row, query) >= 750, path);
+}
 for(const row of rows)for(const query of ['AI','family story','recovery','pot odds','weekly reset','AI time savings','poker hand rankings','task brief']){
  const prior=context.module.exports.score(row,query);if(prior>=500)assert.equal(current.score(row,query),prior);if(prior>=0)assert(current.score(row,query)>=0);
 }
@@ -101,7 +117,8 @@ assert.equal(current.score({...base,searchTitle:'Chair'},'AI'),-1);
 assert.equal(current.matchingSections({...viaTitle,sections:[['call','Compare a call']]},'pot odds calculator call')[0][0],'call');
 assert.equal(current.score({...viaTitle,sections:[['alpha','Alpha'],['beta','Beta']]},'calculator alpha beta'),-1);
 '''
-        result = subprocess.run(['node', '-e', code], cwd=ROOT, input=json.dumps({'rows': rows, 'old': old}), text=True, capture_output=True)
+        payload = {'rows': rows, 'old': old.decode('utf-8'), 'cases': cases, 'legacyCopy': legacy_copy}
+        result = subprocess.run(['node', '-e', code], cwd=ROOT, input=json.dumps(payload), text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_frozen_adapter_keeps_unreviewed_metadata_copy_and_logic_visible(self):

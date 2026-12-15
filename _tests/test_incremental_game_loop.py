@@ -36,16 +36,18 @@ class IncrementalGameLoopTests(unittest.TestCase):
         self.assertEqual(page['section'], 'creative')
         self.assertIs(page['creative_article'], True)
         self.assertEqual(page['source'], 'creative/incremental-game-loop.html')
-        self.assertNotIn('updated', page)
+        self.assertGreater(page['updated'], page['date'])
         html = read(HTML)
         self.assertIn('rel="canonical" href="https://nolankido.com' + ROUTE + '"', html)
         self.assertIn('article:published_time" content="2026-11-13"', html)
+        self.assertIn('article:modified_time" content="' + page['updated'] + '"', html)
         self.assertNotIn('noindex', html)
         match = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
         self.assertIsNotNone(match)
         schema = json.loads(match.group(1))
         self.assertEqual(schema['@type'], 'Article')
         self.assertEqual(schema['datePublished'], '2026-11-13')
+        self.assertEqual(schema['dateModified'], page['updated'])
         self.assertEqual(schema['author']['@id'], 'https://nolankido.com/about/#nolan-kido')
         self.assertEqual(schema['mainEntity']['@type'], 'SoftwareApplication')
         self.assertEqual(schema['mainEntity']['applicationCategory'], 'GameApplication')
@@ -53,7 +55,7 @@ class IncrementalGameLoopTests(unittest.TestCase):
         routes = [entry for entry in sitemap.findall('{*}url')
                   if entry.findtext('{*}loc') == 'https://nolankido.com' + ROUTE]
         self.assertEqual(len(routes), 1)
-        self.assertEqual(routes[0].findtext('{*}lastmod'), '2026-11-13')
+        self.assertEqual(routes[0].findtext('{*}lastmod'), page['updated'])
 
     def test_human_entrypoints_and_search_discovery(self):
         self.assertEqual(read('about/index.html').count('href="' + ROUTE + '"'), 1)
@@ -75,7 +77,7 @@ class IncrementalGameLoopTests(unittest.TestCase):
             version = sha256((ROOT / 'assets' / asset).read_bytes()).hexdigest()[:12]
             self.assertIn(f'{kind}="/assets/{asset}?v={version}"', html)
         for element in ('game-lab', 'lab-fallback', 'lab-progress', 'lab-tap', 'lab-pencil',
-                        'lab-routine', 'lab-pause', 'lab-reset', 'lab-action-status'):
+                        'lab-routine', 'lab-pause', 'lab-reset', 'lab-action-status', 'lab-passive-ticks'):
             self.assertEqual(source.count('id="' + element + '"'), 1)
         for phrase in ('original teaching game', 'not a public release', 'a claim about real player',
                        'not a playtest result', 'No outside participant data', 'not a finished private title',
@@ -97,6 +99,7 @@ class IncrementalGameLoopTests(unittest.TestCase):
         self.assertIn('What I actually saw or heard', worksheet)
         self.assertIn('Player\'s words', worksheet)
         self.assertIn('What would disconfirm it', worksheet)
+        self.assertIn('Passive production ticks recorded at 60 seconds', worksheet)
         self.assertIn('consent', worksheet.lower())
         html = read(HTML)
         self.assertIn('href="' + DOWNLOAD + '" download', html)

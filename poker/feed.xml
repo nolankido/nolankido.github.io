@@ -135,7 +135,7 @@
     <item>
       <title>What does a $400 poker tournament really cost?</title>
       <link>https://nolankido.com/poker/tournament-trip-budget/</link>
-      <description>Plan a poker tournament trip budget: three worked $400 WSOP Circuit examples separate entry fees, travel, hotels, meals, re-entry reserves, time and actual profit.</description>
+      <description>Estimate poker tournament costs with a free budget worksheet and three $400 WSOP Circuit examples covering travel, hotels, meals and re-entry reserves.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/tournament-trip-budget/</guid>
       <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
     </item>
@@ -280,9 +280,9 @@
       <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Check the calculation. Keep the assumptions.</title>
+      <title>Poker Study Calculators</title>
       <link>https://nolankido.com/poker/study-calculators/</link>
-      <description>Three local-only, study-purpose calculators for call thresholds, pure-bluff fold rates and pot-limit raise accounting.</description>
+      <description>Use free poker study calculators for pot odds, break-even bluff rates and pot-limit raise sizes. See worked examples with no sign-up.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/study-calculators/</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
     </item>
@@ -352,7 +352,7 @@
     <item>
       <title>Poker math: the right number for the right question.</title>
       <link>https://nolankido.com/poker/poker-math-reference/</link>
-      <description>Compare call prices, pure-bluff thresholds, minimum defense frequency and pot-limit raises with exact worked examples and a portable reference.</description>
+      <description>Work through pot odds, bluff thresholds, minimum defense frequency, pot-limit raises, and a straight and flush combo draw.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/poker-math-reference/</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
     </item>
@@ -394,7 +394,7 @@
     <item>
       <title>The live tournament field guide.</title>
       <link>https://nolankido.com/poker/live-tournament-guide/</link>
-      <description>Seven practical guides for choosing an event, preparing for tournament day, recording completed hands and evaluating study resources.</description>
+      <description>Learn how a multi-table tournament (MTT) works. Use eight guides to compare costs, register, handle table moves and review hands after play.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/live-tournament-guide/</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
     </item>
@@ -408,7 +408,7 @@
     <item>
       <title>Your first live tournament, without the guesswork.</title>
       <link>https://nolankido.com/poker/first-live-tournament/</link>
-      <description>Prepare for registration, finding your seat, asking procedural questions, and leaving with one useful observation.</description>
+      <description>Use a six-step checklist for your first live poker tournament. Check costs, registration, seating and table procedures with a free event planner.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/first-live-tournament/</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
     </item>
@@ -429,7 +429,7 @@
     <item>
       <title>Read poker advice without borrowing its certainty.</title>
       <link>https://nolankido.com/poker/evaluating-poker-advice/</link>
-      <description>Evaluate poker solver charts, videos and tournament advice. Check a 10 BB bubble example where chip pot odds and modeled ICM prize equity differ, and audit an AI answer about the call.</description>
+      <description>Learn what GTO means in poker and check solver assumptions. Follow a 10 BB bubble example where chip pot odds and modeled ICM prize equity differ.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/evaluating-poker-advice/</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
     </item>
@@ -499,7 +499,7 @@
     <item>
       <title>From possible hands to weighted ranges.</title>
       <link>https://nolankido.com/poker/range-combinations/</link>
-      <description>Count physical combinations, remove known cards, weight betting frequencies and test a fictional river range.</description>
+      <description>Count 1,326 Texas Hold’em starting-hand combinations across 169 chart labels. See how blockers and betting frequencies change a fictional poker range.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/range-combinations/</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
     </item>
@@ -513,7 +513,7 @@
     <item>
       <title>Pot odds, with the assumptions visible.</title>
       <link>https://nolankido.com/poker/pot-odds-workshop/</link>
-      <description>Price calls and raises, distinguish draw probabilities from equity, and test the assumptions behind a bluff or call.</description>
+      <description>Calculate the equity needed to call from the call amount and final pot. Work through fictional poker hands with bets, raises, draws and bluffs.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/pot-odds-workshop/</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
     </item>
@@ -548,7 +548,7 @@
     <item>
       <title>How a tournament unfolds.</title>
       <link>https://nolankido.com/poker/tournaments/</link>
-      <description>Understand the changing blinds, the money bubble, re-entries, and the difference between a large chip stack and a cash result.</description>
+      <description>Learn how tournament blinds and big blind antes affect the pot and the cost of a call. Understand the money bubble, payouts, and re-entries.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/tournaments/</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
     </item>
@@ -562,7 +562,7 @@
     <item>
       <title>What is happening at the table?</title>
       <link>https://nolankido.com/poker/table-etiquette/</link>
-      <description>Understand floor calls, chip declarations, the clock and spectator boundaries without judging an entire live hand from a short edited clip.</description>
+      <description>Learn when one oversized chip counts as a call or a bet, why dealers call the floor, and how clocks and spectator rules work in live tournament poker.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/table-etiquette/</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
     </item>
@@ -590,7 +590,7 @@
     <item>
       <title>Why does the seat matter?</title>
       <link>https://nolankido.com/poker/position-and-stacks/</link>
-      <description>Follow position, heads-up action order, effective stacks and stack-to-pot ratio without mistaking a seat label for a strategy.</description>
+      <description>Learn poker position and heads-up action order. Calculate stack-to-pot ratio (SPR) from chips remaining and pot size with worked examples.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/position-and-stacks/</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
     </item>
@@ -604,7 +604,7 @@
     <item>
       <title>One hand, from deal to showdown.</title>
       <link>https://nolankido.com/poker/holdem-basics/</link>
-      <description>Follow a complete hand, learn who acts when, and see why winning the pot is different from winning the same amount in profit.</description>
+      <description>Learn the four Texas Hold’em betting rounds, when community cards are dealt, and who acts first. Follow a complete hand with every pot total.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/holdem-basics/</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
     </item>
@@ -618,14 +618,14 @@
     <item>
       <title>Which hand wins?</title>
       <link>https://nolankido.com/poker/hand-rankings/</link>
-      <description>A visual reference to the ten familiar hand labels, followed by the kicker, shared-board, and ace-low situations that often confuse new viewers.</description>
+      <description>Compare Texas Hold'em hands with an illustrated ranking chart. See which kickers count, how to compare two flushes and when players split the pot.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/hand-rankings/</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Poker terms, in plain language.</title>
       <link>https://nolankido.com/poker/glossary/</link>
-      <description>Forty-eight short entries grouped by what you are trying to understand. Use the topic links, or your browser’s Find command, to look up a word without reading everything.</description>
+      <description>Look up 48 poker terms, including BB, UTG, check-raise and pot odds. Learn how to read stack sizes in big blinds and tell a blind from an ante.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/glossary/</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
     </item>
@@ -639,7 +639,7 @@
     <item>
       <title>Bets, calls, and side pots.</title>
       <link>https://nolankido.com/poker/betting-and-pots/</link>
-      <description>Read the amount a player actually adds, understand why a short stack can still win, and keep the pot separate from the size of a wager.</description>
+      <description>Learn when you can check in Texas Hold’em and how much to call when facing a bet. Follow examples of raises, side pots, folded chips and uncalled bets.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/betting-and-pots/</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
     </item>

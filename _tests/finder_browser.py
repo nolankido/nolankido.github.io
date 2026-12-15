@@ -420,7 +420,14 @@ def main():
         context=browser.new_context()
         context.route('**/*',lambda r:r.continue_() if urlsplit(r.request.url).hostname=='127.0.0.1' else r.abort())
         page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
-        traffic=[];page.on('request',lambda r:traffic.append((r.method,r.url)))
+        traffic=[]
+        def record_request(request):
+            # Chromium can reload the page icon on filter history changes.
+            # Keep fetches, query strings and all other destinations in scope.
+            if (request.method, request.url, request.resource_type) == ('GET', origin+'/favicon.svg', 'other'):
+                return
+            traffic.append((request.method, request.url))
+        page.on('request', record_request)
         try:
             for width in (320,390,768,1280):
                 page.set_viewport_size({'width':width,'height':900})
@@ -476,7 +483,14 @@ def main():
                 ('pot ods', '/poker/glossary/#pot-odds'),
                 ('kikcer poker', '/poker/glossary/#kicker'),
                 ('first live tournment', '/poker/first-live-tournament/'),
+                ('MTT', '/poker/live-tournament-guide/'),
+                ('multi-table tournament', '/poker/live-tournament-guide/'),
+                ('MTT budget', '/poker/tournament-trip-budget/'),
+                ('MTT registration', '/poker/first-live-tournament/'),
                 ('what does BB mean', '/poker/glossary/#big-blind'),
+                ('big blind', '/poker/glossary/#big-blind'),
+                ('BBA', '/poker/glossary/#ante'),
+                ('can I check facing a bet', '/poker/betting-and-pots/'),
                 ('what is ICM', '/poker/tournament-equity/'),
                 ('prize equity', '/poker/tournament-equity/'),
                 ('tournament equity', '/poker/tournament-equity/')]:
@@ -485,7 +499,13 @@ def main():
                 expect(first.locator('h3 a')).to_have_attribute('href',target)
                 if target=='/poker/hand-rankings/':
                     expect(first.locator('.finder-jump a')).to_have_attribute('href',target+'#ties')
-                    expect(first.locator('.finder-excerpt')).to_contain_text('Two pair compares the higher pair')
+                    expect(first.locator('.finder-excerpt')).to_contain_text(re.compile(r'Two pair compares the higher pair', re.I))
+                if target=='/poker/live-tournament-guide/':
+                    expect(first.locator('.finder-jump a')).to_have_attribute('href',target+'#field-mtt')
+                    expect(first.locator('.finder-excerpt')).to_contain_text('MTT stands for multi-table tournament.')
+                if target=='/poker/betting-and-pots/':
+                    expect(first.locator('.finder-jump a')).to_have_attribute('href',target+'#actions')
+                    expect(first.locator('.finder-excerpt')).to_contain_text('In Texas Hold’em, you cannot check when facing a bet.')
                 if target=='/poker/tournament-equity/':
                     expect(first.locator('h3 a')).to_have_text('When more chips are not enough.')
                     expect(first.locator('.finder-excerpt')).to_be_visible()
@@ -516,8 +536,15 @@ def main():
             # legacy 229 boundary must not submit a partial query.
             search.fill('pot odds')
             expect(search).to_be_focused()
-            prior_count=page.locator('#finder-count').inner_text()
-            search.evaluate("x=>{x.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));x.value='PLO8';x.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));}")
+            # Read the count and start composition in one browser task so the
+            # pending live-search timer cannot fire between the two operations.
+            prior_count=search.evaluate("""x=>{
+                const before = document.getElementById('finder-count').innerText;
+                x.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));
+                x.value='PLO8';
+                x.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));
+                return before;
+            }""")
             for flags in [{'isComposing':True,'keyCode':13},{'isComposing':False,'keyCode':229}]:
                 allowed=search.evaluate("(x,flags)=>x.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true,...flags}))",flags)
                 assert allowed,'Composition Enter must retain its native default'
@@ -575,10 +602,10 @@ def main():
             expect(page.locator('[data-id="external-stars-tool-policy"]')).to_be_visible()
             page.locator('[data-id="external-stars-tool-policy"] a[href^="/poker/resources/#"]').click()
             expect(page.locator('#resource-stars-tool-policy')).to_be_visible()
-            # All nine new answer panels work with keyboard-only disclosure.
+            # All ten answer panels work with keyboard-only disclosure.
             for slug in ROUTES[1:]:
                 page.goto(origin+'/poker/'+slug+'/')
-                expect(page.locator('details.viewer-question')).to_have_count(3)
+                expect(page.locator('details.viewer-question')).to_have_count(4 if slug == 'poker-rules-and-fair-play' else 3)
                 for panel in page.locator('details.viewer-question').all():
                     expect(panel.locator('div')).not_to_be_visible()
                     panel.locator('summary').focus();page.keyboard.press('Enter')
@@ -607,5 +634,5 @@ def main():
             assert not errors,errors
         finally:
             browser.close();server.shutdown();server.server_close()
-    print(f'PASS: {total} finder entries; four routes at four widths; nine keyboard answers; synonyms, type/free filters, zero results, XSS text, pagination, print restoration, no search traffic/storage/URL writes, no-JS and blocked-script fallbacks, exact downloads; study-list export provenance, filtered removal and focus, 12-item limit, clipboard success/fallback/races, eight Blob/URL failure paths, object URL cleanup and reload reset.')
+    print(f'PASS: {total} finder entries; four routes at four widths; ten keyboard answers; synonyms, type/free filters, zero results, XSS text, pagination, print restoration, no query transport/storage/URL writes, no-JS and blocked-script fallbacks, exact downloads; study-list export provenance, filtered removal and focus, 12-item limit, clipboard success/fallback/races, eight Blob/URL failure paths, object URL cleanup and reload reset.')
 if __name__=='__main__':main()

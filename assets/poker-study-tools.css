@@ -1,4 +1,5 @@
 /* Page-scoped study controls. All examples remain readable without scripting. */
+:root { scroll-behavior: auto; }
 .study-tool { margin:30px 0; padding:22px; border:1px solid var(--line-dark); }
 .study-tool fieldset { min-width:0; margin:18px 0; padding:0; border:0; }
 .study-tool legend { font-weight:600; margin-bottom:12px; }
@@ -9,4 +10,10 @@
 .study-tool [role=status] { border-left:3px solid var(--line-dark); padding-left:14px; overflow-wrap:anywhere; }
 .study-tool input[aria-invalid=true] { outline:2px solid currentColor; }
 [data-tool-controls][hidden] { display:none!important; }
+@media (max-width: 620px) {
+  .nav-links a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
 @media print { [data-tool-controls] { display:none!important; } .study-tool { padding:0; border:0; } }

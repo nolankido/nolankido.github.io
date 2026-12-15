@@ -61,6 +61,7 @@ import practical_navigation
 import case_evidence
 import time_examples
 import visibility_projects
+from sitemap_contract import IMAGE, IMAGE_LOC, IMAGE_NS
 import player_sitemap
 import tenbb_companion
 import book_pages
@@ -359,7 +360,11 @@ def build_outputs() -> dict[Path, str]:
                            'author': {'@type': 'Person', '@id': site['url'] + '/about/#nolan-kido',
                                       'name': site['name'], 'url': site['url'] + '/about/'}})
             extra += f'\n  <meta property="article:published_time" content="{p["date"]}">'
-            header = header.replace('</section>', f'<p class="note-meta">Published <time datetime="{p["date"]}">{date_label(p["date"])}</time> · Original creative guide</p></section>', 1)
+            article_dates = f'Published <time datetime="{p["date"]}">{date_label(p["date"])}</time>'
+            if p.get('updated'):
+                extra += f'\n  <meta property="article:modified_time" content="{p["updated"]}">'
+                article_dates += f' · Updated <time datetime="{p["updated"]}">{date_label(p["updated"])}</time>'
+            header = header.replace('</section>', f'<p class="note-meta">{article_dates} · Original creative guide</p></section>', 1)
         if p['id'] == 'incremental-game-loop':
             for asset, kind in [('incremental-game-loop.css', 'style'), ('incremental-game-loop.js', 'script')]:
                 version = hashlib.sha256((ROOT / 'assets' / asset).read_bytes()).hexdigest()[:12]
@@ -495,6 +500,19 @@ def build_outputs() -> dict[Path, str]:
         extra += page_sharing.head(p, ROOT)
         extra += practical_navigation.head(p, ROOT)
         schema, header = search_visibility.decorate(p, pages, site, schema, header, presentation_config)
+        if p['path'] == poker_course.ROUTE:
+            schema['mainEntity'] = {
+                '@type': 'Course', '@id': canonical + '#course', 'url': canonical,
+                'name': 'Poker Foundations', 'description': p['description'],
+                'provider': {'@id': schema['author']['@id']},
+                'isAccessibleForFree': True, 'educationalLevel': 'Beginner', 'inLanguage': 'en',
+                'hasPart': [
+                    {'@type': 'LearningResource', 'learningResourceType': 'Lesson',
+                     'name': lesson['title'], 'description': lesson['goal'], 'position': position,
+                     'url': f"{site['url']}/poker/{lesson['slug']}/"}
+                    for position, lesson in enumerate(poker_course.load(ROOT)['lessons'], 1)
+                ],
+            }
         if p['id'] == 'accounting-research':
             paper = 'https://doi.org/10.1111/j.1475-679X.2012.00447.x'
             schema['about'] = {
@@ -578,6 +596,7 @@ def build_outputs() -> dict[Path, str]:
         ET.SubElement(item, 'pubDate').text = format_datetime(date_value(p['date']), usegmt=True)
     ET.indent(rss, space='  ')
     outputs[Path('feed.xml')] = '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(rss, encoding='unicode') + '\n'
+    ET.register_namespace('image', IMAGE_NS)
     sitemap = ET.Element('urlset', {'xmlns': 'http://www.sitemaps.org/schemas/sitemap/0.9'})
     for p in pages:
         if not p.get('noindex'):
@@ -585,6 +604,19 @@ def build_outputs() -> dict[Path, str]:
             ET.SubElement(item, 'loc').text = site['url'] + p['path']
             if p.get('updated') or p.get('date'):
                 ET.SubElement(item, 'lastmod').text = p.get('updated', p.get('date'))
+            if p.get('poker_comic'):
+                sources = visibility_projects.Images(outputs[output_path(p['path'])]).sources
+                artwork = sorted(src for src in sources if src and Path(src).parent == Path('/assets/poker/comics'))
+                if not artwork or any(not (ROOT / src.lstrip('/')).is_file() for src in artwork):
+                    raise ValueError('Sitemap artwork must exist and appear on its comic page: ' + p['path'])
+            elif p['id'] in visibility_projects.IMAGES:
+                # The article schema already checks that this image exists and is displayed.
+                src, *_ = visibility_projects.IMAGES[p['id']]
+                artwork = [src]
+            else:
+                continue
+            for src in artwork:
+                ET.SubElement(ET.SubElement(item, IMAGE), IMAGE_LOC).text = site['url'] + src
     book_pages.add_to_sitemap(sitemap, ROOT)
     player_sitemap.add_to_sitemap(sitemap, ROOT)
     local_laptop_case.add_to_sitemap(sitemap, ROOT)

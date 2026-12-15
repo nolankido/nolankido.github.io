@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nolankido.com/</loc>
     <lastmod>2026-11-24</lastmod>
@@ -83,26 +83,44 @@
   <url>
     <loc>https://nolankido.com/poker/comics/learn-no-limit-holdem/</loc>
     <lastmod>2026-10-14</lastmod>
+    <image:image>
+      <image:loc>https://nolankido.com/assets/poker/comics/learn-no-limit-holdem.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nolankido.com/poker/comics/poker-hand-rankings/</loc>
     <lastmod>2026-10-14</lastmod>
+    <image:image>
+      <image:loc>https://nolankido.com/assets/poker/comics/poker-hand-rankings.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nolankido.com/poker/comics/one-hand-four-streets/</loc>
     <lastmod>2026-10-14</lastmod>
+    <image:image>
+      <image:loc>https://nolankido.com/assets/poker/comics/one-hand-four-streets.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nolankido.com/poker/comics/best-five-cards-win/</loc>
     <lastmod>2026-10-14</lastmod>
+    <image:image>
+      <image:loc>https://nolankido.com/assets/poker/comics/best-five-cards-win.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nolankido.com/poker/comics/why-acting-last-helps/</loc>
     <lastmod>2026-10-14</lastmod>
+    <image:image>
+      <image:loc>https://nolankido.com/assets/poker/comics/why-acting-last-helps.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nolankido.com/poker/comics/good-decision-bad-river/</loc>
     <lastmod>2026-10-14</lastmod>
+    <image:image>
+      <image:loc>https://nolankido.com/assets/poker/comics/good-decision-bad-river.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nolankido.com/poker/reviewing-a-hand/</loc>
@@ -118,11 +136,11 @@
   </url>
   <url>
     <loc>https://nolankido.com/creative/incremental-game-loop/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/creative/incremental-upgrade-payback/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/poker/start-here/</loc>
@@ -134,19 +152,19 @@
   </url>
   <url>
     <loc>https://nolankido.com/poker/holdem-basics/</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/poker/hand-rankings/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/poker/betting-and-pots/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/poker/tournaments/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/poker/poker-math/</loc>
@@ -154,7 +172,7 @@
   </url>
   <url>
     <loc>https://nolankido.com/poker/glossary/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/poker/viewer-questions/</loc>
@@ -162,7 +180,7 @@
   </url>
   <url>
     <loc>https://nolankido.com/poker/position-and-stacks/</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/poker/reading-the-board/</loc>
@@ -178,7 +196,7 @@
   </url>
   <url>
     <loc>https://nolankido.com/poker/table-etiquette/</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/poker/follow-along/</loc>
@@ -218,7 +236,7 @@
   </url>
   <url>
     <loc>https://nolankido.com/poker/range-combinations/</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/poker/variance-and-results/</loc>
@@ -282,11 +300,11 @@
   </url>
   <url>
     <loc>https://nolankido.com/poker/evaluating-poker-advice/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/poker/live-tournament-guide/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/poker/tournament-checklists/</loc>
@@ -334,7 +352,7 @@
   </url>
   <url>
     <loc>https://nolankido.com/poker/poker-math-reference/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/poker/reading-preflop-charts/</loc>
@@ -394,7 +412,7 @@
   </url>
   <url>
     <loc>https://nolankido.com/poker/study-calculators/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/poker/resource-quality/</loc>
@@ -418,19 +436,22 @@
   </url>
   <url>
     <loc>https://nolankido.com/technology/task-brief/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/technology/ai-time-savings/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/technology/ai-workflow-pilot/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/technology/rightsreceipt-ai-licensing/</loc>
     <lastmod>2026-11-13</lastmod>
+    <image:image>
+      <image:loc>https://nolankido.com/assets/projects/rightsreceipt-harbor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nolankido.com/technology/checking-ai-website-changes/</loc>
@@ -438,7 +459,7 @@
   </url>
   <url>
     <loc>https://nolankido.com/technology/check-ai-summary/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/technology/should-i-use-ai/</loc>
@@ -446,7 +467,7 @@
   </url>
   <url>
     <loc>https://nolankido.com/technology/check-ai-answers/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/poker/first-decisions/</loc>
@@ -510,11 +531,17 @@
   </url>
   <url>
     <loc>https://nolankido.com/technology/ai-book-continuity-checker/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
+    <image:image>
+      <image:loc>https://nolankido.com/assets/projects/preflight-holmes-report.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nolankido.com/technology/dinner-on-time/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <image:image>
+      <image:loc>https://nolankido.com/assets/projects/dinner-on-time-preview.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nolankido.com/technology/ai-weekly-reset/</loc>
@@ -522,7 +549,7 @@
   </url>
   <url>
     <loc>https://nolankido.com/technology/ai-website-visibility/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/technology/ai-poker-video-evidence/</loc>
@@ -734,7 +761,7 @@
   </url>
   <url>
     <loc>https://nolankido.com/living-well/find-the-document-you-need/</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/living-well/rough-idea-to-small-creation/</loc>
@@ -914,7 +941,7 @@
   </url>
   <url>
     <loc>https://nolankido.com/technology/local-ai-gaming-laptop/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://nolankido.com/technology/review-reply-evidence-audit/</loc>

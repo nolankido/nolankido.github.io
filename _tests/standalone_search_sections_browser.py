@@ -18,7 +18,14 @@ BASE = 'https://nolankido.test'
 SEARCH = (ROOT / 'find/index.html').read_text(encoding='utf-8')
 CARD_COUNT = SEARCH.count('class="find-item"')
 CASES = (
+    ('cite sources', '/technology/task-brief/', 'brief-cite-sources', 'technology', 'collection'),
+    ('summary left out', '/technology/check-ai-summary/', 'summary-omissions', 'technology', 'guide'),
+    ('Google AI clicks', '/technology/ai-website-visibility/', 'google-ai-performance-report', 'technology', 'guide'),
+    ('scanned PDF', '/living-well/find-the-document-you-need/', 'part-6', 'living-well', 'guide'),
+    ('idle progress', '/creative/incremental-game-loop/', 'lab-active-time', 'creative', 'collection'),
+    ('straight flush draw', '/poker/poker-math-reference/', 'combo-draw-outs', 'poker', 'guide'),
     ('form factor', '/technology/local-ai-gaming-laptop/', 'laptop-hardware', 'technology', 'guide'),
+    ('ollama gpu', '/technology/local-ai-gaming-laptop/', 'laptop-ollama-gpu', 'technology', 'guide'),
     ('invented offer', '/technology/review-reply-evidence-audit/', 'reply-audit-boundaries', 'technology', 'guide'),
     ('tournament media', '/poker/nolan-kido/', 'creator-introduction-title', 'poker', 'profile'),
     ('final round', '/poker/episodes/portland-meadows-standoff/', 'standoff-format-title', 'poker', 'episode'),
@@ -73,7 +80,8 @@ def submit(page, requests, query, path, anchor):
 
 def main():
     report = {'keyboard_journeys': 0, 'filter_checks': 0, 'enlarged_result_views': 0,
-              'data_fallbacks': 0, 'no_script_routes': 0}
+              'data_fallbacks': 0, 'no_script_routes': 0, 'no_script_citation_handoffs': 0,
+              'no_script_gpu_handoffs': 0, 'no_script_idle_handoffs': 0}
     errors = []
     with sync_playwright() as pw:
         launch = {'headless': True}
@@ -179,6 +187,37 @@ def main():
                 expect(page.locator('h1')).to_be_visible()
                 page.go_back(wait_until='load')
                 report['no_script_routes'] += 1
+
+            builder = '/technology/task-brief/#brief-cite-sources'
+            guide = '/technology/check-ai-answers/#review-research'
+            page.goto(BASE + builder, wait_until='load')
+            for source, destination in ((builder, guide), (guide, builder)):
+                fragment = '#' + source.split('#')[1]
+                page.locator(f'section:has({fragment}) a[href="{destination}"]').press('Enter')
+                page.wait_for_url(BASE + destination, wait_until='load')
+                expect(page.locator('#' + destination.split('#')[1])).to_be_in_viewport()
+                report['no_script_citation_handoffs'] += 1
+
+            laptop = '/technology/local-ai-gaming-laptop/'
+            gpu_check = '#laptop-ollama-gpu'
+            page.goto(BASE + '/technology/', wait_until='load')
+            page.locator(f'a[href="{laptop}{gpu_check}"]').press('Enter')
+            page.wait_for_url(BASE + laptop + gpu_check, wait_until='load')
+            expect(page.locator(gpu_check)).to_be_in_viewport()
+            gpu_section = page.locator('section[aria-labelledby="laptop-ollama-gpu"]')
+            expect(gpu_section.locator('dt')).to_have_text(['100% GPU', '100% CPU', '48%/52% CPU/GPU'])
+            gpu_section.locator('a[href="#laptop-measure"]').press('Enter')
+            page.wait_for_url(BASE + laptop + '#laptop-measure')
+            expect(page.locator('#laptop-measure')).to_be_in_viewport()
+            report['no_script_gpu_handoffs'] += 2
+
+            active_time = '/creative/incremental-game-loop/#lab-active-time'
+            page.goto(BASE + '/creative/incremental-upgrade-payback/', wait_until='load')
+            page.locator(f'a[href="{active_time}"]').press('Enter')
+            page.wait_for_url(BASE + active_time, wait_until='load')
+            expect(page.locator('#lab-active-time')).to_be_in_viewport()
+            expect(page.locator('#game-lab')).to_be_hidden()
+            report['no_script_idle_handoffs'] += 1
             assert context.cookies() == []
             context.close()
             assert not errors, errors

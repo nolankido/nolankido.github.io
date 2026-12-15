@@ -1,5 +1,11 @@
-/* Turn 48: reader-first routes and answer-reveal exercises on three book pages.
-   Standalone book CSS only. Native links, details and summary work without JS. */
+/* Books catalog and individual book pages. Native links and exercises work without JS. */
+@media (max-width: 620px) {
+  .nav-links a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 :where(.page-book-one-workflow-at-a-time, .page-book-how-to-play-no-limit-texas-holdem, .page-book-ai-works-human-decides) .book-reader-jumps {
   display: flex;
   flex-wrap: wrap;
@@ -213,7 +219,7 @@
 .page-book-how-to-play-no-limit-texas-holdem .poker-book-hero-actions .small-copy {
   display: block;
   flex: none;
-  max-width: 38ch;
+  max-width: min(38ch, 100%);
   line-height: 1.55;
 }
 .page-book-how-to-play-no-limit-texas-holdem .poker-book-free-start {

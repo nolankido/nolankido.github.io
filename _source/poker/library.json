@@ -404,10 +404,10 @@
     {
       "slug": "poker-math-reference",
       "title": "Poker math: the right number for the right question.",
-      "description": "Compare call prices, pure-bluff thresholds, minimum defense frequency and pot-limit raises with exact worked examples and a portable reference.",
+      "description": "Work through pot odds, bluff thresholds, minimum defense frequency, pot-limit raises, and a straight and flush combo draw.",
       "topic": "hands",
       "level": "Build understanding",
-      "keywords": "pot odds mathematics mdf bluff frequency equity spr stack to pot ratio pot limit raise reference"
+      "keywords": "pot odds mathematics mdf bluff frequency equity spr stack to pot ratio pot limit raise reference outs blockers combo draw straight flush"
     },
     {
       "slug": "reading-preflop-charts",

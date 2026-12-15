@@ -139,6 +139,59 @@ class SearchSectionsTests(unittest.TestCase):
         for doc in ['<main><h2 id="same">One</h2><h2 id="same">Two</h2></main>','<main></main><main></main>','<h2>No main</h2>']:
             with self.assertRaises(ValueError):search_sections.headings(doc)
 
+    def test_glossary_search_uses_real_definition_labels_and_preserves_outline(self):
+        import poker_finder
+        route = '/poker/glossary/'
+        page = self.outputs[build.output_path(route)]
+        definitions = poker_finder.Glossary(page).entries
+        expected = [[entry['id'], entry['title']] for entry in definitions]
+        self.assertEqual(len(expected), 48)
+        ordinary = search_sections.headings(page)
+        self.assertEqual([row for row in self.index[route] if row not in ordinary], expected)
+        for anchor, _ in expected:
+            self.assertEqual(page.count(f'id="{anchor}"'), 1)
+            self.assertNotIn(f'href="#{anchor}"', re.search(
+                r'<details class="reader-outline">.*?</details>', page, re.S)[0])
+        payload = re.search(r'id="find-section-data">(.*?)</script>',
+                            self.outputs[search_sections.PAGE], re.S)[1]
+        self.assertLess(len(payload.encode()), 100000)
+        code = r'''
+const assert = require('node:assert/strict');
+const {terms, score, matchingSections, decodeSections} = require('./assets/site-find.js');
+const {expected, data} = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
+const path = '/poker/glossary/';
+const glossary = {path, sections: decodeSections(data)[path], title:'Poker terms', description:'', subjects:'Poker'};
+for (const [anchor, label] of expected) {
+  assert(matchingSections(glossary, label).some(([id]) => id === anchor), label);
+}
+for (const q of ['What does BB mean?', 'what does big blind mean in poker']) {
+  assert.equal(matchingSections(glossary, q)[0][0], 'big-blind');
+  assert(score(glossary, q) > score({...glossary, path:'/poker/other/', title:'BB big blind poker', sections:[]}, q));
+}
+assert.equal(matchingSections(glossary, 'what does BBA mean')[0][0], 'ante');
+assert.deepEqual(terms('mean stack size'), ['mean', 'stack', 'size']);
+assert.equal(score(glossary, 'what does BB football mean'), -1);
+'''
+        run = subprocess.run(['node', '-e', code], cwd=ROOT,
+                             input=json.dumps({'expected': expected, 'data': json.loads(payload)}),
+                             text=True, capture_output=True)
+        self.assertEqual(run.returncode, 0, run.stderr)
+
+    def test_glossary_terms_exclude_hidden_content_and_definition_prose(self):
+        doc = """<main><h2 id="table">Seats</h2>
+        <dl class="poker-glossary">
+        <div id="button"><dt>BTN / <em>button</em><span hidden>secret</span></dt><dd>Body</dd></div>
+        <div hidden id="private"><dt>Hidden</dt></div>
+        <div id="private-2"><dt aria-hidden="true">Hidden</dt></div>
+        <div id="bad id"><dt>Unsafe</dt></div></dl>
+        <details><dl class="poker-glossary"><div id="answer"><dt>Answer</dt></div></dl></details>
+        <dl><div id="other"><dt>Other</dt></div></dl></main>"""
+        self.assertEqual(search_sections.headings(doc), [['table', 'Seats']])
+        self.assertEqual(search_sections.headings(doc, glossary_terms=True),
+                         [['table', 'Seats'], ['button', 'BTN / button']])
+        with self.assertRaises(ValueError):
+            search_sections.headings(doc.replace('id="button"', 'id="table"'), glossary_terms=True)
+
     def test_safe_data_cannot_break_out_of_the_json_element(self):
         p={'id':'example','path':'/notes/example/','note':True}
         text='</script><script>alert(1)</script>&'

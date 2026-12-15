@@ -19,7 +19,7 @@ if not args.offline:
  server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
  Thread(target=server.serve_forever,daemon=True).start()
 base='http://127.0.0.1:'+str(server.server_port) if server else ''
-report={'offline':args.offline,'layouts':0,'text_spacing':0,'answer_disclosures':0,'source_journeys':0,'entry_journeys':0,'downloads':0,'print_layouts':0,'print_pdfs':0,'axe':[]}
+report={'offline':args.offline,'layouts':0,'text_spacing':0,'answer_disclosures':0,'source_journeys':0,'entry_journeys':0,'omission_journeys':0,'downloads':0,'print_layouts':0,'print_pdfs':0,'axe':[]}
 errors=[];writes=[]
 try:
  with sync_playwright() as pw:
@@ -96,6 +96,22 @@ try:
     for parent in ['/technology/','/notes/','/resources/']:
      render(parent);link=page.locator('a[href="'+ROUTE+'"]').first
      link.focus();page.keyboard.press('Enter');expect(page).to_have_url(base+ROUTE);report['entry_journeys']+=1
+    page.set_viewport_size({'width':390,'height':950})
+    page.emulate_media(reduced_motion='no-preference')
+    render('/technology/check-ai-answers/#review-summary')
+    page.locator(f'a[href="{ROUTE}#summary-omissions"]').press('Enter')
+    expect(page).to_have_url(base+ROUTE+'#summary-omissions')
+    expect(page.locator('#summary-omissions')).to_be_in_viewport()
+    assert page.locator('#summary-omissions').evaluate('''heading => heading.getBoundingClientRect().top >=
+        document.querySelector('.site-header').getBoundingClientRect().bottom - 1''')
+    omission=page.locator('section[aria-labelledby="summary-omissions"]')
+    expect(omission.locator('blockquote').first).to_contain_text('once the room is confirmed')
+    expect(omission.locator('blockquote').last).to_contain_text('out of the public invitation')
+    for anchor in ['#source-5','#source-6','#source-3','#summary-worksheet']:
+     omission.locator(f'a[href="{anchor}"]').press('Enter')
+     expect(page).to_have_url(base+ROUTE+anchor)
+     expect(page.locator(anchor)).to_be_in_viewport();report['omission_journeys']+=1
+    page.emulate_media(reduced_motion='reduce')
     for parent in [ROUTE,'/resources/']:
      render(parent)
      with page.expect_download() as info:page.locator('a[download][href="/downloads/ai-summary-review.txt"]').click()

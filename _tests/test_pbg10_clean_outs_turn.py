@@ -119,6 +119,28 @@ class CleanOutsPBG10Tests(unittest.TestCase):
         for card in ("2h", "Qh"):
             self.assertIn(card, actual["losses"])
 
+    def test_combo_draw_counts_shared_cards_once_and_removes_the_known_blocker(self):
+        hero = ("8h", "7h")
+        board = ("6h", "5h", "Kc", "2d")
+        opponent = ("Ks", "Ah")
+        unseen = {rank + suit for rank in verifier.RANKS for suit in verifier.SUITS} - set(hero + board)
+        flush = {card for card in unseen if card.endswith("h")}
+        straight = {card for card in unseen if card[0] in "49"}
+        completions = flush | straight
+        self.assertEqual((len(flush), len(straight), flush & straight), (9, 8, {"4h", "9h"}))
+        self.assertEqual((len(completions), len(unseen)), (15, 46))
+
+        actual = verifier.enumerate_rivers(hero=hero, villain=opponent, board=board)
+        self.assertEqual(set(actual["wins"]), completions - set(opponent))
+        self.assertEqual((len(actual["wins"]), actual["unknown"], actual["ties"]), (14, 44, []))
+
+        section = r'<section aria-labelledby="combo-draw-outs">(.*?)</section>'
+        source_example = re.search(section, self.source, re.S)[1]
+        self.assertEqual(source_example, re.search(section, self.public, re.S)[1])
+        for shown in ("8♥ 7♥", "6♥ 5♥ K♣ 2♦", "K♠ A♥", "4♥ and 9♥",
+                      "15/46 ≈ 32.61%", "14/44 ≈ 31.82%"):
+            self.assertIn(shown, source_example)
+
     def test_best_seven_hand_ranking_checks_dirty_flush_rivers(self):
         for river in ("2h", "Qh"):
             hero = verifier.best_seven((*verifier.HERO, *verifier.TURN_BOARD, river))
@@ -202,9 +224,8 @@ class CleanOutsPBG10Tests(unittest.TestCase):
             self.assertIn('href="/poker/plo-wrap-redraw-blockers/#plo-wrap"', doc)
         self.assertIn("About 6 min read", read("poker/pot-odds-workshop/index.html"))
 
-    def test_reading_time_remains_five_minutes(self):
-        self.assertEqual(poker_library.minutes(self.source), 5)
-        self.assertIn("About 5 min read", self.public)
+    def test_reading_time_tracks_the_current_reference(self):
+        self.assertIn(f"About {poker_library.minutes(self.source)} min read", self.public)
         self.assertNotIn(chr(0x2014), self.source)
         self.assertNotIn(chr(0x2014), read(WORKSHEET))
 

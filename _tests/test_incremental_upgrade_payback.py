@@ -35,17 +35,20 @@ class IncrementalUpgradePaybackTests(unittest.TestCase):
         self.assertIs(page['creative_article'], True)
         self.assertEqual(page['section'], 'creative')
         self.assertEqual(page['date'], '2026-11-13')
-        self.assertNotIn('updated', page)
+        self.assertEqual(page['updated'], '2026-12-07')
         html = read(HTML)
         self.assertIn('rel="canonical" href="https://nolankido.com' + ROUTE + '"', html)
         self.assertIn('<meta property="og:type" content="article">', html)
         self.assertIn('article:published_time" content="2026-11-13"', html)
+        self.assertIn('article:modified_time" content="2026-12-07"', html)
+        self.assertIn('Updated <time datetime="2026-12-07">December 7, 2026</time>', html)
         self.assertNotIn('noindex', html)
         match = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
         self.assertIsNotNone(match)
         schema = json.loads(match.group(1))
         self.assertEqual(schema['@type'], 'Article')
         self.assertEqual(schema['datePublished'], '2026-11-13')
+        self.assertEqual(schema['dateModified'], '2026-12-07')
         self.assertEqual(schema['author']['@id'], 'https://nolankido.com/about/#nolan-kido')
         self.assertEqual(schema['mainEntity']['@type'], 'SoftwareApplication')
         self.assertEqual(schema['mainEntity']['applicationCategory'], 'EducationalApplication')
@@ -54,7 +57,7 @@ class IncrementalUpgradePaybackTests(unittest.TestCase):
         entries = [e for e in sitemap.findall('{*}url')
                    if e.findtext('{*}loc') == 'https://nolankido.com' + ROUTE]
         self.assertEqual(len(entries), 1)
-        self.assertEqual(entries[0].findtext('{*}lastmod'), '2026-11-13')
+        self.assertEqual(entries[0].findtext('{*}lastmod'), '2026-12-07')
         self.assertEqual(build.build_outputs()[Path(HTML)], html)
 
     def test_reciprocal_reader_and_author_archive_routes(self):
@@ -62,6 +65,7 @@ class IncrementalUpgradePaybackTests(unittest.TestCase):
                      'creative/incremental-game-loop/index.html', 'notes/index.html'):
             with self.subTest(page=page):
                 self.assertIn('href="' + ROUTE + '"', read(page))
+        self.assertIn('href="' + ROUTE + '#payback-examples"', read('creative/incremental-game-loop/index.html'))
         self.assertIn(ROUTE, read('find/index.html'))
         archive = author_archive.records(build.public_pages(), ROOT)
         matching = [e for e in archive if e['path'] == ROUTE]
@@ -82,13 +86,14 @@ class IncrementalUpgradePaybackTests(unittest.TestCase):
         for target in ('payback-form', 'payback-fallback', 'payback-result',
                        'payback-bank', 'payback-taps', 'payback-seconds',
                        'payback-pencil-cost', 'payback-routine-cost', 'payback-feedback',
-                       'payback-preset-20', 'payback-preset-60',
+                       'payback-preset-20', 'payback-preset-45', 'payback-preset-60',
                        'payback-download', 'payback-report'):
             self.assertEqual(source.count('id="' + target + '"'), 1)
         self.assertIn('class="payback-first-link"', source)
         self.assertIn('href="#payback-compare"', source)
         self.assertIn('Each example restores all five inputs', source)
         self.assertIn('type="button">Try 20 taps', source)
+        self.assertIn('type="button">Try 45 taps (tie)', source)
         self.assertIn('type="button">Try 60 taps', source)
         self.assertIn("result.scrollIntoView({block: 'start', behavior: 'instant'})", script)
         self.assertIn("focus({preventScroll: true})", script)
@@ -103,9 +108,9 @@ class IncrementalUpgradePaybackTests(unittest.TestCase):
         self.assertIn('comparison.routineMinusPencil === null', script)
         self.assertIn('scroll-margin-top:9rem', css)
         self.assertIn('.payback-first-link a:focus-visible', css)
-        for phrase in ('20 taps', '60 taps', '45', '55', '80', '85', '135', '120',
+        for phrase in ('20 taps', '45 taps', '60 taps', '105 sparks', '55', '80', '85', '135', '120',
                        'C - R + T - N', 'T is greater than N + 15',
-                       'only one purchase', 'not a report of two people playing',
+                       'only one purchase', 'modeled balances',
                        'no offline rewards', 'not a forecast', 'not a player-preference verdict',
                        'cannot observe them', 'without it', 'filled-in hypothetical comparison'):
             with self.subTest(phrase=phrase):

@@ -206,11 +206,12 @@
       "CONSIDER KEEPING: your entered times favor assisted work and you marked quality as met. Verify repeatability and non-time costs.";
     byId("time-decision").textContent = decision;
     const budget = reviewBudgetNumerator < 0 ?
-      "At this repetition count, even zero review minutes per task would not break even." :
-      "At this repetition count, review can take at most about " +
+      "At this repetition count, the assisted workflow costs more time even with zero review and repair." :
+      "At this repetition count, you can enter up to " +
       moneyFree(Math.floor(reviewBudgetNumerator / v.count)) +
-      " per task before modeled savings disappear; you entered " + moneyFree(reviewNow) + ".";
-    byId("time-review-budget").textContent = budget + " This holds production effort, setup and total upkeep fixed.";
+      " of review and repair per task without a modeled time loss. You entered " + moneyFree(reviewNow) + ".";
+    const budgetExplanation = budget + " This holds usual effort, assisted production, setup, and total upkeep fixed.";
+    byId("time-review-budget").textContent = budgetExplanation;
     const stress = stressNet > 0 ? moneyFree(stressNet) + " saved" :
       stressNet === 0 ? "break-even" : moneyFree(-stressNet) + " extra time";
     const sensitivity = "What if verification takes 2 more minutes per task? The modeled result becomes " +
@@ -225,7 +226,7 @@
       "", ...keys.map(k => k + ": " + input[k].trim() + (k === "count" ? " repetitions" : " minutes")),
       "", outcome, "Usual total: " + moneyFree(v.usual), "Changed total: " + moneyFree(v.changed),
       "Per-task difference before overhead: " + moneyFree(v.perRun), "Fixed overhead: " + moneyFree(v.overhead),
-      precision, threshold, "", gate, "", "Suggested next step: " + decision, budget, sensitivity,
+      precision, threshold, "", gate, "", "Suggested next step: " + decision, budgetExplanation, sensitivity,
       "Model: N*(usual - assisted - review) - setup - upkeep. Compare the same task and quality. Count active effort consistently and avoid double-counting waiting. This is not a financial ROI or quality score."].join("\n") + "\n";
     // Every output uses one current comparison plus the person's explicit record.
     updateReport();

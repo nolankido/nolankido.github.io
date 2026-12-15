@@ -33,7 +33,7 @@ def main():
                 assert page.goto(origin+ROUTE).status==200
                 page.evaluate('()=>document.fonts.ready.then(()=>true)')
                 expect(page.locator('h1')).to_have_text(TITLE)
-                expect(page.locator('.reader-outline').first.locator('nav a')).to_have_count(12)
+                expect(page.locator('.reader-outline').first.locator('nav a')).to_have_count(13)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),width
                 if shots and width in [390,1440]:page.screenshot(path=str(shots/f'tournament-budget-opening-{width}.png'))
                 outline=page.locator('.reader-outline').first
@@ -92,7 +92,17 @@ def main():
             assert page.evaluate('localStorage.length===0 && sessionStorage.length===0') and context.cookies()==[]
             nojs=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':1000})
             nojs.route('**/*',lambda r:r.continue_() if urlsplit(r.request.url).hostname=='127.0.0.1' else r.abort())
-            static=nojs.new_page();static.goto(origin+ROUTE)
+            static = nojs.new_page()
+            static.goto(origin + ROUTE + '#worksheet')
+            expect(static.locator('#worksheet')).to_be_in_viewport()
+            expect(static.locator('#worksheet + p a[download]')).to_have_attribute(
+                'href', '/downloads/poker-tournament-trip-budget.md')
+            copy_link = static.locator('#worksheet + p a[href="#worksheet-copy"]')
+            copy_link.focus()
+            expect(copy_link).to_be_focused()
+            static.keyboard.press('Enter')
+            expect(static).to_have_url(origin + ROUTE + '#worksheet-copy')
+            expect(static.locator('#worksheet-copy')).to_be_in_viewport()
             static.locator('.reader-outline').first.locator('summary').press('Enter')
             static.locator('.reader-outline').first.locator('a[href="#overnight"]').press('Enter')
             expect(static.locator('#overnight')).to_be_in_viewport()

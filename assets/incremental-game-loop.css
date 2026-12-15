@@ -1,4 +1,6 @@
 /* Scoped presentation for the public, browser-local incremental game lab. */
+/* Let native links settle on their destinations as the game and article load. */
+html:has(.page-incremental-game-loop) { scroll-behavior:auto; }
 .page-incremental-game-loop main { overflow-wrap: anywhere; }
 .page-incremental-game-loop .lab-jumps { display:flex; flex-wrap:wrap; gap:.55rem 1.1rem; margin:1.2rem 0 0; }
 .page-incremental-game-loop .lab-jumps a { display:inline-flex; align-items:center; min-height:44px; font-weight:650; }
@@ -27,6 +29,8 @@
 .page-incremental-game-loop .game-lab button:focus-visible,.page-incremental-game-loop .lab-table-wrap:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
 .page-incremental-game-loop .lab-controls { display:flex; flex-wrap:wrap; gap:.7rem; margin:1rem 0; }
 .page-incremental-game-loop .lab-controls button { flex:1 1 12rem; }
+.page-incremental-game-loop .lab-tick-count { display:flex; flex-wrap:wrap; gap:.25rem .6rem; align-items:baseline; margin:0 0 1rem; font-size:.9rem; }
+.page-incremental-game-loop .lab-tick-count dd { margin:0; font-family:var(--mono); font-weight:650; }
 .page-incremental-game-loop #lab-action-status { padding:.75rem 1rem; margin:0 0 1rem; border-left:4px solid var(--green); background:var(--panel); font-weight:600; }
 .page-incremental-game-loop .game-lab>.small-copy { margin:0; }
 .page-incremental-game-loop .lab-table-wrap { overflow-x:auto; margin:1.2rem 0; }

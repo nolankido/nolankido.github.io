@@ -5,14 +5,16 @@ import re
 from xml.etree import ElementTree as ET
 
 NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+IMAGE_NS = 'http://www.google.com/schemas/sitemap-image/1.1'
+IMAGE = '{' + IMAGE_NS + '}image'
+IMAGE_LOC = '{' + IMAGE_NS + '}loc'
 
 
 def inspect_sitemap(path: Path):
     """Return the parsed tree, direct canonical locations, and structural errors.
 
-    The site's generator emits URL records with one loc and an optional
-    calendar-date lastmod. Inventory equality and reviewed book dates are
-    checked separately by the existing search audit.
+    Each record has one canonical loc, an optional calendar-date lastmod,
+    and optional image records. Only canonical locs enter the page inventory.
     """
     try:
         tree = ET.parse(path).getroot()
@@ -43,8 +45,18 @@ def inspect_sitemap(path: Path):
                 date.fromisoformat(value)
             except ValueError:
                 errors.append(label + ' has an invalid lastmod calendar date')
-        if any(child.tag not in {NS + 'loc', NS + 'lastmod'} for child in entry):
+        if any(child.tag not in {NS + 'loc', NS + 'lastmod', IMAGE} for child in entry):
             errors.append(label + ' contains an unexpected sitemap field')
+        seen_images = set()
+        for image in entry.findall(IMAGE):
+            loc = image.find(IMAGE_LOC)
+            value = (loc.text or '') if loc is not None else ''
+            if len(image) != 1 or loc is None or len(loc) or not re.fullmatch(r'https://[^/\s?#]+/[^\s#]+', value):
+                errors.append(label + ' image must contain one absolute HTTPS image:loc')
+                continue
+            if value in seen_images:
+                errors.append(label + ' contains a duplicate image location')
+            seen_images.add(value)
     if not locations:
         errors.append('Sitemap has no valid direct canonical locations')
     return tree, locations, errors

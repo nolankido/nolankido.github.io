@@ -3,6 +3,7 @@ from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
 from unittest.mock import patch
+import json
 import unittest
 import sys
 
@@ -211,6 +212,22 @@ class LaterReleaseHistoryTests(unittest.TestCase):
         self.assertEqual(len(previous), len(current) - 1)
         self.assertEqual(set(current) - set(previous), {route})
         self.assertIn(route, current)
+
+    def test_poker_school_release_routes_keep_their_expected_status(self):
+        import check_live
+        # Captured by running check_live.targets() from the pinned release's Git tree.
+        archived = (ROOT / '_tests/fixtures/poker-school-live-targets.json').read_text(encoding='utf-8')
+        self.assertEqual(sha256(archived.encode('utf-8')).hexdigest(),
+                         '5254d26aca53cd80c9f0b36d3a6956fc1c29302bfd829d6dccd741c742b80108')
+        snapshot = json.loads(archived)
+        self.assertEqual(snapshot['release_commit'], 'd77c48f0839f49a89cf829ce17740d7d847aaf68')
+        historical = snapshot['expected_status_by_path']
+        self.assertEqual(len(historical), 475)
+        current = check_live.targets()
+        for route, expected in historical.items():
+            with self.subTest(route=route):
+                self.assertIn(route, current)
+                self.assertEqual(current[route][0], expected)
 
     def test_live_target_view_does_not_hide_wrong_status_bytes_types_or_routes(self):
         route = '/assets/social/nolan-kido-ai.png'

@@ -57,6 +57,7 @@ function fixture(){
   review:n('time-personal-review').value,status:n('time-personal-status').textContent,
   comparisonStatus:n('time-status').textContent,
   report:n('time-report').value,print:n('time-print-report').textContent,hidden:n('time-result').hidden,
+  reviewLimit:n('time-review-budget').textContent,outcome:n('time-result-title').textContent,
   suggestion:n('time-decision').textContent,quality:n('time-quality-note').textContent,
   basis:n('time-basis-note').textContent,copy:n('time-copy-status').textContent,focused,
   inputs:keys.map(k=>n('time-'+k).value)});
@@ -70,6 +71,13 @@ function fixture(){
 }
 (async()=>{
  const out={},f=fixture();await f.start();out.initial=f.snapshot();out.options={};
+ const limit=fixture();await limit.start();await limit.edit('time-review','9.5');await limit.calculate();
+ out.exactLimit=limit.snapshot();
+ await limit.edit('time-count','7');await limit.edit('time-review','11.28');await limit.calculate();
+ out.roundedLimit=limit.snapshot();
+ await limit.edit('time-review','11.29');await limit.calculate();out.aboveRoundedLimit=limit.snapshot();
+ await limit.edit('time-count','1');await limit.edit('time-review','0');await limit.calculate();
+ out.unreachableLimit=limit.snapshot();
  for(const choice of ['', 'keep','adjust','stop','observe']){
   await f.edit('time-personal-choice',choice,'change');out.options[choice]=f.snapshot();
  }
@@ -220,13 +228,31 @@ class WorkflowDecisionTests(unittest.TestCase):
         self.assertIn(state['review'], state['report'])
         self.assertEqual(state['print'], state['report'])
 
-    def test_the_no_script_worksheet_is_the_unchanged_published_copy(self):
+    def test_the_no_script_worksheet_matches_the_published_copy_and_includes_the_limit(self):
         path = ROOT / 'downloads/workflow-time-review.txt'
         raw = path.read_bytes()
-        self.assertEqual(sha256(raw).hexdigest(), '73b2dcd52e2461e74c32fb7541a981a6c4f68b6a3ed1bad28182a6177e31d613')
+        earlier, _, review_section = raw.partition(b'\nAt a fixed N, ')
+        added, marker, rest = review_section.partition(b'\nQuality check:')
+        self.assertIn(b'review and repair limit per task = M - A - (S + K) / N.', added)
+        self.assertEqual(sha256(earlier + marker + rest).hexdigest(),
+                         '73b2dcd52e2461e74c32fb7541a981a6c4f68b6a3ed1bad28182a6177e31d613')
         worksheet = self.documents['generated'].find('.//section[@aria-labelledby="time-worksheet"]')
         self.assertEqual(plain(worksheet.find('.//pre')), raw.decode())
         self.assertIsNotNone(worksheet.find('.//a[@href="/downloads/workflow-time-review.txt"][@download]'))
+
+    def test_review_limit_and_export_agree_at_the_input_precision(self):
+        for case, limit, outcome in (
+            ('exactLimit', 'enter up to 9.5 min', 'No net time saved in this window'),
+            ('roundedLimit', 'enter up to 11.28 min', '0.04 min saved in this window'),
+            ('aboveRoundedLimit', 'enter up to 11.28 min', '0.03 min extra time in this window'),
+            ('unreachableLimit', 'even with zero review and repair', '53 min extra time in this window'),
+        ):
+            with self.subTest(case=case):
+                state = self.cases[case]
+                self.assertIn(limit, state['reviewLimit'])
+                self.assertEqual(state['outcome'], outcome)
+                self.assertIn(state['reviewLimit'], state['report'])
+                self.assertEqual(state['print'], state['report'])
 
     def test_pending_copy_success_and_failure_cannot_relabel_an_edited_record(self):
         for state in self.cases['stale']:

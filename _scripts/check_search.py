@@ -13,6 +13,7 @@ import json
 import re
 from pathlib import Path
 import sys
+from urllib.parse import urlsplit
 import build
 import public_identity
 import player_sitemap
@@ -24,7 +25,7 @@ import local_laptop_case
 import reply_audit_case
 import book_pages
 from book_discovery_audit import discovery_errors
-from search_metadata_contract import inspect_metadata
+from search_metadata_contract import inspect_metadata, share_preview_errors
 from sitemap_contract import inspect_sitemap
 from search_visibility import UTILITY_IDS, BreadcrumbLinks
 
@@ -175,7 +176,10 @@ def audit(root: Path, pages: list[dict], origin: str) -> dict:
             check(values.get('og:url') == url, 'Share URL must match canonical')
             check(values.get('og:title') == doc.title, 'Share title must match search title')
             check(values.get('og:description') == values.get('description'), 'Share summary must match search summary')
-            check(bool(values.get('og:image')) and values.get('twitter:image') == values.get('og:image'), 'Sharing images must agree')
+            if page.get('noindex'):
+                check(bool(values.get('og:image')) and values.get('twitter:image') == values.get('og:image'), 'Sharing images must agree')
+            else:
+                errors.extend(path + ': ' + message for message in share_preview_errors(values, origin))
             check(values.get('twitter:title') == doc.title, 'Twitter title must match search title')
             check(values.get('twitter:description') == values.get('description'), 'Twitter summary must match search summary')
             check(bool(page.get('noindex')) == (page['id'] in UTILITY_IDS or page['id'] == '404'), 'Unexpected indexing exclusion')
@@ -242,11 +246,26 @@ def audit(root: Path, pages: list[dict], origin: str) -> dict:
                 check(not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(schema.get('dateModified', ''))),
                       'ProfilePage modification time must not be an invented day-only timestamp')
                 check(schema.get('mainEntity', {}).get('@id') == person_id, 'Profile must own the shared Person identity')
-            if page['id'] == 'task-brief':
+            if page['id'] in {'task-brief', 'ai-task-choice'}:
                 app = schema.get('mainEntity', {})
+                if not isinstance(app, dict):
+                    app = {}
                 check(app.get('@type') == 'WebApplication' and app.get('isAccessibleForFree') is True, 'Describe the actual free browser application')
+                check(app.get('@id') == url + '#application' and app.get('url') == url,
+                      'Browser application needs a stable identity on its canonical page')
+                creator = app.get('creator')
+                check(isinstance(creator, dict) and creator.get('@id') == person_id,
+                      'Browser application must reference the shared creator identity')
                 check('No AI runs here.' in content, 'Keep the tool boundary visible')
             totals['pages'] += 1
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            errors.append(path + ': ' + str(exc))
+    for url in sorted(expected_indexed - routes):
+        path = urlsplit(url).path
+        try:
+            content = (root / build.output_path(path)).read_text(encoding='utf-8')
+            values, _, metadata_errors = inspect_metadata(Document(content).tags('meta'), expected_noindex=False)
+            errors.extend(path + ': ' + message for message in metadata_errors + share_preview_errors(values, origin))
         except (OSError, ValueError, KeyError, TypeError) as exc:
             errors.append(path + ': ' + str(exc))
     errors.extend(discovery_errors(book_discovery_records, sitemap,

@@ -148,4 +148,28 @@ def decorate(page: dict, pages: list[dict], site: dict, schema: dict, header: st
             'isAccessibleForFree': True,
             'browserRequirements': 'JavaScript for the interactive builder; examples and the blank template also work without JavaScript.',
             'creator': dict(person)}
+    if page['id'] == 'ai-task-choice':
+        result['mainEntity'] = {
+            '@type': 'WebApplication', '@id': url + '#application',
+            'name': page['title'], 'url': url,
+            'description': 'A free browser checklist that uses six questions and fixed rules to help decide whether AI fits a task.',
+            'applicationCategory': 'ProductivityApplication', 'operatingSystem': 'Web browser',
+            'isAccessibleForFree': True,
+            'browserRequirements': 'JavaScript for the interactive check. The rules, examples and blank worksheet work without it.',
+            'creator': dict(person),
+        }
+    if page['id'] == 'poker-study-calculators':
+        result['mainEntity'] = {
+            '@type': 'WebApplication', '@id': url + '#application',
+            'name': 'Poker Study Calculators', 'url': url,
+            'description': page['description'],
+            'applicationCategory': 'EducationalApplication', 'operatingSystem': 'Web browser',
+            'isAccessibleForFree': True,
+            'browserRequirements': 'JavaScript for the calculators. Worked examples are available without JavaScript.',
+            'creator': dict(person),
+        }
+        byline = '<p class="search-author">By <a href="/about/" rel="author">' + escape(site['name']) + '</a></p>'
+        header = header.replace('</section>', byline + '</section>', 1)
+    if page['id'] in {'incremental-game-loop', 'incremental-upgrade-payback'}:
+        result['mainEntity']['creator'] = dict(person)
     return result, header

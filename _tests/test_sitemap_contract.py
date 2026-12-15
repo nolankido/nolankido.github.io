@@ -7,7 +7,7 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / '_scripts'))
-from sitemap_contract import inspect_sitemap, NS
+from sitemap_contract import inspect_sitemap, IMAGE_NS, NS
 
 ORIGIN = 'https://nolankido.com'
 NAMESPACE = NS[1:-1]
@@ -64,6 +64,25 @@ class SitemapContractTests(unittest.TestCase):
         _, urls, errors = self.inspect(self.wrap('<url><loc xmlns="https://example.invalid/">' + ORIGIN + '/</loc></url>'))
         self.assertEqual(urls, [])
         self.assertTrue(errors)
+
+    def test_image_namespace_keeps_asset_locations_out_of_page_inventory(self):
+        artwork = f'<image xmlns="{IMAGE_NS}"><loc>{ORIGIN}/art.jpg</loc></image>'
+        _, urls, errors = self.inspect(self.wrap(self.row(extra=artwork)))
+        self.assertEqual(urls, [ORIGIN + '/'])
+        self.assertEqual(errors, [])
+
+    def test_invalid_image_rows_cannot_pass(self):
+        loc = f'<loc>{ORIGIN}/art.jpg</loc>'
+        for children in ('', '<loc>/art.jpg</loc>', loc * 2, loc + '<caption>Art</caption>',
+                         loc.replace('<loc>', '<loc><nested/>')):
+            with self.subTest(children=children):
+                artwork = f'<image xmlns="{IMAGE_NS}">{children}</image>'
+                _, urls, errors = self.inspect(self.wrap(self.row(extra=artwork)))
+                self.assertEqual(urls, [ORIGIN + '/'])
+                self.assertIn('Sitemap record 1 image must contain one absolute HTTPS image:loc', errors)
+        artwork = f'<image xmlns="{IMAGE_NS}">{loc}</image>'
+        self.assertIn('Sitemap record 1 contains a duplicate image location',
+                      self.inspect(self.wrap(self.row(extra=artwork * 2)))[2])
 
     def test_invalid_or_duplicate_dates_are_rejected(self):
         for extra in ('<lastmod>2026-02-30</lastmod>', '<lastmod>20261124</lastmod>', '<lastmod/>',

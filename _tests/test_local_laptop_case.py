@@ -56,6 +56,7 @@ class LocalLaptopCaseTests(unittest.TestCase):
         self.assertIn(self.source, self.html)
         self.assertEqual(self.tags.names.count('h1'), 1)
         self.assertEqual(self.tags.ids.count('laptop-measure'), 1)
+        self.assertEqual(self.tags.ids.count('laptop-ollama-gpu'), 1)
         self.assertEqual(len(self.tags.ids), len(set(self.tags.ids)))
         self.assertEqual(local_laptop_case.record(ROOT)['url'], local_laptop_case.URL)
         self.assertNotIn(build.MARKER, self.html)
@@ -63,6 +64,8 @@ class LocalLaptopCaseTests(unittest.TestCase):
         for doc in (
             'https://ollama.com/download/windows',
             'https://docs.ollama.com/api/generate',
+            'https://docs.ollama.com/faq#how-can-i-tell-if-my-model-was-loaded-onto-the-gpu',
+            'https://docs.ollama.com/context-length',
             'https://lmstudio.ai/docs/app/offline',
             'https://lmstudio.ai/docs/developer/openai-compat',
         ):
@@ -82,9 +85,13 @@ class LocalLaptopCaseTests(unittest.TestCase):
         outputs = build.build_outputs()
         actual = outputs[Path('sitemap.xml')]
         self.assertEqual(actual, (ROOT / 'sitemap.xml').read_text(encoding='utf-8'))
-        urls = [n.text for n in ET.fromstring(actual).iter() if n.tag.endswith('}loc')]
+        sitemap = ET.fromstring(actual)
+        urls = [n.text for n in sitemap.iter() if n.tag.endswith('}loc')]
         self.assertEqual(urls.count(local_laptop_case.URL), 1)
         self.assertEqual(len(urls), len(set(urls)))
+        entry = next(row for row in sitemap if row.findtext('{*}loc') == local_laptop_case.URL)
+        self.assertEqual(entry.findtext('{*}lastmod'), local_laptop_case.MODIFIED)
+        self.assertIn(f'<time datetime="{local_laptop_case.MODIFIED}">', self.html)
         find_items = player_find.add(ROOT, site_find.entries(ROOT, build.public_pages()))
         self.assertEqual(len([i for i in find_items if i['path'] == local_laptop_case.ROUTE]), 1)
         self.assertEqual(find_items[[i['path'] for i in find_items].index(local_laptop_case.ROUTE)]['home'], 'technology')
@@ -132,6 +139,8 @@ class LocalLaptopCaseTests(unittest.TestCase):
                                  '<link rel="canonical" href="https://example.invalid/">', 1),
                 original.replace('<head>', '<head><meta name="robots" content="noindex">', 1),
                 original.replace(self.source, '<article><p>unreviewed replacement</p></article>', 1),
+                original.replace(f'article:modified_time" content="{local_laptop_case.MODIFIED}',
+                                 f'article:modified_time" content="{local_laptop_case.PUBLISHED}', 1),
             ):
                 with self.subTest(change=changed[:80]):
                     target.write_text(changed, encoding='utf-8')

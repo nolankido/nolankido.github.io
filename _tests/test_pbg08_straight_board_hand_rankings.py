@@ -150,12 +150,12 @@ class BoardStraightLessonTests(unittest.TestCase):
                                            'data-b-variant="Jd Kd"', 1)
         self.assertTrue(audit_errors(changed))
 
-    def test_five_nav_destinations_and_fragment_are_true(self):
+    def test_nav_destinations_and_fragments_are_true(self):
         nav = re.search(r'<nav class="poker-jump" aria-label="On this page">(.*?)</nav>',
                         self.hand_public, re.S)
         self.assertIsNotNone(nav)
         links = re.findall(r'href="#([^"]+)"', nav.group(1))
-        self.assertEqual(links, ["rankings", "ties", ANCHOR, "compare", "practice-next"])
+        self.assertEqual(links, ["rankings", "ties", ANCHOR, "flush-tie", "compare", "practice-next"])
         for target in links:
             self.assertEqual(self.hand_public.count('id="' + target + '"'), 1)
 
@@ -189,8 +189,8 @@ class BoardStraightLessonTests(unittest.TestCase):
             self.assertEqual(content.count('href="' + HREF + '"'), 1)
             self.assertGreaterEqual(content.count('href="/poker/hand-rankings/"'), 1)
             self.assertIn('id="walkthrough"', content)
-        self.assertEqual(poker_library.minutes(self.basics_source), 4)
-        self.assertIn("About 4 min read", self.basics_public)
+        minutes = poker_library.minutes(self.basics_source)
+        self.assertIn(f"About {minutes} min read", self.basics_public)
 
     def test_reading_times_and_release_runner_stay_consistent(self):
         self.assertEqual(poker_library.minutes(self.hand_source), 5)

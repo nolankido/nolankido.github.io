@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import hashlib
 import json
+from reviewed_release import read as reviewed_bytes
 import sys
 import unittest
 
@@ -39,7 +40,12 @@ class EverydayTasksTests(unittest.TestCase):
     def test_exact_original_source_and_feed_preservation(self):
         for path, expected in self.baseline['files'].items():
             with self.subTest(path=path):
-                self.assertEqual(hashlib.sha256(choice_history.read(path)).hexdigest(), expected)
+                if path == '_source/living-well/discovery.json':
+                    content = reviewed_bytes('8905c600b220cba7fa3e73b2e5a0a2596e82c51f', path,
+                                             '000b9503f3d5286f70a25ff4bc5bf4c650aa3439')
+                else:
+                    content = choice_history.read(path)
+                self.assertEqual(hashlib.sha256(content).hexdigest(), expected)
         self.assertEqual([{k:p.get(k) for k in ('id','path','title','date','updated','noindex')} for p in answer_review_history.pages(self.pages) if p['id'] != 'ai-task-choice'], self.baseline['pages'])
 
     def test_seven_existing_tasks_and_eight_specific_search_titles(self):

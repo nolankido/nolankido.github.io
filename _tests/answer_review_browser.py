@@ -20,7 +20,7 @@ class Quiet(SimpleHTTPRequestHandler):
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(ROOT)))
 Thread(target=server.serve_forever, daemon=True).start()
 base = 'http://127.0.0.1:' + str(server.server_port)
-report = {'layouts': 0, 'text_spacing': 0, 'examples': 0, 'picker_journeys': 0, 'entry_journeys': 0, 'downloads': 0, 'axe': [],
+report = {'layouts': 0, 'text_spacing': 0, 'examples': 0, 'picker_journeys': 0, 'entry_journeys': 0, 'summary_journeys': 0, 'downloads': 0, 'axe': [],
           'print_layouts': 0, 'print_state_guards': 0, 'print_static_fallbacks': 0, 'print_pdf_captures': 0,
           'completed_record_layouts': 0, 'completed_record_spacing': 0,
           'completed_record_journeys': 0, 'completed_record_print_layouts': 0}
@@ -68,10 +68,13 @@ try:
                 expect(page.locator('h1')).to_be_visible()
                 expect(page.locator('.review-fast-list > li')).to_have_count(4)
                 expect(page.locator('#review-fast-method')).to_be_visible()
-                expect(page.locator('.review-verdicts > dt')).to_have_count(3)
-                expect(page.locator('main')).to_contain_text('unresolved, not contradicted')
-                expect(page.locator('main')).to_contain_text('Send meetup questions to the organizer.')
-                expect(page.locator('main')).to_contain_text('That summary is not faithful to its supplied source')
+                start = page.locator('section[aria-labelledby="review-start"]')
+                expect(start.locator('#review-outcomes + dl > dt')).to_have_text(
+                    ['Supported for a stated purpose', 'Contradicted', 'Unresolved'])
+                expect(start.locator('#review-outcomes + dl + p')).to_contain_text(
+                    'Send meetup questions to the organizer leaves confirmation unresolved.')
+                expect(start.locator('#review-outcomes + dl + p + p')).to_contain_text(
+                    'A current organizer update would still be needed to verify the event status.')
                 assert page.evaluate('document.documentElement.scrollWidth') <= width
                 record = completed_record(page)
                 report['completed_record_layouts'] += 1
@@ -116,6 +119,16 @@ try:
                 expect(page).to_have_url(base + ROUTE + target)
                 expect(page.locator(target)).to_be_visible()
                 report['picker_journeys'] += 1
+            for width in [390, 1440]:
+                page.set_viewport_size({'width': width, 'height': 950})
+                page.goto(base + '/technology/check-ai-summary/')
+                destination = ROUTE + '#review-outcomes'
+                evidence_link = page.locator(f'a[href="{destination}"]')
+                evidence_link.focus()
+                page.keyboard.press('Enter')
+                expect(page).to_have_url(base + destination)
+                expect(page.locator('#review-outcomes')).to_be_in_viewport()
+                report['summary_journeys'] += 1
             for parent in ['/', '/technology/', '/resources/', '/notes/', '/find/']:
                 page.goto(base + parent)
                 a = page.locator('a[href="' + ROUTE + '"]').first
@@ -181,6 +194,12 @@ try:
                 expect(p.locator('html')).to_have_css('background-color', 'rgb(255, 255, 255)')
                 expect(p.locator('.review-picker')).to_be_hidden()
                 expect(p.locator('.review-download-action')).to_be_hidden()
+                for hint in p.locator('.project-table-hint').all():
+                    expect(hint).to_be_hidden()
+                for panel in p.locator('.project-table-scroll').all():
+                    expect(panel.locator('table')).to_be_visible()
+                    assert panel.evaluate('el => el.scrollWidth <= el.clientWidth + 1'), (
+                        scripts, width, panel.get_attribute('aria-label'))
                 for detail in details:
                     assert detail.get_attribute('open') is None
                     expect(detail.locator('summary')).to_be_visible()

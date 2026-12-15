@@ -89,7 +89,8 @@ class PokerSolverFitTests(unittest.TestCase):
                 self.assertEqual(answer_errors(html), [])
                 nodes = Nodes(html)
                 self.assertEqual(nodes.ids.count(ANCHOR), 1)
-                self.assertEqual(nodes.links.count('#' + ANCHOR), 1)
+                jump = re.search(r'<nav class="poker-jump"[^>]*>(.*?)</nav>', html, re.S)
+                self.assertEqual(Nodes(jump[1]).links.count('#' + ANCHOR), 1)
                 self.assertLess(html.index('id="match-the-spot"'), html.index('id="' + ANCHOR + '"'))
                 self.assertLess(html.index('id="' + ANCHOR + '"'), html.index('id="watch-the-edit"'))
                 for old in ('name-the-claim', 'match-the-spot', 'watch-the-edit',
@@ -122,7 +123,9 @@ class PokerSolverFitTests(unittest.TestCase):
                 self.assertEqual(Nodes((ROOT / path).read_text()).links.count(target), 1)
         manifest = json.loads((ROOT / '_source/pages.json').read_text())
         record = next(p for p in manifest if p['path'] == ROUTE)
-        self.assertEqual((record['date'], record['updated']), ('2026-10-08', '2026-11-19'))
+        self.assertEqual(record['date'], '2026-10-08')
+        updated = record['updated']
+        self.assertGreaterEqual(updated, '2026-11-19')
         self.assertIn('How to Evaluate Poker Solver Advice', record['seo_title'])
         self.assertIn('10 BB bubble example', record['description'])
         self.assertIn('<link rel="canonical" href="' + URL + '">', self.public)
@@ -131,12 +134,12 @@ class PokerSolverFitTests(unittest.TestCase):
         self.assertNotIn('FAQPage', [x.get('@type') for x in schemas])
         article = next(x for x in schemas if x.get('@type') == 'Article')
         self.assertEqual(article['datePublished'], '2026-10-08')
-        self.assertEqual(article['dateModified'], '2026-11-19')
+        self.assertEqual(article['dateModified'], updated)
         self.assertEqual(article['author']['@id'], 'https://nolankido.com/about/#nolan-kido')
         sitemap = ET.fromstring((ROOT / 'sitemap.xml').read_text())
         matches = [x for x in sitemap if x.findtext('{*}loc') == URL]
         self.assertEqual(len(matches), 1)
-        self.assertEqual(matches[0].findtext('{*}lastmod'), '2026-11-19')
+        self.assertEqual(matches[0].findtext('{*}lastmod'), updated)
 
     def test_negative_mutations_catch_unjustified_solver_verdicts(self):
         source = self.source

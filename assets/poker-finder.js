@@ -8,7 +8,7 @@
     .replace(/\breentry\b/g, 're entry').replace(/\b2 ?pairs?\b/g, 'two pair').replace(/\btwo pairs\b/g, 'two pair');
   const stop = new Set('a an the what how do does did is are be that i my in on of for to can and with when why who which after from mean means much more'.split(' '));
   const aliases = {
-    mtt: ['mtt', 'tournament'], sng: ['sng', 'sit and go'], plo: ['plo', 'omaha'],
+    mtt: ['mtt', 'multi table tournament'], sng: ['sng', 'sit and go'], plo: ['plo', 'omaha'],
     plo8: ['plo8', 'omaha hi lo', 'omaha high low', 'omaha eight'], o8: ['plo8', 'omaha hi lo', 'omaha high low'],
     holdem: ['holdem', 'hold em'], nlhe: ['nlhe', 'holdem', 'hold em'],
     bb: ['bb', 'big blind'], spr: ['spr', 'stack to pot'], icm: ['icm', 'independent chip', 'tournament equity'],
@@ -25,7 +25,8 @@
   const spellings = {tournment: 'tournament', tournamnet: 'tournament', kikcer: 'kicker', kicer: 'kicker'};
   const phrases = ['two pair', 'full house', 'big blind', 'small blind', 'pot odds', 'best five', 're entry'];
   function plan(value) {
-    const text = normalize(value.slice(0, 160).replace(/c[ -]bet/gi, 'cbet'));
+    const text = normalize(value.slice(0, 160).replace(/c[ -]bet/gi, 'cbet'))
+      .replace(/\bmulti table tournaments?\b/g, 'mtt');
     const tokens = text.split(/\s+/).filter(Boolean).map(word => Object.prototype.hasOwnProperty.call(spellings, word) ? spellings[word] : word);
     if (tokens.includes('pot')) for (let i = 0; i < tokens.length; i += 1) if (tokens[i] === 'ods') tokens[i] = 'odds';
     const content = tokens.filter(word => !stop.has(word));
@@ -35,6 +36,8 @@
     for (let i = 0; i < query.length; i += 1) {
       const pair = query[i] + ' ' + query[i + 1];
       if (phrases.includes(pair)) { groups.push([pair]); i += 1; }
+      // A definition needs the specific format. Keep broader guides for tasks like "MTT budget".
+      else if (query[i] === 'mtt' && query.length > 1) groups.push([...aliases.mtt, 'tournament']);
       else if (comparison && ['lose', 'lost', 'wins', 'win', 'beat', 'beats'].includes(query[i])) groups.push(['lose', 'lost', 'win', 'wins', 'beat', 'compare', 'comparison', 'rank', 'kicker']);
       else groups.push(Object.prototype.hasOwnProperty.call(aliases, query[i]) ? aliases[query[i]] : [query[i]]);
     }
@@ -49,7 +52,9 @@
   }
   function prepare(card) {
     // Public search titles supplement the visible heading; they do not replace it.
-    return {...card, title: normalize(card.title), searchTitle: normalize(card.searchTitle || ''),
+    // Slash-separated glossary labels name alternatives such as "BB / big blind".
+    const termTitles = card.kind === 'glossary' ? card.title.split('/').map(normalize) : [];
+    return {...card, termTitles, title: normalize(card.title), searchTitle: normalize(card.searchTitle || ''),
       text: normalize(card.text + ' ' + (card.searchTitle || '')), body: normalize(card.body),
       passages: card.passages.map(p => ({...p, headingWords: normalize(p.heading), words: normalize(p.text + ' ' + p.heading)}))};
   }
@@ -63,12 +68,13 @@
   function score(card, search) {
     if (search.active && !search.groups.length) return -1;
     if (!search.groups.every(g => g.some(t => includes(card.text + ' ' + card.body, t)))) return -1;
+    const phrase = search.query.join(' ');
     const focused = passage(card, search);
     const sectionScore = focused ? search.groups.filter(g => g.some(t => includes(focused.headingWords, t))).length * 8
       + (search.groups.every(g => g.some(t => includes(focused.words, t))) ? 12 : 0) : 0;
     return search.groups.reduce((n, g) => n + (g.some(t => includes(card.title, t)) ? 20 : g.some(t => includes(card.searchTitle, t)) ? 8 : g.some(t => includes(card.text, t)) ? 5 : 1), 0)
-      + (search.query.length && card.title === search.query.join(' ') ? 50
-        : search.query.length > 1 && (' ' + card.searchTitle + ' ').includes(' ' + search.query.join(' ') + ' ') ? 25 : 0)
+      + (phrase && (card.title === phrase || card.termTitles.includes(phrase)) ? 50
+        : search.query.length > 1 && (' ' + card.searchTitle + ' ').includes(' ' + phrase + ' ') ? 25 : 0)
       + (search.hints.some(t => includes(card.title, t)) ? 40 : search.hints.some(t => includes(card.searchTitle, t)) ? 16 : 0)
       + (card.kind === 'glossary' && search.groups.some(g => g.some(t => includes(card.title, t))) ? 12 : 0) + sectionScore;
   }

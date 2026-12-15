@@ -15,6 +15,7 @@ ROUTE = "/poker/10bb/"
 OUTPUT = Path("poker/10bb/index.html")
 CODE = "downloads/ten-bb-playbook-icm-verify.py"
 WORKSHEET = "downloads/ten-bb-tournament-checklist.md"
+PREVIEW = "assets/social/reader-poker-10bb.png"
 
 
 def inspect(html: str) -> dict:

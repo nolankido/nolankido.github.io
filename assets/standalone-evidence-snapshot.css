@@ -30,6 +30,8 @@
 .case-evidence-snapshot dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .case-evidence-snapshot a { text-underline-offset: .16em; }
 /* The independently compiled articles do not inherit the entrypoint-nav CSS. */
+/* Keep the laptop guide's native jumps stable while the article loads. */
+html:has(.page-local-ai-gaming-laptop) { scroll-behavior: auto; }
 .page-local-ai-gaming-laptop .entry-jumps,
 .page-review-reply-evidence-audit .entry-jumps {
   display: flex;

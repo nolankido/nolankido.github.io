@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "_scripts"))
 sys.path.insert(0, str(ROOT / "_tests"))
 import book_pages
+from sitemap_contract import NS
 
 
 class BookPublicationTests(unittest.TestCase):
@@ -144,9 +145,8 @@ class BookPublicationTests(unittest.TestCase):
         import check_search
         report = check_search.audit(ROOT, build.public_pages(), book_pages.ORIGIN)
         self.assertEqual(report.get('manual_book_pages'), len(book_pages.BOOKS))
-        self.assertEqual(report['sitemap_urls'], len(set(
-            item.text for item in ElementTree.parse(ROOT / 'sitemap.xml').iter()
-            if item.tag.endswith('}loc'))))
+        sitemap = ElementTree.parse(ROOT / 'sitemap.xml')
+        self.assertEqual(report['sitemap_urls'], len({item.text for item in sitemap.findall(f'{NS}url/{NS}loc')}))
         self.assertFalse(any('Sitemap must contain each indexable canonical exactly once'
                              in error for error in report['errors']))
 

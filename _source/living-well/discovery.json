@@ -339,7 +339,7 @@
     {
       "slug": "find-the-document-you-need",
       "title": "Find the document you need without uploading your whole life",
-      "description": "A small, privacy-conscious method for capturing, naming, finding, and checking an ordinary document before asking AI to interpret it.",
+      "description": "Find and check ordinary documents, make scanned PDFs searchable with OCR, and keep a simple filename and private index.",
       "topic": "everyday-ai",
       "kind": "guide",
       "lead": "The first useful improvement may be finding the right document, not generating a better answer about it. Start with one readable original and a name you will recognize later.",
@@ -355,7 +355,8 @@
           "heading": "Capture a readable copy, then inspect it",
           "paragraphs": [
             "A clear photograph may be sufficient for a simple notice. For a multi-page item, a document scanner can help keep the pages together. <a href=\"https://support.apple.com/en-au/108963\">Apple documents scanning in Notes and Files</a>; <a href=\"https://support.google.com/drive/answer/3145835?hl=en\">Google Drive documents its mobile scanning feature</a>. Choose a tool and storage location whose sharing arrangements you understand.",
-            "Open the saved result. Check every page, its order, the edges, diagrams, small print, and anything on the reverse. Enlarge a few difficult words. Searchable text is useful, but the page image remains the reference when recognized text is wrong or incomplete. Do not assume that capturing a document proves every part was captured correctly."
+            "Open the saved result. Check every page, its order, the edges, diagrams, small print, and anything on the reverse. Enlarge a few difficult words. Searchable text is useful, but the page image remains the reference when recognized text is wrong or incomplete. Do not assume that capturing a document proves every part was captured correctly.",
+            "If your PDF viewer can’t find words you can see on the page, <a href=\"#part-6\">try the searchable PDF check</a>."
           ]
         },
         {
@@ -380,6 +381,15 @@
             "Do not interpret a cloud-synced folder as proof that every version can be recovered after an error. Learn the service's actual recovery behavior and test a harmless sample where feasible. The <a href=\"/living-well/free-resources/digital-life/\">digital privacy collection</a> offers background for making those choices.",
             "Stop when the document is readable, findable, and accessible to the right person. Building a personal search assistant may be interesting later, but it is unnecessary when an understandable filename and a short index solve the problem."
           ]
+        },
+        {
+          "heading": "How do you make a scanned PDF searchable?",
+          "paragraphs": [
+            "Open the PDF and use <kbd>Ctrl</kbd>+<kbd>F</kbd> or <kbd>Command</kbd>+<kbd>F</kbd> to find a distinctive word you can see. If several clearly printed words return no matches, the scan may contain page images with no usable text. Optical character recognition (OCR) adds a text layer that your PDF viewer can search.",
+            "For an image-only PDF, one desktop option is NAPS2. Import a copy and open <strong>OCR</strong> from the toolbar (or from <strong>Tools</strong> on Mac). Download the document’s language if prompted, select that language, and check <strong>Make PDFs searchable using OCR</strong>. Save a new PDF. NAPS2 adds OCR to imported pages that lack text and leaves existing text alone. See the <a href=\"https://www.naps2.com/doc/ocr\">NAPS2 instructions for scanned and imported PDFs</a>.",
+            "Reopen the new copy and repeat the search. In the fictional chair leaflet, search for <q>Adjustment instructions</q>, then compare the recognized model number <code>M-108</code> with the printed page. Keep the original so you can check numbers, names, and any words the tool misses. If search still fails, check the selected OCR language, straighten or rescan the page, or ask the issuer for a text version.",
+            "If a file needs to stay on your device, test the OCR setup offline on a harmless copy after installing the language. When your permitted tools can’t add usable text, keep the PDF readable and use a descriptive filename or a private index note to find it again."
+          ]
         }
       ],
       "question": "Can you find and verify the original when you need it, without trusting a summary to remember for you?",
@@ -388,6 +398,8 @@
         "household-friction"
       ],
       "published": "2026-10-10",
+      "updated": "2026-12-07",
+      "revision": "Added a scanned PDF search check, instructions for making a searchable copy, and a worksheet prompt for verifying the result.",
       "series": "technology-for-real-life",
       "evidence_status": "worked-guide-not-firsthand-result",
       "outcome": "A readable original copy that can be found and opened again.",
@@ -403,13 +415,19 @@
           "url": "https://support.google.com/drive/answer/3145835?hl=en",
           "note": "Official mobile scanning instructions. Storage, recognition quality, sharing, and offline access must be checked in the reader's setup.",
           "checked": "2026-10-10"
+        },
+        {
+          "label": "NAPS2: make PDFs searchable with OCR",
+          "url": "https://www.naps2.com/doc/ocr",
+          "note": "Official instructions cover language setup and OCR for imported PDFs. Recognition quality depends on the scan and language.",
+          "checked": "2026-12-07"
         }
       ],
       "utility": {
         "start": "One low-stakes document you want to find again, not your complete records archive.",
         "simplest_route": "Use a readable copy, an ordinary filename, and one private index note.",
         "finish": "You can find, open, and verify the right version on the device where you need it.",
-        "starter": "DOCUMENT INDEX\nWhat this document is:\nSubject, model, or version:\nUseful filename:\nSaved copy location:\nOriginal source or paper location:\nWho should have access:\n\nCOPY CHECK\nAll pages, edges, diagrams, small print, and reverse sides inspected:\nUnclear text to resolve from the original:\n\nRETRIEVAL CHECK\nWords I would naturally search for:\nFound and opened the correct version:\nOffline access tested, only if needed:\nSeparate backup or recovery arrangement:\n"
+        "starter": "DOCUMENT INDEX\nWhat this document is:\nSubject, model, or version:\nUseful filename:\nSaved copy location:\nOriginal source or paper location:\nWho should have access:\n\nCOPY CHECK\nAll pages, edges, diagrams, small print, and reverse sides inspected:\nPrinted word found by searching the saved PDF, if needed:\nUnclear text to resolve from the original:\n\nRETRIEVAL CHECK\nWords I would naturally search for:\nFound and opened the correct version:\nOffline access tested, only if needed:\nSeparate backup or recovery arrangement:\n"
       }
     },
     {
@@ -505,7 +523,8 @@
           "heading": "Try a reading view on a suitable page",
           "paragraphs": [
             "<a href=\"https://support.google.com/chrome/answer/14218344?hl=en\">Google's current desktop Chrome instructions</a> describe opening reading mode from the page or browser controls. The feature offers text and spacing adjustments and read-aloud controls. It does not work with every website or format.",
-            "On a compatible text page, try one change at a time, such as a larger type size or a more comfortable line spacing. Keep the original available. A simplified view may not preserve the layout of a table, diagram, interactive element, or surrounding context, so check anything that matters against the original page."
+            "On a compatible text page, try one change at a time, such as a larger type size or a more comfortable line spacing. Keep the original available. A simplified view may not preserve the layout of a table, diagram, interactive element, or surrounding context, so check anything that matters against the original page.",
+            "If a PDF contains only page images, try <a href=\"/living-well/find-the-document-you-need/#part-6\">making the scan searchable with OCR</a>, then check the recognized text against the page."
           ]
         },
         {

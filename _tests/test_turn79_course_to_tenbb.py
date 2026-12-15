@@ -3,6 +3,7 @@
 The original beginner course remains complete without advanced study. The
 additional route is optional, fictional and source checked. All tests local.
 """
+import ast
 from pathlib import Path
 import json
 import re
@@ -89,7 +90,7 @@ class Turn79CompletionToTenBB(unittest.TestCase):
                       self.public)
         self.assertIn('"datePublished": "2026-10-08"', self.public)
         self.assertIn('"dateModified": "2026-10-16"', self.public)
-        self.assertIn('About 50 min read', self.public)
+        self.assertIn('About 51 min read', self.public)
 
     def test_builder_still_owns_generated_output(self):
         import build
@@ -105,8 +106,13 @@ class Turn79CompletionToTenBB(unittest.TestCase):
     def test_mobile_offline_contract_now_includes_free_course(self):
         browser = (ROOT / '_tests/visibility_core_journeys_browser.py').read_text(
             encoding='utf-8')
-        self.assertIn("ROUTES = ('/', '/start-here/', '/technology/', '/books/', '/poker/free-poker-learning-path/', '/poker/10bb/')",
-                      browser)
+        route_value = next(node.value for node in ast.parse(browser).body
+                           if isinstance(node, ast.Assign)
+                           and any(isinstance(name, ast.Name) and name.id == 'ROUTES'
+                                   for name in node.targets))
+        required = {'/', '/start-here/', '/technology/', '/books/',
+                    '/poker/free-poker-learning-path/', '/poker/10bb/'}
+        self.assertEqual(required.difference(ast.literal_eval(route_value)), set())
         self.assertIn('WIDTHS = (320, 390, 768, 1440)', browser)
         self.assertIn("assert 'href=\"/poker/10bb/#six-checks\"' in beginner", browser)
         self.assertIn("assert 'id=\"six-checks\"' in playbook", browser)

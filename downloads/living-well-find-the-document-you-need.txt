@@ -8,6 +8,7 @@ Who should have access:
 
 COPY CHECK
 All pages, edges, diagrams, small print, and reverse sides inspected:
+Printed word found by searching the saved PDF, if needed:
 Unclear text to resolve from the original:
 
 RETRIEVAL CHECK
