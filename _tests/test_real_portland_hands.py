@@ -39,11 +39,13 @@ class RealHandRecordsTests(unittest.TestCase):
             self.assertEqual(self.dom.ids.get(anchor), 1, anchor)
         self.assertIn("https://www.youtube.com/watch?v=qABaiIcvvpU", self.dom.links)
         self.assertNotIn("https://www.youtube.com/watch?v=JToB7upHqEM", self.dom.links)
-        self.assertTrue(all("&t=" not in url for url in self.dom.links if url))
+        self.assertEqual({url for url in self.dom.links if url and "&t=" in url},
+                         {f"https://www.youtube.com/watch?v=qABaiIcvvpU&t={t}s"
+                          for t in (211, 260, 387, 432, 488, 532)})
         self.assertIn("Archived version 7 narration", self.source)
         self.assertIn("not been rechecked", self.source)
-        self.assertIn("The exact tournament calendar date is not established", self.source)
-        self.assertIn("The precise tournament calendar date is not independently documented", self.source)
+        self.assertIn("the schedule does not independently verify the date of this individual hand", self.source)
+        self.assertIn("the specific hand date is not independently certified by the schedule", self.source)
 
     def test_arithmetic_is_correct_and_does_not_pretend_to_be_a_solver(self):
         self.assertAlmostEqual(float(Fraction(148000, 15000)), 9.87, delta=0.01)

@@ -87,8 +87,8 @@ class ShortStackNavigationTests(unittest.TestCase):
                 self.assertTrue((ROOT / url.lstrip("/") / "index.html").is_file())
                 self.assertIn(label, self.public)
         poker = next(p for p in pages if p["path"] == "/poker/")
-        self.assertEqual(poker["updated"], "2026-11-20")
-        self.assertIn('"dateModified": "2026-11-20"', self.public)
+        self.assertEqual(poker["updated"], "2026-12-07")
+        self.assertIn('"dateModified": "2026-12-07"', self.public)
 
     def test_current_poker_source_rebuilds_to_exact_committed_html(self):
         self.assertEqual(build.build_outputs()[Path("poker/index.html")], self.public)

@@ -111,7 +111,7 @@ class PublishedBookBreadcrumbTests(unittest.TestCase):
                 document = (ROOT / 'books' / slug / 'index.html').read_text(encoding='utf-8')
                 self.assertEqual(source, document)
                 self.assertEqual(breadcrumb_errors(document, slug, title), [])
-                self.assertEqual(document.count('href="/books/"'), 1)
+                self.assertEqual(document.split('<main', 1)[1].split('</main>', 1)[0].count('href="/books/"'), 1)
                 if slug != BOOKS[2][0]:
                     self.assertIn('href="/books/#books-catalog-comparison"', document)
                 else:

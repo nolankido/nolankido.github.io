@@ -47,7 +47,7 @@ class Turn95FrequencyStandalone(unittest.TestCase):
         for phrase in ('not player statistics', '3 / 12 = 25%',
                        '3 / 50 = 6%', '8 / 40 = 20%',
                        'Beta(9,33)', 'Beta(4,10)', '7 / 8 = 87.5%',
-                       'No account', 'after play', 'verified opportunities'):
+                       'No account', 'after-play', 'verified opportunities'):
             self.assertIn(phrase.lower(), self.workbook.lower())
         self.assertNotIn(chr(0x2014), self.workbook)
         self.assertNotIn('<form', self.workbook)
@@ -123,9 +123,14 @@ class Turn95FrequencyStandalone(unittest.TestCase):
                 imports.add(node.module.split('.')[0])
         self.assertEqual(imports, {'__future__', 'argparse', 'fractions', 'json',
                                    'math', 'statistics'})
+        # The docstring states that the example makes no network requests.
+        tree = ast.parse(self.code)
+        executable = self.code
+        if ast.get_docstring(tree):
+            executable = '\n'.join(executable.splitlines()[tree.body[0].end_lineno:])
         for token in ('requests', 'urllib', 'socket', 'open(', 'read_text(',
                       'write_text(', 'fetch(', 'localStorage', 'prompt('):
-            self.assertNotIn(token, self.code)
+            self.assertNotIn(token, executable)
         self.assertNotIn(chr(0x2014), self.code)
 
 

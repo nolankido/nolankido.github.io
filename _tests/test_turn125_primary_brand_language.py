@@ -13,8 +13,8 @@ TAGLINE = "AI Works, Human Decides"
 # Exact current reviewed dates; the Turn 125 copyedit did not itself republish pages.
 # Later bibliography and practical-AI revisions legitimately superseded older dates.
 ROUTES = {
-    "/": ("index.html", "2026-11-24"),
-    "/about/": ("about/index.html", "2026-11-24"),
+    "/": ("index.html", "2026-12-15"),
+    "/about/": ("about/index.html", "2026-12-15"),
     "/technology/": ("technology/index.html", "2026-11-20"),
     "/notes/keep-the-judgment/": ("notes/keep-the-judgment/index.html", "2026-11-06"),
 }
@@ -23,7 +23,9 @@ ROUTES = {
 def current_metadata_errors(page: dict, public: str) -> list[str]:
     errors = []
     for field in ("seo_title", "description"):
-        if TAGLINE not in page[field] or "AI Works Human Decides" in page[field]:
+        # The homepage and About use topical search titles and a visible tagline.
+        required = ("poker", "ai") if page["path"] in ("/", "/about/") else (TAGLINE.lower(),)
+        if not all(term in page[field].lower() for term in required) or "AI Works Human Decides" in page[field]:
             errors.append(field + " does not use the agreed brand phrase")
     if "<title>" + html.escape(page["seo_title"]) + "</title>" not in public:
         errors.append("browser title drifted from the manifest")
@@ -84,8 +86,8 @@ class PrimaryBrandLanguageTests(unittest.TestCase):
     def test_old_brand_variant_and_metadata_drift_are_rejected(self):
         page = self.pages["/"]
         public = self.public["/"]
-        self.assertTrue(current_metadata_errors({**page, "seo_title": page["seo_title"].replace(TAGLINE, "AI Works Human Decides")}, public))
-        self.assertTrue(current_metadata_errors({**page, "description": page["description"].replace(TAGLINE, "AI Works Human Decides")}, public))
+        self.assertTrue(current_metadata_errors({**page, "seo_title": page["seo_title"].replace("Poker", "AI Works Human Decides")}, public))
+        self.assertTrue(current_metadata_errors({**page, "description": page["description"].replace("poker", "AI Works Human Decides")}, public))
         self.assertTrue(current_metadata_errors(page, public.replace('name="description"', 'name="broken-description"', 1)))
         self.assertTrue(current_metadata_errors(page, public.replace('rel="canonical"', 'rel="alternate"', 1)))
 

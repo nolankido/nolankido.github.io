@@ -182,7 +182,7 @@ class SevensReviewTests(unittest.TestCase):
             self.sample.replace("585,000 / 30,000 = 19.5 BB",
                                 "585,000 / 30,000 = 12 BB", 1),
             self.sample.replace("/poker/episodes/portland-meadows-ep1/#hand-77-record",
-                                "/poker/episodes/invalid/#hand-77-record", 1),
+                                "/poker/episodes/invalid/#hand-77-record"),
             self.sample.replace("The button's opening range is not its calling range.",
                                 "A-T offsuit was known in advance. The button's opening range is not its calling range.", 1),
         )

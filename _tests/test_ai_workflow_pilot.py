@@ -47,7 +47,7 @@ class AIWorkflowPilotTests(unittest.TestCase):
         sitemap_hits = [entry for entry in root.findall(namespace + 'url')
                         if entry.findtext(namespace + 'loc') == 'https://nolankido.com' + ROUTE]
         self.assertEqual(len(sitemap_hits), 1)
-        self.assertEqual(sitemap_hits[0].findtext(namespace + 'lastmod'), '2026-11-13')
+        self.assertEqual(sitemap_hits[0].findtext(namespace + 'lastmod'), '2026-11-20')
         self.assertIn(ROUTE, (ROOT / 'find/index.html').read_text(encoding='utf-8'))
         self.assertIn(ROUTE, (ROOT / 'technology/feed.xml').read_text(encoding='utf-8'))
 

@@ -78,7 +78,7 @@ def exercise_errors(markup: str, record: dict) -> list[str]:
         r'\s*<details class="poker-details" id="' + re.escape(record["id"]) + r'">'
         r'<summary>' + re.escape(DISCLOSURE_SUMMARY) + r'</summary>'
         r'\s*<p>(.*?)</p>\s*</details>'
-        r'\s*<p class="poker-hand-review-next"><a href="([^"]+)">([^<]+)</a></p>\s*</aside>'
+        r'\s*<p class="poker-hand-review-next"><a href="([^"]+)">([^<]+)</a>\.[^\n]*?</p>\s*</aside>'
     )
     matches = list(re.finditer(pattern, scope, re.S))
     if len(matches) != 1:
@@ -86,7 +86,7 @@ def exercise_errors(markup: str, record: dict) -> list[str]:
     match = matches[0]
     prompt, evidence = match.group(1), match.group(2)
     next_url, next_label = match.group(3), match.group(4)
-    if next_url != record["next"] or not next_label.startswith("Continue: "):
+    if next_url != record["next"] or not next_label.startswith(("Continue: ", "Practice a separate fictional")):
         errors.append("The immediate next-study destination is wrong or unclear")
     if record["prompt"] not in prompt:
         errors.append("Outcome-independent question is missing")

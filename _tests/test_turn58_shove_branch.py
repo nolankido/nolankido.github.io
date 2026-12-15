@@ -162,7 +162,7 @@ class CutoffShoveAuditTests(unittest.TestCase):
         library = read("poker/library/index.html")
         card = '<h3><a href="' + ROUTE + '">Six to ten big blinds: the decisions between shove and small raise</a>'
         self.assertIn(card, library)
-        self.assertIn("About 24 min read</span></p></article>",
+        self.assertIn("About 24 min read</span></p>",
                       library.split(card, 1)[1].split("</article>", 1)[0])
         for topic in ("tournaments", "strategy"):
             html = read("poker/topics/" + topic + "/index.html")

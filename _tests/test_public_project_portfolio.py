@@ -26,7 +26,7 @@ class PublicProjectPortfolioTests(unittest.TestCase):
         self.assertEqual(record['id'], 'projects')
         self.assertEqual(record['source'], 'projects.html')
         self.assertEqual(record['section'], 'technology')
-        self.assertEqual(record['updated'], '2026-11-13')
+        self.assertEqual(record['updated'], '2026-11-18')
         self.assertNotIn('date', record)
         self.assertFalse(record.get('noindex'))
 
@@ -46,7 +46,7 @@ class PublicProjectPortfolioTests(unittest.TestCase):
         entries = ET.fromstring(read('sitemap.xml')).findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url')
         matches = [x for x in entries if x.findtext('{http://www.sitemaps.org/schemas/sitemap/0.9}loc') == 'https://nolankido.com/projects/']
         self.assertEqual(len(matches), 1)
-        self.assertEqual(matches[0].findtext('{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod'), '2026-11-13')
+        self.assertEqual(matches[0].findtext('{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod'), '2026-11-18')
 
     def test_methods_and_caveats_are_visible_to_readers(self):
         content = read('_source/projects.html')
@@ -76,7 +76,8 @@ class PublicProjectPortfolioTests(unittest.TestCase):
                       'creative/index.html', 'bio/index.html'):
             with self.subTest(route=route):
                 html = read(route)
-                self.assertEqual(html.count('href="/projects/"'), 1)
+                self.assertEqual(html.split('<ul class="nav-links">')[1].split('</ul>')[0].count('href="/projects/"'), 1)
+                self.assertGreaterEqual(html.split('<main')[1].split('</main>')[0].count('href="/projects/"'), 1)
         find = read('find/index.html')
         self.assertEqual(find.count('<a href="/projects/">Projects by Nolan Kido</a>'), 1)
         self.assertIn('data-interests="technology poker creative"', find)

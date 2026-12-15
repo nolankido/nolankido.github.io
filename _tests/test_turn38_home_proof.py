@@ -101,7 +101,7 @@ class HomepageEvidenceTests(unittest.TestCase):
             self.page.replace(block, '', 1),
             self.page.replace(LINKS[0], '/not-a-real-research-source/', 1),
             self.page.replace('Gross cashes are not profit.', 'Tournament profit is proven.', 1),
-            self.page.replace('class="identity-reading"', 'class="other-card"', 1),
+            self.page.replace(block, block.replace('class="identity-reading"', 'class="other-card"', 1), 1),
             self.page.replace(block, block + '\n' + block, 1),
         ):
             with self.subTest(sample=tampered[:70]):

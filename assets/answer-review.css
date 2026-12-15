@@ -28,6 +28,8 @@
   .page-ai-answer-review .review-download-action { display: none !important; }
   .page-ai-answer-review .review-quick-action { display: none !important; }
   .page-ai-answer-review .review-evidence-map { min-width: 0; }
+  .page-ai-answer-review .review-evidence-map { width: 100%; table-layout: fixed; }
+  .page-ai-answer-review .review-evidence-map :is(th, td) { min-width: 0; overflow-wrap: anywhere; }
   .page-ai-answer-review .review-example { break-inside: avoid; }
   .page-ai-answer-review .review-sheet { break-inside: auto; }
   .page-ai-answer-review .review-example::details-content,

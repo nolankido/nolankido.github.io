@@ -125,7 +125,10 @@ class Turn73LiveReceipts(unittest.TestCase):
         runner = (ROOT / '_scripts/local_release_checks.py').read_text(
             encoding='utf-8')
         self.assertIn('test_turn73_live_byte_receipts.py', runner)
-        self.assertIn("glob('*_browser.py')", runner)
+        self.assertIn("suites = browser_inventory(ROOT)", runner)
+        inventory = (ROOT / '_scripts/release_test_inventory.py').read_text(encoding='utf-8')
+        self.assertIn("glob('*.py')", inventory)
+        self.assertIn("name.endswith('_browser.py')", inventory)
         script = (ROOT / '_tests/diagnose_live_crawl.py').read_text(encoding='utf-8')
         for marker in ("'verified_routes'", "'source_sha256'", "'verified_attempt'",
                        "parser.add_argument('--only'", "'selection'"):

@@ -44,7 +44,7 @@ def exercise_errors(guide: str, example: str, blank: str) -> list[str]:
     if example.count("### Decision A:") != 1 or example.count("### Decision B:") != 1:
         failures.append("Two explicitly distinct decision snapshots are required")
     head = example.split("## 6. Result, kept separate from both decisions")
-    if len(head) != 2 or any(token in head[0] for token in ("K-K", "Q-Q")):
+    if len(head) != 2 or any(token in head[0] for token in ("K-K", "Q-Q", "K♥ K♦", "Q♠ Q♣")):
         failures.append("Revealed opponents must not leak into earlier decision sections")
     if not all(term in example for term in (
         "61,000 - 15,000 = approximately 46,000",
@@ -90,8 +90,8 @@ class TwoDecisionReviewTests(unittest.TestCase):
 
     def test_two_decisions_unknowns_and_outcome_separation(self):
         self.assertEqual(exercise_errors(self.guide, self.example, self.blank), [])
-        self.assertIn("K-K", self.example.split("## 6. Result")[1])
-        self.assertIn("Q-Q", self.example.split("## 6. Result")[1])
+        self.assertIn("K♥ K♦", self.example.split("## 6. Result")[1])
+        self.assertIn("Q♠ Q♣", self.example.split("## 6. Result")[1])
         self.assertEqual(61000 - 15000, 46000)
         self.assertAlmostEqual(61000 / 6000, 10.17, places=2)
         self.assertEqual(15000 - 6000, 9000)

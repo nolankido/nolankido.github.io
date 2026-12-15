@@ -36,7 +36,7 @@ def contract_errors(html: str) -> list[str]:
         'written 10 BB Playbook',
         'free worksheet',
         'fictional ICM example',
-        'not a solver verdict for a real hand',
+        'Neither is a solver verdict for a real hand',
     ):
         if paragraph.count(required) != 1:
             errors.append('missing or repeated real study destination or limit: ' + required)
@@ -49,7 +49,7 @@ def contract_errors(html: str) -> list[str]:
     if not task or not (
         html.index('id="start-tasks-title"')
         < task.start() < task.end()
-        < html.index(paragraph)
+        <= html.index(paragraph)
         < html.index('class="small-copy start-pilot-route"')
     ):
         errors.append('original four tasks and AI pilot must keep their order')
@@ -134,7 +134,7 @@ class Turn78PokerReaderHandoff(unittest.TestCase):
             original.replace(BEGINNER, '/poker/unpublished-course/', 1),
             original.replace(SHORT, '/poker/missing-guide/', 1),
             original.replace('fictional ICM example', 'guaranteed winnings', 1),
-            original.replace('not a solver verdict for a real hand',
+            original.replace('Neither is a solver verdict for a real hand',
                              'a solver verdict for every real hand', 1),
             original + original,
         )

@@ -82,8 +82,9 @@ class PublishedAccountingResearchTests(unittest.TestCase):
         sitemap = ET.fromstring(read('sitemap.xml'))
         dated = {url.findtext('{*}loc'): url.findtext('{*}lastmod') for url in sitemap}
         for route in ('/', '/about/', '/projects/'):
-            self.assertEqual(pages[route]['updated'], '2026-11-13')
-            self.assertEqual(dated['https://nolankido.com' + route], '2026-11-13')
+            expected = '2026-11-18' if route == '/projects/' else '2026-12-15'
+            self.assertEqual(pages[route]['updated'], expected)
+            self.assertEqual(dated['https://nolankido.com' + route], expected)
         self.assertNotIn('date', pages['/about/'])
 
 

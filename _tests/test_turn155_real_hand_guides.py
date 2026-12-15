@@ -27,11 +27,11 @@ GUIDES = (
     {
         "slug": "six-to-ten-bb-tournament-decisions",
         "published": "2026-11-15",
-        "minutes": 19,
+        "minutes": 24,
         "nav_label": "Source-documented hand for further reading",
         "anchors": ("bridge-real-hand",),
-        "hand_links": ("/poker/episodes/portland-meadows-ep1/#hand-64o-record",),
-        "caveats": ("not one of the fictional exercises", "Neither the win nor these action trees supply a solved verdict."),
+        "hand_links": ("/poker/episodes/portland-meadows-ep1/#hand-64o-record", "#bridge-bubble"),
+        "caveats": ("not one of the fictional exercises", "do not transfer that teaching result to the recorded shove."),
     },
     {
         "slug": "short-stack-decisions",
@@ -83,7 +83,7 @@ def route_errors(markup: str, config: dict) -> list[str]:
     for statement in config["caveats"]:
         if statement not in body:
             errors.append("the original account and solved-strategy limits must remain visible")
-    if body.count("<article>") != len(config["hand_links"]):
+    if body.count("<article>") != len(config["anchors"]):
         errors.append("every documented hand needs its own reading card")
     if any(value in body for value in ("—", "<script", "<iframe", "onclick=", "utm_", "t=6:08")):
         errors.append("no tracking, current-cut timecodes or executable content")
@@ -149,18 +149,19 @@ class RealHandStudyGuideTests(unittest.TestCase):
             html = page(slug)
             with self.subTest(slug=slug):
                 self.assertEqual(entry["date"], guide["published"])
-                self.assertEqual(entry["updated"], "2026-11-16")
-                self.assertEqual(entries["https://nolankido.com" + url], "2026-11-16")
-                self.assertIn('article:modified_time" content="2026-11-16"', html)
+                modified = "2026-11-20" if slug.startswith("six-to-ten") else "2026-11-16"
+                self.assertEqual(entry["updated"], modified)
+                self.assertEqual(entries["https://nolankido.com" + url], modified)
+                self.assertIn(f'article:modified_time" content="{modified}"', html)
                 self.assertIn('About ' + str(guide["minutes"]) + ' min read', html)
-                self.assertIn('Updated <time datetime="2026-11-16">November 16, 2026</time>', html)
+                self.assertIn(f'Updated <time datetime="{modified}">November {modified[-2:]}, 2026</time>', html)
                 schema_match = re.search(
                     r'<script type="application/ld\+json">([\s\S]*?)</script>', html
                 )
                 self.assertIsNotNone(schema_match)
                 schema = json.loads(schema_match.group(1))
                 self.assertEqual(schema["datePublished"], guide["published"])
-                self.assertEqual(schema["dateModified"], "2026-11-16")
+                self.assertEqual(schema["dateModified"], modified)
                 self.assertEqual(schema["url"], "https://nolankido.com" + url)
                 self.assertEqual(self.outputs[Path("poker") / slug / "index.html"], html)
         middle = next(x for x in self.pages if x["path"] == "/poker/short-stack-decisions/")

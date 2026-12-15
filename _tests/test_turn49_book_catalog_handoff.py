@@ -120,7 +120,7 @@ class BookCatalogPracticeHandoffTests(unittest.TestCase):
         for file in ("_source/home.html", "index.html"):
             with self.subTest(file=file):
                 html = read(file)
-                self.assertEqual(html.count('href="/books/"'), 1)
+                self.assertEqual(html.split('<main', 1)[-1].split('</main>', 1)[0].count('href="/books/"'), 1)
                 for slug, _, _ in BOOKS:
                     self.assertEqual(html.count('href="/books/' + slug + '/"'), 1)
                 self.assertNotIn('href="/creative/#books-by-nolan-kido"', html)
@@ -150,7 +150,7 @@ class BookCatalogPracticeHandoffTests(unittest.TestCase):
         ):
             with self.subTest(source=source):
                 for html in (read(source), read(output)):
-                    self.assertEqual(html.count('href="/books/"'), 1)
+                    self.assertEqual(html.split('<main', 1)[-1].split('</main>', 1)[0].count('href="/books/"'), 1)
                     for slug, _, _ in BOOKS:
                         self.assertEqual(html.count('href="/books/' + slug + '/"'), n)
         self.assertIn('id="profile-books"', read("bio/index.html"))

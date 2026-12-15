@@ -21,7 +21,7 @@ RESULT_HEADINGS = {
     "77": "## 6. Result and later tournament outcome, kept separate",
 }
 REVEALS = {
-    "ak": ("K-K", "Q-Q"),
+    "ak": ("K♥ K♦", "Q♠ Q♣"),
     "64o": ("A-K suited", "6-4 offsuit won"),
     "77": ("A-T offsuit", "pocket sevens held", "$2,900", "$5,100"),
 }

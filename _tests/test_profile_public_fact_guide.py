@@ -57,18 +57,18 @@ class PublicBioFactGuideTests(unittest.TestCase):
 
     def test_about_reaches_fact_guide_and_does_not_mutate_research_date(self):
         self.assertIn('href="/bio/#profile-fact-check"', read('about/index.html'))
-        self.assertEqual(read('bio/index.html').count('href="/projects/"'), 1)
+        self.assertEqual(read('bio/index.html').split('<main')[1].split('</main>')[0].count('href="/projects/"'), 1)
         self.assertIn('href="/projects/#projects-checks"', read('bio/index.html'))
         self.assertIn('href="/projects/#projects-apps"', read('bio/index.html'))
         pages = {item['path']: item for item in json.loads(read('_source/pages.json'))}
-        self.assertEqual(pages['/bio/']['updated'], '2026-11-13')
-        self.assertEqual(pages['/about/']['updated'], '2026-11-13')
+        self.assertEqual(pages['/bio/']['updated'], '2026-12-15')
+        self.assertEqual(pages['/about/']['updated'], '2026-12-15')
         self.assertEqual(pages['/about/accounting-research/']['date'], '2026-11-13')
         sitemap = ET.fromstring(read('sitemap.xml'))
         urls = [node for node in sitemap.findall('{*}url')
                 if node.findtext('{*}loc') == 'https://nolankido.com/bio/']
         self.assertEqual(len(urls), 1)
-        self.assertEqual(urls[0].findtext('{*}lastmod'), '2026-11-13')
+        self.assertEqual(urls[0].findtext('{*}lastmod'), '2026-12-15')
 
 
 if __name__ == '__main__':

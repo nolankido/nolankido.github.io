@@ -9,7 +9,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / '_scripts'))
 import build
 import check_live
-import visibility_sprint_history
+import subprocess
+
+def before_project_cases(path):
+    # The project-case release rewrote both introductions. Keep checking the
+    # actual previous wording at its source instead of undoing later edits.
+    return subprocess.check_output(
+        ['git', 'show', '2aae4923318c0028d98266d78f6e4aabea295387:' + path],
+        cwd=ROOT, text=True)
+
 
 class Links(HTMLParser):
     def __init__(self, html):
@@ -52,13 +60,14 @@ class GatewayTests(unittest.TestCase):
         outputs = build.build_outputs()
         technology = outputs[Path('technology/index.html')]
         creative = outputs[Path('creative/index.html')]
-        # Exact historical wording remains checked through the approved capsule.
-        self.assertIn('Build a brief for one task', visibility_sprint_history.before('technology/index.html', technology))
+        # Check historical wording separately from the current overview links.
+        self.assertIn('Build a brief for one task', before_project_cases('technology/index.html'))
         self.assertIn('Build a clearer AI task brief.', technology)
         self.assertIn('href="/technology/task-brief/"', technology)
         self.assertIn('/notes/trustworthy-tools/', technology)
         self.assertIn('/resources/#tool-trust-check', technology)
-        self.assertIn('Start with one person and one thing worth sharing.', visibility_sprint_history.before('creative/index.html', creative))
+        self.assertIn('Start with one person and one thing worth sharing.', before_project_cases('creative/index.html'))
+        self.assertIn('Make an idea connect.', creative)
         self.assertIn('href="#creative-work">Explore selected work', creative)
         self.assertIn('href="#creative-brief">Plan a small creative piece', creative)
         self.assertIn('href="/downloads/creative-brief.txt" download', creative)

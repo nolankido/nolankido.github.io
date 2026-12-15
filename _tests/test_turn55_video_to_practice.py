@@ -66,7 +66,7 @@ def journey_errors(hub,ep,stand,res):
             issues.append("Deepstack card lost its independent quiz shortcut")
     if hub.count('href="#nolanpoker-hand-study"')!=2:
         issues.append("original two hand-study hub shortcuts moved")
-    if "not a solver verdict" not in ep.lower():
+    if "do not establish a solver verdict on this shove" not in ep.lower():
         issues.append("Deepstack's fictional practice boundary is absent")
     if "does not settle the reported A-K call" not in stand:
         issues.append("Stand Off fictional ICM cannot grade A-K")
@@ -145,8 +145,8 @@ class NolanPokerAfterWatchTests(unittest.TestCase):
                 "https://www.youtube.com/watch?v="+v["video_id"]),1)
             self.assertIn(v["title"],hub)
         pages={p["path"]:p for p in json.loads(read("_source/pages.json"))}
-        self.assertEqual(pages["/poker/"]["updated"],"2026-11-20")
-        self.assertIn('"dateModified": "2026-11-20"',hub)
+        self.assertEqual(pages["/poker/"]["updated"],"2026-12-07")
+        self.assertIn('"dateModified": "2026-12-07"',hub)
         self.assertEqual(pages["/poker/six-to-ten-bb-tournament-decisions/"]["updated"],"2026-11-20")
         for p in self.generated:
             self.assertNotIn("youtube.com/embed",p)
@@ -157,7 +157,7 @@ class NolanPokerAfterWatchTests(unittest.TestCase):
         for src in self.sources:
             self.assertNotIn("solver-approved",src)
             self.assertNotIn("verified final cut",src.lower())
-        self.assertIn("not a solver verdict",self.sources[1])
+        self.assertIn("do not establish a solver verdict on this shove",self.sources[1])
         self.assertIn("does not settle",self.sources[2])
         self.assertIn("not from my Reserve hand",self.sources[3])
         record=json.loads(read("downloads/portland-meadows-ep1-scene-claims.json"))

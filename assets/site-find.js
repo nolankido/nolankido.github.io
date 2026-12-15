@@ -6,7 +6,10 @@
   const words = value => normalize(value).split(/\s+/).filter(Boolean);
   const stem = value => value.length > 5 && value.endsWith('ies') ? value.slice(0, -3) + 'y' : value.length > 4 && value.endsWith('s') && !value.endsWith('ss') ? value.slice(0, -1) : value;
   const terms = value => [...new Set(words(String(value).slice(0, 180)).filter(t => !stops.has(t)).map(stem))];
-  const matches = (word, term) => word === term || (term.length >= 3 && word.startsWith(term));
+  // An exact acronym query such as GEO should not match poker geometry.
+  const acronyms = new Set(['geo', 'seo', 'wsopc']);
+  const matches = (word, term) => word === term ||
+    (term.length >= 3 && !acronyms.has(term) && word.startsWith(term));
   // Use only the canonical local destination already present in each result.
   // No decoding, query string, fragment, external address or guessed synonym.
   const addressWords = record => typeof record.path === 'string' && /^\/(?:[a-z0-9-]+\/)+$/.test(record.path) ? words(record.path).map(stem) : [];

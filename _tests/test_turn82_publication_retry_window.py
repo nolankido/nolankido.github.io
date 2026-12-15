@@ -136,7 +136,10 @@ class Turn82ManualPublicationWindow(unittest.TestCase):
             encoding='utf-8')
         self.assertIn('test_turn82_publication_retry_window.py', runner)
         self.assertIn('test_turn73_live_byte_receipts.py', runner)
-        self.assertIn("glob('*_browser.py')", runner)
+        self.assertIn("suites = browser_inventory(ROOT)", runner)
+        inventory = (ROOT / '_scripts/release_test_inventory.py').read_text(encoding='utf-8')
+        self.assertIn("glob('*.py')", inventory)
+        self.assertIn("name.endswith('_browser.py')", inventory)
         actions = ROOT / '.github/workflows'
         self.assertFalse(actions.exists() and any(
             file.is_file() and file.suffix.lower() in ('.yaml', '.yml')

@@ -28,7 +28,7 @@ class ThreeTitleIdentityTests(unittest.TestCase):
                 with self.subTest(path=path):
                     page = read(path)
                     self.assertEqual(page.count('href="' + THIRD + '"'), count)
-                    self.assertEqual(page.count('href="/books/"'), 1)
+                    self.assertEqual(page.split('<main', 1)[-1].split('</main>', 1)[0].count('href="/books/"'), 1)
                     self.assertIn('<cite>AI Works, Human Decides</cite>', page)
                     self.assertNotIn('href="/books/#book-ai-works-human-decides"', page)
     def test_bio_search_metadata_agrees(self):

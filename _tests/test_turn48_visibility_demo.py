@@ -103,7 +103,7 @@ class SyntheticVisibilityDemoTests(unittest.TestCase):
         self.assertIn("not</strong> genuine Google exports", public)
         self.assertIn("using it for another website requires adapting those rules", public)
         self.assertIn('"datePublished": "2026-11-03"', public)
-        self.assertIn('"dateModified": "2026-11-06"', public)
+        self.assertIn('"dateModified": "2026-12-15"', public)
         self.assertIn('<link rel="canonical" href="https://nolankido.com/technology/ai-website-visibility/">', public)
         self.assertNotIn(chr(0x2014), demo_section(public))
         protocol = PROTOCOL.read_text(encoding="utf-8")

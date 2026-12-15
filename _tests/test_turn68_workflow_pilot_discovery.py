@@ -90,7 +90,7 @@ class Turn68WorkflowPilotDiscovery(unittest.TestCase):
         for expected in (
             "a completely fictional six-case demonstration",
             "/downloads/ai-workflow-pilot-blank.csv",
-            "not a report that my clients adopted AI",
+            "<strong>not</strong> a report that my clients adopted AI",
         ):
             self.assertIn(expected, self.pilot)
         for source in (self.home_source, self.start_source):
@@ -118,7 +118,7 @@ class Turn68WorkflowPilotDiscovery(unittest.TestCase):
         by_path = {page["path"]: page for page in manifest}
         for route, public in (("/", self.home_public), ("/start-here/", self.start_public)):
             with self.subTest(route=route):
-                expected = "2026-11-24" if route == "/" else "2026-11-21"
+                expected = "2026-12-15" if route == "/" else "2026-11-21"
                 self.assertEqual(by_path[route]["updated"], expected)
                 self.assertIn('"dateModified": "' + expected + '"', public)
                 self.assertEqual(public.count('rel="canonical" href="https://nolankido.com' + route + '"'), 1)

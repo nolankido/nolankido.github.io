@@ -30,7 +30,7 @@ def lesson_issues(page):
         issues.append("missing standalone reading promise")
     if re.search(r"\bVideo [0-9]{2}:[0-9]{2}\b", page) or "Select the matching point in the YouTube player" in page:
         issues.append("unverified video timecodes")
-    chapter = re.search(r'<section id="chapter-map"\b.*?</section>', page, re.S)
+    chapter = re.search(r'<section id="chapter-map"(?=[ >]).*?</section>', page, re.S)
     if not chapter:
         issues.append("missing lesson map")
         return issues

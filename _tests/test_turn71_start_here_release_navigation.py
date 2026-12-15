@@ -109,7 +109,10 @@ class Turn71StartHereReleasePath(unittest.TestCase):
         runner = (ROOT / '_scripts/local_release_checks.py').read_text(
             encoding='utf-8')
         self.assertIn('test_turn71_start_here_release_navigation.py', runner)
-        self.assertIn("glob('*_browser.py')", runner)
+        self.assertIn("suites = browser_inventory(ROOT)", runner)
+        inventory = (ROOT / '_scripts/release_test_inventory.py').read_text(encoding='utf-8')
+        self.assertIn("glob('*.py')", inventory)
+        self.assertIn("name.endswith('_browser.py')", inventory)
         workflows = ROOT / '.github/workflows'
         self.assertFalse(workflows.exists() and any(
             p.suffix.lower() in ('.yml', '.yaml') for p in workflows.iterdir()

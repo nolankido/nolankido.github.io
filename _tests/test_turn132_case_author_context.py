@@ -16,13 +16,13 @@ import build
 AUTHOR_ROUTE = "/about/#about-evidence-title"
 CASES = {
     "local-ai-review-replies": (
-        "reply-sources", "saved time or helped real customers", "2026-10-27"
+        "reply-sources", "saved time or helped real customers", "2026-11-18"
     ),
     "ai-book-continuity-checker": (
-        "continuity-sources", "Preflight's accuracy, author time savings, or paying customers", "2026-10-27"
+        "continuity-sources", "Preflight's accuracy, author time savings, or paying customers", "2026-11-18"
     ),
     "ai-poker-video-evidence": (
-        "poker-ai-reuse", "does not certify a current video cut", "2026-11-04"
+        "poker-ai-reuse", "does not certify a current video cut", "2026-11-20"
     ),
 }
 
