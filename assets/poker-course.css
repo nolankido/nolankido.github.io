@@ -187,5 +187,7 @@ html:has(.course-first-pass),html:has(.course-final),html:has(.course-tool-menu)
   .course-starter .starter-step[hidden],.starter-step details > div { display:block!important; }
   .starter-step details::details-content { content-visibility:visible!important; }
   .starter-step details { break-inside:avoid; }
+  /* Use the loaded text face when printing previously closed explanations. */
+  .starter-step em { font-style:normal; font-weight:700; }
   .course-starter button,.course-starter nav { display:none!important; }
 }
