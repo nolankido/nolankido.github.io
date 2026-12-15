@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "material_commit": "72858cf96045b062d9409f50e27aba6f7404dd20",
-  "prepared_utc": "2026-12-14",
+  "material_commit": "5efe5395f90587ce9260d17ab18637fa70c9a1a6",
+  "prepared_utc": "2026-12-15",
   "human_review": "pending",
   "source_files": {
     "_source/poker/beginner-course.json": "99246f90e90d074262005b871693b8f43fbfb4f198a8b6ea37ec65f13eda42e4",
@@ -9,7 +9,7 @@
     "_source/poker/final-hands.json": "82cc67cdc3fee7443ac001080dc37688f22ee82e67cc55e919b90c80da7bf04c",
     "_source/poker/free-poker-learning-path.html": "5b72f00f3707e42af44ca86dc5b049f14b7ab3408dbd79ae33e762c738c41b06",
     "_source/poker/beginner-checkpoint.html": "9a8b54c18684c1261b26b11e65b2367462440135b1f463aab8ac0aeb0a128d4e",
-    "_source/poker/beginner-learning-path.html": "2ce9c950349a34147d2c5c21d57c8c4d3b6a5d8d360d5112f395cdc44aa734fc",
+    "_source/poker/beginner-learning-path.html": "cb292feb2e25fe07b7a0041a3292c3c2997ed2f933a646dc37ad5c36a43dc45f",
     "_scripts/poker_course.py": "9f789ed71b28c9c2b3f126a6f3886ca0429963af21e481fbbc6677a587ecfbe1",
     "_scripts/poker_lessons.py": "170b0dfe975333daeb8b16767384000e6db79b316feda4872719d0a234ae7390",
     "_scripts/poker_final_hands.py": "b3604fb8011fdc1b64284edfbacbcbd50f10a0defad002eae551346693353134",
@@ -44,5 +44,5 @@
     "README.md": "5e23af6a65e28c7771adecd1b762e595060f8cd7c5ff68ffc340be138c2e073b",
     "build_packet.py": "61afa5cf003662348cf80711696f07a93957f6c9e32f4521d49c945f2f02185d"
   },
-  "fingerprint": "7d1054da4dbe8847542243007795e604479a1986e0e90ac939abb146ee44fd42"
+  "fingerprint": "f399f30e629aaadb4143adfe2690ef1a38a595e3cd32c3569bea619d2e31836e"
 }
