@@ -17,6 +17,10 @@ import tenbb_companion
 from poker_optional_summary import optional_summary_sections
 
 
+# Overview cards can expose an original explanation without indexing the directory.
+OVERVIEW_PASSAGES = {'/poker/live-tournament-guide/': 'field-mtt'}
+
+
 class Glossary(HTMLParser):
     """Read existing definition markup instead of maintaining duplicate definitions."""
     def __init__(self, source: str):
@@ -63,8 +67,9 @@ class GuideText(HTMLParser):
     """Extract original article prose and existing section anchors, never answer spoilers."""
     VOID = {'br', 'hr', 'img', 'input', 'meta', 'link', 'source', 'wbr', 'area', 'base', 'embed', 'param', 'track', 'col'}
 
-    def __init__(self, source: str):
+    def __init__(self, source: str, *, skip_section_labels: bool = False):
         super().__init__(convert_charrefs=True)
+        self.skip_section_labels = skip_section_labels
         self.sections = []
         self.current = {'anchor': '', 'title': 'Introduction', 'parts': []}
         self.skip = 0
@@ -89,7 +94,8 @@ class GuideText(HTMLParser):
             if tag not in self.VOID:
                 self.skip += 1
             return
-        if tag in {'script', 'style', 'nav', 'details', 'noscript'} or 'hidden' in attrs or attrs.get('aria-hidden') == 'true':
+        if (tag in {'script', 'style', 'nav', 'details', 'noscript'} or 'hidden' in attrs
+                or attrs.get('aria-hidden') == 'true' or (self.skip_section_labels and 'section-meta' in attrs.get('class', '').split())):
             if tag not in self.VOID:
                 self.skip = 1
             return
@@ -137,7 +143,9 @@ class GuideText(HTMLParser):
 
 
 def guide_sections(root: Path, page: dict, catalog: dict) -> list[dict]:
-    if not page.get('poker_guide') and not page.get('poker_entry') and not page.get('poker_comic') and page['path'] not in {'/poker/reviewing-a-hand/', poker_practice.ROUTE}:
+    overview_anchor = OVERVIEW_PASSAGES.get(page['path'])
+    if (not overview_anchor and not page.get('poker_guide') and not page.get('poker_entry')
+            and not page.get('poker_comic') and page['path'] not in {'/poker/reviewing-a-hand/', poker_practice.ROUTE}):
         return []
     if page.get('poker_entry'):
         record = next(e for e in catalog['entries'] if e['slug'] == page['poker_entry'])
@@ -155,7 +163,13 @@ def guide_sections(root: Path, page: dict, catalog: dict) -> list[dict]:
             source = poker_checkpoint.decorate(page, source, root)
         elif page['path'] in {'/poker/' + slug + '/' for slug, _ in poker_course.LESSONS}:
             source = poker_course.lesson_support(page, source, root)
-    return GuideText(poker_resources.resolve_rules(source, root)).sections
+    sections = GuideText(poker_resources.resolve_rules(source, root),
+                         skip_section_labels=bool(overview_anchor)).sections
+    if overview_anchor:
+        sections = [section for section in sections if section['anchor'] == overview_anchor]
+        if len(sections) != 1:
+            raise ValueError(f'Expected one searchable overview section at {page["path"]}#{overview_anchor}')
+    return sections
 
 
 def entries(root: Path, pages: list[dict], guides: list[dict], resources: list[dict]) -> list[dict]:

@@ -39,6 +39,7 @@ section_queries = [
     ('how many starting hands are there in texas holdem', '/poker/range-combinations/#starting-combos'),
     ('1326 poker hands', '/poker/range-combinations/#starting-combos'),
     ('who wins when both players have a flush', '/poker/hand-rankings/#flush-tie'),
+    ('what does MTT mean in poker', '/poker/live-tournament-guide/#field-mtt'),
     ('can I check facing a bet', '/poker/betting-and-pots/#actions'),
     ('what does BB mean', '/poker/glossary/#big-blind'),
     ('under the gun', '/poker/glossary/#under-the-gun'),

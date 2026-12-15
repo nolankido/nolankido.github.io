@@ -638,6 +638,10 @@ def main():
                 ('pot ods', '/poker/glossary/#pot-odds'),
                 ('kikcer poker', '/poker/glossary/#kicker'),
                 ('first live tournment', '/poker/first-live-tournament/'),
+                ('MTT', '/poker/live-tournament-guide/'),
+                ('multi-table tournament', '/poker/live-tournament-guide/'),
+                ('MTT budget', '/poker/tournament-trip-budget/'),
+                ('MTT registration', '/poker/first-live-tournament/'),
                 ('what does BB mean', '/poker/glossary/#big-blind'),
                 ('big blind', '/poker/glossary/#big-blind'),
                 ('BBA', '/poker/glossary/#ante'),
@@ -651,6 +655,9 @@ def main():
                 if target=='/poker/hand-rankings/':
                     expect(first.locator('.finder-jump a')).to_have_attribute('href',target+'#ties')
                     expect(first.locator('.finder-excerpt')).to_contain_text(re.compile(r'Two pair compares the higher pair', re.I))
+                if target=='/poker/live-tournament-guide/':
+                    expect(first.locator('.finder-jump a')).to_have_attribute('href',target+'#field-mtt')
+                    expect(first.locator('.finder-excerpt')).to_contain_text('MTT stands for multi-table tournament.')
                 if target=='/poker/betting-and-pots/':
                     expect(first.locator('.finder-jump a')).to_have_attribute('href',target+'#actions')
                     expect(first.locator('.finder-excerpt')).to_contain_text('In Texas Hold’em, you cannot check when facing a bet.')
@@ -684,8 +691,15 @@ def main():
             # legacy 229 boundary must not submit a partial query.
             search.fill('pot odds')
             expect(search).to_be_focused()
-            prior_count=page.locator('#finder-count').inner_text()
-            search.evaluate("x=>{x.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));x.value='PLO8';x.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));}")
+            # Read the count and start composition in one browser task so the
+            # pending live-search timer cannot fire between the two operations.
+            prior_count=search.evaluate("""x=>{
+                const before = document.getElementById('finder-count').innerText;
+                x.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));
+                x.value='PLO8';
+                x.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));
+                return before;
+            }""")
             for flags in [{'isComposing':True,'keyCode':13},{'isComposing':False,'keyCode':229}]:
                 allowed=search.evaluate("(x,flags)=>x.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true,...flags}))",flags)
                 assert allowed,'Composition Enter must retain its native default'

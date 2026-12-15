@@ -8,7 +8,7 @@
     .replace(/\breentry\b/g, 're entry').replace(/\b2 ?pairs?\b/g, 'two pair').replace(/\btwo pairs\b/g, 'two pair');
   const stop = new Set('a an the what how do does did is are be that i my in on of for to can and with when why who which after from mean means much more'.split(' '));
   const aliases = {
-    mtt: ['mtt', 'tournament'], sng: ['sng', 'sit and go'], plo: ['plo', 'omaha'],
+    mtt: ['mtt', 'multi table tournament'], sng: ['sng', 'sit and go'], plo: ['plo', 'omaha'],
     plo8: ['plo8', 'omaha hi lo', 'omaha high low', 'omaha eight'], o8: ['plo8', 'omaha hi lo', 'omaha high low'],
     holdem: ['holdem', 'hold em'], nlhe: ['nlhe', 'holdem', 'hold em'],
     bb: ['bb', 'big blind'], spr: ['spr', 'stack to pot'], icm: ['icm', 'independent chip', 'tournament equity'],
@@ -25,7 +25,8 @@
   const spellings = {tournment: 'tournament', tournamnet: 'tournament', kikcer: 'kicker', kicer: 'kicker'};
   const phrases = ['two pair', 'full house', 'big blind', 'small blind', 'pot odds', 'best five', 're entry'];
   function plan(value) {
-    const text = normalize(value.slice(0, 160).replace(/c[ -]bet/gi, 'cbet'));
+    const text = normalize(value.slice(0, 160).replace(/c[ -]bet/gi, 'cbet'))
+      .replace(/\bmulti table tournaments?\b/g, 'mtt');
     const tokens = text.split(/\s+/).filter(Boolean).map(word => Object.prototype.hasOwnProperty.call(spellings, word) ? spellings[word] : word);
     if (tokens.includes('pot')) for (let i = 0; i < tokens.length; i += 1) if (tokens[i] === 'ods') tokens[i] = 'odds';
     const content = tokens.filter(word => !stop.has(word));
@@ -35,6 +36,8 @@
     for (let i = 0; i < query.length; i += 1) {
       const pair = query[i] + ' ' + query[i + 1];
       if (phrases.includes(pair)) { groups.push([pair]); i += 1; }
+      // A definition needs the specific format. Keep broader guides for tasks like "MTT budget".
+      else if (query[i] === 'mtt' && query.length > 1) groups.push([...aliases.mtt, 'tournament']);
       else if (comparison && ['lose', 'lost', 'wins', 'win', 'beat', 'beats'].includes(query[i])) groups.push(['lose', 'lost', 'win', 'wins', 'beat', 'compare', 'comparison', 'rank', 'kicker']);
       else groups.push(Object.prototype.hasOwnProperty.call(aliases, query[i]) ? aliases[query[i]] : [query[i]]);
     }
