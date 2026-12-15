@@ -73,12 +73,13 @@ NEXT_READS = {
 }
 
 class VisibleHeadings(HTMLParser):
-    """Collect named h2s, excluding details, hidden subtrees, scripts and styles."""
+    """Collect visible h2s and, only for glossary search, named definition terms."""
     VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
 
-    def __init__(self, source: str):
+    def __init__(self, source: str, *, glossary_terms: bool = False):
         super().__init__(convert_charrefs=True)
-        self.stack: list[tuple[str, bool]] = []
+        self.glossary_terms = glossary_terms
+        self.stack: list[tuple[str, bool, dict]] = []
         self.headings: list[tuple[str, str]] = []
         self.active: tuple[str, list[str]] | None = None
         self.feed(source)
@@ -88,11 +89,16 @@ class VisibleHeadings(HTMLParser):
         blocked = (bool(self.stack and self.stack[-1][1]) or tag in {'details', 'script', 'style', 'nav', 'noscript'}
                    or 'hidden' in attrs or attrs.get('aria-hidden') == 'true')
         if tag not in self.VOID:
-            self.stack.append((tag, blocked))
+            self.stack.append((tag, blocked, attrs))
         if tag == 'br' and self.active:
             self.active[1].append(' ')
-        if tag == 'h2':
-            anchor = attrs.get('id', '')
+        if tag == 'h2' or (self.glossary_terms and tag == 'dt'):
+            anchor = attrs.get('id', '') if tag == 'h2' else ''
+            # Each term shares the fragment of its enclosing definition group.
+            if (tag == 'dt' and len(self.stack) >= 3 and self.stack[-2][0] == 'div'
+                    and self.stack[-3][0] == 'dl'
+                    and 'poker-glossary' in self.stack[-3][2].get('class', '').split()):
+                anchor = self.stack[-2][2].get('id', '')
             self.active = (anchor, []) if not blocked and re.fullmatch(r'[A-Za-z0-9_-]+', anchor) else None
 
     def handle_startendtag(self, tag, attrs):
@@ -101,7 +107,7 @@ class VisibleHeadings(HTMLParser):
             self.handle_endtag(tag)
 
     def handle_endtag(self, tag):
-        if tag == 'h2' and self.active:
+        if self.active and (tag == 'h2' or (self.glossary_terms and tag == 'dt')):
             anchor, words = self.active
             label = ' '.join(''.join(words).split())
             if label:

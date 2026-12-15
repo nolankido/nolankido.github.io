@@ -445,12 +445,13 @@
     "path": "/poker/betting-and-pots/",
     "title": "Bets, calls, and side pots.",
     "seo_title": "Poker Betting: Calls, Raises and Side Pots | Nolan Kido",
-    "description": "See how calls and raises change the pot. Follow worked examples of side pots, uncalled chip refunds, and what happens to chips when a player folds.",
+    "description": "Learn when you can check in Texas Hold’em and how much to call when facing a bet. Follow examples of raises, side pots, folded chips and uncalled bets.",
     "kicker": "Poker / Viewer library",
     "source": "poker/betting-and-pots.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-12-10",
+    "updated": "2026-12-14",
+    "revision": "Added examples of when the big blind can check and how the amount to call changes on the flop.",
     "poker_guide": true
   },
   {
@@ -484,13 +485,14 @@
     "id": "poker-glossary",
     "path": "/poker/glossary/",
     "title": "Poker terms, in plain language.",
-    "seo_title": "Poker terms, in plain language | Nolan Kido Poker",
-    "description": "Forty-eight short entries grouped by what you are trying to understand. Use the topic links, or your browser’s Find command, to look up a word without reading everything.",
+    "seo_title": "Poker Glossary: 48 Terms and Abbreviations | Nolan Kido",
+    "description": "Look up 48 poker terms, including BB, UTG, check-raise and pot odds. Learn how to read stack sizes in big blinds and tell a blind from an ante.",
     "kicker": "Poker / Viewer library",
     "source": "poker/glossary.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-10-05",
+    "updated": "2026-12-14",
+    "revision": "Added a big blind stack example and expanded position abbreviations.",
     "poker_guide": true
   },
   {

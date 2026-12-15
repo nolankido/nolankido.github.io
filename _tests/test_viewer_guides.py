@@ -172,6 +172,28 @@ class ViewerGuidesTests(unittest.TestCase):
         board='Qd 7c 2s 9h 3d'.split()
         self.assertGreater(best('As Qs'.split()+board),best('Qh Jh'.split()+board))
 
+    def test_checking_requires_nothing_to_call_on_this_street(self):
+        primer = self.outputs[Path('poker/betting-and-pots/index.html')]
+        actions = primer.split('<h2 id="actions">', 1)[1].split('<h2', 1)[0]
+        self.assertIn('You can check only when you have nothing to call.', actions)
+        self.assertIn('raise</strong> if permitted', actions)
+        self.assertIn('href="/poker/holdem-basics/#walkthrough"', actions)
+        self.assertIn('href="/poker/betting-and-pots/#actions"',
+                      self.outputs[Path('poker/glossary/index.html')])
+
+        # Compare both button actions against the posted blind, then start a new street.
+        blind = int(re.search(r'you post (\d+) in the big blind', actions)[1])
+        limp = int(re.search(r'The button calls (\d+)', actions)[1])
+        raised = int(re.search(r'The button raises to (\d+)', actions)[1])
+        self.assertEqual(limp - blind, 0)
+        self.assertIn('You can check and see the flop or raise.', actions)
+        self.assertIn(f'{raised} − {blind} = {raised - blind} to call. You cannot check.', actions)
+        flop = int(re.search(r'opens the betting with (\d+)', actions)[1])
+        self.assertIn(f'Calling costs the full {flop}', actions)
+        hand = self.outputs[Path('poker/holdem-basics/index.html')].split('id="walkthrough"', 1)[1]
+        self.assertIn(f'posted {blind}, so calls another {raised - blind}', hand)
+        self.assertIn(f'button bets {flop} and the big blind calls {flop}', hand)
+
     def test_side_pots_call_and_tournament_arithmetic(self):
         main=1000*3; side=(2500-1000)*2; refund=4000-2500
         self.assertEqual(main+side+refund,1000+2500+4000)

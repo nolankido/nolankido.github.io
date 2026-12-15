@@ -1,4 +1,4 @@
-"""Project visible section headings into the existing local search page.
+"""Project visible section headings and poker glossary terms into the existing local search page.
 
 Use generated public HTML, so labels and fragments match the published page.
 Reuse the reading-outline parser to exclude disclosures and hidden answers.
@@ -17,11 +17,11 @@ BEGIN = '<!-- Search section index: start -->'
 END = '<!-- Search section index: end -->'
 
 
-def headings(document: str) -> list[list[str]]:
+def headings(document: str, *, glossary_terms: bool = False) -> list[list[str]]:
     mains = re.findall(r'<main\b[^>]*>(.*?)</main>', document, re.S)
     if len(mains) != 1:
         raise ValueError('Search sections require exactly one public main region')
-    result = VisibleHeadings(mains[0]).headings
+    result = VisibleHeadings(mains[0], glossary_terms=glossary_terms).headings
     if len({anchor for anchor, _ in result}) != len(result):
         raise ValueError('Search section destinations must be unique')
     return [list(row) for row in result]
@@ -37,7 +37,7 @@ def index(outputs: dict[Path, str], pages: list[dict], root: Path | None = None)
     for page in pages:
         if site_find.eligible(page):
             path = Path(page['path'].strip('/')) / 'index.html'
-            result[page['path']] = headings(outputs[path])
+            result[page['path']] = headings(outputs[path], glossary_terms=page['path'] == '/poker/glossary/')
     if root is not None:
         manifest_routes = {page['path'] for page in pages}
         for item in player_find.add(root, []):
