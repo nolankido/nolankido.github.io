@@ -486,6 +486,7 @@ def main():
                 ('what does BB mean', '/poker/glossary/#big-blind'),
                 ('big blind', '/poker/glossary/#big-blind'),
                 ('BBA', '/poker/glossary/#ante'),
+                ('can I check facing a bet', '/poker/betting-and-pots/'),
                 ('what is ICM', '/poker/tournament-equity/'),
                 ('prize equity', '/poker/tournament-equity/'),
                 ('tournament equity', '/poker/tournament-equity/')]:
@@ -495,6 +496,9 @@ def main():
                 if target=='/poker/hand-rankings/':
                     expect(first.locator('.finder-jump a')).to_have_attribute('href',target+'#ties')
                     expect(first.locator('.finder-excerpt')).to_contain_text(re.compile(r'Two pair compares the higher pair', re.I))
+                if target=='/poker/betting-and-pots/':
+                    expect(first.locator('.finder-jump a')).to_have_attribute('href',target+'#actions')
+                    expect(first.locator('.finder-excerpt')).to_contain_text('In Texas Hold’em, you cannot check when facing a bet.')
                 if target=='/poker/tournament-equity/':
                     expect(first.locator('h3 a')).to_have_text('When more chips are not enough.')
                     expect(first.locator('.finder-excerpt')).to_be_visible()

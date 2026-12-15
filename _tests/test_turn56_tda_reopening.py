@@ -102,7 +102,13 @@ class Rule49PlayerSpecificTests(unittest.TestCase):
         self.assertEqual(len(rows),1)
         self.assertEqual(rows[0].findtext("{*}lastmod"),"2026-11-20")
         betting=next(p for p in manifest if p["path"]=="/poker/betting-and-pots/")
-        self.assertEqual((betting["date"],betting["updated"]),("2026-10-05","2026-10-05"))
+        # The checking example revises the primer, not its external reference check.
+        self.assertEqual((betting["date"],betting["updated"]),("2026-10-05","2026-12-14"))
+        self.assertIn("References checked October 5, 2026.", self.bpub)
+        self.assertIn('"dateModified": "' + betting["updated"] + '"', self.bpub)
+        primer_dates = [r.findtext("{*}lastmod") for r in root
+                        if r.findtext("{*}loc") == "https://nolankido.com" + betting["path"]]
+        self.assertEqual(primer_dates, [betting["updated"]])
 
     def test_wrong_raise_rights_or_untrusted_source_are_detected(self):
         mutations=(
