@@ -222,7 +222,16 @@ class PokerCourseTests(unittest.TestCase):
 
         page = self.outputs[build.output_path(course.ROUTE)]
         exercise = document(page).find('.//section[@aria-labelledby="river-call-self-check"]')
-        answer = exercise.find('details')
+        checker = exercise.find('details[@id="river-math"]')
+        self.assertIn('hidden', checker.attrib)
+        self.assertNotIn('open', checker.attrib)
+        steps = checker.findall('.//fieldset')
+        self.assertEqual([step.get('data-river-step') for step in steps], ['price', 'A', 'B'])
+        self.assertEqual([int(step.get('data-ties')) for step in steps[1:]], [2, 4])
+        for step in steps:
+            self.assertIsNotNone(step.find('p[@role="status"]'))
+            self.assertEqual(len(step.findall('.//label/input')), 2)
+        answer = exercise.find('details[@id="check-river-call-models"]')
         self.assertEqual(answer.get('id'), 'check-river-call-models')
         self.assertNotIn('open', answer.attrib)
         results = ' '.join(answer.itertext())

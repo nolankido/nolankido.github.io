@@ -32,6 +32,72 @@ def reflow(page):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
 
 
+def check_river_math(page, origin, width):
+    page.set_viewport_size({'width': width, 'height': 850})
+    page.goto('about:blank')
+    page.goto(origin + ROUTE + '#river-call-self-check')
+    panel = page.locator('#river-math')
+    enter(page, panel.locator('summary'))
+    price, a, b = panel.locator('fieldset').all()
+    solution = page.locator('#check-river-call-models > div')
+    done = panel.locator('[data-river-complete]')
+    requests = []
+    watch = lambda request: requests.append(request.url)
+    page.on('request', watch)
+
+    def check(row, expected):
+        enter(page, row.get_by_role('button'))
+        expect(row.get_by_role('status')).to_contain_text(expected)
+        expect(solution).to_be_hidden()
+        reflow(page)
+
+    check(price, 'still need to add')
+    extra, percent = price.locator('input').all()
+    extra.fill('18')
+    check(price, 'Subtract the 6')
+    extra.fill('12')
+    percent.fill('31.6')
+    check(price, 'pot after calling')
+    percent.fill('24%')
+    percent.press('Enter')
+    expect(price.get_by_role('status')).to_contain_text('applies to both models')
+    for row, share, direction, amount in [(b, '25', 'gain', '0,5'), (a, '20', 'loss', '2')]:
+        equity, chips = row.locator('input').all()
+        equity.fill('24')
+        check(row, 'price of the call')
+        if row is b:
+            equity.fill('30')
+            check(row, 'total weight also rises')
+        equity.fill(share)
+        row.locator('select').select_option('even')
+        check(row, 'below the break-even price')
+        row.locator('select').select_option(direction)
+        chips.fill('-2')
+        check(row, 'without a plus or minus sign')
+        chips.fill('10')
+        check(row, 'difference between')
+        chips.fill(amount)
+        check(row, 'Correct')
+    expect(done).to_contain_text('All three checks match')
+    extra.fill('0xC')
+    expect(done).to_be_empty()
+    expect(price.get_by_role('status')).to_be_empty()
+    expect(b.get_by_role('status')).to_contain_text('Correct')
+    check(price, 'still need to add')
+    page.emulate_media(media='print')
+    expect(panel).to_be_hidden()
+    page.emulate_media(media='screen')
+    enter(page, panel.get_by_role('button', name='Clear my work'))
+    expect(extra).to_be_focused()
+    for field in panel.locator('input, select').all():
+        expect(field).to_have_value('')
+    for status in panel.get_by_role('status').all():
+        expect(status).to_be_empty()
+    expect(solution).to_be_hidden()
+    page.remove_listener('request', watch)
+    assert not requests, requests
+
+
 def river_practice_route(page, origin, width):
     exercises = (
         ('/poker/beginner-checkpoint/#course-hand-call-comparison', '#course-hand-call-comparison-answer'),
@@ -361,6 +427,8 @@ def main():
             expect(page.locator('[data-choice-note]:visible')).to_have_count(18)
             expect(page.locator('[data-course-check]:visible')).to_have_count(0)
             page.emulate_media(media='screen')
+            for width in (320, 390, 768, 1440):
+                check_river_math(page, origin, width)
             river_practice_route(page, origin, 1440)
             assert context.cookies() == []
             assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
@@ -369,6 +437,8 @@ def main():
                 fallback.route('**/*', lambda r: r.abort() if 'poker-course.js' in r.request.url or urlsplit(r.request.url).hostname != '127.0.0.1' else r.continue_())
                 native = fallback.new_page()
                 native.goto(origin + ROUTE)
+                expect(native.locator('#river-math')).to_be_hidden()
+                expect(native.locator('#check-river-call-models summary')).to_be_visible()
                 expect(native.locator('[data-course-scene]:visible')).to_have_count(6)
                 expect(native.locator('[data-course-check]:visible')).to_have_count(0)
                 for scene in DATA['hand']['scenes']:

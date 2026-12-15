@@ -41,8 +41,8 @@
   <link rel="stylesheet" href="/assets/poker-reader.css?v=1abf953c98fd">
   <link rel="stylesheet" href="/assets/page-sharing.css?v=2632f6372419">
   <script defer src="/assets/page-sharing.js?v=3c95f5f6edcb"></script>
-  <link rel="stylesheet" href="/assets/poker-course.css?v=08ba4b937a1e">
-  <script defer src="/assets/poker-course.js?v=d0542f609ac5"></script>
+  <link rel="stylesheet" href="/assets/poker-course.css?v=844f6f7dd766">
+  <script defer src="/assets/poker-course.js?v=f7cd80651607"></script>
   <link rel="stylesheet" href="/assets/poker-hand-lab.css?v=e38e440f5336">
   <script defer src="/assets/poker-hand-lab.js?v=4793b11a3f93"></script>
   <link rel="stylesheet" href="/assets/poker-round-practice.css?v=9a34288f41a9">
@@ -565,6 +565,47 @@ https://nolankido.com/poker/free-poker-learning-path/#river-raise-retry
 <p>How many more chips must you call, and what share of the final pot breaks even? For each model, work out the share you expect and how many chips calling gains or loses on average compared with folding. Explain why the two models give different answers.</p>
 </div>
 <p><a href="/downloads/poker-beginner-study-card.txt" download>Download the study card (TXT)</a> to try this self-check offline.</p>
+<details class="poker-details" id="river-math" hidden>
+<summary>Check my math one step at a time</summary>
+<div>
+<p>Try any step for a hint. The checker keeps your work on this page and leaves the answers closed.</p>
+<fieldset data-river-step="price">
+<legend>Price of the call</legend>
+<p class="river-givens">Pot 14 · You bet 6 · Opponent raises to 18</p>
+<div class="river-fields">
+<label>Chips to add<input type="text" data-value="call" inputmode="decimal" autocomplete="off" maxlength="12"></label>
+<label>Break-even share (%)<input type="text" data-value="price" inputmode="decimal" autocomplete="off" maxlength="12"></label>
+</div>
+<button type="button">Check the price</button>
+<p role="status"></p>
+</fieldset>
+<p>Choose the result, then enter the chip amount without a sign. Decimals are fine.</p>
+<fieldset data-river-step="A" data-ties="2">
+<legend>Model A</legend>
+<p class="river-givens">Weights · Win 1 · Tie 2 · Lose 7</p>
+<div class="river-fields">
+<label>Expected share (%)<input type="text" data-value="share" inputmode="decimal" autocomplete="off" maxlength="12"></label>
+<label>Calling vs. folding<select autocomplete="off"><option value="">Choose</option><option value="gain">Gain</option><option value="loss">Loss</option><option value="even">Break even</option></select></label>
+<label>Amount (chips)<input type="text" data-value="amount" inputmode="decimal" autocomplete="off" maxlength="12"></label>
+</div>
+<button type="button">Check model A</button>
+<p role="status"></p>
+</fieldset>
+<fieldset data-river-step="B" data-ties="4">
+<legend>Model B</legend>
+<p class="river-givens">Weights · Win 1 · Tie 4 · Lose 7</p>
+<div class="river-fields">
+<label>Expected share (%)<input type="text" data-value="share" inputmode="decimal" autocomplete="off" maxlength="12"></label>
+<label>Calling vs. folding<select autocomplete="off"><option value="">Choose</option><option value="gain">Gain</option><option value="loss">Loss</option><option value="even">Break even</option></select></label>
+<label>Amount (chips)<input type="text" data-value="amount" inputmode="decimal" autocomplete="off" maxlength="12"></label>
+</div>
+<button type="button">Check model B</button>
+<p role="status"></p>
+</fieldset>
+<p data-river-complete aria-live="polite"></p>
+<button type="button" data-river-clear>Clear my work</button>
+</div>
+</details>
 <nav class="course-quick-links" aria-label="River self-check options"><a href="/poker/study/#plan-river-call-self-check">Plan this self-check in the Study Desk</a><a href="#river-practice">Review the five river exercises</a></nav>
 <details class="poker-details" id="check-river-call-models">
 <summary>Check your price and both range models</summary>

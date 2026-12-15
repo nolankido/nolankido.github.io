@@ -80,3 +80,81 @@
   followFragment();
   addEventListener('hashchange', followFragment);
 })();
+
+/* Check each part independently, without opening the worked solution. */
+(() => {
+  'use strict';
+  const panel = document.getElementById('river-math');
+  if (!panel) return;
+  const call = 18 - 6;
+  const pot = 14 + 18 + 18;
+  const price = 100 * call / pot;
+  const steps = [...panel.querySelectorAll('[data-river-step]')];
+
+  function number(step, key) {
+    const input = step.querySelector('[data-value="' + key + '"]');
+    let raw = input.value.trim().replace(',', '.');
+    if (key === 'share' || key === 'price') raw = raw.replace(/%$/, '').trim();
+    return /^(?:\d+(?:\.\d+)?|\.\d+)$/.test(raw) ? Number(raw) : null;
+  }
+
+  function hint(step) {
+    if (step.dataset.riverStep === 'price') {
+      const extra = number(step, 'call');
+      if (extra === null) return 'Enter the number of chips you still need to add.';
+      if (extra !== call) return 'The raise is to 18. Subtract the 6 chips you already put in.';
+      const percent = number(step, 'price');
+      if (percent === null) return 'Your call amount is right. Enter the break-even share as a percentage.';
+      if (percent !== price) return 'Your call amount is right. Divide it by the pot after calling, including both players’ full river bets. Multiply by 100.';
+      return '';
+    }
+    const ties = Number(step.dataset.ties);
+    const share = (1 + ties / 2) / (1 + ties + 7);
+    const percent = number(step, 'share');
+    if (percent === null) return 'Enter your expected share as a percentage.';
+    if (percent !== 100 * share) {
+      if (step.dataset.riverStep === 'B' && percent === 30) return 'When the tie weight rises, the total weight also rises. Add 1, 4 and 7 again before dividing.';
+      if (percent === price) return 'That is the price of the call. Use the weights to find the share you expect to get back.';
+      return 'Count each win in full and each tie as half a win. Divide by the total weight, including losses, then multiply by 100.';
+    }
+    const net = share * pot - call;
+    const direction = step.querySelector('select').value;
+    if (!direction) return 'Your share is right. Choose how calling compares with folding.';
+    if (direction !== (net > 0 ? 'gain' : 'loss')) return 'Your share is right. A share below the break-even price loses chips. A share above it gains chips.';
+    const amount = number(step, 'amount');
+    if (amount === null) return 'Your share and direction are right. Enter the chip amount without a plus or minus sign.';
+    if (amount !== Math.abs(net)) return 'Your share and direction are right. Multiply the final pot by your share as a decimal. Find the difference between that payout and the extra cost to call.';
+    return '';
+  }
+
+  const completion = panel.querySelector('[data-river-complete]');
+  function clearFeedback(step) {
+    completion.textContent = '';
+    step.removeAttribute('data-correct');
+    step.querySelector('[role="status"]').textContent = '';
+  }
+  for (const step of steps) {
+    const check = step.querySelector('button');
+    step.addEventListener('input', () => clearFeedback(step));
+    step.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && event.target.matches('input') && !event.isComposing) check.click();
+    });
+    check.addEventListener('click', () => {
+      const message = hint(step);
+      step.toggleAttribute('data-correct', !message);
+      const all = steps.every(row => row.hasAttribute('data-correct'));
+      const success = step.dataset.riverStep === 'price' ? 'Correct. This price applies to both models.'
+        : 'Correct. Your share, direction and chip amount agree.';
+      const status = step.querySelector('[role="status"]');
+      status.textContent = message || success;
+      completion.textContent = all ? 'All three checks match. Explain why the same price leads to different decisions.' : '';
+      status.scrollIntoView({block: 'nearest', behavior: 'instant'});
+    });
+  }
+  panel.querySelector('[data-river-clear]').addEventListener('click', () => {
+    panel.querySelectorAll('input, select').forEach(field => { field.value = ''; });
+    steps.forEach(clearFeedback);
+    panel.querySelector('input').focus();
+  });
+  panel.hidden = false;
+})();

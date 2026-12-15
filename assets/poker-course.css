@@ -113,3 +113,17 @@ html:has(.course-first-pass),html:has(.course-final),html:has(.course-tool-menu)
 .course-position-note { font:1rem/1.6 var(--sans); }
 @media(max-width:420px) { .course-position-seat { padding:10px 7px; font-size:.875rem; } }
 @media print { .course-position-map { break-inside:avoid; } .course-position-seat,.course-position-felt,.course-position-orders > div { background:white; } .course-position-seat.is-you { border:2px solid black; } }
+
+#river-math[hidden] { display:none; }
+#river-math fieldset { margin:18px 0; min-width:0; padding:16px 0 0; border:0; border-top:1px solid var(--line-dark); }
+#river-math legend { padding:0 12px 0 0; font:700 1.05rem/1.5 var(--sans); }
+#river-math .river-givens { margin:0 0 12px; font:600 .92rem/1.6 var(--sans); }
+.river-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:14px; align-items:end; }
+.river-fields label { min-width:0; font:600 .92rem/1.5 var(--sans); }
+.river-fields :is(input,select) { display:block; width:100%; min-width:0; min-height:44px; margin-top:6px; border:1px solid var(--line-dark); padding:8px; color:var(--basalt); background:white; font:1rem/1.4 var(--sans); }
+#river-math button { margin:14px 0; min-height:44px; padding:10px 14px; font:600 .95rem/1.5 var(--sans); cursor:pointer; border:1px solid var(--basalt); background:var(--basalt); color:var(--paper-light); }
+#river-math [data-river-clear] { color:var(--basalt); background:transparent; }
+#river-math :focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+#river-math [role="status"]:not(:empty) { margin:0; padding:12px 14px; border-left:3px solid var(--red); background:var(--panel); font:1rem/1.5 var(--sans); }
+#river-math [data-correct] [role="status"] { border-color:var(--basalt); }
+@media print { #river-math { display:none!important; } }
