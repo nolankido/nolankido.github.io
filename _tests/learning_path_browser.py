@@ -23,7 +23,47 @@ def enter(page,locator):
     page.keyboard.press('Enter')
 
 
-def course_route(page,origin,report,shots=None,width=390):
+def first_activity(page, origin, report, enhanced):
+    expect(page).to_have_url(origin + ROUTE + '#first-decisions-start')
+    panel = page.locator('.course-starter')
+    steps = panel.locator('.starter-step').all()
+    expect(panel.locator('details[open]')).to_have_count(0)
+    expect(panel.locator('.starter-step:visible')).to_have_count(1 if enhanced else 3)
+    expect(panel.locator('[data-restart]:visible')).to_have_count(int(enhanced))
+    for index, (step, answer) in enumerate(zip(steps, (0, 2, 1), strict=True)):
+        expect(step).to_be_visible()
+        choices = step.locator(':scope > details').all()
+        for option in [i for i in range(3) if i != answer] + [answer]:
+            choice = choices[option]
+            enter(page, choice.locator(':scope > summary'))
+            expect(choice.locator(':scope > div')).to_be_visible()
+            expect(step.locator(':scope > details[open]')).to_have_count(1)
+            expect(step.locator('[data-match] > div:visible')).to_have_count(int(option == answer))
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+            report['starter_choices'] += 1
+        if enhanced and index < 2:
+            enter(page, step.locator('[data-advance]'))
+            expect(step).to_be_hidden()
+            expect(steps[index + 1].locator('h3')).to_be_focused()
+    enter(page, panel.locator('.starter-recall summary'))
+    expect(panel.locator('.starter-recall p')).to_be_visible()
+    expect(panel.locator('.starter-recall p')).to_contain_text('9 − 2 = 7')
+    if enhanced:
+        expect(panel.locator('.starter-recall p')).to_be_in_viewport()
+        enter(page, panel.locator('[data-restart]'))
+        expect(panel.locator('h2')).to_be_focused()
+        expect(panel.locator('details[open]')).to_have_count(0)
+        expect(steps[0]).to_be_visible()
+        page.emulate_media(media='print')
+        expect(panel.locator('.starter-step:visible')).to_have_count(3)
+        expect(panel.locator('.starter-step > details > div:visible')).to_have_count(9)
+        page.emulate_media(media='screen')
+    else:
+        expect(panel.locator('button:visible')).to_have_count(0)
+    enter(page, panel.locator('nav a'))
+
+
+def course_route(page,origin,report,shots=None,width=390,enhanced=True):
     page.evaluate('()=>document.fonts.ready.then(()=>true)')
     expect(page.locator('.course-entry-actions .button')).to_be_in_viewport(ratio=1)
     expect(page.locator('.course-entry-actions a[href="#card-basics"]')).to_be_in_viewport(ratio=1)
@@ -43,6 +83,7 @@ def course_route(page,origin,report,shots=None,width=390):
     expect(page.locator('#course-hand')).to_be_in_viewport()
     page.goto(origin + ROUTE)
     enter(page,page.locator('.course-entry-actions .button'))
+    first_activity(page, origin, report, enhanced)
     expect(page).to_have_url(origin+'/poker/first-decisions/')
     page.wait_for_load_state('domcontentloaded')
     expect(page.locator('#course-first-pass-title')).to_have_text('Start with the short lesson.')
@@ -94,7 +135,7 @@ def main():
     origin = 'http://127.0.0.1:' + str(server.server_port)
     shots = Path(os.environ['SCREENSHOT_DIR']) if os.environ.get('SCREENSHOT_DIR') else None
     if shots: shots.mkdir(parents=True, exist_ok=True)
-    report = {'viewport_checks': 0, 'keyboard_answers': 0, 'path_menus': 0, 'lesson_arrivals': 0, 'return_arrivals': 0, 'course_entries':0,'optional_arrivals':0,'axe': []}
+    report = {'starter_choices': 0, 'viewport_checks': 0, 'keyboard_answers': 0, 'path_menus': 0, 'lesson_arrivals': 0, 'return_arrivals': 0, 'course_entries':0,'optional_arrivals':0,'axe': []}
     errors = []
     try:
         with sync_playwright() as pw:
@@ -191,7 +232,7 @@ def main():
             offline = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 900})
             offline.route('**/*', lambda r: r.continue_() if urlsplit(r.request.url).hostname == '127.0.0.1' else r.abort())
             static = offline.new_page(); static.goto(origin + ROUTE)
-            course_route(static,origin,report)
+            course_route(static,origin,report,enhanced=False)
             static.locator('#path-check-flop summary').focus(); static.keyboard.press('Enter')
             expect(static.locator('#path-check-flop div')).to_contain_text('9-9-A-6-2')
             static.locator('#path-flop h3 a').focus(); static.keyboard.press('Enter')
@@ -203,7 +244,7 @@ def main():
             blocked=browser.new_context(viewport={'width':390,'height':900})
             blocked.route('**/*',lambda r:r.continue_() if urlsplit(r.request.url).hostname=='127.0.0.1' and r.request.resource_type!='script' else r.abort())
             native=blocked.new_page();native.goto(origin+ROUTE)
-            course_route(native,origin,report)
+            course_route(native,origin,report,enhanced=False)
             assert not errors, errors
             browser.close()
     finally:

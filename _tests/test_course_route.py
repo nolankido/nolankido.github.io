@@ -56,11 +56,14 @@ class CourseRouteTests(unittest.TestCase):
         intro=next(e for e in self.doc.iter('div') if 'course-entry-actions' in e.get('class','').split())
         self.assertLess(self.html.index('course-entry-actions'),self.html.index('class="reader-meta"'))
         primary=next(a for a in intro.iter('a') if a.get('class')=='button')
-        self.assertEqual(primary.get('href'),'/poker/first-decisions/')
+        self.assertEqual(primary.get('href'),'#first-decisions-start')
         self.assertIn('#card-basics',[a.get('href') for a in intro.iter('a')])
         course=next(e for e in self.doc.iter('section') if e.get('id')=='beginner-practice')
         self.assertEqual([a.get('href') for h in course.iter('h3') for a in h.iter('a')],['/poker/'+slug+'/' for slug,_ in poker_course.LESSONS])
-        self.assertLess(len(re.sub('<[^>]+>',' ',self.html.split('id="beginner-practice"')[0]).split()),1000)
+        # Count reader content (including all the feedback), excluding schema and site chrome.
+        before_map = self.html.split('<main ', 1)[1].split('id="beginner-practice"', 1)[0]
+        self.assertLess(len(re.sub('<[^>]+>', ' ', before_map).split()), 1000)
+        self.assertLess(before_map.index('class="course-syllabus"'), before_map.index('id="first-decisions-start"'))
 
     def test_course_schema_uses_the_visible_lesson_map_and_author(self):
         schemas = [json.loads(script.text) for script in self.doc.iter('script')

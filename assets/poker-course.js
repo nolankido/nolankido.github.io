@@ -158,3 +158,41 @@
   });
   panel.hidden = false;
 })();
+
+/* Choices are native disclosures. Without scripting all three turns remain usable. */
+(() => {
+  'use strict';
+  const root = document.querySelector('.course-starter');
+  if (!root) return;
+  const steps = [...root.querySelectorAll('.starter-step')];
+  const restart = root.querySelector('[data-restart]');
+  const advance = [...root.querySelectorAll('[data-advance]')];
+  if (!restart || steps.length !== 3 || advance.length !== steps.length - 1) return;
+
+  function show(index) {
+    steps.forEach((step, i) => { step.hidden = i !== index; });
+    const heading = index === 0 ? root.querySelector('h2') : steps[index].querySelector('h3');
+    heading.focus({preventScroll: true});
+    heading.scrollIntoView({block: 'start', behavior: 'instant'});
+  }
+  root.querySelectorAll('details').forEach(choice => choice.addEventListener('toggle', () => {
+    if (!choice.open) return;
+    // Older browsers may ignore the native disclosure group.
+    if (choice.hasAttribute('name')) {
+      for (const other of choice.parentElement.querySelectorAll(':scope > details')) {
+        if (other !== choice) other.open = false;
+      }
+    }
+    choice.scrollIntoView({block: 'nearest', behavior: 'instant'});
+  }));
+  advance.forEach((button, i) => {
+    button.addEventListener('click', () => show(i + 1));
+    button.hidden = false;
+  });
+  restart.addEventListener('click', () => {
+    root.querySelectorAll('details[open]').forEach(item => { item.open = false; });
+    show(0);
+  });
+  restart.hidden = false;
+  steps.slice(1).forEach(step => { step.hidden = true; });
+})();

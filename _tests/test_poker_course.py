@@ -180,8 +180,8 @@ class PokerCourseTests(unittest.TestCase):
         self.assertIn('cost of a call', welcome.find('.//p[@class="course-promise"]').text)
         self.assertIn('No signup, purchase or wager', ''.join(welcome.itertext()))
         buttons = welcome.findall('.//a[@class="button"]')
-        self.assertEqual([button.get('href') for button in buttons], ['/poker/first-decisions/'])
-        self.assertEqual(buttons[0].text.strip(), 'Start lesson 1')
+        self.assertEqual([button.get('href') for button in buttons], ['#first-decisions-start'])
+        self.assertEqual(buttons[0].text.strip(), 'Try a 5-minute activity')
         links = welcome.findall('nav/ol/li/a')
         self.assertEqual([(link.get('href'), link.find('span').tail) for link in links],
                          [('/poker/' + slug + '/', title) for slug, title in course.LESSONS])
@@ -189,11 +189,37 @@ class PokerCourseTests(unittest.TestCase):
         self.assertLess(html.index('class="course-syllabus"'), html.index('class="reader-meta"'))
         self.assertNotIn('<!-- Course entrance -->', html)
 
+    def test_first_activity_prices_only_the_current_betting_round(self):
+        page = document(self.outputs[build.output_path(course.ROUTE)])
+        starter = page.find('.//section[@class="course-starter"]')
+        self.assertEqual(starter.find('h2').get('id'), 'first-decisions-start')
+        steps = starter.findall('div[@class="starter-step"]')
+        groups = set()
+        for step, (total, paid) in zip(steps, [(0, 0), (4, 0), (6, 2)], strict=True):
+            self.assertNotIn('hidden', step.attrib)
+            self.assertEqual([d.text for d in step.findall('dl/div/dd')],
+                             [f'{total} chips', f'{paid} chips'])
+            choices = step.findall('details')
+            self.assertEqual(len(choices), 3)
+            group = choices[0].get('name')
+            self.assertTrue(group)
+            self.assertNotIn(group, groups)
+            groups.add(group)
+            for choice in choices:
+                self.assertEqual(choice.get('name'), group)
+                self.assertNotIn('open', choice.attrib)
+                self.assertTrue(choice.find('div/p/strong').text)
+            action = 'Check' if total == paid else ('Add' if paid else 'Call') + f' {total - paid} chips'
+            self.assertEqual([c.find('summary').text for c in choices if 'data-match' in c.attrib], [action])
+        recall = steps[-1].find('.//details[@class="starter-recall"]')
+        self.assertIn('9 − 2 = 7 chips', ''.join(recall.itertext()))
+        self.assertEqual(starter.find('nav/a').get('href'), '/poker/first-decisions/')
+
     def test_course_entrance_links_to_the_study_desk_resume_control(self):
         page = document(self.outputs[build.output_path(course.ROUTE)])
         entrance = page.find('.//div[@class="link-row course-entry-actions"]')
         self.assertEqual([a.get('href') for a in entrance.findall('a')], [
-            '/poker/first-decisions/', '#card-basics', '/poker/study/#progress-resume',
+            '#first-decisions-start', '#card-basics', '/poker/study/#progress-resume',
         ])
         desk = document(self.outputs[build.output_path('/poker/study/')])
         resume = desk.find('.//a[@id="progress-resume"]')
