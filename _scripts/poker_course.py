@@ -267,15 +267,28 @@ def overview(root, source):
 
 
 def entry(page, header, body):
-    """Put the existing course start controls directly below its title."""
+    """Keep the short route and its single start button ahead of the full-page estimate."""
     if page['path'] != ROUTE:
         return header, body
-    rows = [row for row in re.findall(r'<div class="link-row">.*?</div>', body, re.S)
-            if 'href="/poker/first-decisions/"' in row and 'href="#card-basics"' in row]
-    if len(rows) != 1 or header.count('</h1>') != 1 or 'course-entry-actions' in header:
-        raise ValueError('Course entry needs one start row and one title')
-    actions = rows[0].replace('class="link-row"', 'class="link-row course-entry-actions"', 1)
-    return header.replace('</h1>', '</h1>' + actions, 1), body.replace(rows[0], '', 1)
+    start, end = '<!-- Course entrance -->', '<!-- End course entrance -->'
+    if body.count(start) != 1 or body.count(end) != 1 or header.count('</h1>') != 1:
+        raise ValueError('The course needs one entrance and one title')
+    before, _, rest = body.partition(start)
+    intro, marker, after = rest.partition(end)
+    if not marker or intro.count('class="button"') != 1:
+        raise ValueError('The course entrance needs one primary action')
+    rows = ''.join(
+        f'<li><a href="/poker/{slug}/"><span aria-hidden="true">{n:02}</span>{escape(title)}</a></li>'
+        for n, (slug, title) in enumerate(LESSONS, 1)
+    )
+    syllabus = ('<nav class="course-syllabus" aria-label="Course lessons">'
+                '<p>Your six lessons</p><ol>' + rows + '</ol>'
+                '<a class="course-syllabus-finish" href="/poker/beginner-checkpoint/#course-hand">'
+                'Finish with a complete hand <span aria-hidden="true">→</span></a></nav>')
+    title, _, meta = header.partition('</h1>')
+    title = title.replace('<h1 ', '<div class="course-welcome"><div><h1 ', 1)
+    meta = meta.replace('<a href="/poker/library/#reading-times">', 'Full page · <a href="/poker/library/#reading-times">', 1)
+    return title + '</h1>' + intro + '</div>' + syllabus + '</div>' + meta, before + after
 
 
 def head(page, root):

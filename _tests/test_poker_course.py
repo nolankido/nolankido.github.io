@@ -173,6 +173,22 @@ class PokerCourseTests(unittest.TestCase):
                        if s['anchor'] == 'course-workbook-preview')
         self.assertEqual(summary['text'], 'Preview the complete blank study card')
 
+    def test_entrance_has_one_primary_start_and_six_direct_lesson_links(self):
+        html = self.outputs[build.output_path(course.ROUTE)]
+        welcome = document(html).find('.//div[@class="course-welcome"]')
+        self.assertIsNotNone(welcome.find('.//h1'))
+        self.assertIn('cost of a call', welcome.find('.//p[@class="course-promise"]').text)
+        self.assertIn('No signup, purchase or wager', ''.join(welcome.itertext()))
+        buttons = welcome.findall('.//a[@class="button"]')
+        self.assertEqual([button.get('href') for button in buttons], ['/poker/first-decisions/'])
+        self.assertEqual(buttons[0].text.strip(), 'Start lesson 1')
+        links = welcome.findall('nav/ol/li/a')
+        self.assertEqual([(link.get('href'), link.find('span').tail) for link in links],
+                         [('/poker/' + slug + '/', title) for slug, title in course.LESSONS])
+        self.assertEqual(welcome.find('nav/a').get('href'), '/poker/beginner-checkpoint/#course-hand')
+        self.assertLess(html.index('class="course-syllabus"'), html.index('class="reader-meta"'))
+        self.assertNotIn('<!-- Course entrance -->', html)
+
     def test_course_entrance_links_to_the_study_desk_resume_control(self):
         page = document(self.outputs[build.output_path(course.ROUTE)])
         entrance = page.find('.//div[@class="link-row course-entry-actions"]')

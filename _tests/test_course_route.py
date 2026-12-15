@@ -41,7 +41,18 @@ class CourseRouteTests(unittest.TestCase):
         self.assertEqual(sorted(ordered,key=ids.index),ordered)
         for ident in self.baseline['course_anchors']:
             self.assertEqual(ids.count(ident),1,ident)
-        self.assertEqual(set(ids)-set(self.baseline['course_anchors']),{'practice-tools'})
+        # The later river exercises also have published deep links. Preserve every
+        # one exactly once when rearranging the entrance and the lesson map.
+        added = {
+            'practice-tools', 'river-practice', 'river-call-self-check', 'river-call-prompt',
+            'river-math', 'check-river-call-models', 'river-raise-retry', 'river-raise-retry-prompt',
+            'check-river-raise-retry', 'river-break-even-prompt', 'check-river-break-even',
+            'plan-river-course-hand-call-comparison-exercise', 'plan-river-price-after-raise-exercise',
+            'plan-river-mixed-pot-share-exercise', 'plan-river-weight-a-tie-exercise',
+            'plan-river-when-a-tie-folds-exercise',
+        }
+        self.assertEqual(set(ids) - set(self.baseline['course_anchors']), added)
+        self.assertEqual(len(ids), len(set(ids)))
         intro=next(e for e in self.doc.iter('div') if 'course-entry-actions' in e.get('class','').split())
         self.assertLess(self.html.index('course-entry-actions'),self.html.index('class="reader-meta"'))
         primary=next(a for a in intro.iter('a') if a.get('class')=='button')

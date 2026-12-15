@@ -944,13 +944,13 @@
     "title": "Poker Foundations: a free beginner course.",
     "seo_title": "Poker Foundations: Free Texas Hold’em Beginner Course | Nolan Kido",
     "description": "Learn no-limit Texas Hold’em with six connected lessons, card practice, a guided hand and betting rehearsal. Free, self-paced and no signup needed.",
-    "kicker": "Poker / Free beginner course",
+    "kicker": "No-limit Texas Hold’em / 6 lessons",
     "source": "poker/free-poker-learning-path.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-10-16",
+    "updated": "2026-12-15",
     "poker_guide": true,
-    "revision": "Put the course start controls, six-lesson route and finish first; grouped optional practice and stabilized card-practice bookmarks."
+    "revision": "Put the six lessons and the final hand at the entrance and clarified what to try on a first visit."
   },
   {
     "id": "poker-cash-game-study",

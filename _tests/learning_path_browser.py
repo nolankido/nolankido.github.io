@@ -27,6 +27,21 @@ def course_route(page,origin,report,shots=None,width=390):
     page.evaluate('()=>document.fonts.ready.then(()=>true)')
     expect(page.locator('.course-entry-actions .button')).to_be_in_viewport(ratio=1)
     expect(page.locator('.course-entry-actions a[href="#card-basics"]')).to_be_in_viewport(ratio=1)
+    welcome = page.locator('.course-welcome')
+    expect(welcome.locator('.button')).to_have_count(1)
+    expect(welcome.locator('.course-promise')).to_be_in_viewport(ratio=1)
+    links = welcome.locator('ol li a')
+    assert links.evaluate_all('items => items.map(link => link.getAttribute("href"))') == [
+        '/poker/' + slug + '/' for slug in LESSONS]
+    assert links.locator('span').evaluate_all(
+        'nums => nums.every(n => n.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(n).lineHeight)))')
+    enter(page, links.last)
+    expect(page).to_have_url(origin + '/poker/' + LESSONS[-1] + '/')
+    page.goto(origin + ROUTE)
+    enter(page, welcome.locator('.course-syllabus-finish'))
+    expect(page).to_have_url(origin + '/poker/beginner-checkpoint/#course-hand')
+    expect(page.locator('#course-hand')).to_be_in_viewport()
+    page.goto(origin + ROUTE)
     enter(page,page.locator('.course-entry-actions .button'))
     expect(page).to_have_url(origin+'/poker/first-decisions/')
     page.wait_for_load_state('domcontentloaded')
