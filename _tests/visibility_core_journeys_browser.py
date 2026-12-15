@@ -157,9 +157,12 @@ def main():
                 for width in WIDTHS:
                     for enlarged in ((False, True) if width in (320, 390) else (False,)):
                         page.set_viewport_size({'width': width, 'height': 900})
-                        page.set_content(html, wait_until='domcontentloaded')
+                        # Inline before parsing so this also works with scripting disabled.
+                        document = html
                         if enlarged:
-                            page.add_style_tag(content=LARGE_TEXT)
+                            assert '</head>' in html
+                            document = html.replace('</head>', '<style>' + LARGE_TEXT + '</style></head>', 1)
+                        page.set_content(document, wait_until='domcontentloaded')
                         inspect(page, route, width, enlarged)
                         checks += 1
             assert context.cookies() == [], 'unexpected browser state'

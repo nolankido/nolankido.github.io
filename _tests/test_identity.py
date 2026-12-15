@@ -25,12 +25,13 @@ class IdentityTests(unittest.TestCase):
         self.assertLess(home.index('home-title'), home.index('selected-reading-title'))
         self.assertLess(home.index('selected-reading-title'), home.index('destinations-title'))
         self.assertIn('<p class="hero-copy brand-statement">AI Works, Human Decides</p>', home)
-        self.assertIn('I also build software tools and play tournament poker.', home)
-        self.assertIn('href="/about/">Meet Nolan', home)
-        self.assertIn('href="/technology/#ai-works-human-decides">Practical AI in real life', home)
-        self.assertIn('href="/technology/#technology-projects">Technology projects', home)
-        self.assertIn('href="/poker/#watch">Poker with Nolan', home)
-        self.assertIn('Food', self.outputs[Path('about/index.html')])
+        self.assertIn('I play tournament poker, build software, and test how AI can help with everyday tasks.', home)
+        self.assertIn('href="/about/">About Nolan', home)
+        self.assertLess(home.index('stories-title'), home.index('ai-in-real-life-title'))
+        for route in ('/poker/episodes/portland-meadows-ep1/', '/technology/review-reply-evidence-audit/',
+                      '/technology/dinner-on-time/', '/technology/ai-poker-video-evidence/'):
+            self.assertIn('href="' + route + '"', home.split('id="stories-title"')[1].split('</section>')[0])
+        self.assertIn('food, travel', self.outputs[Path('about/index.html')])
 
     def test_practical_ai_positioning_is_public_and_matches_machine_metadata(self):
         for route in ['index.html', 'about/index.html', 'technology/index.html']:
@@ -38,8 +39,14 @@ class IdentityTests(unittest.TestCase):
             self.assertIn('AI Works, Human Decides', content)
             self.assertIn('Nolan Kido', content)
             schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', content).group(1))
-            self.assertIn('AI Works, Human Decides', schema['name'])
-            self.assertIn('AI Works, Human Decides', schema['description'])
+            expected = 'AI Works, Human Decides' if route == 'technology/index.html' else 'Poker'
+            self.assertIn(expected, schema['name'])
+            self.assertIn('Practical AI', schema['name'])
+            self.assertIn('poker', schema['description'].lower())
+            self.assertIn('AI', schema['description'])
+            if route != 'technology/index.html':
+                self.assertIn('AI Works, Human Decides', schema['mainEntity']['description'])
+                self.assertIn('tournament poker', schema['mainEntity']['description'])
             self.assertNotIn('Hawaii Dental Clinic and Affiliates', content)
         method = self.outputs[Path('technology/index.html')]
         self.assertIn('id="ai-works-human-decides"', method)
