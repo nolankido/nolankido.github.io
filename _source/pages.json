@@ -916,13 +916,14 @@
     "id": "poker-live-tournament-guide",
     "path": "/poker/live-tournament-guide/",
     "title": "The live tournament field guide.",
-    "seo_title": "The live tournament field guide | Nolan Kido Poker",
-    "description": "Seven practical guides for choosing an event, preparing for tournament day, recording completed hands and evaluating study resources.",
+    "seo_title": "Live Poker Tournament Guide: MTT Basics and Planning | Nolan Kido",
+    "description": "Learn how a multi-table tournament (MTT) works. Use eight guides to compare costs, register, handle table moves and review hands after play.",
     "kicker": "Poker / Practical preparation",
     "source": "poker/live-tournament-guide.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-10-08"
+    "updated": "2026-12-15",
+    "revision": "Explained multi-table tournaments with a 24-player example and corrected the guide count."
   },
   {
     "id": "poker-tournament-checklists",

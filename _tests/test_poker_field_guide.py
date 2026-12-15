@@ -3,10 +3,13 @@ from fractions import Fraction
 from pathlib import Path
 from xml.etree import ElementTree as ET
 import html
+import json
+import re
 import unittest
 from test_site import ROOT, Page, build
 import check_live
 import poker_library
+import poker_finder
 
 GUIDES = ('first-live-tournament', 'choosing-a-tournament', 'registration-and-reentry', 'tournament-day', 'recording-hands', 'choosing-study-tools', 'evaluating-poker-advice')
 SHEETS = ('poker-event-planner', 'poker-hand-capture', 'poker-resource-check')
@@ -43,6 +46,37 @@ class FieldGuideTests(unittest.TestCase):
         expected = {p['path'] for p in self.pages if p.get('poker_guide')} | {'/poker/reviewing-a-hand/'}
         self.assertEqual({e['route'] for e in self.entries}, expected)
         self.assertEqual(sum(e['topic'] == 'live' for e in self.entries if e['slug'] in GUIDES), 5)
+
+    def test_mtt_definition_and_directory_count_agree_with_the_public_page(self):
+        hub = self.content('live-tournament-guide')
+        route = '/poker/live-tournament-guide/'
+        page = next(p for p in self.pages if p['path'] == route)
+        directory = hub.split('id="field-all"', 1)[1].split('</section>', 1)[0]
+        cards = re.findall(r'<h3><a href="([^"]+)"', directory)
+        self.assertCountEqual(cards, ['/poker/' + slug + '/' for slug in (*GUIDES, 'tournament-trip-budget')])
+        self.assertIn('eight guides', page['description'])
+        self.assertIn('Eight practical guides', hub)
+        schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', hub, re.S)[1])
+        self.assertEqual(schema['description'], page['description'])
+        self.assertEqual(schema['url'], 'https://nolankido.com' + route)
+        self.assertIn('href="' + route + '#field-mtt"', self.content('tournament-formats'))
+        self.assertIn('href="/poker/tournament-day/#table-moves"', hub)
+        self.assertIn('id="table-moves"', self.content('tournament-day'))
+        self.assertIn('https://www.pokertda.com/view-poker-tda-rules/', hub)
+        self.assertIn('https://www.pokerstars.com/poker/tournaments/types/', hub)
+
+    def test_mtt_finder_passage_keeps_the_definition_separate_from_navigation(self):
+        hub = next(p for p in self.pages if p['path'] == '/poker/live-tournament-guide/')
+        sections = poker_finder.guide_sections(ROOT, hub, {})
+        self.assertEqual([s['anchor'] for s in sections], ['field-mtt'])
+        text = sections[0]['text']
+        self.assertTrue(text.startswith('MTT stands for multi-table tournament.'))
+        self.assertIn('24-player event with eight seats per table', text)
+        self.assertIn('After eight eliminations, the 16 remaining players fit at two tables.', text)
+        self.assertIn('When eight players remain, they share one final table.', text)
+        self.assertNotIn('Choose a route', text)
+        self.assertNotIn('Read the part you need', text)
+        self.assertEqual(self.content('find').count('data-anchor="field-mtt"'), 1)
 
     def test_sheet_styles_are_scoped_and_live_verified(self):
         for path, content in self.outputs.items():
