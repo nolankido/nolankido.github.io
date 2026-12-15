@@ -3,6 +3,7 @@ from hashlib import sha256
 from html import escape
 import json
 
+import poker_beginner_path
 import poker_checkpoint
 import poker_course
 import poker_final_hands
@@ -86,7 +87,8 @@ def config(root):
     ])
     destinations.extend(
         {'id': 'river:' + href.split('#', 1)[1], 'label': label, 'href': href}
-        for label, href in (*poker_course.RIVER_PRACTICE, poker_course.RIVER_RETRY)
+        for label, href in (*poker_course.RIVER_PRACTICE, poker_beginner_path.RIVER_SELF_CHECK,
+                            poker_course.RIVER_RETRY)
     )
     destinations.extend(
         {'id': 'question:' + case['id'], 'label': 'Practice “' + case['title'] + '”',

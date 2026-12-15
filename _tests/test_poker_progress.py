@@ -156,13 +156,15 @@ class PokerProgressTests(unittest.TestCase):
         expected = json.loads(payload[1])
         current = build.poker_progress.config(ROOT)
         river = [item for item in current['destinations'] if item['id'].startswith('river:')]
+        check = {'id': 'river:river-call-self-check', 'label': 'River call self-check',
+                 'href': '/poker/free-poker-learning-path/#river-call-self-check'}
         retry_url = '/poker/free-poker-learning-path/#river-raise-retry'
         retry = {'id': 'river:river-raise-retry', 'label': 'Retry with a larger raise', 'href': retry_url}
-        self.assertEqual([(item['label'], item['href']) for item in river[:-1]], list(build.poker_course.RIVER_PRACTICE))
-        self.assertEqual(river[-1], retry)
+        self.assertEqual([(item['label'], item['href']) for item in river[:-2]], list(build.poker_course.RIVER_PRACTICE))
+        self.assertEqual(river[-2:], [check, retry])
         extra = ('question:', 'retry:', 'hand-a:', 'hand-b:')
         self.assertEqual([item for item in current['destinations'] if not item['id'].startswith(extra)],
-                         expected.pop('destinations') + [retry])
+                         expected.pop('destinations') + [check, retry])
         previous_revision = expected.pop('revision')
         archived_revisions = expected.pop('compatibleRevisions')
         self.assertIn(previous_revision, current['compatibleRevisions'])
@@ -183,6 +185,7 @@ class PokerProgressTests(unittest.TestCase):
             self.assertEqual(panel.tags('a')[0]['href'], item['href'])
             self.assertEqual(panel.tags('button')[0]['value'], item['id'])
         course_page = self.outputs[build.output_path(retry_url.split('#', 1)[0])]
+        self.assertIn('href="/poker/study/#plan-river-call-self-check">Plan this self-check in the Study Desk</a>', course_page)
         self.assertIn('href="/poker/study/#plan-river-raise-retry">Plan this retry in the Study Desk</a>', course_page)
 
     def test_each_practice_question_has_a_matching_study_desk_plan(self):

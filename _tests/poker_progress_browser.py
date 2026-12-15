@@ -21,6 +21,7 @@ LESSONS = ('first-decisions', 'starting-hand-decisions', 'first-flop-decisions',
            'turn-and-river-decisions', 'ranges-for-beginners', 'betting-with-a-purpose')
 STATES = ('not-started', 'working', 'practiced', 'revisit')
 PRACTICE = dict(zip(LESSONS, ('one', 'two', 'three', 'four', 'five', 'six')))
+RIVER_SELF_CHECK = 'river:river-call-self-check'
 RIVER_RETRY = 'river:river-raise-retry'
 RIVER_NEXT = {
     'river:course-hand-call-comparison': ('/poker/beginner-checkpoint/#course-hand-call-comparison', '#course-hand-call-comparison-answer'),
@@ -28,6 +29,7 @@ RIVER_NEXT = {
     'river:mixed-pot-share': ('/poker/turn-and-river-decisions/#mixed-pot-share', '#check-mixed-share'),
     'river:weight-a-tie': ('/poker/ranges-for-beginners/#weight-a-tie', '#check-tie-weight'),
     'river:when-a-tie-folds': ('/poker/betting-with-a-purpose/#when-a-tie-folds', '#check-tie-response'),
+    RIVER_SELF_CHECK: ('/poker/free-poker-learning-path/#river-call-self-check', '#check-river-call-models'),
     RIVER_RETRY: ('/poker/free-poker-learning-path/#river-raise-retry', '#check-river-raise-retry'),
 }
 QUESTION_NEXT = {
@@ -809,9 +811,10 @@ def check_river_resume(browser, origin, errors, report):
         course = origin + '/poker/free-poker-learning-path/#river-practice'
         for token, (href, _) in RIVER_NEXT.items():
             fragment = 'plan-river-' + token.split(':', 1)[1].removeprefix('river-')
-            if token == RIVER_RETRY:
+            if token in (RIVER_SELF_CHECK, RIVER_RETRY):
                 page.goto(origin + href)
-                link = page.get_by_role('link', name='Plan this retry in the Study Desk')
+                name = 'self-check' if token == RIVER_SELF_CHECK else 'retry'
+                link = page.get_by_role('link', name=f'Plan this {name} in the Study Desk')
             else:
                 page.goto(course)
                 row = page.locator('section[aria-labelledby="river-practice"] ol > li').filter(
@@ -1642,20 +1645,26 @@ def check_fallbacks(browser, origin, errors, report):
             expect(destination.locator('#price-after-raise')).to_be_in_viewport()
             expect(destination.locator('#price-after-raise + p + details').locator(':scope > div')).to_be_hidden()
             destination.close()
-            retry_url, answer = RIVER_NEXT[RIVER_RETRY]
-            page.goto(origin + retry_url)
-            enter(page, page.get_by_role('link', name='Plan this retry in the Study Desk'))
-            expect(page).to_have_url(origin + ROUTE + '#plan-river-raise-retry')
-            retry_plan = page.locator('#plan-river-raise-retry')
-            expect(retry_plan).to_be_in_viewport()
-            expect(retry_plan.get_by_role('button')).to_have_count(0)
-            with page.expect_popup() as pending:
-                enter(page, retry_plan.get_by_role('link', name='Retry with a larger raise (opens in a new tab)'))
-            destination = pending.value
-            expect(destination).to_have_url(origin + retry_url)
-            expect(destination.locator('#river-raise-retry')).to_be_in_viewport()
-            expect(destination.locator(answer + ' > div')).to_be_hidden()
-            destination.close()
+            for token, name, title in [
+                (RIVER_SELF_CHECK, 'self-check', 'River call self-check'),
+                (RIVER_RETRY, 'retry', 'Retry with a larger raise'),
+            ]:
+                href, answer = RIVER_NEXT[token]
+                anchor = href.split('#', 1)[1]
+                fragment = '#plan-' + anchor
+                page.goto(origin + href)
+                enter(page, page.get_by_role('link', name=f'Plan this {name} in the Study Desk'))
+                expect(page).to_have_url(origin + ROUTE + fragment)
+                plan = page.locator(fragment)
+                expect(plan).to_be_in_viewport()
+                expect(plan.get_by_role('button')).to_have_count(0)
+                with page.expect_popup() as pending:
+                    enter(page, plan.get_by_role('link', name=f'{title} (opens in a new tab)'))
+                destination = pending.value
+                expect(destination).to_have_url(origin + href)
+                expect(destination.locator('#' + anchor)).to_be_in_viewport()
+                expect(destination.locator(answer + ' > div')).to_be_hidden()
+                destination.close()
             report['fallbacks'] += 1
         finally:
             context.close()
