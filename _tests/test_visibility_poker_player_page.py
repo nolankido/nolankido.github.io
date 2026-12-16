@@ -75,7 +75,7 @@ class PlayerProfileTests(unittest.TestCase):
             "1,652 entries", "341 entries", "638 entries", "101 entries",
             "gross payout, not net profit", "No bracelet, Circuit ring",
             "they are edited first-person accounts, not official tournament results",
-            "Neither written account asserts verified current-cut chapter timestamps.",
+            "None asserts verified current-cut chapter timestamps.",
         ):
             self.assertIn(required, self.html)
         for video_id in ("qABaiIcvvpU", "I75GOBVXij4", "edNSD5BjIV8"):

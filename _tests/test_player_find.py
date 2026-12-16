@@ -40,7 +40,8 @@ class PlayerFindTests(unittest.TestCase):
         # The original six manual routes now share Find with three book
         # catalog/work routes and the independently registered 10 BB course.
         books = {record['path'] for record in book_pages.find_entries(ROOT)}
-        self.assertEqual(len(books), 3)
+        self.assertEqual(books, {'/books/', '/books/ai-works-human-decides/',
+                                 '/books/one-workflow-at-a-time/', '/books/how-to-play-no-limit-texas-holdem/'})
         self.assertEqual(len(self.items), len(self.manifest_items) + 7 + len(books))
         self.assertNotIn(player_sitemap.ROUTE, {p['path'] for p in self.pages})
         self.assertEqual({p['path'] for p in self.items},

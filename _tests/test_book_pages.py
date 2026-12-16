@@ -208,7 +208,7 @@ class BookPublicationTests(unittest.TestCase):
                           "aggregateRating"):
                 self.assertNotIn(field, item["item"])
         finder = (ROOT / "find/index.html").read_text(encoding="utf-8")
-        self.assertEqual(finder.count('href="/books/"'), 1)
+        self.assertEqual(finder.split('<main', 1)[1].split('</main>', 1)[0].count('href="/books/"'), 1)
         packed = json.loads(re.search(
             r'<script type="application/json" id="find-section-data">(.*?)</script>',
             finder, re.S).group(1))

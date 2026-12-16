@@ -76,6 +76,7 @@ const assert = require('node:assert/strict');
 const { score } = require('./assets/site-find.js');
 const record = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
 record.subjects = 'Poker';
+record.searchTitle = record.search_title;
 for (const query of ['10 BB', 'tournament playbook', 'NolanPoker', 'ICM']) {
   assert(score(record, query) >= 0, query);
 }

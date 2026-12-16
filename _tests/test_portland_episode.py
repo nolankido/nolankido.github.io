@@ -36,7 +36,12 @@ class PublicPortlandEpisodeTests(unittest.TestCase):
         self.assertEqual(poker_episode.record(ROOT)['video_url'], 'https://www.youtube.com/watch?v=qABaiIcvvpU')
         self.assertIn('I Had 6.5 Big Blinds... Then Won a Trophy', self.html)
         self.assertNotIn('JToB7upHqEM', self.html)
-        self.assertNotIn('&amp;t=', self.html)
+        video = poker_episode.record(ROOT)['video_url']
+        links = [a.get('href', '') for a in self.doc.tags('a')]
+        self.assertIn(video, links)
+        self.assertEqual({url for url in links if url.startswith(video + '&t=')},
+                         {video + '&t=' + str(t) + 's' for t in (211,260,387,432,488,532)})
+        self.assertNotIn(video + '&t=', self.html)
         self.assertIn('not independently retimed', self.html)
         self.assertIn('id="episode-organizer-schedule"', self.html)
         self.assertIn('re-entry permitted', self.html)

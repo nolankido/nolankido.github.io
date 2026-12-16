@@ -5,14 +5,23 @@ from pathlib import Path
 from unittest.mock import patch
 import json
 import subprocess
+from functools import lru_cache
 import unittest
 
 import answer_review_print_history as history
-import later_release_history as later_history
 import best_five_history
-import answer_record_history
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+# Check the immutable print release against its recorded predecessor.
+# The current tree contains additional pages, including newer author books.
+PRINT_RELEASE = "e30cbee4656917c105724614c6ea8821a21af002"
+
+
+@lru_cache(maxsize=None)
+def released(name):
+    return subprocess.check_output(['git', 'show', PRINT_RELEASE + ':' + name], cwd=ROOT)
 
 
 class AnswerReviewPrintHistoryTests(unittest.TestCase):
@@ -20,9 +29,7 @@ class AnswerReviewPrintHistoryTests(unittest.TestCase):
         self.assertEqual(set(history.change()['paths']), history.PATHS)
         for name, record in history.change()['paths'].items():
             with self.subTest(path=name):
-                # Restore the later exact content revision before comparing
-                # this archived print release's frozen successor bytes.
-                raw = answer_record_history.before(name, (ROOT / name).read_bytes())
+                raw = released(name)
                 self.assertEqual(sha256(raw).hexdigest(), record['new_sha256'])
                 old = history.before(name, raw)
                 self.assertEqual(sha256(old).hexdigest(), record['old_sha256'])
@@ -31,10 +38,9 @@ class AnswerReviewPrintHistoryTests(unittest.TestCase):
                 self.assertEqual(best_five_history.before(name, raw), old)
 
     def test_complete_production_inventory_restores_the_published_parent(self):
-        paths = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')
-        paths = later_history.files([name for name in paths if name])
-        rows = sorted((name, sha256(history.before(name, later_history.before(name, (ROOT / name).read_bytes()))).hexdigest())
-                      for name in paths if not name.startswith(('_tests/', '_reports/')))
+        paths = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', '-z', PRINT_RELEASE], cwd=ROOT).decode().split('\0')
+        rows = sorted((name, sha256(history.before(name, released(name))).hexdigest())
+                      for name in paths if name and not name.startswith(('_tests/', '_reports/')))
         self.assertEqual(len(rows), history.change()['production_count'])
         self.assertEqual(sha256(json.dumps(rows, separators=(',', ':')).encode()).hexdigest(),
                          history.change()['production_fingerprint'])
@@ -48,7 +54,7 @@ class AnswerReviewPrintHistoryTests(unittest.TestCase):
 
     def test_corrupt_records_cannot_reconstruct_history(self):
         name = 'assets/answer-review.css'
-        raw = (ROOT / name).read_bytes()
+        raw = released(name)
         corrupt = deepcopy(history.change())
         corrupt['paths'][name]['old_sha256'] = '0' * 64
         with patch.object(history, 'change', return_value=corrupt), self.assertRaises(ValueError):

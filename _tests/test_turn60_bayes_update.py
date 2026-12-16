@@ -55,6 +55,8 @@ def problems(html):
         c = section_text(html, CHECK)
     except ValueError as exc:
         return [str(exc)]
+    if "nonzero prior weight" in f:
+        errors.append("Zero-weight rule reversed")
     for term in (
         "posterior_i", "prior_i(K)", "likelihood_i(K)",
         "sum_j [prior_j(K) × likelihood_j(K)]",

@@ -74,7 +74,7 @@ class Turn96Standalone(unittest.TestCase):
     def test_no_causal_or_real_player_claims(self):
         for marker in ("two entirely **fictional** players",
                        "not a verified real-world position distribution",
-                       "not proof of a true behavioral difference",
+                       "neither within-group difference is proof of a true behavioral difference",
                        "not proof about real players",
                        "Preserve denominators"):
             self.assertIn(marker.lower(), self.text.lower())
@@ -107,9 +107,14 @@ class Turn96Standalone(unittest.TestCase):
                 imports.add(node.module.split(".")[0])
         self.assertEqual(imports, {"__future__", "argparse", "fractions",
                                    "json", "math", "statistics"})
+        # The docstring states that the example makes no network requests.
+        tree = ast.parse(self.source)
+        executable = self.source
+        if ast.get_docstring(tree):
+            executable = '\n'.join(executable.splitlines()[tree.body[0].end_lineno:])
         for unsafe in ("requests", "urllib", "socket", "fetch(", "open(",
                        "write_text(", "read_text(", "input(", chr(0x2014)):
-            self.assertNotIn(unsafe, self.source)
+            self.assertNotIn(unsafe, executable)
 
 
 class Turn96Integration(unittest.TestCase):

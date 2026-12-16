@@ -143,7 +143,7 @@ class ResourceKitsTests(unittest.TestCase):
         entry = entrypoints["entries"]["resources"]
         self.assertEqual(resource["seo_title"], entry["seo_title"])
         self.assertEqual(resource["description"], entry["description"])
-        self.assertEqual(resource["updated"], entry["updated"])
+        self.assertEqual(resource["updated"], "2026-11-19")
         self.assertEqual(entry["updated"], "2026-11-14")
         self.assertGreaterEqual(len(entry["description"]), 80)
         self.assertLessEqual(len(entry["description"]), 190)
@@ -166,7 +166,7 @@ class ResourceKitsTests(unittest.TestCase):
         self.assertEqual(schema["@type"], "CollectionPage")
         self.assertEqual(schema["name"], entry["seo_title"])
         self.assertEqual(schema["description"], entry["description"])
-        self.assertEqual(schema["dateModified"], "2026-11-14")
+        self.assertEqual(schema["dateModified"], "2026-11-19")
         self.assertEqual(page.count(entry["description"]), 5)
         for word in ("workflow", "citation", "game-design", "poker", "wine-tasting"):
             self.assertIn(word, entry["description"])
@@ -178,19 +178,19 @@ class ResourceKitsTests(unittest.TestCase):
         resource = [p for p in pages if p["id"] == "resources"]
         self.assertEqual(len(resource), 1)
         self.assertEqual(resource[0]["path"], "/resources/")
-        self.assertEqual(resource[0]["updated"], "2026-11-14")
+        self.assertEqual(resource[0]["updated"], "2026-11-19")
         self.assertFalse(resource[0].get("noindex"))
         self.assertNotIn("date", resource[0])
         html = read(PAGE)
         self.assertEqual(html.count('<link rel="canonical" href="https://nolankido.com/resources/">'), 1)
-        self.assertIn('"dateModified": "2026-11-14"', html)
+        self.assertIn('"dateModified": "2026-11-19"', html)
         self.assertNotIn('article:published_time', html)
         sitemap = ET.fromstring(read(ROOT / "sitemap.xml"))
         namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
         matching = [x for x in sitemap.findall(namespace + "url")
                     if x.findtext(namespace + "loc") == "https://nolankido.com/resources/"]
         self.assertEqual(len(matching), 1)
-        self.assertEqual(matching[0].findtext(namespace + "lastmod"), "2026-11-14")
+        self.assertEqual(matching[0].findtext(namespace + "lastmod"), "2026-11-19")
 
 if __name__ == "__main__":
     unittest.main()

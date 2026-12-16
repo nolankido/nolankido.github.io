@@ -32,7 +32,7 @@ PAGES = (
      "worksheet_section": "poker-book-free", "edition": "poker-book-listing",
      "answer": "poker-book-sample-answer",
      "worksheet": "/downloads/holdem-river-call-check-worksheet.md",
-     "math": ("20%", "25%", "hypothetical", "not an observed range")},
+     "math": ("20%", "25%", "estimate is invented", "not an observed range")},
     {"slug": "ai-works-human-decides", "class": "page-book-ai-works-human-decides",
      "reader": "human-decides-reader", "example": "human-decides-exercise",
      "worksheet_section": "human-decides-evidence", "edition": "human-decides-edition-evidence",
@@ -171,7 +171,7 @@ class BookReaderJourneyTests(unittest.TestCase):
                 book = "/books/" + item["slug"] + "/"
                 book_page = (ROOT / book.lstrip("/") / "index.html").read_text(encoding="utf-8")
                 self.assertEqual(html.count('href="' + book + '"'), 1)
-                self.assertEqual(book_page.count('href="/books/"'), 1)
+                self.assertEqual(book_page.split('<main', 1)[1].split('</main>', 1)[0].count('href="/books/"'), 1)
                 self.assertIn("not independently verified", book_page)
         self.assertIsNotNone(book_pages.hub_record(ROOT))
 

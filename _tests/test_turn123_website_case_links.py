@@ -63,14 +63,14 @@ class WebsiteCaseLinkTests(unittest.TestCase):
         records = json.loads((ROOT / "_source/pages.json").read_text())
         pages = {page["path"]: page for page in records}
         self.assertEqual((pages[VISIBILITY]["date"], pages[VISIBILITY]["updated"]),
-                         ("2026-11-03", "2026-11-06"))
+                         ("2026-11-03", "2026-12-15"))
         self.assertEqual(pages[VERIFICATION]["date"], "2026-10-11")
-        self.assertNotIn("updated", pages[VERIFICATION])
+        self.assertEqual(pages[VERIFICATION]["updated"], "2026-11-18")
 
         sitemap = ET.fromstring((ROOT / "sitemap.xml").read_text())
         modified = {entry.findtext("{*}loc"): entry.findtext("{*}lastmod") for entry in sitemap}
-        self.assertEqual(modified["https://nolankido.com" + VISIBILITY], "2026-11-06")
-        self.assertEqual(modified["https://nolankido.com" + VERIFICATION], "2026-10-11")
+        self.assertEqual(modified["https://nolankido.com" + VISIBILITY], "2026-12-15")
+        self.assertEqual(modified["https://nolankido.com" + VERIFICATION], "2026-11-18")
         for page, public in ((pages[VISIBILITY], self.visibility_public),
                              (pages[VERIFICATION], self.verification_public)):
             schema = [json.loads(t) for t in re.findall(r'<script type="application/ld\+json">(.*?)</script>', public, re.S)]

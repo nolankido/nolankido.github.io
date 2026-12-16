@@ -69,7 +69,7 @@ def content_errors(html):
     errors = []
     for ident, fragments in {
         "icm-reproduce": ("tournament-equity-three-player-verify.py", "standard-library", "57.14%", "does not"),
-        "icm-conservation": ("$100", "$110 / 3", "$32.83", "$30.50", "$36.67", "redistribution"),
+        "icm-conservation": ("$100", "$110 / 3 ≈ $36.67", "$32.83", "$30.50", "$36.67", "redistribution"),
         "icm-prize-sensitivity": ("$60 / $40 / $0", "5 / 8 = 62.5%", "+$0.67", "−$1.33", "50%", "same $100"),
     }.items():
         try:

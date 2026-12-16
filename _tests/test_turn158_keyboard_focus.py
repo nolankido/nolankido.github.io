@@ -24,7 +24,7 @@ def check_focus_contract(css: str, browser: str) -> list[str]:
     issues = []
     required_styles = (
         ".poker-episode-companion .poker-hand-review-check:focus-within",
-        ".poker-episode-companion .poker-hand-review-check .poker-details > summary:focus",
+        ".poker-episode-companion .poker-hand-review-check .poker-details > summary:focus,",
         ".poker-episode-companion .poker-hand-review-check .poker-hand-review-next a:focus",
         ".poker-details > summary:focus-visible",
         ".poker-hand-review-next a:focus-visible",
@@ -84,7 +84,8 @@ class BrowserFocusContractTests(unittest.TestCase):
             with self.subTest(file=target):
                 page = target.read_text(encoding="utf-8")
                 self.assertEqual(page.count('href="' + expected + '"'), 1)
-                self.assertIn('article:modified_time" content="2026-11-16"', page)
+                modified = "2026-12-07" if "standoff" in str(target) else "2026-11-20"
+                self.assertIn(f'article:modified_time" content="{modified}"', page)
                 self.assertNotIn("—", page)
         for page in ("poker/index.html", "poker/library/index.html"):
             self.assertNotIn(

@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "_scripts"))
 
 ROUTE = "/technology/ai-website-visibility/"
 ORIGIN = "https://nolankido.com"
-DATE = "2026-11-21"
+DATE = "2026-12-15"
 FOLLOWUP = "site-visibility-followup"
 TARGETS = (
     ("/sitemap.xml", None),
@@ -46,7 +46,8 @@ def status_errors(html: str) -> list[str]:
     except ValueError:
         return ["missing or duplicated dated status"]
     errors = []
-    for href, _ in TARGETS:
+    for route, anchor in TARGETS:
+        href = route + ("#" + anchor if anchor else "")
         if part.count('href="' + href + '"') != 1:
             errors.append("missing or duplicate original public route: " + href)
     if part.count('href="' + LEDGER + '"') != 1:
@@ -97,7 +98,7 @@ class HistoricalInventoryControls(unittest.TestCase):
                 self.assertTrue(inventory_errors(old, new))
 
     def test_historical_count_cannot_be_presented_as_current(self):
-        links = ''.join('<a href="' + href + '">source</a>' for href, _ in TARGETS)
+        links = ''.join('<a href="' + route + ("#" + anchor if anchor else "") + '">source</a>' for route, anchor in TARGETS)
         text = ('<p class="small-copy ' + FOLLOWUP + '">November 21 follow-up: '
                 '224-to-225 URL table November 19. The sitemap then listed <strong>230 URLs</strong>. '
                 + links + '<a href="' + LEDGER + '">record</a>. '

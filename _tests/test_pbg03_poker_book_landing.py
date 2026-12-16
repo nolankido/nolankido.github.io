@@ -102,7 +102,7 @@ class PokerBookLandingTests(unittest.TestCase):
         self.assertEqual(len(re.findall(r"<li\b", match.group(1))), 3)
         for item in ("Follow the hand.", "Explain a choice.",
                      "Notice the setting.", "not a retailer-verified table of contents",
-                     "not a promise of winning results"):
+                     "not a retailer-verified table of contents or a promise of winning results"):
             self.assertIn(item, self.html)
 
     def test_study_route_has_three_distinct_valid_public_destinations(self):

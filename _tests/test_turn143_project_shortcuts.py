@@ -15,12 +15,15 @@ NAV_TITLE = '<span class="project-case-jumps-title">Explore this case</span>'
 CASES = {
     "local-ai-review-replies": (
         ("reply-example", "Follow one review"),
+        ("reply-owner-gate", "Use the approval checklist"),
+        ("reply-operator-decision", "Try the decision gate"),
         ("reply-failure", "Inspect an actual model failure"),
         ("reply-try", "Try the workflow"),
         ("reply-sources", "Open the evidence"),
     ),
     "ai-book-continuity-checker": (
         ("continuity-example", "See the wound example"),
+        ("continuity-decision", "Review a flagged passage"),
         ("continuity-method", "Follow the method"),
         ("continuity-results", "Read the measured limits"),
         ("continuity-try", "Inspect the project"),
@@ -42,7 +45,8 @@ def shortcut_issues(source: str, css: str, slug: str) -> list[str]:
     if tuple(links) != CASES[slug]:
         issues.append("authored shortcut labels or destinations changed")
     for fragment, _ in CASES[slug]:
-        if source.count(f'<h2 id="{fragment}">') != 1:
+        target = '<p class="evidence-note"' if fragment == "reply-operator-decision" else '<h2'
+        if source.count(f'{target} id="{fragment}">') != 1:
             issues.append(f"missing or duplicated destination {fragment}")
     link_rule = re.search(re.escape(f"{SCOPE} .project-case-jumps a {{") + r"([^}]*)}", css)
     if not link_rule or "min-height: 44px;" not in link_rule.group(1):

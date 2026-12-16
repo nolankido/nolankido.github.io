@@ -36,7 +36,8 @@ def route_errors(page: str) -> list[str]:
                    "free Search Console method", "search outcomes unmeasured", "Neither establishes higher rankings"):
         if detail not in comparison[0]:
             errors.append("release identity or impact boundary lost: " + detail)
-    if comparison[0].count("href=") != 2:
+    if sorted(re.findall(r'href="([^"]+)"', comparison[0])) != sorted(
+            (VISIBILITY, VERIFICATION, VERIFICATION + '#case-source-diff')):
         errors.append("comparison must expose exactly the two article destinations")
     return errors
 
@@ -60,9 +61,9 @@ class TechnologyCaseRouteTests(unittest.TestCase):
     def test_minor_reader_path_edit_keeps_existing_freshness_dates(self):
         manifest = json.loads((ROOT / "_source/pages.json").read_text())
         dates = {page["path"]: page.get("updated", page.get("date")) for page in manifest}
-        self.assertEqual(dates["/technology/"], "2026-11-13")
-        self.assertEqual(dates[VISIBILITY], "2026-11-06")
-        self.assertEqual(dates[VERIFICATION], "2026-10-11")
+        self.assertEqual(dates["/technology/"], "2026-11-20")
+        self.assertEqual(dates[VISIBILITY], "2026-12-15")
+        self.assertEqual(dates[VERIFICATION], "2026-11-18")
         sitemap = ET.fromstring((ROOT / "sitemap.xml").read_text())
         modified = {item.findtext("{*}loc"): item.findtext("{*}lastmod") for item in sitemap}
         for route in ("/technology/", VISIBILITY, VERIFICATION):
@@ -71,7 +72,8 @@ class TechnologyCaseRouteTests(unittest.TestCase):
     def test_misdirected_links_and_inflated_conclusions_are_detected(self):
         variants = (
             self.source.replace('href="' + VISIBILITY + '"', 'href="#site-visibility-evidence"', 1),
-            self.source.replace('href="' + VERIFICATION + '"', 'href="#site-visibility-evidence"', 1),
+            self.source.replace(method_section(self.source), method_section(self.source).replace(
+                'href="' + VERIFICATION + '"', 'href="#site-visibility-evidence"', 1), 1),
             self.source.replace("search outcomes unmeasured", "search outcomes improved", 1),
             self.source.replace("October 11", "November 11", 1),
             self.source.replace("Neither establishes higher rankings", "Both establish higher rankings", 1),

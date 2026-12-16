@@ -175,7 +175,7 @@ class BubbleHandReviewTests(unittest.TestCase):
                                  "11 players remain; 10 places paid", 1),
             self.example.replace("8,000", "7,000"),
             self.example.replace("/poker/episodes/portland-meadows-ep1/#hand-64o-record",
-                                 "/poker/episodes/invalid/#hand-64o-record", 1),
+                                 "/poker/episodes/invalid/#hand-64o-record"),
         )
         for index, changed in enumerate(wrongs):
             with self.subTest(index=index):

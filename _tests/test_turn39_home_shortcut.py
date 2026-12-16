@@ -15,13 +15,8 @@ PARENT = history.PARENT
 RELEASE = "7090b4fb62954772a470f6305663eca1ea225cbd"
 NAV = re.compile(r'<nav class="link-row identity-actions"[^>]*>.*?</nav>', re.S)
 SHORTCUT = '<a class="text-link" href="#home-proof-title">Check the evidence <span aria-hidden="true">→</span></a>'
-NAV_LINKS = [
-    '/technology/#ai-works-human-decides',
-    '#home-proof-title',
-    '/technology/#technology-projects',
-    '/poker/#watch',
-    '/about/',
-]
+NAV_LINKS = ['/poker/', '/technology/', '/ai-in-real-life/']
+STORY_NAV = re.compile(r'<nav class="link-row story-sources"[^>]*>.*?</nav>', re.S)
 
 
 def errors(page: str) -> list[str]:
@@ -33,7 +28,10 @@ def errors(page: str) -> list[str]:
     links = re.findall(r'<a\b[^>]*href="([^"]+)"', nav)
     if links != NAV_LINKS:
         issues.append('unexpected hero navigation order or target')
-    if nav.count(SHORTCUT) != 1 or page.count(SHORTCUT) != 1:
+    sources = STORY_NAV.findall(page)
+    if len(sources) != 1 or sources[0].count(SHORTCUT) != 1 or page.count(SHORTCUT) != 1:
+        issues.append('missing or duplicated story navigation')
+    elif not page.index(nav) < page.index(sources[0]) < page.index('aria-labelledby="home-proof-title"'):
         issues.append('missing, duplicate or mislabeled evidence shortcut')
     if page.count('id="home-proof-title"') != 1:
         issues.append('unresolved or duplicate evidence fragment')
@@ -52,7 +50,7 @@ class HomepageEvidenceShortcutTests(unittest.TestCase):
         cls.source = (ROOT / '_source/home.html').read_text(encoding='utf-8')
         cls.page = (ROOT / 'index.html').read_text(encoding='utf-8')
 
-    def test_second_visible_hero_action_is_native_shortcut_to_real_evidence(self):
+    def test_story_links_follow_the_hero_and_reach_real_evidence(self):
         for text in (self.source, self.page):
             with self.subTest(output=text[:30]):
                 self.assertEqual(errors(text), [])

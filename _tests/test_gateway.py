@@ -1,14 +1,23 @@
-"""Technology-first hierarchy and small, honest subject destinations."""
+"""Shared topic hierarchy and small, honest subject destinations."""
 from html.parser import HTMLParser
 from pathlib import Path
 import json
 import sys
+import re
 import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / '_scripts'))
 import build
 import check_live
-import visibility_sprint_history
+import subprocess
+
+def before_project_cases(path):
+    # The project-case release rewrote both introductions. Keep checking the
+    # actual previous wording at its source instead of undoing later edits.
+    return subprocess.check_output(
+        ['git', 'show', '2aae4923318c0028d98266d78f6e4aabea295387:' + path],
+        cwd=ROOT, text=True)
+
 
 class Links(HTMLParser):
     def __init__(self, html):
@@ -33,29 +42,32 @@ class GatewayTests(unittest.TestCase):
         self.assertIn('/notes/', home)
 
     def test_shared_navigation_keeps_the_same_hierarchy(self):
-        for path, html in build.build_outputs().items():
+        outputs = build.build_outputs()
+        for path, html in outputs.items():
             if path.suffix != '.html':
                 continue
             nav = html.split('<ul class="nav-links">')[1].split('</ul>')[0]
             with self.subTest(path=str(path)):
-                self.assertLess(nav.index('/technology/'), nav.index('/poker/'))
-                self.assertLess(nav.index('/poker/'), nav.index('/creative/'))
-                self.assertIn('Creative Work</a>', nav)
+                self.assertEqual(re.findall(r'href="([^"]+)"', nav), [
+                    '/poker/', '/technology/', '/ai-in-real-life/', '/projects/', '/books/', '/about/'
+                ])
+                self.assertIn('Creative Work</a>', html.split('aria-label="Footer navigation"')[1])
                 self.assertNotIn('/notes/', nav)
-        for section in ['technology', 'creative']:
-            self.assertIn('href="/' + section + '/" aria-current="page"', build.build_outputs()[Path(section + '/index.html')])
+        for section in ['poker', 'technology', 'ai-in-real-life', 'projects', 'about']:
+            self.assertIn('href="/' + section + '/" aria-current="page"', outputs[Path(section + '/index.html')])
 
     def test_new_overviews_describe_actual_scope(self):
         outputs = build.build_outputs()
         technology = outputs[Path('technology/index.html')]
         creative = outputs[Path('creative/index.html')]
-        # Exact historical wording remains checked through the approved capsule.
-        self.assertIn('Build a brief for one task', visibility_sprint_history.before('technology/index.html', technology))
+        # Check historical wording separately from the current overview links.
+        self.assertIn('Build a brief for one task', before_project_cases('technology/index.html'))
         self.assertIn('Build a clearer AI task brief.', technology)
         self.assertIn('href="/technology/task-brief/"', technology)
         self.assertIn('/notes/trustworthy-tools/', technology)
         self.assertIn('/resources/#tool-trust-check', technology)
-        self.assertIn('Start with one person and one thing worth sharing.', visibility_sprint_history.before('creative/index.html', creative))
+        self.assertIn('Start with one person and one thing worth sharing.', before_project_cases('creative/index.html'))
+        self.assertIn('Make an idea connect.', creative)
         self.assertIn('href="#creative-work">Explore selected work', creative)
         self.assertIn('href="#creative-brief">Plan a small creative piece', creative)
         self.assertIn('href="/downloads/creative-brief.txt" download', creative)

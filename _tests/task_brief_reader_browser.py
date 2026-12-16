@@ -190,7 +190,8 @@ def main():
                     assert page.locator('#brief-text').input_value() == saved, width
                     assert page.evaluate('document.documentElement.scrollWidth') <= width + 1, (
                         width, 'manual selection overflows')
-                    page.locator('#brief-text').press('ArrowLeft')
+                    page.keyboard.press('Shift+ArrowLeft')
+                    assert page.locator('#brief-text').evaluate('el => el.selectionEnd - el.selectionStart < el.value.length'), width
                     title = panel.locator('#brief-export-alternatives-title').inner_text()
                     assert 'Full brief no longer selected.' in title, width
                     assert 'Choose Select text manually again.' in title, width

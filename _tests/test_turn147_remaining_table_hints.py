@@ -22,6 +22,8 @@ TABLES = {
         ("laptop-evidence-table-hint", "Public local-model evidence and unmeasured laptop results"),
     ),
     "ai-website-visibility": (
+        ("site-visibility-sprint-outcome-hint", "Observed publication results versus missing search visibility results"),
+        ("ai-visibility-signals-hint", "Four different search and AI visibility observations"),
         ("site-visibility-checks-table-hint", "Recorded Turn 41 website release checks"),
     ),
     "organize-public-notes": (
@@ -29,6 +31,8 @@ TABLES = {
         ("notes-checker-table-hint", "Constructed checklist mistakes and targeted checker responses"),
     ),
     "check-ai-answers": (
+        ("review-stop-rules-table-hint", "Four source-backed AI stop-rule examples"),
+        ("answer-check-map-table-hint", "Claim types, warning signs, independent checks, and unknowns"),
         ("answer-check-examples-table-hint", "Documented AI failures and useful checks"),
     ),
     "local-ai-test-record": (
@@ -45,6 +49,13 @@ SCOPED_SELECTOR = ":is(" + ", ".join(f".page-{slug}" for slug in TABLES) + ") .p
 REGION = re.compile(r'(?m)^(?P<indent>[ \t]*)<div class="project-table-scroll"(?P<attrs>[^>]*)>')
 
 
+OTHER_INSTRUCTIONS = {
+    "site-visibility-sprint-outcome-hint": "<strong>Reading this table:</strong> On narrow screens, swipe sideways within the table. Keyboard readers can focus it and use the left or right arrow key.",
+    "ai-visibility-signals-hint": INSTRUCTION.replace(" to see all columns", ""),
+    "review-stop-rules-table-hint": "<strong>Reading this comparison:</strong> On a narrow screen, swipe within the table. On a keyboard, focus it and use the arrow keys.",
+}
+
+
 def guidance_issues(source: str, expected: tuple[tuple[str, str], ...]) -> list[str]:
     issues: list[str] = []
     if source.count('class="project-table-hint"') != len(expected):
@@ -55,7 +66,7 @@ def guidance_issues(source: str, expected: tuple[tuple[str, str], ...]) -> list[
     for hint_id, label in expected:
         if source.count(f'id="{hint_id}"') != 1:
             issues.append(f"missing or duplicate hint ID: {hint_id}")
-        hint = f'<p class="project-table-hint" id="{hint_id}">{INSTRUCTION}</p>'
+        hint = f'<p class="project-table-hint" id="{hint_id}">{OTHER_INSTRUCTIONS.get(hint_id, INSTRUCTION)}</p>'
         exact = (
             f'{hint}\n'
             f'{{indent}}<div class="project-table-scroll" role="region" '
@@ -68,7 +79,7 @@ def guidance_issues(source: str, expected: tuple[tuple[str, str], ...]) -> list[
         described = re.search(r'\baria-describedby="([^"]+)"', attrs)
         if not described or source.count(f'id="{described.group(1)}"') != 1:
             issues.append("scroll region references no unique instruction")
-        if not re.search(r'<table>\s*<caption>[^<]+</caption>', source[match.end():match.end() + 320]):
+        if not re.search(r'<table(?: class="review-evidence-map")?>\s*<caption>[^<]+</caption>', source[match.end():match.end() + 320]):
             issues.append("scroll region is missing its source-backed table caption")
     return issues
 
@@ -79,8 +90,8 @@ class RemainingTechnologyTableHintsTests(unittest.TestCase):
         cls.css = CSS_FILE.read_text(encoding="utf-8")
         cls.version = sha256(cls.css.encode("utf-8")).hexdigest()[:12]
 
-    def test_all_twelve_remaining_comparisons_have_visible_accessible_help(self):
-        self.assertEqual(sum(len(tables) for tables in TABLES.values()), 12)
+    def test_all_sixteen_comparisons_have_visible_accessible_help(self):
+        self.assertEqual(sum(len(tables) for tables in TABLES.values()), 16)
         for slug, expected in TABLES.items():
             source = (ROOT / f"_source/technology/{slug}.html").read_text(encoding="utf-8")
             with self.subTest(slug=slug):

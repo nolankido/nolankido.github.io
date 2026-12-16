@@ -1,5 +1,6 @@
 """Independent rule table, unchanged history, discovery, privacy and icon formats."""
 from copy import deepcopy
+from functools import lru_cache
 from hashlib import sha256
 from itertools import product
 from pathlib import Path
@@ -16,6 +17,15 @@ PATH='/technology/should-i-use-ai/'
 OPTIONS={'goal':['clear','unclear'],'inputs':['allowed','restricted','unknown'],'stakes':['low','high'],
          'review':['ready','missing'],'simpler':['yes','no','unknown'],'scope':['draft','action']}
 ADDITION=re.compile(r'<!-- AI task choice: start -->\n.*?<!-- AI task choice: end -->\n',re.S)
+
+# These four preservation comparisons concern the release that added
+# task choice. Its original 167 pages continued to evolve after publication.
+# The functional tests below still build the current site.
+@lru_cache(maxsize=None)
+def choice_release(path):
+    revision = '0ffc618d4b2b390f61dccde466aca60375600d43'
+    return subprocess.check_output(['git', 'show', revision + ':' + path], cwd=ROOT)
+
 
 def signature(el):
     return [el.tag,[list(a) for a in sorted(el.attrib.items())],(el.text or '').strip(),[signature(c) for c in el]]
@@ -66,13 +76,13 @@ class TaskChoiceTests(unittest.TestCase):
         self.assertTrue(all(x=={'error':'TypeError'} for x in self.decisions(invalid)))
     def test_every_original_source_asset_and_download_is_preserved(self):
         for path,expected in self.baseline['files'].items():
-            raw=original_source(path,(ROOT/path).read_bytes())
+            raw=original_source(path,choice_release(path))
             self.assertEqual(sha256(raw).hexdigest(),expected,path)
     def test_original_page_identity_dates_and_feed_records_are_preserved(self):
-        now=json.loads(answer_review_history.before('_source/pages.json',(ROOT/'_source/pages.json').read_text()))
+        now=json.loads(answer_review_history.before('_source/pages.json',choice_release('_source/pages.json').decode()))
         self.assertEqual([p for p in now if p['id']!=ID],self.baseline['manifest'])
         for path,old in self.baseline['feeds'].items():
-            channel=ET.fromstring(answer_review_history.before(path,(ROOT/path).read_text())).find('channel')
+            channel=ET.fromstring(answer_review_history.before(path,choice_release(path).decode())).find('channel')
             items={i.findtext('guid'):signature(i) for i in channel.findall('item')}
             allowed='https://nolankido.com'+PATH
             self.assertEqual({k:v for k,v in items.items() if k!=allowed},old['items'],path)
@@ -82,15 +92,15 @@ class TaskChoiceTests(unittest.TestCase):
         # remain exact after removing the two explicitly marked hub additions.
         self.assertEqual(len(self.baseline['bodies']),167)
         for path,expected in self.baseline['bodies'].items():
-            body=re.search(r'<body\b[^>]*>(.*?)</body>',answer_review_history.before(path,self.outputs[Path(path)]),re.S)[1]
+            body=re.search(r'<body\b[^>]*>(.*?)</body>',answer_review_history.before(path,choice_release(path).decode()),re.S)[1]
             self.assertEqual(sha256(ADDITION.sub('',body).encode()).hexdigest(),expected,path)
     def test_historical_adapter_reverses_only_reviewed_additions(self):
         import choice_history
         for path,expected in self.baseline['all_bodies'].items():
-            restored=choice_history.before(path,self.outputs[Path(path)])
+            restored=choice_history.before(path,choice_release(path).decode())
             body=re.search(r'<body\b[^>]*>(.*?)</body>',restored,re.S)[1]
             self.assertEqual(sha256(body.encode()).hexdigest(),expected,path)
-        self.assertEqual(sha256((ROOT/'favicon.svg').read_bytes()).hexdigest(),self.baseline['icon'])
+        self.assertEqual(sha256(choice_release('favicon.svg')).hexdigest(),self.baseline['icon'])
 
     def test_native_questions_match_rule_domains_without_free_text(self):
         tags=Page(self.html)

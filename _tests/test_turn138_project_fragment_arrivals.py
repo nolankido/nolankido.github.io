@@ -16,7 +16,7 @@ import build
 CASE_PATH = "technology/local-ai-review-replies/index.html"
 STYLE_PATH = "assets/workflow-evidence.css"
 SCRIPT_PATH = "assets/project-fragment-arrivals.js"
-EXPECTED_ANCHORS = {"reply-example", "reply-boundary", "reply-failure"}
+EXPECTED_ANCHORS = {"reply-example", "reply-boundary", "reply-failure", "reply-operator-decision", "reply-owner-gate"}
 RULE = (
     ".page-local-ai-review-replies .section-content > h2[id]:target {\n"
     "  outline: 2px solid var(--red);\n"
@@ -53,7 +53,8 @@ def arrival_errors(css: str, case: str, sources: list[str]) -> list[str]:
     if linked != EXPECTED_ANCHORS:
         errors.append("expected public inbound fragment links changed")
     for anchor in linked:
-        if case.count(f'<h2 id="{anchor}">') != 1:
+        target = '<p class="evidence-note"' if anchor == "reply-operator-decision" else '<h2'
+        if case.count(f'{target} id="{anchor}">') != 1:
             errors.append(f"public fragment destination is missing or repeated: {anchor}")
     return errors
 

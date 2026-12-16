@@ -31,13 +31,13 @@
   <link rel="alternate" type="application/rss+xml" title="Nolan Kido | Writing across the site" href="/writing.xml">
   <link rel="alternate" type="application/rss+xml" title="Nolan Kido Notes" href="/feed.xml">
   <link rel="stylesheet" href="/assets/site-fonts.css?v=e5da049df0af">
-  <link rel="stylesheet" href="/assets/site-core.css?v=10383d71aabb">
+  <link rel="stylesheet" href="/assets/site-core.css?v=4143d7d3004b">
   
   <meta property="article:published_time" content="2026-11-13">
   <link rel="alternate" type="application/rss+xml" title="Nolan Kido | Practical AI writing" href="/technology/feed.xml">
   <link rel="stylesheet" href="/assets/page-sharing.css?v=2632f6372419">
   <script defer src="/assets/page-sharing.js?v=3c95f5f6edcb"></script>
-  <link rel="stylesheet" href="/assets/visibility-projects.css?v=a0849c6d71f2">
+  <link rel="stylesheet" href="/assets/visibility-projects.css?v=d56fcafdf59c">
   <link rel="stylesheet" href="/assets/practical-discovery.css?v=e98c03c74139">
   <link rel="stylesheet" href="/assets/workflow-evidence.css?v=a70fff8e63b0">
   <link rel="stylesheet" href="/assets/search-visibility.css?v=c5a767619d13">
@@ -50,7 +50,7 @@
   <header class="site-header">
     <nav class="nav shell" aria-label="Primary navigation">
       <a class="brand" href="/" aria-label="Nolan Kido home"><span class="brand-mark" aria-hidden="true">NK</span><span>Nolan Kido</span></a>
-      <ul class="nav-links"><li><a href="/technology/" aria-current="location">Technology</a></li><li><a href="/living-well/">Living Well</a></li><li><a href="/poker/">Poker</a></li><li><a href="/creative/">Creative Work</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
+      <ul class="nav-links"><li><a href="/poker/">Poker</a></li><li><a href="/technology/" aria-current="location">Practical AI</a></li><li><a href="/ai-in-real-life/">AI in Real Life</a></li><li><a href="/projects/">Projects &amp; Tools</a></li><li><a href="/books/">Books</a></li><li><a href="/about/">About Nolan</a></li></ul>
     </nav>
   </header>
   
@@ -134,11 +134,11 @@
   <div class="section-content prose">
     <h2 class="section-title" id="rightsreceipt-reproduce">Run the bounded tests yourself, without a PayPal account.</h2>
     <p>The <a href="https://github.com/nolankido/rightsreceipt-hackathon">public source</a> is a sanitized, single-commit snapshot. The commands below pin the snapshot analyzed for this article. Use <strong>Node 22.13 through 22.x</strong>, as specified by that repository, in a clean checkout. No secret, <code>npm install</code>, paid AI API, or PayPal transaction is required for these local demonstrations.</p>
-    <pre><code>git clone https://github.com/nolankido/rightsreceipt-hackathon.git
+    <div class="worksheet"><pre><code>git clone https://github.com/nolankido/rightsreceipt-hackathon.git
 cd rightsreceipt-hackathon
 git checkout 646182a95faf6ab5448f10927ded1650ff38bdf5
 node scripts/judge-console-real-smoke.mjs
-node --no-warnings --experimental-strip-types scripts/judge-ai-proof.mjs</code></pre>
+node --no-warnings --experimental-strip-types scripts/judge-ai-proof.mjs</code></pre></div>
     <p>The first command runs a local browser-console smoke with real application handlers and <em>simulated</em> payment responses. A passing result must still say <code>paymentEvidence: "simulated_only"</code>. The second performs actual local classifier inference on synthetic requests and must report <code>paymentEvidence: "none"</code>. For a human-operated view, run <code>node scripts/judge-local-console.mjs</code> and open the printed localhost URL. Review the <a href="https://github.com/nolankido/rightsreceipt-hackathon/blob/646182a95faf6ab5448f10927ded1650ff38bdf5/JUDGES.md">judge instructions</a> for expected outputs, limitations, and failure behavior.</p>
     <p><strong>Verification provenance:</strong> The <a href="https://devpost.com/software/rightsreceipt">Devpost submission</a> reports that the public checkout completed the smoke and model proof on Node 22.16.0 on November 10, 2026. This website article relies on that public report and source inspection; publication of this article is <em>not</em> an independent rerun of the project's Node 22 verification or a confirmation of current remote operation.</p>
   </div>

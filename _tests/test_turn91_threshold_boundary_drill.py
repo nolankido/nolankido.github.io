@@ -118,7 +118,7 @@ class Turn91ThresholdDrill(unittest.TestCase):
         self.assertIn('render();\n      el(preset[0][0]).focus();', self.source)
         self.assertIn('button.disabled = false', self.source)
         self.assertIn('button:focus-visible', self.source)
-        self.assertIn('.drill-actions{display:none!important}', self.source)
+        self.assertIn('.drill-actions,.study-actions{display:none!important}', self.source)
         self.assertIn('class="drill-grid"', self.source)
         for ident in ('river-result', 'raise-result', 'bluff-result'):
             self.assertIn('id="' + ident + '" role="status"', self.source)

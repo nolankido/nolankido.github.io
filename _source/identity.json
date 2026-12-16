@@ -1,28 +1,28 @@
 {
   "navigation": [
     {
-      "id": "technology",
-      "label": "Technology"
-    },
-    {
-      "id": "living-well",
-      "label": "Living Well"
-    },
-    {
       "id": "poker",
       "label": "Poker"
     },
     {
-      "id": "creative",
-      "label": "Creative Work"
+      "id": "technology",
+      "label": "Practical AI"
+    },
+    {
+      "id": "ai-in-real-life",
+      "label": "AI in Real Life"
+    },
+    {
+      "id": "projects",
+      "label": "Projects & Tools"
+    },
+    {
+      "id": "books",
+      "label": "Books"
     },
     {
       "id": "about",
-      "label": "About"
-    },
-    {
-      "id": "contact",
-      "label": "Contact"
+      "label": "About Nolan"
     }
   ],
   "selected": [

@@ -51,7 +51,7 @@ class MobileHomepageShortcutTests(unittest.TestCase):
         for page in (self.source, self.public):
             with self.subTest(page=page[:50]):
                 self.assertEqual(errors(page), [])
-                self.assertEqual(len(re.findall(r'<a\b[^>]*href=', HERO_NAV.search(page).group())), 5)
+                self.assertEqual(len(re.findall(r'<a\b[^>]*href=', HERO_NAV.search(page).group())), 3)
         self.assertIn(SHORTCUT, self.public)
 
     def test_css_only_exposes_it_when_three_evidence_cards_stack(self):

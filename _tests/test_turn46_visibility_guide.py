@@ -27,7 +27,7 @@ def guide_errors(page: str) -> list[str]:
     content = section(page)
     if not content:
         return ["missing or duplicated how-to guide"]
-    if page.count('href="#free-visibility-check"') != 1:
+    if page.count('href="#free-visibility-check">Use the free Search Console method</a>') != 1:
         errors.append("missing or duplicate introduction route")
     if page.find('href="#free-visibility-check"') > page.find(START):
         errors.append("how-to shortcut is not in the introductory section")
@@ -65,13 +65,13 @@ class VisibilityGuideTests(unittest.TestCase):
         self.assertEqual(guide_errors(self.source), [])
         self.assertEqual(guide_errors(self.rendered), [])
         self.assertEqual(section(self.source), section(self.rendered))
-        self.assertEqual(self.source.count('href="/downloads/gsc-monthly-local-audit.py"'), 1)
-        self.assertEqual(self.rendered.count('href="/downloads/gsc-monthly-local-audit.py"'), 1)
+        self.assertEqual(self.source.count('href="/downloads/gsc-monthly-local-audit.py"'), 2)
+        self.assertEqual(self.rendered.count('href="/downloads/gsc-monthly-local-audit.py"'), 2)
 
     def test_article_metadata_preserves_case_origin(self):
         self.assertIn('rel="canonical" href="https://nolankido.com/technology/ai-website-visibility/"', self.rendered)
         self.assertIn('"datePublished": "2026-11-03"', self.rendered)
-        self.assertIn('"dateModified": "2026-11-06"', self.rendered)
+        self.assertIn('"dateModified": "2026-12-15"', self.rendered)
         self.assertEqual(self.rendered.count('id="site-visibility-evidence"'), 1)
         self.assertEqual(self.rendered.count('id="site-visibility-limits"'), 1)
         self.assertNotIn("\u2014", section(self.source))

@@ -169,7 +169,8 @@ class Turn101SiteIntegration(unittest.TestCase):
         sitemap = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
         self.assertNotIn('poker-plo-flush-pair-enumerator.py', sitemap)
         finder = (ROOT / 'poker/find/index.html').read_text(encoding='utf-8')
-        self.assertNotIn('poker-plo-flush-pair-enumerator.py', finder)
+        self.assertNotIn('href="/downloads/poker-plo-flush-pair-enumerator.py"', finder)
+        self.assertIn('href="/poker/plo-nut-flush-paired-board/"', finder)
 
     def test_manual_release_registration_and_no_actions(self):
         suite = (ROOT / '_scripts/local_release_checks.py').read_text(encoding='utf-8')

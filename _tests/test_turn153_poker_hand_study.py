@@ -23,8 +23,8 @@ PAIRS = (
     (
         "/poker/episodes/portland-meadows-ep1/#hand-64o-record",
         "6-4 offsuit at approximately 9.87 BB near the bubble",
-        "/poker/six-to-ten-bb-tournament-decisions/",
-        "study 6–10 BB shoves and other options",
+        "/poker/six-to-ten-bb-tournament-decisions/#bridge-bubble",
+        "study ten-blind bubble inputs and compare a separate fictional ICM call",
     ),
     (
         "/poker/episodes/portland-meadows-ep1/#hand-77-record",
@@ -37,6 +37,12 @@ PAIRS = (
         "A-K at approximately 10.2 BB before a flat-call, then facing two shoves",
         "/poker/short-stack-decisions/",
         "review call-price and ICM assumptions",
+    ),
+    (
+        "/poker/episodes/reserve-day-1/#reserve-pots",
+        "A-K reshove around 28 BB, with about 10 BB uncalled and returned",
+        "/poker/side-pot-lab/",
+        "study who can win the three-way main pot and two-way side pot",
     ),
 )
 
@@ -79,7 +85,7 @@ def hand_study_errors(document: str) -> list[str]:
         errors.append("bridge must follow videos and precede the provenance note")
     items = re.findall(r'<li>(.*?)</li>', section, re.S)
     if len(items) != len(PAIRS):
-        errors.append("must identify exactly three source-documented decisions")
+        errors.append("must identify exactly four source-documented decisions")
     else:
         for item, (hand_url, hand_label, guide_url, guide_label) in zip(items, PAIRS):
             links = re.findall(r'<a href="([^"]+)">([^<]+)</a>', item)
@@ -87,7 +93,7 @@ def hand_study_errors(document: str) -> list[str]:
                 errors.append("incorrect hand-to-guide link, label, or order")
     if (
         'These guides do not solve these exact tournament hands.' not in section
-        or 'None of the three documented hands above is a confirmed 3–5 BB hand.' not in section
+        or 'None of these four documented hands is a confirmed 3–5 BB hand.' not in section
         or 'An outcome or retrospective read does not prove the best action.' not in section
     ):
         errors.append("the hand reconstruction and solver limits must remain explicit")
@@ -127,24 +133,28 @@ class NolanPokerHandStudyBridgeTests(unittest.TestCase):
             "/poker/three-to-five-bb-tournament-decisions/"
         }:
             with self.subTest(guide=guide):
-                self.assertTrue((ROOT / guide.lstrip("/") / "index.html").is_file())
+                route, _, anchor = guide.partition("#")
+                path = ROOT / route.lstrip("/") / "index.html"
+                self.assertTrue(path.is_file())
+                if anchor:
+                    self.assertIn(f'id="{anchor}"', path.read_text())
 
     def test_compiled_source_and_revision_remain_consistent(self):
         self.assertEqual(build.build_outputs()[Path("poker/index.html")], self.public)
         pages = json.loads((ROOT / "_source/pages.json").read_text(encoding="utf-8"))
         poker = next(page for page in pages if page["path"] == "/poker/")
-        self.assertEqual(poker["updated"], "2026-11-16")
-        self.assertIn('"dateModified": "2026-11-16"', self.public)
+        self.assertEqual(poker["updated"], "2026-12-07")
+        self.assertIn('"dateModified": "2026-12-07"', self.public)
 
     def test_broken_hand_guide_pair_and_missing_source_boundary_are_detected(self):
         mutations = (
             self.source.replace('id="nolanpoker-hand-study"', 'id="different-target"', 1),
-            self.source.replace('href="/poker/six-to-ten-bb-tournament-decisions/">study 6–10 BB',
-                                'href="/poker/not-a-guide/">study 6–10 BB', 1),
+            self.source.replace('href="/poker/six-to-ten-bb-tournament-decisions/#bridge-bubble">study ten-blind',
+                                'href="/poker/not-a-guide/">study ten-blind', 1),
             self.source.replace("approximately 19.5 BB", "approximately 4 BB", 1),
             self.source.replace("These guides do not solve these exact tournament hands.",
                                 "A solver proves every shove.", 1),
-            self.source.replace("None of the three documented hands above is a confirmed 3–5 BB hand.",
+            self.source.replace("None of these four documented hands is a confirmed 3–5 BB hand.",
                                 "The first hand was played with 3 BB.", 1),
         )
         for index, variant in enumerate(mutations):

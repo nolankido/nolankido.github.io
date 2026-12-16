@@ -76,10 +76,10 @@ def journey_errors(ep1: str, standoff: str, style: str) -> list[str]:
             continue
         subsection = subsection[:aside_end]
         actual = re.findall(
-            r'<p class="poker-hand-review-next"><a href="([^"]+)">([^<]+)</a></p>',
+            r'<p class="poker-hand-review-next"><a href="([^"]+)">([^<]+)</a>\.[^\n]*?</p>',
             subsection,
         )
-        if len(actual) != 1 or actual[0][0] != destination or not actual[0][1].startswith("Continue: "):
+        if len(actual) != 1 or actual[0][0] != destination or not actual[0][1].startswith(("Continue: ", "Practice a separate fictional")):
             errors.append("missing or incorrect direct lesson action " + anchor)
         if "Reveal the evidence check, not a solver answer" not in subsection:
             errors.append("original source-limited disclosure missing " + anchor)

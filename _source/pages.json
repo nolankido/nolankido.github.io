@@ -3,11 +3,11 @@
     "id": "home",
     "path": "/",
     "title": "Nolan Kido",
-    "seo_title": "Nolan Kido: Practical AI | AI Works, Human Decides",
-    "description": "Practical AI projects for everyday life and small business, plus poker and creative work. Nolan Kido's approach: AI Works, Human Decides.",
+    "seo_title": "Nolan Kido | Poker, Practical AI & AI in Real Life",
+    "description": "Explore Nolan Kido’s tournament poker hands, practical AI experiments, free tools, and examples of using artificial intelligence in everyday life.",
     "source": "home.html",
-    "updated": "2026-11-24",
-    "revision": "Aligned the three-title author bibliography with the existing catalog and its author-supplied Kindle provenance; preserved the original identity and evidence boundaries."
+    "updated": "2026-12-15",
+    "revision": "Updated Nolan Kido’s introduction to connect tournament poker, practical AI and everyday decisions."
   },
   {
     "id": "start-here",
@@ -43,12 +43,12 @@
     "id": "about",
     "path": "/about/",
     "title": "About Nolan Kido",
-    "seo_title": "About Nolan Kido: Practical AI | AI Works, Human Decides",
+    "seo_title": "About Nolan Kido | Tournament Poker & Practical AI",
     "description": "Who is Nolan Kido? Explore source-linked practical AI projects, accounting research and tournament poker. AI Works, Human Decides guides the work.",
     "kicker": "About",
     "source": "about.html",
-    "updated": "2026-11-24",
-    "revision": "Aligned the three-title author bibliography with the existing catalog and its author-supplied Kindle provenance; preserved the original identity and evidence boundaries."
+    "updated": "2026-12-15",
+    "revision": "Updated Nolan Kido’s introduction to connect tournament poker, practical AI and everyday decisions."
   },
   {
     "id": "accounting-research",
@@ -123,8 +123,8 @@
     "description": "Copy Nolan Kido's biography and explore his practical AI projects, three nonfiction book titles, accounting research and NolanPoker videos with source notes.",
     "kicker": "Biography",
     "source": "bio.html",
-    "updated": "2026-11-24",
-    "revision": "Aligned the three-title author bibliography with the existing catalog and its author-supplied Kindle provenance; preserved the original identity and evidence boundaries."
+    "updated": "2026-12-15",
+    "revision": "Updated Nolan Kido’s introduction to connect tournament poker, practical AI and everyday decisions."
   },
   {
     "id": "card",
@@ -1687,14 +1687,14 @@
     "path": "/technology/ai-website-visibility/",
     "title": "What AI helped change on my website.",
     "seo_title": "AI Website Improvements: A Documented Case | Nolan Kido",
-    "description": "Did 25 SEO and AI visibility improvements work? Nolan Kido separates verified live files from unmeasured search clicks and citations, with a free follow-up method.",
+    "description": "Audit 25 website changes with Search Console and a free offline checker for ChatGPT citations and AI-answer links. Search gains remain unmeasured.",
     "find_aliases": ["SEO", "GEO"],
     "kicker": "Technology / Recorded website case",
     "source": "technology/ai-website-visibility.html",
     "date": "2026-11-03",
-    "updated": "2026-11-21",
+    "updated": "2026-12-15",
     "evidence_article": true,
-    "revision": "Retained the original November 19, 25-turn results and added a dated follow-up showing the live 230-URL sitemap and three reachable public learning paths, without implying search or AI citation growth."
+    "revision": "Restored citation audit discovery in search summaries. Retained the original November 19, 25-turn results and added a dated follow-up showing the live 230-URL sitemap and three reachable public learning paths, without implying search or AI citation growth."
   },
   {
     "id": "ai-poker-video-evidence",
