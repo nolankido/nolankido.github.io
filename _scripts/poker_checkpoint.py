@@ -98,9 +98,10 @@ def decorate(page, body, root):
         return body.replace(final_marker, final_exercise + later_visit, 1).replace(MARKER, preview, 1)
     if page['path'] == poker_beginner_path.PATH.split('#')[0]:
         anchor = '<section class="course-later" aria-labelledby="how-to-use">'
-        finish = '<section class="viewer-example" aria-labelledby="course-finish">'
-        if finish in body:
-            anchor = finish
+        # Keep the return-visit plan with the other optional resources.
+        river = '<section class="viewer-example" aria-labelledby="river-practice">'
+        if river in body:
+            anchor = river
         if body.count(anchor) != 1 or 'id="beginner-next-step"' in body:
             raise ValueError('Checkpoint route requires one original study-plan anchor')
         return body.replace(anchor, (root / '_source/poker/beginner-checkpoint-route.html').read_text(encoding='utf-8') + anchor, 1)

@@ -36,13 +36,17 @@ def decorate(page, body, root):
                f'<a href="/poker/study/#{plan}">Plan this self-check in the Study Desk</a>'
                '<a href="#river-practice">Review the five river exercises</a></nav>')
     lessons = lessons.replace(answer, options + '\n' + answer, 1)
-    tools = ('<section class="course-tool-menu" aria-labelledby="practice-tools"><h2 id="practice-tools">Optional practice when you need it.</h2>'
-             '<p>The six lessons above are the course. Choose one tool below when it helps with a particular difficulty, then return to the lesson you were studying. You can use paper, a deck or counters. There is no requirement to finish all of these exercises.</p>'
+    tools = ('<section class="course-tool-menu" aria-labelledby="practice-tools"><h2 id="practice-tools">Optional practice and resources</h2>'
+             '<p>Choose one tool if you get stuck. You can skip this entire section and still finish the course.</p>'
              '<ul class="course-tool-choices"><li><a href="#card-basics">Card basics and best-five practice</a><p>Use this when card names, rankings or choosing five cards are unfamiliar. Read the basics and one worked selection, then begin lesson 1; the ten extra hands are available for later practice.</p></li>'
              '<li><a href="#first-hand-practice">A guided hand from deal to result</a><p>Use this when the sequence of a hand is hard to follow. Explain one scripted scene, compare the feedback, then pause or continue.</p></li>'
              '<li><a href="#betting-rehearsal">A betting round with counters</a><p>Use this when you lose track of whose turn it is or how many extra chips to add. Take the seats’ turns in one round, then return to the relevant lesson.</p></li></ul>'
-             '<p><a href="#beginner-practice">Return to the six-lesson map</a> or <a href="/poker/beginner-checkpoint/#course-hand">attempt the complete-hand finish after the lessons</a>.</p></section>')
-    addition = lessons + tools + poker_hand_lab.render(root) + poker_course.guided_hand(root) + poker_round_practice.render(root)
+             '<nav class="course-quick-links" aria-label="More optional practice"><a href="#return-practice">Review later</a><a href="#river-practice">River decisions</a><a href="#how-to-use">Further study</a></nav>'
+             '<p><a href="#beginner-practice">Return to the six-lesson map</a> or <a href="/poker/beginner-checkpoint/#course-hand">finish with Hand A</a>.</p></section>')
+    marker = '<!-- Optional practice menu -->'
+    if lessons.count(marker) != 1:
+        raise ValueError('The course needs one optional practice menu after the finish')
+    addition = lessons.replace(marker, tools, 1) + poker_hand_lab.render(root) + poker_course.guided_hand(root) + poker_round_practice.render(root)
     return body.replace(anchor, addition + anchor, 1)
 
 

@@ -396,14 +396,19 @@ def main():
                         expect(page.locator('#course-lesson-answer .course-position-orders')).to_be_visible()
                     page.emulate_media(media='screen')
                     enter(page, page.locator('.course-lesson-next a.button'))
-                    expected = '/poker/' + DATA['lessons'][index + 1]['slug'] + '/' if index < 5 else '/poker/beginner-checkpoint/'
+                    expected = '/poker/' + DATA['lessons'][index + 1]['slug'] + '/#course-first-pass-title' if index < 5 else '/poker/beginner-checkpoint/#course-hand'
                     expect(page).to_have_url(origin + expected)
+                    expect(page.locator('#' + expected.split('#')[1])).to_be_in_viewport()
                     report['short_lessons'] += 1
             for index, lesson in enumerate(DATA['lessons']):
                 page.goto(origin + '/poker/' + lesson['slug'] + '/')
                 first = page.locator('.course-first-pass')
                 expect(first).to_contain_text(f'Stage {index + 1} of 6')
                 enter(page, first.locator('.course-lesson-options > summary'))
+                enter(page, first.locator('a[href="#lesson-reference"]'))
+                expect(page.locator('#lesson-reference')).to_be_in_viewport()
+                enter(page, page.locator('.course-reference-note a'))
+                expect(page.locator('#course-lesson-try')).to_be_in_viewport()
                 enter(page, first.locator('a[href="#' + lesson['first_pass'][0][0] + '"]'))
                 expect(page).to_have_url(origin + '/poker/' + lesson['slug'] + '/#' + lesson['first_pass'][0][0])
                 expect(page.locator('#' + lesson['first_pass'][0][0])).to_be_in_viewport()
@@ -418,8 +423,9 @@ def main():
             page.goto(origin + ROUTE)
             enter(page, page.locator('#course-workbook-preview summary'))
             preview = page.locator('#course-workbook-preview pre').inner_text()
+            enter(page, page.locator('.course-notes > summary'))
             with page.expect_download() as event:
-                enter(page, page.locator('#beginner-practice a[download]'))
+                enter(page, page.locator('.course-notes a[download]'))
             assert Path(event.value.path()).read_text() == preview == (ROOT / 'downloads/poker-beginner-study-card.txt').read_text()
             page.emulate_media(media='print')
             expect(page.locator('[data-course-scene]:visible')).to_have_count(6)
@@ -461,8 +467,9 @@ def main():
                     enter(native, native.locator('#course-lesson-answer > summary'))
                     expect(native.locator('#course-lesson-answer > div')).to_be_visible()
                     enter(native, native.locator('.course-lesson-next a.button'))
-                    expected = '/poker/' + DATA['lessons'][index + 1]['slug'] + '/' if index < 5 else '/poker/beginner-checkpoint/'
+                    expected = '/poker/' + DATA['lessons'][index + 1]['slug'] + '/#course-first-pass-title' if index < 5 else '/poker/beginner-checkpoint/#course-hand'
                     expect(native).to_have_url(origin + expected)
+                    expect(native.locator('#' + expected.split('#')[1])).to_be_in_viewport()
                     native.wait_for_load_state('domcontentloaded')
                     reflow(native)
                 if not scripting:

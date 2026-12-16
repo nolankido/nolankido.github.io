@@ -84,8 +84,9 @@ def course_route(page,origin,report,shots=None,width=390,enhanced=True):
     page.goto(origin + ROUTE)
     enter(page,page.locator('.course-entry-actions .button'))
     first_activity(page, origin, report, enhanced)
-    expect(page).to_have_url(origin+'/poker/first-decisions/')
+    expect(page).to_have_url(origin+'/poker/first-decisions/#course-first-pass-title')
     page.wait_for_load_state('domcontentloaded')
+    expect(page.locator('#course-first-pass-title')).to_be_in_viewport()
     expect(page.locator('#course-first-pass-title')).to_have_text('Start with the short lesson.')
     enter(page,page.locator('#beginner-path-navigation > summary'))
     enter(page,page.locator('#beginner-path-navigation a[href="'+ROUTE+'#beginner-practice"]'))
@@ -218,8 +219,12 @@ def main():
                 expect(page).to_have_url(origin + '/poker/' + slug + '/')
                 report['lesson_arrivals'] += 1
             page.goto(origin + ROUTE)
+            enter(page, page.locator('.course-after > summary'))
+            expect(page.locator('.course-after li')).to_have_count(5)
+            expect(page.locator('.course-after a[href="/poker/10bb/#six-checks"]')).to_be_visible()
+            enter(page, page.locator('.course-notes > summary'))
             with page.expect_download() as event:
-                page.locator('#beginner-practice a[download]').click()
+                page.locator('.course-notes a[download]').click()
             download = event.value
             assert download.suggested_filename == 'poker-beginner-study-card.txt'
             assert Path(download.path()).read_bytes() == (ROOT / 'downloads/poker-beginner-study-card.txt').read_bytes()

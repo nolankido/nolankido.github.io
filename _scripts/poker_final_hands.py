@@ -145,7 +145,7 @@ def render(root, cards):
                 stops.append('<details class="poker-details course-final-street" id="' + sid + '"><summary>Continue to the ' + stop['street'].lower() + ' after your explanation</summary><div>' + content + '</div></details>')
         ending = '<details class="poker-details course-final-ending" id="' + hid + '-ending"><summary>After all four explanations: reveal the scripted result</summary><div>' + cards(hand['opponent']) + paragraphs(hand['ending']) + '</div></details>'
         content = '<h3 id="' + hid + '-title">' + escape(hand['title']) + '</h3>' + ''.join(stops) + ending
-        panels.append(('<section aria-labelledby="' + hid + '-title">' + content + '</section>') if hand['id'] == 'a' else '<details class="poker-details course-final-return" id="' + hid + '"><summary>On a later visit: try Hand B with the lessons closed</summary><div>' + content + '</div></details>')
+        panels.append(('<section aria-labelledby="' + hid + '-title">' + content + '</section>') if hand['id'] == 'a' else '<details class="poker-details course-final-return" id="' + hid + '"><summary>Optional practice · Try Hand B on a later visit</summary><div>' + content + '</div></details>')
     prompt, workings, share_prompt, share_answer = compare_river_calls(hands)
     comparison = (
         '<section class="viewer-example" aria-labelledby="course-hand-call-comparison">'
@@ -171,7 +171,12 @@ def render(root, cards):
             '<p>After the six lessons, close them and try Hand A. Say or write your reason at each stop before opening feedback. Then continue to the next street. Later cards and the result start closed so you can reason from what is known at that moment. These are fixed fictional lines, not recommended betting sequences.</p>'
             '<p>Both hands use six players, 100 counters each, blinds of 1 and 2, no antes, fees, side pots or prize effects. Clockwise preflop order: first seat, next seat, cutoff, button, small blind, big blind. Each hand starts fresh. A pot shown at a decision includes chips already wagered.</p>'
             '<p><a href="/downloads/poker-beginner-study-card.txt" download>Keep the prompts in the study card (TXT)</a> or use paper. Keep your first explanation, one correction and one question. Answers stay with you; this exercise has no form, saved progress or automatic grade. Opening a panel does not establish that you understood it.</p>'
-            + ''.join(panels) +
+            + panels[0] +
+            '<aside class="course-stop" aria-label="End of the core course"><strong>When can I stop?</strong>'
+            '<p>If you can explain your decisions on all four betting rounds of Hand A, you’ve finished the core course. '
+            'If one was unclear, <a href="#course-hand-review">choose a step to revisit</a>.</p>'
+            '<p>Hand B, the river comparison and the individual questions below are optional.</p></aside>'
+            + panels[1] +
             '<h3 id="course-hand-review">Choose your next step from your explanations</h3><ul><li><strong>Lost the action or chips?</strong> Use the repair at that stop, then reconstruct the contributions without looking.</li><li><strong>Mixed up cards, draws or possible holdings?</strong> Rebuild the five cards and explain which fact ruled a candidate in or out.</li><li><strong>Named a price or a bet without its assumptions?</strong> State the missing range or responses before choosing an action.</li><li><strong>Could explain Hand A?</strong> Pause, then try Hand B at a later study session with these explanations closed. Its position, completed draw and price change. Repeating these two fixed hands eventually becomes recall; use unfamiliar examples to check further transfer.</li></ul>'
             '<p>Write: “Without looking, I could explain ___; I corrected ___; next I will revisit ___.” Use the <a href="#next-step">six-skill repair table</a> or the individual questions below for focused practice. These examples do not establish profitable play or readiness to risk money.</p></section>'
             + comparison)

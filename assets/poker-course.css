@@ -191,3 +191,15 @@ html:has(.course-first-pass),html:has(.course-final),html:has(.course-tool-menu)
   .starter-step em { font-style:normal; font-weight:700; }
   .course-starter button,.course-starter nav { display:none!important; }
 }
+
+/* The short lessons lead directly to Hand A. Keep longer study separate. */
+.course-syllabus-note { margin:0 0 15px; font:.96rem/1.45 var(--sans); }
+.course-reference-note,.course-stop { margin:18px 0 26px; padding:16px 20px; background:var(--panel); border-left:4px solid var(--green); overflow-wrap:anywhere; }
+.course-stop > strong { font:700 1.17rem/1.4 var(--sans); }
+.course-stop p { margin:8px 0 0; }
+.course-reference-note a:focus-visible,.course-stop a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+@media print {
+  .course-after > div,.course-notes > div { display:block!important; }
+  :is(.course-after,.course-notes)::details-content { content-visibility:visible!important; }
+  .course-stop { break-inside:avoid; }
+}

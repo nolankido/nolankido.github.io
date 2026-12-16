@@ -189,6 +189,21 @@ class PokerCourseTests(unittest.TestCase):
         self.assertLess(html.index('class="course-syllabus"'), html.index('class="reader-meta"'))
         self.assertNotIn('<!-- Course entrance -->', html)
 
+    def test_core_course_ends_before_optional_practice(self):
+        html = self.outputs[build.output_path(course.ROUTE)]
+        order = ['beginner-practice', 'course-finish', 'practice-tools', 'course-workbook-preview',
+                 'return-practice', 'river-practice', 'river-call-self-check', 'card-basics']
+        self.assertEqual(order, sorted(order, key=lambda key: html.index(f'id="{key}"')))
+        page = document(html)
+        finish = page.find('.//section[@aria-labelledby="course-finish"]')
+        self.assertIsNotNone(finish.find('p/a[@href="/poker/beginner-checkpoint/#course-hand"]'))
+        extra = finish.find('details')
+        self.assertNotIn('open', extra.attrib)
+        self.assertEqual(len(extra.findall('.//li')), 5)
+        checkpoint = self.outputs[build.output_path('/poker/beginner-checkpoint/')]
+        self.assertLess(checkpoint.index('id="course-hand-a-ending"'), checkpoint.index('class="course-stop"'))
+        self.assertLess(checkpoint.index('class="course-stop"'), checkpoint.index('id="course-hand-b"'))
+
     def test_first_activity_prices_only_the_current_betting_round(self):
         page = document(self.outputs[build.output_path(course.ROUTE)])
         starter = page.find('.//section[@class="course-starter"]')
@@ -213,7 +228,7 @@ class PokerCourseTests(unittest.TestCase):
             self.assertEqual([c.find('summary').text for c in choices if 'data-match' in c.attrib], [action])
         recall = steps[-1].find('.//details[@class="starter-recall"]')
         self.assertIn('9 − 2 = 7 chips', ''.join(recall.itertext()))
-        self.assertEqual(starter.find('nav/a').get('href'), '/poker/first-decisions/')
+        self.assertEqual(starter.find('nav/a').get('href'), '/poker/first-decisions/#course-first-pass-title')
 
     def test_course_entrance_links_to_the_study_desk_resume_control(self):
         page = document(self.outputs[build.output_path(course.ROUTE)])

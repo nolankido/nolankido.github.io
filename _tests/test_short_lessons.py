@@ -16,7 +16,7 @@ import poker_lessons
 import poker_finder
 import search_sections
 import short_lessons_history as history
-import rules_reference_history
+from release_snapshot import git_bytes
 
 
 class ShortLessonTests(unittest.TestCase):
@@ -64,13 +64,23 @@ class ShortLessonTests(unittest.TestCase):
             self.assertIn(lesson['attempt']['prompt'], ''.join(first.itertext()))
             self.assertIn(lesson['attempt']['repair'], [a.get('href') for a in answer.iter('a')])
             nav = next(e for e in first.iter('nav') if e.get('class') == 'course-lesson-next')
-            expected = '/poker/' + self.slugs[index + 1] + '/' if index < 5 else '/poker/beginner-checkpoint/'
+            expected = '/poker/' + self.slugs[index + 1] + '/#course-first-pass-title' if index < 5 else '/poker/beginner-checkpoint/#course-hand'
             self.assertEqual(next(nav.iter('a')).get('href'), expected)
+            self.assertNotIn('#lesson-reference', [a.get('href') for a in nav.iter('a')])
+            extra = first.find('details[@class="poker-details course-lesson-options"]')
+            self.assertNotIn('open', extra.attrib)
+            self.assertIn('Optional', extra.find('summary').text)
+            self.assertIsNotNone(extra.find('.//a[@href="#lesson-reference"]'))
+            self.assertIn('href="#course-lesson-try"', source.split('id="lesson-reference"', 1)[1])
             self.assertFalse(list(first.iter('input')) + list(first.iter('textarea')))
             path = '_source/poker/' + lesson['slug'] + '.html'
-            original = rules_reference_history.before(path, (ROOT / path).read_text())
-            self.assertEqual(sha256(original.encode()).hexdigest(), self.baseline['files']['_source/poker/' + lesson['slug'] + '.html'])
-            for anchor in re.findall(r'\bid="([^"]+)"', original):
+            # The reference lessons were edited after the original short-lesson release.
+            # Verify both snapshots and retain the anchors from each version.
+            original = git_bytes(self.baseline['commit'], path)
+            self.assertEqual(sha256(original).hexdigest(), self.baseline['files'][path])
+            prior = git_bytes('6fdd18e5e45c105e25904e36c3314b57df2ba1b7', path)
+            self.assertEqual((ROOT / path).read_bytes(), prior)
+            for anchor in set(re.findall(r'\bid="([^"]+)"', original.decode() + prior.decode())):
                 self.assertEqual(source.count('id="' + anchor + '"'), 1)
             self.assertLess(source.index('id="course-lesson-try"'), source.index('id="lesson-reference"'))
 

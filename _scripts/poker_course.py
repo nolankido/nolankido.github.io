@@ -133,7 +133,8 @@ def lesson_support(page, body, root):
     round_case = {"first-decisions":"preflop", "starting-hand-decisions":"preflop", "first-flop-decisions":"flop"}.get(lesson["slug"])
     round_practice = f'<p><a href="{ROUTE}#round-practice-{round_case}">Rehearse the actions with counters</a>. Choose the moves yourself and track who still needs a turn.</p>' if round_case else ''
     next_route = '/poker/' + routes[index+1]['slug'] + '/' if index+1 < len(routes) else '/poker/beginner-checkpoint/'
-    next_label = 'Next lesson: ' + routes[index+1]['title'] if index+1 < len(routes) else 'Next: try the beginner checkpoint'
+    short_route = next_route + ('#course-first-pass-title' if index+1 < len(routes) else '#course-hand')
+    next_label = 'Next lesson: ' + routes[index+1]['title'] if index+1 < len(routes) else 'Finish with Hand A'
     study_link = '/poker/study/#progress-title-' + lesson['slug']
     optional = (f'<p>Use a full section when it answers your question:</p><ul>{links}</ul>'
                 f'<p>Choose one extra practice task when useful.</p>{card_practice}{round_practice}'
@@ -142,8 +143,9 @@ def lesson_support(page, body, root):
     short = poker_lessons.load(root, [r['slug'] for r in routes])[index]
     first = ('<section class="course-first-pass" aria-labelledby="course-first-pass-title"><h2 id="course-first-pass-title">Start with the short lesson.</h2>'
              f'<p><strong>Stage {index+1} of 6:</strong> {escape(lesson["goal"])}</p>'
-             + poker_lessons.render(short, cards, next_route, next_label, optional, page['revision'], page['updated'], study_link=study_link) + '</section>'
-             '<h2 id="lesson-reference">Full explanation and more examples</h2>')
+             + poker_lessons.render(short, cards, short_route, next_label, optional, page['revision'], page['updated'], study_link=study_link) + '</section>'
+             '<h2 id="lesson-reference">Full explanation and more examples</h2>'
+             '<p class="course-reference-note"><strong>Optional reference.</strong> Look up a point you want to review, or <a href="#course-lesson-try">return to the short lesson’s question</a>.</p>')
     anchor = '<p class="article-lead">'
     if body.count(anchor) != 1 or 'id="course-first-pass-title"' in body:
         raise ValueError('A course lesson needs one introduction and one first-pass guide')
@@ -282,9 +284,9 @@ def entry(page, header, body):
         for n, (slug, title) in enumerate(LESSONS, 1)
     )
     syllabus = ('<nav class="course-syllabus" aria-label="Course lessons">'
-                '<p>Your six lessons</p><ol>' + rows + '</ol>'
+                '<p>Core course</p><div class="course-syllabus-note">Take the six short lessons, then explain Hand A. Longer readings and extra practice are optional.</div><ol>' + rows + '</ol>'
                 '<a class="course-syllabus-finish" href="/poker/beginner-checkpoint/#course-hand">'
-                'Finish with a complete hand <span aria-hidden="true">→</span></a></nav>')
+                'Finish with Hand A <span aria-hidden="true">→</span></a></nav>')
     title, _, meta = header.partition('</h1>')
     title = title.replace('<h1 ', '<div class="course-welcome"><div><h1 ', 1)
     meta = meta.replace('<a href="/poker/library/#reading-times">', 'Full page · <a href="/poker/library/#reading-times">', 1)
