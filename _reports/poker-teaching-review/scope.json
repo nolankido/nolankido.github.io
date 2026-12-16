@@ -1,18 +1,18 @@
 {
   "version": 1,
-  "material_commit": "60feecbe93ee8c8a5d2540f5c4889f4e3e710d96",
+  "material_commit": "bc3e02ae699230b8c0846c3d8f32f7d2433614b2",
   "prepared_utc": "2026-12-16",
   "human_review": "pending",
   "source_files": {
     "_source/poker/beginner-course.json": "99246f90e90d074262005b871693b8f43fbfb4f198a8b6ea37ec65f13eda42e4",
     "_source/poker/course-lessons.json": "517594e06e86b8fd28fb27147f24943bfbe2e0cc98abf536304b456f7481a628",
     "_source/poker/final-hands.json": "82cc67cdc3fee7443ac001080dc37688f22ee82e67cc55e919b90c80da7bf04c",
-    "_source/poker/free-poker-learning-path.html": "62a63932c12f04b5ddd8afa83ead3fd1a488ad7b95eb76dc8e2160f9038dd94c",
+    "_source/poker/free-poker-learning-path.html": "381cd5815df8139f06fce31f8b216daa7bbcde64922933d1543230855d508cdc",
     "_source/poker/beginner-checkpoint.html": "9a8b54c18684c1261b26b11e65b2367462440135b1f463aab8ac0aeb0a128d4e",
     "_source/poker/beginner-learning-path.html": "03c89f9943656efa359de465c213e16d621f43a0e2ac80d8da196aaaa2a8884e",
-    "_scripts/poker_course.py": "201dce4180987c9f63dbd92ed371148cfc9dca53af30215bdc3549cbaed49485",
-    "_scripts/poker_lessons.py": "aa55ac55511ad65cc35c9246b674a28e48ee38c3d7304db2b875bad24f4f4187",
-    "_scripts/poker_final_hands.py": "417c8731d02eea947d370e68d5a3caf308e380b1328efc15f5f152cda7a13836",
+    "_scripts/poker_course.py": "1a82bebcc924067fd81a41d906744ee2bab240fd6150addec39735afffabb7ec",
+    "_scripts/poker_lessons.py": "55fac81492619fe3ad594a842fc7f86f1b2675062ffbcb32a9d09efa9ddc8653",
+    "_scripts/poker_final_hands.py": "eca756e74d2279251555061436b3b4ceadd4cad82e1fd8848eec2b110e9f97f2",
     "_source/poker/first-decisions.html": "d3cb4a41627b6406c30d6d5f2723a4722121db837a87b661a582fb4609c354f1",
     "_source/poker/starting-hand-decisions.html": "59978d52076151e577930189fc3cb2c1f3fc3ea81e9176d65bdf5cc5912356c9",
     "_source/poker/first-flop-decisions.html": "42daabd4204d4c3d3e5617fde7328e6652d119f3fc507866f92af9fd53f61dda",
@@ -44,5 +44,5 @@
     "README.md": "5e23af6a65e28c7771adecd1b762e595060f8cd7c5ff68ffc340be138c2e073b",
     "build_packet.py": "61afa5cf003662348cf80711696f07a93957f6c9e32f4521d49c945f2f02185d"
   },
-  "fingerprint": "e1774ff4c25c65786d627ea84b28679df56d6472c316ca0a1a8d9e15c4127217"
+  "fingerprint": "0857c969e5d38a877a9694bf85e060114966bf25750b809a44a6ede0bbec51b6"
 }
