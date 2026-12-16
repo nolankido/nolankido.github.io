@@ -203,3 +203,22 @@ html:has(.course-first-pass),html:has(.course-final),html:has(.course-tool-menu)
   :is(.course-after,.course-notes)::details-content { content-visibility:visible!important; }
   .course-stop { break-inside:avoid; }
 }
+
+/* The suggested study time includes working through the examples. */
+.course-visits { max-width:32rem; margin-top:14px; border-block:1px solid var(--line-dark); }
+.course-visits summary { min-height:46px; padding:12px 0; cursor:pointer; font:650 1rem/1.4 var(--sans); }
+.course-visits summary:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+#course-visit-plan { scroll-margin-top:44px; outline-offset:6px; }
+.course-first-pass #course-first-pass-title,.course-final #course-hand { scroll-margin-top:12px; }
+.course-visits p { margin:0 0 12px; font:.96rem/1.5 var(--sans); }
+.course-visits a { display:grid; grid-template-columns:1fr auto; gap:5px 12px; padding:12px 0; border-top:1px solid var(--line); text-decoration:none; font:1rem/1.4 var(--sans); }
+.course-visits a strong { text-decoration:underline; text-underline-offset:3px; }
+.course-visits a span { font:500 .88rem/1.5 var(--mono); color:var(--green); }
+.course-visits a small { grid-column:1/-1; font-size:.93rem; color:var(--ink-soft); }
+.course-first-pass .course-pace,.course-final .course-pace { margin:0 0 14px; font:1rem/1.55 var(--sans); color:var(--green); }
+.course-first-pass .course-visit-end { margin:16px 0; padding:14px 16px; border-left:3px solid var(--green); background:var(--panel); font:1rem/1.5 var(--sans); }
+@media print {
+  .course-visits::details-content { content-visibility:visible!important; }
+  .course-visits > div { display:block!important; }
+  .course-visits,.course-visit-end { break-inside:avoid; }
+}

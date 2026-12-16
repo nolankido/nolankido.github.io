@@ -63,6 +63,34 @@ def first_activity(page, origin, report, enhanced):
     enter(page, panel.locator('nav a'))
 
 
+def visit_plan(page, origin, report):
+    plan = page.locator('#course-visit-plan')
+    expect(plan).to_be_hidden()
+    enter(page, page.locator('.course-visits summary'))
+    for index in range(4):
+        expect(plan).to_be_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        enter(page, plan.locator('a').nth(index))
+        if index == 3:
+            expect(page).to_have_url(origin + '/poker/beginner-checkpoint/#course-hand')
+            expect(page.locator('#course-hand')).to_be_in_viewport()
+            expect(page.locator('.course-pace')).to_contain_text('Visit 4 of 4')
+            report['visit_arrivals'] += 1
+            break
+        for offset in (0, 1):
+            lesson = LESSONS[2 * index + offset]
+            expect(page).to_have_url(origin + '/poker/' + lesson + '/#course-first-pass-title')
+            expect(page.locator('.course-pace')).to_contain_text(f'Visit {index + 1} of 4')
+            expect(page.locator('.course-pace')).to_be_in_viewport()
+            if not offset:
+                enter(page, page.locator('.course-lesson-next .button'))
+        enter(page, page.locator('.course-visit-end a'))
+        expect(page).to_have_url(origin + ROUTE + '#course-visit-plan')
+        expect(plan).to_be_in_viewport()
+        report['visit_arrivals'] += 1
+    page.goto(origin + ROUTE)
+
+
 def course_route(page,origin,report,shots=None,width=390,enhanced=True):
     page.evaluate('()=>document.fonts.ready.then(()=>true)')
     expect(page.locator('.course-entry-actions .button')).to_be_in_viewport(ratio=1)
@@ -75,6 +103,8 @@ def course_route(page,origin,report,shots=None,width=390,enhanced=True):
         '/poker/' + slug + '/' for slug in LESSONS]
     assert links.locator('span').evaluate_all(
         'nums => nums.every(n => n.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(n).lineHeight)))')
+    if width == 390:
+        visit_plan(page, origin, report)
     enter(page, links.last)
     expect(page).to_have_url(origin + '/poker/' + LESSONS[-1] + '/')
     page.goto(origin + ROUTE)
@@ -136,7 +166,7 @@ def main():
     origin = 'http://127.0.0.1:' + str(server.server_port)
     shots = Path(os.environ['SCREENSHOT_DIR']) if os.environ.get('SCREENSHOT_DIR') else None
     if shots: shots.mkdir(parents=True, exist_ok=True)
-    report = {'starter_choices': 0, 'viewport_checks': 0, 'keyboard_answers': 0, 'path_menus': 0, 'lesson_arrivals': 0, 'return_arrivals': 0, 'course_entries':0,'optional_arrivals':0,'axe': []}
+    report = {'visit_arrivals': 0, 'starter_choices': 0, 'viewport_checks': 0, 'keyboard_answers': 0, 'path_menus': 0, 'lesson_arrivals': 0, 'return_arrivals': 0, 'course_entries':0,'optional_arrivals':0,'axe': []}
     errors = []
     try:
         with sync_playwright() as pw:
@@ -170,6 +200,7 @@ def main():
                         page.screenshot(path=str(shots / f'learning-path-answer-{width}.png'))
                 expect(page.locator('#path-check-river')).to_contain_text('10 / 50 = 20%')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+                enter(page, page.locator('.course-visits summary'))
                 page.add_style_tag(content=SPACING)
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
                 report['viewport_checks'] += 3
@@ -231,6 +262,7 @@ def main():
             page.emulate_media(media='print')
             expect(page.locator('#beginner-practice-heading')).to_be_visible()
             expect(page.locator('#how-to-use')).to_be_visible()
+            expect(page.locator('#course-visit-plan a:visible')).to_have_count(4)
             page.emulate_media(media='screen')
             assert context.cookies() == []
             assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')

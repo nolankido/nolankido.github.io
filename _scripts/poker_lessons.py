@@ -95,11 +95,11 @@ def case_display(case, card_renderer):
     return paragraphs(case['setup']) + position_map(case.get('table')) + cards
 
 
-def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link):
+def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause):
     attempt = lesson['attempt']
     revised = date.fromisoformat(updated)
     stamp = f'{revised:%B} {revised.day}, {revised.year}'
-    return ('<p class="course-lesson-intro"><strong>Core lesson.</strong> Work through steps 1–3. Once you can explain the new situation, you can move on.</p>'
+    return ('<p class="course-lesson-intro">Read the idea and worked example. Save about half your time to explain the new situation and check your answer.</p>'
             '<h3 id="course-lesson-idea">1. Learn one idea</h3><p><strong>' + escape(lesson['idea']) + '</strong></p>' + paragraphs(lesson['teach']) +
             '<section class="course-lesson-model" aria-labelledby="course-lesson-model"><h3 id="course-lesson-model">2. Follow a worked example</h3>' + case_display(lesson['worked'], card_renderer) + paragraphs(lesson['worked']['answer']) + position_orders(lesson['worked'].get('table')) + '</section>'
             '<section class="course-lesson-attempt" aria-labelledby="course-lesson-try"><h3 id="course-lesson-try">3. Explain a changed situation</h3>' + case_display(attempt, card_renderer) +
@@ -107,6 +107,7 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<details class="poker-details" id="course-lesson-answer"><summary>Check your explanation</summary><div>' + paragraphs(attempt['answer']) + position_orders(attempt.get('table')) +
             '<p><a href="' + escape(attempt['repair'], quote=True) + '">Revisit the exact explanation</a> if your reason differed, then close this answer and explain what changed.</p></div></details></section>'
             '<p class="course-lesson-recall"><strong>Before you move on:</strong> ' + escape(lesson['recall']) + ' If that is still difficult, use the repair link or pause and return. Your explanation stays with you.</p>'
+            + pause +
             '<nav class="course-lesson-next" aria-label="Continue from the short lesson"><a class="button" href="' + escape(next_route, quote=True) + '">' + escape(next_label) + '</a>'
             '<a href="' + escape(study_link, quote=True) + '">Pause at this lesson</a></nav>'
             '<details class="poker-details course-lesson-options"><summary>Optional practice and reference links</summary><div><p><a href="#lesson-reference">Read the full explanation</a></p>' + optional + '</div></details>'

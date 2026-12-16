@@ -6,6 +6,7 @@ import re
 
 DATA = '_source/poker/final-hands.json'
 ROUTE = '/poker/beginner-checkpoint/'
+HAND_A_MINUTES = 15
 CALL_PRICE_PRACTICE = '/poker/practice-room/#price-after-raise'
 RIVER_SHARE_ANCHOR = 'course-hand-same-share'
 RIVER_SHARE_HEADING = 'Try the same expected share in both hands'
@@ -168,7 +169,8 @@ def render(root, cards):
         f'<div>{share_answer}</div></details></section>'
     )
     return ('<section class="course-final" aria-labelledby="course-hand"><h2 id="course-hand">Finish with a complete hand.</h2>'
-            '<p>After the six lessons, close them and try Hand A. Say or write your reason at each stop before opening feedback. Then continue to the next street. Later cards and the result start closed so you can reason from what is known at that moment. These are fixed fictional lines, not recommended betting sequences.</p>'
+            f'<p class="course-pace"><strong>Allow {HAND_A_MINUTES} minutes</strong> · Visit 4 of 4</p>'
+            '<p>Close the lessons and try Hand A. Take a couple of minutes at each stop to say or write your reason before opening feedback. Then continue to the next street. Later cards and the result start closed so you can reason from what is known at that moment. These are fixed fictional lines, not recommended betting sequences.</p>'
             '<p>Both hands use six players, 100 counters each, blinds of 1 and 2, no antes, fees, side pots or prize effects. Clockwise preflop order: first seat, next seat, cutoff, button, small blind, big blind. Each hand starts fresh. A pot shown at a decision includes chips already wagered.</p>'
             '<p><a href="/downloads/poker-beginner-study-card.txt" download>Keep the prompts in the study card (TXT)</a> or use paper. Keep your first explanation, one correction and one question. Answers stay with you; this exercise has no form, saved progress or automatic grade. Opening a panel does not establish that you understood it.</p>'
             + panels[0] +

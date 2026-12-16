@@ -189,6 +189,38 @@ class PokerCourseTests(unittest.TestCase):
         self.assertLess(html.index('class="course-syllabus"'), html.index('class="reader-meta"'))
         self.assertNotIn('<!-- Course entrance -->', html)
 
+    def test_visit_plan_matches_the_core_tasks_and_excludes_the_opening_activity(self):
+        home = document(self.outputs[build.output_path(course.ROUTE)])
+        plan = home.find('.//details[@class="course-visits"]')
+        self.assertNotIn('open', plan.attrib)
+        visits = plan.findall('div[@id="course-visit-plan"]/a')
+        minutes = [int(link.find('span').text.split()[0]) for link in visits]
+        self.assertEqual(minutes, [20, 20, 20, 15])
+        self.assertIn(f'About {sum(minutes)} min', plan.find('summary').text)
+        self.assertIn('Add 5 minutes', plan.find('div/p').text)
+        routes = ['/poker/' + slug + '/' for slug, _ in course.LESSONS]
+        checkpoint = '/poker/beginner-checkpoint/'
+        self.assertEqual([a.get('href') for a in visits],
+                         [r + '#course-first-pass-title' for r in routes[::2]] + [checkpoint + '#course-hand'])
+        for index, route in enumerate(routes + [checkpoint]):
+            with self.subTest(route=route):
+                page = document(self.outputs[build.output_path(route)])
+                meta = page.find('.//p[@class="reader-meta"]')
+                self.assertIn('Full page · About ', ''.join(meta.itertext()))
+                pace = ''.join(page.find('.//p[@class="course-pace"]').itertext())
+                visit = index // 2
+                self.assertIn(f'Visit {visit + 1} of 4', pace)
+                budget = minutes[visit] if route == checkpoint else minutes[visit] // 2
+                self.assertIn(f'Allow {budget} minutes', pace)
+                end = page.find('.//p[@class="course-visit-end"]')
+                if index % 2:
+                    self.assertIn(f'End of visit {visit + 1}', end.find('strong').text)
+                    self.assertEqual(end.find('a').get('href'), course.ROUTE + '#course-visit-plan')
+                    self.assertEqual(page.find('.//nav[@class="course-lesson-next"]/a').get('href'),
+                                     visits[visit + 1].get('href'))
+                else:
+                    self.assertIsNone(end)
+
     def test_core_course_ends_before_optional_practice(self):
         html = self.outputs[build.output_path(course.ROUTE)]
         order = ['beginner-practice', 'course-finish', 'practice-tools', 'course-workbook-preview',

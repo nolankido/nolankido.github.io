@@ -23,6 +23,14 @@ LESSONS = (
     ('ranges-for-beginners', 'Your first range'),
     ('betting-with-a-purpose', 'Betting with a purpose'),
 )
+# Suggested time for reading, working through the cards and explaining an answer.
+# The library estimates reading time separately for the full article.
+LESSON_MINUTES = 10
+VISIT_GOALS = (
+    'Work out the cost of a call and who acts next.',
+    'Read the flop and rebuild your hand on the river.',
+    'List possible hands and explain the purpose of a bet.',
+)
 RIVER_PRACTICE = (
     ('Compare two river call prices', '/poker/beginner-checkpoint/#course-hand-call-comparison'),
     ('Price a call after a raise', '/poker/practice-room/#price-after-raise'),
@@ -141,9 +149,18 @@ def lesson_support(page, body, root):
                 f'<p><a href="{poker_practice.lesson_link(lesson["slug"])}">See another worked example, then try three changed questions</a>.</p>'
                 f'<p><a href="{lesson["practice"]}">Try this stage’s fresh practice situation</a>. Explain it before opening the answer.</p>')
     short = poker_lessons.load(root, [r['slug'] for r in routes])[index]
+    visit = index // 2 + 1
+    pause = ''
+    if index % 2 == 1:
+        following = f'lesson {index + 2}' if index + 1 < len(routes) else 'Hand A'
+        pause = (f'<p class="course-visit-end"><strong>End of visit {visit}.</strong> '
+                 f'You can pause here and start with {following} next time. '
+                 f'<a href="{ROUTE}#course-visit-plan">See the four-visit plan</a></p>')
     first = ('<section class="course-first-pass" aria-labelledby="course-first-pass-title"><h2 id="course-first-pass-title">Start with the short lesson.</h2>'
+             f'<p class="course-pace"><strong>Allow {LESSON_MINUTES} minutes</strong> · '
+             f'Visit {visit} of 4</p>'
              f'<p><strong>Stage {index+1} of 6:</strong> {escape(lesson["goal"])}</p>'
-             + poker_lessons.render(short, cards, short_route, next_label, optional, page['revision'], page['updated'], study_link=study_link) + '</section>'
+             + poker_lessons.render(short, cards, short_route, next_label, optional, page['revision'], page['updated'], study_link=study_link, pause=pause) + '</section>'
              '<h2 id="lesson-reference">Full explanation and more examples</h2>'
              '<p class="course-reference-note"><strong>Optional reference.</strong> Look up a point you want to review, or <a href="#course-lesson-try">return to the short lesson’s question</a>.</p>')
     anchor = '<p class="article-lead">'
@@ -268,8 +285,34 @@ def overview(root, source):
     return source.replace(marker, preview, 1).replace(river_marker, river_links, 1)
 
 
+def visit_plan():
+    """Each visit links to its first task. The five-minute warm-up is separate."""
+    visits = [
+        (f'Lessons {i + 1}–{i + 2}', goal, 2 * LESSON_MINUTES,
+         f'/poker/{LESSONS[i][0]}/#course-first-pass-title')
+        for i, goal in zip(range(0, len(LESSONS), 2), VISIT_GOALS, strict=True)
+    ]
+    visits.append(('Hand A', 'Explain one hand across all four betting rounds.',
+                   poker_final_hands.HAND_A_MINUTES, poker_final_hands.ROUTE + '#course-hand'))
+    total = sum(minutes for _, _, minutes, _ in visits)
+    links = ''.join(
+        f'<a href="{href}"><strong>Visit {number} · {label}</strong><span>{minutes} min</span>'
+        f'<small>{escape(goal)}</small></a>'
+        for number, (label, goal, minutes, href) in enumerate(visits, 1)
+    )
+    return (f'<details class="course-visits"><summary>Plan four visits · About {total} min</summary>'
+            '<div id="course-visit-plan" tabindex="-1">'
+            '<p>These suggested times include practice. Add 5 minutes if you try the opening activity. '
+            'Choose a visit to start or pick up where you left off.</p>'
+            + links + '</div></details>')
+
+
 def entry(page, header, body):
     """Keep the short route and its single start button ahead of the full-page estimate."""
+    reading_link = '<a href="/poker/library/#reading-times">'
+    if page['path'] == poker_final_hands.ROUTE or any(
+            page['path'] == f'/poker/{slug}/' for slug, _ in LESSONS):
+        return header.replace(reading_link, 'Full page · ' + reading_link, 1), body
     if page['path'] != ROUTE:
         return header, body
     start, end = '<!-- Course entrance -->', '<!-- End course entrance -->'
@@ -284,13 +327,15 @@ def entry(page, header, body):
         for n, (slug, title) in enumerate(LESSONS, 1)
     )
     syllabus = ('<nav class="course-syllabus" aria-label="Course lessons">'
-                '<p>Core course</p><div class="course-syllabus-note">Take the six short lessons, then explain Hand A. Longer readings and extra practice are optional.</div><ol>' + rows + '</ol>'
+                '<p>Core course</p><div class="course-syllabus-note">'
+                f'Allow {LESSON_MINUTES} minutes per short lesson and {poker_final_hands.HAND_A_MINUTES} minutes for Hand A. '
+                'Longer readings and extra practice are optional.</div><ol>' + rows + '</ol>'
                 '<a class="course-syllabus-finish" href="/poker/beginner-checkpoint/#course-hand">'
                 'Finish with Hand A <span aria-hidden="true">→</span></a></nav>')
     title, _, meta = header.partition('</h1>')
     title = title.replace('<h1 ', '<div class="course-welcome"><div><h1 ', 1)
-    meta = meta.replace('<a href="/poker/library/#reading-times">', 'Full page · <a href="/poker/library/#reading-times">', 1)
-    return title + '</h1>' + intro + '</div>' + syllabus + '</div>' + meta, before + after
+    meta = meta.replace(reading_link, 'Full page · ' + reading_link, 1)
+    return title + '</h1>' + intro + visit_plan() + '</div>' + syllabus + '</div>' + meta, before + after
 
 
 def head(page, root):
