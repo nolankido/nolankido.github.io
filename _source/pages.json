@@ -1701,14 +1701,14 @@
     "section": "technology",
     "path": "/technology/ai-poker-video-evidence/",
     "title": "What AI can draft for my poker vlog, and what it cannot verify.",
-    "seo_title": "AI and Poker Video Editing: Evidence Before Graphics | Nolan Kido",
-    "description": "How Nolan Kido connects NolanPoker tournament hands to an AI-assisted caption draft, checked chip math, an offline fact gate and explicit human review limits.",
+    "seo_title": "How to Fact-Check AI Poker Hand Recaps | Nolan Kido",
+    "description": "Nolan Kido checks AI poker captions against two Portland Meadows hands and a four-way deal. Try the prompt, verify stack sizes and spot a misleading payout claim.",
     "kicker": "Technology / AI and poker video editing",
     "source": "technology/ai-poker-video-evidence.html",
     "date": "2026-11-04",
-    "updated": "2026-11-20",
+    "updated": "2026-12-16",
     "worked_guide": true,
-    "revision": "Documented a real written companion before-and-after linked to public transcript text, while keeping AI-proposed captions and video approval separate."
+    "revision": "Added a reusable hand-history prompt, a pocket sevens example and a payout check using the Portland Meadows record."
   },
   {
     "id": "organize-public-notes",

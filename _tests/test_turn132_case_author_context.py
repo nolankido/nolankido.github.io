@@ -22,7 +22,7 @@ CASES = {
         "continuity-sources", "Preflight's accuracy, author time savings, or paying customers", "2026-11-18"
     ),
     "ai-poker-video-evidence": (
-        "poker-ai-reuse", "does not certify a current video cut", "2026-11-20"
+        "poker-ai-reuse", "does not certify a current video cut", "2026-12-16"
     ),
 }
 

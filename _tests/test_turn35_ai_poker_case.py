@@ -43,6 +43,21 @@ class CrossInterestArticleTests(unittest.TestCase):
         self.assertIn('"@type": "Article"', self.output)
         self.assertIn('"@id": "https://nolankido.com/about/#nolan-kido"', self.output)
 
+    def test_reader_prompt_checks_units_and_keeps_inferences_separate(self):
+        for html in (self.source, self.output):
+            self.assertEqual(html.count('id="poker-ai-prompt"'), 1)
+            self.assertIn('href="#poker-ai-prompt"', html)
+            intro = html.split('id="poker-ai-case-intro"', 1)[1].split('</section>', 1)[0]
+            self.assertIn('advertised first prize was $5,100', intro)
+            self.assertIn('gross payout after a four-way deal was $2,900', intro)
+            self.assertIn('/#event-numbers"', intro)
+            prompt = html.split('id="poker-ai-prompt"', 1)[1].split('</section>', 1)[0]
+            self.assertIn('/#hand-77-record"', prompt)
+            for chips in (585000, 75000):
+                self.assertIn(f"{chips:,} ÷ 30,000 = {chips / 30000:g} BB", prompt)
+            self.assertIn("which note establishes my intent", prompt)
+            self.assertIn("private details", prompt)
+
     def test_real_hand_source_and_arithmetic_before_conclusions(self):
         for text in ("13 players remain with 10 paid", "148,000", "15,000",
                      "585,000", "30,000", "75,000", "6-4 offsuit", "A-K suited",
