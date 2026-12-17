@@ -962,7 +962,7 @@
     <item>
       <title>Pot odds, with the assumptions visible.</title>
       <link>https://nolankido.com/poker/pot-odds-workshop/</link>
-      <description>Price calls and raises, distinguish draw probabilities from equity, and test the assumptions behind a bluff or call.</description>
+      <description>Calculate pot odds after a raise, check a sample AI answer against the bets, and see when future betting changes the decision.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/pot-odds-workshop/</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>

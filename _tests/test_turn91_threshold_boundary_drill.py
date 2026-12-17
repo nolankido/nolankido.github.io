@@ -144,7 +144,7 @@ class Turn91ThresholdDrill(unittest.TestCase):
         self.assertEqual(expr.search(a).group(), expr.search(b).group())
         self.assertEqual(a.count('href="' + ROUTE + '"'), 1)
         self.assertIn('<meta property="article:published_time" content="2026-10-06">', b)
-        self.assertIn('<meta property="article:modified_time" content="2026-10-06">', b)
+        self.assertIn('<meta property="article:modified_time" content="2026-12-17">', b)
 
     def test_no_new_indexed_route_or_network_footprint(self):
         sitemap = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
