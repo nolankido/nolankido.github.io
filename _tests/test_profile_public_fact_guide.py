@@ -62,7 +62,7 @@ class PublicBioFactGuideTests(unittest.TestCase):
         self.assertIn('href="/projects/#projects-apps"', read('bio/index.html'))
         pages = {item['path']: item for item in json.loads(read('_source/pages.json'))}
         self.assertEqual(pages['/bio/']['updated'], '2026-12-15')
-        self.assertEqual(pages['/about/']['updated'], '2026-12-15')
+        self.assertEqual(pages['/about/']['updated'], '2026-12-17')
         self.assertEqual(pages['/about/accounting-research/']['date'], '2026-11-13')
         sitemap = ET.fromstring(read('sitemap.xml'))
         urls = [node for node in sitemap.findall('{*}url')
