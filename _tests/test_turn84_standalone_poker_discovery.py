@@ -74,6 +74,17 @@ class Turn84PokerDiscovery(unittest.TestCase):
             encoding='utf-8')
         cls.playbook = (ROOT / 'poker/10bb/index.html').read_text(encoding='utf-8')
 
+    def test_ai_review_keeps_both_raise_interpretations_until_verified(self):
+        self.assertIn('href="#ai-poker-study"', self.study_public)
+        practice = self.study_public.split('id="ai-poker-study">', 1)[1].split('</section>', 1)[0]
+        self.assertIn('fictional hand', practice)
+        for total in (7, 2 + 7):
+            self.assertIn(f'{total} − 2 = {total - 2} BB', practice)
+            self.assertIn(f'5.5 + 2 + {total} = {5.5 + 2 + total} BB', practice)
+        for target in ('reviewing-a-hand/#pot-ledger', 'pot-odds-workshop/#ai-pot-odds',
+                       'reviewing-a-hand/#hand-review-prompt'):
+            self.assertIn(f'href="/poker/{target}"', practice)
+
     def test_library_source_and_public_handoff_are_identical_and_single(self):
         for html in (self.library_source, self.library_public):
             self.assertEqual(problems(html, LIB_RE, 'library'), [])
@@ -129,7 +140,7 @@ class Turn84PokerDiscovery(unittest.TestCase):
         pages = json.loads((ROOT / '_source/pages.json').read_text(encoding='utf-8'))
         by_path = {p['path']: p for p in pages}
         self.assertEqual(by_path['/poker/library/']['updated'], '2026-10-08')
-        self.assertEqual(by_path['/poker/study/']['updated'], '2026-10-16')
+        self.assertEqual(by_path['/poker/study/']['updated'], '2026-12-17')
         for html, route in ((self.library_public, '/poker/library/'),
                             (self.study_public, '/poker/study/')):
             self.assertEqual(

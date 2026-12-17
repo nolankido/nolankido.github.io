@@ -407,7 +407,8 @@
     "section": "poker",
     "kicker": "Poker / Between sessions",
     "source": "poker/study.html",
-    "updated": "2026-10-16"
+    "updated": "2026-12-17",
+    "revision": "Added an AI hand review exercise comparing two possible raise sizes against the original hand record."
   },
   {
     "id": "poker-holdem-basics",
