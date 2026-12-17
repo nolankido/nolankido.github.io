@@ -54,6 +54,7 @@ COMPATIBLE_REVISIONS = {
     '4854cd54dea83fe5283bea93fb822e6b37b996324a4f0209c3d0f74cde842c95': '81ca11158f344f9245fdd27a0510493f8af2cd80',
     '804b6e90426ca501ddbeff48906adb3897a401ae5a1b653995e534c8ba79336a': '860c02fc864324748cefde32855cdf9b94daae38',
     'c7c36b545a0dba89379f047d17a206e9b91f5ff7bc29fc7ffa80da099611fb62': '76b77bdbf4a776b53cefe555a7a8eef7bd2731cb',
+    'd775f457c401829cffb6b78dc4e88372abc1ad6a35bcaed8e5c13aa280ff6ecb': '5a8348e5b3320e5da2c26dbdb4d0ba005ea49686',
 }
 STATES = (
     ('not-started', 'Not started'),

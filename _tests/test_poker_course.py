@@ -34,6 +34,34 @@ class PokerCourseTests(unittest.TestCase):
         cls.data = course.load(ROOT)
         cls.baseline = json.loads((ROOT / '_tests/poker-course-baseline.json').read_text())
 
+    def test_printable_sheets_and_study_card_keep_attempts_self_contained(self):
+        path = Path('downloads/poker-lesson-sheets.html')
+        sheets = document(self.outputs[path])
+        self.assertFalse(sheets.findall('.//script') + sheets.findall('.//*[@src]') + sheets.findall('.//link'))
+        visits = sheets.findall('main/section')
+        self.assertEqual(len(visits), 3)
+        for visit, plan in zip(visits, course.study_visits()[:-1], strict=True):
+            self.assertEqual(visit.findtext('h2'), plan[1])
+            self.assertEqual(len(visit.findall('article')), 2)
+        card = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
+        lessons = json.loads((ROOT / '_source/poker/course-lessons.json').read_text())['lessons']
+        for article, lesson in zip(sheets.findall('main/section/article'), lessons, strict=True):
+            attempt = lesson['attempt']
+            text = ''.join(article.itertext())
+            self.assertEqual(len(article.findall('div[@class="line"]')), 4)
+            link = 'https://nolankido.com/poker/' + lesson['slug'] + '/#course-lesson-'
+            self.assertEqual(article.find('a').get('href'), link + 'try')
+            self.assertEqual(card.count(link + 'retry'), 1)
+            for medium in (text, card):
+                for line in [*attempt['setup'], attempt['prompt'], attempt['retry']['prompt']]:
+                    self.assertIn(line, medium)
+                if lesson['slug'] in ('starting-hand-decisions', 'betting-with-a-purpose'):
+                    self.assertIn(lesson['worked']['setup'][0], medium)
+                if lesson['slug'] == 'turn-and-river-decisions':
+                    self.assertIn('no fees', medium)
+                for solution in [*attempt['answer'], *attempt['hints'], attempt['retry']['answer']]:
+                    self.assertNotIn(solution, medium)
+
     def test_complete_predecessor_hashes_and_inventory_are_preserved(self):
         b = self.baseline
         self.assertEqual(b['commit'], '75dabee7daeb0d20bf696c48621b5fe8faf2968a')

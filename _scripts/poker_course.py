@@ -191,6 +191,48 @@ def worksheet_prompt(source, prompt_id):
     return '\n\n'.join(fill(''.join(PlainText(p).parts), width=76) for p in paragraphs)
 
 
+def paper_context(lesson):
+    """Include the comparison facts that the online prompt assumes are visible."""
+    if lesson['slug'] in ('starting-hand-decisions', 'betting-with-a-purpose'):
+        return ['Earlier example. ' + ' '.join(lesson['worked']['setup'])]
+    if lesson['slug'] == 'turn-and-river-decisions':
+        return ['Assume two players, no fees and no side pots. Count chip value only.']
+    return []
+
+
+def lesson_sheets(root):
+    template = (root / '_source/poker/lesson-sheets.html').read_text(encoding='utf-8')
+    marker = '<!-- Lesson sheets -->'
+    if template.count(marker) != 1:
+        raise ValueError('Expected one lesson sheets marker')
+    lessons = poker_lessons.load(root, [slug for slug, _ in LESSONS])
+    pages = []
+    for visit, goal in enumerate(VISIT_GOALS, 1):
+        start = (visit - 1) * 2
+        rows = []
+        for index in (start, start + 1):
+            lesson = lessons[index]
+            slug, title = LESSONS[index]
+            case = lesson['attempt']
+            setup = ''.join(f'<p>{escape(line)}</p>' for line in paper_context(lesson) + case['setup'])
+            groups = ''.join(f'<div class="group">{escape(group["label"])}{cards(group["values"])}</div>'
+                             for group in case['cards'] + case.get('candidates', []))
+            rows.append(
+                f'<article><h3>{index + 1}. {escape(title)}</h3>{setup}<div class="groups">{groups}</div>'
+                f'<p>{escape(case["prompt"])}</p><div class="line"></div><div class="line"></div>'
+                f'<p><strong>Try one change.</strong> {escape(case["retry"]["prompt"])}</p>'
+                '<div class="line"></div><div class="line"></div>'
+                f'<a href="https://nolankido.com/poker/{slug}/#course-lesson-try">Check lesson {index + 1} online</a></article>'
+            )
+        pages.append(
+            f'<section><div class="meta"><span>Poker Foundations</span><span>Visit {visit} · Lessons {start+1}–{start+2}</span></div>'
+            f'<h2>{escape(goal)}</h2><p>Explain each decision on paper. For the retry, keep all other facts the same.</p>'
+            + ''.join(rows) +
+            f'<footer><span>Nolan Kido · nolankido.com/poker/</span><span>Sheet {visit} of {len(VISIT_GOALS)}</span></footer></section>'
+        )
+    return template.replace(marker, '\n'.join(pages))
+
+
 def workbook(root):
     data = load(root)
     short_lessons = poker_lessons.load(root, [r['slug'] for r in data['lessons']])
@@ -213,11 +255,14 @@ def workbook(root):
         short = short_lessons[number - 1]
         lines += [f'[ ] {number}. {lesson["title"].upper()}', 'https://nolankido.com/poker/' + lesson['slug'] + '/', lesson['goal'],
                   'First pass: ' + '; '.join(label for _, label in lesson['first_pass']),
-                  'SHORT LESSON: EXPLAIN A CHANGED SITUATION', *short['attempt']['setup'],
+                  'SHORT LESSON: EXPLAIN A CHANGED SITUATION', *paper_context(short), *short['attempt']['setup'],
                   *[g['label'] + ': ' + ', '.join(g['values']) for g in short['attempt'].get('cards', []) + short['attempt'].get('candidates', [])],
                   short['attempt']['prompt'], 'My first explanation before checking:',
                   'Compare: https://nolankido.com/poker/' + lesson['slug'] + '/#course-lesson-try',
                   'My explanation after checking:', 'One difference I can explain with the answer closed:',
+                  'TRY ONE CHANGE', short['attempt']['retry']['prompt'],
+                  'What changes and why:', '_' * 76, '_' * 76,
+                  'Check: https://nolankido.com/poker/' + lesson['slug'] + '/#course-lesson-retry',
                   'Recall: ' + lesson['recall'], 'Fresh practice: https://nolankido.com' + lesson['practice'],
                   'My explanation:', 'Still unclear:', 'One correction after checking:', '']
     lines += ['ONE SCRIPTED HAND', 'Six players start with 100 counters. Blinds 1/2. No ante, fees or side pots.',
