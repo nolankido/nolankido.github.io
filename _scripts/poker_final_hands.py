@@ -126,6 +126,34 @@ def river_share_answer(pots, bet, share):
     )
 
 
+HAND_A_CHECKS = {
+    'Preflop': 'I counted what I would add to call or raise and named who still had a turn.',
+    'Flop': 'I separated my best five from my draw, explained whether I could check and named a response that would give my bet value.',
+    'Turn': 'I rebuilt my best five, explained what a check leaves unknown and named who would act first on the river.',
+    'River': 'I named my best five, ruled out impossible cards and checked my legal actions. I calculated the break-even share from the call and final pot and named what I still needed to judge the call.',
+}
+
+
+def hand_a_review(hand):
+    if hand['id'] != 'a' or [stop['street'] for stop in hand['stops']] != list(HAND_A_CHECKS):
+        raise ValueError('The finish check must follow the four rounds of Hand A')
+    rows = ''.join(
+        f'<li><strong>{street}</strong> · {escape(skill)} '
+        f'<a href="{ROUTE}#course-hand-a-{street.lower()}-decision" target="_blank" rel="noopener">'
+        f'Retry {street.lower()} (new tab)</a></li>'
+        for street, skill in HAND_A_CHECKS.items())
+    return ('<aside class="course-stop" aria-label="End of the core course">'
+            '<h3 id="course-hand-review" tabindex="-1">Can I explain Hand A on my own?</h3>'
+            '<p>Put the answers aside. For each round, say how you reached your decision. '
+            'On paper, mark it “on my own” or “try again” based on your reasoning, regardless of who won.</p>'
+            f'<ol>{rows}</ol>'
+            '<p><strong>Need another try?</strong> Pick the first uncertain round. Retry it with the answers closed, '
+            'then compare your explanation and write down one correction.</p>'
+            '<p><strong>All four on your own?</strong> You’ve finished the core course. '
+            'Hand B, the river comparison and the individual questions are optional. '
+            'Try Hand B another day to see how your reasoning holds up when the facts change.</p></aside>')
+
+
 def render(root, cards):
     hands = load(root)
     panels = []
@@ -161,7 +189,8 @@ def render(root, cards):
                 stops.append('<section class="course-final-stop" id="' + sid + '">' + content + '</section>')
             else:
                 stops.append('<details class="poker-details course-final-street" id="' + sid + '"><summary>Continue to the ' + stop['street'].lower() + ' after your explanation</summary><div>' + content + '</div></details>')
-        ending = '<details class="poker-details course-final-ending" id="' + hid + '-ending"><summary>After all four explanations: reveal the scripted result</summary><div>' + cards(hand['opponent']) + paragraphs(hand['ending']) + '</div></details>'
+        review_link = '<p><a href="#course-hand-review">Check my reasoning across all four rounds</a></p>' if hand['id'] == 'a' else ''
+        ending = '<details class="poker-details course-final-ending" id="' + hid + '-ending"><summary>After all four explanations: reveal the scripted result</summary><div>' + cards(hand['opponent']) + paragraphs(hand['ending']) + review_link + '</div></details>'
         content = '<h3 id="' + hid + '-title">' + escape(hand['title']) + '</h3>' + ''.join(stops) + ending
         panels.append(('<section aria-labelledby="' + hid + '-title">' + content + '</section>') if hand['id'] == 'a' else '<details class="poker-details course-final-return" id="' + hid + '"><summary>Optional practice · Try Hand B on a later visit</summary><div>' + content + '</div></details>')
     prompt, workings, share_prompt, share_answer = compare_river_calls(hands)
@@ -190,14 +219,9 @@ def render(root, cards):
             '<p>Close the lessons and try Hand A. Take a couple of minutes at each stop to say or write your reason before opening feedback. Then continue to the next street. Later cards and the result start closed so you can reason from what is known at that moment. These are fixed fictional lines, not recommended betting sequences.</p>'
             '<p>Both hands use six players, 100 counters each, blinds of 1 and 2, no antes, fees, side pots or prize effects. Clockwise preflop order: first seat, next seat, cutoff, button, small blind, big blind. Each hand starts fresh. A pot shown at a decision includes chips already wagered.</p>'
             '<p><a href="/downloads/poker-beginner-study-card.txt" download>Keep the prompts in the study card (TXT)</a> or use paper. Keep your first explanation, one correction and one question. Answers stay with you; this exercise has no form, saved progress or automatic grade. Opening a panel does not establish that you understood it.</p>'
-            + panels[0] +
-            '<aside class="course-stop" aria-label="End of the core course"><strong>When can I stop?</strong>'
-            '<p>If you can explain your decisions on all four betting rounds of Hand A, you’ve finished the core course. '
-            'If one was unclear, <a href="#course-hand-review">choose a step to revisit</a>.</p>'
-            '<p>Hand B, the river comparison and the individual questions below are optional.</p></aside>'
-            + panels[1] +
-            '<h3 id="course-hand-review">Choose your next step from your explanations</h3><ul><li><strong>Lost the action or chips?</strong> Use the repair at that stop, then reconstruct the contributions without looking.</li><li><strong>Mixed up cards, draws or possible holdings?</strong> Rebuild the five cards and explain which fact ruled a candidate in or out.</li><li><strong>Named a price or a bet without its assumptions?</strong> State the missing range or responses before choosing an action.</li><li><strong>Could explain Hand A?</strong> Pause, then try Hand B at a later study session with these explanations closed. Its position, completed draw and price change. Repeating these two fixed hands eventually becomes recall; use unfamiliar examples to check further transfer.</li></ul>'
-            '<p>Write: “Without looking, I could explain ___; I corrected ___; next I will revisit ___.” Use the <a href="#next-step">six-skill repair table</a> or the individual questions below for focused practice. These examples do not establish profitable play or readiness to risk money.</p></section>'
+            + panels[0] + hand_a_review(hands[0]) + panels[1] +
+            '<p>For more practice, use the <a href="#next-step">six-skill repair table</a> to choose a question. '
+            'Once you remember both hands, try unfamiliar examples. These exercises do not establish profitable play or readiness to risk money.</p></section>'
             + comparison)
 
 
@@ -220,6 +244,13 @@ def workbook(root):
             lines += [stop['prompt'], 'My first explanation:', 'One correction after comparing:', 'Compare: https://nolankido.com' + ROUTE + '#' + anchor + '-answer']
         lines += ['', 'My explanation before the result:', 'One thing the result shows; one thing it does not establish:',
                   'Reveal only afterward: https://nolankido.com' + ROUTE + '#course-hand-' + hand['id'] + '-ending', '']
+        if hand['id'] == 'a':
+            lines += ['HAND A SELF-CHECK', 'Explain each round with the answers closed. Mark one box per round.']
+            for street, skill in HAND_A_CHECKS.items():
+                lines += [street + '    [ ] On my own    [ ] Try again', skill,
+                          'Retry https://nolankido.com' + ROUTE + '#course-hand-a-' + street.lower() + '-decision', '']
+            lines += ['First round to retry: __________    One correction: _________________________',
+                      'If you can explain all four on your own, the core course is complete. Hand B is optional.', '']
     prompt, _, share_prompt, _ = compare_river_calls(hands)
     lines += ['COMPARE THE TWO RIVER CALL PRICES', 'Try this after Hand B.', prompt,
               'Hand A’s break-even share:', 'Hand B’s break-even share:', 'What made the prices differ:',

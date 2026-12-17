@@ -80,6 +80,28 @@ class FinalHandTests(unittest.TestCase):
             self.assertEqual(ending[hand['hero_seat']], 83 if hand['id']=='a' else 129)
         self.assertEqual([h['stops'][0]['wager'] - h['stops'][0]['street_paid'] for h in self.hands], [2,5])
 
+    def test_hand_a_finish_check_matches_paper_and_retries_each_exact_decision(self):
+        source = self.outputs[build.output_path(final.ROUTE)]
+        doc = html5lib.parse(source, namespaceHTMLElements=False)
+        review = doc.find('.//aside[@class="course-stop"]')
+        self.assertEqual(review.find('h3').get('id'), 'course-hand-review')
+        self.assertLess(source.index('id="course-hand-review"'), source.index('id="course-hand-b"'))
+        self.assertNotIn('completed draw and price change', source)
+        paper = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
+        check = paper.split('HAND A SELF-CHECK', 1)[1].split(self.hands[1]['title'], 1)[0]
+        self.assertEqual(check.count('[ ] On my own    [ ] Try again'), 4)
+        for stop, row in zip(self.hands[0]['stops'], review.findall('ol/li'), strict=True):
+            street = stop['street']
+            self.assertEqual(row.findtext('strong'), street)
+            self.assertIn(final.HAND_A_CHECKS[street], ''.join(row.itertext()))
+            self.assertIn(final.HAND_A_CHECKS[street], check)
+            url = final.ROUTE + '#course-hand-a-' + street.lower() + '-decision'
+            self.assertEqual(row.find('a').get('href'), url)
+            self.assertIn('https://nolankido.com' + url, check)
+            for hidden in [stop['hint'], *stop['answer']]:
+                self.assertNotIn(hidden, check)
+                self.assertNotIn(hidden, ''.join(review.itertext()))
+
     def test_future_cards_results_and_feedback_start_closed_without_choices(self):
         doc = html5lib.parse(self.outputs[build.output_path(final.ROUTE)], namespaceHTMLElements=False)
         section = next(e for e in doc.iter('section') if e.get('class')=='course-final')

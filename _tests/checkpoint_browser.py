@@ -120,7 +120,10 @@ def review_and_retry(page, origin, report, hands):
                 enter(page, page.locator(sid + ' > summary'))
             answer = page.locator(sid + '-answer')
             enter(page, answer.locator('summary'))
-            for link in answer.locator('a').all():
+            links = answer.locator('a').all()
+            if hand == 'a':
+                links.append(page.locator(f'.course-stop a[href="{ROUTE}{sid}-decision"]'))
+            for link in links:
                 href = link.get_attribute('href')
                 with page.context.expect_page() as opening:
                     enter(page, link)
@@ -188,6 +191,13 @@ def final_hands(page, report, shots=None, width=390):
         enter(page,ending.locator('summary'))
         expect(ending.locator('div')).to_contain_text('600 counters')
         expect(ending.locator('div')).to_contain_text('does not')
+        if hand == 'a':
+            enter(page, ending.locator('a[href="#course-hand-review"]'))
+            expect(page.locator('#course-hand-review')).to_be_focused()
+            expect(page.locator('#course-hand-review')).to_be_in_viewport()
+            expect(page.locator('.course-stop li')).to_have_count(4)
+            expect(page.locator('#course-hand-b > div')).to_be_hidden()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
     comparison = page.locator('#course-hand-call-comparison-answer')
     solution = comparison.locator(':scope > div')
     expect(solution).to_be_hidden()
@@ -428,7 +438,7 @@ def main():
             static.locator('#beginner-next-step a[href="'+ROUTE+'"]').focus();static.keyboard.press('Enter')
             expect(static).to_have_url(origin+ROUTE)
             final_hands(static,report)
-            review_and_retry(static, origin, report, 'b')
+            review_and_retry(static, origin, report, 'ab')
             repair_retries(static, origin, report)
             retry_to_hand_a(static, origin, report)
             hand_b_comparison_plan(static, origin, report, scripting=False)
