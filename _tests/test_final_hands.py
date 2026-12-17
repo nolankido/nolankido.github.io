@@ -84,12 +84,20 @@ class FinalHandTests(unittest.TestCase):
         doc = html5lib.parse(self.outputs[build.output_path(final.ROUTE)], namespaceHTMLElements=False)
         section = next(e for e in doc.iter('section') if e.get('class')=='course-final')
         details = list(section.iter('details'))
-        self.assertEqual(len(details), 17)
+        hints = [e for e in details if e.get('class') == 'poker-details course-final-hint']
+        self.assertEqual(len(hints), 8)
+        self.assertEqual(len(details) - len(hints), 17)
+        workbook = final.workbook(ROOT)
         self.assertFalse(any('open' in e.attrib for e in details))
         self.assertFalse(list(section.iter('input')) + list(section.iter('textarea')) + list(section.iter('button')))
         for hand in self.hands:
             for stop in hand['stops']:
                 answer = next(e for e in details if e.get('id')=='course-hand-'+hand['id']+'-'+stop['street'].lower()+'-answer')
+                hint = next(e for e in hints if e.get('id') == answer.get('id').removesuffix('-answer') + '-hint')
+                self.assertLess(details.index(hint), details.index(answer))
+                self.assertEqual(hint.findtext('div/p'), stop['hint'])
+                self.assertNotIn(stop['hint'], workbook)
+                self.assertFalse(list(hint.iter('span')))
                 self.assertTrue(all(url in [a.get('href') for a in answer.iter('a')] for url, _ in stop['repairs']))
         page = next(p for p in build.public_pages() if p['path']==final.ROUTE)
         passages = poker_finder.guide_sections(ROOT,page,{})
@@ -97,6 +105,7 @@ class FinalHandTests(unittest.TestCase):
         self.assertIn('course-hand', [s['anchor'] for s in passages])
         for hand in self.hands:
             for stop in hand['stops']:
+                self.assertNotIn(stop['hint'], searchable)
                 for answer in stop['answer']:
                     self.assertNotIn(answer, searchable)
             for stop in hand['stops'][1:]:
@@ -192,6 +201,10 @@ class FinalHandTests(unittest.TestCase):
     def test_bad_cards_ledger_timing_and_repairs_fail_before_publication(self):
         data = json.loads((ROOT/final.DATA).read_text())
         variants = []
+        for invalid in (None, ' ', data['hands'][0]['stops'][0]['answer'][0]):
+            bad = deepcopy(data)
+            bad['hands'][0]['stops'][0]['hint'] = invalid
+            variants.append(bad)
         bad = deepcopy(data);bad['hands'][0]['opponent'][0]='Ah';variants.append(bad)
         bad = deepcopy(data);bad['hands'][0]['stops'][0]['board_count']=5;variants.append(bad)
         bad = deepcopy(data);bad['hands'][0]['stops'][1]['paid'][3]=101;variants.append(bad)

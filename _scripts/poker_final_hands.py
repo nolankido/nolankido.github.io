@@ -36,6 +36,9 @@ def load(root):
             for key in ['setup', 'prompt']:
                 if not isinstance(stop[key], str) or not stop[key].strip():
                     raise ValueError('Every stop needs the available facts and an open prompt')
+            hint = stop.get('hint')
+            if not isinstance(hint, str) or not hint.strip() or hint in [stop['prompt'], *stop['answer']]:
+                raise ValueError('Each final decision needs a separate hint')
             if not stop['answer'] or any(not p.strip() for p in stop['answer']):
                 raise ValueError('Each open attempt needs explained feedback')
             for candidate in stop.get('candidates', []):
@@ -139,6 +142,9 @@ def render(root, cards):
             state = '<dl class="course-counters">' + ''.join('<div><dt>' + label + '</dt><dd>' + str(value) + '</dd></div>' for label, value in counts) + '</dl>'
             state += '<p>Counters behind: you ' + str(100 - stop['paid'][hand['hero_seat']]) + '; ' + SEATS[hand['opponent_seat']] + ' ' + str(100 - stop['paid'][hand['opponent_seat']]) + '.</p>'
             content = '<h4>' + str(number) + '. ' + stop['street'] + '</h4><p>' + escape(stop['setup']) + '</p>' + groups + state + '<p><strong>Explain before opening the feedback:</strong> ' + escape(stop['prompt']) + '</p>'
+            content += (f'<details class="poker-details course-final-hint" id="{sid}-hint" data-reading-optional="true">'
+                        f'<summary>Hint for the {stop["street"].lower()} decision</summary>'
+                        f'<div><p>{escape(stop["hint"])}</p><p>Close the hint and try explaining the decision again.</p></div></details>')
             content += '<details class="poker-details course-final-answer" id="' + sid + '-answer"><summary>Compare your ' + stop['street'].lower() + ' explanation</summary><div>' + paragraphs(stop['answer']) + '<p><strong>Repair the step that differed:</strong> ' + ' · '.join('<a href="' + escape(url, quote=True) + '">' + escape(label) + '</a>' for url, label in stop['repairs']) + '.</p></div></details>'
             if number == 1:
                 stops.append('<section class="course-final-stop" id="' + sid + '">' + content + '</section>')
