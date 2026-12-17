@@ -201,6 +201,20 @@ def river_practice_route(page, origin, width):
     reflow(page)
 
 
+def check_retry(page, index):
+    retry = page.locator('#course-lesson-retry')
+    case = SHORT[index]['attempt']['retry']
+    expect(retry.locator('p:visible')).to_have_count(0)
+    enter(page, retry.locator(':scope > summary'))
+    expect(retry.locator('p:visible')).to_have_text(case['prompt'])
+    enter(page, retry.locator('details summary'))
+    expect(retry.locator('p:visible')).to_have_text([case['prompt'], case['answer']])
+    expect(page.locator('#course-lesson-answer > div')).to_be_visible()
+    reflow(page)
+    enter(page, retry.locator('details summary'))
+    enter(page, retry.locator(':scope > summary'))
+
+
 def check_hints(page, index):
     hint = page.locator('.course-hint')
     first, second = SHORT[index]['attempt']['hints']
@@ -377,6 +391,7 @@ def main():
                     check_hints(page, index)
                     enter(page, first.locator('#course-lesson-answer > summary'))
                     expect(first.locator('#course-lesson-answer > div')).to_be_visible()
+                    check_retry(page, index)
                     if index == 1:
                         expect(first.locator('#course-lesson-answer .course-position-orders')).to_be_visible()
                         if shots and width in [390, 1440]:
@@ -482,6 +497,7 @@ def main():
                     check_hints(native, index)
                     enter(native, native.locator('#course-lesson-answer > summary'))
                     expect(native.locator('#course-lesson-answer > div')).to_be_visible()
+                    check_retry(native, index)
                     enter(native, native.locator('.course-lesson-next a.button'))
                     expected = '/poker/' + DATA['lessons'][index + 1]['slug'] + '/#course-first-pass-title' if index < 5 else '/poker/beginner-checkpoint/#course-hand'
                     expect(native).to_have_url(origin + expected)

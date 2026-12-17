@@ -117,6 +117,31 @@ class ShortLessonTests(unittest.TestCase):
             self.assertLess(best(weak + board), best(hero + board))
             self.assertGreater(best(strong + board), best(hero + board))
 
+    def test_retry_decisions_match_the_changed_cards_and_prices(self):
+        cases = [lesson['attempt'] for lesson in self.lessons]
+        answers = [case['retry']['answer'] for case in cases]
+        self.assertIn('Your check ends this betting round', answers[0])
+        self.assertIn(f'8 − 1 = {8 - 1}', answers[1])
+
+        hero, flop = [g['values'] for g in cases[2]['cards']]
+        changed = hero + ['8h' if c == '8s' else c for c in flop]
+        self.assertEqual(sum(c.endswith('s') for c in changed), 3)
+        self.assertEqual(best(changed)[:2], (1, 13))
+        self.assertIn('both the turn and the river', answers[2])
+
+        pot = 36 + 2 * 18
+        self.assertIn(f'18 ÷ {pot} = {1800 // pot}%', answers[3])
+        hero, board = [g['values'] for g in cases[4]['cards']]
+        known = (set(hero + board) - {'Ks'}) | {'Kc'}
+        self.assertEqual([known.isdisjoint(c['values']) for c in cases[4]['candidates']],
+                         [True, False, True])
+        self.assertIn('A becomes possible', answers[4])
+        self.assertIn('B becomes impossible', answers[4])
+
+        hero, board = [g['values'] for g in cases[5]['cards']]
+        self.assertGreater(best(hero + board), best(cases[5]['candidates'][0]['values'] + board))
+        self.assertIn('same pot either way', answers[5])
+
     def test_payment_and_price_explanations_count_the_current_round_and_final_pot(self):
         self.assertIn('7 - 0 = 7', ' '.join(self.lessons[0]['attempt']['answer']))
         self.assertIn('6 - 1 = 5', ' '.join(self.lessons[1]['attempt']['answer']))
@@ -130,6 +155,7 @@ class ShortLessonTests(unittest.TestCase):
         self.assertIn('Qh means queen of hearts', sheet)
         for lesson in self.lessons:
             self.assertIn(lesson['attempt']['prompt'], sheet)
+            self.assertNotIn(lesson['attempt']['retry']['answer'], sheet)
             for hint in lesson['attempt']['hints']:
                 self.assertNotIn(hint, sheet)
             for answer in lesson['attempt']['answer']:
@@ -147,6 +173,7 @@ class ShortLessonTests(unittest.TestCase):
             self.assertIn(['lesson-reference', 'Full explanation and more examples'], index[route])
             text = ' '.join(s['text'] for s in poker_finder.guide_sections(ROOT, next(p for p in pages if p['path'] == route), {}))
             self.assertIn(lesson['idea'], text)
+            self.assertNotIn(lesson['attempt']['retry']['answer'], text)
             for hint in lesson['attempt']['hints']:
                 self.assertNotIn(hint, text)
             for answer in lesson['attempt']['answer']:
@@ -155,6 +182,10 @@ class ShortLessonTests(unittest.TestCase):
     def test_malformed_lessons_fail_instead_of_publishing_broken_exercises(self):
         original = json.loads((ROOT / poker_lessons.DATA).read_text())
         variants = []
+        for invalid in (None, {}, {'prompt': 'Try', 'answer': ' '}, {'prompt': 'Same', 'answer': 'Same'}):
+            bad = deepcopy(original)
+            bad['lessons'][0]['attempt']['retry'] = invalid
+            variants.append(bad)
         for invalid in ([], ['Only one'], ['Same', 'Same'], ['', 'Next']):
             bad = deepcopy(original)
             bad['lessons'][0]['attempt']['hints'] = invalid

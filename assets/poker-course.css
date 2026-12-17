@@ -227,7 +227,9 @@ html:has(.course-first-pass),html:has(.course-final),html:has(.course-tool-menu)
 
 .course-lesson-attempt .course-hint { margin-bottom:10px; border:0; background:var(--panel); }
 .course-hint + #course-lesson-answer { margin-top:10px; }
-.course-hint > div { padding:0 18px 12px; }
-.course-hint details { border-top:1px solid var(--line-dark); }
-.course-hint details summary { padding:12px 0; }
-.course-hint p { margin:0 0 12px; }
+:is(.course-hint,.course-retry) > div { padding:0 18px 12px; }
+:is(.course-hint,.course-retry) details { border-top:1px solid var(--line-dark); }
+:is(.course-hint,.course-retry) details summary { padding:12px 0; }
+:is(.course-hint,.course-retry) p { margin:0 0 12px; }
+
+.course-retry { border-left:4px solid var(--green); }

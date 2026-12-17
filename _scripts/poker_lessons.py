@@ -37,6 +37,11 @@ def load(root, slugs):
                 raise ValueError('Short lessons need teaching, examples and explained attempts')
         if not lesson['attempt']['prompt'].strip():
             raise ValueError('Each attempt needs a learner explanation prompt')
+        retry = lesson['attempt'].get('retry')
+        if (not isinstance(retry, dict) or set(retry) != {'prompt', 'answer'}
+                or any(not isinstance(v, str) or not v.strip() for v in retry.values())
+                or retry['prompt'] in (lesson['attempt']['prompt'], retry['answer'])):
+            raise ValueError('Each lesson needs a changed question and a separate explanation')
         hints = lesson['attempt'].get('hints')
         if (not isinstance(hints, list) or len(hints) != 2
                 or any(not isinstance(h, str) or not h.strip() for h in hints)
@@ -102,6 +107,7 @@ def case_display(case, card_renderer):
 
 def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause):
     attempt = lesson['attempt']
+    retry = attempt['retry']
     revised = date.fromisoformat(updated)
     stamp = f'{revised:%B} {revised.day}, {revised.year}'
     return ('<p class="course-lesson-intro">Read the idea and worked example. Save about half your time to explain the new situation and check your answer.</p>'
@@ -114,7 +120,12 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<details><summary>Show a second hint</summary><div><p>' + escape(attempt['hints'][1]) + '</p></div></details>'
             '</div></details>'
             '<details class="poker-details" id="course-lesson-answer"><summary>Check your explanation</summary><div>' + paragraphs(attempt['answer']) + position_orders(attempt.get('table')) +
-            '<p><a href="' + escape(attempt['repair'], quote=True) + '">Revisit the exact explanation</a> if your reason differed, then close this answer and explain what changed.</p></div></details></section>'
+            '<p><a href="' + escape(attempt['repair'], quote=True) + '">Revisit the exact explanation</a> if your reason differed, then close this answer and explain what changed.</p></div></details>'
+            '<details id="course-lesson-retry" class="poker-details course-retry" data-reading-optional="true">'
+            '<summary>Try again with one change</summary><div>'
+            '<p>' + escape(retry['prompt']) + '</p>'
+            '<details><summary>Check the new situation</summary><div><p>' + escape(retry['answer']) + '</p></div></details>'
+            '</div></details></section>'
             '<p class="course-lesson-recall"><strong>Before you move on:</strong> ' + escape(lesson['recall']) + ' If that is still difficult, use the repair link or pause and return. Your explanation stays with you.</p>'
             + pause +
             '<nav class="course-lesson-next" aria-label="Continue from the short lesson"><a class="button" href="' + escape(next_route, quote=True) + '">' + escape(next_label) + '</a>'
