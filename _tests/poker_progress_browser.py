@@ -44,7 +44,7 @@ HAND_STREET_NEXT = {
     f'hand-{hand}:{street}': f'/poker/beginner-checkpoint/#course-hand-{hand}-{street}'
     for hand in ('a', 'b') for street in ('preflop', 'flop', 'turn', 'river')
 }
-NEXT = ('foundations', 'checkpoint', 'checkpoint-hand-b') + tuple(
+NEXT = ('foundations', 'checkpoint', 'checkpoint-hand-a', 'checkpoint-hand-b') + tuple(
     value for lesson in LESSONS for value in ('read:' + lesson, 'practice:' + lesson)
 ) + tuple(RIVER_NEXT) + tuple(QUESTION_NEXT) + tuple(RETRY_NEXT) + tuple(HAND_STREET_NEXT)
 
@@ -209,6 +209,8 @@ def expected_url(token):
         return '/poker/free-poker-learning-path/'
     if token == 'checkpoint':
         return '/poker/beginner-checkpoint/'
+    if token == 'checkpoint-hand-a':
+        return '/poker/beginner-checkpoint/#course-hand'
     if token == 'checkpoint-hand-b':
         return '/poker/beginner-checkpoint/#course-hand-b'
     kind, lesson = token.split(':', 1)
@@ -594,6 +596,51 @@ def check_earlier_progress(browser, origin, errors, report):
         report['earlier_records'] += 1
     finally:
         context.close()
+
+
+def check_visit_plans(browser, origin, errors, report):
+    tasks = ('read:' + LESSONS[2], 'read:' + LESSONS[4], 'checkpoint-hand-a')
+    for width, scripting, saving in ((320, True, False), (1280, True, True), (390, False, False)):
+        context, page = local_context(browser, errors, width, scripting=scripting)
+        try:
+            if scripting:
+                load(page, origin)
+                if saving:
+                    mark(page, LESSONS[0], 'practiced')
+                    remember(page)
+                baseline = state(page)
+            for number, (slug, task) in enumerate(zip(LESSONS[1::2], tasks, strict=True), 2):
+                page.goto(origin + expected_url('read:' + slug))
+                enter(page, page.locator('.course-plan-next'))
+                panel = page.locator(f'#plan-visit-{number}')
+                expect(panel).to_be_in_viewport()
+                expect(panel.locator('a')).to_have_attribute('href', expected_url(task))
+                reflow(page, (number, width))
+                if scripting:
+                    assert_state(page, baseline)
+                    assert stored(page) == (baseline if saving else None)
+                    enter(page, panel.locator('button'))
+                    selected = {**baseline, 'next': task}
+                    assert_state(page, selected)
+                    assert stored(page) == (selected if saving else None)
+                    expect(page.locator('#progress-resume')).to_be_focused()
+                    if saving:
+                        baseline = selected
+                        page.reload()
+                        assert_state(page, selected)
+                    link = page.locator('#progress-resume')
+                else:
+                    expect(panel.locator('button')).to_be_hidden()
+                    link = panel.locator('a')
+                with page.expect_popup() as opened:
+                    enter(page, link)
+                resumed = opened.value
+                expect(resumed).to_have_url(origin + expected_url(task))
+                expect(resumed.locator('.course-pace')).to_contain_text(f'Visit {number} of 4')
+                resumed.close()
+                report['visit_plans'] += 1
+        finally:
+            context.close()
 
 
 def check_lesson_pause(browser, origin, errors, report):
@@ -1679,7 +1726,7 @@ def main():
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
     errors = []
-    report = {'layouts': 0, 'navigation': 0, 'lesson_pauses': 0, 'hand_street_plans': 0, 'hand_b_plans': 0, 'river_plans': 0, 'question_plans': 0, 'checkpoint_retry_plans': 0,
+    report = {'layouts': 0, 'navigation': 0, 'lesson_pauses': 0, 'visit_plans': 0, 'hand_street_plans': 0, 'hand_b_plans': 0, 'river_plans': 0, 'question_plans': 0, 'checkpoint_retry_plans': 0,
               'import_flows': 0, 'earlier_records': 0, 'rejected_imports': 0,
               'storage': 0, 'cross_tab': 0, 'read_races': 0, 'export_failures': 0, 'fallbacks': 0}
     try:
@@ -1692,6 +1739,7 @@ def main():
                 check_ui(browser, origin, errors, report, shots)
                 check_navigation(browser, origin, errors, report)
                 check_lesson_pause(browser, origin, errors, report)
+                check_visit_plans(browser, origin, errors, report)
                 check_hand_b_plan(browser, origin, errors, report)
                 for hand in ('a', 'b'):
                     check_hand_street_plan(browser, origin, errors, report, hand)

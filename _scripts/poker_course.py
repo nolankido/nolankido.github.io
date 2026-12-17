@@ -155,7 +155,9 @@ def lesson_support(page, body, root):
         following = f'lesson {index + 2}' if index + 1 < len(routes) else 'Hand A'
         pause = (f'<p class="course-visit-end"><strong>End of visit {visit}.</strong> '
                  f'You can pause here and start with {following} next time. '
-                 f'<a href="{ROUTE}#course-visit-plan">See the four-visit plan</a></p>')
+                 f'<a href="{ROUTE}#course-visit-plan">See the four-visit plan</a> '
+                 f'<a class="course-plan-next" href="/poker/study/#plan-visit-{visit + 1}">'
+                 f'Plan visit {visit + 1} in the Study Desk</a></p>')
     first = ('<section class="course-first-pass" aria-labelledby="course-first-pass-title"><h2 id="course-first-pass-title">Start with the short lesson.</h2>'
              f'<p class="course-pace"><strong>Allow {LESSON_MINUTES} minutes</strong> · '
              f'Visit {visit} of 4</p>'
@@ -285,7 +287,7 @@ def overview(root, source):
     return source.replace(marker, preview, 1).replace(river_marker, river_links, 1)
 
 
-def visit_plan():
+def study_visits():
     """Each visit links to its first task. The five-minute warm-up is separate."""
     visits = [
         (f'Lessons {i + 1}–{i + 2}', goal, 2 * LESSON_MINUTES,
@@ -294,6 +296,11 @@ def visit_plan():
     ]
     visits.append(('Hand A', 'Explain one hand across all four betting rounds.',
                    poker_final_hands.HAND_A_MINUTES, poker_final_hands.ROUTE + '#course-hand'))
+    return visits
+
+
+def visit_plan():
+    visits = study_visits()
     total = sum(minutes for _, _, minutes, _ in visits)
     links = ''.join(
         f'<a href="{href}"><strong>Visit {number} · {label}</strong><span>{minutes} min</span>'

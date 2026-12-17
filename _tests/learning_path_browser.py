@@ -84,7 +84,7 @@ def visit_plan(page, origin, report):
             expect(page.locator('.course-pace')).to_be_in_viewport()
             if not offset:
                 enter(page, page.locator('.course-lesson-next .button'))
-        enter(page, page.locator('.course-visit-end a'))
+        enter(page, page.locator('.course-visit-end a[href$="#course-visit-plan"]'))
         expect(page).to_have_url(origin + ROUTE + '#course-visit-plan')
         expect(plan).to_be_in_viewport()
         report['visit_arrivals'] += 1

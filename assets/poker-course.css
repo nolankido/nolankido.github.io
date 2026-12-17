@@ -217,7 +217,9 @@ html:has(.course-first-pass),html:has(.course-final),html:has(.course-tool-menu)
 .course-visits a small { grid-column:1/-1; font-size:.93rem; color:var(--ink-soft); }
 .course-first-pass .course-pace,.course-final .course-pace { margin:0 0 14px; font:1rem/1.55 var(--sans); color:var(--green); }
 .course-first-pass .course-visit-end { margin:16px 0; padding:14px 16px; border-left:3px solid var(--green); background:var(--panel); font:1rem/1.5 var(--sans); }
+.course-plan-next { display:flex; align-items:center; min-height:44px; font-weight:700; }
 @media print {
+  .course-plan-next { display:none; }
   .course-visits::details-content { content-visibility:visible!important; }
   .course-visits > div { display:block!important; }
   .course-visits,.course-visit-end { break-inside:avoid; }

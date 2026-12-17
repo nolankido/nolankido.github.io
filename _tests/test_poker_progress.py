@@ -129,7 +129,7 @@ class PokerProgressTests(unittest.TestCase):
         current = build.poker_progress.config(ROOT)
         destinations = {item['id']: item['href'] for item in current['destinations']}
         additions = ('river:', 'question:', 'retry:', 'hand-a:', 'hand-b:')
-        original_ids = {ident for ident in destinations if not ident.startswith(additions)} - {'checkpoint-hand-b'}
+        original_ids = {ident for ident in destinations if not ident.startswith(additions)} - {'checkpoint-hand-a', 'checkpoint-hand-b'}
         revisions = current['compatibleRevisions']
         self.assertTrue(revisions)
         for revision in revisions:
@@ -148,6 +148,23 @@ class PokerProgressTests(unittest.TestCase):
                 self.assertGreaterEqual(old_destinations.keys(), original_ids)
                 self.assertEqual(old_destinations, {ident: destinations.get(ident) for ident in old_destinations})
 
+    def test_visit_links_offer_the_next_start_without_changing_old_tasks(self):
+        desk = self.outputs[Path('poker/study/index.html')]
+        config = build.poker_progress.config(ROOT)
+        tasks = {item['id']: item['href'] for item in config['destinations']}
+        self.assertEqual(tasks['checkpoint'], '/poker/beginner-checkpoint/')
+        self.assertEqual(tasks['checkpoint-hand-a'], '/poker/beginner-checkpoint/#course-hand')
+        lessons = config['lessons']
+        targets = [lessons[2]['read'], lessons[4]['read'], tasks['checkpoint-hand-a']]
+        for visit, (lesson, target) in enumerate(zip(lessons[1::2], targets, strict=True), 2):
+            source = self.outputs[build.output_path(lesson['read'].split('#')[0])]
+            anchor = f'plan-visit-{visit}'
+            self.assertEqual(source.count(f'href="/poker/study/#{anchor}"'), 1)
+            panel = re.search(rf'<div class="progress-question-plan" id="{anchor}">(.*?)</div>', desk)
+            self.assertIsNotNone(panel)
+            self.assertEqual(Page(panel[1]).tags('a')[0]['href'], target)
+            self.assertEqual(tasks[Page(panel[1]).tags('button')[0]['value']], target)
+
     def test_river_plans_keep_previous_records_and_match_resume_targets(self):
         path = Path('poker/study/index.html')
         previous = git_bytes('031d212861066c7292045cc5c0814d8fb49266a9', path.as_posix()).decode()
@@ -162,7 +179,7 @@ class PokerProgressTests(unittest.TestCase):
         retry = {'id': 'river:river-raise-retry', 'label': 'Retry with a larger raise', 'href': retry_url}
         self.assertEqual([(item['label'], item['href']) for item in river[:-2]], list(build.poker_course.RIVER_PRACTICE))
         self.assertEqual(river[-2:], [check, retry])
-        extra = ('question:', 'retry:', 'hand-a:', 'hand-b:')
+        extra = ('question:', 'retry:', 'hand-a:', 'hand-b:', 'checkpoint-hand-a')
         self.assertEqual([item for item in current['destinations'] if not item['id'].startswith(extra)],
                          expected.pop('destinations') + [check, retry])
         previous_revision = expected.pop('revision')

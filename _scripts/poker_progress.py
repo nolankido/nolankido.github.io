@@ -51,6 +51,7 @@ COMPATIBLE_REVISIONS = {
     'a19479a16265cb2d4071a9aec53aad911c6048e2a7f294c1ebbd0aad8bed16a0': '32506731e4d818e135fd5d57ae44d7b32fbc33ca',
     '43ffb49b8a17abcd28eeb5699a4314d5a759536ec33f1c1c6bc0e8ceb715dfd4': '6fdd18e5e45c105e25904e36c3314b57df2ba1b7',
     '5b3ec3551e04cf1e80d857332ba5b3c84111c2600f9c361e94b7dc1d12ad4e65': 'd736efcef184735c1efb4614ae478e8491b5af0a',
+    '4854cd54dea83fe5283bea93fb822e6b37b996324a4f0209c3d0f74cde842c95': '81ca11158f344f9245fdd27a0510493f8af2cd80',
 }
 STATES = (
     ('not-started', 'Not started'),
@@ -87,6 +88,7 @@ def config(root):
     destinations.extend([
         {'id': 'foundations', 'label': 'Open the Poker Foundations course map', 'href': poker_course.ROUTE},
         {'id': 'checkpoint', 'label': 'Try the beginner checkpoint', 'href': '/poker/beginner-checkpoint/'},
+        {'id': 'checkpoint-hand-a', 'label': 'Start Hand A', 'href': poker_final_hands.ROUTE + '#course-hand'},
         {'id': HAND_B_ID, 'label': 'Try checkpoint Hand B', 'href': HAND_B_URL},
     ])
     destinations.extend(
@@ -144,15 +146,26 @@ def render(root):
                        'retry': 'Checkpoint retries'}
     exercise_groups.update((f'hand-{hand}', f'Hand {hand.upper()} decisions') for hand in poker_checkpoint.HAND_IDS)
     exercise_choices = {kind: [] for kind in exercise_groups}
+    visits = {href: (number, label, minutes) for number, (label, _, minutes, href)
+              in enumerate(poker_course.study_visits(), 1) if number > 1}
     for item in data['destinations']:
         ident = escape(item['id'], quote=True)
         option = f'<option value="{ident}">{escape(item["label"])}</option>'
         kind, _, case_id = item['id'].partition(':')
-        if kind not in exercise_choices:
+        visit = visits.get(item['href'])
+        if kind in exercise_choices:
+            exercise_choices[kind].append(option)
+        else:
             next_choices.append(option)
-            continue
-        exercise_choices[kind].append(option)
-        if kind == 'river':
+            if not visit:
+                continue
+        intro = ''
+        if visit:
+            number, label, minutes = visit
+            plan = f'plan-visit-{number}'
+            intro = (f'<p><strong>Visit {number} · {escape(label)} · {minutes} min</strong></p>'
+                     '<p>Bookmark the starting link below or open it now.</p>')
+        elif kind == 'river':
             plan = poker_course.river_plan_anchor(item['href'])
         elif kind == 'retry':
             plan = poker_checkpoint.retry_plan_anchor(case_id)
@@ -166,7 +179,7 @@ def render(root):
                        'to keep your choice for a later visit.</p>') if kind != 'river' else ''
         panel_class = 'progress-river-plan' if kind == 'river' else 'progress-question-plan'
         exercise_plans.append(
-            f'<div class="{panel_class}" id="{plan}"><p>{exercise}</p>'
+            f'<div class="{panel_class}" id="{plan}">{intro}<p>{exercise}</p>'
             '<p class="progress-state-control" data-progress-enhanced hidden>'
             f'<button type="button" value="{ident}" data-progress-next aria-describedby="{plan}-exercise">'
             'Choose as my next task</button></p>' + persistence + '</div>'
