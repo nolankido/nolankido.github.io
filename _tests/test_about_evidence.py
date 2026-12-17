@@ -22,7 +22,18 @@ class AboutEvidenceTests(unittest.TestCase):
         self.assertLess(self.html.index('id="about-evidence-title"'), self.html.index('id="what-matters-in-the-work"'))
         self.assertEqual(self.html.count('class="identity-reading"'), 3)
         self.assertIn('AI Works, Human Decides', self.html)
-        self.assertEqual(self.page['updated'], '2026-12-15')
+        self.assertEqual(self.page['updated'], '2026-12-17')
+
+    def test_practice_links_reach_specific_examples(self):
+        section = self.html.split('id="nolan-kido-ai-examples">', 1)[1].split('</section>', 1)[0]
+        self.assertIn('fictional examples', section)
+        for path, anchor in (('poker/reviewing-a-hand', 'ai-hand-review'),
+                             ('ai-in-real-life', 'dinner-plan-check'),
+                             ('technology', 'review-reply-check')):
+            with self.subTest(path=path):
+                self.assertEqual(section.count(f'href="/{path}/#{anchor}"'), 1)
+                target = (ROOT / path / 'index.html').read_text(encoding='utf-8')
+                self.assertEqual(target.count(f'id="{anchor}"'), 1)
 
     def test_evidence_links_to_existing_work_and_primary_publication(self):
         for link in (
