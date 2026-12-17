@@ -383,6 +383,21 @@ Hand B    Gains ______    Losses ______    Total versus folding ______
 What can one showdown tell me? ____________________________________
 Check https://nolankido.com/poker/beginner-checkpoint/#river-outcomes-answer
 
+TRY A NEW RIVER · SPLIT POTS
+Keep Hand B’s price but use these new cards. The pot holds 42 chips including the bet. Calling costs 14 and ends the hand. Two players remain, with no fees or side pots. Imagine 20 deals with this board and your cards fixed. Your opponent holds just one of A, B or C each time. The counts are invented for practice.
+Your cards    Qh Js
+Shared board    Kc Kd 9s 4h 2c
+A · 4 times    Qs Tc
+B · 2 times    Qs Jd
+C · 14 times    As Ts
+Which holding do you beat, which ties you and which beats you? Name the five cards that play.
+My reasoning: _________________________________________________
+Check https://nolankido.com/poker/beginner-checkpoint/#split-pot-1
+
+How much do you receive in a tie? After paying for all 20 calls, are you ahead, behind or even compared with folding?
+My reasoning: _________________________________________________
+Check https://nolankido.com/poker/beginner-checkpoint/#split-pot-2
+
 COMPARE THE TWO RIVER CALL PRICES
 Try this after Hand B.
 Start the river with 21 counters in Hand A’s pot and 28 in Hand B’s. In this exercise the opponent bets 7 counters in each hand, and calling ends the betting. How much of the final pot must you expect to win to break even in each hand? Explain what changes even though both calls cost the same.

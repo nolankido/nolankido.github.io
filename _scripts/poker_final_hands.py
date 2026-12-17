@@ -129,6 +129,40 @@ def repeated_calls(hands):
     return prompts, hint, answers
 
 
+SPLIT_CARDS = (
+    ('Your cards', ['Qh', 'Js']),
+    ('Shared board', ['Kc', 'Kd', '9s', '4h', '2c']),
+    ('A · 4 times', ['Qs', 'Tc']),
+    ('B · 2 times', ['Qs', 'Jd']),
+    ('C · 14 times', ['As', 'Ts']),
+)
+SPLIT_SETUP = ('Keep Hand B’s price but use these new cards. The pot holds 42 chips including the bet. '
+               'Calling costs 14 and ends the hand. Two players remain, with no fees or side pots. '
+               'Imagine 20 deals with this board and your cards fixed. Your opponent holds just one of A, B or C each time. '
+               'The counts are invented for practice.')
+SPLIT_STEPS = (
+    ('Compare the cards', 'Which holding do you beat, which ties you and which beats you? Name the five cards that play.',
+     'Your best five are K-K-Q-J-9. You beat A’s K-K-Q-T-9 because your jack beats the ten. '
+     'B also has K-K-Q-J-9. Suits do not break the tie. C wins with K-K-A-T-9 because the ace beats your queen.'),
+    ('Count the chips', 'How much do you receive in a tie? After paying for all 20 calls, are you ahead, behind or even compared with folding?',
+     'The final pot is 42 + 14 = 56. A tie returns 28 chips. Subtract the 14 you paid to call and you gain 14 compared with folding. '
+     'Four wins return 224 chips and two ties return 56. The other 14 calls return nothing. '
+     'You receive 280 chips and pay 20 × 14 = 280. You break even. '
+     'Two half pots add up to one full pot. You won outright 20% of the time but received 25% of all the chips in those pots, exactly the share needed.'),
+)
+
+
+def split_practice(cards):
+    groups = ''.join(f'<div><p><strong>{label}</strong></p>{cards(values)}</div>'
+                     for label, values in SPLIT_CARDS)
+    steps = ''.join(f'<p>{question}</p><details id="split-pot-{n}"><summary>{label}</summary>'
+                    f'<div><p>{answer}</p></div></details>'
+                    for n, (label, question, answer) in enumerate(SPLIT_STEPS, 1))
+    return ('<details class="poker-details" id="split-pot" data-reading-optional="true">'
+            '<summary>Try a new river · What changes when you split the pot?</summary>'
+            f'<div><p>{SPLIT_SETUP}</p><div class="course-lesson-cards">{groups}</div>{steps}</div></details>')
+
+
 def outcome_review(hands):
     prompts, hint, answers = repeated_calls(hands)
     return ('<details class="poker-details" id="river-outcomes" data-reading-optional="true">'
@@ -292,7 +326,7 @@ def render(root, cards):
         ending = '<details class="poker-details course-final-ending" id="' + hid + '-ending"><summary>After all four explanations: reveal the scripted result</summary><div>' + cards(hand['opponent']) + paragraphs(hand['ending']) + review_link + '</div></details>'
         content = '<h3 id="' + hid + '-title">' + escape(hand['title']) + '</h3>' + ''.join(stops) + ending
         if hand['id'] == 'b':
-            content += outcome_review(hands)
+            content += outcome_review(hands) + split_practice(cards)
         panels.append(('<section aria-labelledby="' + hid + '-title">' + content + '</section>') if hand['id'] == 'a' else '<details class="poker-details course-final-return" id="' + hid + '"><summary>Optional practice · Try Hand B on a later visit</summary><div>' + content + '</div></details>')
     prompt, workings, share_prompt, share_answer = compare_river_calls(hands)
     comparison = (
@@ -361,6 +395,11 @@ def workbook(root):
               'Hand B    Gains ______    Losses ______    Total versus folding ______',
               'What can one showdown tell me? ____________________________________',
               'Check https://nolankido.com' + ROUTE + '#river-outcomes-answer', '']
+    lines += ['TRY A NEW RIVER · SPLIT POTS', SPLIT_SETUP,
+              *[label + '    ' + ' '.join(values) for label, values in SPLIT_CARDS]]
+    for n, (_, question, _) in enumerate(SPLIT_STEPS, 1):
+        lines += [question, 'My reasoning: _________________________________________________',
+                  'Check https://nolankido.com' + ROUTE + '#split-pot-' + str(n), '']
     lines += ['COMPARE THE TWO RIVER CALL PRICES', 'Try this after Hand B.', prompt,
               'Hand A’s break-even share:', 'Hand B’s break-even share:', 'What made the prices differ:',
               'Compare: https://nolankido.com' + ROUTE + '#course-hand-call-comparison',

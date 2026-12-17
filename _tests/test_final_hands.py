@@ -133,6 +133,34 @@ class FinalHandTests(unittest.TestCase):
             self.assertNotIn(hidden, sheet)
             self.assertNotIn(hidden, self.outputs[Path('poker/find/index.html')])
 
+    def test_split_pot_counts_ties_and_keeps_both_solutions_closed(self):
+        hero, board, *opponents = [cards for _, cards in final.SPLIT_CARDS]
+        for opponent in opponents:
+            self.assertEqual(len(set(hero + board + opponent)), 9)
+        ours = best(hero + board)
+        self.assertEqual(ours, (1, 13, 12, 11, 9))
+        ranks = [best(cards + board) for cards in opponents]
+        self.assertLess(ranks[0], ours)
+        self.assertEqual(ranks[1], ours)
+        self.assertGreater(ranks[2], ours)
+        counts = [int(label.split()[2]) for label, _ in final.SPLIT_CARDS[2:]]
+        self.assertEqual(counts, [4, 2, 14])
+        river = self.hands[1]['stops'][-1]
+        cost = river['wager'] - river['street_paid']
+        pot = sum(river['paid']) + cost
+        self.assertEqual((cost, pot), (14, 56))
+        self.assertEqual(counts[0] * pot + counts[1] * pot // 2, sum(counts) * cost)
+        doc = html5lib.parse(self.outputs[build.output_path(final.ROUTE)], namespaceHTMLElements=False)
+        panel = doc.find('.//details[@id="course-hand-b"]//details[@id="split-pot"]')
+        sheet = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
+        self.assertIn(final.SPLIT_SETUP, sheet)
+        for n, (_, question, answer) in enumerate(final.SPLIT_STEPS, 1):
+            self.assertIn(question, sheet)
+            self.assertIn(final.ROUTE + '#split-pot-' + str(n), sheet)
+            self.assertEqual(panel.findtext(f'div/details[@id="split-pot-{n}"]/div/p'), answer)
+            self.assertNotIn(answer, sheet)
+            self.assertNotIn(answer, self.outputs[Path('poker/find/index.html')])
+
     def test_one_ledger_carries_blinds_and_bets_through_all_four_rounds(self):
         for hand, pots, stacks, price in zip(self.hands, [[3,13,21,28], [9,21,28,42]], [[100,94,90,90], [99,94,87,87]], [Fraction(1,5), Fraction(1,4)]):
             self.assertEqual([sum(s['paid']) for s in hand['stops']], pots)
@@ -184,7 +212,9 @@ class FinalHandTests(unittest.TestCase):
         self.assertEqual(len(pots), 8)
         outcomes = [e for e in details if e.get('id', '').startswith('river-outcomes')]
         self.assertEqual(len(outcomes), 3)
-        self.assertEqual(len(details) - len(hints) - len(changes) - len(pots) - len(outcomes), 17)
+        split = [e for e in details if e.get('id', '').startswith('split-pot')]
+        self.assertEqual(len(split), 3)
+        self.assertEqual(len(details) - len(hints) - len(changes) - len(pots) - len(outcomes) - len(split), 17)
         workbook = final.workbook(ROOT)
         self.assertFalse(any('open' in e.attrib for e in details))
         self.assertFalse(list(section.iter('input')) + list(section.iter('textarea')) + list(section.iter('button')))
