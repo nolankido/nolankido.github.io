@@ -201,12 +201,21 @@ def paper_context(lesson):
     return []
 
 
-def lesson_sheets(root):
+def lesson_sheets(root, *, answers=False):
     template = (root / '_source/poker/lesson-sheets.html').read_text(encoding='utf-8')
     marker = '<!-- Lesson sheets -->'
     if template.count(marker) != 1:
         raise ValueError('Expected one lesson sheets marker')
     lessons = poker_lessons.load(root, [slug for slug, _ in LESSONS])
+    document_title = 'Answer key for lessons 1–6' if answers else 'Practice sheets for lessons 1–6'
+    instructions = ('Use this key after trying both questions on the practice sheet. Print the page for your visit. '
+                    'Cover the next lesson while you compare your reasoning.' if answers else
+                    'Print all three sheets or choose the page for your visit. Use paper for your answers. '
+                    'These fictional hands need no wager. Check your work online or with the separate answer key.')
+    template = template.replace('{{title}}', document_title).replace('{{instructions}}', instructions)
+    label = 'Answer key' if answers else 'Practice'
+    direction = ('Check your reasoning, then write one correction in your own words.' if answers else
+                 'Explain each decision on paper. For the retry, keep all other facts the same.')
     pages = []
     for visit, goal in enumerate(VISIT_GOALS, 1):
         start = (visit - 1) * 2
@@ -218,6 +227,15 @@ def lesson_sheets(root):
             setup = ''.join(f'<p>{escape(line)}</p>' for line in paper_context(lesson) + case['setup'])
             groups = ''.join(f'<div class="group">{escape(group["label"])}{cards(group["values"])}</div>'
                              for group in case['cards'] + case.get('candidates', []))
+            if answers:
+                explanation = ''.join(f'<p>{escape(line)}</p>' for line in case['answer'])
+                rows.append(
+                    f'<article><h3>{index + 1}. {escape(title)}</h3><div class="groups">{groups}</div>'
+                    f'<p><strong>{escape(case["prompt"])}</strong></p>{explanation}'
+                    f'<div class="retry"><p><strong>Try one change.</strong> {escape(case["retry"]["prompt"])}</p>'
+                    f'<p>{escape(case["retry"]["answer"])}</p></div></article>'
+                )
+                continue
             rows.append(
                 f'<article><h3>{index + 1}. {escape(title)}</h3>{setup}<div class="groups">{groups}</div>'
                 f'<p>{escape(case["prompt"])}</p><div class="line"></div><div class="line"></div>'
@@ -226,8 +244,8 @@ def lesson_sheets(root):
                 f'<a href="https://nolankido.com/poker/{slug}/#course-lesson-try">Check lesson {index + 1} online</a></article>'
             )
         pages.append(
-            f'<section><div class="meta"><span>Poker Foundations</span><span>Visit {visit} · Lessons {start+1}–{start+2}</span></div>'
-            f'<h2>{escape(goal)}</h2><p>Explain each decision on paper. For the retry, keep all other facts the same.</p>'
+            f'<section><div class="meta"><span>Poker Foundations · {label}</span><span>Visit {visit} · Lessons {start+1}–{start+2}</span></div>'
+            f'<h2>{escape(goal)}</h2><p>{direction}</p>'
             + ''.join(rows) +
             f'<footer><span>Nolan Kido · nolankido.com/poker/</span><span>Sheet {visit} of {len(VISIT_GOALS)}</span></footer></section>'
         )

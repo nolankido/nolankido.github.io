@@ -640,6 +640,7 @@ def build_outputs() -> dict[Path, str]:
     outputs = search_sections.apply(font_delivery.apply(core_styles.apply(outputs, ROOT), ROOT), pages, ROOT)
     # This standalone download has its own offline print styles.
     outputs[Path('downloads/poker-lesson-sheets.html')] = poker_course.lesson_sheets(ROOT)
+    outputs[Path('downloads/poker-lesson-answers.html')] = poker_course.lesson_sheets(ROOT, answers=True)
     return outputs
 
 

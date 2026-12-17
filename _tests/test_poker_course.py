@@ -62,6 +62,30 @@ class PokerCourseTests(unittest.TestCase):
                 for solution in [*attempt['answer'], *attempt['hints'], attempt['retry']['answer']]:
                     self.assertNotIn(solution, medium)
 
+    def test_offline_answer_key_matches_each_sheet_and_omits_external_dependencies(self):
+        path = Path('downloads/poker-lesson-answers.html')
+        source = self.outputs[path]
+        self.assertEqual(source, (ROOT / path).read_text())
+        key = document(source)
+        self.assertFalse(key.findall('.//script') + key.findall('.//*[@src]') + key.findall('.//link'))
+        self.assertIn('noindex', key.find('head/meta[@name="robots"]').get('content'))
+        self.assertNotIn('{{', source)
+        sheets = document(self.outputs[Path('downloads/poker-lesson-sheets.html')])
+        lessons = json.loads((ROOT / '_source/poker/course-lessons.json').read_text())['lessons']
+        for answers, practice in zip(key.findall('body/main/section'), sheets.findall('body/main/section'), strict=True):
+            self.assertEqual(answers.findtext('h2'), practice.findtext('h2'))
+            self.assertEqual([e.text for e in answers.findall('article/h3')],
+                             [e.text for e in practice.findall('article/h3')])
+        for article, lesson in zip(key.findall('body/main/section/article'), lessons, strict=True):
+            attempt = lesson['attempt']
+            self.assertEqual(article.findtext('p/strong'), attempt['prompt'])
+            self.assertEqual([p.text for p in article.findall('p')[1:]], attempt['answer'])
+            retry = article.find('div[@class="retry"]')
+            self.assertIn(attempt['retry']['prompt'], ''.join(retry.itertext()))
+            self.assertEqual(retry.findall('p')[1].text, attempt['retry']['answer'])
+            for line in [*attempt['answer'], attempt['retry']['answer']]:
+                self.assertNotIn(line, self.outputs[Path('poker/find/index.html')])
+
     def test_complete_predecessor_hashes_and_inventory_are_preserved(self):
         b = self.baseline
         self.assertEqual(b['commit'], '75dabee7daeb0d20bf696c48621b5fe8faf2968a')

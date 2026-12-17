@@ -267,22 +267,25 @@ def main():
                 expect(page).to_have_url(origin + '/poker/' + slug + '/')
                 report['lesson_arrivals'] += 1
             page.goto(origin + ROUTE)
-            with page.expect_download() as sheets_event:
-                enter(page, page.locator('.course-sheets a[download]'))
-            sheets = sheets_event.value
-            assert sheets.suggested_filename == 'poker-lesson-sheets.html'
-            assert Path(sheets.path()).read_bytes() == (ROOT / 'downloads/poker-lesson-sheets.html').read_bytes()
-            enter(page, page.locator('.course-sheets a:not([download])'))
-            expect(page).to_have_url(origin + '/downloads/poker-lesson-sheets.html')
-            original_size = page.viewport_size
-            page.set_viewport_size({'width': 320, 'height': 800})
-            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-            page.emulate_media(media='print')
-            expect(page.locator('main section:visible')).to_have_count(3)
-            expect(page.locator('article:visible')).to_have_count(6)
-            page.emulate_media(media='screen')
-            page.set_viewport_size(original_size)
-            page.goto(origin + ROUTE)
+            for selector, filename in [('.course-sheets', 'poker-lesson-sheets.html'),
+                                       ('.course-sheet-key', 'poker-lesson-answers.html')]:
+                with page.expect_download() as sheets_event:
+                    enter(page, page.locator(selector + ' a[download]'))
+                sheets = sheets_event.value
+                assert sheets.suggested_filename == filename
+                assert Path(sheets.path()).read_bytes() == (ROOT / 'downloads' / filename).read_bytes()
+                enter(page, page.locator(selector + ' a:not([download])'))
+                expect(page).to_have_url(origin + '/downloads/' + filename)
+                original_size = page.viewport_size
+                page.set_viewport_size({'width': 320, 'height': 800})
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.emulate_media(media='print')
+                expect(page.locator('main section:visible')).to_have_count(3)
+                expect(page.locator('article:visible')).to_have_count(6)
+                expect(page.locator('.retry:visible')).to_have_count(6 if selector == '.course-sheet-key' else 0)
+                page.emulate_media(media='screen')
+                page.set_viewport_size(original_size)
+                page.goto(origin + ROUTE)
             enter(page, page.locator('.course-after > summary'))
             expect(page.locator('.course-after li')).to_have_count(5)
             expect(page.locator('.course-after a[href="/poker/10bb/#six-checks"]')).to_be_visible()
