@@ -38,14 +38,14 @@ class PokerCourseTests(unittest.TestCase):
         path = Path('downloads/poker-lesson-sheets.html')
         sheets = document(self.outputs[path])
         self.assertFalse(sheets.findall('.//script') + sheets.findall('.//*[@src]') + sheets.findall('.//link'))
-        visits = sheets.findall('main/section')
+        visits = sheets.findall('body/main/section')
         self.assertEqual(len(visits), 3)
         for visit, plan in zip(visits, course.study_visits()[:-1], strict=True):
             self.assertEqual(visit.findtext('h2'), plan[1])
             self.assertEqual(len(visit.findall('article')), 2)
         card = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
         lessons = json.loads((ROOT / '_source/poker/course-lessons.json').read_text())['lessons']
-        for article, lesson in zip(sheets.findall('main/section/article'), lessons, strict=True):
+        for article, lesson in zip(sheets.findall('body/main/section/article'), lessons, strict=True):
             attempt = lesson['attempt']
             text = ''.join(article.itertext())
             self.assertEqual(len(article.findall('div[@class="line"]')), 4)
