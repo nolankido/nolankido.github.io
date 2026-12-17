@@ -1,7 +1,6 @@
 """Independent card/accounting checks and preservation of the published course."""
 from copy import deepcopy
 from fractions import Fraction
-from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
@@ -9,11 +8,15 @@ import shutil
 import unittest
 import html5lib
 from test_site import ROOT, build
+from poker_release_checks import check_release, check_current_scripts
 from test_viewer_guides import best
 import poker_course
 import poker_final_hands as final
 import poker_finder
 import final_hands_history as history
+
+
+RELEASE = '2e9f369d57be882cc9ffbaf983056af3f4d1e07e'
 
 
 class FinalHandTests(unittest.TestCase):
@@ -26,15 +29,7 @@ class FinalHandTests(unittest.TestCase):
     def test_exact_predecessor_is_preserved_without_refreshing_old_contracts(self):
         b = self.baseline
         self.assertEqual((b['commit'], len(b['pages']), len(b['outputs']), len(b['files'])), ('b55e003f43f48289ab791683ac7d1583eb79451e', 193, 221, 478))
-        self.assertEqual(history.pages(build.public_pages()), b['pages'])
-        restored = history.outputs(self.outputs)
-        self.assertEqual(set(map(str, restored)), set(b['outputs']))
-        for path, text in restored.items():
-            self.assertEqual(sha256(text.encode()).hexdigest(), b['outputs'][str(path)], str(path))
-        for path, digest in {**b['files'], **b['extras']}.items():
-            self.assertEqual(sha256(history.before(path, (ROOT / path).read_bytes())).hexdigest(), digest, path)
-        actual = {p.relative_to(ROOT).as_posix() for d in ['_source', '_scripts', 'assets', 'downloads'] for p in (ROOT / d).rglob('*') if p.is_file() and '__pycache__' not in p.parts}
-        self.assertEqual(history.files(actual), set(b['files']))
+        check_release(self, RELEASE, history, b)
         self.assertEqual(set(history.change()['new_files']), {final.DATA, '_scripts/poker_final_hands.py'})
         self.assertEqual(history.change()['new_pages'], {})
         self.assertEqual(history.change()['new_outputs'], {})
@@ -330,9 +325,17 @@ class FinalHandTests(unittest.TestCase):
                     self.assertNotIn(answer, paper)
             for ending in hand['ending']:
                 self.assertNotIn(ending, paper)
-        for path,digest in self.baseline['files'].items():
-            if path.endswith('.js'):
-                self.assertEqual(sha256(history.before(path,(ROOT/path).read_bytes())).hexdigest(),digest,path)
+
+    def test_checkpoint_scripts_match_the_final_hands_release(self):
+        check_current_scripts(self, RELEASE, self.outputs, [build.output_path(final.ROUTE)])
+
+    def test_unreviewed_script_changes_are_detected_on_current_checkpoint(self):
+        path = build.output_path(final.ROUTE)
+        source = self.outputs[path]
+        for extra in ('<script>void 0</script>', '<script src="/assets/ai-task-choice.js"></script>'):
+            changed = source.replace('</body>', extra + '</body>')
+            with self.subTest(extra=extra), self.assertRaises(AssertionError):
+                check_current_scripts(self, RELEASE, {path: changed}, [path])
 
     def test_bad_cards_ledger_timing_and_repairs_fail_before_publication(self):
         data = json.loads((ROOT/final.DATA).read_text())

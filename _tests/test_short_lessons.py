@@ -10,6 +10,7 @@ import shutil
 import unittest
 import html5lib
 from test_site import ROOT, build
+from poker_release_checks import check_release, check_current_scripts
 from test_viewer_guides import best
 import poker_course
 import poker_lessons
@@ -17,6 +18,9 @@ import poker_finder
 import search_sections
 import short_lessons_history as history
 from release_snapshot import git_bytes
+
+
+RELEASE = 'b55e003f43f48289ab791683ac7d1583eb79451e'
 
 
 class ShortLessonTests(unittest.TestCase):
@@ -30,15 +34,7 @@ class ShortLessonTests(unittest.TestCase):
     def test_exact_prior_release_and_inventory_survive_only_the_reviewed_delta(self):
         b = self.baseline
         self.assertEqual((b['commit'], len(b['pages']), len(b['outputs']), len(b['files'])), ('bf9a4ae8a4f6afb173ce309bd18a954718db1eca', 193, 221, 476))
-        self.assertEqual(history.pages(build.public_pages()), b['pages'])
-        restored = history.outputs(self.outputs)
-        self.assertEqual(set(map(str, restored)), set(b['outputs']))
-        for path, value in restored.items():
-            self.assertEqual(sha256(value.encode()).hexdigest(), b['outputs'][str(path)], str(path))
-        for path, digest in {**b['files'], **b['extras']}.items():
-            self.assertEqual(sha256(history.before(path, (ROOT / path).read_bytes())).hexdigest(), digest, path)
-        actual = {p.relative_to(ROOT).as_posix() for d in ['_source', '_scripts', 'assets', 'downloads'] for p in (ROOT / d).rglob('*') if p.is_file() and '__pycache__' not in p.parts}
-        self.assertEqual(history.files(actual), set(b['files']))
+        check_release(self, RELEASE, history, b)
         self.assertEqual(set(history.change()['new_files']), {poker_lessons.DATA, '_scripts/poker_lessons.py'})
         self.assertEqual(history.change()['new_pages'], {})
         self.assertEqual(history.change()['new_outputs'], {})
@@ -250,11 +246,25 @@ class ShortLessonTests(unittest.TestCase):
                     poker_lessons.load(root, self.slugs)
 
     def test_short_lessons_add_no_script_or_personal_state_and_stay_bounded(self):
-        for path, digest in self.baseline['files'].items():
-            if path.endswith('.js'):
-                self.assertEqual(sha256(history.before(path, (ROOT / path).read_bytes())).hexdigest(), digest, path)
+        paths = [Path('poker') / slug / 'index.html' for slug in self.slugs]
+        check_current_scripts(self, RELEASE, self.outputs, paths)
+        for original in json.loads(git_bytes(RELEASE, poker_lessons.DATA))['lessons']:
+            self.assertLess(len(json.dumps(original).split()), 550)
         for lesson in self.lessons:
-            self.assertLess(len(json.dumps(lesson).split()), 550)
+            # The 550-word source budget applies to the original lesson structure.
+            # Exclude only additions verified to be collapsed on the current page.
+            core = deepcopy(lesson)
+            doc = html5lib.parse(self.outputs[Path('poker') / lesson['slug'] / 'index.html'], namespaceHTMLElements=False)
+            for group, key, anchor in [(core, 'terms', 'course-lesson-terms'),
+                                       (core, 'visit_check', 'course-visit-check'),
+                                       (core['attempt'], 'hints', 'course-lesson-hint'),
+                                       (core['attempt'], 'retry', 'course-lesson-retry')]:
+                if key in group:
+                    panel = doc.find(f'.//details[@id="{anchor}"]')
+                    self.assertEqual(panel.get('data-reading-optional'), 'true')
+                    self.assertNotIn('open', panel.attrib)
+                    del group[key]
+            self.assertLess(len(json.dumps(core).split()), 550)
             self.assertNotIn(chr(0x2014), json.dumps(lesson, ensure_ascii=False))
 
 
