@@ -20,7 +20,7 @@ class AIRealLifeTests(unittest.TestCase):
         record = matches[0]
         self.assertEqual(record["source"], "ai-in-real-life.html")
         self.assertEqual(record["section"], "technology")
-        self.assertEqual(record["updated"], "2026-11-20")
+        self.assertEqual(record["updated"], "2026-12-17")
         self.assertNotIn("date", record)
         self.assertFalse(record.get("noindex"))
         self.assertFalse(record.get("evidence_article"))
@@ -369,6 +369,29 @@ class AIRealLifeTests(unittest.TestCase):
             r = subprocess.run(["node", str(ROOT / "_tests/nolanpoker_public_youtube_qa_smoke.cjs")],
                                capture_output=True, text=True, check=False)
             self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_dinner_exercise_and_recorded_demo_are_separate(self):
+        page = read("ai-in-real-life/index.html")
+        self.assertEqual(page.count('id="dinner-plan-check"'), 1)
+        exercise = page.split('id="dinner-plan-check"', 1)[1].split("</section>", 1)[0]
+        demo = page.split('id="real-life-everyday"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("fictional example", exercise)
+        self.assertIn("6:10 p.m.", exercise)
+        self.assertIn("50 more minutes", exercise)
+        self.assertIn("25 minutes in the oven, then 10 minutes to rest", exercise)
+        start = 6 * 60 + 10 + 50
+        finish = start + 25 + 10
+        self.assertIn(f"earliest serving time is {finish // 60}:{finish % 60:02d} p.m.", exercise)
+        self.assertIn("<summary>Check the timing and get the prompt</summary>", exercise)
+        self.assertIn("Ask before shortening or dropping a step", exercise)
+        self.assertNotIn("<form", exercise)
+        self.assertIn('href="#real-life-everyday"', exercise)
+        self.assertIn('href="#dinner-plan-check"', demo)
+        self.assertIn("7:30 serving target", demo)
+        self.assertIn("eleven future steps", demo)
+        self.assertIn('href="/technology/dinner-on-time/#dinner-demo"', demo)
+        self.assertIn("eleven moved future steps", read("_source/technology/dinner-on-time.html"))
+        self.assertIn('href="/technology/ai-poker-video-evidence/#poker-ai-case-intro"', page)
 
     def test_generated_outputs_and_discovery(self):
         outputs = build.build_outputs()

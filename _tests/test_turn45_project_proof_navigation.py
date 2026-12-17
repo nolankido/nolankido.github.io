@@ -115,7 +115,7 @@ class Turn45ProofNavigationTests(unittest.TestCase):
         pages = json.loads((ROOT / "_source/pages.json").read_text(encoding="utf-8"))
         expected = {
             "/projects/": "2026-11-18",
-            "/ai-in-real-life/": "2026-11-20",
+            "/ai-in-real-life/": "2026-12-17",
             "/technology/rightsreceipt-ai-licensing/": "2026-11-13",
         }
         root = ElementTree.fromstring((ROOT / "sitemap.xml").read_text(encoding="utf-8"))

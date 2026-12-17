@@ -105,7 +105,7 @@ class Turn79CompletionToTenBB(unittest.TestCase):
     def test_mobile_offline_contract_now_includes_free_course(self):
         browser = (ROOT / '_tests/visibility_core_journeys_browser.py').read_text(
             encoding='utf-8')
-        self.assertIn("ROUTES = ('/', '/start-here/', '/technology/', '/books/', '/poker/free-poker-learning-path/', '/poker/10bb/')",
+        self.assertIn("ROUTES = ('/', '/start-here/', '/technology/', '/books/', '/poker/free-poker-learning-path/', '/poker/10bb/', '/ai-in-real-life/')",
                       browser)
         self.assertIn('WIDTHS = (320, 390, 768, 1440)', browser)
         self.assertIn("assert 'href=\"/poker/10bb/#six-checks\"' in beginner", browser)

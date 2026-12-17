@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-ROUTES = ('/', '/start-here/', '/technology/', '/books/', '/poker/free-poker-learning-path/', '/poker/10bb/')
+ROUTES = ('/', '/start-here/', '/technology/', '/books/', '/poker/free-poker-learning-path/', '/poker/10bb/', '/ai-in-real-life/')
 WIDTHS = (320, 390, 768, 1440)
 LARGE_TEXT = ('html{font-size:200%!important}'
               '*{line-height:1.5!important;letter-spacing:.12em!important;'
@@ -164,6 +164,16 @@ def main():
                             document = html.replace('</head>', '<style>' + LARGE_TEXT + '</style></head>', 1)
                         page.set_content(document, wait_until='domcontentloaded')
                         inspect(page, route, width, enlarged)
+                        if route == '/ai-in-real-life/':
+                            toggle = page.locator('#dinner-plan-check summary')
+                            answer = page.locator('#dinner-plan-check details .prose')
+                            assert not answer.is_visible()
+                            toggle.focus()
+                            page.keyboard.press('Enter')
+                            assert answer.is_visible() and '7:35 p.m.' in answer.inner_text()
+                            inspect(page, route, width, enlarged)
+                            page.keyboard.press('Space')
+                            assert not answer.is_visible()
                         checks += 1
             assert context.cookies() == [], 'unexpected browser state'
         finally:
