@@ -98,7 +98,15 @@ class FinalHandTests(unittest.TestCase):
                 self.assertEqual(hint.findtext('div/p'), stop['hint'])
                 self.assertNotIn(stop['hint'], workbook)
                 self.assertFalse(list(hint.iter('span')))
-                self.assertTrue(all(url in [a.get('href') for a in answer.iter('a')] for url, _ in stop['repairs']))
+                links = list(answer.iter('a'))
+                self.assertEqual([a.get('href') for a in links[:-1]], [url for url, _ in stop['repairs']])
+                target = answer.get('id').removesuffix('-answer') + '-decision'
+                self.assertEqual(links[-1].get('href'), final.ROUTE + '#' + target)
+                self.assertEqual(section.find(f'.//h4[@id="{target}"]').get('tabindex'), '-1')
+                for link in links:
+                    self.assertEqual(link.get('target'), '_blank')
+                    self.assertIn('noopener', link.get('rel').split())
+                    self.assertIn('(new tab)', link.text)
         page = next(p for p in build.public_pages() if p['path']==final.ROUTE)
         passages = poker_finder.guide_sections(ROOT,page,{})
         searchable = ' '.join(s['text'] for s in passages)

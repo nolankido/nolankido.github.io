@@ -141,11 +141,22 @@ def render(root, cards):
             counts = [('Pot now', sum(stop['paid'])), ('Your chips paid this round', stop['street_paid']), ('Wager to match this round', stop['wager'])]
             state = '<dl class="course-counters">' + ''.join('<div><dt>' + label + '</dt><dd>' + str(value) + '</dd></div>' for label, value in counts) + '</dl>'
             state += '<p>Counters behind: you ' + str(100 - stop['paid'][hand['hero_seat']]) + '; ' + SEATS[hand['opponent_seat']] + ' ' + str(100 - stop['paid'][hand['opponent_seat']]) + '.</p>'
-            content = '<h4>' + str(number) + '. ' + stop['street'] + '</h4><p>' + escape(stop['setup']) + '</p>' + groups + state + '<p><strong>Explain before opening the feedback:</strong> ' + escape(stop['prompt']) + '</p>'
+            decision = f'Hand {hand["id"].upper()} · {number}. {stop["street"]}'
+            content = f'<h4 id="{sid}-decision" tabindex="-1">{escape(decision)}</h4><p>' + escape(stop['setup']) + '</p>' + groups + state + '<p><strong>Explain before opening the feedback:</strong> ' + escape(stop['prompt']) + '</p>'
             content += (f'<details class="poker-details course-final-hint" id="{sid}-hint" data-reading-optional="true">'
                         f'<summary>Hint for the {stop["street"].lower()} decision</summary>'
                         f'<div><p>{escape(stop["hint"])}</p><p>Close the hint and try explaining the decision again.</p></div></details>')
-            content += '<details class="poker-details course-final-answer" id="' + sid + '-answer"><summary>Compare your ' + stop['street'].lower() + ' explanation</summary><div>' + paragraphs(stop['answer']) + '<p><strong>Repair the step that differed:</strong> ' + ' · '.join('<a href="' + escape(url, quote=True) + '">' + escape(label) + '</a>' for url, label in stop['repairs']) + '.</p></div></details>'
+            reviews = ' · '.join(
+                f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener">{escape(label)} (new tab)</a>'
+                for url, label in stop['repairs'])
+            content += (f'<details class="poker-details course-final-answer" id="{sid}-answer">'
+                        f'<summary>Compare your {stop["street"].lower()} explanation</summary><div>'
+                        + paragraphs(stop['answer']) +
+                        f'<p><strong>Review a step</strong> · {reviews}</p>'
+                        '<p>Close the lesson tab to return here. Then explain the same decision without looking at the feedback.</p>'
+                        f'<p><a href="{ROUTE}#{sid}-decision" target="_blank" rel="noopener">'
+                        f'Retry Hand {hand["id"].upper()} · {stop["street"].lower()} with answers closed (new tab)'
+                        '</a></p></div></details>')
             if number == 1:
                 stops.append('<section class="course-final-stop" id="' + sid + '">' + content + '</section>')
             else:

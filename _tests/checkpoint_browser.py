@@ -109,6 +109,41 @@ def retry_to_hand_a(page, origin, report):
     report['retry_to_hand_a'] += 1
 
 
+def review_and_retry(page, origin, report, hands):
+    page.goto(origin + ROUTE)
+    for hand in hands:
+        if hand == 'b':
+            enter(page, page.locator('#course-hand-b > summary'))
+        for street in ('preflop', 'flop', 'turn', 'river'):
+            sid = f'#course-hand-{hand}-{street}'
+            if street != 'preflop':
+                enter(page, page.locator(sid + ' > summary'))
+            answer = page.locator(sid + '-answer')
+            enter(page, answer.locator('summary'))
+            for link in answer.locator('a').all():
+                href = link.get_attribute('href')
+                with page.context.expect_page() as opening:
+                    enter(page, link)
+                tab = opening.value
+                try:
+                    expect(tab).to_have_url(origin + href)
+                    target = tab.locator('#' + href.split('#')[1])
+                    expect(target).to_be_in_viewport()
+                    assert tab.evaluate('window.opener === null')
+                    if href.startswith(ROUTE):
+                        expect(target).to_be_focused()
+                        expect(tab.locator(sid + '-hint > summary')).to_be_visible()
+                        expect(tab.locator('.course-final-hint[open], .course-final-answer[open], .course-final-ending[open]')).to_have_count(0)
+                        expect(tab.locator('.course-final-street[open]')).to_have_count(int(street != 'preflop'))
+                        report['fresh_decisions'] += 1
+                    else:
+                        report['lesson_reviews'] += 1
+                finally:
+                    tab.close()
+                expect(page).to_have_url(origin + ROUTE)
+                expect(answer.locator('div')).to_be_visible()
+
+
 def final_hands(page, report, shots=None, width=390):
     expect(page.locator('.course-final details[open]')).to_have_count(0)
     for hand in ['a','b']:
@@ -306,7 +341,7 @@ def main():
     origin = 'http://127.0.0.1:' + str(server.server_port)
     shots = Path(os.environ['SCREENSHOT_DIR']) if os.environ.get('SCREENSHOT_DIR') else None
     if shots: shots.mkdir(parents=True,exist_ok=True)
-    report = {'viewport_checks':0,'keyboard_answers':0,'lesson_arrivals':0,'search_arrivals':0,'repair_retry':0,'retry_repair':0,'retry_to_hand_a':0,'connected_stops':0,'river_comparisons':0,'hand_b_comparison_plans':0,'axe':[]}
+    report = {'fresh_decisions':0,'lesson_reviews':0,'viewport_checks':0,'keyboard_answers':0,'lesson_arrivals':0,'search_arrivals':0,'repair_retry':0,'retry_repair':0,'retry_to_hand_a':0,'connected_stops':0,'river_comparisons':0,'hand_b_comparison_plans':0,'axe':[]}
     errors = []
     try:
         with sync_playwright() as pw:
@@ -386,17 +421,14 @@ def main():
             page.emulate_media(media='print');expect(page.locator('#try')).to_be_visible()
             expect(page.locator('#course-hand-b-ending > div')).to_be_visible()
             page.emulate_media(media='screen')
-            enter(page,page.locator('#course-hand-a-preflop-answer > summary'))
-            enter(page,page.locator('#course-hand-a-preflop-answer a[href="/poker/first-decisions/#chips-owed"]'))
-            expect(page).to_have_url(origin+'/poker/first-decisions/#chips-owed')
-            page.wait_for_load_state('domcontentloaded')
-            expect(page.locator('#chips-owed')).to_be_in_viewport()
+            review_and_retry(page, origin, report, 'ab')
             offline=browser.new_context(java_script_enabled=False,accept_downloads=True,viewport={'width':390,'height':900})
             offline.route('**/*',lambda r:r.continue_() if urlsplit(r.request.url).hostname=='127.0.0.1' else r.abort())
             static=offline.new_page();static.goto(origin+'/poker/free-poker-learning-path/')
             static.locator('#beginner-next-step a[href="'+ROUTE+'"]').focus();static.keyboard.press('Enter')
             expect(static).to_have_url(origin+ROUTE)
             final_hands(static,report)
+            review_and_retry(static, origin, report, 'b')
             repair_retries(static, origin, report)
             retry_to_hand_a(static, origin, report)
             hand_b_comparison_plan(static, origin, report, scripting=False)
