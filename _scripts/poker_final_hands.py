@@ -13,6 +13,42 @@ RIVER_SHARE_HEADING = 'Try the same expected share in both hands'
 SEATS = ['first seat', 'next seat', 'cutoff', 'button', 'small blind', 'big blind']
 
 
+def round_payments(hand, stop):
+    """After the flop is dealt these two fixed hands are heads-up, with no side pots."""
+    hero, other = hand['hero_seat'], hand['opponent_seat']
+    paid = stop['paid']
+    if not stop['board_count']:
+        if paid[hero] != stop['street_paid'] or max(paid) != stop['wager']:
+            raise ValueError('Preflop payments must match the posted chips and wager')
+        return paid
+    current = [0] * len(paid)
+    current[hero], current[other] = stop['street_paid'], stop['wager']
+    if paid[hero] - current[hero] != paid[other] - current[other]:
+        raise ValueError('The two remaining players must have matched earlier contributions')
+    return current
+
+
+def pot_breakdown(hand, stop, sid):
+    current = round_payments(hand, stop)
+    total = sum(stop['paid'])
+    rows = []
+    for seat, (paid, now) in enumerate(zip(stop['paid'], current, strict=True)):
+        if not paid and seat != hand['hero_seat']:
+            continue
+        label = SEATS[seat].capitalize()
+        if seat == hand['hero_seat']:
+            label += ' (you)'
+        elif stop['board_count'] and seat != hand['opponent_seat']:
+            label += ' (folded)'
+        rows.append(f'<li><strong>{label}</strong> · {paid - now} earlier + {now} this round = {paid}</li>')
+    note = ('A folded player’s chips stay in the pot. Only chips you paid this round count toward matching a bet.'
+            if stop['board_count'] else 'The blinds count as payments this round, even before those players act.')
+    return (f'<details class="poker-details course-pot" id="{sid}-pot" data-reading-optional="true">'
+            f'<summary>How did the pot reach {total}?</summary><div>'
+            f'<p><strong>{total - sum(current)} from earlier rounds + {sum(current)} this round = {total}</strong></p>'
+            f'<ul>{"".join(rows)}</ul><p>{note}</p></div></details>')
+
+
 def load(root):
     data = json.loads((root / DATA).read_text(encoding='utf-8'))
     if data.get('version') != 1 or [h['id'] for h in data['hands']] != ['a', 'b']:
@@ -33,6 +69,7 @@ def load(root):
             previous = paid
             if any(type(stop[k]) is not int or stop[k] < 0 for k in ['street_paid', 'wager']) or stop['street_paid'] > stop['wager'] or stop['street_paid'] > paid[hand['hero_seat']]:
                 raise ValueError('Current-round contributions must fit the wager and ledger')
+            round_payments(hand, stop)
             for key in ['setup', 'prompt']:
                 if not isinstance(stop[key], str) or not stop[key].strip():
                     raise ValueError('Every stop needs the available facts and an open prompt')
@@ -192,6 +229,7 @@ def render(root, cards):
             counts = [('Pot now', sum(stop['paid'])), ('Your chips paid this round', stop['street_paid']), ('Wager to match this round', stop['wager'])]
             state = '<dl class="course-counters">' + ''.join('<div><dt>' + label + '</dt><dd>' + str(value) + '</dd></div>' for label, value in counts) + '</dl>'
             state += '<p>Counters behind: you ' + str(100 - stop['paid'][hand['hero_seat']]) + '; ' + SEATS[hand['opponent_seat']] + ' ' + str(100 - stop['paid'][hand['opponent_seat']]) + '.</p>'
+            state += pot_breakdown(hand, stop, sid)
             decision = f'Hand {hand["id"].upper()} · {number}. {stop["street"]}'
             content = f'<h4 id="{sid}-decision" tabindex="-1">{escape(decision)}</h4><p>' + escape(stop['setup']) + '</p>' + groups + state + '<p><strong>Explain before opening the feedback:</strong> ' + escape(stop['prompt']) + '</p>'
             content += (f'<details class="poker-details course-final-hint" id="{sid}-hint" data-reading-optional="true">'

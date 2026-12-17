@@ -90,6 +90,26 @@ class FinalHandTests(unittest.TestCase):
             self.assertNotIn('A possible worse caller', text)
             self.assertNotIn('A possible better caller', text)
 
+    def test_pot_breakdowns_separate_earlier_chips_from_current_round(self):
+        doc = html5lib.parse(self.outputs[build.output_path(final.ROUTE)], namespaceHTMLElements=False)
+        for hand, earlier, current, folded in zip(self.hands, [[0, 13, 21, 21], [0, 14, 28, 28]],
+                                                  [[3, 0, 0, 7], [9, 7, 0, 14]],
+                                                  ['Small blind', 'Big blind'], strict=True):
+            for stop, old, now in zip(hand['stops'], earlier, current, strict=True):
+                sid = f'course-hand-{hand["id"]}-{stop["street"].lower()}'
+                pot = doc.find(f'.//details[@id="{sid}-pot"]')
+                self.assertEqual(pot.get('data-reading-optional'), 'true')
+                self.assertEqual(pot.findtext('div/p/strong'), f'{old} from earlier rounds + {now} this round = {old + now}')
+                rows = [''.join(row.itertext()) for row in pot.findall('div/ul/li')]
+                self.assertEqual(sum(int(row.split(' = ')[1]) for row in rows), old + now)
+                hero = next(row for row in rows if '(you)' in row)
+                self.assertIn(f"+ {stop['street_paid']} this round", hero)
+                if old:
+                    blind = 1 if folded == 'Small blind' else 2
+                    self.assertIn(f'{folded} (folded) · {blind} earlier + 0 this round = {blind}', rows)
+                else:
+                    self.assertNotIn('folded', ''.join(rows))
+
     def test_one_ledger_carries_blinds_and_bets_through_all_four_rounds(self):
         for hand, pots, stacks, price in zip(self.hands, [[3,13,21,28], [9,21,28,42]], [[100,94,90,90], [99,94,87,87]], [Fraction(1,5), Fraction(1,4)]):
             self.assertEqual([sum(s['paid']) for s in hand['stops']], pots)
@@ -137,7 +157,9 @@ class FinalHandTests(unittest.TestCase):
         self.assertEqual(len(hints), 8)
         changes = [e for e in details if e.get('id') in ('hand-b-turn-change', 'hand-b-turn-change-answer')]
         self.assertEqual(len(changes), 2)
-        self.assertEqual(len(details) - len(hints) - len(changes), 17)
+        pots = [e for e in details if e.get('class') == 'poker-details course-pot']
+        self.assertEqual(len(pots), 8)
+        self.assertEqual(len(details) - len(hints) - len(changes) - len(pots), 17)
         workbook = final.workbook(ROOT)
         self.assertFalse(any('open' in e.attrib for e in details))
         self.assertFalse(list(section.iter('input')) + list(section.iter('textarea')) + list(section.iter('button')))
@@ -260,6 +282,10 @@ class FinalHandTests(unittest.TestCase):
     def test_bad_cards_ledger_timing_and_repairs_fail_before_publication(self):
         data = json.loads((ROOT/final.DATA).read_text())
         variants = []
+        for street in (0, 1):
+            bad = deepcopy(data)
+            bad['hands'][0]['stops'][street]['wager'] += 1
+            variants.append(bad)
         bad = deepcopy(data)
         bad['hands'][1]['stops'][2]['candidates'][0]['label'] = 'Weaker hand'
         variants.append(bad)
