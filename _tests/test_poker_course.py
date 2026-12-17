@@ -177,7 +177,11 @@ class PokerCourseTests(unittest.TestCase):
         doc = document(self.outputs[build.output_path(course.ROUTE)])
         preview = next(e for e in doc.iter('details') if e.get('id') == 'course-workbook-preview')
         self.assertEqual(next(preview.iter('pre')).text, sheet)
-        self.assertEqual(sheet.count('[ ]'), 6)
+        lesson_marks = [line for line in sheet.splitlines() if line.startswith('[ ]')]
+        self.assertEqual(lesson_marks, [f'[ ] {n}. {lesson["title"].upper()}'
+                                        for n, lesson in enumerate(self.data['lessons'], 1)])
+        self.assertEqual(sheet.count('[ ] On my own    [ ] Try again'), 4)
+        self.assertEqual(sheet.count('[ ]'), len(lesson_marks) + 8)
         self.assertEqual(sheet.count('My first reason:'), 6)
         self.assertNotIn('That matches the explanation', sheet)
         self.assertNotIn('Your stack finishes at 129', sheet)
