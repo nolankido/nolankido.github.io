@@ -29,6 +29,10 @@ def load(root, slugs):
     if data.get('version') != 1 or [r['slug'] for r in data['lessons']] != list(slugs):
         raise ValueError('Short lessons must match the six canonical course lessons')
     for lesson in data['lessons']:
+        terms = lesson.get('terms')
+        if (not isinstance(terms, dict) or not terms
+                or any(not isinstance(text, str) or not text.strip() for pair in terms.items() for text in pair)):
+            raise ValueError('Each lesson needs named terms with definitions')
         for key in ['idea', 'recall']:
             if not isinstance(lesson.get(key), str) or not lesson[key].strip():
                 raise ValueError('Short lessons need an idea and a recall task')
@@ -106,11 +110,17 @@ def case_display(case, card_renderer):
 
 
 def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause):
+    terms = lesson['terms']
+    glossary = ''.join(f'<dt><strong>{escape(term)}</strong></dt><dd>{escape(definition)}</dd>'
+                       for term, definition in terms.items())
     attempt = lesson['attempt']
     retry = attempt['retry']
     revised = date.fromisoformat(updated)
     stamp = f'{revised:%B} {revised.day}, {revised.year}'
     return ('<p class="course-lesson-intro">Read the idea and worked example. Save about half your time to explain the new situation and check your answer.</p>'
+            '<details class="poker-details" id="course-lesson-terms" data-reading-optional="true">'
+            '<summary>Quick definitions · ' + escape(', '.join(terms)) + '</summary>'
+            '<div><dl>' + glossary + '</dl></div></details>'
             '<h3 id="course-lesson-idea">1. Learn one idea</h3><p><strong>' + escape(lesson['idea']) + '</strong></p>' + paragraphs(lesson['teach']) +
             '<section class="course-lesson-model" aria-labelledby="course-lesson-model"><h3 id="course-lesson-model">2. Follow a worked example</h3>' + case_display(lesson['worked'], card_renderer) + paragraphs(lesson['worked']['answer']) + position_orders(lesson['worked'].get('table')) + '</section>'
             '<section class="course-lesson-attempt" aria-labelledby="course-lesson-try"><h3 id="course-lesson-try">3. Explain a changed situation</h3>' + case_display(attempt, card_renderer) +

@@ -3,6 +3,12 @@
   "lessons": [
     {
       "slug": "first-decisions",
+      "terms": {
+        "Counter": "A practice chip. The numbers in these hands count chips, with no money involved.",
+        "Pot": "All the chips players have put into this hand, including chips from players who folded.",
+        "Preflop": "The first betting round, before any shared cards appear.",
+        "Showdown": "When the remaining players compare hands to decide who wins or shares the pot."
+      },
       "idea": "Your cards, your turn and your payment are different questions.",
       "teach": [
         "Your two private cards belong to you. The board is shared by everyone still in the hand: three cards on the flop, a fourth on the turn and a fifth on the river. On the flop, those five available cards make your current hand. On the turn and river, choose the best five again. At showdown, when all five shared cards are out, you may use zero, one or two private cards.",
@@ -27,6 +33,12 @@
     },
     {
       "slug": "starting-hand-decisions",
+      "terms": {
+        "Blinds": "Required bets made before players see their cards. With blinds of 1/2, the small blind puts in 1 chip and the big blind puts in 2.",
+        "Post": "Put in a required payment. A posted blind counts toward that player’s preflop bet.",
+        "Ante": "A required contribution to the pot before play begins. It gives no credit toward a call.",
+        "Stack": "The chips a player still has available to bet."
+      },
       "idea": "Read the action before deciding what two cards mean.",
       "teach": [
         "The button marks the dealer position. At a table of three or more players, preflop action starts after the big blind and proceeds clockwise. In a six-player game, the initial order is first seat, next seat, cutoff, button, small blind, big blind. The cutoff is the seat immediately before the button.",
@@ -53,6 +65,12 @@
     },
     {
       "slug": "first-flop-decisions",
+      "terms": {
+        "Rank": "The number or face of a card. A king of hearts and a king of clubs share a rank.",
+        "Suit": "Hearts, diamonds, clubs or spades. The symbol on each card shows its suit.",
+        "Heads-up": "Only two players are still in the hand, even if more players started it.",
+        "All-in": "A player has put all their remaining chips into the pot."
+      },
       "idea": "Name the hand you have and the draw you still need.",
       "teach": [
         "A made hand describes what your cards make now. A draw describes cards that could improve it. You can have both. A pair needs two cards of one rank; a flush needs five of one suit. Four cards of one suit are not a completed flush.",
@@ -76,6 +94,12 @@
     },
     {
       "slug": "turn-and-river-decisions",
+      "terms": {
+        "Break-even": "An average gain of zero over many repetitions. Here the comparison is calling versus folding at this decision.",
+        "Pot share": "The fraction of the final pot you receive. A two-way tie with equal claims gives each player half.",
+        "Fees": "Chips the game operator takes from the pot in some games. These examples use the full pot.",
+        "Side pot": "A separate pot for additional bets that an all-in player could not match. Only players who contributed to it and stayed in can win it."
+      },
       "idea": "Rebuild the hand, then price the call without inventing its chances.",
       "teach": [
         "The turn is the fourth shared card; the river is the fifth and last. Rebuild your best five when a card arrives. A missed draw can leave a pair, but no later community card can complete a draw once the river is out.",
@@ -100,6 +124,12 @@
     },
     {
       "slug": "ranges-for-beginners",
+      "terms": {
+        "Holding": "The two private cards one player has.",
+        "Candidate": "One possible holding to test against the cards you can see.",
+        "Exact card": "A rank together with a suit. T means ten, so T♦ is the ten of diamonds.",
+        "Frequency": "How often something happens in similar situations, such as how often a player checks with a particular holding."
+      },
       "idea": "A possible hand is different from a likely hand.",
       "teach": [
         "A range is a model of the hands an opponent could hold in a situation. First remove exact cards you already know. A card cannot be in your private hand, on the board and in an opponent's hand at the same time.",
@@ -125,6 +155,12 @@
     },
     {
       "slug": "betting-with-a-purpose",
+      "terms": {
+        "Last to act": "Everyone else still in the hand has acted. If you bet, they get a chance to respond.",
+        "Value bet": "A bet intended to earn more chips when weaker hands call.",
+        "Bluff": "A bet or raise intended to make stronger hands fold.",
+        "Showdown": "The point when the remaining hands are compared. On the river, there are no more cards to come."
+      },
       "idea": "Explain the response a bet needs, then compare checking.",
       "teach": [
         "A value-bet explanation needs worse hands that will call. A bluff explanation needs better hands that will fold. A hand's label or one winning result is not a complete reason to bet. Different opposing hands may respond differently.",

@@ -56,6 +56,12 @@ class ShortLessonTests(unittest.TestCase):
             source = self.outputs[Path('poker') / lesson['slug'] / 'index.html']
             doc = html5lib.parse(source, namespaceHTMLElements=False)
             first = next(e for e in doc.iter('section') if e.get('class') == 'course-first-pass')
+            terms = first.find('details[@id="course-lesson-terms"]')
+            self.assertNotIn('open', terms.attrib)
+            self.assertEqual(terms.get('data-reading-optional'), 'true')
+            self.assertEqual([e.text for e in terms.findall('div/dl/dt/strong')], list(lesson['terms']))
+            self.assertEqual([e.text for e in terms.findall('div/dl/dd')], list(lesson['terms'].values()))
+            self.assertNotIn(lesson['attempt']['prompt'], ''.join(terms.itertext()))
             ids = [e.get('id') for e in first.iter()]
             self.assertLess(ids.index('course-lesson-model'), ids.index('course-lesson-try'))
             self.assertLess(ids.index('course-lesson-try'), ids.index('course-lesson-answer'))
@@ -182,6 +188,10 @@ class ShortLessonTests(unittest.TestCase):
     def test_malformed_lessons_fail_instead_of_publishing_broken_exercises(self):
         original = json.loads((ROOT / poker_lessons.DATA).read_text())
         variants = []
+        for invalid in (None, {}, ['Pot'], {' ': 'Chips'}, {'Pot': ' '}, {'Pot': 5}):
+            bad = deepcopy(original)
+            bad['lessons'][0]['terms'] = invalid
+            variants.append(bad)
         for invalid in (None, {}, {'prompt': 'Try', 'answer': ' '}, {'prompt': 'Same', 'answer': 'Same'}):
             bad = deepcopy(original)
             bad['lessons'][0]['attempt']['retry'] = invalid
