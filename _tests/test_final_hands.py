@@ -63,6 +63,33 @@ class FinalHandTests(unittest.TestCase):
         self.assertLess(best(worse + board), best(hand['hero'] + board))
         self.assertGreater(best(better + board), best(hand['hero'] + board))
 
+    def test_hand_b_turn_change_removes_one_candidate_and_compares_second_ranks(self):
+        hand = self.hands[1]
+        turn = hand['stops'][2]
+        self.assertEqual([c['label'] for c in turn['candidates']], ['Candidate A', 'Candidate B'])
+        a, b = [c['values'] for c in turn['candidates']]
+        board = hand['board'][:3] + ['Ah']
+        known = hand['hero'] + board
+        self.assertEqual(len(set(known + a)), 8)
+        self.assertEqual(set(b).intersection(known), {'Ah'})
+        self.assertEqual(best(known), (5, 14, 13, 12, 8, 3))
+        self.assertEqual(best(a + board), (5, 14, 11, 10, 8, 3))
+        self.assertEqual(hand['board'][3], '5h')
+        source = self.outputs[build.output_path(final.ROUTE)]
+        doc = html5lib.parse(source, namespaceHTMLElements=False)
+        change = doc.find('.//details[@id="course-hand-b-turn"]/div/details[@id="hand-b-turn-change"]')
+        self.assertIn(poker_course.cards(board), source)
+        self.assertEqual(change.findtext('div/p'), final.TURN_CHANGE)
+        self.assertEqual(change.findtext('div/details/div/p'), final.TURN_FEEDBACK)
+        sheet = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
+        self.assertIn(final.TURN_CHANGE, sheet)
+        self.assertLess(sheet.index(final.TURN_RESET), sheet.index(hand['stops'][3]['setup']))
+        self.assertNotIn(final.TURN_FEEDBACK, sheet)
+        self.assertNotIn(final.TURN_FEEDBACK, self.outputs[Path('poker/find/index.html')])
+        for text in (sheet, source):
+            self.assertNotIn('A possible worse caller', text)
+            self.assertNotIn('A possible better caller', text)
+
     def test_one_ledger_carries_blinds_and_bets_through_all_four_rounds(self):
         for hand, pots, stacks, price in zip(self.hands, [[3,13,21,28], [9,21,28,42]], [[100,94,90,90], [99,94,87,87]], [Fraction(1,5), Fraction(1,4)]):
             self.assertEqual([sum(s['paid']) for s in hand['stops']], pots)
@@ -108,7 +135,9 @@ class FinalHandTests(unittest.TestCase):
         details = list(section.iter('details'))
         hints = [e for e in details if e.get('class') == 'poker-details course-final-hint']
         self.assertEqual(len(hints), 8)
-        self.assertEqual(len(details) - len(hints), 17)
+        changes = [e for e in details if e.get('id') in ('hand-b-turn-change', 'hand-b-turn-change-answer')]
+        self.assertEqual(len(changes), 2)
+        self.assertEqual(len(details) - len(hints) - len(changes), 17)
         workbook = final.workbook(ROOT)
         self.assertFalse(any('open' in e.attrib for e in details))
         self.assertFalse(list(section.iter('input')) + list(section.iter('textarea')) + list(section.iter('button')))
@@ -231,6 +260,9 @@ class FinalHandTests(unittest.TestCase):
     def test_bad_cards_ledger_timing_and_repairs_fail_before_publication(self):
         data = json.loads((ROOT/final.DATA).read_text())
         variants = []
+        bad = deepcopy(data)
+        bad['hands'][1]['stops'][2]['candidates'][0]['label'] = 'Weaker hand'
+        variants.append(bad)
         for invalid in (None, ' ', data['hands'][0]['stops'][0]['answer'][0]):
             bad = deepcopy(data)
             bad['hands'][0]['stops'][0]['hint'] = invalid

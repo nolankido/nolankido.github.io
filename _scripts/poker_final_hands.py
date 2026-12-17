@@ -41,7 +41,9 @@ def load(root):
                 raise ValueError('Each final decision needs a separate hint')
             if not stop['answer'] or any(not p.strip() for p in stop['answer']):
                 raise ValueError('Each open attempt needs explained feedback')
-            for candidate in stop.get('candidates', []):
+            for index, candidate in enumerate(stop.get('candidates', [])):
+                if candidate.get('label') != 'Candidate ' + chr(ord('A') + index):
+                    raise ValueError('Final hands need neutral candidate labels in display order')
                 cards = candidate['values']
                 if len(cards) != 2 or len(set(cards)) != 2 or any(not re.fullmatch(r'[2-9TJQKA][shdc]', c) for c in cards):
                     raise ValueError('Candidate alternatives must be standard two-card holdings')
@@ -154,6 +156,27 @@ def hand_a_review(hand):
             'Try Hand B another day to see how your reasoning holds up when the facts change.</p></aside>')
 
 
+TURN_CHANGE = 'For this exercise only, replace the five of hearts on the turn with the ace of hearts. Which candidate is now impossible? Compare your best five with the remaining candidate’s. Which card decides it?'
+TURN_FEEDBACK = ('Candidate B would need the ace of hearts already on the board. '
+                 'Against Candidate A, both flushes start with the shared ace. Compare the next card. '
+                 'Your A-K-Q-8-3 beats A-J-T-8-3 because the king beats the jack. '
+                 'With two flushes, compare the cards from highest to lowest until a rank differs.')
+TURN_RESET = 'Return to the original five of hearts before continuing to the river.'
+
+
+def turn_change(hand, cards):
+    board = hand['board'][:3] + ['Ah']
+    return ('<details class="poker-details" id="hand-b-turn-change" data-reading-optional="true">'
+            '<summary>Optional · Change one turn card</summary><div>'
+            f'<p>{TURN_CHANGE}</p><div class="course-lesson-cards">'
+            f'<div><p><strong>Your cards</strong></p>{cards(hand["hero"])}</div>'
+            f'<div><p><strong>Changed board</strong></p>{cards(board)}</div>'
+            + ''.join(f'<div><p><strong>{escape(c["label"])}</strong></p>{cards(c["values"])}</div>'
+                      for c in hand['stops'][2]['candidates']) +
+            '</div><details id="hand-b-turn-change-answer"><summary>Check the changed turn</summary>'
+            f'<div><p>{TURN_FEEDBACK}</p></div></details><p><strong>{TURN_RESET}</strong></p></div></details>')
+
+
 def render(root, cards):
     hands = load(root)
     panels = []
@@ -185,6 +208,8 @@ def render(root, cards):
                         f'<p><a href="{ROUTE}#{sid}-decision" target="_blank" rel="noopener">'
                         f'Retry Hand {hand["id"].upper()} · {stop["street"].lower()} with answers closed (new tab)'
                         '</a></p></div></details>')
+            if hand['id'] == 'b' and stop['street'] == 'Turn':
+                content += turn_change(hand, cards)
             if number == 1:
                 stops.append('<section class="course-final-stop" id="' + sid + '">' + content + '</section>')
             else:
@@ -242,6 +267,9 @@ def workbook(root):
             for candidate in stop.get('candidates', []):
                 lines.append(candidate['label'] + ': ' + ' '.join(candidate['values']))
             lines += [stop['prompt'], 'My first explanation:', 'One correction after comparing:', 'Compare: https://nolankido.com' + ROUTE + '#' + anchor + '-answer']
+            if hand['id'] == 'b' and stop['street'] == 'Turn':
+                lines += ['', 'OPTIONAL · CHANGE ONE TURN CARD', TURN_CHANGE, 'My comparison: ________________________',
+                          'Check https://nolankido.com' + ROUTE + '#hand-b-turn-change-answer', TURN_RESET]
         lines += ['', 'My explanation before the result:', 'One thing the result shows; one thing it does not establish:',
                   'Reveal only afterward: https://nolankido.com' + ROUTE + '#course-hand-' + hand['id'] + '-ending', '']
         if hand['id'] == 'a':

@@ -104,10 +104,10 @@
           "street_paid": 0,
           "wager": 0,
           "setup": "Scripted continuation: you call 7. The pot is 28. The turn is the five of hearts, and you act first. No one has bet this round.",
-          "candidates": [{"label": "A possible worse caller", "values": ["Jh", "Th"]}, {"label": "A possible better caller", "values": ["Ah", "Jh"]}],
+          "candidates": [{"label": "Candidate A", "values": ["Jh", "Th"]}, {"label": "Candidate B", "values": ["Ah", "Jh"]}],
           "hint": "Try different groups of five from the six available cards. Do that separately for each opposing hand. If both call, ask how often you would face each one and what you could win by checking.",
-          "prompt": "Name your best five now. Compare the two possible holdings with yours. If both would call a proposed bet, does naming the worse caller alone establish a good value bet? What else would you compare with checking?",
-          "answer": ["You have a king-high flush: K-Q-8-5-3, all hearts. Unlike Hand A, the turn completed your draw. Jack-ten of hearts makes a weaker jack-high flush; ace-jack of hearts makes a stronger ace-high flush. These candidate holdings are separate alternatives, not cards held at the same time.", "A worse caller is relevant to value, but naming one does not establish that betting is best. You need the relative frequencies of worse and better callers, other responses, the amount bet and possible river action. Checking remains available. If your reason was simply 'a flush must bet,' it skipped the comparison and missing assumptions."],
+          "prompt": "Name your best five. For each candidate, list their best five and compare them with yours. Suppose your opponent would call with either holding. What else would you need to compare betting with checking?",
+          "answer": ["You have a king-high flush: K-Q-8-5-3, all hearts. Unlike Hand A, the turn completed your draw. Candidate A has J-T-8-5-3 of hearts. Your king beats the jack. Candidate B has A-J-8-5-3 of hearts. The ace beats your king. These candidate holdings are separate alternatives, not cards held at the same time.", "A worse caller is relevant to value, but naming one does not establish that betting is best. You need the relative frequencies of worse and better callers, other responses, the amount bet and possible river action. Checking remains available. If your reason was simply 'a flush must bet,' it skipped the comparison and missing assumptions."],
           "repairs": [["/poker/turn-and-river-decisions/#turn-reset", "Rebuild the hand when a draw arrives"], ["/poker/betting-with-a-purpose/#value", "Compare the responses with checking"]]
         },
         {
