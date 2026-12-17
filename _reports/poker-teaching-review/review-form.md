@@ -1,7 +1,7 @@
 # Blank reviewer response
 
-Material commit: `2b118f1460c9c74915af5cc74b09e0f16338dbb2`.
-Packet fingerprint: `b4ec7fc1fd39ebd0d18dbbd5a8b1519641f0aece29ff84f3983081f25dce5886`.
+Material commit: `d12289e03e0bac0e2ec458f7c753972152991556`.
+Packet fingerprint: `310adbe36b9b9dc0d869eb29b96b9f40059885cf6c420d95f35c724cf3177118`.
 Prepared 2026-12-17 UTC. **Human review: pending.**
 
 Complete a copy outside this public repository. Name and contact details are optional for private coordination; publish only an approved summary.
@@ -54,6 +54,9 @@ Copy this block for each issue. Material severity covers wrong cards, action, pa
 
 - All 18 criteria inspected? (yes/no; list omissions):
 - Were the six full lesson articles, 12 short examples, eight final-hand stops, river price comparison, river call self-check and six guided scenes inspected? List omissions.
+- Did you check the three opening decisions, all nine explanations and the recall question?
+- List any lesson retries (L1-R through L6-R), glossary entries, hints or combined hands (V1 through V3) left unchecked.
+- Verify the eight pot breakdowns, changed turn, 20 calls, split pots and equal-share comparison. Record missing or incorrect reasoning by task ID.
 - Open material issues:
 - Open teaching issues and proposed treatment:
 - Unresolved disagreements:

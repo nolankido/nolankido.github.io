@@ -1,5 +1,5 @@
 {
-  "scope_fingerprint": "b4ec7fc1fd39ebd0d18dbbd5a8b1519641f0aece29ff84f3983081f25dce5886",
+  "scope_fingerprint": "310adbe36b9b9dc0d869eb29b96b9f40059885cf6c420d95f35c724cf3177118",
   "status": "mechanical cross-check only; human review pending",
   "cases": [
     {
@@ -31,6 +31,11 @@
     },
     {
       "task": "L2-A",
+      "best_rank": null,
+      "category": "preflop: no five-card hand"
+    },
+    {
+      "task": "V1",
       "best_rank": null,
       "category": "preflop: no five-card hand"
     },
@@ -75,6 +80,17 @@
         11,
         9,
         6
+      ],
+      "category": "one pair"
+    },
+    {
+      "task": "V2",
+      "best_rank": [
+        1,
+        8,
+        14,
+        13,
+        11
       ],
       "category": "one pair"
     },
@@ -136,6 +152,22 @@
       ],
       "category": "one pair",
       "candidate_comparisons": [
+        "weaker",
+        "stronger"
+      ]
+    },
+    {
+      "task": "V3",
+      "best_rank": [
+        1,
+        12,
+        11,
+        7,
+        4
+      ],
+      "category": "one pair",
+      "candidate_comparisons": [
+        "impossible",
         "weaker",
         "stronger"
       ]

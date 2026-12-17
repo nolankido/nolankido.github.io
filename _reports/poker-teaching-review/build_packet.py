@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parents[2]
 FOLDER = Path('_reports/poker-teaching-review')
 SLUGS = ('first-decisions', 'starting-hand-decisions', 'first-flop-decisions',
          'turn-and-river-decisions', 'ranges-for-beginners', 'betting-with-a-purpose')
-INPUTS = ('_source/poker/beginner-course.json', '_source/poker/course-lessons.json',
+CHECKPOINT = 'poker/beginner-checkpoint/index.html'
+INPUTS = (CHECKPOINT, '_source/poker/beginner-course.json', '_source/poker/course-lessons.json',
           '_source/poker/final-hands.json', '_source/poker/free-poker-learning-path.html',
           '_source/poker/beginner-checkpoint.html', '_source/poker/beginner-learning-path.html',
           '_scripts/poker_course.py',
@@ -125,13 +126,16 @@ def audit(root):
     if tuple(x['slug'] for x in lessons) != SLUGS:
         raise ValueError('Review must cover the six canonical lessons in order')
     for i, lesson in enumerate(lessons, 1):
-        for kind, code in [('worked', 'W'), ('attempt', 'A')]:
+        cases = [('worked', f'L{i}-W'), ('attempt', f'L{i}-A')]
+        if i % 2 == 0:
+            cases.append(('visit_check', f'V{i // 2}'))
+        for kind, task in cases:
             case = lesson[kind]
             cards = [c for g in case.get('cards', []) for c in g['values']]
             if len(cards) != len(set(cards)) or any(not re.fullmatch('[2-9TJQKA][shdc]', c) for c in cards):
                 raise ValueError('Invalid lesson cards')
             rank = best(cards) if len(cards) >= 5 else None
-            row = {'task': f'L{i}-{code}', 'best_rank': rank,
+            row = {'task': task, 'best_rank': rank,
                    'category': NAMES[rank[0]] if rank else 'preflop: no five-card hand'}
             if case.get('candidates'):
                 row['candidate_comparisons'] = [comparison(cards[:2], cards[2:], c['values']) for c in case['candidates']]
@@ -292,6 +296,85 @@ class ReferenceText(HTMLParser):
         if not self.skip: self.parts.append(value)
 
 
+class CheckpointPanels(HTMLParser):
+    """Read each disclosure separately so a nested solution cannot enter its question."""
+    def __init__(self, source):
+        super().__init__()
+        self.stack = []
+        self.blocks = {}
+        self.feed(source)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'details':
+            anchor = dict(attrs).get('id')
+            if anchor:
+                if anchor in self.blocks:
+                    raise ValueError('Duplicate disclosure: ' + anchor)
+                self.blocks[anchor] = []
+            self.stack.append(anchor)
+        if tag in ('summary', 'p', 'li', 'tr', 'caption'):
+            self.handle_data('\n')
+        if tag in ('td', 'th', 'span'):
+            self.handle_data(' ')
+
+    def handle_endtag(self, tag):
+        if tag == 'details':
+            self.stack.pop()
+
+    def handle_data(self, text):
+        if self.stack and self.stack[-1]:
+            self.blocks[self.stack[-1]].append(text)
+
+    def lines(self, anchor):
+        values = [' '.join(line.split()) for line in ''.join(self.blocks[anchor]).splitlines()]
+        return [item for line in values if line for item in (line, '')]
+
+
+def opening_exhibits(root, packet, key):
+    source = (root / '_source/poker/free-poker-learning-path.html').read_text(encoding='utf-8')
+    steps = source.split('<div class="starter-step">')
+    if len(steps) != 4:
+        raise ValueError('The opening activity needs three decisions')
+    packet += ['## Five-minute opening activity', '', 'Use pretend chips. Stay in the hand for as little as possible.', '']
+    for n, step in enumerate(steps[1:], 1):
+        question, *choices = step.split('<nav', 1)[0].split('<details name="starter-')
+        if len(choices) != 3:
+            raise ValueError('Check the three options for each opening decision')
+        packet += [f'### Start-{n}', '', *ReferenceText(question.split('<dl>', 1)[0], 'start').lines]
+        key += [f'## Start-{n}', '']
+        for choice in choices:
+            label = re.search(r'<summary>([^<]+)</summary>', choice)[1]
+            packet.append('- ' + label)
+            key += ['**' + label + '**', '', *ReferenceText(choice.split('</summary>', 1)[1].split('<button', 1)[0], 'start').lines]
+        packet.append('')
+    recall = re.search(r'<p><strong>Explain it back.</strong> ([^<]+)</p>', source)
+    packet += ['### Start-recall', '', recall[1], '']
+
+
+def checkpoint_exhibits(source, panels, packet, key):
+    exercises = {
+        'hand-b-turn-change': ['hand-b-turn-change-answer'],
+        'river-outcomes': ['river-outcomes-hint', 'river-outcomes-answer'],
+        'split-pot': ['split-pot-1', 'split-pot-2'],
+        'course-hand-same-share': ['course-hand-same-share-hint', 'course-hand-same-share-answer'],
+    }
+    packet += ['## Additional river and turn practice', '',
+               'Treat each exercise separately. Check the board, bet size and assumed frequencies before carrying numbers into the next task.', '']
+    for task, solutions in exercises.items():
+        packet += ['### ' + task, '']
+        if task == 'course-hand-same-share':
+            match = re.search(r'<h3 id="course-hand-same-share">([^<]+)</h3><p>([^<]+)</p>', source)
+            if not match:
+                raise ValueError('Missing expected-share prompt')
+            packet += [match[1], '', match[2], '']
+        else:
+            packet += panels.lines(task)
+        key += ['## ' + task, '']
+        for anchor in solutions:
+            key += panels.lines(anchor)
+
+
 def documents(root, scope):
     validate_scope(root, scope)
     rubric = read(root, FOLDER / 'rubric.json')['skills']
@@ -301,6 +384,8 @@ def documents(root, scope):
     course = read(root, '_source/poker/beginner-course.json')
     hands = read(root, '_source/poker/final-hands.json')['hands']
     evidence = audit(root)
+    checkpoint = (root / CHECKPOINT).read_text(encoding='utf-8')
+    panels = CheckpointPanels(checkpoint)
     packet = ['# Poker Foundations: independent teaching review', '', *stamp(scope),
               'Read README.md for the review protocol. Work through the prompts before opening answer-key.md. Use reference-text.md to inspect the complete source-article text. This is a reviewer packet with fictional examples, not a beginner outcome study.', '',
               'Card codes: T=ten, J=jack, Q=queen, K=king, A=ace; s=spades, h=hearts, d=diamonds, c=clubs. Candidates are separate alternatives.', '']
@@ -314,6 +399,7 @@ def documents(root, scope):
             'Use **unreviewed**, **accept**, **revise**, or **block** for each criterion. Record the exact task/anchor and your independent reason. An unreviewed row is incomplete. Acceptance requires all material mechanics issues and disagreements to be resolved, with the scope recorded. Do not average away a blocker.', '',
             '| Criterion | Status | Task/anchor and independent evidence | Issue ID |',
             '| --- | --- | --- | --- |']
+    opening_exhibits(root, packet, key)
     for i, (skill, lesson) in enumerate(zip(rubric, lessons), 1):
         if skill['id'] != f'S{i}' or skill['lesson'] != lesson['slug'] or not skill['tasks']:
             raise ValueError('Rubric does not match the course order')
@@ -338,6 +424,20 @@ def documents(root, scope):
             key += ['## ' + task, '']
             for paragraph in lesson[kind]['answer']: key.extend([paragraph, ''])
             if kind == 'attempt': key += [repair_exhibit(root, scope, lesson[kind]['repair']), '']
+        attempt = lesson['attempt']
+        packet += [f'### L{i}-R', '', 'Keep the facts from the independent attempt except for this change.', '',
+                   attempt['retry']['prompt'], '']
+        key += ['### Optional hints for the first attempt', '', *attempt['hints'], '',
+                f'## L{i}-R', '', attempt['retry']['answer'], '', '### Lesson glossary', '']
+        key += [f'- **{term}** · {definition}' for term, definition in lesson['terms'].items()] + ['']
+        if i % 2 == 0:
+            visit = lesson['visit_check']
+            packet += [f'### V{i // 2}', '']
+            case_text(packet, visit)
+            key += [f'## V{i // 2}', '']
+            for n, part in enumerate(visit['parts'], 1):
+                packet += [f'{n}. ' + part['prompt'], '']
+                key += [f'{n}. ' + part['answer'], '']
         packet += ['Before approving: inspect the full source article, its first-pass sections, and every repair destination for this skill. Record any confusing terms, missing assumptions or feedback that would let the misconception survive.', '']
     for hand in hands:
         packet += ['## ' + hand['title'], '', 'Six players start with 100 counters each. Blinds 1/2; no antes, fees, all-ins, side pots or prize effects. Seats: first seat, next seat, cutoff, button, small blind, big blind.',
@@ -352,9 +452,12 @@ def documents(root, scope):
             for url, label in stop['repairs']:
                 packet += [label + '. ' + repair_exhibit(root, scope, url), '']
             key += ['## ' + task, '']
+            key += ['**Hint** · ' + stop['hint'], '', '### Pot breakdown', '',
+                    *panels.lines('course-hand-' + task.lower() + '-pot'), '### Explanation', '']
             for paragraph in stop['answer']: key.extend([paragraph, ''])
         key += ['## ' + hand['id'].upper() + '-showdown', '', 'Opponent: ' + ', '.join(hand['opponent']) + '.', '']
         for paragraph in hand['ending']: key.extend([paragraph, ''])
+    checkpoint_exhibits(checkpoint, panels, packet, key)
     comparison_case = next(row for row in evidence['cases'] if row['task'] == 'AB-river-price')
     bet = comparison_case['bet_and_call']
     a, b = comparison_case['hands']
@@ -404,6 +507,9 @@ def documents(root, scope):
              '- Corrected commit, retest evidence and reviewer recheck:', '- Status (open / resolved / deferred with reason):', '',
              '## Final disposition', '', '- All 18 criteria inspected? (yes/no; list omissions):',
              '- Were the six full lesson articles, 12 short examples, eight final-hand stops, river price comparison, river call self-check and six guided scenes inspected? List omissions.',
+             '- Did you check the three opening decisions, all nine explanations and the recall question?',
+             '- List any lesson retries (L1-R through L6-R), glossary entries, hints or combined hands (V1 through V3) left unchecked.',
+             '- Verify the eight pot breakdowns, changed turn, 20 calls, split pots and equal-share comparison. Record missing or incorrect reasoning by task ID.',
              '- Open material issues:', '- Open teaching issues and proposed treatment:',
              '- Unresolved disagreements:', '- Accept this exact material scope / request revisions / incomplete:',
              '- Reviewer confirmation and date:',
@@ -449,7 +555,8 @@ def main():
     else:
         if args.material_commit: parser.error('--material-commit is only used with --write')
         check(ROOT)
-    print('PASS: six-skill packet, 18 review criteria and 29 mechanical evidence rows; human review pending.')
+    count = len(read(ROOT, FOLDER / 'mechanics.json')['cases'])
+    print(f'PASS: six-skill packet, 18 review criteria and {count} mechanical evidence rows; human review pending.')
 
 
 if __name__ == '__main__': main()

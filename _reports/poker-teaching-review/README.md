@@ -17,8 +17,13 @@ been supplied. This preparation does not close the cycle's human-review gate.
 2. Ask the reviewer to solve each attempt before opening
    [answer-key.md](answer-key.md). Then inspect the existing teaching explanation,
    feedback, full reference article and exact repair destinations. The review
-   covers all six lessons, 12 short examples, eight stops in two final hands,
-   and the six-scene guided hand. The twelve isolated checkpoint situations,
+   covers the five-minute opening activity, all six lessons, 12 short examples, eight stops in two final hands,
+   and the six-scene guided hand. Solve the six retries (L1-R through L6-R)
+   and the two questions in each combined hand (V1 through V3). Check the
+   glossary, hints and pot breakdowns in the key. Independently calculate the
+   changed turn, repeated calls, split pots and equal-share exercise. Those
+   four exercises reproduce the draft text and require a reviewer’s arithmetic.
+   The twelve isolated checkpoint situations,
    best-five lab, betting rehearsal, optional practice banks and other guides
    are outside this review's scope.
    Use the snapshot source links and readable exhibits to judge repair content.
@@ -55,8 +60,8 @@ conflicts. Playing experience alone does not establish teaching expertise.
 | [reference-text.md](reference-text.md) | Complete plain text of the six source articles, with links to the pinned originals |
 | [answer-key.md](answer-key.md) | Current feedback, repair links, recomputed ranks, candidate comparisons, ledgers and call prices |
 | [review-form.md](review-form.md) | Blank 18-criterion scorecard, issue/disagreement log and final disposition |
-| [scope.json](scope.json) | Material commit, 14 scoped input hashes, current TDA record, review-instrument hashes and packet fingerprint |
-| [mechanics.json](mechanics.json) | 28 reproducible mechanical evidence rows; no human approval or optimal-action score |
+| [scope.json](scope.json) | Material commit, 16 scoped input hashes, current TDA record, review-instrument hashes and packet fingerprint |
+| [mechanics.json](mechanics.json) | 32 reproducible mechanical evidence rows; no human approval or optimal-action score |
 | [rubric.json](rubric.json) | Authored acceptance criteria, misconception checks and cross-task mappings |
 | [build_packet.py](build_packet.py) | Standard-library generator and stale-packet check; no network requests |
 
@@ -68,19 +73,19 @@ conflicts. Playing experience alone does not establish teaching expertise.
 
 - The checkpoint now compares two river calls that cost the same. The final pot is 35 counters in Hand A and 42 in Hand B. [Checkpoint comparison](https://nolankido.com/poker/beginner-checkpoint/#course-hand-call-comparison)
 
-The packet has 18 rubric criteria and 29 mechanical evidence rows. Use the
+The packet has 18 rubric criteria and 32 mechanical evidence rows. Use the
 new blank form for this snapshot. The earlier packet is available in the
 [October release](https://github.com/nolankido/nolankido.github.io/tree/b923b06d4bc67ceb2ff1058262e219c996659c05/_reports/poker-teaching-review).
 
 The scope includes the course configuration, all six article sources, the
-overview and checkpoint sources, and their three teaching renderers. It pins the
+overview and checkpoint sources, the generated checkpoint page and three teaching renderers. It pins the
 TDA record separately, so refreshing an unrelated resource review does not
-invalidate this course review. Site chrome and unrelated pages are outside the
-teaching scope. The named material commit remains the source of truth for the
+invalidate this course review. The checkpoint is pinned in full, so even layout changes there require
+a fresh snapshot. Unrelated pages remain outside the teaching scope. The named material commit remains the source of truth for the
 exhibits, even as this repository moves forward.
 
 The card evaluator enumerates five-card selections independently of the site's
-renderers. It recomputes the 12 short examples, eight final-hand stops, two
+renderers. It recomputes the 12 short examples, three combined hands, eight final-hand stops, two
 showdowns, the river price comparison and six guided scenes. Numeric final-hand fields are checked for
 monotonic contributions, current-round calls, river reconciliation, winner and
 ending-stack conservation. The guided states and ending must preserve 600 counters.
@@ -130,7 +135,7 @@ material. Then use its full SHA:
 python _reports/poker-teaching-review/build_packet.py --write --material-commit FULL_COMMIT_SHA
 ```
 
-The writer compares all 14 inputs and the TDA record with that actual Git
+The writer compares all 16 inputs and the TDA record with that actual Git
 revision before naming it. It emits a new fingerprint and a blank, pending
 review form. Do not overwrite the only copy of a completed private review when
 preparing another draft. Check the rubric mappings and generated diffs, then

@@ -1,9 +1,10 @@
 {
   "version": 1,
-  "material_commit": "2b118f1460c9c74915af5cc74b09e0f16338dbb2",
+  "material_commit": "d12289e03e0bac0e2ec458f7c753972152991556",
   "prepared_utc": "2026-12-17",
   "human_review": "pending",
   "source_files": {
+    "poker/beginner-checkpoint/index.html": "d119160f1487d0635ef8cb5a96f1ce8bbbad6da334627b9cca6a0856d8045c9e",
     "_source/poker/beginner-course.json": "99246f90e90d074262005b871693b8f43fbfb4f198a8b6ea37ec65f13eda42e4",
     "_source/poker/course-lessons.json": "9b8ca0dde0904e86fadc9df6405cfd56919b275ee4ac2c7e38ae31cef8fea118",
     "_source/poker/final-hands.json": "64a2e870b87e59dcba692d49b5664b38ba4e86d8996bae46d69a271b922a0869",
@@ -41,8 +42,8 @@
   },
   "instrument_files": {
     "rubric.json": "1183b1f564d918f6447a03f88284897b4b8fe37d36dfb3e307d39db56041a8c8",
-    "README.md": "5e23af6a65e28c7771adecd1b762e595060f8cd7c5ff68ffc340be138c2e073b",
-    "build_packet.py": "61afa5cf003662348cf80711696f07a93957f6c9e32f4521d49c945f2f02185d"
+    "README.md": "3c5ec1f46502653d35872cbcebab0f216d094b1bb04cc7c62b717ecf20311794",
+    "build_packet.py": "67775cdb494e82b9d5e4296b0822da7f42737c35da5bf88ee335a888e1b449c6"
   },
-  "fingerprint": "b4ec7fc1fd39ebd0d18dbbd5a8b1519641f0aece29ff84f3983081f25dce5886"
+  "fingerprint": "310adbe36b9b9dc0d869eb29b96b9f40059885cf6c420d95f35c724cf3177118"
 }
