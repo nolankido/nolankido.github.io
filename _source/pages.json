@@ -97,13 +97,13 @@
     "id": "ai-in-real-life",
     "path": "/ai-in-real-life/",
     "title": "AI in Real Life: Projects and Evidence",
-    "seo_title": "AI in Real Life: Practical AI Case Studies | Nolan Kido",
-    "description": "Explore practical AI case studies from Nolan Kido: verified website work, bounded business prototypes, publishing checks and creator workflows, with evidence and limits.",
+    "seo_title": "AI in Real Life: Everyday Examples and Prompts | Nolan Kido",
+    "description": "Try a dinner planning prompt with Nolan Kido, spot a scheduling mistake and see how he checks AI work on poker videos, websites and customer replies.",
     "kicker": "Practical AI / Public case portfolio",
     "section": "technology",
     "source": "ai-in-real-life.html",
-    "updated": "2026-11-20",
-    "revision": "Documented two organizer-published Wild West rules and prepared an unsent privacy-conscious venue records request for the Portland Meadows event, keeping outcomes attributed."
+    "updated": "2026-12-17",
+    "revision": "Added a fictional dinner scheduling exercise and a reusable prompt. Distinguished the timing example from the recorded Dinner on Time simulation."
   },
   {
     "id": "contact",
