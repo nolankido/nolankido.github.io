@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "material_commit": "dce2c2ba5657ec1ce6b8e75c50e9564b774e9545",
+  "material_commit": "f390d58eed2c475e816163adb669b9da000346c8",
   "prepared_utc": "2026-12-17",
   "human_review": "pending",
   "source_files": {
@@ -12,7 +12,7 @@
     "_source/poker/beginner-learning-path.html": "6f5533fbaec1bf95fc869e49d67a7125d566d564cf09cf364209042b0ba18d17",
     "_scripts/poker_course.py": "1ac8b268eaadc662ed4f187d04cef46c07e26b56e511bddac52273da355288df",
     "_scripts/poker_lessons.py": "c888b6e8f1723684d461a98f049c32c8ccbb099628987a8ee23535bb17c5316d",
-    "_scripts/poker_final_hands.py": "5fbc3e2f64fbb682162ff057ba636efdc7431e7af32facd35424578ffcf8cee0",
+    "_scripts/poker_final_hands.py": "2496b9f9d4d4f052f24ca6e4bc3f7e2fba7464535a277138a315cbb76f0f0fdf",
     "_source/poker/first-decisions.html": "d3cb4a41627b6406c30d6d5f2723a4722121db837a87b661a582fb4609c354f1",
     "_source/poker/starting-hand-decisions.html": "59978d52076151e577930189fc3cb2c1f3fc3ea81e9176d65bdf5cc5912356c9",
     "_source/poker/first-flop-decisions.html": "42daabd4204d4c3d3e5617fde7328e6652d119f3fc507866f92af9fd53f61dda",
@@ -44,5 +44,5 @@
     "README.md": "5e23af6a65e28c7771adecd1b762e595060f8cd7c5ff68ffc340be138c2e073b",
     "build_packet.py": "61afa5cf003662348cf80711696f07a93957f6c9e32f4521d49c945f2f02185d"
   },
-  "fingerprint": "19951db4bcb2316c8af2c1ec5caf535ccd985470fb6e9cde8c63891af2f0044e"
+  "fingerprint": "4a0d47f18f1921977e081b9e5e3f13668851be5ada2eb145f026f94d98a86dd8"
 }
