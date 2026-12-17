@@ -148,21 +148,35 @@ class ReplyTimeBreakEvenTests(unittest.TestCase):
             self.assertEqual({key: data[key] for key in ("usual", "changed", "net", "breakEven", "firstSaving")},
                              {"usual": 6000, "changed": 7500, "net": -1500, "breakEven": 25, "firstSaving": 26})
 
+    def test_email_review_break_even_matches_repeated_task(self):
+        from time_examples import EXAMPLES
+        manual, assisted, review, count, setup, upkeep = map(int, dict(EXAMPLES)["Repeated task"])
+        self.assertEqual(review, 7)
+        example = self.public.split('id="email-summary-time">', 1)[1].split('</section>', 1)[0]
+        self.assertIn('href="/technology/check-ai-summary/#email-summary"', example)
+        self.assertIn('href="#time-workspace"', example)
+        self.assertIn('fictional example', example)
+        self.assertIn('9 minutes 30 seconds', example)
+        for minutes, net in ((9, 3), (9.5, 0), (10, -3)):
+            total = count * (assisted + minutes) + setup + upkeep
+            self.assertEqual(count * manual - total, net)
+            self.assertIn(f'{total:g} minutes', example)
+
     def test_existing_canonical_and_dated_search_copy(self):
         records = json.loads((ROOT / "_source/pages.json").read_text())
         case = next(p for p in records if p["path"] == ROUTE)
-        self.assertEqual(case["updated"], "2026-11-18")
+        self.assertEqual(case["updated"], "2026-12-17")
         self.assertIn("source-bounded review-reply example", case["description"])
         self.assertIn('<link rel="canonical" href="' + URL + '">', self.public)
         schemas = [json.loads(text) for text in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.public, re.S)]
         webpages = [s for s in schemas if s.get("@type") == "WebPage"]
         self.assertEqual(len(webpages), 1)
-        self.assertEqual(webpages[0]["dateModified"], "2026-11-18")
+        self.assertEqual(webpages[0]["dateModified"], "2026-12-17")
         self.assertEqual(webpages[0]["url"], URL)
         sitemap = ET.fromstring((ROOT / "sitemap.xml").read_text())
         matching = [node for node in sitemap if node.findtext("{*}loc") == URL]
         self.assertEqual(len(matching), 1)
-        self.assertEqual(matching[0].findtext("{*}lastmod"), "2026-11-18")
+        self.assertEqual(matching[0].findtext("{*}lastmod"), "2026-12-17")
 
     def test_source_drifts_and_inflated_outcomes_fail_closed(self):
         mutations = (
