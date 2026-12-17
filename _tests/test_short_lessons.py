@@ -130,6 +130,8 @@ class ShortLessonTests(unittest.TestCase):
         self.assertIn('Qh means queen of hearts', sheet)
         for lesson in self.lessons:
             self.assertIn(lesson['attempt']['prompt'], sheet)
+            for hint in lesson['attempt']['hints']:
+                self.assertNotIn(hint, sheet)
             for answer in lesson['attempt']['answer']:
                 self.assertNotIn(answer, sheet)
         doc = html5lib.parse(self.outputs[Path('poker/free-poker-learning-path/index.html')], namespaceHTMLElements=False)
@@ -145,12 +147,18 @@ class ShortLessonTests(unittest.TestCase):
             self.assertIn(['lesson-reference', 'Full explanation and more examples'], index[route])
             text = ' '.join(s['text'] for s in poker_finder.guide_sections(ROOT, next(p for p in pages if p['path'] == route), {}))
             self.assertIn(lesson['idea'], text)
+            for hint in lesson['attempt']['hints']:
+                self.assertNotIn(hint, text)
             for answer in lesson['attempt']['answer']:
                 self.assertNotIn(answer, text)
 
     def test_malformed_lessons_fail_instead_of_publishing_broken_exercises(self):
         original = json.loads((ROOT / poker_lessons.DATA).read_text())
         variants = []
+        for invalid in ([], ['Only one'], ['Same', 'Same'], ['', 'Next']):
+            bad = deepcopy(original)
+            bad['lessons'][0]['attempt']['hints'] = invalid
+            variants.append(bad)
         bad = deepcopy(original); bad['version'] = 2; variants.append(bad)
         bad = deepcopy(original); bad['lessons'].reverse(); variants.append(bad)
         bad = deepcopy(original); bad['lessons'][0]['worked']['cards'][0]['values'][0] = '1s'; variants.append(bad)

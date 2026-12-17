@@ -201,6 +201,20 @@ def river_practice_route(page, origin, width):
     reflow(page)
 
 
+def check_hints(page, index):
+    hint = page.locator('.course-hint')
+    first, second = SHORT[index]['attempt']['hints']
+    expect(hint.locator('p:visible')).to_have_count(0)
+    enter(page, hint.locator(':scope > summary'))
+    expect(hint.locator('p:visible')).to_have_text(first)
+    expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+    enter(page, hint.locator('details summary'))
+    expect(hint.locator('p:visible')).to_have_text([first, second])
+    expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+    reflow(page)
+    enter(page, hint.locator(':scope > summary'))
+
+
 def reveal_short_answer(page):
     # Same-document section navigation preserves native disclosure state.
     answer = page.locator('#course-lesson-answer')
@@ -360,6 +374,7 @@ def main():
                     if index == 1:
                         check_position_maps(page, shots, width)
                         report['position_maps'] += 1
+                    check_hints(page, index)
                     enter(page, first.locator('#course-lesson-answer > summary'))
                     expect(first.locator('#course-lesson-answer > div')).to_be_visible()
                     if index == 1:
@@ -464,6 +479,7 @@ def main():
                         check_position_maps(native)
                         report['position_maps'] += 1
                     expect(native.locator('#course-lesson-answer > div')).to_be_hidden()
+                    check_hints(native, index)
                     enter(native, native.locator('#course-lesson-answer > summary'))
                     expect(native.locator('#course-lesson-answer > div')).to_be_visible()
                     enter(native, native.locator('.course-lesson-next a.button'))

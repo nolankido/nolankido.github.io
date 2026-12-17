@@ -37,6 +37,11 @@ def load(root, slugs):
                 raise ValueError('Short lessons need teaching, examples and explained attempts')
         if not lesson['attempt']['prompt'].strip():
             raise ValueError('Each attempt needs a learner explanation prompt')
+        hints = lesson['attempt'].get('hints')
+        if (not isinstance(hints, list) or len(hints) != 2
+                or any(not isinstance(h, str) or not h.strip() for h in hints)
+                or hints[0] == hints[1] or any(h in lesson['attempt']['answer'] for h in hints)):
+            raise ValueError('Each practice question needs two distinct hints before the answer')
         for case in [lesson['worked'], lesson['attempt']]:
             if lesson['slug'] == 'starting-hand-decisions' and 'table' not in case:
                 raise ValueError('Both position examples need their six-seat map')
@@ -104,6 +109,10 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<section class="course-lesson-model" aria-labelledby="course-lesson-model"><h3 id="course-lesson-model">2. Follow a worked example</h3>' + case_display(lesson['worked'], card_renderer) + paragraphs(lesson['worked']['answer']) + position_orders(lesson['worked'].get('table')) + '</section>'
             '<section class="course-lesson-attempt" aria-labelledby="course-lesson-try"><h3 id="course-lesson-try">3. Explain a changed situation</h3>' + case_display(attempt, card_renderer) +
             '<p><strong>Your task:</strong> ' + escape(attempt['prompt']) + '</p><p>Say your explanation or write it on paper before opening the answer.</p>'
+            '<details id="course-lesson-hint" class="poker-details course-hint" data-reading-optional="true"><summary>Need a hint?</summary><div>'
+            '<p>' + escape(attempt['hints'][0]) + '</p>'
+            '<details><summary>Show a second hint</summary><div><p>' + escape(attempt['hints'][1]) + '</p></div></details>'
+            '</div></details>'
             '<details class="poker-details" id="course-lesson-answer"><summary>Check your explanation</summary><div>' + paragraphs(attempt['answer']) + position_orders(attempt.get('table')) +
             '<p><a href="' + escape(attempt['repair'], quote=True) + '">Revisit the exact explanation</a> if your reason differed, then close this answer and explain what changed.</p></div></details></section>'
             '<p class="course-lesson-recall"><strong>Before you move on:</strong> ' + escape(lesson['recall']) + ' If that is still difficult, use the repair link or pause and return. Your explanation stays with you.</p>'
