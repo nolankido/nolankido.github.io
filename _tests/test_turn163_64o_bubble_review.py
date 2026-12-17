@@ -132,10 +132,10 @@ class BubbleHandReviewTests(unittest.TestCase):
                          poker_finder.GuideText(stripped).sections)
         self.assertEqual(poker_reading.VisibleHeadings(self.source).headings,
                          poker_reading.VisibleHeadings(stripped).headings)
-        self.assertEqual(len(poker_reading.VisibleHeadings(self.source).headings), 6)
-        self.assertEqual(poker_library.minutes(self.source), 4)
-        self.assertIn('class="reader-outline-count">6 sections', self.public)
-        self.assertIn("About 4 min read", self.public)
+        self.assertEqual(len(poker_reading.VisibleHeadings(self.source).headings), 7)
+        self.assertEqual(poker_library.minutes(self.source), 6)
+        self.assertIn('class="reader-outline-count">7 sections', self.public)
+        self.assertIn('reading-times">About 6 min read', self.public)
         self.assertEqual(build.build_outputs()[Path("poker/reviewing-a-hand/index.html")],
                          self.public)
 
@@ -153,15 +153,15 @@ class BubbleHandReviewTests(unittest.TestCase):
         pages = json.loads((ROOT / "_source/pages.json").read_text(encoding="utf-8"))
         record = next(p for p in pages if p["path"] == GUIDE)
         self.assertEqual(record["date"], "2026-10-05")
-        self.assertEqual(record["updated"], "2026-11-16")
+        self.assertEqual(record["updated"], "2026-12-17")
         schema = json.loads(re.search(
             r'<script type="application/ld\+json">([\s\S]*?)</script>', self.public
         ).group(1))
-        self.assertEqual(schema["dateModified"], "2026-11-16")
+        self.assertEqual(schema["dateModified"], "2026-12-17")
         sitemap = ET.fromstring((ROOT / "sitemap.xml").read_text(encoding="utf-8"))
         ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
         dates = {node.findtext(ns + "loc"): node.findtext(ns + "lastmod") for node in sitemap}
-        self.assertEqual(dates["https://nolankido.com" + GUIDE], "2026-11-16")
+        self.assertEqual(dates["https://nolankido.com" + GUIDE], "2026-12-17")
 
     def test_counterfactual_mutations_cannot_claim_a_solver_or_showdown_ahead_of_time(self):
         wrongs = (

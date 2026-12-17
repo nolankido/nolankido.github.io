@@ -105,6 +105,15 @@ def render() -> str:
         }},
     })
     prefix = prefix[:match.start(1)] + json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c") + prefix[match.end(1):]
+    # These long companion pages have deep fragment links. Start the Latin
+    # body and heading fonts before stylesheets to limit late anchor shifts.
+    charset = '<meta charset="utf-8">'
+    prefix = replace_once(
+        prefix, charset,
+        charset + '\n'
+        '  <link rel="preload" href="/assets/fonts/sourceserif4-382475f38242.woff2" as="font" type="font/woff2" crossorigin>\n'
+        '  <link rel="preload" href="/assets/fonts/schibstedgrotesk-4c8b93f431d4.woff2" as="font" type="font/woff2" crossorigin>'
+    )
     # Fingerprint this standalone-only asset with its Git blob identifier.
     # The main site generator and all other Poker pages remain unchanged.
     asset = HAND_REVIEW_CSS.read_bytes()

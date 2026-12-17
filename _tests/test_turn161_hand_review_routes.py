@@ -75,7 +75,22 @@ class DocumentedHandReviewRouteTests(unittest.TestCase):
         self.assertIn("Linked tournament accounts report outcomes", self.source)
         self.assertIn("The button faces 5 BB more to call, not 7 BB", self.source)
         self.assertEqual(self.source.count('id="pot-ledger"'), 1)
-        self.assertEqual(self.html.count('class="reader-outline-count">6 sections'), 1)
+        self.assertEqual(self.html.count('class="reader-outline-count">7 sections'), 1)
+
+    def test_after_play_ai_example_uses_the_existing_fictional_ledger(self):
+        self.assertEqual(self.html.count('id="ai-hand-review"'), 1)
+        self.assertIn('href="#ai-hand-review"', self.source)
+        exercise = self.source.split('id="ai-hand-review"', 1)[1].split('<h2', 1)[0]
+        self.assertIn('deliberately flawed sample', exercise)
+        self.assertIn('<summary>Show the two mistakes</summary>', exercise)
+        answer = exercise.split('<summary>Show the two mistakes</summary>')[1].split('</details>')[0]
+        self.assertIn(f'7 − 2 = {7 - 2} BB', answer)
+        self.assertIn(f'5.5 + 2 + 7 = {5.5 + 2 + 7} BB', answer)
+        self.assertIn('href="#pot-ledger"', answer)
+        self.assertIn('hand is unknown', answer)
+        self.assertIn('remove names, account details', exercise)
+        self.assertIn('href="/technology/ai-poker-video-evidence/#poker-ai-draft"', exercise)
+        self.assertNotIn('<form', exercise)
 
     def test_review_links_resolve_to_original_hand_exercises(self):
         for url in HAND_LINKS:
@@ -96,28 +111,28 @@ class DocumentedHandReviewRouteTests(unittest.TestCase):
                          poker_finder.GuideText(stripped).sections)
         self.assertEqual(poker_reading.VisibleHeadings(s).headings,
                          poker_reading.VisibleHeadings(stripped).headings)
-        self.assertEqual(len(poker_reading.VisibleHeadings(s).headings), 6)
-        self.assertEqual(poker_library.minutes(s), 4)
+        self.assertEqual(len(poker_reading.VisibleHeadings(s).headings), 7)
+        self.assertEqual(poker_library.minutes(s), 6)
         css = (ROOT / "assets/poker.css").read_text(encoding="utf-8")
         self.assertIn(".poker-jump a { display:inline-flex; align-items:center; min-height:44px; }", css)
 
     def test_modification_and_publication_dates_remain_consistent(self):
         page = next(p for p in self.pages if p["path"] == GUIDE)
         self.assertEqual(page["date"], "2026-10-05")
-        self.assertEqual(page["updated"], "2026-11-16")
+        self.assertEqual(page["updated"], "2026-12-17")
         schema = json.loads(re.search(
             r'<script type="application/ld\+json">([\s\S]*?)</script>', self.html
         ).group(1))
         self.assertEqual(schema["url"], "https://nolankido.com" + GUIDE)
-        self.assertEqual(schema["dateModified"], "2026-11-16")
-        self.assertIn('Updated <time datetime="2026-11-16">November 16, 2026</time>', self.html)
+        self.assertEqual(schema["dateModified"], "2026-12-17")
+        self.assertIn('Updated <time datetime="2026-12-17">December 17, 2026</time>', self.html)
         self.assertIn("Published October 5, 2026", self.source)
         self.assertIn("Updated October 7", self.source)
         sitemap = ET.fromstring((ROOT / "sitemap.xml").read_text(encoding="utf-8"))
         ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
         dates = {item.findtext(ns + "loc"): item.findtext(ns + "lastmod")
                  for item in sitemap}
-        self.assertEqual(dates["https://nolankido.com" + GUIDE], "2026-11-16")
+        self.assertEqual(dates["https://nolankido.com" + GUIDE], "2026-12-17")
 
     def test_main_generator_reproduces_the_published_page(self):
         built = build.build_outputs()

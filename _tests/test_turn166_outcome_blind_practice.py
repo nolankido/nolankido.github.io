@@ -150,10 +150,10 @@ class OutcomeBlindPracticeTests(unittest.TestCase):
                          poker_finder.GuideText(stripped).sections)
         self.assertEqual(poker_reading.VisibleHeadings(self.guide).headings,
                          poker_reading.VisibleHeadings(stripped).headings)
-        self.assertEqual(len(poker_reading.VisibleHeadings(self.guide).headings), 6)
-        self.assertEqual(poker_library.minutes(self.guide), 4)
-        self.assertIn('class="reader-outline-count">6 sections', self.public)
-        self.assertIn("About 4 min read", self.public)
+        self.assertEqual(len(poker_reading.VisibleHeadings(self.guide).headings), 7)
+        self.assertEqual(poker_library.minutes(self.guide), 6)
+        self.assertIn('class="reader-outline-count">7 sections', self.public)
+        self.assertIn('reading-times">About 6 min read', self.public)
         self.assertEqual(build.build_outputs()[Path("poker/reviewing-a-hand/index.html")],
                          self.public)
         for path in ("poker-hand-review-example-ak.md",

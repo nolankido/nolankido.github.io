@@ -109,16 +109,33 @@ def main() -> None:
                         int(not request.url.startswith(BASE + "/"))
                     ),
                 )
+                page.goto(BASE + "/poker/reviewing-a-hand/")
+                page.locator('.poker-jump a[href="#ai-hand-review"]').click()
+                expect(page.locator("#ai-hand-review")).to_be_in_viewport()
+                summary = page.get_by_text("Show the two mistakes", exact=True)
+                page.keyboard.press("Tab")
+                expect(summary).to_be_focused()
+                page.keyboard.press("Enter")
+                ledger = page.locator('.poker-details a[href="#pot-ledger"]')
+                expect(ledger).to_be_visible()
+                page.keyboard.press("Tab")
+                expect(ledger).to_be_focused()
+                page.keyboard.press("Enter")
+                expect(page.locator("#pot-ledger")).to_be_in_viewport()
+                assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+                page.locator('a[href="/technology/ai-poker-video-evidence/#poker-ai-draft"]').click()
+                expect(page.locator("#poker-ai-draft")).to_be_in_viewport()
                 for route, target, lesson in CASES:
                     page.goto(BASE + route + "#" + target, wait_until="load")
                     # Font loading can alter anchor placement after the load event.
                     page.evaluate("async () => { await document.fonts.ready; }")
                     details = page.locator("#" + target)
                     summary = details.locator("summary")
-                    next_link = details.locator("xpath=following-sibling::p[1]/a")
+                    next_link = details.locator(f"xpath=following-sibling::p[1]/a[@href='{lesson}']")
                     expect(summary).to_be_visible()
                     expect(next_link).to_be_visible()
                     assert not details.evaluate("e => e.open")
+                    expect(details).to_be_in_viewport()
                     anchor_arrival(page, width, details)
                     report["header_safe_arrivals"] += 1
                     # Seed the next known tabbable control, then test a real
