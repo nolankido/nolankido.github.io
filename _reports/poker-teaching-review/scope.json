@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "material_commit": "378e46301bfbef60c645252af927508868502ef6",
+  "material_commit": "a15a80e19929742b80df8a952fc201a5bf8fe798",
   "prepared_utc": "2026-12-17",
   "human_review": "pending",
   "source_files": {
     "_source/poker/beginner-course.json": "99246f90e90d074262005b871693b8f43fbfb4f198a8b6ea37ec65f13eda42e4",
-    "_source/poker/course-lessons.json": "1229c6a9ae23877529916133b64a8a372e3d2acbb0592fad5a8256330df65b52",
+    "_source/poker/course-lessons.json": "9b8ca0dde0904e86fadc9df6405cfd56919b275ee4ac2c7e38ae31cef8fea118",
     "_source/poker/final-hands.json": "82cc67cdc3fee7443ac001080dc37688f22ee82e67cc55e919b90c80da7bf04c",
     "_source/poker/free-poker-learning-path.html": "381cd5815df8139f06fce31f8b216daa7bbcde64922933d1543230855d508cdc",
     "_source/poker/beginner-checkpoint.html": "9a8b54c18684c1261b26b11e65b2367462440135b1f463aab8ac0aeb0a128d4e",
     "_source/poker/beginner-learning-path.html": "6f5533fbaec1bf95fc869e49d67a7125d566d564cf09cf364209042b0ba18d17",
-    "_scripts/poker_course.py": "a75e52f425ed8c784c10262575d24758f846aef8c40624f6d2dfdc64aaf7e26c",
-    "_scripts/poker_lessons.py": "af5a53ecfd5d80d2250f106885fbff1c1ec8931584358ae1f46ee39ac38fb2d3",
+    "_scripts/poker_course.py": "1ac8b268eaadc662ed4f187d04cef46c07e26b56e511bddac52273da355288df",
+    "_scripts/poker_lessons.py": "c888b6e8f1723684d461a98f049c32c8ccbb099628987a8ee23535bb17c5316d",
     "_scripts/poker_final_hands.py": "eca756e74d2279251555061436b3b4ceadd4cad82e1fd8848eec2b110e9f97f2",
     "_source/poker/first-decisions.html": "d3cb4a41627b6406c30d6d5f2723a4722121db837a87b661a582fb4609c354f1",
     "_source/poker/starting-hand-decisions.html": "59978d52076151e577930189fc3cb2c1f3fc3ea81e9176d65bdf5cc5912356c9",
@@ -44,5 +44,5 @@
     "README.md": "5e23af6a65e28c7771adecd1b762e595060f8cd7c5ff68ffc340be138c2e073b",
     "build_packet.py": "61afa5cf003662348cf80711696f07a93957f6c9e32f4521d49c945f2f02185d"
   },
-  "fingerprint": "0ac1021db93d384a2a8d5aaef3b44d010b444ea9c200f144cb3b21011cda7217"
+  "fingerprint": "1e93bd6ba6f17d523c8e7fb1e2141968a8e3c90c393a9fcea65a3a244d2c1ad3"
 }
