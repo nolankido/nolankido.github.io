@@ -219,6 +219,18 @@ def main():
                     expect(menu.locator('span[aria-current="page"]')).to_have_count(1)
                     expect(menu.locator('a[href="/poker/' + slug + '/"]')).to_have_count(0)
                     report['path_menus'] += 1
+                    check = page.locator('#course-visit-check')
+                    if index % 2 == 0:
+                        enter(page, check.locator(':scope > summary'))
+                        answers = check.locator('details')
+                        expect(check.locator('details[open]')).to_have_count(0)
+                        for part in (1, 0):
+                            enter(page, answers.nth(part).locator('summary'))
+                            expect(check.locator('details[open]')).to_have_count(1)
+                            expect(answers.nth(part).locator('a')).to_be_visible()
+                            enter(page, answers.nth(part).locator('summary'))
+                    else:
+                        expect(check).to_have_count(0)
                     terms = page.locator('#course-lesson-terms')
                     expect(terms.locator('dl')).to_be_hidden()
                     enter(page, terms.locator('summary'))
@@ -291,6 +303,11 @@ def main():
             offline.route('**/*', lambda r: r.continue_() if urlsplit(r.request.url).hostname == '127.0.0.1' else r.abort())
             static = offline.new_page(); static.goto(origin + ROUTE)
             course_route(static,origin,report,enhanced=False)
+            static.goto(origin + '/poker/starting-hand-decisions/')
+            enter(static, static.locator('#course-visit-check > summary'))
+            enter(static, static.locator('#course-visit-check details summary').first)
+            enter(static, static.locator('#course-visit-check details a').first)
+            expect(static.locator('#course-lesson-model')).to_be_in_viewport()
             static.goto(origin + '/poker/first-decisions/')
             enter(static, static.locator('#course-lesson-terms summary'))
             expect(static.locator('#course-lesson-terms dl')).to_contain_text('practice chip')

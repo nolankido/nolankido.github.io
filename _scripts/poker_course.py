@@ -153,7 +153,8 @@ def lesson_support(page, body, root):
     pause = ''
     if index % 2 == 1:
         following = f'lesson {index + 2}' if index + 1 < len(routes) else 'Hand A'
-        pause = (f'<p class="course-visit-end"><strong>End of visit {visit}.</strong> '
+        pause = poker_lessons.visit_check(short['visit_check'], visit, routes[index-1:index+1], cards)
+        pause += (f'<p class="course-visit-end"><strong>End of visit {visit}.</strong> '
                  f'You can pause here and start with {following} next time. '
                  f'<a href="{ROUTE}#course-visit-plan">See the four-visit plan</a> '
                  f'<a class="course-plan-next" href="/poker/study/#plan-visit-{visit + 1}">'

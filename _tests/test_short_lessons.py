@@ -123,6 +123,37 @@ class ShortLessonTests(unittest.TestCase):
             self.assertLess(best(weak + board), best(hero + board))
             self.assertGreater(best(strong + board), best(hero + board))
 
+    def test_visit_checks_pair_skills_and_keep_solutions_private(self):
+        finder = self.outputs[Path('poker/find/index.html')]
+        for index, lesson in enumerate(self.lessons):
+            source = self.outputs[Path('poker') / lesson['slug'] / 'index.html']
+            doc = html5lib.parse(source, namespaceHTMLElements=False)
+            panel = doc.find('.//details[@id="course-visit-check"]')
+            if index % 2 == 0:
+                self.assertIsNone(panel)
+                continue
+            self.assertNotIn('open', panel.attrib)
+            self.assertEqual(panel.get('data-reading-optional'), 'true')
+            for n, (part, answer) in enumerate(zip(lesson['visit_check']['parts'], panel.findall('div/details'), strict=True)):
+                self.assertIn(part['prompt'], ''.join(panel.itertext()))
+                self.assertNotIn('open', answer.attrib)
+                self.assertEqual(answer.findtext('div/p'), part['answer'])
+                self.assertNotIn(part['answer'], finder)
+                self.assertEqual(answer.find('.//a').get('href'), '/poker/' + self.slugs[index-1+n] + '/#course-lesson-model')
+        seat, river, purpose = [l['visit_check'] for l in self.lessons[1::2]]
+        self.assertIn(f'{5-1} more counters', seat['parts'][0]['answer'])
+        self.assertIn('big blind', seat['parts'][1]['answer'])
+        cards = [c for g in river['cards'] for c in g['values']]
+        self.assertEqual(sum(c.endswith('h') for c in cards[:5]), 4)
+        self.assertEqual(best(cards), (1, 8, 14, 13, 11))
+        self.assertIn(f'{15/(30+15+15):.0%}', river['parts'][1]['answer'])
+        hero, board = [g['values'] for g in purpose['cards']]
+        blocked, weak, strong = [g['values'] for g in purpose['candidates']]
+        self.assertEqual(set(blocked).intersection(hero + board), {'Qs'})
+        self.assertFalse(set(weak + strong).intersection(hero + board))
+        self.assertLess(best(weak + board), best(hero + board))
+        self.assertGreater(best(strong + board), best(hero + board))
+
     def test_retry_decisions_match_the_changed_cards_and_prices(self):
         cases = [lesson['attempt'] for lesson in self.lessons]
         answers = [case['retry']['answer'] for case in cases]
@@ -188,6 +219,10 @@ class ShortLessonTests(unittest.TestCase):
     def test_malformed_lessons_fail_instead_of_publishing_broken_exercises(self):
         original = json.loads((ROOT / poker_lessons.DATA).read_text())
         variants = []
+        for invalid in (None, {}, {'setup': ['Hand'], 'cards': [{}], 'parts': []}):
+            bad = deepcopy(original)
+            bad['lessons'][1]['visit_check'] = invalid
+            variants.append(bad)
         for invalid in (None, {}, ['Pot'], {' ': 'Chips'}, {'Pot': ' '}, {'Pot': 5}):
             bad = deepcopy(original)
             bad['lessons'][0]['terms'] = invalid

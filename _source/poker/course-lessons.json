@@ -33,6 +33,30 @@
     },
     {
       "slug": "starting-hand-decisions",
+      "visit_check": {
+        "setup": [
+          "Six players start with 100 counters each. The first three players fold. The button raises to 5. You posted the small blind of 1 and the big blind posted 2. It’s your turn."
+        ],
+        "cards": [
+          {
+            "label": "Your cards",
+            "values": [
+              "Ac",
+              "9c"
+            ]
+          }
+        ],
+        "parts": [
+          {
+            "prompt": "What would you pay to call? Could you check instead?",
+            "answer": "A call costs 4 more counters. Your 1 counts on this round, so you owe 5 − 1. You cannot check while you owe chips."
+          },
+          {
+            "prompt": "If you call, who acts next? If that player calls too, who acts first on the flop?",
+            "answer": "The big blind still has a turn. If the big blind calls, everyone left has matched 5. You act first on the flop as the first remaining player clockwise from the button."
+          }
+        ]
+      },
       "terms": {
         "Blinds": "Required bets made before players see their cards. With blinds of 1/2, the small blind puts in 1 chip and the big blind puts in 2.",
         "Post": "Put in a required payment. A posted blind counts toward that player’s preflop bet.",
@@ -94,6 +118,50 @@
     },
     {
       "slug": "turn-and-river-decisions",
+      "visit_check": {
+        "setup": [
+          "Only you and one opponent remain. Read the flop first, then add the turn and river. On the river your opponent bets 15 into 30. A call ends betting. Assume no fees or side pots."
+        ],
+        "cards": [
+          {
+            "label": "Your cards",
+            "values": [
+              "Ah",
+              "8h"
+            ]
+          },
+          {
+            "label": "Flop",
+            "values": [
+              "8c",
+              "5h",
+              "2h"
+            ]
+          },
+          {
+            "label": "Turn",
+            "values": [
+              "Js"
+            ]
+          },
+          {
+            "label": "River",
+            "values": [
+              "Kd"
+            ]
+          }
+        ],
+        "parts": [
+          {
+            "prompt": "On the flop, what have you made and what are you drawing to? What are your best five on the river?",
+            "answer": "You have a pair of eights and four hearts on the flop. Neither later card completes your flush. Your final five are 8-8-A-K-J."
+          },
+          {
+            "prompt": "What pot share breaks even on a river call? Does the pair tell you whether to call?",
+            "answer": "Calling adds 15 to the 45 already in the pot. You need 15 out of 60, or 25%, to break even in chips. To estimate your share, you also need to know which hands bet and how often."
+          }
+        ]
+      },
       "terms": {
         "Break-even": "An average gain of zero over many repetitions. Here the comparison is calling versus folding at this decision.",
         "Pot share": "The fraction of the final pot you receive. A two-way tie with equal claims gives each player half.",
@@ -155,6 +223,63 @@
     },
     {
       "slug": "betting-with-a-purpose",
+      "visit_check": {
+        "setup": [
+          "On the river your only opponent checks. You can check back or bet 6. Consider three possible holdings. Assume a pair of sevens would call and a pair of kings would fold."
+        ],
+        "cards": [
+          {
+            "label": "Your cards",
+            "values": [
+              "Qs",
+              "Jc"
+            ]
+          },
+          {
+            "label": "Board",
+            "values": [
+              "Qd",
+              "7h",
+              "4s",
+              "3c",
+              "2d"
+            ]
+          }
+        ],
+        "candidates": [
+          {
+            "label": "A",
+            "values": [
+              "Qs",
+              "9s"
+            ]
+          },
+          {
+            "label": "B",
+            "values": [
+              "7c",
+              "8d"
+            ]
+          },
+          {
+            "label": "C",
+            "values": [
+              "Kc",
+              "Kh"
+            ]
+          }
+        ],
+        "parts": [
+          {
+            "prompt": "Which holding can you rule out? Are the other two equally likely?",
+            "answer": "A uses the queen of spades in your hand. B and C are both possible. Seeing each once on a list tells you nothing about their relative frequency."
+          },
+          {
+            "prompt": "Compared with checking, what does a bet gain against B? What does it gain against C?",
+            "answer": "B has a weaker pair and calls, so betting earns 6 extra counters for value. C has a stronger pair and folds, so the bet wins a pot you would lose at showdown. That is the bluff benefit. These assumed responses do not describe every hand your opponent might hold."
+          }
+        ]
+      },
       "terms": {
         "Last to act": "Everyone else still in the hand has acted. If you bet, they get a chance to respond.",
         "Value bet": "A bet intended to earn more chips when weaker hands call.",

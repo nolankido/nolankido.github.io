@@ -28,7 +28,7 @@ def load(root, slugs):
     data = json.loads((root / DATA).read_text(encoding='utf-8'))
     if data.get('version') != 1 or [r['slug'] for r in data['lessons']] != list(slugs):
         raise ValueError('Short lessons must match the six canonical course lessons')
-    for lesson in data['lessons']:
+    for index, lesson in enumerate(data['lessons']):
         terms = lesson.get('terms')
         if (not isinstance(terms, dict) or not terms
                 or any(not isinstance(text, str) or not text.strip() for pair in terms.items() for text in pair)):
@@ -51,9 +51,18 @@ def load(root, slugs):
                 or any(not isinstance(h, str) or not h.strip() for h in hints)
                 or hints[0] == hints[1] or any(h in lesson['attempt']['answer'] for h in hints)):
             raise ValueError('Each practice question needs two distinct hints before the answer')
-        for case in [lesson['worked'], lesson['attempt']]:
-            if lesson['slug'] == 'starting-hand-decisions' and 'table' not in case:
-                raise ValueError('Both position examples need their six-seat map')
+        cases = [lesson['worked'], lesson['attempt']]
+        if index % 2:
+            check = lesson.get('visit_check')
+            if (not isinstance(check, dict) or not check.get('setup') or not check.get('cards')
+                    or not isinstance(check.get('parts'), list) or len(check['parts']) != 2
+                    or any(not isinstance(part, dict) or any(not isinstance(part.get(k), str) or not part[k].strip()
+                           for k in ('prompt', 'answer')) for part in check['parts'])):
+                raise ValueError('Each visit needs a hand and two explained questions')
+            cases.append(check)
+        if lesson['slug'] == 'starting-hand-decisions' and any('table' not in c for c in cases[:2]):
+            raise ValueError('Both position examples need their six-seat map')
+        for case in cases:
             if 'table' in case:
                 if lesson['slug'] != 'starting-hand-decisions':
                     raise ValueError('The six-seat preflop maps belong to the position lesson')
@@ -107,6 +116,19 @@ def case_display(case, card_renderer):
     groups = case.get('cards', []) + case.get('candidates', [])
     cards = '<div class="course-lesson-cards">' + ''.join('<div><p class="course-state-label">' + escape(g['label']) + '</p>' + card_renderer(g['values']) + '</div>' for g in groups) + '</div>' if groups else ''
     return paragraphs(case['setup']) + position_map(case.get('table')) + cards
+
+
+def visit_check(check, visit, lessons, card_renderer):
+    parts = []
+    for number, (part, lesson) in enumerate(zip(check['parts'], lessons, strict=True), 1):
+        url = '/poker/' + lesson['slug'] + '/#course-lesson-model'
+        parts.append(f'<p><strong>{number}.</strong> {escape(part["prompt"])}</p>'
+                     f'<details><summary>Check part {number}</summary><div><p>{escape(part["answer"])}</p>'
+                     f'<p><a href="{url}">Review the example from lesson {2 * visit - 2 + number}</a></p></div></details>')
+    return ('<details class="poker-details" id="course-visit-check" data-reading-optional="true">'
+            f'<summary>Visit {visit} practice · Use both lessons in one hand</summary><div>'
+            + case_display(check, card_renderer) + '<p>Try both questions before opening either answer.</p>'
+            + ''.join(parts) + '</div></details>')
 
 
 def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause):
