@@ -108,7 +108,7 @@ class Turn78PokerReaderHandoff(unittest.TestCase):
     def test_original_start_here_metadata_and_canonical_unmodified(self):
         pages = json.loads((ROOT / '_source/pages.json').read_text(encoding='utf-8'))
         start = next(p for p in pages if p['path'] == '/start-here/')
-        self.assertEqual(start['updated'], '2026-11-21')
+        self.assertEqual(start['updated'], '2026-12-17')
         self.assertEqual(self.public.count('<h1'), 1)
         self.assertIn(
             '<link rel="canonical" href="https://nolankido.com/start-here/">',

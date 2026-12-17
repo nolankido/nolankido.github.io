@@ -71,12 +71,24 @@ class Turn71StartHereReleasePath(unittest.TestCase):
         self.assertIn(f'href="{DOWNLOAD}"', self.case)
         self.assertTrue((ROOT / DOWNLOAD.lstrip('/')).is_file())
 
+    def test_intro_links_to_specific_exercises_before_task_list(self):
+        intro = self.public.split('id="start-intro-title"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('fictional examples', intro)
+        self.assertIn('after play', intro)
+        for route, target in (('poker/study', 'ai-poker-study'),
+                              ('technology/check-ai-summary', 'email-summary'),
+                              ('technology/ai-time-savings', 'email-summary-time')):
+            with self.subTest(route=route):
+                self.assertEqual(intro.count(f'href="/{route}/#{target}"'), 1)
+                page = (ROOT / route / 'index.html').read_text(encoding='utf-8')
+                self.assertEqual(page.count(f'id="{target}"'), 1)
+
     def test_original_canonical_and_dates_not_reinvented(self):
         self.assertIn('<link rel="canonical" href="https://nolankido.com/start-here/">',
                       self.public)
         pages = json.loads((ROOT / '_source/pages.json').read_text(encoding='utf-8'))
         record = next(p for p in pages if p['path'] == '/start-here/')
-        self.assertEqual(record['updated'], '2026-11-21')
+        self.assertEqual(record['updated'], '2026-12-17')
         self.assertEqual(self.public.count('<h1'), 1)
 
     def test_offline_browser_covers_five_routes_and_true_styles(self):
