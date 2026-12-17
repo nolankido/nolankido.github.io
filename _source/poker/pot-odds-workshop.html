@@ -6,7 +6,7 @@
     <h2 id="price-the-decision">The price is exact. The range usually is not.</h2>
     <p>A useful hand review has two different jobs: reconstruct the money and decide what the opponent could have. Do them in that order. You can be certain that a call costs five big blinds while remaining uncertain whether the hand has enough equity to call. Keeping those two levels of confidence separate is more useful than an impressive-looking percentage with missing assumptions.</p>
     <p>This workshop builds on <a href="/poker/poker-math/">the viewer's poker-math guide</a>. Work in chips or big blinds, but use the same unit throughout one calculation. Put earlier contributions inside the pot. Do not charge yourself for them a second time.</p>
-    <nav class="poker-jump" aria-label="Workshop sections"><a href="#call-price">Price a call</a><a href="#facing-a-raise">Facing a raise</a><a href="#draws">Draws and future bets</a><a href="#bluffs">Bluffing</a><a href="#review-output">Your review output</a></nav>
+    <nav class="poker-jump" aria-label="Workshop sections"><a href="#call-price">Price a call</a><a href="#facing-a-raise">Facing a raise</a><a href="#ai-pot-odds">Check AI pot odds</a><a href="#draws">Draws and future bets</a><a href="#bluffs">Bluffing</a><a href="#review-output">Your review output</a></nav>
     <h2 id="call-price">One definition prevents most mistakes.</h2>
     <p>Let <strong>P</strong> be the pot already in the middle when it is your turn, including the opponent's latest bet. Let <strong>C</strong> be the additional amount you must call. If your call closes the action and all of that pot is available to you, the final pot is P + C. The break-even equity is <strong>C / (P + C)</strong>.</p>
     <p>Here, equity means your expected fraction of that final pot, including your share of ties. With no future betting, no deductions and no tournament-prize adjustment, the value of calling relative to folding is <strong>equity × (P + C) − C</strong>. This is a chip-value calculation. <a href="/poker/tournament-equity/">Tournament equity</a> asks a different question.</p>
@@ -16,6 +16,19 @@
     <p>Start the street with 10 BB in the pot. You bet 4 BB. The opponent raises <em>to</em> 14 BB. The current pot contains 10 + 4 + 14 = 28 BB. You already contributed four on this street, so calling costs 14 − 4 = 10 BB. The final pot is 38 BB and the threshold is 10 / 38 = <strong>26.3%</strong>.</p>
     <p>Dividing 14 by the final pot would charge yourself twice for part of your original bet. Treating a raise to 14 as a raise by 14 changes the hand entirely. In a reconstructed vlog hand, write the word <em>to</em> next to the amount before building the graphic.</p>
     <details class="poker-details workshop-question"><summary>Check yourself: a bet of 2 BB is raised to 7 BB. What is still owed?</summary><div><p><strong>5 BB.</strong> The seven is the opponent's total contribution on this street, not seven more on top of your two. You still need the starting pot to calculate the percentage price. A correct call amount alone does not establish correct pot odds.</p></div></details>
+    <h2 id="ai-pot-odds">How do I check an AI pot odds calculation?</h2>
+    <p>Rebuild the pot from the bets. Divide the extra amount to call by the pot <em>after</em> you call. That gives the break-even equity if everyone goes straight to showdown, the entire pot is available to you and there’s no rake.</p>
+    <p>Try the <a href="/poker/reviewing-a-hand/#pot-ledger">fictional K-Q hand</a>. The flop starts with 5.5 BB. You bet 2 BB and the big blind raises to 7 BB. What went wrong in this deliberately flawed AI example?</p>
+    <blockquote><p><strong>Incorrect answer</strong> “There’s 14.5 BB in the pot. Calling costs 5 BB, so you need 5 ÷ 14.5 = 34.5% equity to break even.”</p></blockquote>
+    <details class="poker-details workshop-question">
+      <summary>Why the break-even figure is 25.6%</summary>
+      <div>
+        <p><strong>The call adds 5 BB to the pot.</strong> The sample got the price right (7 − 2 = 5 BB) but left that last 5 BB out of the total. The pot grows from 5.5 + 2 + 7 = 14.5 BB to 19.5 BB. The break-even equity is <strong>5 ÷ 19.5 ≈ 25.6%</strong>.</p>
+        <p>Here’s a second way to check. Imagine winning the 14.5 BB already out there 10 times and losing your 5 BB call 29 times. You win 145 BB and lose 145 BB. That’s break-even at 10 wins in 39 tries, or about 25.6%, assuming no ties.</p>
+        <p><strong>Would I call?</strong> The hand history leaves the opponent’s range open, and the turn and river could bring more bets. The price alone can’t tell me whether K-Q should continue.</p>
+      </div>
+    </details>
+    <p>For your own post-session review, try this <a href="/poker/reviewing-a-hand/#hand-review-prompt">hand history prompt</a>. Ask for the pot before and after the call on separate lines.</p>
     <h2 id="draws">Seeing two cards and paying for one are different contracts.</h2>
     <p>Suppose exactly nine of 47 unseen cards would complete a particular draw on the turn. The next-card probability is 9 / 47 = <strong>19.1%</strong>. If the same nine target cards remain relevant and you are guaranteed both remaining cards without another payment, the chance of hitting at least one is 1 − (38 / 47 × 37 / 46) = <strong>35.0%</strong>.</p>
     <p>Neither number is automatically your showdown equity. A completed flush can lose to a stronger hand; a pair might already be ahead; an opponent can improve too. The simple counting model also changes when additional dead cards are known. Its purpose is to make the assumptions visible.</p>
