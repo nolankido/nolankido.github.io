@@ -13,11 +13,12 @@
     "id": "start-here",
     "path": "/start-here/",
     "title": "A few good places to begin.",
-    "seo_title": "Start Here | Nolan Kido",
-    "description": "Choose a useful task or explore Nolan Kido's AI projects: customer replies, book continuity, and a cooking planner. Follow interests in life, poker, and creativity.",
+    "seo_title": "Start Here: Poker, Practical AI & Everyday Examples | Nolan Kido",
+    "description": "Explore Nolan Kido’s tournament poker and practical AI work. Try a hand review, check an email summary or measure how much time AI saves after review.",
     "kicker": "New here?",
     "source": "start-here.html",
-    "updated": "2026-11-21"
+    "updated": "2026-12-17",
+    "revision": "Linked the introduction to three exercises on poker hand reviews, email accuracy and AI time savings."
   },
   {
     "id": "find",

@@ -57,7 +57,11 @@ class ReleaseIntegrityTests(unittest.TestCase):
         page = next(p for p in pages if p["id"] == "start-here")
         page["updated"] = "2026-11-04"
         original = deepcopy(pages)
-        revised = search_entrypoints.metadata(pages, ROOT)
+        # Keep this fixture older than the content regardless of future search edits.
+        entries = search_entrypoints.load(ROOT, pages)
+        entries["start-here"]["updated"] = "2026-10-28"
+        with patch.object(search_entrypoints, "load", return_value=entries):
+            revised = search_entrypoints.metadata(pages, ROOT)
         self.assertEqual(next(p for p in revised if p["id"] == "start-here")["updated"],
                          "2026-11-04")
         self.assertEqual(pages, original)
