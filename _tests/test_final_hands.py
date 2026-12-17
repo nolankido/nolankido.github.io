@@ -110,6 +110,29 @@ class FinalHandTests(unittest.TestCase):
                 else:
                     self.assertNotIn('folded', ''.join(rows))
 
+    def test_original_calls_compare_twenty_results_with_folding(self):
+        prompts, hint, explanations = final.repeated_calls(self.hands)
+        source = self.outputs[build.output_path(final.ROUTE)]
+        doc = html5lib.parse(source, namespaceHTMLElements=False)
+        panel = doc.find('.//details[@id="course-hand-b"]//details[@id="river-outcomes"]')
+        self.assertEqual(panel.get('data-reading-optional'), 'true')
+        self.assertEqual([p.text for p in panel.findall('div/div/p')], prompts)
+        self.assertEqual(panel.findtext('div/details[@id="river-outcomes-hint"]/div/p'), hint)
+        self.assertEqual([p.text for p in panel.findall('div/details[@id="river-outcomes-answer"]/div/p')], explanations)
+        for i, (hand, wins, net) in enumerate(zip(self.hands, (5, 4), (35, -56), strict=True)):
+            pot = sum(hand['finish_paid'])
+            call = pot - sum(hand['stops'][-1]['paid'])
+            self.assertEqual(wins * pot - 20 * call, net)
+            self.assertEqual(hand['winner_seat'] == hand['hero_seat'], net < 0)
+            self.assertIn(f'{net:+d} chips, or {net / 20:+.2f} per call', explanations[i])
+        sheet = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
+        for prompt in prompts:
+            self.assertIn(prompt, sheet)
+        self.assertIn(final.ROUTE + '#river-outcomes-answer', sheet)
+        for hidden in [hint, *explanations]:
+            self.assertNotIn(hidden, sheet)
+            self.assertNotIn(hidden, self.outputs[Path('poker/find/index.html')])
+
     def test_one_ledger_carries_blinds_and_bets_through_all_four_rounds(self):
         for hand, pots, stacks, price in zip(self.hands, [[3,13,21,28], [9,21,28,42]], [[100,94,90,90], [99,94,87,87]], [Fraction(1,5), Fraction(1,4)]):
             self.assertEqual([sum(s['paid']) for s in hand['stops']], pots)
@@ -159,7 +182,9 @@ class FinalHandTests(unittest.TestCase):
         self.assertEqual(len(changes), 2)
         pots = [e for e in details if e.get('class') == 'poker-details course-pot']
         self.assertEqual(len(pots), 8)
-        self.assertEqual(len(details) - len(hints) - len(changes) - len(pots), 17)
+        outcomes = [e for e in details if e.get('id', '').startswith('river-outcomes')]
+        self.assertEqual(len(outcomes), 3)
+        self.assertEqual(len(details) - len(hints) - len(changes) - len(pots) - len(outcomes), 17)
         workbook = final.workbook(ROOT)
         self.assertFalse(any('open' in e.attrib for e in details))
         self.assertFalse(list(section.iter('input')) + list(section.iter('textarea')) + list(section.iter('button')))

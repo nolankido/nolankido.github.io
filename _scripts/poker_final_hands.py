@@ -104,6 +104,42 @@ def paragraphs(values):
     return ''.join('<p>' + escape(value) + '</p>' for value in values)
 
 
+def repeated_calls(hands):
+    """Compare the original river decisions against folding under hypothetical win rates."""
+    prompts = ['Imagine 20 versions of each river decision. Keep the original bets and vary the opponent’s cards. '
+               'Assume no ties or fees. The win counts below are invented for practice.']
+    answers = []
+    for hand, wins in zip(hands, (5, 4), strict=True):
+        label = 'Hand ' + hand['id'].upper()
+        river = hand['stops'][-1]
+        pot = sum(river['paid'])
+        call = river['wager'] - river['street_paid']
+        losses = 20 - wins
+        net = wins * pot - losses * call
+        prompts.append(f'{label} · The pot holds {pot} chips including the bet. Calling costs {call}. You win {wins} times and lose {losses}.')
+        answers.append(f'{label} · {wins} wins × {pot} chips = {wins * pot} gained. '
+                       f'{losses} losses × {call} chips = {losses * call} lost. '
+                       f'Total versus folding = {net:+d} chips, or {net / 20:+.2f} per call.')
+    prompts.append('Compared with folding every time, how many chips would each set of calls gain or lose? '
+                   'How does that compare with the two scripted showdowns?')
+    hint = ('Start counting at the river decision. When you win, you get your call back plus the pot already there. '
+            'When you lose, only the new call costs more than folding.')
+    answers.append('You lost Hand A once, yet calling gains chips in its example. You won Hand B once, yet calling loses chips in its example. '
+                   'One showdown cannot tell you how often you would win. To judge the original calls, you still need evidence about which hands the opponent bets and how often.')
+    return prompts, hint, answers
+
+
+def outcome_review(hands):
+    prompts, hint, answers = repeated_calls(hands)
+    return ('<details class="poker-details" id="river-outcomes" data-reading-optional="true">'
+            '<summary>After both hands · Would the same calls pay off over 20 tries?</summary><div>'
+            '<div id="river-outcomes-question" tabindex="-1">' + paragraphs(prompts) + '</div>'
+            '<details id="river-outcomes-hint"><summary>What counts as a gain or loss?</summary>'
+            f'<div>{paragraphs([hint])}</div></details>'
+            '<details id="river-outcomes-answer"><summary>Check both totals and compare the showdowns</summary>'
+            f'<div>{paragraphs(answers)}</div></details></div></details>')
+
+
 def compare_river_calls(hands):
     rivers = [hand['stops'][-1] for hand in hands]
     bet = rivers[0]['wager']
@@ -252,9 +288,11 @@ def render(root, cards):
                 stops.append('<section class="course-final-stop" id="' + sid + '">' + content + '</section>')
             else:
                 stops.append('<details class="poker-details course-final-street" id="' + sid + '"><summary>Continue to the ' + stop['street'].lower() + ' after your explanation</summary><div>' + content + '</div></details>')
-        review_link = '<p><a href="#course-hand-review">Check my reasoning across all four rounds</a></p>' if hand['id'] == 'a' else ''
+        review_link = '<p><a href="#course-hand-review">Check my reasoning across all four rounds</a></p>' if hand['id'] == 'a' else '<p><a href="#river-outcomes-question">Test the original bets over 20 calls</a></p>'
         ending = '<details class="poker-details course-final-ending" id="' + hid + '-ending"><summary>After all four explanations: reveal the scripted result</summary><div>' + cards(hand['opponent']) + paragraphs(hand['ending']) + review_link + '</div></details>'
         content = '<h3 id="' + hid + '-title">' + escape(hand['title']) + '</h3>' + ''.join(stops) + ending
+        if hand['id'] == 'b':
+            content += outcome_review(hands)
         panels.append(('<section aria-labelledby="' + hid + '-title">' + content + '</section>') if hand['id'] == 'a' else '<details class="poker-details course-final-return" id="' + hid + '"><summary>Optional practice · Try Hand B on a later visit</summary><div>' + content + '</div></details>')
     prompt, workings, share_prompt, share_answer = compare_river_calls(hands)
     comparison = (
@@ -318,6 +356,11 @@ def workbook(root):
             lines += ['First round to retry: __________    One correction: _________________________',
                       'If you can explain all four on your own, the core course is complete. Hand B is optional.', '']
     prompt, _, share_prompt, _ = compare_river_calls(hands)
+    lines += ['AFTER BOTH HANDS · 20 RIVER CALLS', *repeated_calls(hands)[0],
+              'Hand A    Gains ______    Losses ______    Total versus folding ______',
+              'Hand B    Gains ______    Losses ______    Total versus folding ______',
+              'What can one showdown tell me? ____________________________________',
+              'Check https://nolankido.com' + ROUTE + '#river-outcomes-answer', '']
     lines += ['COMPARE THE TWO RIVER CALL PRICES', 'Try this after Hand B.', prompt,
               'Hand A’s break-even share:', 'Hand B’s break-even share:', 'What made the prices differ:',
               'Compare: https://nolankido.com' + ROUTE + '#course-hand-call-comparison',

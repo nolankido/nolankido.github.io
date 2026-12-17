@@ -373,6 +373,16 @@ My explanation before the result:
 One thing the result shows; one thing it does not establish:
 Reveal only afterward: https://nolankido.com/poker/beginner-checkpoint/#course-hand-b-ending
 
+AFTER BOTH HANDS · 20 RIVER CALLS
+Imagine 20 versions of each river decision. Keep the original bets and vary the opponent’s cards. Assume no ties or fees. The win counts below are invented for practice.
+Hand A · The pot holds 28 chips including the bet. Calling costs 7. You win 5 times and lose 15.
+Hand B · The pot holds 42 chips including the bet. Calling costs 14. You win 4 times and lose 16.
+Compared with folding every time, how many chips would each set of calls gain or lose? How does that compare with the two scripted showdowns?
+Hand A    Gains ______    Losses ______    Total versus folding ______
+Hand B    Gains ______    Losses ______    Total versus folding ______
+What can one showdown tell me? ____________________________________
+Check https://nolankido.com/poker/beginner-checkpoint/#river-outcomes-answer
+
 COMPARE THE TWO RIVER CALL PRICES
 Try this after Hand B.
 Start the river with 21 counters in Hand A’s pot and 28 in Hand B’s. In this exercise the opponent bets 7 counters in each hand, and calling ends the betting. How much of the final pot must you expect to win to break even in each hand? Explain what changes even though both calls cost the same.
