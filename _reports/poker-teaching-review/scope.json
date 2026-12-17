@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "material_commit": "b84ad6691ab496df7567415d90ede9741f09f020",
+  "material_commit": "771d835873d13e11784a9fcbe5cc5bcfb3872d92",
   "prepared_utc": "2026-12-17",
   "human_review": "pending",
   "source_files": {
     "_source/poker/beginner-course.json": "99246f90e90d074262005b871693b8f43fbfb4f198a8b6ea37ec65f13eda42e4",
-    "_source/poker/course-lessons.json": "517594e06e86b8fd28fb27147f24943bfbe2e0cc98abf536304b456f7481a628",
+    "_source/poker/course-lessons.json": "417beb6ee0e271038e4f3ac6f14554a0da5387bdc384f6c9d94fe14221c1cba7",
     "_source/poker/final-hands.json": "82cc67cdc3fee7443ac001080dc37688f22ee82e67cc55e919b90c80da7bf04c",
     "_source/poker/free-poker-learning-path.html": "381cd5815df8139f06fce31f8b216daa7bbcde64922933d1543230855d508cdc",
     "_source/poker/beginner-checkpoint.html": "9a8b54c18684c1261b26b11e65b2367462440135b1f463aab8ac0aeb0a128d4e",
     "_source/poker/beginner-learning-path.html": "03c89f9943656efa359de465c213e16d621f43a0e2ac80d8da196aaaa2a8884e",
     "_scripts/poker_course.py": "0321168a14c89d6ec9ce1434a39b170defcda521fdbc6808e644d48b8e2e66e5",
-    "_scripts/poker_lessons.py": "55fac81492619fe3ad594a842fc7f86f1b2675062ffbcb32a9d09efa9ddc8653",
+    "_scripts/poker_lessons.py": "8dbc9e94107323c10adb0a8bd9556af59294b54f84b95aa628174249e982ff7d",
     "_scripts/poker_final_hands.py": "eca756e74d2279251555061436b3b4ceadd4cad82e1fd8848eec2b110e9f97f2",
     "_source/poker/first-decisions.html": "d3cb4a41627b6406c30d6d5f2723a4722121db837a87b661a582fb4609c354f1",
     "_source/poker/starting-hand-decisions.html": "59978d52076151e577930189fc3cb2c1f3fc3ea81e9176d65bdf5cc5912356c9",
@@ -44,5 +44,5 @@
     "README.md": "5e23af6a65e28c7771adecd1b762e595060f8cd7c5ff68ffc340be138c2e073b",
     "build_packet.py": "61afa5cf003662348cf80711696f07a93957f6c9e32f4521d49c945f2f02185d"
   },
-  "fingerprint": "1f3b3784e5261fd3a8c5c8260c96886864e200b117443c5a5abe13c38a80e650"
+  "fingerprint": "28959c0f688c938526fde177da6bdc9ce68ca1e07ff5b292baa8de77237497bb"
 }
