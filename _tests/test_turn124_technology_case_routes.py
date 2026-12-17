@@ -48,6 +48,25 @@ class TechnologyCaseRouteTests(unittest.TestCase):
         cls.source = (ROOT / "_source/technology/home.html").read_text()
         cls.public = (ROOT / "technology/index.html").read_text()
 
+    def test_owner_review_distinguishes_a_report_from_a_verified_charge(self):
+        review = "The coffee was excellent, but I was charged twice. The waiter ignored my question about the bill."
+        self.assertIn(review, (ROOT / "_source/technology/local-ai-review-replies.html").read_text())
+        for html in (self.source, self.public):
+            self.assertEqual(html.count('id="review-reply-check"'), 1)
+            case = method_section(html).split('id="review-reply-check"', 1)[1].split('</details>', 2)
+            self.assertEqual(len(case), 3)
+            self.assertIn(review, case[0])
+            self.assertIn('Nobody has checked the transaction or approved a refund', case[0])
+            self.assertIn('Remove the confirmation', case[0])
+            self.assertIn('Remove the promise', case[0])
+            self.assertIn('without an answer about your bill', case[0])
+            self.assertIn('keep payment details out', case[0])
+            self.assertIn('Remove names, order numbers and payment details', case[1])
+            self.assertIn('quote the policy that permits it', case[1])
+            for route in ('#review-reply-check', '/poker/reviewing-a-hand/#ai-hand-review',
+                          '/ai-in-real-life/#dinner-plan-check'):
+                self.assertIn('href="' + route + '"', html)
+
     def test_method_links_the_two_real_cases_directly(self):
         for page in (self.source, self.public):
             with self.subTest(generated=page is self.public):
@@ -58,10 +77,10 @@ class TechnologyCaseRouteTests(unittest.TestCase):
         self.assertIn('id="site-visibility-evidence"', self.source)
         self.assertIn('href="' + VISIBILITY + '"', self.source)
 
-    def test_minor_reader_path_edit_keeps_existing_freshness_dates(self):
+    def test_exercise_updates_hub_date_and_preserves_case_dates(self):
         manifest = json.loads((ROOT / "_source/pages.json").read_text())
         dates = {page["path"]: page.get("updated", page.get("date")) for page in manifest}
-        self.assertEqual(dates["/technology/"], "2026-11-20")
+        self.assertEqual(dates["/technology/"], "2026-12-17")
         self.assertEqual(dates[VISIBILITY], "2026-12-15")
         self.assertEqual(dates[VERIFICATION], "2026-11-18")
         sitemap = ET.fromstring((ROOT / "sitemap.xml").read_text())
