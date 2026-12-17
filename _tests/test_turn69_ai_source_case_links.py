@@ -30,7 +30,7 @@ ROUTES = {
         "published_date": "2026-10-27",
     },
 }
-UPDATED = "2026-11-21"
+UPDATED = {"summary": "2026-12-17", "notes": "2026-11-21"}
 URL = "https://nolankido.com"
 
 
@@ -98,17 +98,27 @@ class Turn69SourceCaseLinks(unittest.TestCase):
                 page = self.texts[kind]["published"]
                 record = self.manifest[data["path"]]
                 self.assertEqual(record["date"], data["published_date"])
-                self.assertEqual(record["updated"], UPDATED)
+                self.assertEqual(record["updated"], UPDATED[kind])
                 self.assertIn('<link rel="canonical" href="' + URL + data["path"] + '">', page)
-                self.assertEqual(page.count('property="article:modified_time" content="' + UPDATED + '"'), 1)
+                self.assertEqual(page.count('property="article:modified_time" content="' + UPDATED[kind] + '"'), 1)
                 schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',
                                               page, re.S).group(1))
                 self.assertEqual(schema["datePublished"], data["published_date"])
-                self.assertEqual(schema["dateModified"], UPDATED)
+                self.assertEqual(schema["dateModified"], UPDATED[kind])
                 self.assertEqual(schema["url"], URL + data["path"])
                 entry = [x for x in xml if x.findtext("{*}loc") == URL + data["path"]]
                 self.assertEqual(len(entry), 1)
-                self.assertEqual(entry[0].findtext("{*}lastmod"), UPDATED)
+                self.assertEqual(entry[0].findtext("{*}lastmod"), UPDATED[kind])
+
+    def test_email_summary_separates_confirmed_time_from_proposed_location(self):
+        page = self.texts["summary"]["published"]
+        self.assertIn('href="#email-summary"', page)
+        example = page.split('id="email-summary">', 1)[1].split('</section>', 1)[0]
+        for text in ("fictional pickup", "Noon works for me", "Could we meet",
+                     "The pickup location is still open", "permission to share",
+                     "Leave unconfirmed fields blank", 'href="#summary-worksheet"'):
+            self.assertIn(text, example)
+        self.assertIn('id="email-summary-prompt"', example)
 
     def test_original_guides_keep_their_content_and_evidence_status(self):
         summary = self.texts["summary"]["source"]
