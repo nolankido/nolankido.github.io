@@ -334,12 +334,12 @@
     "id": "poker-hand-review",
     "path": "/poker/reviewing-a-hand/",
     "title": "Review a hand, not just the result.",
-    "seo_title": "Review a Poker Hand, Not Just the Result | Nolan Kido",
-    "description": "A practical method for reviewing a tournament poker decision, with a worked fictional hand, clear uncertainty labels, and a blank review sheet.",
+    "seo_title": "How to Review a Poker Hand and Check AI Recaps | Nolan Kido",
+    "description": "Review a poker hand with Nolan Kido. Spot two errors in a sample AI recap, check the pot and call size, and use a free hand history prompt and review sheet.",
     "kicker": "Poker / Hand review",
     "source": "poker/reviewing-a-hand.html",
     "section": "poker",
-    "updated": "2026-11-16",
+    "updated": "2026-12-17",
     "date": "2026-10-05"
   },
   {
