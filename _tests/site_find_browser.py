@@ -13,12 +13,13 @@ import sys
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'_scripts'))
-import build,site_find
+import build,player_find,site_find
 OFFLINE='--offline' in sys.argv
 if OFFLINE:
     from browser import html_for
-items=site_find.entries(ROOT,build.public_pages())
-title_queries=[('pot odds calculator','/poker/study-calculators/'),
+items=player_find.add(ROOT,site_find.entries(ROOT,build.public_pages()))
+title_queries=[('poker captions','/technology/ai-poker-video-evidence/'),
+               ('pot odds calculator','/poker/study-calculators/'),
                ('Texas Holdem rules','/poker/holdem-basics/'),
                ('AI assisted reflection prompts','/living-well/reflection-with-your-judgment-intact/')]
 cross_interest_queries=[
@@ -58,6 +59,7 @@ try:
         page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
         load(page);expect(page.locator('#find-controls')).to_be_visible()
         assert page.locator('.find-item').count()==len(items)
+        assert sorted(page.locator(".find-item h3 a").evaluate_all("links => links.map(a => a.getAttribute('href'))")) == sorted(item["path"] for item in items)
         requests=[];page.on('request',lambda r:requests.append(r.url))
         before=page.url
         # Live typing and input-method composition must retain the editor.
@@ -154,10 +156,11 @@ try:
                 result=page.evaluate('''async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}});return r.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))}''')
                 assert not result,('axe',query,result)
         if not OFFLINE:
-            set_query(page,'family story')
+            set_query(page,'creative work')
             page.locator('a[href="#find-results"]').focus();page.keyboard.press('Enter')
             expect(page.locator('#find-results')).to_be_focused()
             expect(page.locator('.find-item:visible h3 a[href="/creative/"]')).to_be_visible()
+            set_query(page,'family story')
             link=page.locator('.find-item:visible h3 a[href="/living-well/preserve-family-story/"]')
             expect(link).to_be_visible();link.focus();page.keyboard.press('Enter')
             expect(page).to_have_url(base+'/living-well/preserve-family-story/')
@@ -220,6 +223,6 @@ try:
             context.close()
         browser.close()
     assert not errors,errors
-    print('PASS site discovery: explicit search focus, composition and boundary Enter defaults, live-filter focus, queries, 5 project cross-interest filters and unrelated-subject exclusion, escaping, reset, no query transport, 15 layouts + 15 text-spacing checks, disabled/blocked script fallback'+(' (in-memory; URL navigation not run)' if OFFLINE else ', keyboard URL navigation and 404 recovery, 6 descriptive-title and 10 project cross-interest keyboard arrivals with private-query history resets'))
+    print('PASS site discovery: explicit search focus, composition and boundary Enter defaults, live-filter focus, queries, 5 project cross-interest filters and unrelated-subject exclusion, escaping, reset, no query transport, 15 layouts + 15 text-spacing checks, disabled/blocked script fallback'+(' (in-memory; URL navigation not run)' if OFFLINE else ', keyboard URL navigation and 404 recovery, 8 descriptive-title and 10 project cross-interest keyboard arrivals with private-query history resets'))
 finally:
     if server:server.shutdown()

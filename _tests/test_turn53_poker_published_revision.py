@@ -69,17 +69,17 @@ class PokerPublishedRevisionTests(unittest.TestCase):
     def test_original_article_identity_and_accurate_freshness(self):
         ps = json.loads(read("_source/pages.json"))
         current = next(x for x in ps if x["id"] == "ai-poker-video-evidence")
-        self.assertEqual((current["date"], current["updated"]), ("2026-11-04", "2026-11-20"))
+        self.assertEqual((current["date"], current["updated"]), ("2026-11-04", "2026-12-16"))
         self.assertEqual(len(re.findall(r'<h2\b', self.src)), 6)
         self.assertEqual(len(re.findall(r'<h2\b', self.public)), 7)
         self.assertEqual(self.public.count('<link rel="canonical" href="https://nolankido.com' + ROUTE + '">'), 1)
         self.assertIn('"datePublished": "2026-11-04"', self.public)
-        self.assertIn('"dateModified": "2026-11-20"', self.public)
-        self.assertIn("About 10 min read", self.public)
+        self.assertIn('"dateModified": "2026-12-16"', self.public)
+        self.assertIn("About 11 min read", self.public)
         sitemap = ET.fromstring(read("sitemap.xml"))
         match = [x for x in sitemap if x.findtext("{*}loc") == "https://nolankido.com" + ROUTE]
         self.assertEqual(len(match), 1)
-        self.assertEqual(match[0].findtext("{*}lastmod"), "2026-11-20")
+        self.assertEqual(match[0].findtext("{*}lastmod"), "2026-12-16")
 
     def test_download_and_manual_release_guard_are_registered(self):
         sys.path.insert(0, str(ROOT / "_scripts"))
