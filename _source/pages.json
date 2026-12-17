@@ -1404,12 +1404,13 @@
     "section": "technology",
     "path": "/technology/check-ai-summary/",
     "title": "Check an AI summary against its source.",
-    "seo_title": "How to Check an AI Summary: Worked Example | Nolan Kido",
-    "description": "Check an AI summary claim by claim. Compare a fictional source, six annotated problems, and a repaired draft, then use the free source-review checklist.",
+    "seo_title": "How to Check AI Summaries of Emails and Notes | Nolan Kido",
+    "description": "Check an AI summary against the original email thread or meeting notes. Try two fictional examples, a reusable prompt and a free review checklist.",
     "kicker": "Technology / Worked guide",
     "source": "technology/check-ai-summary.html",
     "date": "2026-10-12",
-    "updated": "2026-11-21",
+    "updated": "2026-12-17",
+    "revision": "Added an email thread exercise and a prompt for checking calendar details against the original messages.",
     "worked_guide": true
   },
   {
