@@ -131,7 +131,7 @@ class Turn89SiteRelease(unittest.TestCase):
         self.assertEqual(a[0].count(' download>'), 2)
         self.assertIn('href="https://www.pokerstars.com/poker/learn/lesson/pot-odds/"', self.source)
         self.assertIn('<link rel="canonical" href="https://nolankido.com/poker/pot-odds-workshop/">', self.html)
-        self.assertIn('<meta property="article:modified_time" content="2026-10-06">', self.html)
+        self.assertIn('<meta property="article:modified_time" content="2026-12-17">', self.html)
 
     def test_source_navigation_does_not_reindex_private_workbook_answers(self):
         sys.path.insert(0, str(ROOT / '_scripts'))

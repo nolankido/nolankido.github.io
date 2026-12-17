@@ -587,13 +587,14 @@
     "id": "poker-pot-odds-workshop",
     "path": "/poker/pot-odds-workshop/",
     "title": "Pot odds, with the assumptions visible.",
-    "seo_title": "Pot Odds Workshop | Nolan Kido",
-    "description": "Price calls and raises, distinguish draw probabilities from equity, and test the assumptions behind a bluff or call.",
+    "seo_title": "How to Calculate Poker Pot Odds After a Raise | Nolan Kido",
+    "description": "Calculate pot odds after a raise, check a sample AI answer against the bets, and see when future betting changes the decision.",
     "kicker": "Poker / After-play study",
     "source": "poker/pot-odds-workshop.html",
     "section": "poker",
     "date": "2026-10-06",
-    "updated": "2026-10-06",
+    "updated": "2026-12-17",
+    "revision": "Added a worked check of an AI pot odds calculation using the fictional K-Q hand.",
     "poker_guide": true
   },
   {

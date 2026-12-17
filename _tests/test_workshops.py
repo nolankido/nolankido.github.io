@@ -102,6 +102,18 @@ class WorkshopTests(unittest.TestCase):
         for value in [Fraction(8, 34), Fraction(5, 13), Fraction(5, 18)]:
             self.assertIn(f'{float(value) * 100:.1f}%', practice)
 
+    def test_ai_raise_example_reconciles_the_price_and_payoffs(self):
+        example = self.texts['pot-odds-workshop'].split('id="ai-pot-odds"', 1)[1].split('<h2', 1)[0]
+        before = Fraction(11, 2) + 2 + 7
+        cost = 7 - 2
+        threshold = cost / (before + cost)
+        self.assertIn(f'{cost} ÷ {float(before)} = {100 * float(cost / before):.1f}%', example)
+        self.assertIn(f'{cost} ÷ {float(before + cost)} ≈ {100 * float(threshold):.1f}%', example)
+        self.assertEqual(10 * before, 29 * cost)
+        self.assertIn('10 wins in 39 tries', example)
+        self.assertIn('turn and river could bring more bets', example)
+        self.assertIn('/poker/reviewing-a-hand/#pot-ledger', example)
+
     def test_draw_model_by_independent_enumeration(self):
         # Ordered draws of two distinct physical unseen cards; first nine are targets.
         hits = sum(a < 9 or b < 9 for a in range(47) for b in range(47) if a != b)
