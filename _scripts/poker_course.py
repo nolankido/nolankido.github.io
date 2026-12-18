@@ -456,6 +456,8 @@ def entry(page, header, body):
     if body.count(start) != 1 or body.count(end) != 1 or header.count('</h1>') != 1:
         raise ValueError('The course needs one entrance and one title')
     body = re.sub(r'<!-- Compare chips: (\d+) (\d+) (\d+) -->', chip_comparison, body)
+    body = re.sub(r'<!-- First hand: ([2-9TJQKAshdc ]+) -->',
+                  lambda match: cards(match[1].split()), body)
     before, _, rest = body.partition(start)
     intro, marker, after = rest.partition(end)
     if not marker or intro.count('class="button"') != 1:

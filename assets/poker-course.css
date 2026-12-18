@@ -329,3 +329,14 @@ html:has(.course-mast) { scroll-padding-top:80px; }
   .course-mast { position:static; }
   html:has(.course-mast) { scroll-padding-top:12px; }
 }
+
+.course-starter .first-hand { margin-top:16px; border-block:1px solid var(--line-dark); }
+.first-hand summary { padding:12px 4px; cursor:pointer; font:600 1rem/1.4 var(--sans); }
+.first-hand summary:hover { background:var(--panel); }
+.first-hand ol { padding:0; list-style:none; }
+.first-hand li { margin:16px 0; padding-left:12px; border-left:3px solid var(--green); }
+.first-hand strong { font-family:var(--sans); }
+.first-hand details { background:var(--panel); padding:0 8px; margin-top:8px; }
+.first-hand details[open] { padding-bottom:8px; }
+.first-hand .viewer-cards { gap:4px; }
+.first-hand .viewer-card { width:min(44px,18%); }
