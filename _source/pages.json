@@ -97,14 +97,14 @@
   {
     "id": "ai-in-real-life",
     "path": "/ai-in-real-life/",
-    "title": "AI in Real Life: Projects and Evidence",
+    "title": "AI in real life for everyday tasks",
     "seo_title": "AI in Real Life: Everyday Examples and Prompts | Nolan Kido",
-    "description": "Try a dinner planning prompt with Nolan Kido, spot a scheduling mistake and see how he checks AI work on poker videos, websites and customer replies.",
-    "kicker": "Practical AI / Public case portfolio",
+    "description": "Try Nolan Kido’s everyday AI prompts for a delayed dinner, a repair appointment and a weekly plan. Check the times and commitments before you act.",
+    "kicker": "Nolan Kido / Everyday AI",
     "section": "technology",
     "source": "ai-in-real-life.html",
-    "updated": "2026-12-17",
-    "revision": "Added a fictional dinner scheduling exercise and a reusable prompt. Distinguished the timing example from the recorded Dinner on Time simulation."
+    "updated": "2026-12-18",
+    "revision": "Added household prompts and checks for repair appointments and weekly plans alongside the dinner exercise."
   },
   {
     "id": "contact",
@@ -346,12 +346,13 @@
   {
     "id": "technology",
     "path": "/technology/",
-    "title": "Practical AI for real life.",
-    "seo_title": "Practical AI Projects | AI Works, Human Decides | Nolan Kido",
-    "description": "Try Nolan Kido’s practical AI checks for customer review replies, poker hands and dinner planning. Get a reusable prompt. AI Works, Human Decides.",
+    "title": "Practical AI workflows I’ve tested",
+    "seo_title": "AI Workflow Tests | AI Works, Human Decides | Nolan Kido",
+    "description": "See how Nolan Kido tested AI customer replies, why a checker missed a refund promise and how to verify drafts before use. AI Works, Human Decides.",
     "kicker": "Nolan Kido / Technology",
     "source": "technology/home.html",
-    "updated": "2026-12-17"
+    "updated": "2026-12-18",
+    "revision": "Added the results and limits of the customer reply test and linked to everyday prompts."
   },
   {
     "id": "creative",

@@ -80,7 +80,7 @@ class TechnologyCaseRouteTests(unittest.TestCase):
     def test_exercise_updates_hub_date_and_preserves_case_dates(self):
         manifest = json.loads((ROOT / "_source/pages.json").read_text())
         dates = {page["path"]: page.get("updated", page.get("date")) for page in manifest}
-        self.assertEqual(dates["/technology/"], "2026-12-17")
+        self.assertEqual(dates["/technology/"], "2026-12-18")
         self.assertEqual(dates[VISIBILITY], "2026-12-15")
         self.assertEqual(dates[VERIFICATION], "2026-11-18")
         sitemap = ET.fromstring((ROOT / "sitemap.xml").read_text())

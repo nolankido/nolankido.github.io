@@ -147,7 +147,7 @@ class AiPokerClaimBridgeTests(unittest.TestCase):
         ):
             with self.subTest(path=path):
                 record = records[path]
-                expected_update = ('2026-12-17' if path == '/technology/'
+                expected_update = ('2026-12-18' if path == '/technology/'
                                    else '2026-11-20' if path == ROUTE
                                    else '2026-11-19')
                 self.assertEqual(record['updated'], expected_update)

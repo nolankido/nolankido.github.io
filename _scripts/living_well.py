@@ -357,6 +357,8 @@ def weekly_reset_start(entry: dict) -> str:
 def article(entry: dict, entries: list[dict]) -> str:
     by_slug = {e['slug']: e for e in entries}
     body = '<article class="lw-article" aria-label="' + escape(entry['title'], quote=True) + '"><div class="article-body shell prose"><p class="article-lead">' + entry['lead'] + '</p>'
+    if entry['slug'] == 'ai-and-personal-productivity':
+        body += '<p>Try timing a small task. <a href="/ai-in-real-life/#household-prompts">Draft a repair request</a> by hand, then with AI. Include the time it takes to check the appointment window in both attempts.</p>'
     body += weekly_reset_start(entry)
     body += utility.brief(entry)
     if entry['kind'] == 'experiment':
@@ -395,7 +397,10 @@ def render(page: dict, root: Path) -> str:
         topic = next(t for t in TOPICS if t[0] == page['living_well_topic'])
         sequence = [by_slug[s] for s in topic[4]]
         more = [e for e in entries if e['topic'] == topic[0] and e['slug'] not in topic[4]]
-        body = section('start-reading', 'Start here', 'A useful starting sequence', '<p class="section-deck">' + escape(topic[3]) + '</p>' + cards(sequence))
+        exercise = ''
+        if topic[0] == 'everyday-ai':
+            exercise = '<p><a href="/ai-in-real-life/#dinner-plan-check">Can dinner still be ready at 7:30?</a> Check a sample AI schedule before trying the prompt with your own plans.</p>'
+        body = section('start-reading', 'Start here', 'A useful starting sequence', '<p class="section-deck">' + escape(topic[3]) + '</p>' + exercise + cards(sequence))
         if more:
             body += section('further-reading', 'Go further', 'Another angle', cards(more))
         return body + section('across-subjects', 'Keep exploring', 'Another way in.', resources.related_shelf(topic[0]) + '<p class="section-deck">A practical problem can open a larger question. Browse another subject, or take one idea into ordinary life before reading more.</p><p><a href="/living-well/topics/">All five subjects</a> · <a href="/living-well/worksheets/">Private-use worksheets</a></p>')

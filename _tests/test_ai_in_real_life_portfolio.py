@@ -20,7 +20,7 @@ class AIRealLifeTests(unittest.TestCase):
         record = matches[0]
         self.assertEqual(record["source"], "ai-in-real-life.html")
         self.assertEqual(record["section"], "technology")
-        self.assertEqual(record["updated"], "2026-12-17")
+        self.assertEqual(record["updated"], "2026-12-18")
         self.assertNotIn("date", record)
         self.assertFalse(record.get("noindex"))
         self.assertFalse(record.get("evidence_article"))
@@ -392,6 +392,28 @@ class AIRealLifeTests(unittest.TestCase):
         self.assertIn('href="/technology/dinner-on-time/#dinner-demo"', demo)
         self.assertIn("eleven moved future steps", read("_source/technology/dinner-on-time.html"))
         self.assertIn('href="/technology/ai-poker-video-evidence/#poker-ai-case-intro"', page)
+
+    def test_everyday_prompts_and_workflow_results_have_distinct_entry_points(self):
+        guide = read("ai-in-real-life/index.html")
+        tests = read("technology/index.html")
+        self.assertLess(guide.index('id="dinner-plan-check"'), guide.index('id="household-prompts"'))
+        self.assertLess(guide.index('id="household-prompts"'), guide.index('id="real-life-software"'))
+        for text in ("Would 2 to 4 work?", "45 minutes before travel", "remove names",
+                     'href="/technology/#technology-intro-title"'):
+            self.assertIn(text, guide)
+        for route in ("technology/dinner-on-time", "living-well/topics/everyday-ai"):
+            self.assertIn('href="/ai-in-real-life/#dinner-plan-check"', read(route + "/index.html"))
+        self.assertIn('href="/ai-in-real-life/#household-prompts"',
+                      read("living-well/ai-and-personal-productivity/index.html"))
+        intro = tests.split('id="technology-intro-title"', 1)[1].split('</section>', 1)[0]
+        audit = read("technology/review-reply-evidence-audit/index.html")
+        for phrase in ("We will refund the charge.", "We will reimburse the charge."):
+            self.assertIn(phrase, intro)
+            self.assertIn(phrase, audit)
+        for phrase in ("three archived", "two unsupported offers", "quotation by mistake",
+                       'href="/technology/review-reply-evidence-audit/#reply-audit-boundaries"',
+                       'href="/ai-in-real-life/"', 'href="/projects/"'):
+            self.assertIn(phrase, intro)
 
     def test_generated_outputs_and_discovery(self):
         outputs = build.build_outputs()
