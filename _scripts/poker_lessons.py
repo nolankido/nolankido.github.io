@@ -131,6 +131,34 @@ def visit_check(check, visit, lessons, card_renderer):
             + ''.join(parts) + '</div></details>')
 
 
+def best_five_practice(lesson, cards):
+    """Continue the first worked flop, revealing the river only after the turn check."""
+    if lesson['slug'] != 'first-decisions':
+        return ''
+    private, flop = (group['values'] for group in lesson['worked']['cards'])
+    turn = flop + ['8s']
+    river = turn + ['8c']
+    return (
+        '<details id="course-best-five" class="poker-details course-best-five" data-reading-optional="true">'
+        '<summary>Optional practice · Which five cards count on the turn and river?</summary><div>'
+        '<p>Keep the same two private cards. Each time a shared card arrives, pick your strongest five again.</p>'
+        '<strong>Your cards</strong>' + cards(private) +
+        '<strong>Turn · The fourth shared card is the 8 of spades.</strong>' + cards(turn) +
+        '<p>Which card would you leave out? Say your five before you check.</p>'
+        '<details><summary>Check my five and deal the river</summary><div>'
+        '<section class="best-five-result"><strong>Two pair · Queens and eights</strong>'
+        + cards([private[0], turn[0], turn[1], turn[3], private[1]]) +
+        '<p>Leave out the 3. Both pairs fit, and the jack beats the 3 for the last spot. That fifth card is called the kicker.</p></section>'
+        '<strong>River · The last shared card is the 8 of clubs.</strong>' + cards(river) +
+        '<p>Do you still need the jack? Pick five and count how many of your private cards you used.</p>'
+        '<details><summary>Check my river hand</summary><div>'
+        '<section class="best-five-result"><strong>Full house · Eights full of queens</strong>'
+        + cards([river[1], river[3], river[4], private[0], river[0]]) +
+        '<p>Three eights and two queens fill all five spots. Only your queen plays. Leave out the jack and the 3.</p></section>'
+        '</div></details></div></details></div></details>'
+    )
+
+
 def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause):
     terms = lesson['terms']
     glossary = ''.join(f'<dt><strong>{escape(term)}</strong></dt><dd>{escape(definition)}</dd>'
@@ -145,6 +173,7 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<div><dl>' + glossary + '</dl></div></details>'
             '<h3 id="course-lesson-idea">1. Learn one idea</h3><p><strong>' + escape(lesson['idea']) + '</strong></p>' + paragraphs(lesson['teach']) +
             '<section class="course-lesson-model" aria-labelledby="course-lesson-model"><h3 id="course-lesson-model">2. Follow a worked example</h3>' + case_display(lesson['worked'], card_renderer) + paragraphs(lesson['worked']['answer']) + position_orders(lesson['worked'].get('table')) + '</section>'
+            + best_five_practice(lesson, card_renderer) +
             '<section class="course-lesson-attempt" aria-labelledby="course-lesson-try"><h3 id="course-lesson-try">3. Explain a changed situation</h3>' + case_display(attempt, card_renderer) +
             '<p><strong>Your task:</strong> ' + escape(attempt['prompt']) + '</p><p>Say your explanation or write it on paper before opening the answer.</p>'
             '<details id="course-lesson-hint" class="poker-details course-hint" data-reading-optional="true"><summary>Need a hint?</summary><div>'

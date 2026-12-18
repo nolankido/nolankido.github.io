@@ -32,6 +32,21 @@ def reflow(page):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
 
 
+def check_best_five(page):
+    panel = page.locator('#course-best-five')
+    summaries = panel.locator('summary').all()
+    results = panel.locator('.best-five-result:visible')
+    expect(panel.locator('.viewer-card:visible')).to_have_count(0)
+    for summary, answers, cards in zip(summaries, [0, 1, 2], [6, 16, 21], strict=True):
+        enter(page, summary)
+        expect(results).to_have_count(answers)
+        expect(panel.locator('.viewer-card:visible')).to_have_count(cards)
+        expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+        reflow(page)
+    enter(page, summaries[0])
+    expect(results).to_have_count(0)
+
+
 def check_river_math(page, origin, width):
     page.set_viewport_size({'width': width, 'height': 850})
     page.goto('about:blank')
@@ -387,6 +402,8 @@ def main():
                     reflow(page)
                     if shots and index == 0 and width in [390, 1440]:
                         page.screenshot(path=str(shots / f'short-lesson-start-{width}.png'))
+                    if index == 0:
+                        check_best_five(page)
                     if index == 1:
                         check_position_maps(page, shots, width)
                         report['position_maps'] += 1
@@ -490,6 +507,7 @@ def main():
                 reflow(native)
                 enter(native, native.locator('#path-cards h3 a'))
                 expect(native.locator('.course-first-pass')).to_be_visible()
+                check_best_five(native)
                 enter(native, native.locator('.course-stage-end a.button'))
                 expect(native).to_have_url(origin + '/poker/starting-hand-decisions/')
                 for index, lesson in enumerate(DATA['lessons']):

@@ -36,6 +36,13 @@ html:has(.course-first-pass),html:has(.course-final),html:has(.course-tool-menu)
 .course-lesson-model { margin:24px 0; padding:18px; border-left:3px solid var(--red); background:var(--panel); }
 .course-lesson-model h3 { margin-top:0; }
 .course-lesson-attempt { margin:28px 0; padding-top:8px; border-top:1px solid var(--line-dark); }
+.course-best-five > div { padding:0 14px 12px; }
+.course-best-five details > summary { border-top:1px solid var(--line); padding:12px 0; text-decoration:underline; text-underline-offset:3px; }
+.course-best-five strong { font:600 .96rem/1.4 var(--sans); }
+.course-best-five .viewer-cards { gap:4px; }
+.course-best-five .viewer-card { width:min(44px,calc((100% - 16px)/5)); min-height:54px; padding-inline:0; }
+.best-five-result { border-left:3px solid var(--green); padding-left:10px; margin-bottom:18px; break-inside:avoid; }
+@media print { .course-first-pass .course-best-five { break-inside:auto; } }
 .course-lesson-cards { display:flex; flex-wrap:wrap; gap:16px 24px; margin:20px 0; }
 .course-lesson-cards > div { min-width:0; max-width:100%; }
 .course-lesson-cards .viewer-cards { flex-wrap:wrap; }

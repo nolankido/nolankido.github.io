@@ -86,6 +86,23 @@ class ShortLessonTests(unittest.TestCase):
                 self.assertEqual(source.count('id="' + anchor + '"'), 1)
             self.assertLess(source.index('id="course-lesson-try"'), source.index('id="lesson-reference"'))
 
+    def test_turn_and_river_use_the_best_five_from_the_worked_flop(self):
+        doc = html5lib.parse(self.outputs[Path('poker/first-decisions/index.html')], namespaceHTMLElements=False)
+        panel = doc.find('.//details[@id="course-best-five"]')
+        self.assertTrue(all('open' not in item.attrib for item in panel.iter('details')))
+        private, flop = [group['values'] for group in self.lessons[0]['worked']['cards']]
+        turn = flop + ['8s']
+        river = turn + ['8c']
+        self.assertEqual(len(set(private + river)), 7)
+        rows = [private, turn, ['Qh', 'Qs', '8d', '8s', 'Jc'], river, ['8d', '8s', '8c', 'Qh', 'Qs']]
+        for row, values in zip(panel.findall('.//span[@class="viewer-cards"]'), rows, strict=True):
+            self.assertEqual([''.join(card.itertext()) for card in row],
+                             [c[0] + dict(s='♠', h='♥', d='♦', c='♣')[c[1]] for c in values])
+        for board, hand, rank in [(turn, rows[2], (2, 12, 8, 11)), (river, rows[4], (6, 8, 12))]:
+            self.assertTrue(set(hand) <= set(private + board))
+            self.assertEqual(best(private + board), rank)
+            self.assertEqual(best(hand), rank)
+
     def test_all_changed_hands_and_draws_match_an_independent_ranker(self):
         expectations = {
             0: [(1, 12, 11, 8, 3), (1, 12, 11, 9, 5)],
