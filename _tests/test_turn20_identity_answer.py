@@ -56,7 +56,7 @@ def answer_errors(value):
         RRW, PREFLIGHT, DOI, '/technology/local-ai-review-replies/',
         '/technology/ai-book-continuity-checker/', '/projects/#projects-checks',
         '/poker/nolan-kido/#player-record-title', '/bio/#profile-fact-check',
-        'https://www.youtube.com/@NolanPoker', '/books/', '/bio/',
+        'https://www.youtube.com/@NolanPoker', '#about-books', '/bio/',
         'https://www.wsop.com/tournaments/result/17989/',
         '/poker/episodes/portland-meadows-ep1/#hand-64o-record',
         '/ai-in-real-life/#dinner-plan-check', '#public-work-profiles',
