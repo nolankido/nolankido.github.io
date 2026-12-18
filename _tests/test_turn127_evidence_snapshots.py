@@ -22,7 +22,7 @@ CASES = (
         "anchors": ["#laptop-evidence", "#laptop-measure"],
         "facts": ["No timed model benchmark", "GitHub-hosted Ubuntu CPU runner, not the MSI laptop",
                   "no new laptop performance result"],
-        "lastmod": "2026-11-02",
+        "lastmod": "2026-12-18",
         "render": build_local_laptop_case.render,
     },
     {

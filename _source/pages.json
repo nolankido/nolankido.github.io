@@ -1735,10 +1735,12 @@
     "section": "technology",
     "path": "/technology/local-ai-test-record/",
     "title": "What a local AI test actually measured.",
-    "seo_title": "Local AI Test Results: Timing, Errors & Limits | Nolan Kido",
-    "description": "Read a documented Gemma test on an Ubuntu CPU runner: per-case timings, retained failures, configuration, and the difference between model latency and task time.",
+    "seo_title": "Gemma 3 4B Local AI Test Results on CPU | Nolan Kido",
+    "description": "Gemma 3 4B took 18.157 to 19.536 seconds per case on an Ubuntu CPU runner. Check the three recorded timings, earlier failures and limits of this local AI test.",
     "kicker": "Technology / Public test record",
     "source": "technology/local-ai-test-record.html",
+    "updated": "2026-12-18",
+    "revision": "Added a calculation of median case time and compared the mixed-stay model receipt with the application timer.",
     "date": "2026-10-27",
     "evidence_article": true
   }
