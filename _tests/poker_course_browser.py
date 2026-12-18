@@ -32,6 +32,21 @@ def reflow(page):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
 
 
+def check_best_five(page):
+    panel = page.locator('#course-best-five')
+    summaries = panel.locator('summary').all()
+    results = panel.locator('.best-five-result:visible')
+    expect(panel.locator('.viewer-card:visible')).to_have_count(0)
+    for summary, answers, cards in zip(summaries, [0, 1, 2], [6, 16, 21], strict=True):
+        enter(page, summary)
+        expect(results).to_have_count(answers)
+        expect(panel.locator('.viewer-card:visible')).to_have_count(cards)
+        expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+        reflow(page)
+    enter(page, summaries[0])
+    expect(results).to_have_count(0)
+
+
 def check_river_math(page, origin, width):
     page.set_viewport_size({'width': width, 'height': 850})
     page.goto('about:blank')
@@ -109,6 +124,7 @@ def river_practice_route(page, origin, width):
     page.set_viewport_size({'width': width, 'height': 900})
     course_url = origin + ROUTE + '#river-practice'
     page.goto(origin + ROUTE + '#course-finish')
+    enter(page, page.locator('.course-after > summary'))
     enter(page, page.locator('section[aria-labelledby="course-finish"] a[href="#river-practice"]'))
     expect(page).to_have_url(course_url)
     links = page.locator('section[aria-labelledby="river-practice"] ol > li > a')
@@ -237,6 +253,110 @@ def reveal_short_answer(page):
     expect(answer.locator(':scope > div')).to_be_visible()
 
 
+def check_bet_practice(page):
+    panel = page.locator('#course-bet-practice')
+    toggle = panel.locator(':scope > summary')
+    enter(page, toggle)
+    answers = panel.locator('details > div:visible')
+    expect(answers).to_have_count(0)
+    labels = ['Same result', '4 chips more', '4 chips fewer', '12 chips more', 'no assigned probabilities']
+    for count, label in enumerate(labels, 1):
+        choice = panel.locator('details').nth(count - 1)
+        enter(page, choice.locator('summary'))
+        expect(answers).to_have_count(count)
+        expect(choice.locator(':scope > div')).to_contain_text(label)
+        expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+        reflow(page)
+    enter(page, toggle)
+    expect(answers).to_have_count(0)
+    page.emulate_media(media='print')
+    expect(answers).to_have_count(5)
+    page.emulate_media(media='screen')
+
+
+def check_range_practice(page):
+    panel = page.locator('#course-range-practice')
+    toggle = panel.locator(':scope > summary')
+    enter(page, toggle)
+    answers = panel.locator('details > div:visible')
+    expect(answers).to_have_count(0)
+    labels = ['Impossible', 'You lose', 'You win', 'You split the pot', 'one-in-three']
+    for count, label in enumerate(labels, 1):
+        choice = panel.locator('details').nth(count - 1)
+        enter(page, choice.locator('summary'))
+        expect(answers).to_have_count(count)
+        expect(choice.locator('div').first).to_contain_text(label)
+        expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+        reflow(page)
+    enter(page, toggle)
+    expect(answers).to_have_count(0)
+    page.emulate_media(media='print')
+    expect(answers).to_have_count(5)
+    page.emulate_media(media='screen')
+
+
+def check_price_practice(page):
+    panel = page.locator('#course-price-practice')
+    toggle = panel.locator(':scope > summary')
+    enter(page, toggle)
+    rows = panel.locator('.pot-parts:visible')
+    expect(rows).to_have_count(0)
+    for count, bet in enumerate([6, 12, 24], 1):
+        enter(page, panel.get_by_text(f'Opponent bets {bet} chips', exact=True))
+        expect(rows).to_have_count(count)
+        expect(rows.last.locator('span')).to_have_count(24 // bet + 2)
+        expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+        reflow(page)
+    enter(page, toggle)
+    expect(rows).to_have_count(0)
+    page.emulate_media(media='print')
+    expect(rows).to_have_count(3)
+    page.emulate_media(media='screen')
+
+
+def check_draw_practice(page):
+    panel = page.locator('#course-draw-practice')
+    toggle = panel.locator(':scope > summary')
+    enter(page, toggle)
+    results = panel.locator('.best-five-result:visible')
+    expect(results).to_have_count(0)
+    for count, name in enumerate(['Nine of diamonds', 'Nine of hearts', 'Ten of spades'], 1):
+        summary = panel.locator('details summary').nth(count - 1)
+        expect(summary).to_have_accessible_name(name)
+        enter(page, summary)
+        expect(results).to_have_count(count)
+        expect(results.last.locator('.viewer-card')).to_have_count(5)
+        expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+        reflow(page)
+    enter(page, toggle)
+    expect(results).to_have_count(0)
+    page.emulate_media(media='print')
+    expect(results).to_have_count(3)
+    page.emulate_media(media='screen')
+
+
+def check_action_practice(page):
+    panel = page.locator('#course-action-practice')
+    toggle = panel.locator(':scope > summary')
+    expect(panel.locator(':scope > div')).to_be_hidden()
+    enter(page, toggle)
+    expect(panel.locator('details > div:visible')).to_have_count(0)
+    for group, answers in [('flop-first', ['You acted before', 'Right.']),
+                           ('raise-price', ['Your first call', 'Right. 8 − 2 = 6.', 'bring you to 10'])]:
+        options = panel.locator(f'details[name="{group}"]')
+        for option, answer in zip(options.all(), answers, strict=True):
+            enter(page, option.locator('summary'))
+            expect(options.locator('div:visible')).to_have_count(1)
+            expect(option.locator('div')).to_contain_text(answer)
+            expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+            reflow(page)
+    expect(panel.locator('details > div:visible')).to_have_count(2)
+    enter(page, toggle)
+    page.emulate_media(media='print')
+    expect(panel.locator('details > div:visible')).to_have_count(5)
+    page.emulate_media(media='screen')
+
+
 def check_position_maps(page, shots=None, width=390):
     maps = page.locator('.course-position-map')
     expect(maps).to_have_count(2)
@@ -291,6 +411,7 @@ def main():
                 response = page.goto(origin + ROUTE)
                 assert response and response.status == 200
                 page.evaluate('()=>document.fonts.ready.then(()=>true)')
+                enter(page, page.locator('[data-extra="guided"] > summary'))
                 root = page.locator('[data-course-hand]')
                 expect(root).to_have_class('course-hand course-enhanced')
                 expect(root.locator('[data-course-scene]:visible')).to_have_count(1)
@@ -385,9 +506,20 @@ def main():
                     reflow(page)
                     if shots and index == 0 and width in [390, 1440]:
                         page.screenshot(path=str(shots / f'short-lesson-start-{width}.png'))
+                    if index == 0:
+                        check_best_five(page)
                     if index == 1:
                         check_position_maps(page, shots, width)
+                        check_action_practice(page)
                         report['position_maps'] += 1
+                    if index == 2:
+                        check_draw_practice(page)
+                    if index == 3:
+                        check_price_practice(page)
+                    if index == 4:
+                        check_range_practice(page)
+                    if index == 5:
+                        check_bet_practice(page)
                     check_hints(page, index)
                     enter(page, first.locator('#course-lesson-answer > summary'))
                     expect(first.locator('#course-lesson-answer > div')).to_be_visible()
@@ -451,6 +583,7 @@ def main():
                 expected = '/poker/' + DATA['lessons'][index + 1]['slug'] + '/' if index < 5 else '/poker/beginner-checkpoint/'
                 expect(page).to_have_url(origin + expected)
             page.goto(origin + ROUTE)
+            enter(page, page.locator('[data-extra="paper"] > summary'))
             enter(page, page.locator('#course-workbook-preview summary'))
             preview = page.locator('#course-workbook-preview pre').inner_text()
             enter(page, page.locator('.course-notes > summary'))
@@ -473,6 +606,8 @@ def main():
                 fallback.route('**/*', lambda r: r.abort() if 'poker-course.js' in r.request.url or urlsplit(r.request.url).hostname != '127.0.0.1' else r.continue_())
                 native = fallback.new_page()
                 native.goto(origin + ROUTE)
+                for group in ('goals', 'river', 'guided'):
+                    enter(native, native.locator(f'[data-extra="{group}"] > summary'))
                 expect(native.locator('#river-math')).to_be_hidden()
                 expect(native.locator('#check-river-call-models summary')).to_be_visible()
                 expect(native.locator('[data-course-scene]:visible')).to_have_count(6)
@@ -485,6 +620,7 @@ def main():
                 reflow(native)
                 enter(native, native.locator('#path-cards h3 a'))
                 expect(native.locator('.course-first-pass')).to_be_visible()
+                check_best_five(native)
                 enter(native, native.locator('.course-stage-end a.button'))
                 expect(native).to_have_url(origin + '/poker/starting-hand-decisions/')
                 for index, lesson in enumerate(DATA['lessons']):
@@ -492,8 +628,17 @@ def main():
                     if index == 1:
                         native.evaluate('()=>document.fonts.ready.then(()=>true)')
                         check_position_maps(native)
+                        check_action_practice(native)
                         report['position_maps'] += 1
                     expect(native.locator('#course-lesson-answer > div')).to_be_hidden()
+                    if index == 2:
+                        check_draw_practice(native)
+                    if index == 3:
+                        check_price_practice(native)
+                    if index == 4:
+                        check_range_practice(native)
+                    if index == 5:
+                        check_bet_practice(native)
                     check_hints(native, index)
                     enter(native, native.locator('#course-lesson-answer > summary'))
                     expect(native.locator('#course-lesson-answer > div')).to_be_visible()

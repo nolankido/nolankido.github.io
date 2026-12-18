@@ -131,6 +131,220 @@ def visit_check(check, visit, lessons, card_renderer):
             + ''.join(parts) + '</div></details>')
 
 
+def best_five_practice(lesson, cards):
+    """Continue the first worked flop, revealing the river only after the turn check."""
+    if lesson['slug'] != 'first-decisions':
+        return ''
+    private, flop = (group['values'] for group in lesson['worked']['cards'])
+    turn = flop + ['8s']
+    river = turn + ['8c']
+    return (
+        '<details id="course-best-five" class="poker-details course-best-five" data-reading-optional="true">'
+        '<summary>Optional practice · Which five cards count on the turn and river?</summary><div>'
+        '<p>Keep the same two private cards. Each time a shared card arrives, pick your strongest five again.</p>'
+        '<strong>Your cards</strong>' + cards(private) +
+        '<strong>Turn · The fourth shared card is the 8 of spades.</strong>' + cards(turn) +
+        '<p>Which card would you leave out? Say your five before you check.</p>'
+        '<details><summary>Check my five and deal the river</summary><div>'
+        '<section class="best-five-result"><strong>Two pair · Queens and eights</strong>'
+        + cards([private[0], turn[0], turn[1], turn[3], private[1]]) +
+        '<p>Leave out the 3. Both pairs fit, and the jack beats the 3 for the last spot. That fifth card is called the kicker.</p></section>'
+        '<strong>River · The last shared card is the 8 of clubs.</strong>' + cards(river) +
+        '<p>Do you still need the jack? Pick five and count how many of your private cards you used.</p>'
+        '<details><summary>Check my river hand</summary><div>'
+        '<section class="best-five-result"><strong>Full house · Eights full of queens</strong>'
+        + cards([river[1], river[3], river[4], private[0], river[0]]) +
+        '<p>Three eights and two queens fill all five spots. Only your queen plays. Leave out the jack and the 3.</p></section>'
+        '</div></details></div></details></div></details>'
+    )
+
+
+def action_practice(lesson):
+    """Compare two possible endings to the same preflop sequence."""
+    if lesson['slug'] != 'starting-hand-decisions':
+        return ''
+    return (
+        '<details id="course-action-practice" class="poker-details" data-reading-optional="true">'
+        '<summary>Optional practice · What if the big blind raises after you call?</summary><div>'
+        '<p>Stay on the button with the queen and jack of spades. The first three players fold. '
+        'You call 2 chips and the small blind folds. Only you and the big blind remain.</p>'
+        '<p>Try both endings. Choose an answer to see what happens.</p>'
+        '<section><h4>1. The big blind checks</h4>'
+        '<p>The dealer puts out the flop. Who acts first?</p>'
+        '<details name="flop-first"><summary>You on the button</summary><div>'
+        '<p>You acted before the big blind preflop. On the flop, start clockwise after the button. '
+        'Skip the folded small blind. Which seat comes next?</p></div></details>'
+        '<details name="flop-first"><summary>The big blind</summary><div>'
+        '<p><strong>Right.</strong> Both of you put in 2, so the check ends preflop betting. '
+        'The big blind is the first active seat after the button. You act last on the flop.</p></div></details></section>'
+        '<section><h4>2. The big blind raises to 8 instead</h4>'
+        '<p>Go back to the same deal, before the flop. You already called 2. '
+        'How many more chips would you need to call now?</p>'
+        '<details name="raise-price"><summary>0 chips</summary><div>'
+        '<p>Your first call matched the original 2. The raise brings the action back to you before the flop. '
+        'Compare your 2 with the new total of 8.</p></div></details>'
+        '<details name="raise-price"><summary>6 chips</summary><div>'
+        '<p><strong>Right. 8 − 2 = 6.</strong> Your 2 still count. '
+        'You can fold, call or raise. Call 6 more and the big blind acts first on the flop.</p></div></details>'
+        '<details name="raise-price"><summary>8 chips</summary><div>'
+        '<p>The raise is <em>to</em> 8. Adding 8 to your 2 would bring you to 10. '
+        'How many chips fill the gap from 2 to 8?</p></div></details></section>'
+        '</div></details>'
+    )
+
+
+def draw_practice(lesson, cards):
+    """Compare independent turns from the same five known cards."""
+    if lesson['slug'] != 'first-flop-decisions':
+        return ''
+    private, flop = (group['values'] for group in lesson['worked']['cards'])
+    ace, ten = private
+    club, seven, two = flop
+    cases = [
+        ('9d', 'Nine of diamonds', 'One pair · Tens', [ten, club, ace, '9d', seven],
+         'The diamond is red, but you still have only four hearts. The nine replaces the two in your best five. A heart on the river would complete your flush.'),
+        ('9h', 'Nine of hearts', 'Ace-high flush', [ace, ten, '9h', seven, two],
+         'The nine gives you a fifth heart. Keep the two of hearts and leave out the ten of clubs. The flush beats your pair.'),
+        ('Ts', 'Ten of spades', 'Three of a kind · Tens', [ten, club, 'Ts', ace, seven],
+         'The new ten matches the rank of two cards you already have. You still have four hearts, so a flush is possible on the river.'),
+    ]
+    choices = ''.join(
+        '<details><summary><span aria-hidden="true">' + cards([turn]) + '</span>' + escape(label) + '</summary>'
+        '<div class="best-five-result"><strong>' + escape(hand) + '</strong>'
+        + cards(values) + '<p>' + escape(reason) + '</p></div></details>'
+        for turn, label, hand, values, reason in cases
+    )
+    return (
+        '<details id="course-draw-practice" class="poker-details course-best-five" data-reading-optional="true">'
+        '<summary>Optional practice · Which turn card completes your flush?</summary><div>'
+        '<strong>Your cards</strong>' + cards(private) + '<strong>Shared flop</strong>' + cards(flop) +
+        '<p>T means ten. You have a pair of tens and four hearts. Try each card as the only new card. '
+        'Name your hand and count the hearts before opening each answer.</p>'
+        + choices + '</div></details>'
+    )
+
+
+def river_price_practice(lesson):
+    """Show the call as one equal part of the final pot in each alternative."""
+    if lesson['slug'] != 'turn-and-river-decisions':
+        return ''
+    pot = 24
+    examples = []
+    for bet, percent in [(6, '16⅔%'), (12, '25%'), (24, '33⅓%')]:
+        current = pot + bet
+        final = current + bet
+        parts = final // bet
+        blocks = ''.join(f'<span>{bet}</span>' for _ in range(parts))
+        examples.append(
+            f'<details><summary>Opponent bets {bet} chips</summary><div>'
+            f'<p>There are {pot} + {bet} = {current} chips in the pot. Your call adds {bet}, making {final}.</p>'
+            f'<div class="pot-parts" aria-hidden="true">{blocks}</div>'
+            f'<p>Your call is the last block. It makes up 1 of {parts} equal parts.</p>'
+            f'<strong>Break-even share<br>{bet} ÷ {final} = {percent}</strong>'
+            '</div></details>'
+        )
+    return (
+        '<details id="course-price-practice" class="poker-details" data-reading-optional="true">'
+        '<summary>Optional practice · How does a bigger bet change the price of a call?</summary><div>'
+        '<p>Keep the same river hand. Start each example with 24 chips in the pot before the bet. '
+        'Only two players remain, calling ends the hand and there are no fees.</p>'
+        '<p>Pick a bet. Predict the final pot and the share you need to break even, then open it to check.</p>'
+        + ''.join(examples) +
+        '<p><strong>Why count your call?</strong> If you win, you get the whole pot back, including your call. '
+        'For the 12-chip bet, one win earns 36 chips after you subtract your call. Three losses cost 12 each, or 36 in total. '
+        'Over those four calls you break even.</p>'
+        '<p>The price tells you how much of the pot you need on average. '
+        'You still need to judge what your opponent could hold to estimate your actual share.</p>'
+        '</div></details>'
+    )
+
+
+def range_practice(lesson, cards):
+    """Compare independent holdings against the same known river cards."""
+    if lesson['slug'] != 'ranges-for-beginners':
+        return ''
+    private, board = (group['values'] for group in lesson['worked']['cards'])
+    ten, eight, five, three, _ = board
+    cases = [
+        (['8c', '8d'], 'Impossible', [],
+         'The eight of clubs is already on the board. Your opponent cannot hold that exact card.'),
+        (['8h', '8d'], 'You lose', ['8h', '8d', eight, ten, five],
+         'Changing clubs to hearts makes this hand possible. The two private eights and the shared eight make three of a kind, beating your pair.'),
+        (['8s', '7s'], 'You win', ['8s', eight, ten, '7s', five],
+         'Your opponent has a pair of eights. Your pair of tens ranks higher.'),
+        (['Ad', 'Th'], 'You split the pot', ['Th', ten, 'Ad', eight, five],
+         'You both have two tens, an ace, an eight and a five. Different suits do not break the tie.'),
+    ]
+    choices = ''.join(
+        '<details><summary>' + cards(holding) + f'Hand {number}</summary>'
+        '<div class="best-five-result"><strong>' + escape(result) + '</strong>'
+        + ('<p class="range-caption">Opponent’s best five</p>' + cards(best) if best else '') +
+        '<p>' + escape(reason) + '</p></div></details>'
+        for number, (holding, result, best, reason) in enumerate(cases, 1)
+    )
+    return (
+        '<details id="course-range-practice" class="poker-details course-best-five" data-reading-optional="true">'
+        '<summary>Optional practice · Which hands can your opponent hold?</summary><div>'
+        '<strong>Your cards</strong>' + cards(private) + '<strong>Shared river board</strong>' + cards(board) +
+        '<p>Your opponent checks. You have a pair of tens. Test each hand separately. Does it reuse an exact card you can see? '
+        'If it’s possible, would you win, lose or split the pot at showdown?</p>'
+        + choices +
+        '<details><summary>Are the possible hands equally likely?</summary><div>'
+        '<p>We can’t tell. Three possible examples don’t give each a one-in-three chance. Other hands are possible too. '
+        'Seeing your opponent check once doesn’t tell you how often they check with each hand.</p>'
+        '</div></details></div></details>'
+    )
+
+
+def bet_practice(lesson, cards):
+    """Compare net chips from the river decision forward for each possible response."""
+    if lesson['slug'] != 'betting-with-a-purpose':
+        return ''
+    pot, bet = 12, 4
+    nines = lesson['worked']['candidates'][0]['values']
+    examples = [
+        ('Nines', nines, True, (
+            ('fold', 'Checking already beats the nines. A fold wins the same pot and your bet comes back.'),
+            ('call', 'This is a value bet against this caller. The pot grows to 20. Subtract your own 4 and you gain 16, four more than checking.'),
+        )),
+        ('Queens', ['Qs', 'Qd'], False, (
+            ('call', 'The queens beat your tens. Checking costs nothing more. Betting loses the 4 you put in.'),
+            ('fold', 'This bluff works because a better hand folds. You take the 12-chip pot. Checking would have given the pot to the queens.'),
+        )),
+    ]
+    groups = []
+    for name, holding, ahead, responses in examples:
+        check = pot if ahead else 0
+        check_label = f'{check:+d}' if check else '0'
+        outcomes = []
+        for action, reason in responses:
+            bet_result = pot if action == 'fold' else (pot + bet if ahead else -bet)
+            change = bet_result - check
+            difference = (f'{abs(change)} chips {"more" if change > 0 else "fewer"} than checking'
+                          if change else 'Same result as checking')
+            outcomes.append(
+                f'<details><summary>{name} {action}</summary><div>'
+                f'<dl><div><dt>Check</dt><dd>{check_label}</dd></div>'
+                f'<div><dt>Bet {bet}</dt><dd>{bet_result:+d}</dd></div></dl>'
+                f'<strong>{difference}</strong><p>{escape(reason)}</p></div></details>'
+            )
+        groups.append('<section><h4>Against a pair of ' + name.lower() + '</h4>' + cards(holding)
+                      + ''.join(outcomes) + '</section>')
+    return (
+        '<details id="course-bet-practice" class="poker-details" data-reading-optional="true">'
+        '<summary>Optional practice · What does betting gain over checking?</summary><div>'
+        '<p>Keep your pair of tens on the same river board. Your opponent checks. '
+        f'There are {pot} chips in the pot. You can check for showdown or bet {bet}.</p>'
+        '<p>Predict how your stack changes from this point. Try each response separately. '
+        'These are hypothetical calls and folds, with no raises or fees.</p>'
+        + ''.join(groups) +
+        '<details><summary>Can you pick the better play now?</summary><div>'
+        '<p>You still need to know how often each hand and response occurs. The four examples have no assigned probabilities. '
+        'Before the final hand, name a worse hand that might call, a better hand that might fold and what checking would win.</p>'
+        '</div></details></div></details>'
+    )
+
+
 def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause):
     terms = lesson['terms']
     glossary = ''.join(f'<dt><strong>{escape(term)}</strong></dt><dd>{escape(definition)}</dd>'
@@ -145,6 +359,9 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<div><dl>' + glossary + '</dl></div></details>'
             '<h3 id="course-lesson-idea">1. Learn one idea</h3><p><strong>' + escape(lesson['idea']) + '</strong></p>' + paragraphs(lesson['teach']) +
             '<section class="course-lesson-model" aria-labelledby="course-lesson-model"><h3 id="course-lesson-model">2. Follow a worked example</h3>' + case_display(lesson['worked'], card_renderer) + paragraphs(lesson['worked']['answer']) + position_orders(lesson['worked'].get('table')) + '</section>'
+            + best_five_practice(lesson, card_renderer) + action_practice(lesson)
+            + draw_practice(lesson, card_renderer) + river_price_practice(lesson)
+            + range_practice(lesson, card_renderer) + bet_practice(lesson, card_renderer) +
             '<section class="course-lesson-attempt" aria-labelledby="course-lesson-try"><h3 id="course-lesson-try">3. Explain a changed situation</h3>' + case_display(attempt, card_renderer) +
             '<p><strong>Your task:</strong> ' + escape(attempt['prompt']) + '</p><p>Say your explanation or write it on paper before opening the answer.</p>'
             '<details id="course-lesson-hint" class="poker-details course-hint" data-reading-optional="true"><summary>Need a hint?</summary><div>'
@@ -161,6 +378,6 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<p class="course-lesson-recall"><strong>Before you move on:</strong> ' + escape(lesson['recall']) + ' If that is still difficult, use the repair link or pause and return. Your explanation stays with you.</p>'
             + pause +
             '<nav class="course-lesson-next" aria-label="Continue from the short lesson"><a class="button" href="' + escape(next_route, quote=True) + '">' + escape(next_label) + '</a>'
-            '<a href="' + escape(study_link, quote=True) + '">Pause at this lesson</a></nav>'
+            '<a href="' + escape(study_link, quote=True) + '">Pause at this lesson · Set your place in the Study Desk</a></nav>'
             '<details class="poker-details course-lesson-options"><summary>Optional practice and reference links</summary><div><p><a href="#lesson-reference">Read the full explanation</a></p>' + optional + '</div></details>'
             '<p class="editorial-note">Updated ' + stamp + ': ' + escape(revision) + ' Prepared with AI assistance. All scenes are fictional teaching examples. This is a self-check, not a skill score or betting recommendation.</p>')

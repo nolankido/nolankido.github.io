@@ -378,7 +378,7 @@ def main():
                         request.fulfill(status=200,content_type='text/html',body=html)
                     else:request.continue_()
                 fallback.route('**/*',route)
-                native=fallback.new_page();native.goto(origin+ROUTE)
+                native=fallback.new_page();native.goto(origin+ROUTE+"#card-basics")
                 expect(native.locator('[data-lab-case]:visible')).to_have_count(10)
                 expect(native.locator('[data-lab-check]:visible')).to_have_count(0)
                 expect(native.locator('[data-hand-lab] input:visible')).to_have_count(0)

@@ -1,6 +1,7 @@
 """Extract visible titles of explicitly optional study disclosures, not answers."""
 from html.parser import HTMLParser
 import re
+from poker_reading import private_disclosure
 
 
 class OptionalStudySummaries(HTMLParser):
@@ -39,7 +40,7 @@ class OptionalStudySummaries(HTMLParser):
                 self.blocked.append(tag)
             return
         hidden = 'hidden' in attrs or attrs.get('aria-hidden') == 'true'
-        if tag in self.EXCLUDED or hidden or tag == 'details':
+        if tag in self.EXCLUDED or hidden or private_disclosure(tag, attrs):
             if tag == 'details' and not hidden and attrs.get('data-reading-optional') == 'true':
                 anchor = attrs.get('id', '')
                 if not re.fullmatch(r'[a-z][a-z0-9-]*', anchor):

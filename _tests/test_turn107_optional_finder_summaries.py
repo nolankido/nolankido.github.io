@@ -9,6 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / '_scripts'))
 from poker_optional_summary import optional_summary_sections
+from poker_reading import private_disclosure
 
 SAT = 'Advanced example (extra reading time): satellite split pots and ties. Can two calls with the same chip equity have different seat values?'
 BOUNTY = 'Advanced example (extra reading time): mystery bounty draw inventory. What is a mystery bounty worth after the jackpot has been drawn?'
@@ -32,7 +33,8 @@ def guide_text_class():
     path = ROOT / '_scripts/poker_finder.py'
     tree = ast.parse(path.read_text(encoding='utf-8'))
     node = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == 'GuideText')
-    context = {'HTMLParser': HTMLParser, 're': re, 'optional_summary_sections': optional_summary_sections}
+    context = {'HTMLParser': HTMLParser, 're': re, 'optional_summary_sections': optional_summary_sections,
+               'private_disclosure': private_disclosure}
     exec(compile(ast.Module(body=[node], type_ignores=[]), str(path), 'exec'), context)
     return context['GuideText']
 

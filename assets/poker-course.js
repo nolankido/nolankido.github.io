@@ -1,3 +1,16 @@
+/* A reload may restore the scroll offset without expanding the fragment's
+   parent. Open only the topic, leaving hints and solutions untouched. */
+(() => {
+  'use strict';
+  function revealTopic() {
+    const target = document.getElementById(location.hash.slice(1));
+    const topic = target?.closest('details.course-extra');
+    if (topic) topic.open = true;
+  }
+  revealTopic();
+  window.addEventListener('hashchange', revealTopic);
+})();
+
 /* Private, optional practice. Native explanations remain when this is blocked. */
 (() => {
   'use strict';

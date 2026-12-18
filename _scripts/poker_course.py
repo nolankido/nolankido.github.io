@@ -176,7 +176,7 @@ def lesson_support(page, body, root):
            f'<p>Close the explanation and try this from memory: {escape(lesson["recall"])}</p>'
            f'<p>Compare your reason with <a href="{lesson["practice"]}">a fresh practice situation</a>. If a part is unclear, use its repair link and return later.</p>'
            f'<nav aria-label="Continue the six-stage course"><a class="button" href="{next_route}">{escape(next_label)}</a>'
-           f'<a href="{study_link}">Pause at this lesson</a><a href="{prev_route}">Previous stage or course overview</a>'
+           f'<a href="{study_link}">Pause at this lesson · Set your place in the Study Desk</a><a href="{prev_route}">Previous stage or course overview</a>'
            f'<a href="{ROUTE}#beginner-practice">Six-stage map</a></nav></aside>')
     anchor = '<nav class="article-navigation"'
     if body.count(anchor) != 1:
@@ -431,6 +431,19 @@ def visit_plan():
             + links + '</div></details>')
 
 
+def chip_comparison(match):
+    """Illustrate the attempted action inside its feedback, including short and excess amounts."""
+    target, paid, added = map(int, match.groups())
+    chips = '<i></i>'
+    posted = '<i class="paid"></i>'
+    return (
+        '<div class="starter-chips" aria-hidden="true">'
+        f'<span>To match · {target}</span><div>{chips * target}</div>'
+        f'<span>{paid} paid + {added} added = {paid + added}</span>'
+        f'<div>{posted * paid}{chips * added}</div></div>'
+    )
+
+
 def entry(page, header, body):
     """Keep the short route and its single start button ahead of the full-page estimate."""
     reading_link = '<a href="/poker/library/#reading-times">'
@@ -442,6 +455,7 @@ def entry(page, header, body):
     start, end = '<!-- Course entrance -->', '<!-- End course entrance -->'
     if body.count(start) != 1 or body.count(end) != 1 or header.count('</h1>') != 1:
         raise ValueError('The course needs one entrance and one title')
+    body = re.sub(r'<!-- Compare chips: (\d+) (\d+) (\d+) -->', chip_comparison, body)
     before, _, rest = body.partition(start)
     intro, marker, after = rest.partition(end)
     if not marker or intro.count('class="button"') != 1:

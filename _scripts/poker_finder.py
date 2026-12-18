@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import re
 import poker_library
+from poker_reading import private_disclosure
 import poker_resources
 import poker_content
 import poker_beginner_path
@@ -89,7 +90,8 @@ class GuideText(HTMLParser):
             if tag not in self.VOID:
                 self.skip += 1
             return
-        if tag in {'script', 'style', 'nav', 'details', 'noscript'} or 'hidden' in attrs or attrs.get('aria-hidden') == 'true':
+        if (private_disclosure(tag, attrs) or tag in {'script', 'style', 'nav', 'noscript'}
+                or 'hidden' in attrs or attrs.get('aria-hidden') == 'true'):
             if tag not in self.VOID:
                 self.skip = 1
             return

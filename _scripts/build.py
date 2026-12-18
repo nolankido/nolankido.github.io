@@ -21,6 +21,7 @@ import poker_checkpoint
 import poker_reading
 import poker_discovery
 import poker_course
+import course_navigation
 import poker_progress
 import poker_practice
 import poker_hand_lab
@@ -572,7 +573,7 @@ def build_outputs() -> dict[Path, str]:
                 'seo_title': text(p['seo_title']), 'description': text(p['description']), 'canonical': text(canonical),
                 'og_type': 'article' if p.get('note') or p.get('poker_entry') or p.get('poker_guide') or p.get('living_well_entry') or (p.get('evidence_article') or p.get('worked_guide')) or p.get('creative_article') else 'website', 'extra_head': extra,
                 'structured_data': json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c')}
-        rendered = fill(template, data).replace('<html lang="en">', f'<html lang="en">\n{MARKER}', 1)
+        rendered = fill(course_navigation.layout(template, p['path']), data).replace('<html lang="en">', f'<html lang="en">\n{MARKER}', 1)
         if p['id'] in {'projects', 'ai-in-real-life', 'incremental-game-loop', 'incremental-upgrade-payback'}:
             # Empty optional head and section-nav slots in the shared layout
             # otherwise leave indented blank lines on these authored routes.
