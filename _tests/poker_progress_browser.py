@@ -677,13 +677,22 @@ def check_lesson_pause(browser, origin, errors, report):
             assert all(call['op'] != 'set' for call in page.evaluate('__progressTest.calls'))
 
             observed = request_watch(page)
-            button = heading.locator('..').get_by_role('button', name='Read this lesson next')
+            prompt = heading.locator('..').locator('[data-pause-note]')
+            expect(prompt).to_be_in_viewport()
+            expect(prompt).to_contain_text('replace your saved next task' if saving else 'Saving is off')
+            button = heading.locator('..').get_by_role('button', name='Choose Lesson 3 as my next task')
+            expect(button).to_be_in_viewport()
             enter(page, button)
             selected = {**initial, 'next': 'read:' + lesson}
             assert_state(page, selected)
             expect(page.locator('#progress-resume')).to_be_focused()
             expect(page.locator('#progress-status')).to_contain_text('Saved on this device' if saving else 'Kept in this page')
             assert stored(page) == (selected if saving else None)
+            expect(page.locator('#progress-remember')).to_be_in_viewport()
+            if saving:
+                expect(page.locator('#progress-storage-status')).to_contain_text('Lesson 3 saved')
+            else:
+                expect(page.locator('#progress-remember')).not_to_be_checked()
             reflow(page, ('lesson pause', width))
             private_actions(context, page, observed, saved=saving)
 
@@ -711,6 +720,18 @@ def check_lesson_pause(browser, origin, errors, report):
                 expect(resumed.locator('#retry-three > div')).to_be_visible()
                 assert stored(resumed) == selected
             resumed.close()
+            if not saving:
+                page.locator('#progress-remember').check()
+                expect(page.locator('#progress-storage-status')).to_contain_text('Lesson 3 saved')
+                assert stored(page) == selected
+            page.goto(origin + '/poker/free-poker-learning-path/')
+            enter(page, page.get_by_role('link', name='Resume in the Study Desk'))
+            expect(page).to_have_url(origin + ROUTE + "#progress-resume")
+            expect(page.locator("#progress-resume")).to_have_attribute("href", expected_url(selected["next"]))
+            assert_state(page, selected)
+            expect(page.locator('#progress-resume')).to_be_in_viewport()
+            page.goto(study_url)
+            expect(prompt).to_contain_text('Lesson 3 is saved')
             report['lesson_pauses'] += 1
         finally:
             context.close()
@@ -725,6 +746,7 @@ def check_lesson_pause(browser, origin, errors, report):
         row = heading.locator('..')
         expect(row.get_by_role('link', name='Read lesson (opens in a new tab)')).to_have_attribute('href', expected_url('read:' + lesson))
         expect(row.locator('button[data-progress-next]')).not_to_be_visible()
+        expect(row.locator('.progress-pause > p')).to_be_visible()
         report['lesson_pauses'] += 1
     finally:
         context.close()
@@ -894,15 +916,20 @@ def check_river_resume(browser, origin, errors, report):
         assert_state(page, selected)
         expect(page.locator('#progress-resume')).to_be_focused()
         assert stored(page) is None
+        saving = page.locator('.progress-next #progress-storage summary')
+        expect(saving).to_contain_text('Saving is off')
         saved_file = export_json(page)
         private_actions(context, page, observed)
 
         remember(page)
+        expect(saving).to_contain_text('Saved in this browser')
         page.goto(origin + '/poker/free-poker-learning-path/')
         enter(page, page.get_by_role('link', name='Resume in the Study Desk'))
         expect(page).to_have_url(origin + ROUTE + '#progress-resume')
         resume = page.locator('#progress-resume')
         expect(resume).to_be_in_viewport()
+        expect(saving).to_be_in_viewport()
+        expect(saving).to_contain_text('Saved in this browser')
         assert_state(page, selected)
         assert stored(page) == selected
         assert all(call['op'] != 'set' for call in page.evaluate('__progressTest.calls'))

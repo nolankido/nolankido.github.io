@@ -86,6 +86,78 @@ class ShortLessonTests(unittest.TestCase):
                 self.assertEqual(source.count('id="' + anchor + '"'), 1)
             self.assertLess(source.index('id="course-lesson-try"'), source.index('id="lesson-reference"'))
 
+    def test_turn_and_river_use_the_best_five_from_the_worked_flop(self):
+        doc = html5lib.parse(self.outputs[Path('poker/first-decisions/index.html')], namespaceHTMLElements=False)
+        panel = doc.find('.//details[@id="course-best-five"]')
+        self.assertTrue(all('open' not in item.attrib for item in panel.iter('details')))
+        private, flop = [group['values'] for group in self.lessons[0]['worked']['cards']]
+        turn = flop + ['8s']
+        river = turn + ['8c']
+        self.assertEqual(len(set(private + river)), 7)
+        rows = [private, turn, ['Qh', 'Qs', '8d', '8s', 'Jc'], river, ['8d', '8s', '8c', 'Qh', 'Qs']]
+        for row, values in zip(panel.findall('.//span[@class="viewer-cards"]'), rows, strict=True):
+            self.assertEqual([''.join(card.itertext()) for card in row],
+                             [c[0] + dict(s='♠', h='♥', d='♦', c='♣')[c[1]] for c in values])
+        for board, hand, rank in [(turn, rows[2], (2, 12, 8, 11)), (river, rows[4], (6, 8, 12))]:
+            self.assertTrue(set(hand) <= set(private + board))
+            self.assertEqual(best(private + board), rank)
+            self.assertEqual(best(hand), rank)
+
+    def test_button_call_credit_and_flop_order_after_the_small_blind_folds(self):
+        table = self.lessons[1]['worked']['table']
+        self.assertEqual((table['hero'], table['folded']), (3, [0, 1, 2]))
+        first_call = max(table['paid']) - table['paid'][table['hero']]
+        doc = html5lib.parse(self.outputs[Path('poker/starting-hand-decisions/index.html')], namespaceHTMLElements=False)
+        panel = doc.find('.//details[@id="course-action-practice"]')
+        self.assertEqual(panel.get('data-reading-optional'), 'true')
+        self.assertTrue(all('open' not in item.attrib for item in panel.iter('details')))
+        check, raise_to_eight = panel.findall('div/section')
+        live = [seat for seat in [4, 5, 0, 1, 2, 3] if seat not in table['folded'] + [4]]
+        self.assertEqual(live, [5, 3])
+        for branch, answer in [(check, 'The big blind'), (raise_to_eight, f'{8 - first_call} chips')]:
+            self.assertEqual([d.findtext('summary') for d in branch.findall('details')
+                              if d.find('div/p/strong') is not None], [answer])
+
+    def test_draw_practice_uses_three_independent_turns_and_the_best_five(self):
+        doc = html5lib.parse(self.outputs[Path('poker/first-flop-decisions/index.html')], namespaceHTMLElements=False)
+        panel = doc.find('.//details[@id="course-draw-practice"]')
+        self.assertEqual(panel.get('data-reading-optional'), 'true')
+        self.assertTrue(all('open' not in elem.attrib for elem in panel.iter('details')))
+        known = [card for group in self.lessons[2]['worked']['cards'] for card in group['values']]
+        cases = [('9d', 'One pair · Tens', 1, 4), ('9h', 'Ace-high flush', 5, 5),
+                 ('Ts', 'Three of a kind · Tens', 3, 4)]
+        suits = dict(zip('♠♥♦♣', 'shdc'))
+
+        def read_cards(row):
+            return [card.text + suits[card.findtext('small')] for card in row.findall('span/span')]
+
+        for choice, (turn, label, category, hearts) in zip(panel.findall('div/details'), cases, strict=True):
+            self.assertEqual(read_cards(choice.find('summary/span/span')), [turn])
+            self.assertEqual(choice.findtext('div/strong'), label)
+            pool = known + [turn]
+            self.assertEqual(len(set(pool)), 6)
+            self.assertEqual(sum(c.endswith('h') for c in pool), hearts)
+            hand = read_cards(choice.find('div/span'))
+            self.assertEqual(len(set(hand)), 5)
+            self.assertTrue(set(hand) <= set(pool))
+            self.assertEqual(best(hand), best(pool))
+            self.assertEqual(best(hand)[0], category)
+
+    def test_river_prices_include_the_call_once_in_each_final_pot(self):
+        doc = html5lib.parse(self.outputs[Path('poker/turn-and-river-decisions/index.html')], namespaceHTMLElements=False)
+        panel = doc.find('.//details[@id="course-price-practice"]')
+        self.assertEqual(panel.get('data-reading-optional'), 'true')
+        self.assertTrue(all('open' not in item.attrib for item in panel.iter('details')))
+        shares = [('16⅔%', Fraction(1, 6)), ('25%', Fraction(1, 4)), ('33⅓%', Fraction(1, 3))]
+        for choice, bet, (label, share) in zip(panel.findall('div/details'), [6, 12, 24], shares, strict=True):
+            self.assertEqual(choice.findtext('summary'), f'Opponent bets {bet} chips')
+            blocks = [int(cell.text) for cell in choice.findall('div/div/span')]
+            self.assertEqual(sum(blocks[:-1]), 24 + bet)
+            self.assertEqual(set(blocks), {bet})
+            self.assertEqual(Fraction(bet, sum(blocks)), share)
+            self.assertEqual(choice.find('div/strong/br').tail, f'{bet} ÷ {sum(blocks)} = {label}')
+            self.assertEqual((24 + bet) - (len(blocks) - 1) * bet, 0)
+
     def test_all_changed_hands_and_draws_match_an_independent_ranker(self):
         expectations = {
             0: [(1, 12, 11, 8, 3), (1, 12, 11, 9, 5)],
@@ -101,6 +173,60 @@ class ShortLessonTests(unittest.TestCase):
             for key, suit in [('worked', 'h'), ('attempt', 's')]:
                 known = [c for g in self.lessons[index][key]['cards'] for c in g['values']]
                 self.assertEqual(sum(c[1] == suit for c in known), 4)
+
+    def test_bet_practice_compares_net_stack_changes_to_checking(self):
+        doc = html5lib.parse(self.outputs[Path('poker/betting-with-a-purpose/index.html')], namespaceHTMLElements=False)
+        panel = doc.find('.//details[@id="course-bet-practice"]')
+        self.assertEqual(panel.get('data-reading-optional'), 'true')
+        self.assertTrue(all('open' not in item.attrib for item in panel.iter('details')))
+        private, board = [g['values'] for g in self.lessons[5]['worked']['cards']]
+        suits = dict(zip('♠♥♦♣', 'shdc'))
+        for group, name, ahead in zip(panel.findall('div/section'), ['Nines', 'Queens'], [True, False], strict=True):
+            holding = [c.text + suits[c.findtext('small')] for c in group.findall('span/span/span')]
+            self.assertEqual(len(set(private + board + holding)), 9)
+            self.assertEqual(best(private + board) > best(holding + board), ahead)
+            outcomes = {d.findtext('summary'): d for d in group.findall('details')}
+            self.assertEqual(set(outcomes), {name + ' call', name + ' fold'})
+            for label, outcome in outcomes.items():
+                check, bet = [int(v.text) for v in outcome.findall('div/dl/div/dd')]
+                self.assertEqual(check, 12 if ahead else 0)
+                payout = 16 if label.endswith('fold') else (20 if ahead else 0)
+                self.assertEqual(bet, payout - 4)
+        self.assertIn('no assigned probabilities', panel.findtext('div/details/div/p'))
+
+    def test_range_practice_checks_card_conflicts_and_each_showdown(self):
+        doc = html5lib.parse(self.outputs[Path('poker/ranges-for-beginners/index.html')], namespaceHTMLElements=False)
+        panel = doc.find('.//details[@id="course-range-practice"]')
+        self.assertEqual(panel.get('data-reading-optional'), 'true')
+        self.assertTrue(all('open' not in item.attrib for item in panel.iter('details')))
+        private, board = [g['values'] for g in self.lessons[4]['worked']['cards']]
+        hero = best(private + board)
+        suits = dict(zip('♠♥♦♣', 'shdc'))
+
+        def read_cards(row):
+            return [c.text + suits[c.findtext('small')] for c in row.findall('span/span')]
+
+        choices = panel.findall('div/details')
+        self.assertEqual(len(choices), 5)
+        results = []
+        for choice in choices[:-1]:
+            holding = read_cards(choice.find('summary/span'))
+            self.assertEqual(len(set(holding)), 2)
+            shown = choice.find('div/span')
+            if set(holding) & set(private + board):
+                self.assertIsNone(shown)
+                result = 'Impossible'
+            else:
+                hand = read_cards(shown)
+                self.assertEqual(len(set(hand)), 5)
+                self.assertTrue(set(hand) <= set(holding + board))
+                opponent = best(holding + board)
+                self.assertEqual(best(hand), opponent)
+                result = 'You win' if hero > opponent else 'You lose' if hero < opponent else 'You split the pot'
+            self.assertEqual(choice.findtext('div/strong'), result)
+            results.append(result)
+        self.assertEqual(results, ['Impossible', 'You lose', 'You win', 'You split the pot'])
+        self.assertIn('one-in-three', choices[-1].findtext('div/p'))
 
     def test_range_candidates_separate_impossible_legal_and_stronger(self):
         for key in ['worked', 'attempt']:

@@ -386,6 +386,24 @@ class PokerCourseTests(unittest.TestCase):
         self.assertLess(checkpoint.index('id="course-hand-a-ending"'), checkpoint.index('class="course-stop"'))
         self.assertLess(checkpoint.index('class="course-stop"'), checkpoint.index('id="course-hand-b"'))
 
+    def test_chip_rows_compare_each_attempt_only_inside_its_feedback(self):
+        page = document(self.outputs[build.output_path(course.ROUTE)])
+        starter = page.find('.//section[@class="course-starter"]')
+        diagrams = starter.findall('.//div[@class="starter-chips"]')
+        expected = [('Call 4 chips', 4, 0, 4), ('Add 2 chips', 6, 2, 2),
+                    ('Add 4 chips', 6, 2, 4), ('Compare your explanation', 9, 2, 7),
+                    ('Add 6 chips', 6, 2, 6)]
+        choices = starter.findall('.//details')
+        for diagram, (action, target, paid, added) in zip(diagrams, expected, strict=True):
+            choice = next(item for item in choices if item.findtext('summary') == action)
+            self.assertIs(choice.find('div/div[@class="starter-chips"]'), diagram)
+            self.assertEqual(diagram.get('aria-hidden'), 'true')
+            upper, lower = diagram.findall('div')
+            self.assertEqual(len(upper.findall('i')), target)
+            self.assertEqual([chip.get('class') for chip in lower.findall('i')],
+                             ['paid'] * paid + [None] * added)
+            self.assertEqual(diagram.findall('span')[1].text, f'{paid} paid + {added} added = {paid + added}')
+
     def test_first_activity_prices_only_the_current_betting_round(self):
         page = document(self.outputs[build.output_path(course.ROUTE)])
         starter = page.find('.//section[@class="course-starter"]')

@@ -42,11 +42,16 @@ def main():
                 page.set_viewport_size({'width':width,'height':950});assert page.goto(origin+ROUTE).status==200
                 page.evaluate('()=>document.fonts.ready.then(()=>true)')
                 root=page.locator('[data-round-practice]');expect(root).to_have_class('round-practice round-enhanced')
-                enter(page,page.locator('.course-quick-links a[href="#betting-rehearsal"]'))
+                enter(page,page.locator('.course-tool-menu a[href="#betting-rehearsal"]'))
                 expect(page.locator('#round-practice-title')).to_be_in_viewport()
                 assert page.locator('#round-practice-title').evaluate("el=>el.getBoundingClientRect().top >= document.querySelector('.site-header').getBoundingClientRect().bottom")
                 expect(root.locator('[data-round-case]:visible')).to_have_count(1)
-                requests=[];listener=lambda r:requests.append(r.url);page.on('request',listener)
+                requests = []
+                def listener(request):
+                    # Chromium can re-fetch the same tab icon after a fragment jump.
+                    if (request.method, request.resource_type, request.url) != ('GET', 'other', origin + '/favicon.svg'):
+                        requests.append(request.url)
+                page.on('request', listener)
                 pre=root.locator('#round-practice-preflop');feedback=pre.locator('[data-round-feedback]')
                 select=pre.locator('[data-round-action]');select.focus();page.keyboard.press('Home');page.keyboard.press('ArrowDown');page.keyboard.press('Tab');expect(select).to_have_value('check')
                 enter(page,pre.locator('[data-round-move]'));expect(feedback).to_contain_text('owes 2');expect(pre.locator('[data-round-totals]')).to_contain_text('Pot now: 3.')
@@ -128,7 +133,7 @@ def main():
                         assert body.count(old)==1
                         r.fulfill(response=response,body=body.replace(old,'data-round-state="{&quot;street&quot;:&quot;invalid&quot;',1))
                     ctx.route('**/poker/free-poker-learning-path/',invalid)
-                fallback=ctx.new_page();fallback.goto(origin+ROUTE)
+                fallback=ctx.new_page();fallback.goto(origin+ROUTE+"#betting-rehearsal")
                 expect(fallback.locator('[data-round-case]:visible')).to_have_count(3)
                 expect(fallback.locator('[data-round-native]:visible')).to_have_count(3)
                 expect(fallback.locator('[data-round-live]:visible')).to_have_count(0)

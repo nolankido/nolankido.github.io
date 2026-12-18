@@ -15,6 +15,8 @@ html { scroll-behavior:auto; }
 #course-progress :where(a,button,input,select,textarea,summary,h3):focus-visible { outline:3px solid var(--red); outline-offset:4px; }
 .progress-next { padding:18px; margin:24px 0 16px; background:var(--paper-light); border:1px solid var(--line-dark); }
 .progress-next p:last-child { margin-bottom:0; }
+#progress-next-field + p { margin-top:14px; }
+#progress-next-field:not([hidden]) + p #progress-resume { scroll-margin-top:min(9rem, 26vh); }
 #progress-resume { max-width:100%; white-space:normal; line-height:1.5; }
 :is(.progress-river-plan, .progress-question-plan) { margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--line-dark); }
 :is(.progress-river-plan, .progress-question-plan):not(:target) { display:none; }
@@ -23,6 +25,12 @@ html { scroll-behavior:auto; }
 .progress-lesson { min-width:0; padding:18px 0; border-top:1px solid var(--line-dark); }
 .progress-lesson h3 { font-size:1.12rem; line-height:1.4; margin-bottom:10px; }
 .progress-lesson p { margin-bottom:12px; }
+.progress-pause { margin-bottom:12px; }
+.progress-pause > p, .progress-pause [data-pause-note] { display:none; }
+.progress-lesson h3:target + .progress-pause { padding:12px; background:var(--panel); border-left:3px solid var(--green); }
+.progress-lesson h3:target + .progress-pause [data-pause-note],
+#course-progress:not(.progress-enhanced) .progress-lesson h3:target + .progress-pause > p { display:block; margin:0; }
+#progress-storage-status { font:600 1rem/1.45 var(--sans); }
 .progress-lesson-links { display:flex; flex-wrap:wrap; gap:10px 18px; }
 .progress-lesson-links a { display:inline-flex; align-items:center; min-height:44px; padding:4px 0; }
 .progress-state-control label { font-size:.9rem; }
@@ -46,7 +54,7 @@ html { scroll-behavior:auto; }
   .progress-next, #course-progress .poker-details > div { padding:14px; }
 }
 @media print {
-  .progress-tools, .progress-state-control, .progress-river-plan, .progress-question-plan, #progress-next-field, #progress-status, #progress-fallback { display:none!important; }
+  .progress-pause, #progress-storage, .progress-next [data-progress-enhanced], .progress-tools, .progress-state-control, .progress-river-plan, .progress-question-plan, #progress-next-field, #progress-status, #progress-fallback { display:none!important; }
   .progress-lessons { display:block; }
   .progress-lesson { break-inside:avoid; }
   .progress-state-print { display:block; }

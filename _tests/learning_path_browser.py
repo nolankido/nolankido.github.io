@@ -28,6 +28,7 @@ def first_activity(page, origin, report, enhanced):
     panel = page.locator('.course-starter')
     steps = panel.locator('.starter-step').all()
     expect(panel.locator('details[open]')).to_have_count(0)
+    expect(panel.locator('.starter-chips:visible')).to_have_count(0)
     expect(panel.locator('.starter-step:visible')).to_have_count(1 if enhanced else 3)
     expect(panel.locator('[data-restart]:visible')).to_have_count(int(enhanced))
     for index, (step, answer) in enumerate(zip(steps, (0, 2, 1), strict=True)):
@@ -40,6 +41,10 @@ def first_activity(page, origin, report, enhanced):
             expect(step.locator(':scope > details[open]')).to_have_count(1)
             expect(step.locator('[data-match] > div:visible')).to_have_count(int(option == answer))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+            diagram = step.locator('.starter-chips:visible')
+            expect(diagram).to_have_count(int(index == 2 or (index == 1 and option == answer)))
+            if enhanced and diagram.count():
+                expect(diagram).to_be_in_viewport()
             report['starter_choices'] += 1
         if enhanced and index < 2:
             enter(page, step.locator('[data-advance]'))
@@ -57,6 +62,7 @@ def first_activity(page, origin, report, enhanced):
         page.emulate_media(media='print')
         expect(panel.locator('.starter-step:visible')).to_have_count(3)
         expect(panel.locator('.starter-step > details > div:visible')).to_have_count(9)
+        expect(panel.locator('.starter-chips:visible')).to_have_count(5)
         page.emulate_media(media='screen')
     else:
         expect(panel.locator('button:visible')).to_have_count(0)
@@ -95,6 +101,10 @@ def course_route(page,origin,report,shots=None,width=390,enhanced=True):
     page.evaluate('()=>document.fonts.ready.then(()=>true)')
     expect(page.locator('.course-entry-actions .button')).to_be_in_viewport(ratio=1)
     expect(page.locator('.course-entry-actions a[href="#card-basics"]')).to_be_in_viewport(ratio=1)
+    expect(page.locator('.course-extra')).to_have_count(8)
+    expect(page.locator('.course-extra[open]')).to_have_count(0)
+    expect(page.locator('#course-finish')).to_be_visible()
+    expect(page.locator('#course-hand-title')).to_be_hidden()
     welcome = page.locator('.course-welcome')
     expect(welcome.locator('.button')).to_have_count(1)
     expect(welcome.locator('.course-promise')).to_be_in_viewport(ratio=1)
@@ -160,6 +170,54 @@ def position(page, locator):
     assert locator.evaluate("el=>el.getBoundingClientRect().top >= document.querySelector('.site-header').getBoundingClientRect().bottom")
 
 
+def course_menu(browser, origin, errors, report):
+    routes = [ROUTE, *[f'/poker/{slug}/#course-first-pass-title' for slug in LESSONS],
+              '/poker/beginner-checkpoint/#course-hand']
+    report['course_menu'] = 0
+    for width, height, scripting in [(320, 568, True), (390, 844, False), (1440, 900, True)]:
+        ctx = browser.new_context(viewport={'width': width, 'height': height},
+                                  java_script_enabled=scripting, reduced_motion='reduce')
+        ctx.route('**/*', lambda r: r.continue_() if urlsplit(r.request.url).hostname == '127.0.0.1' else r.abort())
+        page = ctx.new_page()
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        try:
+            page.goto(origin + ROUTE)
+            start = page.locator('.course-entry-actions .button')
+            expect(start).to_be_in_viewport(ratio=1)
+            enter(page, start)
+            page.evaluate('document.fonts.ready')
+            for action in page.locator('.starter-step').first.locator('summary').all():
+                expect(action).to_be_in_viewport(ratio=1)
+            trigger = page.locator('.course-mast-row button')
+            menu = page.locator('#course-menu')
+            for index, route in enumerate(routes):
+                expect(menu).to_be_hidden()
+                enter(page, trigger)
+                expect(menu).to_be_visible()
+                expect(menu.locator('button')).to_be_focused()
+                assert menu.evaluate('e=>e.scrollWidth <= e.clientWidth + 1')
+                items = menu.locator('ol li')
+                expect(items).to_have_count(len(routes))
+                expect(items.nth(index).locator('strong')).to_have_attribute('aria-current', 'page')
+                expect(menu.locator('.subsite-links')).to_be_visible()
+                if index == 0:
+                    page.keyboard.press('Escape')
+                    expect(trigger).to_be_focused()
+                    enter(page, trigger)
+                if index + 1 < len(routes):
+                    enter(page, items.nth(index + 1).locator('a'))
+                    expect(page).to_have_url(origin + routes[index + 1])
+                    title = page.locator('#course-hand' if index == 6 else '#course-first-pass-title')
+                    expect(title).to_be_in_viewport()
+                    assert title.bounding_box()['y'] >= page.locator('.course-mast').bounding_box()['height'] - 1
+                else:
+                    enter(page, menu.locator('button'))
+                    expect(menu).to_be_hidden()
+                report['course_menu'] += 1
+        finally:
+            ctx.close()
+
+
 def main():
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
@@ -173,6 +231,7 @@ def main():
             opts = {'headless': True}
             if os.environ.get('CHROMIUM_PATH'): opts['executable_path'] = os.environ['CHROMIUM_PATH']
             browser = pw.chromium.launch(**opts)
+            course_menu(browser, origin, errors, report)
             context = browser.new_context(accept_downloads=True)
             context.route('**/*', lambda r: r.continue_() if urlsplit(r.request.url).hostname == '127.0.0.1' else r.abort())
             page = context.new_page(); page.on('pageerror', lambda e: errors.append(str(e)))
@@ -184,6 +243,7 @@ def main():
                 if shots and width in [390,1440]:
                     page.screenshot(path=str(shots/f'course-route-entry-{width}.png'))
                 course_route(page,origin,report,shots,width)
+                enter(page, page.locator('[data-extra="goals"] > summary'))
                 expect(page.locator('#beginner-practice .viewer-question')).to_have_count(6)
                 expect(page.locator('#beginner-practice .viewer-question[open]')).to_have_count(0)
                 expect(page.locator('#session-one')).to_have_text('1. Tell the story of one hand.')
@@ -251,6 +311,7 @@ def main():
             expect(page).to_have_url(origin + ROUTE + '#beginner-practice')
             for slug in LESSONS:
                 page.goto(origin + ROUTE)
+                enter(page, page.locator('[data-extra="goals"] > summary'))
                 link = page.locator('#beginner-practice li h3 a[href="/poker/' + slug + '/"]')
                 link.focus(); page.keyboard.press('Enter')
                 expect(page).to_have_url(origin + '/poker/' + slug + '/')
@@ -269,6 +330,7 @@ def main():
             page.goto(origin + ROUTE)
             for selector, filename in [('.course-sheets', 'poker-lesson-sheets.html'),
                                        ('.course-sheet-key', 'poker-lesson-answers.html')]:
+                enter(page, page.locator('[data-extra="paper"] > summary'))
                 with page.expect_download() as sheets_event:
                     enter(page, page.locator(selector + ' a[download]'))
                 sheets = sheets_event.value
@@ -286,6 +348,7 @@ def main():
                 page.emulate_media(media='screen')
                 page.set_viewport_size(original_size)
                 page.goto(origin + ROUTE)
+            enter(page, page.locator('[data-extra="paper"] > summary'))
             with page.expect_download() as hand_event:
                 enter(page, page.locator('.course-hand-sheets a[download]'))
             assert Path(hand_event.value.path()).read_bytes() == (ROOT / 'downloads/poker-hand-a.html').read_bytes()
@@ -325,6 +388,7 @@ def main():
             enter(page, page.locator('.course-after > summary'))
             expect(page.locator('.course-after li')).to_have_count(5)
             expect(page.locator('.course-after a[href="/poker/10bb/#six-checks"]')).to_be_visible()
+            enter(page, page.locator('[data-extra="paper"] > summary'))
             enter(page, page.locator('.course-notes > summary'))
             with page.expect_download() as event:
                 page.locator('.course-notes a[download]').click()
@@ -351,6 +415,7 @@ def main():
             enter(static, static.locator('#course-lesson-terms summary'))
             expect(static.locator('#course-lesson-terms dl')).to_contain_text('practice chip')
             static.goto(origin + ROUTE)
+            enter(static, static.locator('[data-extra="goals"] > summary'))
             static.locator('#path-check-flop summary').focus(); static.keyboard.press('Enter')
             expect(static.locator('#path-check-flop div')).to_contain_text('9-9-A-6-2')
             static.locator('#path-flop h3 a').focus(); static.keyboard.press('Enter')

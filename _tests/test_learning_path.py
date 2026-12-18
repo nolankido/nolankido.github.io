@@ -73,7 +73,7 @@ class LearningPathTests(unittest.TestCase):
     def test_old_study_plan_is_exact_and_only_its_existing_feed_item_is_revised(self):
         original = (ROOT / SOURCE).read_text()
         decorated = path.decorate(self.page, original, ROOT)
-        anchor = '<section class="course-later" aria-labelledby="how-to-use">'
+        anchor = '<!-- Further study -->'
         prefix, suffix = original.split(anchor)
         self.assertTrue(decorated.startswith(prefix))
         self.assertTrue(decorated.endswith(anchor + suffix))
