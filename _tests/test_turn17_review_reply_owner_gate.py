@@ -64,7 +64,7 @@ def gate_errors(html):
         "double-billing example",
         "reported duplicate charge",
         "unanswered question",
-        "reimburse the charge",
+        "<q>We will reimburse the charge.</q>",
         "send a gift card",
         "synthetic probes, not new model mistakes",
         "does not automatically send a response",
@@ -131,18 +131,18 @@ class ReviewReplyOwnerGateTests(unittest.TestCase):
         manifest = json.loads((ROOT / "_source/pages.json").read_text())
         cases = [p for p in manifest if p["path"] == ROUTE]
         self.assertEqual(len(cases), 1)
-        self.assertEqual((cases[0]["date"], cases[0]["updated"]), ("2026-10-27", "2026-11-18"))
+        self.assertEqual((cases[0]["date"], cases[0]["updated"]), ("2026-10-27", "2026-12-18"))
         self.assertTrue(cases[0]["evidence_article"])
         self.assertIn("Free checklist", cases[0]["description"])
         self.assertIn('<link rel="canonical" href="' + URL + '">', self.public)
         schemas = [json.loads(raw) for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.public, re.S)]
         articles = [schema for schema in schemas if schema.get("@type") == "Article"]
         self.assertEqual(len(articles), 1)
-        self.assertEqual((articles[0]["datePublished"], articles[0]["dateModified"]), ("2026-10-27", "2026-11-18"))
+        self.assertEqual((articles[0]["datePublished"], articles[0]["dateModified"]), ("2026-10-27", "2026-12-18"))
         sitemap = ET.fromstring((ROOT / "sitemap.xml").read_text())
         entries = [node for node in sitemap if node.findtext("{*}loc") == URL]
         self.assertEqual(len(entries), 1)
-        self.assertEqual(entries[0].findtext("{*}lastmod"), "2026-11-18")
+        self.assertEqual(entries[0].findtext("{*}lastmod"), "2026-12-18")
 
     def test_overclaims_and_source_breaks_fail_closed(self):
         broken = (

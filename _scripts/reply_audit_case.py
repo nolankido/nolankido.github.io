@@ -17,7 +17,7 @@ SOURCE = Path("_source/technology/review-reply-evidence-audit.html")
 OUTPUT = Path("technology/review-reply-evidence-audit/index.html")
 TOOL = Path("downloads/review-reply-independent-audit.py")
 PUBLISHED = "2026-11-03"
-MODIFIED = "2026-11-05"
+MODIFIED = "2026-12-18"
 PERSON = "https://nolankido.com/about/#nolan-kido"
 
 

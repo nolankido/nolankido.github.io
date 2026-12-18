@@ -71,8 +71,8 @@ class IndependentReplyAuditTests(unittest.TestCase):
         record = reply_audit_case.record(ROOT)
         self.assertEqual(record["path"], reply_audit_case.ROUTE)
         self.assertEqual(record['date'], '2026-11-03')
-        self.assertEqual(record['updated'], '2026-11-05')
-        self.assertIn('Updated <time datetime="2026-11-05">November 5, 2026</time>', self.article)
+        self.assertEqual(record['updated'], '2026-12-18')
+        self.assertIn('Updated <time datetime="2026-12-18">December 18, 2026</time>', self.article)
         page = Page(self.article)
         self.assertEqual(len(page.tags("h1")), 1)
         self.assertEqual(len(page.tags("main")), 1)
@@ -168,7 +168,7 @@ class IndependentReplyAuditTests(unittest.TestCase):
         sitemap = ET.fromstring(outputs[Path('sitemap.xml')])
         row = next(row for row in sitemap.findall('s:url', namespace)
                    if row.findtext('s:loc', namespaces=namespace) == reply_audit_case.URL)
-        self.assertEqual(row.findtext('s:lastmod', namespaces=namespace), '2026-11-05')
+        self.assertEqual(row.findtext('s:lastmod', namespaces=namespace), '2026-12-18')
         for name in ("technology/feed.xml", "writing.xml"):
             actual = (ROOT / name).read_text(encoding="utf-8")
             self.assertEqual(actual, outputs[Path(name)])
@@ -195,12 +195,12 @@ class IndependentReplyAuditTests(unittest.TestCase):
             mutations = [
                 ('property="article:published_time" content="2026-11-03"',
                  'property="article:published_time" content="2026-11-05"'),
-                ('property="article:modified_time" content="2026-11-05"',
+                ('property="article:modified_time" content="2026-12-18"',
                  'property="article:modified_time" content="2026-11-03"'),
                 ('"datePublished": "2026-11-03"', '"datePublished": "2026-11-05"'),
-                ('"dateModified": "2026-11-05"', '"dateModified": "2026-11-03"'),
-                ('Updated <time datetime="2026-11-05">', 'Updated <time datetime="2026-11-03">'),
-                ('November 5, 2026</time>', 'November 3, 2026</time>'),
+                ('"dateModified": "2026-12-18"', '"dateModified": "2026-11-03"'),
+                ('Updated <time datetime="2026-12-18">', 'Updated <time datetime="2026-11-03">'),
+                ('December 18, 2026</time>', 'November 3, 2026</time>'),
             ]
             for old, new in mutations:
                 with self.subTest(mutation=new):

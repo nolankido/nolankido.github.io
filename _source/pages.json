@@ -1437,15 +1437,15 @@
     "id": "ai-answer-review",
     "path": "/technology/check-ai-answers/",
     "title": "How to check an AI answer.",
-    "seo_title": "How to Check AI Answers: Facts, Math & Code | Nolan Kido",
-    "description": "Check AI answers, citations, math and code against independent evidence. Includes a sourced Google AI Overviews example, a fictional poker-call claim audit and a private checklist.",
+    "seo_title": "How to Fact-Check AI Answers, Math and Sources | Nolan Kido",
+    "description": "Check an AI answer against the original source. Try a ticket price example, catch a double-counted fee and spot an invented refund deadline with Nolan Kido.",
     "kicker": "Practical AI / Verification",
     "source": "technology/check-ai-answers.html",
     "section": "technology",
     "worked_guide": true,
     "date": "2026-10-12",
-    "updated": "2026-11-20",
-    "revision": "Added a source-linked four-case AI reliability and stop-rule matrix with a downloadable decision worksheet, separating repairable flaws, missing authority, and manual alternatives."
+    "updated": "2026-12-18",
+    "revision": "Added a three-claim ticket exercise before the four-case AI reliability and stop-rule matrix, with separate checks for summaries, code and customer replies."
   },
   {
     "id": "poker-first-decisions",
@@ -1642,13 +1642,13 @@
     "path": "/technology/local-ai-review-replies/",
     "title": "Building a local AI review reply tool.",
     "seo_title": "Local AI Review Replies with Gemma & Ollama | Nolan Kido",
-    "description": "Can AI safely draft customer review replies? Nolan Kido's Review Reply Writer separates customer details, owner policy and final approval. Free checklist.",
+    "description": "Learn how to edit a local AI reply to a customer review. Catch an unverified charge and an unauthorized refund before posting. Free checklist by Nolan Kido.",
     "kicker": "Technology / Local AI project",
     "source": "technology/local-ai-review-replies.html",
     "date": "2026-10-27",
-    "updated": "2026-11-18",
+    "updated": "2026-12-18",
     "evidence_article": true,
-    "revision": "Added an answer-first owner approval guide, private-use checklist, and a direct link from its measurement limitations to the bounded review-reply break-even example."
+    "revision": "Added a fictional duplicate-charge editing exercise and linked it to the checker’s missed reimbursement promise."
   },
   {
     "id": "ai-book-continuity-checker",

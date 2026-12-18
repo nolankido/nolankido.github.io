@@ -4,7 +4,7 @@
     <h2 id="reply-task">Can a small business safely use AI to answer customer reviews?</h2>
     <p><strong>Only with a human approval step.</strong> Review Reply Writer is my open-source project for independent cafes and small hospitality businesses. It connects a local Gemma model to a browser workspace where an owner can compare a customer review with a draft, edit the wording, and approve the exact saved reply before copying it for manual posting. A customer can report a problem or request a refund, but cannot authorize a business promise. A passing automated check is not permission to publish.</p>
     <p>The application also has a clearly labeled template mode. That makes the review-and-approval workflow available before installing a model, while keeping template text distinct from an AI-generated answer.</p>
-    <p><strong>New independent evidence exercise:</strong> <a href="/technology/review-reply-evidence-audit/">Recheck three recorded Gemma replies against the source</a>, with three purposefully damaged control texts and a downloadable offline checker. No new model run or business approval is implied.</p>
+    <p><a href="#reply-example">Try editing a reply about a duplicate charge</a> or <a href="/technology/review-reply-evidence-audit/">see which promises an automated checker missed</a>.</p>
     <nav class="entry-jumps project-case-jumps" aria-label="Project shortcuts"><span class="project-case-jumps-title">Explore this case</span><a href="#reply-example">Follow one review</a><a href="#reply-owner-gate">Use the approval checklist</a><a href="#reply-operator-decision">Try the decision gate</a><a href="#reply-failure">Inspect an actual model failure</a><a href="#reply-try">Try the workflow</a><a href="#reply-sources">Open the evidence</a></nav>
     <p><a href="https://share.descript.com/view/n1ZTnZpfNyB">Watch the historical Gemma demonstration</a> · <a href="https://github.com/nolankido/reviewReplyWriter">Open Review Reply Writer on GitHub</a></p>
   </div>
@@ -16,6 +16,19 @@
     <h2 id="reply-example">Keep the double charge and the unanswered question visible.</h2>
     <p>The application's <a href="https://github.com/nolankido/reviewReplyWriter/blob/1c5e0487c331d5202410c9f342557d9355951c3a/web/app.js">Duplicate billing example</a> begins with a fictional review:</p>
     <blockquote><p>“The coffee was excellent, but I was charged twice. The waiter ignored my question about the bill.”</p></blockquote>
+    <div class="worksheet" id="reply-draft-check">
+      <h3>What would you change before posting?</h3>
+      <p><strong>Fictional practice draft.</strong> “Glad you loved the coffee. We charged you twice and will refund you today.”</p>
+      <p>The owner has no transaction record in front of them and has approved no refund. Check the draft against the customer’s words above.</p>
+      <details class="worked-example">
+        <summary>Compare a suggested edit and the reasons for it</summary>
+        <div class="prose">
+          <p><strong>Draft for owner review.</strong> “Thank you for the kind words about the coffee. I’m sorry your question about the bill went unanswered. You mentioned seeing two charges. Please keep payment details out of this public thread.”</p>
+          <p>The edit acknowledges the report without claiming the shop verified it. It restores the unanswered question and removes the refund and deadline. The owner still needs to check the transaction, choose an approved private contact method and approve the final text.</p>
+          <p><a href="#reply-owner-gate">Use the owner checklist</a> before posting. Changing “refund” to “reimburse” can <a href="/technology/review-reply-evidence-audit/#reply-audit-boundaries">slip past a phrase check</a> while making the same promise.</p>
+        </div>
+      </details>
+    </div>
     <p>A useful reply has three details to preserve: the praise, the reported duplicate charge, and the unanswered question. A pleasant apology about “billing” can lose the distinction between an incorrect amount and being charged twice. Offering a refund adds a business decision that the customer's words cannot authorize.</p>
     <p>The editor places the saved review and owner policy beside the reply. Its <strong>Details to keep</strong> panel connects recognized concerns with the customer's original wording. The indicator says <strong>Mention detected</strong>, which describes a limited wording check. The owner still has to decide whether the response addresses the concern.</p>
     <p>The source and recorded <a href="https://github.com/nolankido/reviewReplyWriter/blob/1c5e0487c331d5202410c9f342557d9355951c3a/docs/REVIEW_EVIDENCE_PASS.md">review-evidence checks</a> distinguish a specific double-charge acknowledgment from a generic apology. They also keep an ignored question visible when other topics compete for space. These are inspectable implementation choices, not feedback from a real cafe.</p>
