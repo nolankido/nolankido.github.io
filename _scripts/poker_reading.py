@@ -72,8 +72,13 @@ NEXT_READS = {
     'hand-to-vlog': ('reviewing-a-hand', 'variance-and-results'),
 }
 
+def private_disclosure(tag, attrs):
+    """Index course folders, but keep the answers nested inside them out of search."""
+    return tag == 'details' and attrs.get('class') != 'course-extra'
+
+
 class VisibleHeadings(HTMLParser):
-    """Collect named h2s, excluding details, hidden subtrees, scripts and styles."""
+    """Collect named h2s, excluding answer disclosures, hidden subtrees, scripts and styles."""
     VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
 
     def __init__(self, source: str):
@@ -85,7 +90,8 @@ class VisibleHeadings(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        blocked = (bool(self.stack and self.stack[-1][1]) or tag in {'details', 'script', 'style', 'nav', 'noscript'}
+        blocked = (bool(self.stack and self.stack[-1][1]) or private_disclosure(tag, attrs)
+                   or tag in {'script', 'style', 'nav', 'noscript'}
                    or 'hidden' in attrs or attrs.get('aria-hidden') == 'true')
         if tag not in self.VOID:
             self.stack.append((tag, blocked))

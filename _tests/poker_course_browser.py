@@ -109,6 +109,7 @@ def river_practice_route(page, origin, width):
     page.set_viewport_size({'width': width, 'height': 900})
     course_url = origin + ROUTE + '#river-practice'
     page.goto(origin + ROUTE + '#course-finish')
+    enter(page, page.locator('.course-after > summary'))
     enter(page, page.locator('section[aria-labelledby="course-finish"] a[href="#river-practice"]'))
     expect(page).to_have_url(course_url)
     links = page.locator('section[aria-labelledby="river-practice"] ol > li > a')
@@ -291,6 +292,7 @@ def main():
                 response = page.goto(origin + ROUTE)
                 assert response and response.status == 200
                 page.evaluate('()=>document.fonts.ready.then(()=>true)')
+                enter(page, page.locator('[data-extra="guided"] > summary'))
                 root = page.locator('[data-course-hand]')
                 expect(root).to_have_class('course-hand course-enhanced')
                 expect(root.locator('[data-course-scene]:visible')).to_have_count(1)
@@ -451,6 +453,7 @@ def main():
                 expected = '/poker/' + DATA['lessons'][index + 1]['slug'] + '/' if index < 5 else '/poker/beginner-checkpoint/'
                 expect(page).to_have_url(origin + expected)
             page.goto(origin + ROUTE)
+            enter(page, page.locator('[data-extra="paper"] > summary'))
             enter(page, page.locator('#course-workbook-preview summary'))
             preview = page.locator('#course-workbook-preview pre').inner_text()
             enter(page, page.locator('.course-notes > summary'))
@@ -473,6 +476,8 @@ def main():
                 fallback.route('**/*', lambda r: r.abort() if 'poker-course.js' in r.request.url or urlsplit(r.request.url).hostname != '127.0.0.1' else r.continue_())
                 native = fallback.new_page()
                 native.goto(origin + ROUTE)
+                for group in ('goals', 'river', 'guided'):
+                    enter(native, native.locator(f'[data-extra="{group}"] > summary'))
                 expect(native.locator('#river-math')).to_be_hidden()
                 expect(native.locator('#check-river-call-models summary')).to_be_visible()
                 expect(native.locator('[data-course-scene]:visible')).to_have_count(6)

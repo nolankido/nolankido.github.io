@@ -8,6 +8,8 @@ import unittest
 import html5lib
 from test_site import ROOT, build
 import poker_course
+import poker_finder
+import poker_reading
 import course_route_history as history
 from release_snapshot import git_archive_files, published_snapshot
 
@@ -95,14 +97,33 @@ class CourseRouteTests(unittest.TestCase):
         menu=next(e for e in self.doc.iter('section') if e.get('class')=='course-tool-menu')
         choices=next(menu.iter('ul'))
         self.assertEqual([next(li.iter('a')).get('href') for li in choices],['#card-basics','#first-hand-practice','#betting-rehearsal'])
-        for li in choices:
-            self.assertGreater(len(' '.join(li.itertext()).split()),20)
+        groups = {el.get('data-extra'): el for el in self.doc.iter('details')
+                  if el.get('class') == 'course-extra'}
+        self.assertEqual(set(groups), {'goals','paper','review','river','cards','guided','betting','study'})
+        for group in groups.values():
+            self.assertNotIn('open', group.attrib)
+            self.assertTrue(group.findtext('summary').strip())
+        for li, key in zip(choices, ('cards','guided','betting'), strict=True):
+            link = next(li.iter('a'))
+            self.assertTrue(link.text.endswith('?'))
+            self.assertIsNotNone(groups[key].find(f'.//*[@id="{link.get("href")[1:]}"]'))
         ready=next(e for e in self.doc.iter('p') if e.get('class')=='hand-basics-ready')
         self.assertEqual(next(ready.iter('a')).get('href'),'/poker/first-decisions/')
         self.assertIn('optional',' '.join(ready.itertext()))
         for name in ['hand-foundations-next','course-practice-return']:
             return_link=next(e for e in self.doc.iter('p') if e.get('class')==name)
             self.assertIn('#beginner-practice',[a.get('href') for a in return_link.iter('a')])
+
+    def test_topics_remain_searchable_but_nested_answers_do_not(self):
+        sample = ('<details class="course-extra"><summary>Try a hand</summary>'
+                  '<section><h2 id="round">Your turn</h2><p>What is the price?</p>'
+                  '<details><summary>Check</summary><h2 id="answer">Answer</h2>'
+                  '<p>Six counters</p></details></section></details>')
+        self.assertEqual(poker_reading.VisibleHeadings(sample).headings, [('round', 'Your turn')])
+        sections = poker_finder.GuideText(sample).sections
+        self.assertTrue(any(row['anchor'] == 'round' and 'What is the price?' in row['text']
+                            for row in sections))
+        self.assertNotIn('Six counters', str(sections))
 
     def test_exercise_data_scoring_downloads_and_full_lessons_are_unchanged(self):
         b=self.baseline

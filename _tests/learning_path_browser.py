@@ -95,6 +95,10 @@ def course_route(page,origin,report,shots=None,width=390,enhanced=True):
     page.evaluate('()=>document.fonts.ready.then(()=>true)')
     expect(page.locator('.course-entry-actions .button')).to_be_in_viewport(ratio=1)
     expect(page.locator('.course-entry-actions a[href="#card-basics"]')).to_be_in_viewport(ratio=1)
+    expect(page.locator('.course-extra')).to_have_count(8)
+    expect(page.locator('.course-extra[open]')).to_have_count(0)
+    expect(page.locator('#course-finish')).to_be_visible()
+    expect(page.locator('#course-hand-title')).to_be_hidden()
     welcome = page.locator('.course-welcome')
     expect(welcome.locator('.button')).to_have_count(1)
     expect(welcome.locator('.course-promise')).to_be_in_viewport(ratio=1)
@@ -233,6 +237,7 @@ def main():
                 if shots and width in [390,1440]:
                     page.screenshot(path=str(shots/f'course-route-entry-{width}.png'))
                 course_route(page,origin,report,shots,width)
+                enter(page, page.locator('[data-extra="goals"] > summary'))
                 expect(page.locator('#beginner-practice .viewer-question')).to_have_count(6)
                 expect(page.locator('#beginner-practice .viewer-question[open]')).to_have_count(0)
                 expect(page.locator('#session-one')).to_have_text('1. Tell the story of one hand.')
@@ -300,6 +305,7 @@ def main():
             expect(page).to_have_url(origin + ROUTE + '#beginner-practice')
             for slug in LESSONS:
                 page.goto(origin + ROUTE)
+                enter(page, page.locator('[data-extra="goals"] > summary'))
                 link = page.locator('#beginner-practice li h3 a[href="/poker/' + slug + '/"]')
                 link.focus(); page.keyboard.press('Enter')
                 expect(page).to_have_url(origin + '/poker/' + slug + '/')
@@ -318,6 +324,7 @@ def main():
             page.goto(origin + ROUTE)
             for selector, filename in [('.course-sheets', 'poker-lesson-sheets.html'),
                                        ('.course-sheet-key', 'poker-lesson-answers.html')]:
+                enter(page, page.locator('[data-extra="paper"] > summary'))
                 with page.expect_download() as sheets_event:
                     enter(page, page.locator(selector + ' a[download]'))
                 sheets = sheets_event.value
@@ -335,6 +342,7 @@ def main():
                 page.emulate_media(media='screen')
                 page.set_viewport_size(original_size)
                 page.goto(origin + ROUTE)
+            enter(page, page.locator('[data-extra="paper"] > summary'))
             with page.expect_download() as hand_event:
                 enter(page, page.locator('.course-hand-sheets a[download]'))
             assert Path(hand_event.value.path()).read_bytes() == (ROOT / 'downloads/poker-hand-a.html').read_bytes()
@@ -374,6 +382,7 @@ def main():
             enter(page, page.locator('.course-after > summary'))
             expect(page.locator('.course-after li')).to_have_count(5)
             expect(page.locator('.course-after a[href="/poker/10bb/#six-checks"]')).to_be_visible()
+            enter(page, page.locator('[data-extra="paper"] > summary'))
             enter(page, page.locator('.course-notes > summary'))
             with page.expect_download() as event:
                 page.locator('.course-notes a[download]').click()
@@ -400,6 +409,7 @@ def main():
             enter(static, static.locator('#course-lesson-terms summary'))
             expect(static.locator('#course-lesson-terms dl')).to_contain_text('practice chip')
             static.goto(origin + ROUTE)
+            enter(static, static.locator('[data-extra="goals"] > summary'))
             static.locator('#path-check-flop summary').focus(); static.keyboard.press('Enter')
             expect(static.locator('#path-check-flop div')).to_contain_text('9-9-A-6-2')
             static.locator('#path-flop h3 a').focus(); static.keyboard.press('Enter')
