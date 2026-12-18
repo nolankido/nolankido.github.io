@@ -195,6 +195,25 @@ class FinalHandTests(unittest.TestCase):
                 self.assertNotIn(hidden, check)
                 self.assertNotIn(hidden, ''.join(review.itertext()))
 
+    def test_big_blind_practice_across_formats(self):
+        card = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
+        self.assertIn(final.SEAT_PROMPT, card)
+        self.assertIn(final.ROUTE + '#hand-a-seat-answer', card)
+        for path in (build.output_path(final.ROUTE), Path('downloads/poker-hand-a.html')):
+            doc = html5lib.parse(self.outputs[path], namespaceHTMLElements=False)
+            panel = doc.find('.//details[@id="hand-a-seat"]')
+            self.assertNotIn('open', panel.attrib)
+            self.assertEqual(panel.findtext('div/p'), final.SEAT_SETUP)
+            self.assertEqual(panel.findtext('div/p/strong'), final.SEAT_PROMPT)
+            answer = panel.find('div/details[@id="hand-a-seat-answer"]')
+            self.assertNotIn('open', answer.attrib)
+            feedback = ''.join(answer.itertext())
+            for phrase in ('2 − 2 = 0', '6 − 2 = 4', 'you act again first on the flop'):
+                self.assertIn(phrase, feedback)
+                self.assertNotIn(phrase, card)
+        printed = ''.join(doc.findall('.//div[@class="print-only"]/section')[-1].itertext())
+        self.assertLess(printed.index(final.SEAT_PROMPT), printed.index(final.SEAT_ANSWER[0]))
+
     def test_future_cards_results_and_feedback_start_closed_without_choices(self):
         doc = html5lib.parse(self.outputs[build.output_path(final.ROUTE)], namespaceHTMLElements=False)
         section = next(e for e in doc.iter('section') if e.get('class')=='course-final')
@@ -209,7 +228,9 @@ class FinalHandTests(unittest.TestCase):
         self.assertEqual(len(outcomes), 3)
         split = [e for e in details if e.get('id', '').startswith('split-pot')]
         self.assertEqual(len(split), 3)
-        self.assertEqual(len(details) - len(hints) - len(changes) - len(pots) - len(outcomes) - len(split), 17)
+        seat = [e for e in details if e.get('id') in ('hand-a-seat', 'hand-a-seat-answer')]
+        self.assertEqual(len(seat), 2)
+        self.assertEqual(len(details) - len(seat) - len(hints) - len(changes) - len(pots) - len(outcomes) - len(split), 17)
         workbook = final.workbook(ROOT)
         self.assertFalse(any('open' in e.attrib for e in details))
         self.assertFalse(list(section.iter('input')) + list(section.iter('textarea')) + list(section.iter('button')))

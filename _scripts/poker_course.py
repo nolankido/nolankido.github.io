@@ -247,8 +247,14 @@ def hand_a_sheets(root):
               '<h3>Check your reasoning</h3><p>On paper, tick each statement you can explain without looking at the key. '
               f'Retry the first round you missed and write one correction.</p><ul>{checks}</ul>')
     screen.append(f'<section><h2>Showdown</h2><details><summary>Reveal the result and self-check</summary>{result}</details></section>')
+    screen.append(poker_final_hands.seat_practice())
     paper.append('<section><h2>Hand A · Answer key</h2>' + ''.join(key) + '</section>')
-    paper.append('<section><h2>Hand A · Showdown</h2>' + result + '<div class="line"></div>' * 3 + '</section>')
+    paper.append('<section><h2>Hand A · Showdown</h2>' + result + '<div class="line"></div>' * 2 +
+                 f'<article><h3>{poker_final_hands.SEAT_TITLE}</h3><p>{poker_final_hands.SEAT_SETUP}</p>'
+                 f'<p><strong>{poker_final_hands.SEAT_PROMPT}</strong></p>'
+                 '<p>Cover the answer below while you write your reasoning.</p><div class="line"></div><div class="line"></div>'
+                 '<div class="retry"><strong>Check the cost and action order</strong>' +
+                 poker_final_hands.paragraphs(poker_final_hands.SEAT_ANSWER) + '</div></article></section>')
     return sheet_document(root, 'Visit 4 · Hand A', instructions,
                           ['<div class="screen-only">', *screen, '</div><div class="print-only">', *paper, '</div>'])
 

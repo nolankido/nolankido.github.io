@@ -243,6 +243,27 @@ HAND_A_CHECKS = {
 }
 
 
+SEAT_TITLE = 'Optional practice · Take the big blind'
+SEAT_SETUP = ('Start a fresh six-player hand with the same ace and ten of hearts. You posted the big blind of 2. '
+              'The first three players fold, the button calls 2 and the small blind folds after posting 1. '
+              'There are 5 chips in the pot. Action is on you.')
+SEAT_PROMPT = ('Can you see the flop without adding chips? How much would you add to raise to 6 instead? '
+               'If you check, who acts first on the flop, and why?')
+SEAT_ANSWER = ('Check to see the flop. The button matched your 2, so you owe 2 − 2 = 0. '
+               'Posting the blind put chips in the pot but left you a turn to act.',
+               'A raise to 6 costs 6 − 2 = 4 more. In Hand A you were on the button and had paid nothing, '
+               'so the same raise cost all 6.',
+               'If you check, you act again first on the flop. Preflop action ends with your check. '
+               'The flop starts with the first active player clockwise from the button. The small blind folded, so that’s you.')
+
+
+def seat_practice():
+    return (f'<details class="poker-details" id="hand-a-seat"><summary>{SEAT_TITLE}</summary>'
+            f'<div><p>{SEAT_SETUP}</p><p><strong>{SEAT_PROMPT}</strong></p>'
+            '<details id="hand-a-seat-answer"><summary>Check the cost and action order</summary>'
+            f'<div>{paragraphs(SEAT_ANSWER)}</div></details></div></details>')
+
+
 def hand_a_review(hand):
     if hand['id'] != 'a' or [stop['street'] for stop in hand['stops']] != list(HAND_A_CHECKS):
         raise ValueError('The finish check must follow the four rounds of Hand A')
@@ -354,7 +375,7 @@ def render(root, cards):
             '<p>Close the lessons and try Hand A. Take a couple of minutes at each stop to say or write your reason before opening feedback. Then continue to the next street. Later cards and the result start closed so you can reason from what is known at that moment. These are fixed fictional lines, not recommended betting sequences.</p>'
             '<p>Both hands use six players, 100 counters each, blinds of 1 and 2, no antes, fees, side pots or prize effects. Clockwise preflop order: first seat, next seat, cutoff, button, small blind, big blind. Each hand starts fresh. A pot shown at a decision includes chips already wagered.</p>'
             '<p><a href="/downloads/poker-beginner-study-card.txt" download>Keep the prompts in the study card (TXT)</a> or use paper. Keep your first explanation, one correction and one question. Answers stay with you; this exercise has no form, saved progress or automatic grade. Opening a panel does not establish that you understood it.</p>'
-            + panels[0] + hand_a_review(hands[0]) + panels[1] +
+            + panels[0] + hand_a_review(hands[0]) + seat_practice() + panels[1] +
             '<p>For more practice, use the <a href="#next-step">six-skill repair table</a> to choose a question. '
             'Once you remember both hands, try unfamiliar examples. These exercises do not establish profitable play or readiness to risk money.</p></section>'
             + comparison)
@@ -388,7 +409,11 @@ def workbook(root):
                 lines += [street + '    [ ] On my own    [ ] Try again', skill,
                           'Retry https://nolankido.com' + ROUTE + '#course-hand-a-' + street.lower() + '-decision', '']
             lines += ['First round to retry: __________    One correction: _________________________',
-                      'If you can explain all four on your own, the core course is complete. Hand B is optional.', '']
+                      'If you can explain all four on your own, the core course is complete. Hand B is optional.', '',
+                      SEAT_TITLE, SEAT_SETUP, SEAT_PROMPT,
+                      'My action: ______    Extra chips to raise: ______    First on the flop: ______',
+                      'My reason: ___________________________________________________________',
+                      'Check https://nolankido.com' + ROUTE + '#hand-a-seat-answer', '']
     prompt, _, share_prompt, _ = compare_river_calls(hands)
     lines += ['AFTER BOTH HANDS · 20 RIVER CALLS', *repeated_calls(hands)[0],
               'Hand A    Gains ______    Losses ______    Total versus folding ______',
