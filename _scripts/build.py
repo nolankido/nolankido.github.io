@@ -498,6 +498,19 @@ def build_outputs() -> dict[Path, str]:
         extra += page_sharing.head(p, ROOT)
         extra += practical_navigation.head(p, ROOT)
         schema, header = search_visibility.decorate(p, pages, site, schema, header, presentation_config)
+        if p['path'] == poker_course.ROUTE:
+            schema['mainEntity'] = {
+                '@type': 'Course', '@id': canonical + '#course', 'url': canonical,
+                'name': 'Poker Foundations', 'description': p['description'],
+                'provider': {'@id': schema['author']['@id']},
+                'isAccessibleForFree': True, 'educationalLevel': 'Beginner', 'inLanguage': 'en',
+                'hasPart': [
+                    {'@type': 'LearningResource', 'learningResourceType': 'Lesson',
+                     'name': lesson['title'], 'description': lesson['goal'], 'position': position,
+                     'url': f"{site['url']}/poker/{lesson['slug']}/"}
+                    for position, lesson in enumerate(poker_course.load(ROOT)['lessons'], 1)
+                ],
+            }
         if p['id'] == 'accounting-research':
             paper = 'https://doi.org/10.1111/j.1475-679X.2012.00447.x'
             schema['about'] = {
