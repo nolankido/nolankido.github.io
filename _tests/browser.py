@@ -535,8 +535,20 @@ class BrowserTests(unittest.TestCase):
 
     def test_homepage_choices_secondary_links_and_keyboard(self):
         self.render('/', width=390)
-        choices = self.page.locator('.identity-reading')
-        expect(choices).to_have_count(3)
+        for section in ('stories-title', 'ai-in-real-life-title', 'home-proof-title',
+                        'selected-reading-title'):
+            cards = self.page.locator(f'[aria-labelledby="{section}"] .identity-reading')
+            expect(cards).to_have_count(3)
+        expect(self.page.locator('.home-paths a')).to_have_count(3)
+        collections = self.page.locator('details.home-more')
+        expect(collections).to_have_count(4)
+        for group in collections.all():
+            summary = group.locator('summary')
+            expect(group).not_to_have_attribute('open', '')
+            summary.press('Enter')
+            expect(group.locator('a').first).to_be_visible()
+            summary.press('Space')
+            expect(group).not_to_have_attribute('open', '')
         for role, destination in [
             ('use', '/technology/task-brief/'),
             ('inspect', '/technology/checking-ai-website-changes/'),

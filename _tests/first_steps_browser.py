@@ -34,6 +34,7 @@ try:
    for key,dest in starts.items():
     for selector,target in [('.destination-action','/'+key+'/'),('.destination-first-link',dest)]:
      page.goto(base+'/')
+     page.locator('.destination-section .home-more > summary').press('Enter')
      link=page.locator('.destination-'+key+' '+selector)
      link.focus();page.keyboard.press('Enter');expect(page).to_have_url(base+target)
      report['keyboard_journeys']+=1
@@ -48,8 +49,8 @@ try:
    assert Path(info.value.path()).read_bytes()==(ROOT/'downloads/creative-brief.txt').read_bytes()
    report['downloads']+=1
    page.goto(base+'/resources/')
-   page.locator('a[href="/creative/#creative-brief"]').focus();page.keyboard.press('Enter')
-   expect(page).to_have_url(base+'/creative/#creative-brief');report['keyboard_journeys']+=1
+   page.locator('a[href="/creative/#creative-brief-title"]').focus();page.keyboard.press('Enter')
+   expect(page).to_have_url(base+'/creative/#creative-brief-title');report['keyboard_journeys']+=1
    print('Native journeys and exact download passed',flush=True)
    for width in [320,390,540,768,1024,1440]:
     print('Testing width='+str(width),flush=True)
@@ -59,6 +60,7 @@ try:
      assert page.evaluate('document.documentElement.scrollWidth')<=width,(path,width,js)
      report['layouts']+=1
      if path=='/':
+      page.locator('.destination-section .home-more > summary').press('Enter')
       for link in page.locator('.destination a').all():
        expect(link).to_be_visible()
        assert link.bounding_box()['height']>=44,('target-size',width,link.text_content())

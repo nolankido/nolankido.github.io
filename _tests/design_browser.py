@@ -81,6 +81,7 @@ try:
         for width in [320, 390, 768, 1024, 1440]:
             page.set_viewport_size({'width': width, 'height': 1000})
             page.goto(base)
+            page.locator('.destination-section .home-more > summary').press('Enter')
             tech = page.locator('.destination-technology').bounding_box()
             poker = page.locator('.destination-poker').bounding_box()
             creative = page.locator('.destination-creative').bounding_box()
@@ -95,11 +96,13 @@ try:
             page.locator('section[aria-labelledby="working-examples"] a[href="/notes/trustworthy-tools/"]').click()
             assert page.url.endswith('/notes/trustworthy-tools/')
             page.goto(base)
+            page.locator('.destination-section .home-more > summary').press('Enter')
             page.locator('.destination-creative .destination-action').click()
             assert page.url.endswith('/creative/')
             page.locator('a[href="/notes/generous-explanations/"]').click()
             assert page.url.endswith('/notes/generous-explanations/')
         page.goto(base)
+        page.locator('.destination-section .home-more > summary').press('Enter')
         page.locator('.destination-poker .destination-action').click()
         assert page.url.endswith('/poker/')
         # Hand review now belongs to the homepage's Study task, not the
