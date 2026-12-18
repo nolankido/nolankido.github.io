@@ -332,6 +332,37 @@ class ShortLessonTests(unittest.TestCase):
         self.assertGreater(best(hero + board), best(cases[5]['candidates'][0]['values'] + board))
         self.assertIn('same pot either way', answers[5])
 
+    def test_retry_choices_link_each_mistake_to_its_explanation(self):
+        correct = ['Yes, and the turn comes next.', 'Add 7 chips.',
+                   'A pair of kings. One more spade is still short.', '25%',
+                   'A is possible and B is impossible.', 'No change in what I win.']
+        for index, lesson in enumerate(self.lessons):
+            doc = html5lib.parse(self.outputs[Path('poker') / lesson['slug'] / 'index.html'], namespaceHTMLElements=False)
+            panel = doc.find('.//details[@id="course-lesson-retry"]')
+            retry = lesson['attempt']['retry']
+            options = panel.findall('.//details[@name="lesson-retry"]')
+            self.assertEqual(len(options), 3)
+            self.assertEqual([o.findtext('summary') for o in options if o.get('class') == 'retry-match'], [correct[index]])
+            for option, choice in zip(options, retry['choices'], strict=True):
+                self.assertNotIn('open', option.attrib)
+                self.assertEqual(option.findtext('div/p'), choice.get('feedback', retry['answer']))
+            if index in (2, 4):
+                groups = panel.findall('.//span[@class="viewer-cards"]')
+                expected = [['K♠', 'Q♠'], ['K♦', '8♥', '3♠']] if index == 2 else [
+                    ['K♣', 'Q♥'], ['Q♠', '9♦', '6♣', '4♠', '2♥'], ['K♠', 'J♥'], ['K♥', 'K♣'], ['J♦', 'T♦']]
+                self.assertEqual([[''.join(c.itertext()) for c in g] for g in groups], expected)
+
+    def test_retry_validation_rejects_ambiguous_choices_and_impossible_swaps(self):
+        attempt = self.lessons[2]['attempt']
+        for swap in (['8s', 'Ks'], ['7d', '8h'], ['8s', '1h']):
+            with self.assertRaises(ValueError):
+                poker_lessons.validate_retry(attempt, dict(attempt['retry'], swap=swap))
+        right, wrong, other = attempt['retry']['choices']
+        for choices in ([right, wrong], [right, right, wrong], [wrong, other, wrong],
+                        [right, wrong, dict(other, feedback='')], [right, wrong, dict(other, label=wrong['label'])]):
+            with self.assertRaises(ValueError):
+                poker_lessons.validate_retry(attempt, dict(attempt['retry'], choices=choices))
+
     def test_payment_and_price_explanations_count_the_current_round_and_final_pot(self):
         self.assertIn('7 - 0 = 7', ' '.join(self.lessons[0]['attempt']['answer']))
         self.assertIn('6 - 1 = 5', ' '.join(self.lessons[1]['attempt']['answer']))
@@ -364,6 +395,9 @@ class ShortLessonTests(unittest.TestCase):
             text = ' '.join(s['text'] for s in poker_finder.guide_sections(ROOT, next(p for p in pages if p['path'] == route), {}))
             self.assertIn(lesson['idea'], text)
             self.assertNotIn(lesson['attempt']['retry']['answer'], text)
+            for choice in lesson['attempt']['retry']['choices']:
+                if 'feedback' in choice:
+                    self.assertNotIn(choice['feedback'], text)
             for hint in lesson['attempt']['hints']:
                 self.assertNotIn(hint, text)
             for answer in lesson['attempt']['answer']:

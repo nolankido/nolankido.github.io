@@ -234,12 +234,27 @@ def check_retry(page, index):
     case = SHORT[index]['attempt']['retry']
     expect(retry.locator('p:visible')).to_have_count(0)
     enter(page, retry.locator(':scope > summary'))
-    expect(retry.locator('p:visible')).to_have_text(case['prompt'])
-    enter(page, retry.locator('details summary'))
-    expect(retry.locator('p:visible')).to_have_text([case['prompt'], case['answer']])
-    expect(page.locator('#course-lesson-answer > div')).to_be_visible()
-    reflow(page)
-    enter(page, retry.locator('details summary'))
+    expect(retry.locator(':scope > div > p')).to_have_text(case['prompt'])
+    if 'swap' in case:
+        groups = retry.locator('.viewer-cards')
+        expect(groups).to_have_count(2 + len(SHORT[index]['attempt'].get('candidates', [])))
+        assert groups.evaluate_all('rows => rows.every(row => [...row.children].every(card => card.offsetWidth >= 30 && card.scrollWidth <= card.clientWidth + 1))')
+    options = retry.locator('details[name="lesson-retry"]')
+    expect(options).to_have_count(3)
+    expect(options.locator('div:visible')).to_have_count(0)
+    # Try each misconception before finding the right explanation.
+    order = sorted(range(3), key=lambda i: 'correct' in case['choices'][i])
+    for i in order:
+        option, choice = options.nth(i), case['choices'][i]
+        expect(option.locator('summary')).to_have_text(choice['label'])
+        enter(page, option.locator('summary'))
+        expect(options.locator('div:visible')).to_have_count(1)
+        expect(option.locator('strong')).to_have_text('Correct.' if choice.get('correct') else 'Try again.')
+        expect(option.locator('p')).to_have_text(choice.get('feedback', case['answer']))
+        expect(page.locator('#course-lesson-answer > div')).to_be_visible()
+        reflow(page)
+    enter(page, options.nth(order[-1]).locator('summary'))
+    expect(options.locator('div:visible')).to_have_count(0)
     enter(page, retry.locator(':scope > summary'))
 
 

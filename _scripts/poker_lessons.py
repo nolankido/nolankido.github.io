@@ -24,6 +24,35 @@ def validate_table(table):
         raise ValueError('Earlier live seats must have matched a legal opening wager')
 
 
+def validate_retry(attempt, retry):
+    def text(value):
+        return isinstance(value, str) and bool(value.strip())
+
+    if (not isinstance(retry, dict) or not text(retry.get('prompt')) or not text(retry.get('answer'))
+            or retry['prompt'] in (attempt['prompt'], retry['answer'])):
+        raise ValueError('Each lesson needs a changed question and a separate explanation')
+    choices = retry.get('choices')
+    if not isinstance(choices, list) or len(choices) != 3:
+        raise ValueError('A retry needs three choices')
+    for choice in choices:
+        if not isinstance(choice, dict) or not text(choice.get('label')):
+            raise ValueError('Each retry choice needs a label')
+        if set(choice) == {'label', 'correct'} and choice['correct'] is True:
+            continue
+        if set(choice) != {'label', 'feedback'} or not text(choice['feedback']):
+            raise ValueError('Each mistake needs its own feedback')
+    if (sum('correct' in c for c in choices) != 1
+            or len({c['label'].strip().casefold() for c in choices}) != 3
+            or len({c.get('feedback', retry['answer']).strip().casefold() for c in choices}) != 3):
+        raise ValueError('Use three distinct choices and explanations with one correct answer')
+    if 'swap' in retry:
+        known = [card for group in attempt['cards'] for card in group['values']]
+        swap = retry['swap']
+        if (not isinstance(swap, list) or len(swap) != 2 or swap[0] not in known or swap[1] in known
+                or not isinstance(swap[1], str) or not re.fullmatch(r'[2-9TJQKA][shdc]', swap[1])):
+            raise ValueError('Replace a visible card with a different available card')
+
+
 def load(root, slugs):
     data = json.loads((root / DATA).read_text(encoding='utf-8'))
     if data.get('version') != 1 or [r['slug'] for r in data['lessons']] != list(slugs):
@@ -42,10 +71,7 @@ def load(root, slugs):
         if not lesson['attempt']['prompt'].strip():
             raise ValueError('Each attempt needs a learner explanation prompt')
         retry = lesson['attempt'].get('retry')
-        if (not isinstance(retry, dict) or set(retry) != {'prompt', 'answer'}
-                or any(not isinstance(v, str) or not v.strip() for v in retry.values())
-                or retry['prompt'] in (lesson['attempt']['prompt'], retry['answer'])):
-            raise ValueError('Each lesson needs a changed question and a separate explanation')
+        validate_retry(lesson['attempt'], retry)
         hints = lesson['attempt'].get('hints')
         if (not isinstance(hints, list) or len(hints) != 2
                 or any(not isinstance(h, str) or not h.strip() for h in hints)
@@ -423,12 +449,33 @@ def bet_practice(lesson, cards):
     )
 
 
+def retry_practice(attempt, cards):
+    retry = attempt['retry']
+    display = ''
+    if 'swap' in retry:
+        old, new = retry['swap']
+        groups = [{**group, 'values': [new if card == old else card for card in group['values']]}
+                  for group in attempt['cards']]
+        display = case_display({'setup': [], 'cards': groups, 'candidates': attempt.get('candidates', [])}, cards)
+    options = []
+    for choice in retry['choices']:
+        correct = choice.get('correct')
+        cue = 'Correct.' if correct else 'Try again.'
+        feedback = retry['answer'] if correct else choice['feedback']
+        kind = 'match' if correct else 'miss'
+        options.append(f'<details name="lesson-retry" class="retry-{kind}"><summary>{escape(choice["label"])}</summary>'
+                       f'<div><strong>{cue}</strong> <p>{escape(feedback)}</p></div></details>')
+    return ('<details id="course-lesson-retry" class="poker-details course-retry" data-reading-optional="true">'
+            '<summary>Try again with one change · Pick an answer</summary><div>'
+            '<p>' + escape(retry['prompt']) + '</p>' + display +
+            '<div class="retry-options">' + ''.join(options) + '</div></div></details>')
+
+
 def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause, rankings):
     terms = lesson['terms']
     glossary = ''.join(f'<dt><strong>{escape(term)}</strong></dt><dd>{escape(definition)}</dd>'
                        for term, definition in terms.items())
     attempt = lesson['attempt']
-    retry = attempt['retry']
     revised = date.fromisoformat(updated)
     stamp = f'{revised:%B} {revised.day}, {revised.year}'
     return ('<p class="course-lesson-intro">Read the idea and worked example. Save about half your time to explain the new situation and check your answer.</p>'
@@ -448,11 +495,7 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '</div></details>'
             '<details class="poker-details" id="course-lesson-answer"><summary>Check your explanation</summary><div>' + paragraphs(attempt['answer']) + position_orders(attempt.get('table')) +
             '<p><a href="' + escape(attempt['repair'], quote=True) + '">Revisit the exact explanation</a> if your reason differed, then close this answer and explain what changed.</p></div></details>'
-            '<details id="course-lesson-retry" class="poker-details course-retry" data-reading-optional="true">'
-            '<summary>Try again with one change</summary><div>'
-            '<p>' + escape(retry['prompt']) + '</p>'
-            '<details><summary>Check the new situation</summary><div><p>' + escape(retry['answer']) + '</p></div></details>'
-            '</div></details></section>'
+            + retry_practice(attempt, card_renderer) + '</section>'
             '<p class="course-lesson-recall"><strong>Before you move on:</strong> ' + escape(lesson['recall']) + ' If that is still difficult, use the repair link or pause and return. Your explanation stays with you.</p>'
             + pause +
             '<nav class="course-lesson-next" aria-label="Continue from the short lesson"><a class="button" href="' + escape(next_route, quote=True) + '">' + escape(next_label) + '</a>'
