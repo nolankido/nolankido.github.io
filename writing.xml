@@ -450,7 +450,7 @@
     <item>
       <title>Checking an AI-assisted website change.</title>
       <link>https://nolankido.com/technology/checking-ai-website-changes/</link>
-      <description>A documented AI-assisted website change passed 347 tests but still had malformed HTML. Inspect the repair, reproduce the failure, and reuse the checking method.</description>
+      <description>Would you publish after 347 tests passed? Follow Nolan Kido’s website audit, spot the extra HTML tag, reproduce the error and download the release checklist.</description>
       <guid isPermaLink="true">https://nolankido.com/technology/checking-ai-website-changes/</guid>
       <pubDate>Sun, 11 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/technology/feed.xml">Nolan Kido | Practical AI writing</source>

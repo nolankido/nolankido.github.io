@@ -18,6 +18,39 @@ def read(path: str) -> str:
 
 
 class PublicProjectPortfolioTests(unittest.TestCase):
+    def test_project_shortcuts_lead_to_working_examples(self):
+        targets = {
+            '/technology/task-brief/': 'brief-workspace',
+            '/technology/dinner-on-time/': 'dinner-demo',
+            '/technology/checking-ai-website-changes/': 'release-decision',
+            '/poker/study-calculators/': 'call-title',
+        }
+        for path in ('_source/projects.html', 'projects/index.html'):
+            page = read(path)
+            start = page.split('id="project-start"', 1)[1].split('</ul>', 1)[0]
+            self.assertIn('simulated dinner', start)
+            self.assertIn('without an account or an AI call', start)
+            self.assertEqual(start.count('<a '), len(targets))
+            for route, fragment in targets.items():
+                self.assertIn(f'href="{route}#{fragment}"', start)
+                self.assertEqual(read(route.lstrip('/') + 'index.html').count(f'id="{fragment}"'), 1)
+
+    def test_release_decision_matches_the_archived_parser_result(self):
+        record = json.loads(read('downloads/website-check-evidence.json'))['pre_repair']
+        for path in ('_source/technology/checking-ai-website-changes.html',
+                     'technology/checking-ai-website-changes/index.html'):
+            page = read(path)
+            exercise = page.split('id="release-decision"', 1)[1].split('</details>', 1)[0]
+            question, answer = exercise.split('<details class="worked-example">')
+            self.assertIn(str(record['unit_content_tests_passed']) + ' passing tests', question)
+            self.assertIn('<summary>Check the release decision</summary>', answer)
+            self.assertIn('Hold the release.', answer)
+            for key in ('code', 'tag'):
+                self.assertIn('<code>' + record['html5_error'][key] + '</code>', answer)
+            for fragment in ('case-source-diff', 'case-reproduce'):
+                self.assertIn(f'href="#{fragment}"', answer)
+                self.assertEqual(page.count(f'id="{fragment}"'), 1)
+
     def test_one_indexable_collection_page_with_honest_date(self):
         pages = json.loads(read('_source/pages.json'))
         records = [p for p in pages if p['id'] == 'projects' or p['path'] == ROUTE]
