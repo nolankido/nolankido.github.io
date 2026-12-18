@@ -109,6 +109,22 @@ def main() -> None:
                         int(not request.url.startswith(BASE + "/"))
                     ),
                 )
+                # Exercise the real link with smooth scrolling enabled on the source.
+                # Reduced motion alone masks the font-dependent fragment offset.
+                page.emulate_media(reduced_motion="no-preference")
+                page.set_viewport_size({"width": width, "height": 640})
+                page.goto(BASE + "/poker/poker-rules-and-fair-play/")
+                page.locator("#ai-after-folding summary").press("Enter")
+                destination = "/poker/reviewing-a-hand/#hand-review-prompt"
+                page.locator(f'#ai-after-folding a[href="{destination}"]').press("Enter")
+                page.wait_for_url(BASE + destination, wait_until="load")
+                page.evaluate("async () => { await document.fonts.ready; }")
+                expect(page.locator("html")).to_have_css("scroll-behavior", "auto")
+                prompt = page.locator("#hand-review-prompt")
+                expect(prompt).to_be_in_viewport(ratio=1)
+                anchor_arrival(page, width, prompt)
+                page.set_viewport_size({"width": width, "height": 950})
+                page.emulate_media(reduced_motion="reduce")
                 page.goto(BASE + "/poker/reviewing-a-hand/")
                 page.locator('.poker-jump a[href="#ai-hand-review"]').click()
                 expect(page.locator("#ai-hand-review")).to_be_in_viewport()
