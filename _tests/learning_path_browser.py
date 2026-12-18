@@ -160,6 +160,54 @@ def position(page, locator):
     assert locator.evaluate("el=>el.getBoundingClientRect().top >= document.querySelector('.site-header').getBoundingClientRect().bottom")
 
 
+def course_menu(browser, origin, errors, report):
+    routes = [ROUTE, *[f'/poker/{slug}/#course-first-pass-title' for slug in LESSONS],
+              '/poker/beginner-checkpoint/#course-hand']
+    report['course_menu'] = 0
+    for width, height, scripting in [(320, 568, True), (390, 844, False), (1440, 900, True)]:
+        ctx = browser.new_context(viewport={'width': width, 'height': height},
+                                  java_script_enabled=scripting, reduced_motion='reduce')
+        ctx.route('**/*', lambda r: r.continue_() if urlsplit(r.request.url).hostname == '127.0.0.1' else r.abort())
+        page = ctx.new_page()
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        try:
+            page.goto(origin + ROUTE)
+            start = page.locator('.course-entry-actions .button')
+            expect(start).to_be_in_viewport(ratio=1)
+            enter(page, start)
+            page.evaluate('document.fonts.ready')
+            for action in page.locator('.starter-step').first.locator('summary').all():
+                expect(action).to_be_in_viewport(ratio=1)
+            trigger = page.locator('.course-mast-row button')
+            menu = page.locator('#course-menu')
+            for index, route in enumerate(routes):
+                expect(menu).to_be_hidden()
+                enter(page, trigger)
+                expect(menu).to_be_visible()
+                expect(menu.locator('button')).to_be_focused()
+                assert menu.evaluate('e=>e.scrollWidth <= e.clientWidth + 1')
+                items = menu.locator('ol li')
+                expect(items).to_have_count(len(routes))
+                expect(items.nth(index).locator('strong')).to_have_attribute('aria-current', 'page')
+                expect(menu.locator('.subsite-links')).to_be_visible()
+                if index == 0:
+                    page.keyboard.press('Escape')
+                    expect(trigger).to_be_focused()
+                    enter(page, trigger)
+                if index + 1 < len(routes):
+                    enter(page, items.nth(index + 1).locator('a'))
+                    expect(page).to_have_url(origin + routes[index + 1])
+                    title = page.locator('#course-hand' if index == 6 else '#course-first-pass-title')
+                    expect(title).to_be_in_viewport()
+                    assert title.bounding_box()['y'] >= page.locator('.course-mast').bounding_box()['height'] - 1
+                else:
+                    enter(page, menu.locator('button'))
+                    expect(menu).to_be_hidden()
+                report['course_menu'] += 1
+        finally:
+            ctx.close()
+
+
 def main():
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
@@ -173,6 +221,7 @@ def main():
             opts = {'headless': True}
             if os.environ.get('CHROMIUM_PATH'): opts['executable_path'] = os.environ['CHROMIUM_PATH']
             browser = pw.chromium.launch(**opts)
+            course_menu(browser, origin, errors, report)
             context = browser.new_context(accept_downloads=True)
             context.route('**/*', lambda r: r.continue_() if urlsplit(r.request.url).hostname == '127.0.0.1' else r.abort())
             page = context.new_page(); page.on('pageerror', lambda e: errors.append(str(e)))
