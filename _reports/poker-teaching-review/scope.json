@@ -1,18 +1,18 @@
 {
   "version": 1,
-  "material_commit": "bc546870fb6238b24cc9b9ac6f7adde8836a9b7e",
+  "material_commit": "48704057b5051f32a67723b65bd354bd2859ff9c",
   "prepared_utc": "2026-12-18",
   "human_review": "pending",
   "source_files": {
-    "poker/beginner-checkpoint/index.html": "cdeb27947a4cf33362c4872a7f682dc52bb302f764d266630afdc8adfb7cf5f9",
+    "poker/beginner-checkpoint/index.html": "38835198f374aa955d178035567791679ca2f9592e0cb7cb8af0fc0443c36cb5",
     "downloads/poker-hand-a.html": "bc7d751a011b3a00cd446fe71078013e3c1b4d5c754dfd68f7abb5e6f6291b6f",
     "downloads/poker-beginner-study-card.txt": "19d83fe5c652683a5bcfc7313760861bfc8bf4a306b2b93b412de2467a33ec70",
     "_source/poker/beginner-course.json": "99246f90e90d074262005b871693b8f43fbfb4f198a8b6ea37ec65f13eda42e4",
     "_source/poker/course-lessons.json": "9b8ca0dde0904e86fadc9df6405cfd56919b275ee4ac2c7e38ae31cef8fea118",
     "_source/poker/final-hands.json": "64a2e870b87e59dcba692d49b5664b38ba4e86d8996bae46d69a271b922a0869",
-    "_source/poker/free-poker-learning-path.html": "381cd5815df8139f06fce31f8b216daa7bbcde64922933d1543230855d508cdc",
+    "_source/poker/free-poker-learning-path.html": "02b63d1e2b2fa69ce65848efbd4c23c8421da3c2d800c0446c900f1cb4066408",
     "_source/poker/beginner-checkpoint.html": "9a8b54c18684c1261b26b11e65b2367462440135b1f463aab8ac0aeb0a128d4e",
-    "_source/poker/beginner-learning-path.html": "39eb01e21525a8149b1c58cde4b3ecde7dabedeff49092d914266d8926362c77",
+    "_source/poker/beginner-learning-path.html": "175972a0284e907b6b5c8d098a4e486ccadffb7943682a1e431c3b548bdf3d1d",
     "_scripts/poker_course.py": "c28ab24c86cd0624eea788e79d0b66520d2ad653ab4e06097e147d5aeab0976d",
     "_scripts/poker_lessons.py": "c888b6e8f1723684d461a98f049c32c8ccbb099628987a8ee23535bb17c5316d",
     "_scripts/poker_final_hands.py": "362112a31bd760e6f1bfef66737ace198b223c0f0a981e763f225c1547e8dca3",
@@ -47,5 +47,5 @@
     "README.md": "6bfd0992bf706cbdabfa4ea76a5f62d13272f98a5965303709f491124bc4742d",
     "build_packet.py": "76b53f08de6740fb1dfa43bd20ca4f1246e4663f8c68893bfff3bc1d75ae8180"
   },
-  "fingerprint": "4470472e2a39dc8204c744eeceaa6d015e283328f104151ce09b0167b2496bd4"
+  "fingerprint": "cdeb6c84b2a8e2a9aa8bfe23e1f4adc8ebc9ba31ffcb6b39aecca3074264b74c"
 }
