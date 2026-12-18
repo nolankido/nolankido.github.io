@@ -726,6 +726,8 @@ def check_lesson_pause(browser, origin, errors, report):
                 assert stored(page) == selected
             page.goto(origin + '/poker/free-poker-learning-path/')
             enter(page, page.get_by_role('link', name='Resume in the Study Desk'))
+            expect(page).to_have_url(origin + ROUTE + "#progress-resume")
+            expect(page.locator("#progress-resume")).to_have_attribute("href", expected_url(selected["next"]))
             assert_state(page, selected)
             expect(page.locator('#progress-resume')).to_be_in_viewport()
             page.goto(study_url)
