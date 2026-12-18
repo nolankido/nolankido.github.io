@@ -51,6 +51,36 @@ class LocalLaptopCaseTests(unittest.TestCase):
         cls.html = (ROOT / local_laptop_case.OUTPUT).read_text(encoding='utf-8')
         cls.tags = Tags(cls.html)
 
+    def test_timing_summary_matches_archived_runner_records(self):
+        data = json.loads((ROOT / 'downloads/local-ai-test-record.json').read_text())
+        cases = sorted(data['results'], key=lambda row: row['case_elapsed_ms'])
+        self.assertEqual(len(cases), 3)
+        self.assertTrue(all(row['attempts'] == 1 for row in cases))
+        self.assertEqual(cases[1]['case_id'], 'stay-mixed')
+        page = (ROOT / 'technology/local-ai-test-record/index.html').read_text()
+        intro = page.split('id="local-record-summary"', 1)[1].split('</section>', 1)[0]
+        self.assertIn(data['environment_from_project_documentation']['location'], intro)
+        self.assertIn(data['model']['name'], intro)
+        self.assertIn('cannot predict your laptop', intro)
+        times = [row['case_elapsed_ms'] / 1000 for row in cases]
+        self.assertIn(f'{times[0]:.3f} to {times[2]:.3f} seconds each', intro)
+        self.assertIn(f'median was <strong>{times[1]:.3f} seconds', intro)
+        receipt = cases[1]['model_response_total_duration_ns'] / 1_000_000_000
+        self.assertIn(f'{receipt:.3f} seconds', page)
+        self.assertIn(f'{(times[1] - receipt) * 1000:.0f} milliseconds', page)
+        self.assertIn('href="/technology/local-ai-gaming-laptop/#laptop-task-check"', intro)
+        self.assertIn('href="/technology/local-ai-test-record/#local-record-results"', self.source)
+
+    def test_exercise_uses_a_labeled_sample_and_separate_revision_date(self):
+        exercise = self.source.split('id="laptop-task-check"', 1)[1].split('</details>', 1)[0]
+        self.assertIn('--show-output', exercise)
+        self.assertIn('No laptop run produced these lines', exercise)
+        self.assertIn('invented deadline', exercise)
+        self.assertIn('Obtain approval before sending', exercise)
+        self.assertEqual(self.html.count('property="article:modified_time"'), 1)
+        self.assertIn('property="article:modified_time" content="2026-12-18"', self.html)
+        self.assertIn('property="article:published_time" content="2026-11-02"', self.html)
+
     def test_source_is_exactly_compiled_and_canonical(self):
         self.assertEqual(build_local_laptop_case.render(), self.html)
         self.assertIn(self.source, self.html)

@@ -13,7 +13,7 @@ import build_reply_audit_case
 
 
 CASES = (
-    ("local-ai-gaming-laptop", "laptop-snapshot-title", "2026-11-02",
+    ("local-ai-gaming-laptop", "laptop-snapshot-title", "2026-12-18",
      build_local_laptop_case.render),
     ("review-reply-evidence-audit", "reply-snapshot-title", "2026-12-18",
      build_reply_audit_case.render),

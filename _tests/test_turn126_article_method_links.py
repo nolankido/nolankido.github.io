@@ -24,7 +24,7 @@ CASES = {
     "ai-website-visibility": "2026-11-06",
     "ai-weekly-reset": "2026-10-27",
     "check-ai-answers": "2026-10-27",
-    "local-ai-gaming-laptop": "2026-11-02",
+    "local-ai-gaming-laptop": "2026-12-18",
     "local-ai-review-replies": "2026-10-27",
     "review-reply-evidence-audit": "2026-12-18",
 }

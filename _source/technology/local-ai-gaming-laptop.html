@@ -2,7 +2,7 @@
 <section class="section folio-row" aria-labelledby="local-laptop-intro">
   <div class="section-meta"><p class="section-label">Local AI / Windows / Practical workflow</p></div>
   <div class="section-content prose">
-    <h2 id="local-laptop-intro">Why I run local AI on a gaming laptop.</h2>
+    <h2 id="local-laptop-intro">What AI tasks can I try on a Windows gaming laptop?</h2>
     <aside class="case-evidence-snapshot" aria-labelledby="laptop-snapshot-title">
       <h3 id="laptop-snapshot-title">Evidence at a glance</h3>
       <dl>
@@ -12,6 +12,8 @@
       </dl>
     </aside>
     <p class="intro">I use an 18-inch MSI Crosshair Windows gaming laptop as a practical place to explore local language models, software tools, and experiments. A machine I already use gives me a way to learn what can run under my control without first designing a cloud service. But a gaming laptop is not automatically a private, cheap, or fast AI workstation. Those are separate questions that need checks.</p>
+    <p>Start with a short task you can grade by eye. Sort meeting notes, draft a customer reply or extract a list of dates. Check <a href="#laptop-hardware">available memory and GPU details</a> before choosing a model. A model that loads can still be too slow or miss a critical instruction.</p>
+    <p><a href="#laptop-task-check">Try a three-line meeting note</a> or <a href="/technology/local-ai-test-record/#local-record-results">inspect three recorded Gemma timings on an Ubuntu CPU runner</a>. The laptop exercise uses a different prompt.</p>
     <p>The useful distinction is between <strong>where inference runs</strong>, <strong>which data an application sends elsewhere</strong>, <strong>what a model can do well enough</strong>, and <strong>the full cost of the work</strong>. I use those distinctions to decide when to keep a task local and when a hosted service is more sensible.</p>
     <p><strong>Scope and privacy:</strong> This is a firsthand description of my approach and a reproducible Windows setup guide. I have not run a new timed model benchmark on that laptop for this article. I am not publishing an inventory of my exact laptop GPU, VRAM, RAM, model downloads, personal directory structure, or private usage logs.</p>
     <nav class="entry-jumps" aria-label="On this local AI guide"><a href="#laptop-hardware">Inspect the hardware</a><a href="#laptop-ollama">Try Ollama</a><a href="#laptop-studio">Compare LM Studio</a><a href="#laptop-measure">Run a bounded local test</a><a href="#laptop-evidence">See the real evidence</a><a href="#laptop-decision">Choose what stays human</a></nav>
@@ -97,6 +99,22 @@ Invoke-RestMethod http://127.0.0.1:1234/v1/models</code></pre>
     <p>Only after separately installing Ollama and downloading the named model, make an explicit local call:</p>
     <div class="worksheet">
       <pre><code>py -3 downloads/local-ai-loopback-check.py --model gemma3:4b</code></pre>
+    </div>
+    <div class="worksheet" id="laptop-task-check">
+      <h3>Can the model follow three instructions?</h3>
+      <p>The script uses a fictional team with three meeting notes. Before sending a summary, the team must check each proposed action against the notes and obtain approval. The model must return exactly three labeled lines without adding a deadline.</p>
+      <p>After installing the model, append <code>--show-output</code> to the <a href="#laptop-measure">local test command</a> ending in <code>--model gemma3:4b</code> to read the response yourself. This sends the fictional prompt to local Ollama. A dry run sends nothing and cannot establish compatibility.</p>
+      <details class="worked-example">
+        <summary>Compare the response with a sample passing answer</summary>
+        <div class="prose">
+          <p><strong>Illustrative answer written for this guide.</strong> No laptop run produced these lines.</p>
+          <blockquote><p>Task: Summarize the three meeting notes.<br>
+          Check: Verify each proposed action against the notes.<br>
+          Decision: Obtain approval before sending the summary.</p></blockquote>
+          <p>Accept equivalent wording. Reject a missing check, assumed approval, invented deadline or extra line. A fast reply that says “Send by Friday” fails even if the other two lines are correct.</p>
+        </div>
+      </details>
+      <p><strong>Record three outcomes separately.</strong> Did the model load and reply? Did it follow the instructions? How long did the request and your review each take? Keep the first run separate from repeats with the model already loaded.</p>
     </div>
     <p>This script prints a small JSON record with the model name, a fingerprint of the fixed prompt, measured request wall time, and token-generation counters if the runtime returns them. It records a hash of the generated text instead of echoing the output. A matching output hash is not a quality score. <strong>Human quality review remains marked not performed</strong> until someone examines the actual response against the expected facts and independently records the judgment.</p>
     <p>The code has a safe <code>--dry-run</code> mode that I tested without a model. A mocked loopback response also exercised the request, fixed prompt, and token-rate calculation. <strong>I did not run it on my gaming laptop for this publication.</strong> I am not asserting a real 2026 laptop measurement, even if another public benchmark happens to use a similarly named model.</p>

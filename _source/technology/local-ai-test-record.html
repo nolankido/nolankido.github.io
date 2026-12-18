@@ -1,9 +1,10 @@
 <section class="section folio-row" aria-labelledby="local-record-summary">
   <div class="section-meta"><p class="section-label">Local models / Historical test record</p></div>
   <div class="section-content prose">
-    <h2 id="local-record-summary">A useful measurement starts with the machine and the task.</h2>
-    <p>Review Reply Writer has retained evidence of Gemma generating replies through Ollama. This reference explains one three-case test from October 13, 2026, Hawaii time. Its fictional reviews cover cafe praise, a complaint, and a mixed accommodation experience.</p>
-    <p>The measurements come from a GitHub-hosted Ubuntu CPU runner. They do not describe my MSI laptop or a test of my Windows setup. Here, local inference means the application called Ollama on the same runner.</p>
+    <h2 id="local-record-summary">How long did Gemma take to draft three review replies?</h2>
+    <p class="intro">On a GitHub-hosted Ubuntu CPU runner, the three fictional review cases took <strong>18.157 to 19.536 seconds each</strong> with <code>gemma3:4b</code> through Ollama. The median was <strong>19.325 seconds</strong>. Each case finished in one attempt. These are elapsed times for generation and application checks.</p>
+    <p><a href="#local-record-results">Read the three results and earlier failures</a> or <a href="/technology/local-ai-gaming-laptop/#laptop-task-check">try a separate Windows laptop exercise</a>. The recorded times cannot predict your laptop’s speed or how long a person needs to approve a reply.</p>
+    <p>On October 13, 2026, Hawaii time, Review Reply Writer sent three fictional reviews to Ollama on the same runner. They covered café praise, a complaint and a mixed hotel stay. <a href="#local-record-calculation">Check the median and compare the two timers</a>.</p>
     <p class="evidence-note"><strong>Recorded historical execution.</strong> The public files contain model responses, timings, settings, and source fingerprints. They contain no human usefulness assessments, manual time baseline, or matched hosted-model comparison. Later code changes make these historical results rather than a current release check.</p>
     <div class="entry-jumps"><a href="#local-record-configuration">Inspect the configuration</a><a href="#local-record-results">Read the timings</a><a href="#local-record-time">Understand what time means</a><a href="#local-record-sources">Open the records</a></div>
   </div>
@@ -58,6 +59,19 @@
   <div class="section-meta"><p class="section-label">Latency / Effort / Cost</p></div>
   <div class="section-content prose">
     <h2 id="local-record-time">Nineteen seconds of elapsed processing is not nineteen seconds saved.</h2>
+    <div class="worksheet" id="local-record-calculation">
+      <h3>Check the median yourself</h3>
+      <p>Use the three <code>case_elapsed_ms</code> values in the <a href="/downloads/local-ai-test-record.json" download>downloadable test record</a>. Sort the times from shortest to longest.</p>
+      <p>18,157 ms · <strong>19,325 ms</strong> · 19,536 ms</p>
+      <details class="worked-example">
+        <summary>Why does the model receipt show a different number?</summary>
+        <div class="prose">
+          <p>The middle case is the mixed stay. Divide 19,325 by 1,000 to get <strong>19.325 seconds</strong>. Its model receipt records 19,261,737,945 nanoseconds, about <strong>19.262 seconds</strong>.</p>
+          <p>The two clocks differ by about 63 milliseconds. They cover different parts of the request. The record cannot attribute that gap to one operation. Neither clock includes a person reading the draft or checking the hotel’s policy.</p>
+        </div>
+      </details>
+      <p>Three different prompts give a description of this run. To estimate variation for a single prompt, repeat that prompt under the same conditions and keep failed attempts in the log.</p>
+    </div>
     <p>The table records case elapsed time around generation and application checks. Model-response receipts have their own durations. Neither measures the person's work preparing a review, checking the draft, correcting it, approving it, or maintaining the setup.</p>
     <p>For a whole-task comparison, measure those activities and the usual method at an acceptable common quality. Record waiting separately; it counts as occupied time only when it prevents other useful work. The <a href="/technology/ai-time-savings/">time calculator</a> explains this accounting. Missing preparation, review, or baseline measurements must remain unknown, rather than being entered as zero.</p>
     <p>These records also lack measured hardware, electricity, setup, and human-review costs. They cannot establish a total cost or net saving. There is no matched hosted-model run of these same reviews in the inspected evidence.</p>
