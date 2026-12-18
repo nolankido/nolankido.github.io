@@ -45,6 +45,20 @@ class PokerVideoDiscoveryTests(unittest.TestCase):
             if path == SOURCE:
                 self.assertIn("/poker/nolan-kido/", content)
 
+    def test_player_ai_example_links_to_the_hand_and_edits(self):
+        profile = PROFILE.read_text(encoding="utf-8")
+        section = profile.split('id="nolanpoker-ai">', 1)[1].split('</section>', 1)[0]
+        for path, anchor in (('poker/episodes/portland-meadows-ep1', 'hand-77-record'),
+                             ('technology/ai-poker-video-evidence', 'poker-ai-draft'),
+                             ('poker/hand-to-vlog', 'ai-poker-chapters'),
+                             ('poker/poker-rules-and-fair-play', 'online-tools')):
+            self.assertIn(f'href="/{path}/#{anchor}"', section)
+            page = (ROOT / path / 'index.html').read_text(encoding="utf-8")
+            self.assertEqual(page.count(f'id="{anchor}"'), 1)
+        self.assertIn(f'{585000 / 30000} big blinds', section)
+        self.assertIn('recorded action alone', section)
+        self.assertIn('proposed captions', section)
+
     def test_player_metadata_find_and_sitemap_are_consistent(self):
         html = PROFILE.read_text(encoding="utf-8")
         source = PROFILE_SOURCE.read_text(encoding="utf-8")
