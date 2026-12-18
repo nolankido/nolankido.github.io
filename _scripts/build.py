@@ -641,6 +641,7 @@ def build_outputs() -> dict[Path, str]:
     # This standalone download has its own offline print styles.
     outputs[Path('downloads/poker-lesson-sheets.html')] = poker_course.lesson_sheets(ROOT)
     outputs[Path('downloads/poker-lesson-answers.html')] = poker_course.lesson_sheets(ROOT, answers=True)
+    outputs[Path('downloads/poker-hand-a.html')] = poker_course.hand_a_sheets(ROOT)
     return outputs
 
 

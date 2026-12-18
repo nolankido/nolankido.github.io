@@ -62,6 +62,36 @@ class PokerCourseTests(unittest.TestCase):
                 for solution in [*attempt['answer'], *attempt['hints'], attempt['retry']['answer']]:
                     self.assertNotIn(solution, medium)
 
+    def test_offline_hand_a_separates_decisions_answers_and_showdown(self):
+        path = Path('downloads/poker-hand-a.html')
+        source = self.outputs[path]
+        self.assertEqual(source, (ROOT / path).read_text())
+        doc = document(source)
+        self.assertFalse(doc.findall('.//script') + doc.findall('.//*[@src]') + doc.findall('.//link'))
+        self.assertIn('noindex', doc.find('head/meta[@name="robots"]').get('content'))
+        self.assertFalse(doc.findall('.//details[@open]'))
+        hand = json.loads((ROOT / '_source/poker/final-hands.json').read_text())['hands'][0]
+        screen = doc.findall('body/main/div[@class="screen-only"]/section')
+        paper = doc.findall('body/main/div[@class="print-only"]/section')
+        self.assertEqual((len(screen), len(paper)), (5, 6))
+        questions = ''.join(''.join(sheet.itertext()) for sheet in paper[:4])
+        for stop, panel, sheet in zip(hand['stops'], screen[:4], paper[:4], strict=True):
+            for field in ('setup', 'prompt'):
+                self.assertIn(stop[field], ''.join(panel.itertext()))
+                self.assertIn(stop[field], ''.join(sheet.itertext()))
+            self.assertIn(stop['hint'], ''.join(panel.itertext()))
+            self.assertNotIn(stop['hint'], questions)
+            self.assertEqual(len(sheet.findall('.//*[@role="img"]')), 2 + stop['board_count'] +
+                             sum(len(item['values']) for item in stop.get('candidates', [])))
+            for line in stop['answer']:
+                self.assertIn(line, ''.join(panel.itertext()))
+                self.assertIn(line, ''.join(paper[4].itertext()))
+                self.assertNotIn(line, questions)
+        for line in hand['ending']:
+            self.assertNotIn(line, questions)
+            self.assertIn(line, ''.join(screen[-1].itertext()))
+            self.assertIn(line, ''.join(paper[-1].itertext()))
+
     def test_offline_answer_key_matches_each_sheet_and_omits_external_dependencies(self):
         path = Path('downloads/poker-lesson-answers.html')
         source = self.outputs[path]

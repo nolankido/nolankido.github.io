@@ -201,18 +201,65 @@ def paper_context(lesson):
     return []
 
 
-def lesson_sheets(root, *, answers=False):
+def sheet_document(root, title, instructions, pages):
     template = (root / '_source/poker/lesson-sheets.html').read_text(encoding='utf-8')
     marker = '<!-- Lesson sheets -->'
     if template.count(marker) != 1:
         raise ValueError('Expected one lesson sheets marker')
+    template = template.replace('{{title}}', title).replace('{{instructions}}', instructions)
+    return template.replace(marker, '\n'.join(pages))
+
+
+def hand_a_sheets(root):
+    hand = poker_final_hands.load(root)[0]
+    instructions = (f'Allow {poker_final_hands.HAND_A_MINUTES} minutes. Write your answer before opening each explanation. '
+                    'Follow the scripted play even if you chose differently. For paper practice, set pages 5 and 6 aside until you finish.')
+    rules = ('<p>Six players start with 100 practice chips each. Blinds are 1 and 2. There are no antes, fees or side pots. '
+             'Follow the same hand through four rounds. T means ten.</p>')
+    screen, paper, key = [], [], []
+    for number, stop in enumerate(hand['stops'], 1):
+        street = escape(stop['street'])
+        groups = [('Your cards', hand['hero'])]
+        if stop['board_count']:
+            groups.append(('Board', hand['board'][:stop['board_count']]))
+        groups.extend((item['label'], item['values']) for item in stop.get('candidates', []))
+        layout = ''.join(f'<div class="group">{escape(label)}{cards(values)}</div>' for label, values in groups)
+        heading = f'<h2>{number}. {street}</h2>'
+        question = ((rules if number == 1 else '') +
+                    f'<p>{escape(stop["setup"])}</p><div class="groups">{layout}</div>'
+                    f'<p>Pot including bets <strong>{sum(stop["paid"])}</strong> · Current wager <strong>{stop["wager"]}</strong> · '
+                    f'You paid this round <strong>{stop["street_paid"]}</strong></p>'
+                    f'<p><strong>{escape(stop["prompt"])}</strong></p>')
+        answer = poker_final_hands.paragraphs(stop['answer'])
+        activity = (question + f'<details><summary>Hint</summary><p>{escape(stop["hint"])}</p></details>'
+                    f'<details><summary>Check my reasoning</summary>{answer}</details>')
+        if number > 1:
+            activity = f'<details><summary>Reveal the {street.lower()}</summary>{activity}</details>'
+        screen.append(f'<section>{heading}{activity}</section>')
+        paper.append(f'<section><p class="meta">Visit 4 · Hand A · {number} of 4</p>{heading}{question}'
+                     '<h3>My reasoning</h3>' + '<div class="line"></div>' * 8 +
+                     '<p>Finish this round before turning the page. Follow the printed action on the next sheet.</p></section>')
+        key.append(f'<h3>{street}</h3>{answer}')
+    checks = ''.join(f'<li><strong>{street}</strong> · {escape(skill)}</li>'
+                     for street, skill in poker_final_hands.HAND_A_CHECKS.items())
+    result = (f'<div class="group">Big blind{cards(hand["opponent"])}</div>' +
+              poker_final_hands.paragraphs(hand['ending']) +
+              '<h3>Check your reasoning</h3><p>On paper, tick each statement you can explain without looking at the key. '
+              f'Retry the first round you missed and write one correction.</p><ul>{checks}</ul>')
+    screen.append(f'<section><h2>Showdown</h2><details><summary>Reveal the result and self-check</summary>{result}</details></section>')
+    paper.append('<section><h2>Hand A · Answer key</h2>' + ''.join(key) + '</section>')
+    paper.append('<section><h2>Hand A · Showdown</h2>' + result + '<div class="line"></div>' * 3 + '</section>')
+    return sheet_document(root, 'Visit 4 · Hand A', instructions,
+                          ['<div class="screen-only">', *screen, '</div><div class="print-only">', *paper, '</div>'])
+
+
+def lesson_sheets(root, *, answers=False):
     lessons = poker_lessons.load(root, [slug for slug, _ in LESSONS])
     document_title = 'Answer key for lessons 1–6' if answers else 'Practice sheets for lessons 1–6'
     instructions = ('Use this key after trying both questions on the practice sheet. Print the page for your visit. '
                     'Cover the next lesson while you compare your reasoning.' if answers else
                     'Print all three sheets or choose the page for your visit. Use paper for your answers. '
                     'These fictional hands need no wager. Check your work online or with the separate answer key.')
-    template = template.replace('{{title}}', document_title).replace('{{instructions}}', instructions)
     label = 'Answer key' if answers else 'Practice'
     direction = ('Check your reasoning, then write one correction in your own words.' if answers else
                  'Explain each decision on paper. For the retry, keep all other facts the same.')
@@ -249,7 +296,7 @@ def lesson_sheets(root, *, answers=False):
             + ''.join(rows) +
             f'<footer><span>Nolan Kido · nolankido.com/poker/</span><span>Sheet {visit} of {len(VISIT_GOALS)}</span></footer></section>'
         )
-    return template.replace(marker, '\n'.join(pages))
+    return sheet_document(root, document_title, instructions, pages)
 
 
 def workbook(root):
