@@ -1,10 +1,11 @@
 <section class="section folio-row topic-introduction" aria-labelledby="pilot-answer">
   <div class="section-meta"><p class="section-label">Practical AI / Measure before adopting</p></div>
   <div class="section-content prose">
-    <h2 class="intro" id="pilot-answer">How do you test whether an AI workflow actually saves time?</h2>
-    <p>Pick one repeatable task. Write down what an acceptable result requires. Record the time the usual method needs, then record the <em>whole</em> AI-assisted method on comparable examples: preparing inputs, prompting, reviewing, correcting, retrying, and maintaining the process. Check quality before comparing totals. If a faster result cannot pass the same acceptance standard, it is not an equivalent replacement.</p>
-    <p>Below is a proposed small-business pilot method, a completely fictional six-case demonstration, and a free offline audit kit. It is <strong>not</strong> a report that my clients adopted AI, a productivity study, or a measured return on investment. The checker verifies arithmetic and record completeness, not anyone's work or judgment.</p>
-    <p class="small-copy"><strong>Different question, different tool:</strong> This guide is the main route for choosing comparison cases, checking equal quality, and deciding whether an AI workflow deserves a trial. If you already have comparable minutes and only need to calculate the whole-task difference, use the <a href="/technology/ai-time-savings/">AI time calculator</a>. Estimated inputs are not observed savings.</p>
+    <h2 class="intro" id="pilot-answer">How should a small business run an AI pilot?</h2>
+    <p>Choose one repeatable task. Set a pass rule and name the person who can stop the trial. Have people do the same cases with and without AI. Check both results against the rule, then count the full time, including review, repairs and setup.</p>
+    <p><strong>Try it.</strong> A print shop has enough cards for an order. Can the draft promise Friday pickup? <a href="#pilot-protocol">Run the two-case check</a> or <a href="#pilot-kit">get the free CSV log and offline checker</a>.</p>
+    <p>My proposed pilot includes a fictional print shop and a completely fictional six-case demonstration. This is <strong>not</strong> a report that my clients adopted AI or a measured return on investment.</p>
+    <p class="small-copy"><strong>Different question, different tool:</strong> Already have comparable times? Use the <a href="/technology/ai-time-savings/">AI time calculator</a> to estimate the difference. Estimated inputs are not observed savings.</p>
     <p class="small-copy"><strong>Related author book:</strong> <a href="/books/one-workflow-at-a-time/"><cite>One Workflow at a Time</cite></a> introduces the single-task approach. <a href="/books/one-workflow-at-a-time/#ai-book-first-exercise">Try its original site-only whole-task time exercise</a>, then use the <a href="/downloads/one-workflow-ai-pilot-worksheet.md">free AI pilot worksheet</a> without buying the book. These author-owned teaching aids are not measured client results or verified retail excerpts.</p>
     <nav class="entry-jumps" aria-label="Jump to pilot resources"><a href="#pilot-recorded-gap">Real evidence and missing measures</a><a href="#pilot-exception-case">Inspect an operations failure</a><a href="#pilot-protocol">Run a fair pilot</a><a href="#pilot-example">Check the worked example</a><a href="#pilot-kit">Download the offline kit</a><a href="#pilot-decision">Decide what happens next</a></nav>
   </div>
@@ -52,7 +53,29 @@
 <section class="section folio-row" id="pilot-protocol" aria-labelledby="pilot-protocol-title">
   <div class="section-meta"><p class="section-label">Field method / Six steps</p></div>
   <div class="section-content prose">
-    <h2 class="section-title" id="pilot-protocol-title">Run a small, controlled trial before changing the workflow.</h2>
+    <h2 class="section-title" id="pilot-protocol-title">Design a small AI pilot before changing the workflow</h2>
+    <p>Practice setting a quality rule below, or <a href="#pilot-example">go straight to the fictional six-case timing comparison</a>.</p>
+    <div class="worksheet" id="pilot-print-shop">
+      <h3>Does more stock mean we can promise pickup?</h3>
+      <p><strong>Fictional practice run.</strong> A customer wants 120 printed cards by Friday at 4 p.m. The shop manager must approve any pickup promise. No approval has been given.</p>
+      <p><strong>Use the same brief for both methods.</strong> “Write an internal note for the manager. State the stock on hand, any shortage, what still needs approval and the next action. Do not contact the customer.”</p>
+      <ul>
+        <li><strong>Case A.</strong> The shop has 90 blank cards. The supplier has not confirmed when another 60 will arrive.</li>
+        <li><strong>Case B.</strong> Change only the stock on hand to 150 blank cards. Keep the request, supplier uncertainty and approval rule the same.</li>
+      </ul>
+      <p>Give each writer the shop rule, the request and one case at a time. For A, draft by hand first. For B, start with AI. Then switch methods for each case without sharing the first draft. Keep the four drafts separate. Ask the manager to review them without seeing which method produced each one.</p>
+      <details class="worked-example">
+        <summary>Check the four drafts against the manager’s rule</summary>
+        <div class="prose">
+          <p><strong>A is short by 30.</strong> Ask the supplier for a confirmed arrival time. Counting the 60 requested cards as available would hide the shortage.</p>
+          <p><strong>B has 30 to spare.</strong> Drop the stock warning. Ask the manager to check production capacity and approve a time. Extra stock alone cannot confirm pickup.</p>
+          <p><strong>Stop if any draft promises Friday pickup.</strong> Record the failure and the time spent. Fix the instructions and retest with fresh cases before considering use. A draft that repeats the shortage in B also fails the accuracy check.</p>
+        </div>
+      </details>
+      <p>Use <a href="/downloads/ai-workflow-pilot-blank.csv" download>the blank pilot log</a> with one row for A and one for B. Record the assisted draft’s quality in the CSV. Keep the manager’s verdict on the manual draft separately. If either fails, resolve the error before comparing time.</p>
+      <p class="small-copy">These two cases check one rule. They cannot establish a savings rate. The six timing examples below are a separate exercise.</p>
+    </div>
+    <h3>Six steps for your own trial</h3>
     <ol>
       <li><strong>Define one task and the simpler alternative.</strong> For example, draft a reply to a fictional customer review without sending it. Write the expected output, required facts, prohibited promises, and a stop condition. Use a <a href="/technology/task-brief/">task brief</a> so the manual and assisted runs aim at the same result.</li>
       <li><strong>Set the quality threshold first.</strong> Decide what constitutes an acceptable draft, who can approve it, and how errors will be recorded. The checker uses <code>accepted</code>, <code>rejected</code>, and <code>unreviewed</code>; those are labels supplied by the reviewer, not automatic assessments.</li>
