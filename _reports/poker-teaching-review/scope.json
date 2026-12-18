@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "material_commit": "bf9e15df830d37514c9c98793426c39ba9122adf",
+  "material_commit": "30d78f5dc67707fa2ad51a403db78f174a7a9463",
   "prepared_utc": "2026-12-18",
   "human_review": "pending",
   "source_files": {
-    "poker/beginner-checkpoint/index.html": "7d858e56f596fe99598385cb088a002d6f6611adc4c5df09c4a2fdc9631081f8",
+    "poker/beginner-checkpoint/index.html": "6f17e5de9d0b492c4aba458a07731e2daa7d8c5b719685f1d1ceaba1418391ea",
     "downloads/poker-hand-a.html": "bc7d751a011b3a00cd446fe71078013e3c1b4d5c754dfd68f7abb5e6f6291b6f",
     "downloads/poker-beginner-study-card.txt": "19d83fe5c652683a5bcfc7313760861bfc8bf4a306b2b93b412de2467a33ec70",
     "_source/poker/beginner-course.json": "99246f90e90d074262005b871693b8f43fbfb4f198a8b6ea37ec65f13eda42e4",
@@ -14,7 +14,7 @@
     "_source/poker/beginner-checkpoint.html": "9a8b54c18684c1261b26b11e65b2367462440135b1f463aab8ac0aeb0a128d4e",
     "_source/poker/beginner-learning-path.html": "175972a0284e907b6b5c8d098a4e486ccadffb7943682a1e431c3b548bdf3d1d",
     "_scripts/poker_course.py": "3d5839092712592a4920861a14b726c46a41112d6e9e30e0f58d7a1752cff7de",
-    "_scripts/poker_lessons.py": "6c8efa43aa707c1c9ca81bf13877621e4ef9db369e740f5388f97c7a509da7d4",
+    "_scripts/poker_lessons.py": "daf06811e76fafdb4d2cd2eecc688fe2432e2de697d50c5eb1c3086589fa6191",
     "_scripts/poker_final_hands.py": "362112a31bd760e6f1bfef66737ace198b223c0f0a981e763f225c1547e8dca3",
     "_source/poker/first-decisions.html": "d3cb4a41627b6406c30d6d5f2723a4722121db837a87b661a582fb4609c354f1",
     "_source/poker/starting-hand-decisions.html": "59978d52076151e577930189fc3cb2c1f3fc3ea81e9176d65bdf5cc5912356c9",
@@ -47,5 +47,5 @@
     "README.md": "6bfd0992bf706cbdabfa4ea76a5f62d13272f98a5965303709f491124bc4742d",
     "build_packet.py": "76b53f08de6740fb1dfa43bd20ca4f1246e4663f8c68893bfff3bc1d75ae8180"
   },
-  "fingerprint": "77143a7dc5abe77e37dc487316b2e1cffa7032fa3455c2205c831b8427502ec2"
+  "fingerprint": "30875b53db84482734dfd6a65c0f32fb70a9e27d0efd12a08c44dc5e94ce2fe4"
 }
