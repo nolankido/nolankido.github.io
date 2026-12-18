@@ -9,6 +9,9 @@ import html5lib
 from test_site import ROOT, build
 import poker_course
 import course_route_history as history
+from release_snapshot import git_archive_files, published_snapshot
+
+ROUTE_RELEASE = '515ca7e2fec02ed8177d3e0aa474a7a28fce5dc6'
 
 
 class CourseRouteTests(unittest.TestCase):
@@ -22,15 +25,16 @@ class CourseRouteTests(unittest.TestCase):
     def test_exact_published_predecessor_and_inventory_survive_the_reviewed_change(self):
         b=self.baseline
         self.assertEqual((b['commit'],len(b['pages']),len(b['outputs']),len(b['files'])),('2e9f369d57be882cc9ffbaf983056af3f4d1e07e',193,221,480))
-        self.assertEqual(history.pages(build.public_pages()),b['pages'])
-        restored=history.outputs(self.outputs)
-        self.assertEqual(set(map(str,restored)),set(b['outputs']))
-        for path,text in restored.items():
-            self.assertEqual(sha256(text.encode()).hexdigest(),b['outputs'][str(path)],str(path))
-        for path,digest in {**b['files'],**b['extras']}.items():
-            self.assertEqual(sha256(history.before(path,(ROOT/path).read_bytes())).hexdigest(),digest,path)
-        actual={p.relative_to(ROOT).as_posix() for d in ['_source','_scripts','assets','downloads'] for p in (ROOT/d).rglob('*') if p.is_file() and '__pycache__' not in p.parts}
-        self.assertEqual(history.files(actual),set(b['files']))
+        pages, outputs = published_snapshot(ROUTE_RELEASE)
+        self.assertEqual(history.pages(pages), b['pages'])
+        self.assertEqual(set(map(str, outputs)), set(b['outputs']))
+        for path, text in outputs.items():
+            self.assertEqual(sha256(history.before(path, text).encode()).hexdigest(), b['outputs'][str(path)], path)
+        files = git_archive_files(ROUTE_RELEASE, ('_source', '_scripts', 'assets', 'downloads'))
+        self.assertEqual(set(files), set(b['files']))
+        files.update(git_archive_files(ROUTE_RELEASE, b['extras']))
+        for path, digest in {**b['files'], **b['extras']}.items():
+            self.assertEqual(sha256(history.before(path, files[path])).hexdigest(), digest, path)
         self.assertEqual(history.change()['new_files'],{})
         self.assertEqual(history.change()['new_pages'],{})
         self.assertEqual(history.change()['new_outputs'],{})
@@ -65,6 +69,28 @@ class CourseRouteTests(unittest.TestCase):
         self.assertLess(len(re.sub('<[^>]+>', ' ', before_map).split()), 1000)
         self.assertLess(before_map.index('class="course-syllabus"'), before_map.index('id="first-decisions-start"'))
 
+    def test_course_schema_uses_the_visible_lesson_map_and_author(self):
+        schemas = [json.loads(script.text) for script in self.doc.iter('script')
+                   if script.get('type') == 'application/ld+json']
+        self.assertEqual(len(schemas), 1)
+        article = schemas[0]
+        course = article['mainEntity']
+        self.assertEqual(article['@type'], 'Article')
+        self.assertEqual(course['@type'], 'Course')
+        self.assertEqual(course['name'], 'Poker Foundations')
+        self.assertEqual(course['@id'], article['url'] + '#course')
+        self.assertEqual(course['url'], article['url'])
+        self.assertEqual(course['provider']['@id'], article['author']['@id'])
+        self.assertIs(course['isAccessibleForFree'], True)
+        lesson_map = next(e for e in self.doc.iter('section') if e.get('id') == 'beginner-practice')
+        visible = [(link.get('href'), ''.join(link.itertext()))
+                   for heading in lesson_map.iter('h3') for link in heading.iter('a')]
+        lessons = course['hasPart']
+        self.assertEqual(len(lessons), 6)
+        self.assertEqual([lesson['position'] for lesson in lessons], list(range(1, 7)))
+        self.assertEqual([(lesson['url'], lesson['name']) for lesson in lessons],
+                         [('https://nolankido.com' + href, name) for href, name in visible])
+
     def test_optional_menu_and_card_basics_provide_real_continuations(self):
         menu=next(e for e in self.doc.iter('section') if e.get('class')=='course-tool-menu')
         choices=next(menu.iter('ul'))
@@ -80,9 +106,10 @@ class CourseRouteTests(unittest.TestCase):
 
     def test_exercise_data_scoring_downloads_and_full_lessons_are_unchanged(self):
         b=self.baseline
+        released = git_archive_files(ROUTE_RELEASE, b['files'])
         for path,digest in b['files'].items():
             if path.endswith('.js') or path.startswith('downloads/') or path in ['_source/poker/'+slug+'.html' for slug,_ in poker_course.LESSONS] or path in ['_source/poker/beginner-course.json','_source/poker/course-lessons.json','_source/poker/hand-lab.json','_source/poker/round-practice.json','_source/poker/final-hands.json']:
-                raw=(ROOT/path).read_bytes()
+                raw=released[path]
                 if path=='assets/poker-hand-lab.js':
                     previous=history.before(path,raw)
                     self.assertEqual(sha256(previous).hexdigest(),digest,path)

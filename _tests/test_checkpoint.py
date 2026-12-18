@@ -191,7 +191,8 @@ class CheckpointTests(unittest.TestCase):
             self.assertEqual(sha256(raw).hexdigest(),self.baseline['files'][path],path)
 
     def test_six_lesson_arrivals_course_links_live_targets_and_unreviewed_changes(self):
-        for route in checkpoint.LESSONS:
+        self.assertEqual(set(checkpoint.REPAIR_RETURNS), {url.split('#')[0] for url in REPAIRS})
+        for route in checkpoint.REPAIR_RETURNS:
             text=self.outputs[build.output_path(route)]
             self.assertIn('id="beginner-checkpoint-invite"',text);self.assertIn(checkpoint.ROUTE,text)
         for path in ['poker/free-poker-learning-path/index.html','poker/topics/learn/index.html',
