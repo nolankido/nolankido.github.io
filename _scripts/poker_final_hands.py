@@ -4,7 +4,7 @@ from html import escape
 import json
 import re
 
-from poker_lessons import teaching_table
+from poker_lessons import river_chip_steps, teaching_table
 
 DATA = '_source/poker/final-hands.json'
 ROUTE = '/poker/beginner-checkpoint/'
@@ -340,9 +340,14 @@ def render(root, cards):
             reviews = ' · '.join(
                 f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener">{escape(label)} (new tab)</a>'
                 for url, label in stop['repairs'])
+            price = ''
+            if stop['street'] == 'River':
+                if stop['street_paid']:
+                    raise ValueError('The closing call diagram assumes no earlier river payment')
+                price = river_chip_steps(sum(stop['paid']) - stop['wager'], stop['wager'])
             content += (f'<details class="poker-details course-final-answer" id="{sid}-answer">'
                         f'<summary>Compare your {stop["street"].lower()} explanation</summary><div>'
-                        + paragraphs(stop['answer']) +
+                        + paragraphs(stop['answer']) + price +
                         f'<p><strong>Review a step</strong> · {reviews}</p>'
                         '<p>Close the lesson tab to return here. Then explain the same decision without looking at the feedback.</p>'
                         f'<p><a href="{ROUTE}#{sid}-decision" target="_blank" rel="noopener">'

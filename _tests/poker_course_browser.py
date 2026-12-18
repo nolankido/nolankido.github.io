@@ -323,6 +323,14 @@ def check_range_practice(page):
 
 
 def check_price_practice(page):
+    worked = page.locator('.course-lesson-model')
+    expect(worked.locator('.call-price')).to_contain_text('12 ÷ 48 = 25%')
+    expect(page.locator('#course-lesson-answer .call-price')).to_be_hidden()
+    toggle = worked.locator('.break-even-example summary')
+    enter(page, toggle)
+    expect(worked.locator('.call-outcomes span')).to_have_text(['+36', '−12', '−12', '−12'])
+    reflow(page)
+    enter(page, toggle)
     panel = page.locator('#course-price-practice')
     toggle = panel.locator(':scope > summary')
     enter(page, toggle)

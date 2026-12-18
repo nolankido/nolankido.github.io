@@ -85,6 +85,22 @@ class FinalHandTests(unittest.TestCase):
             self.assertNotIn('A possible worse caller', text)
             self.assertNotIn('A possible better caller', text)
 
+    def test_river_chip_diagrams_match_both_ledgers_inside_feedback_only(self):
+        doc = html5lib.parse(self.outputs[build.output_path(final.ROUTE)], namespaceHTMLElements=False)
+        self.assertEqual(len(doc.findall('.//figure[@class="call-price"]')), 2)
+        for hand in self.hands:
+            river = hand['stops'][-1]
+            answer = doc.find(f'.//details[@id="course-hand-{hand["id"]}-river-answer"]')
+            self.assertNotIn('open', answer.attrib)
+            figure = answer.find('.//figure[@class="call-price"]')
+            current = sum(river['paid'])
+            call = river['wager'] - river['street_paid']
+            self.assertEqual([len(row.findall('.//i')) for row in figure.findall('ol/li')],
+                             [sum(hand['stops'][-2]['paid']), current, current + call])
+            self.assertEqual(len(figure.findall('.//span[@class="call-stack your-call"]/i')), call)
+            share = Fraction(call, current + call)
+            self.assertIn(f'{call} ÷ {current + call} = {100 * share}%', ''.join(figure.itertext()))
+
     def test_pot_breakdowns_separate_earlier_chips_from_current_round(self):
         doc = html5lib.parse(self.outputs[build.output_path(final.ROUTE)], namespaceHTMLElements=False)
         for hand, earlier, current, folded in zip(self.hands, [[0, 13, 21, 21], [0, 14, 28, 28]],

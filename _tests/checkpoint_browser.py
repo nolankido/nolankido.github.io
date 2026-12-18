@@ -214,8 +214,13 @@ def final_hands(page, report, shots=None, width=390):
             if shots and hand=='a' and street=='flop' and width in [390,1440]:
                 position(page,stop.locator('h4'))
                 page.screenshot(path=str(shots/f'final-hand-cards-{width}.png'))
+            if street == 'river':
+                expect(answer.locator('.call-price')).to_be_hidden()
             enter(page,answer.locator('summary'))
             expect(answer.locator('div')).to_be_visible()
+            if street == 'river':
+                expect(answer.locator('.call-price')).to_be_visible()
+                expect(answer.locator('.call-price')).to_contain_text('7 ÷ 35 = 20%' if hand == 'a' else '14 ÷ 56 = 25%')
             if width < 600:
                 readable=answer.locator('div').evaluate("el=>el.clientWidth-parseFloat(getComputedStyle(el).paddingLeft)-parseFloat(getComputedStyle(el).paddingRight)")
                 panel=page.locator('.course-final').bounding_box()['width']

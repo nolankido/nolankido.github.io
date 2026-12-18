@@ -377,3 +377,26 @@ html:has(.course-mast) { scroll-padding-top:80px; }
 .retry-options .retry-miss[open] { border-left:4px solid var(--red); }
 .course-retry .viewer-cards { gap:4px; flex-wrap:nowrap; }
 .course-retry .viewer-card { width:40px; min-width:0; padding-inline:0; }
+
+.call-price { max-width:32rem; margin:20px 0; padding:12px; border:1px solid var(--line-dark); background:var(--paper-light); break-inside:avoid; }
+.call-price figcaption,.call-price ol,.call-price p { font:1rem/1.45 var(--sans); }
+.call-price figcaption strong { display:block; margin-bottom:4px; }
+.call-price ol { padding:0; margin:12px 0; list-style:none; }
+.call-price li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin:0; padding:10px 0; border-top:1px solid var(--line); }
+.call-price .call-groups { flex-basis:100%; display:flex; gap:4px; }
+.call-stack { width:calc((100% - 16px)/5); max-width:54px; padding:4px 2px; display:grid; grid-template-columns:repeat(3,1fr); align-content:center; gap:2px; border:1px solid var(--line-dark); }
+.call-stack i { aspect-ratio:1; border-radius:50%; background:var(--ink-soft); }
+.call-stack.their-bet { border-style:dashed; }
+.call-stack.their-bet i { background:var(--green); }
+.call-stack.your-call { background:var(--basalt); border-color:var(--basalt); }
+.call-stack.your-call i { background:var(--paper-light); }
+.call-price p:last-child,.break-even-example p:last-child { margin-bottom:0; }
+.break-even-example { margin:12px 0; break-inside:avoid; }
+.break-even-example summary { padding:12px 0; cursor:pointer; font:600 1rem/1.45 var(--sans); text-decoration:underline; text-underline-offset:3px; }
+.call-outcomes { display:flex; flex-wrap:wrap; gap:4px; margin:12px 0; }
+.call-outcomes span { flex:1; padding:8px 2px; border:1px solid currentColor; color:var(--red); font:600 .95rem/1.4 var(--sans); text-align:center; }
+.call-outcomes span:first-child { color:var(--green); }
+@media print, (forced-colors:active) {
+  .call-stack i { border:1px solid currentColor; }
+  .call-stack.your-call { outline:2px solid currentColor; }
+}

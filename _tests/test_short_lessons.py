@@ -174,6 +174,27 @@ class ShortLessonTests(unittest.TestCase):
             self.assertEqual(best(hand), best(pool))
             self.assertEqual(best(hand)[0], category)
 
+    def test_chip_groups_and_break_even_examples_balance(self):
+        doc = html5lib.parse(self.outputs[Path('poker/turn-and-river-decisions/index.html')], namespaceHTMLElements=False)
+        for panel, start in [(doc.find('.//section[@class="course-lesson-model"]'), 24),
+                             (doc.find('.//details[@id="course-lesson-answer"]'), 36)]:
+            figure = panel.find('.//figure[@class="call-price"]')
+            rows = figure.findall('ol/li')
+            for row, amount in zip(rows, [start, start + 12, start + 24], strict=True):
+                stacks = row.findall('span[@class="call-groups"]/span')
+                self.assertEqual([len(g.findall('i')) for g in stacks], [12] * (amount // 12))
+            self.assertEqual(len(figure.findall('.//span[@class="call-stack your-call"]')), 1)
+            final = start + 24
+            self.assertIn(f'12 ÷ {final} = {1200 // final}%', ''.join(figure.itertext()))
+            example = panel.find('.//details[@class="break-even-example"]')
+            self.assertNotIn('open', example.attrib)
+            outcomes = [int(x.text.replace('−', '-')) for x in example.findall('.//span[@class="call-outcomes"]/span')]
+            self.assertEqual(outcomes, [final - 12] + [-12] * (final // 12 - 1))
+            self.assertEqual(sum(outcomes), 0)
+        for invalid in [(24, 0), (25, 12), (12, 12)]:
+            with self.assertRaises(ValueError):
+                poker_lessons.river_chip_steps(*invalid)
+
     def test_river_prices_include_the_call_once_in_each_final_pot(self):
         doc = html5lib.parse(self.outputs[Path('poker/turn-and-river-decisions/index.html')], namespaceHTMLElements=False)
         panel = doc.find('.//details[@id="course-price-practice"]')

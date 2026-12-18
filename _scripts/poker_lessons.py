@@ -328,6 +328,53 @@ def draw_practice(lesson, cards):
     )
 
 
+def river_chip_steps(start, bet):
+    """Illustrate a closing river call with no prior payment and equal chip groups."""
+    if start <= 0 or bet <= 0 or start % bet:
+        raise ValueError('The starting pot must be a positive whole number of call-sized groups')
+    current = start + bet
+    final = current + bet
+    parts = final // bet
+    if 100 % parts:
+        raise ValueError('These diagrams show exact whole percentages')
+    percent = 100 // parts
+    stack = '<span class="call-stack">' + '<i></i>' * bet + '</span>'
+    base = stack * (start // bet)
+    wager = stack.replace('call-stack', 'call-stack their-bet')
+    call = stack.replace('call-stack', 'call-stack your-call')
+    rows = [
+        ('Before the bet', f'{start} chips', base),
+        ('Add their bet', f'{start} + {bet} = {current}', base + wager),
+        ('Add your call', f'{current} + {bet} = {final}', base + wager + call),
+    ]
+    steps = ''.join(f'<li><span>{label}</span> <b>{amount}</b>'
+                    f'<span class="call-groups" aria-hidden="true">{groups}</span></li>'
+                    for label, amount, groups in rows)
+    return ('<figure class="call-price"><figcaption><strong>Count the final pot</strong>'
+            f'Each group holds {bet} chips. Read each row as the same pot one step later.</figcaption>'
+            f'<ol>{steps}</ol><p>Your call is the last group, <strong>1 of {parts}</strong> equal parts.</p>'
+            f'<p><strong>{bet} ÷ {final} = {percent}%</strong> of the final pot. '
+            'That’s the average share you need to break even.</p></figure>')
+
+
+def break_even_example(start, bet):
+    """Compare a hypothetical sequence of wins and losses with folding each time."""
+    current = start + bet
+    total = current + bet
+    losses = current // bet
+    outcomes = f'<span>+{current}</span>' + f'<span>−{bet}</span>' * losses
+    return (f'<details id="break-even-{total}" class="break-even-example" data-reading-optional="true">'
+            f'<summary>How can one win cover {losses} losses?</summary><div>'
+            f'<p>Imagine {losses + 1} calls at this price with one win, no ties and no fees. '
+            'Compare each call with folding at that moment.</p>'
+            f'<p>Win once and collect {total}. Subtract the {bet} you called to get a gain of {current}. '
+            f'Lose {losses} times and you give up {losses} × {bet} = {current}.</p>'
+            f'<span class="call-outcomes" aria-hidden="true">{outcomes}</span>'
+            f'<p><strong>{current} − {current} = 0 chips.</strong> That’s break-even. '
+            'These imagined results tell you nothing about how often your hand will win. '
+            'If you tie, count the share of the pot you receive.</p></div></details>')
+
+
 def river_price_practice(lesson):
     """Show the call as one equal part of the final pot in each alternative."""
     if lesson['slug'] != 'turn-and-river-decisions':
@@ -354,9 +401,6 @@ def river_price_practice(lesson):
         'Only two players remain, calling ends the hand and there are no fees.</p>'
         '<p>Pick a bet. Predict the final pot and the share you need to break even, then open it to check.</p>'
         + ''.join(examples) +
-        '<p><strong>Why count your call?</strong> If you win, you get the whole pot back, including your call. '
-        'For the 12-chip bet, one win earns 36 chips after you subtract your call. Three losses cost 12 each, or 36 in total. '
-        'Over those four calls you break even.</p>'
         '<p>The price tells you how much of the pot you need on average. '
         'You still need to judge what your opponent could hold to estimate your actual share.</p>'
         '</div></details>'
@@ -476,6 +520,13 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
     glossary = ''.join(f'<dt><strong>{escape(term)}</strong></dt><dd>{escape(definition)}</dd>'
                        for term, definition in terms.items())
     attempt = lesson['attempt']
+    model_price = attempt_price = ''
+    if lesson['slug'] == 'turn-and-river-decisions':
+        model_price = river_chip_steps(24, 12) + break_even_example(24, 12)
+        attempt_price = (river_chip_steps(36, 12)
+                         + '<p>Same 12-chip call, bigger starting pot. Your call now fills one of five groups '
+                           'instead of one of four. That lowers the share you need from 25% to 20%.</p>'
+                         + break_even_example(36, 12))
     revised = date.fromisoformat(updated)
     stamp = f'{revised:%B} {revised.day}, {revised.year}'
     return ('<p class="course-lesson-intro">Read the idea and worked example. Save about half your time to explain the new situation and check your answer.</p>'
@@ -483,7 +534,7 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<summary>Quick definitions · ' + escape(', '.join(terms)) + '</summary>'
             '<div><dl>' + glossary + '</dl></div></details>'
             '<h3 id="course-lesson-idea">1. Learn one idea</h3><p><strong>' + escape(lesson['idea']) + '</strong></p>' + paragraphs(lesson['teach']) + ranking_guide(rankings) +
-            '<section class="course-lesson-model" aria-labelledby="course-lesson-model"><h3 id="course-lesson-model">2. Follow a worked example</h3>' + case_display(lesson['worked'], card_renderer) + paragraphs(lesson['worked']['answer']) + position_orders(lesson['worked'].get('table')) + '</section>'
+            '<section class="course-lesson-model" aria-labelledby="course-lesson-model"><h3 id="course-lesson-model">2. Follow a worked example</h3>' + case_display(lesson['worked'], card_renderer) + model_price + paragraphs(lesson['worked']['answer']) + position_orders(lesson['worked'].get('table')) + '</section>'
             + best_five_practice(lesson, card_renderer) + action_practice(lesson)
             + draw_practice(lesson, card_renderer) + river_price_practice(lesson)
             + range_practice(lesson, card_renderer) + bet_practice(lesson, card_renderer) +
@@ -493,7 +544,7 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<p>' + escape(attempt['hints'][0]) + '</p>'
             '<details><summary>Show a second hint</summary><div><p>' + escape(attempt['hints'][1]) + '</p></div></details>'
             '</div></details>'
-            '<details class="poker-details" id="course-lesson-answer"><summary>Check your explanation</summary><div>' + paragraphs(attempt['answer']) + position_orders(attempt.get('table')) +
+            '<details class="poker-details" id="course-lesson-answer"><summary>Check your explanation</summary><div>' + paragraphs(attempt['answer']) + attempt_price + position_orders(attempt.get('table')) +
             '<p><a href="' + escape(attempt['repair'], quote=True) + '">Revisit the exact explanation</a> if your reason differed, then close this answer and explain what changed.</p></div></details>'
             + retry_practice(attempt, card_renderer) + '</section>'
             '<p class="course-lesson-recall"><strong>Before you move on:</strong> ' + escape(lesson['recall']) + ' If that is still difficult, use the repair link or pause and return. Your explanation stays with you.</p>'
