@@ -13,7 +13,7 @@ import poker_reading
 
 
 INTRO = '<section class="section folio-row topic-introduction"'
-HEADING = "AI in real life, with the evidence visible."
+HEADING = "Can a checker catch an unauthorized refund offer?"
 CHOICES = (
     ('#technology-projects', '01 / Explore public projects'),
     ('/technology/check-ai-answers/', '02 / Check an answer'),
@@ -92,7 +92,7 @@ class TechnologyFirstScreenTests(unittest.TestCase):
     def test_homepage_primary_ai_route_opens_hub_introduction(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         source = (ROOT / "_source/home.html").read_text(encoding="utf-8")
-        pattern = r'<a class="button" href="/technology/">Practical AI in real life'
+        pattern = r'<a class="text-link" href="/technology/">Practical AI →'
         self.assertRegex(source, pattern)
         self.assertRegex(home, pattern)
         self.assertIn('href="/technology/#technology-projects"', home)

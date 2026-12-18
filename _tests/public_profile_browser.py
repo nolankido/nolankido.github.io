@@ -103,7 +103,7 @@ try:
             report['downloads']+=1
         page.locator('a[href="/technology/checking-ai-website-changes/"]').focus();page.keyboard.press('Enter')
         expect(page).to_have_url(base+'/technology/checking-ai-website-changes/');report['journeys']+=1
-        page.goto(base+'/about/');page.locator('a[href="/bio/"]').focus();page.keyboard.press('Enter')
+        page.goto(base+'/about/');page.locator('.profile-facts + p a[href="/bio/"]').focus();page.keyboard.press('Enter')
         expect(page).to_have_url(base+'/bio/');report['journeys']+=1
     for width in [320,390,768,1440]:
         page.set_viewport_size({'width':width,'height':950});render(page,'/bio/')
