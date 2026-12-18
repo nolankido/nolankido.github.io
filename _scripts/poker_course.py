@@ -7,6 +7,7 @@ import json
 import re
 import poker_practice
 import poker_lessons
+import poker_hand_lab
 import poker_final_hands
 from poker_read_time import PlainText
 
@@ -163,7 +164,8 @@ def lesson_support(page, body, root):
              f'<p class="course-pace"><strong>Allow {LESSON_MINUTES} minutes</strong> · '
              f'Visit {visit} of 4</p>'
              f'<p><strong>Stage {index+1} of 6:</strong> {escape(lesson["goal"])}</p>'
-             + poker_lessons.render(short, cards, short_route, next_label, optional, page['revision'], page['updated'], study_link=study_link, pause=pause) + '</section>'
+             + poker_lessons.render(short, cards, short_route, next_label, optional, page['revision'], page['updated'], study_link=study_link, pause=pause,
+                                    rankings=poker_hand_lab.visual_rankings(root) if index == 0 else '') + '</section>'
              '<h2 id="lesson-reference">Full explanation and more examples</h2>'
              '<p class="course-reference-note"><strong>Optional reference.</strong> Look up a point you want to review, or <a href="#course-lesson-try">return to the short lesson’s question</a>.</p>')
     anchor = '<p class="article-lead">'

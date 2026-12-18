@@ -162,30 +162,63 @@ def visit_check(check, visit, lessons, card_renderer):
             + ''.join(parts) + '</div></details>')
 
 
+def ranking_guide(rankings):
+    if not rankings:
+        return ''
+    examples = rankings.replace('<h3>', '<strong>').replace('</h3>', '</strong>')
+    return ('<details id="course-ranks" class="poker-details" data-reading-optional="true">'
+            '<summary>What beats what? See the hands in order</summary><div>'
+            '<p>Start at the top. Each example beats the one below it. For instance, a flush beats a straight. A royal flush is the highest straight flush. '
+            'A ten can appear as 10 or T. Aces can be low in A–2–3–4–5 or high in T–J–Q–K–A.</p>'
+            + examples + '<p>Same kind of hand? Compare the ranks. Suits never break a tie.</p></div></details>')
+
+
 def best_five_practice(lesson, cards):
-    """Continue the first worked flop, revealing the river only after the turn check."""
+    """Compare the same two holdings as the worked board grows."""
     if lesson['slug'] != 'first-decisions':
         return ''
     private, flop = (group['values'] for group in lesson['worked']['cards'])
+    opponent = ['Qd', 'Tc']
     turn = flop + ['8s']
     river = turn + ['8c']
+    if len(set(private + opponent + river)) != 9:
+        raise ValueError('The worked hand and its opponent need nine distinct cards')
+
+    def compare(select, deciding):
+        rows = []
+        for label, holding in [('You', private), ('Opponent', opponent)]:
+            values = select(*holding)
+            rows.append('<strong>' + label + '</strong>' + cards(values))
+        return f'<div class="compare-five {deciding}">' + ''.join(rows) + '</div>'
+
     return (
+        '<section id="course-compare" class="course-best-five" aria-labelledby="compare-title">'
+        '<h4 id="compare-title">You both have a pair. Who’s ahead?</h4>'
+        '<p>Imagine your opponent shows the queen of diamonds and ten of clubs (T). '
+        'Here are both hands on the same flop. Read each row from left to right.</p>'
+        + compare(lambda queen, kicker: [queen, flop[0], kicker, flop[1], flop[2]], 'third-counts') +
+        '<details><summary>Compare the pairs</summary><div>'
+        '<p><strong>You’re ahead for now.</strong> Both pairs are queens. Compare the remaining cards, '
+        'called kickers, starting with the highest. Your jack beats the ten. '
+        'If your opponent had two pair, that would beat one pair before any kickers mattered.</p></div></details></section>'
         '<details id="course-best-five" class="poker-details course-best-five" data-reading-optional="true">'
         '<summary>Optional practice · Which five cards count on the turn and river?</summary><div>'
-        '<p>Keep the same two private cards. Each time a shared card arrives, pick your strongest five again.</p>'
+        '<p>Keep both hands. Each time a shared card arrives, pick the strongest five again.</p>'
         '<strong>Your cards</strong>' + cards(private) +
         '<strong>Turn · The fourth shared card is the 8 of spades.</strong>' + cards(turn) +
-        '<p>Which card would you leave out? Say your five before you check.</p>'
+        '<p>Which card would you leave out? Does the jack still matter?</p>'
         '<details><summary>Check my five and deal the river</summary><div>'
         '<section class="best-five-result"><strong>Two pair · Queens and eights</strong>'
-        + cards([private[0], turn[0], turn[1], turn[3], private[1]]) +
-        '<p>Leave out the 3. Both pairs fit, and the jack beats the 3 for the last spot. That fifth card is called the kicker.</p></section>'
+        + compare(lambda queen, kicker: [queen, turn[0], turn[1], turn[3], kicker], 'fifth-counts') +
+        '<p>Leave out the 3. Both pairs match, so the fifth card decides who’s ahead. '
+        'Your jack still beats the ten.</p></section>'
         '<strong>River · The last shared card is the 8 of clubs.</strong>' + cards(river) +
-        '<p>Do you still need the jack? Pick five and count how many of your private cards you used.</p>'
+        '<p>Do you still need the jack? Pick five for each player. Who wins at showdown?</p>'
         '<details><summary>Check my river hand</summary><div>'
         '<section class="best-five-result"><strong>Full house · Eights full of queens</strong>'
-        + cards([river[1], river[3], river[4], private[0], river[0]]) +
-        '<p>Three eights and two queens fill all five spots. Only your queen plays. Leave out the jack and the 3.</p></section>'
+        + compare(lambda queen, kicker: [river[1], river[3], river[4], queen, river[0]], 'same-five') +
+        '<p><strong>You split the pot.</strong> Three eights and two queens fill all five spots for both players. '
+        'Only your queen plays. The jack and ten are out. Neither a sixth card nor the suit of a queen can break the tie.</p></section>'
         '</div></details></div></details></div></details>'
     )
 
@@ -263,7 +296,7 @@ def draw_practice(lesson, cards):
         '<details id="course-draw-practice" class="poker-details course-best-five" data-reading-optional="true">'
         '<summary>Optional practice · Which turn card completes your flush?</summary><div>'
         '<strong>Your cards</strong>' + cards(private) + '<strong>Shared flop</strong>' + cards(flop) +
-        '<p>T means ten. You have a pair of tens and four hearts. Try each card as the only new card. '
+        '<p>A ten can appear as 10 or T. You have a pair of tens and four hearts. Try each card as the only new card. '
         'Name your hand and count the hearts before opening each answer.</p>'
         + choices + '</div></details>'
     )
@@ -390,7 +423,7 @@ def bet_practice(lesson, cards):
     )
 
 
-def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause):
+def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause, rankings):
     terms = lesson['terms']
     glossary = ''.join(f'<dt><strong>{escape(term)}</strong></dt><dd>{escape(definition)}</dd>'
                        for term, definition in terms.items())
@@ -402,7 +435,7 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<details class="poker-details" id="course-lesson-terms" data-reading-optional="true">'
             '<summary>Quick definitions · ' + escape(', '.join(terms)) + '</summary>'
             '<div><dl>' + glossary + '</dl></div></details>'
-            '<h3 id="course-lesson-idea">1. Learn one idea</h3><p><strong>' + escape(lesson['idea']) + '</strong></p>' + paragraphs(lesson['teach']) +
+            '<h3 id="course-lesson-idea">1. Learn one idea</h3><p><strong>' + escape(lesson['idea']) + '</strong></p>' + paragraphs(lesson['teach']) + ranking_guide(rankings) +
             '<section class="course-lesson-model" aria-labelledby="course-lesson-model"><h3 id="course-lesson-model">2. Follow a worked example</h3>' + case_display(lesson['worked'], card_renderer) + paragraphs(lesson['worked']['answer']) + position_orders(lesson['worked'].get('table')) + '</section>'
             + best_five_practice(lesson, card_renderer) + action_practice(lesson)
             + draw_practice(lesson, card_renderer) + river_price_practice(lesson)

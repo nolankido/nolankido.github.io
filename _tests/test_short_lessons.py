@@ -93,15 +93,38 @@ class ShortLessonTests(unittest.TestCase):
         private, flop = [group['values'] for group in self.lessons[0]['worked']['cards']]
         turn = flop + ['8s']
         river = turn + ['8c']
-        self.assertEqual(len(set(private + river)), 7)
-        rows = [private, turn, ['Qh', 'Qs', '8d', '8s', 'Jc'], river, ['8d', '8s', '8c', 'Qh', 'Qs']]
-        for row, values in zip(panel.findall('.//span[@class="viewer-cards"]'), rows, strict=True):
-            self.assertEqual([''.join(card.itertext()) for card in row],
-                             [c[0] + dict(s='♠', h='♥', d='♦', c='♣')[c[1]] for c in values])
-        for board, hand, rank in [(turn, rows[2], (2, 12, 8, 11)), (river, rows[4], (6, 8, 12))]:
-            self.assertTrue(set(hand) <= set(private + board))
-            self.assertEqual(best(private + board), rank)
-            self.assertEqual(best(hand), rank)
+        opponent = ['Qd', 'Tc']
+        self.assertEqual(len(set(private + opponent + river)), 9)
+        compare = doc.find('.//section[@id="course-compare"]')
+        def read(row):
+            suits = dict(zip('♠♥♦♣', 'shdc'))
+            return [text[0] + suits[text[-1]] for text in (''.join(c.itertext()) for c in row)]
+        groups = [read(row) for row in panel.findall('.//span[@class="viewer-cards"]')]
+        self.assertEqual([groups[0], groups[1], groups[4]], [private, turn, river])
+        first = [read(row) for row in compare.findall('.//span[@class="viewer-cards"]')]
+        for board, rows, expected in [
+                (flop, first, [(1, 12, 11, 8, 3), (1, 12, 10, 8, 3)]),
+                (turn, groups[2:4], [(2, 12, 8, 11), (2, 12, 8, 10)]),
+                (river, groups[5:], [(6, 8, 12), (6, 8, 12)])]:
+            for holding, hand, rank in zip([private, opponent], rows, expected, strict=True):
+                self.assertEqual(len(hand), 5)
+                self.assertEqual(len(set(hand)), 5)
+                self.assertTrue(set(hand) <= set(holding + board))
+                self.assertEqual(best(holding + board), rank)
+                self.assertEqual(best(hand), rank)
+
+    def test_lesson_one_rank_examples_run_from_royal_flush_to_high_card(self):
+        doc = html5lib.parse(self.outputs[Path('poker/first-decisions/index.html')], namespaceHTMLElements=False)
+        guide = doc.find('.//details[@id="course-ranks"]')
+        self.assertNotIn('open', guide.attrib)
+        rows = guide.findall('div/ol/li')
+        hands = [row.get('data-rank-cards').split() for row in rows]
+        self.assertEqual([best(hand)[0] for hand in hands], [8, 8, 7, 6, 5, 4, 3, 2, 1, 0])
+        self.assertEqual(best(hands[0]), (8, 14))
+        self.assertGreater(best(hands[0]), best(hands[1]))
+        for row, hand in zip(rows, hands, strict=True):
+            self.assertEqual([''.join(c.itertext()).replace('10', 'T') for c in row.find('span')],
+                             [c[0] + dict(s='♠', h='♥', d='♦', c='♣')[c[1]] for c in hand])
 
     def test_button_call_credit_and_flop_order_after_the_small_blind_folds(self):
         table = self.lessons[1]['worked']['table']

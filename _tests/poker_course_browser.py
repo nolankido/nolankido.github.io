@@ -33,16 +33,28 @@ def reflow(page):
 
 
 def check_best_five(page):
+    guide = page.locator('#course-ranks')
+    enter(page, guide.locator('summary'))
+    expect(guide.locator('.viewer-card:visible')).to_have_count(50)
+    reflow(page)
+    enter(page, guide.locator('summary'))
+    compare = page.locator('#course-compare')
+    expect(compare.locator('.viewer-card:visible')).to_have_count(10)
+    expect(compare.locator('details > div')).to_be_hidden()
+    enter(page, compare.locator('summary'))
+    expect(compare.locator('details > div')).to_contain_text('jack beats the ten')
+    enter(page, compare.locator('summary'))
     panel = page.locator('#course-best-five')
     summaries = panel.locator('summary').all()
     results = panel.locator('.best-five-result:visible')
     expect(panel.locator('.viewer-card:visible')).to_have_count(0)
-    for summary, answers, cards in zip(summaries, [0, 1, 2], [6, 16, 21], strict=True):
+    for summary, answers, cards in zip(summaries, [0, 1, 2], [6, 21, 31], strict=True):
         enter(page, summary)
         expect(results).to_have_count(answers)
         expect(panel.locator('.viewer-card:visible')).to_have_count(cards)
         expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
         reflow(page)
+    expect(results.last).to_contain_text('split the pot')
     enter(page, summaries[0])
     expect(results).to_have_count(0)
 

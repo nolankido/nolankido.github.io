@@ -353,3 +353,16 @@ html:has(.course-mast) { scroll-padding-top:80px; }
 .first-hand details[open] { padding-bottom:8px; }
 .first-hand .viewer-cards { gap:4px; }
 .first-hand .viewer-card { width:min(44px,18%); }
+
+@media (min-width:761px) {
+  #course-ranks .viewer-rankings li { grid-template-columns:minmax(0,1fr) minmax(180px,44%); }
+}
+#course-ranks .viewer-rankings strong { font:700 1.06rem/1.4 var(--sans); }
+#course-ranks .viewer-rankings li { break-inside:avoid; }
+#course-ranks .viewer-cards { width:100%; max-width:244px; gap:4px; }
+#course-ranks .viewer-card { width:calc((100% - 16px)/5); min-width:0; padding-inline:0; }
+#course-compare { margin:20px 0; }
+#course-compare h4 { font:700 1.2rem/1.35 var(--sans); margin:0 0 8px; }
+.compare-five { max-width:244px; break-inside:avoid; }
+.compare-five .viewer-cards { margin:4px 0 12px; }
+.third-counts .viewer-card:nth-child(3),.fifth-counts .viewer-card:nth-child(5) { box-shadow:inset 0 -4px var(--green); background:var(--panel); }
