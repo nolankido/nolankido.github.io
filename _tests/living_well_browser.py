@@ -56,6 +56,7 @@ def run():
                     if width in [390, 1440] and entry['id'] in {'living-well', 'living-well-weekly-reset', 'living-well-worksheets', 'living-well-field-notes', 'living-well-topics', 'living-well-free-resources', 'living-well-spiritual-curiosity-reading-path', 'living-well-technology-that-helps-you-notice', 'living-well-meditation-without-buying-a-lifestyle', 'living-well-consciousness-which-question', 'living-well-read-a-poem-without-a-lesson', 'living-well-learning-with-ai-without-skipping-understanding', 'living-well-a-tool-you-can-put-down', 'living-well-technology-for-real-life', 'living-well-scattered-notes-to-next-step', 'living-well-shared-plan-people-can-use', 'living-well-did-the-tool-actually-help'}:
                         page.screenshot(path=str(out / (entry['id'] + '-' + str(width) + '.png')), full_page=True)
                 page.goto(base + '/')
+                page.locator('.destination-section .home-more > summary').press('Enter')
                 boxes = [page.locator('.destination-' + slug).bounding_box() for slug in ['technology', 'living-well', 'poker', 'creative']]
                 assert boxes[0]['y'] + boxes[0]['height'] <= boxes[1]['y']
                 assert boxes[1]['y'] + boxes[1]['height'] <= boxes[2]['y']
@@ -63,6 +64,7 @@ def run():
                 if width in [390, 1440]:
                     page.screenshot(path=str(out / ('living-well-site-home-' + str(width) + '.png')), full_page=True)
             page.goto(base + '/')
+            page.locator('.destination-section .home-more > summary').press('Enter')
             page.locator('.destination-living-well .destination-action').focus()
             page.keyboard.press('Enter')
             expect(page).to_have_url(base + '/living-well/')

@@ -115,7 +115,7 @@ class FirstScreenIdentityTests(unittest.TestCase):
 
     def test_home_and_about_share_positioning_revision(self):
         pages = {p["path"]: p for p in json.loads(text("_source/pages.json"))}
-        self.assertEqual(pages["/"]["updated"], "2026-12-15")
+        self.assertEqual(pages["/"]["updated"], "2026-12-18")
         self.assertEqual(pages["/about/"]["updated"], "2026-12-17")
 
     def test_existing_shared_accessible_link_style_without_custom_js(self):

@@ -81,7 +81,7 @@ class PublishedAccountingResearchTests(unittest.TestCase):
         pages = {p['path']: p for p in json.loads(read('_source/pages.json'))}
         sitemap = ET.fromstring(read('sitemap.xml'))
         dated = {url.findtext('{*}loc'): url.findtext('{*}lastmod') for url in sitemap}
-        for route, expected in {'/': '2026-12-15', '/about/': '2026-12-17', '/projects/': '2026-11-18'}.items():
+        for route, expected in {'/': '2026-12-18', '/about/': '2026-12-17', '/projects/': '2026-11-18'}.items():
             self.assertEqual(pages[route]['updated'], expected)
             self.assertEqual(dated['https://nolankido.com' + route], expected)
         self.assertNotIn('date', pages['/about/'])

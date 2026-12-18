@@ -127,3 +127,16 @@
   .page-creative .creative-example-fields > div { break-inside: avoid; margin-bottom: 12px; }
   .page-creative .creative-example-draft { break-inside: avoid; }
 }
+
+/* Keep the three decisions visible and longer collections optional. */
+.page-home .home-paths { margin-block: 20px 12px; gap: 4px 24px; flex-wrap: wrap; }
+.page-home .home-paths a { display: inline-flex; align-items: center; min-height: 44px; }
+.page-home .home-more > summary {
+  cursor: pointer;
+  color: var(--red);
+  min-height: 44px;
+  padding-block: 10px;
+  font: 600 1rem/1.5 var(--sans);
+  overflow-wrap: anywhere;
+}
+.page-home .home-more[open] > summary { margin-bottom: 14px; }
