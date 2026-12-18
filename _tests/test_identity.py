@@ -33,6 +33,19 @@ class IdentityTests(unittest.TestCase):
             self.assertIn('href="' + route + '"', home.split('id="stories-title"')[1].split('</section>')[0])
         self.assertIn('food, travel', self.outputs[Path('about/index.html')])
 
+    def test_home_decisions_and_direct_study_paths(self):
+        home = self.outputs[Path('index.html')]
+        stories = home.split('id="stories-title">', 1)[1].split('</section>', 1)[0]
+        self.assertEqual(stories.count('<article class="identity-reading">'), 3)
+        for path in ('/poker/free-poker-learning-path/', '/poker/resources/',
+                     '/technology/check-ai-answers/'):
+            self.assertIn(f'href="{path}"', stories)
+            self.assertIn(Path(path.strip('/')) / 'index.html', self.outputs)
+        self.assertNotIn('<details', stories)
+        self.assertEqual(home.count('<details class="home-more">'), 4)
+        self.assertIn('6-4 offsuit', stories)
+        self.assertIn('13 players remain', stories)
+
     def test_practical_ai_positioning_is_public_and_matches_machine_metadata(self):
         for route in ['index.html', 'about/index.html', 'technology/index.html']:
             content = self.outputs[Path(route)]

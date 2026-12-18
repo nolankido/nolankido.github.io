@@ -13,7 +13,7 @@ TAGLINE = "AI Works, Human Decides"
 # Exact current reviewed dates; the Turn 125 copyedit did not itself republish pages.
 # Later bibliography and practical-AI revisions legitimately superseded older dates.
 ROUTES = {
-    "/": ("index.html", "2026-12-15"),
+    "/": ("index.html", "2026-12-18"),
     "/about/": ("about/index.html", "2026-12-17"),
     "/technology/": ("technology/index.html", "2026-12-17"),
     "/notes/keep-the-judgment/": ("notes/keep-the-judgment/index.html", "2026-11-06"),
