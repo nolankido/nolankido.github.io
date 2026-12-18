@@ -26,6 +26,70 @@ def document(source):
     return html5lib.parse(source, namespaceHTMLElements=False)
 
 
+class LessonRetryTests(unittest.TestCase):
+    """Solve each change from the learner's original facts before checking feedback."""
+
+    @classmethod
+    def setUpClass(cls):
+        lessons = json.loads((ROOT / '_source/poker/course-lessons.json').read_text())['lessons']
+        cls.attempts = {lesson['slug']: lesson['attempt'] for lesson in lessons}
+
+    def test_flop_checks_close_action_without_repaying_preflop(self):
+        attempt = self.attempts['first-decisions']
+        self.assertIn('paid 6 preflop', attempt['setup'][0])
+        retry = attempt['retry']
+        self.assertIn('only opponent checks to you', retry['prompt'])
+        self.assertTrue(retry['answer'].startswith('Yes.'))
+        self.assertIn('turn card comes out', retry['answer'])
+        self.assertIn('6 you paid preflop stays in the pot', retry['answer'])
+
+    def test_blind_credit_does_not_skip_the_big_blind(self):
+        retry = self.attempts['starting-hand-decisions']['retry']
+        self.assertIn('raises to 8 and the button calls 8. You posted 1', retry['prompt'])
+        self.assertIn(f'8 − 1 = {8 - 1}.', retry['answer'])
+        self.assertIn('big blind still acts after you', retry['answer'])
+
+    def test_changed_flop_requires_two_running_spades(self):
+        attempt = self.attempts['first-flop-decisions']
+        retry = attempt['retry']
+        self.assertIn('eight of spades with the eight of hearts', retry['prompt'])
+        cards = [card for group in attempt['cards'] for card in group['values']]
+        cards[cards.index('8s')] = '8h'
+        self.assertEqual(best(cards)[:2], (1, 13))
+        self.assertEqual(5 - sum(c.endswith('s') for c in cards), 2)
+        self.assertIn('pair of kings', retry['answer'])
+        self.assertIn('both the turn and the river', retry['answer'])
+
+    def test_river_price_uses_the_pot_after_calling(self):
+        retry = self.attempts['turn-and-river-decisions']['retry']
+        self.assertIn('bets 18 into the same pot of 36', retry['prompt'])
+        final = 36 + 2 * 18
+        self.assertIn(f'18 ÷ {final} = {18 / final:.0%}', retry['answer'])
+        self.assertIn('chance of winning is still unknown', retry['answer'])
+
+    def test_swapping_kings_changes_only_two_candidate_holdings(self):
+        attempt = self.attempts['ranges-for-beginners']
+        retry = attempt['retry']
+        self.assertIn('king of spades to the king of clubs', retry['prompt'])
+        known = {card for group in attempt['cards'] for card in group['values']}
+        def possible(cards):
+            return [cards.isdisjoint(c['values']) for c in attempt['candidates']]
+        self.assertEqual(possible(known), [False, True, True])
+        self.assertEqual(possible((known - {'Ks'}) | {'Kc'}), [True, False, True])
+        self.assertIn('A becomes possible', retry['answer'])
+        self.assertIn('B becomes impossible', retry['answer'])
+
+    def test_worse_hand_folding_earns_no_extra_chips(self):
+        attempt = self.attempts['betting-with-a-purpose']
+        retry = attempt['retry']
+        self.assertIn('eights now fold', retry['prompt'])
+        hero, board = (group['values'] for group in attempt['cards'])
+        eights, jacks = (group['values'] for group in attempt['candidates'])
+        self.assertGreater(best(hero + board), best(eights + board))
+        self.assertLess(best(hero + board), best(jacks + board))
+        self.assertIn('same pot either way', retry['answer'])
+
+
 class PokerCourseTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
