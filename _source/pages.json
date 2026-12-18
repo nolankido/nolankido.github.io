@@ -119,13 +119,13 @@
   {
     "id": "bio",
     "path": "/bio/",
-    "title": "A brief introduction.",
-    "seo_title": "Nolan Kido | Short Biography & Public Introductions",
-    "description": "Copy Nolan Kido's biography and explore his practical AI projects, three nonfiction book titles, accounting research and NolanPoker videos with source notes.",
+    "title": "Nolan Kido’s short bio",
+    "seo_title": "Nolan Kido Bio | NolanPoker and Practical AI",
+    "description": "Copy a short or extended bio for Nolan Kido, the tournament poker player behind NolanPoker. Find sources for his poker results, books and practical AI examples.",
     "kicker": "Biography",
     "source": "bio.html",
-    "updated": "2026-12-15",
-    "revision": "Updated Nolan Kido’s introduction to connect tournament poker, practical AI and everyday decisions."
+    "updated": "2026-12-18",
+    "revision": "Connected NolanPoker to Nolan Kido in both introductions and added links for hosts to check the examples."
   },
   {
     "id": "card",

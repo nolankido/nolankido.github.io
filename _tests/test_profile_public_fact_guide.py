@@ -17,6 +17,26 @@ def read(path: str) -> str:
 
 
 class PublicBioFactGuideTests(unittest.TestCase):
+    def test_both_bios_connect_nolanpoker_to_the_same_person(self):
+        site = json.loads(read('_source/site.json'))
+        bio = read('bio/index.html')
+        for size in ('short', 'long'):
+            text = site['bio_' + size]
+            for term in ('Nolan Kido', 'NolanPoker', 'tournament poker', 'AI Works, Human Decides'):
+                self.assertIn(term, text)
+            self.assertIn(text, bio)
+            self.assertEqual(read('downloads/nolan-kido-' + size + '-bio.txt'), text + '\n')
+        graph = json.loads(read('assets/nolan-kido-identity.jsonld'))['@graph']
+        person, = [item for item in graph if item['@type'] == 'Person']
+        self.assertEqual(person['@id'], 'https://nolankido.com/about/#nolan-kido')
+        self.assertEqual(person['description'], site['bio_short'] +
+                         ' Former Chief Operating Officer of Hawaii Dental Clinic and Affiliates.')
+        for path in ('about/index.html', 'index.html'):
+            self.assertIn(json.dumps(site['bio_short'], ensure_ascii=False), read(path))
+        for route in ('/poker/nolan-kido/#player-record-title', '/technology/#technology-intro-title',
+                      '/ai-in-real-life/#dinner-plan-check'):
+            self.assertIn('href="' + route + '"', bio)
+
     def test_public_bio_has_one_source_guide_and_native_navigation(self):
         html = read('bio/index.html')
         self.assertEqual(html.count('id="profile-fact-check"'), 1)
@@ -61,14 +81,14 @@ class PublicBioFactGuideTests(unittest.TestCase):
         self.assertIn('href="/projects/#projects-checks"', read('bio/index.html'))
         self.assertIn('href="/projects/#projects-apps"', read('bio/index.html'))
         pages = {item['path']: item for item in json.loads(read('_source/pages.json'))}
-        self.assertEqual(pages['/bio/']['updated'], '2026-12-15')
+        self.assertEqual(pages['/bio/']['updated'], '2026-12-18')
         self.assertEqual(pages['/about/']['updated'], '2026-12-18')
         self.assertEqual(pages['/about/accounting-research/']['date'], '2026-11-13')
         sitemap = ET.fromstring(read('sitemap.xml'))
         urls = [node for node in sitemap.findall('{*}url')
                 if node.findtext('{*}loc') == 'https://nolankido.com/bio/']
         self.assertEqual(len(urls), 1)
-        self.assertEqual(urls[0].findtext('{*}lastmod'), '2026-12-15')
+        self.assertEqual(urls[0].findtext('{*}lastmod'), '2026-12-18')
 
 
 if __name__ == '__main__':
