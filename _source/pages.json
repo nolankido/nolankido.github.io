@@ -720,13 +720,14 @@
     "id": "poker-hand-to-vlog",
     "path": "/poker/hand-to-vlog/",
     "title": "From hand notes to a poker vlog.",
-    "seo_title": "From Hand Notes to a Poker Vlog | Nolan Kido",
-    "description": "An editing workbench for honest hand reconstruction, clear graphics, useful narration and poker episode companion pages.",
+    "seo_title": "Poker Vlog Editing: Hand Notes & AI Chapter Titles | Nolan Kido",
+    "description": "Turn poker hand notes into a vlog. Check AI-generated YouTube chapters against Nolan Kido’s Portland Meadows record, then review graphics and narration.",
     "kicker": "Poker / After-play study",
     "source": "poker/hand-to-vlog.html",
     "section": "poker",
     "date": "2026-10-06",
-    "updated": "2026-10-07",
+    "updated": "2026-12-18",
+    "revision": "Added a NolanPoker chapter exercise distinguishing archived narration times from the current video cut.",
     "poker_guide": true
   },
   {
