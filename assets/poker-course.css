@@ -36,6 +36,15 @@ html:has(.course-first-pass),html:has(.course-final),html:has(.course-tool-menu)
 .course-lesson-model { margin:24px 0; padding:18px; border-left:3px solid var(--red); background:var(--panel); }
 .course-lesson-model h3 { margin-top:0; }
 .course-lesson-attempt { margin:28px 0; padding-top:8px; border-top:1px solid var(--line-dark); }
+#course-bet-practice > div { padding:0 14px 12px; }
+#course-bet-practice h4 { margin:20px 0 6px; font:700 1.1rem/1.4 var(--sans); }
+#course-bet-practice details { border-top:1px solid var(--line-dark); break-inside:avoid; }
+#course-bet-practice details summary { padding:12px 0; }
+#course-bet-practice dl { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin:0 0 10px; }
+#course-bet-practice dl div { padding:10px; background:var(--panel); font:600 .95rem/1.5 var(--sans); }
+#course-bet-practice dd { margin:0; font-size:1.4rem; }
+#course-bet-practice details p { font-size:1rem; margin:6px 0 16px; }
+@media print { .course-first-pass #course-bet-practice { break-inside:auto; } }
 #course-price-practice > div { padding:0 14px 12px; }
 #course-price-practice details { border-top:1px solid var(--line-dark); break-inside:avoid; }
 #course-price-practice details summary { padding:12px 0; }

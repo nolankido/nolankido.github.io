@@ -174,6 +174,26 @@ class ShortLessonTests(unittest.TestCase):
                 known = [c for g in self.lessons[index][key]['cards'] for c in g['values']]
                 self.assertEqual(sum(c[1] == suit for c in known), 4)
 
+    def test_bet_practice_compares_net_stack_changes_to_checking(self):
+        doc = html5lib.parse(self.outputs[Path('poker/betting-with-a-purpose/index.html')], namespaceHTMLElements=False)
+        panel = doc.find('.//details[@id="course-bet-practice"]')
+        self.assertEqual(panel.get('data-reading-optional'), 'true')
+        self.assertTrue(all('open' not in item.attrib for item in panel.iter('details')))
+        private, board = [g['values'] for g in self.lessons[5]['worked']['cards']]
+        suits = dict(zip('♠♥♦♣', 'shdc'))
+        for group, name, ahead in zip(panel.findall('div/section'), ['Nines', 'Queens'], [True, False], strict=True):
+            holding = [c.text + suits[c.findtext('small')] for c in group.findall('span/span/span')]
+            self.assertEqual(len(set(private + board + holding)), 9)
+            self.assertEqual(best(private + board) > best(holding + board), ahead)
+            outcomes = {d.findtext('summary'): d for d in group.findall('details')}
+            self.assertEqual(set(outcomes), {name + ' call', name + ' fold'})
+            for label, outcome in outcomes.items():
+                check, bet = [int(v.text) for v in outcome.findall('div/dl/div/dd')]
+                self.assertEqual(check, 12 if ahead else 0)
+                payout = 16 if label.endswith('fold') else (20 if ahead else 0)
+                self.assertEqual(bet, payout - 4)
+        self.assertIn('no assigned probabilities', panel.findtext('div/details/div/p'))
+
     def test_range_practice_checks_card_conflicts_and_each_showdown(self):
         doc = html5lib.parse(self.outputs[Path('poker/ranges-for-beginners/index.html')], namespaceHTMLElements=False)
         panel = doc.find('.//details[@id="course-range-practice"]')

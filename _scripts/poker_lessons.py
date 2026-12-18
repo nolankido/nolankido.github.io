@@ -296,6 +296,55 @@ def range_practice(lesson, cards):
     )
 
 
+def bet_practice(lesson, cards):
+    """Compare net chips from the river decision forward for each possible response."""
+    if lesson['slug'] != 'betting-with-a-purpose':
+        return ''
+    pot, bet = 12, 4
+    nines = lesson['worked']['candidates'][0]['values']
+    examples = [
+        ('Nines', nines, True, (
+            ('fold', 'Checking already beats the nines. A fold wins the same pot and your bet comes back.'),
+            ('call', 'This is a value bet against this caller. The pot grows to 20. Subtract your own 4 and you gain 16, four more than checking.'),
+        )),
+        ('Queens', ['Qs', 'Qd'], False, (
+            ('call', 'The queens beat your tens. Checking costs nothing more. Betting loses the 4 you put in.'),
+            ('fold', 'This bluff works because a better hand folds. You take the 12-chip pot. Checking would have given the pot to the queens.'),
+        )),
+    ]
+    groups = []
+    for name, holding, ahead, responses in examples:
+        check = pot if ahead else 0
+        check_label = f'{check:+d}' if check else '0'
+        outcomes = []
+        for action, reason in responses:
+            bet_result = pot if action == 'fold' else (pot + bet if ahead else -bet)
+            change = bet_result - check
+            difference = (f'{abs(change)} chips {"more" if change > 0 else "fewer"} than checking'
+                          if change else 'Same result as checking')
+            outcomes.append(
+                f'<details><summary>{name} {action}</summary><div>'
+                f'<dl><div><dt>Check</dt><dd>{check_label}</dd></div>'
+                f'<div><dt>Bet {bet}</dt><dd>{bet_result:+d}</dd></div></dl>'
+                f'<strong>{difference}</strong><p>{escape(reason)}</p></div></details>'
+            )
+        groups.append('<section><h4>Against a pair of ' + name.lower() + '</h4>' + cards(holding)
+                      + ''.join(outcomes) + '</section>')
+    return (
+        '<details id="course-bet-practice" class="poker-details" data-reading-optional="true">'
+        '<summary>Optional practice · What does betting gain over checking?</summary><div>'
+        '<p>Keep your pair of tens on the same river board. Your opponent checks. '
+        f'There are {pot} chips in the pot. You can check for showdown or bet {bet}.</p>'
+        '<p>Predict how your stack changes from this point. Try each response separately. '
+        'These are hypothetical calls and folds, with no raises or fees.</p>'
+        + ''.join(groups) +
+        '<details><summary>Can you pick the better play now?</summary><div>'
+        '<p>You still need to know how often each hand and response occurs. The four examples have no assigned probabilities. '
+        'Before the final hand, name a worse hand that might call, a better hand that might fold and what checking would win.</p>'
+        '</div></details></div></details>'
+    )
+
+
 def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause):
     terms = lesson['terms']
     glossary = ''.join(f'<dt><strong>{escape(term)}</strong></dt><dd>{escape(definition)}</dd>'
@@ -312,7 +361,7 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<section class="course-lesson-model" aria-labelledby="course-lesson-model"><h3 id="course-lesson-model">2. Follow a worked example</h3>' + case_display(lesson['worked'], card_renderer) + paragraphs(lesson['worked']['answer']) + position_orders(lesson['worked'].get('table')) + '</section>'
             + best_five_practice(lesson, card_renderer) + action_practice(lesson)
             + draw_practice(lesson, card_renderer) + river_price_practice(lesson)
-            + range_practice(lesson, card_renderer) +
+            + range_practice(lesson, card_renderer) + bet_practice(lesson, card_renderer) +
             '<section class="course-lesson-attempt" aria-labelledby="course-lesson-try"><h3 id="course-lesson-try">3. Explain a changed situation</h3>' + case_display(attempt, card_renderer) +
             '<p><strong>Your task:</strong> ' + escape(attempt['prompt']) + '</p><p>Say your explanation or write it on paper before opening the answer.</p>'
             '<details id="course-lesson-hint" class="poker-details course-hint" data-reading-optional="true"><summary>Need a hint?</summary><div>'
