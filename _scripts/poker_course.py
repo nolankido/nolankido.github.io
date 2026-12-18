@@ -176,7 +176,7 @@ def lesson_support(page, body, root):
            f'<p>Close the explanation and try this from memory: {escape(lesson["recall"])}</p>'
            f'<p>Compare your reason with <a href="{lesson["practice"]}">a fresh practice situation</a>. If a part is unclear, use its repair link and return later.</p>'
            f'<nav aria-label="Continue the six-stage course"><a class="button" href="{next_route}">{escape(next_label)}</a>'
-           f'<a href="{study_link}">Pause at this lesson</a><a href="{prev_route}">Previous stage or course overview</a>'
+           f'<a href="{study_link}">Pause at this lesson · Set your place in the Study Desk</a><a href="{prev_route}">Previous stage or course overview</a>'
            f'<a href="{ROUTE}#beginner-practice">Six-stage map</a></nav></aside>')
     anchor = '<nav class="article-navigation"'
     if body.count(anchor) != 1:

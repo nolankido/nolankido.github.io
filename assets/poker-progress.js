@@ -93,10 +93,32 @@
 
   const readSaved = () => window.localStorage.getItem(key);
   const earlierNotes = 'These marks are from an earlier version of Poker Foundations. Review them with the current lessons.';
+  function updatePauseNotes() {
+    config.lessons.forEach((lesson, index) => {
+      const note = byId('progress-title-' + lesson.id)?.parentElement.querySelector('[data-pause-note]');
+      if (!note) return;
+      const selected = state.next === 'read:' + lesson.id;
+      const name = 'Lesson ' + (index + 1);
+      if (remember) {
+        note.textContent = selected
+          ? name + ' is saved in this browser. You can close this tab.'
+          : 'Saving is on. Choose ' + name + ' below to replace your saved next task.';
+      } else {
+        note.textContent = 'Saving is off. Choose ' + name + ' below, then check “Remember on this device” before leaving.';
+      }
+    });
+  }
+  function savedMessage() {
+    const index = config.lessons.findIndex(lesson => state.next === 'read:' + lesson.id);
+    return index < 0
+      ? 'Saved in this browser. Next task — ' + destinations.get(state.next).label
+      : 'Lesson ' + (index + 1) + ' saved. Return here in this browser to resume.';
+  }
   function showStorage(message, open = false) {
     storageDetails.querySelector('summary').textContent = remember
       ? 'Saved in this browser · Manage saving'
       : 'Saving is off · Save my place';
+    updatePauseNotes();
     storageStatus.textContent = message;
     if (open) storageDetails.open = true;
     rememberInput.checked = remember;
@@ -243,7 +265,7 @@
     try {
       window.localStorage.setItem(key, text);
       expectedRaw = text;
-      showStorage('Your six marks and next task are saved in this browser. Changes update this copy while Remember is checked.');
+      showStorage(savedMessage());
     } catch (_) {
       remember = false;
       showStorage('Device saving failed. Your changes remain in this page. An earlier saved copy may still return after reload; export this record to keep it.', true);
@@ -299,7 +321,14 @@
   }
   next.addEventListener('change', () => chooseNext(next.value));
   root.querySelectorAll('button[data-progress-next]').forEach(button => button.addEventListener('click', () => {
-    if (chooseNext(button.value)) resume.focus();
+    if (!chooseNext(button.value)) return;
+    if (button.closest('.progress-pause')) {
+      storageDetails.open = true;
+      resume.focus({preventScroll: true});
+      resume.parentElement.scrollIntoView({block: 'start'});
+    } else {
+      resume.focus();
+    }
   }));
   rememberInput.addEventListener('change', () => {
     const enabling = rememberInput.checked;
@@ -317,7 +346,7 @@
         state = saved;
         refreshExport();
       }
-      showStorage('Your six marks and next task are saved in this browser. Changes update this copy while Remember is checked.');
+      showStorage(savedMessage());
       status.textContent = 'Remember on this device is on. Only your marks and next task are saved.';
     } catch (_) {
       remember = false;

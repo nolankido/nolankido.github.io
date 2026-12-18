@@ -146,6 +146,12 @@ def render(root):
         rows.append(
             '<li class="progress-lesson">'
             f'<h3 id="progress-title-{ident}">{number}. {escape(lesson["title"])}</h3>'
+            '<div class="progress-pause">'
+            '<p class="small-copy">To return later, bookmark the “Read lesson” link below.</p>'
+            '<div class="progress-state-control" data-progress-enhanced hidden>'
+            '<p class="small-copy" data-pause-note></p>'
+            f'<button type="button" value="read:{ident}" data-progress-next aria-describedby="progress-title-{ident}">Choose Lesson {number} as my next task</button></div>'
+            '</div>'
             f'<p class="small-copy">{escape(lesson["goal"])}</p>'
             '<p class="progress-lesson-links">'
             + new_tab_link(lesson['read'], 'Read lesson', f' data-progress-read="{ident}" aria-describedby="progress-title-{ident}"') + ' '
@@ -153,7 +159,7 @@ def render(root):
             + '</p>'
             f'<div class="progress-state-control" data-progress-enhanced hidden><label for="progress-status-{ident}">Your note for lesson {number}</label>'
             f'<select id="progress-status-{ident}" data-progress-lesson="{ident}">{options}</select>'
-            f'<button type="button" value="read:{ident}" data-progress-next aria-describedby="progress-title-{ident}">Read this lesson next</button></div>'
+            '</div>'
             f'<p class="progress-state-print" id="progress-print-{ident}">Your note: Not started</p></li>'
         )
     next_choices, exercise_plans = [], []
@@ -217,8 +223,8 @@ def render(root):
         '<p>' + new_tab_link(first['href'], first['label'], ' class="button" id="progress-resume"') + '</p>'
         '<details class="poker-details" id="progress-storage" data-progress-enhanced hidden><summary>Saving is off · Save my place</summary><div>'
         '<label class="progress-checkbox" for="progress-remember"><input type="checkbox" id="progress-remember">Remember on this device</label>'
-        '<p class="small-copy">Check to save your six lesson marks and chosen task in this browser. Uncheck to remove the saved copy. Enabling it replaces this tool’s earlier saved record. No answers, names or hand histories are recorded. Anyone using this browser profile can see the saved marks.</p>'
         '<p id="progress-storage-status" role="status" aria-live="polite" aria-atomic="true"></p>'
+        '<p class="small-copy">Check to save your six lesson marks and chosen task in this browser. Uncheck to remove the saved copy. Enabling it replaces this tool’s earlier saved record. No answers, names or hand histories are recorded. Anyone using this browser profile can see the saved marks.</p>'
         '<div class="progress-buttons"><button type="button" id="progress-forget">Remove saved copy</button>'
         '<button type="button" id="progress-reset" aria-controls="progress-reset-review" aria-expanded="false">Reset marks and stop saving</button></div>'
         '<p class="small-copy">Remove saved copy keeps the marks in this open page. Download a progress file to keep a copy.</p>'
