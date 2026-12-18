@@ -32,18 +32,26 @@ class RealHandRecordsTests(unittest.TestCase):
         cls.published = HTML.read_text(encoding="utf-8")
         cls.dom = Elements(cls.published)
 
-    def test_two_unique_hand_accounts_with_source_attribution_and_no_stale_offsets(self):
+    def test_two_unique_hand_accounts_with_source_attribution_and_transcript_links(self):
         self.assertIn(self.source, self.published)
         for anchor in ("hand-64o-record", "hand-77-record",
                        "six-four-decision", "sevens-decision"):
             self.assertEqual(self.dom.ids.get(anchor), 1, anchor)
-        self.assertIn("https://www.youtube.com/watch?v=qABaiIcvvpU", self.dom.links)
-        self.assertNotIn("https://www.youtube.com/watch?v=JToB7upHqEM", self.dom.links)
-        self.assertTrue(all("&t=" not in url for url in self.dom.links if url))
-        self.assertIn("Archived version 7 narration", self.source)
-        self.assertIn("not been rechecked", self.source)
-        self.assertIn("The exact tournament calendar date is not established", self.source)
-        self.assertIn("The precise tournament calendar date is not independently documented", self.source)
+        for anchor, archived_offset, transcript, date_limit in (
+            ("hand-64o-record", "6:08", "transcript-six-four",
+             "the schedule does not independently verify the date of this individual hand"),
+            ("hand-77-record", "9:00", "transcript-sevens",
+             "the specific hand date is not independently certified by the schedule"),
+        ):
+            with self.subTest(hand=anchor):
+                record = self.published.split(f'<section id="{anchor}"', 1)[1].split("</section>", 1)[0]
+                self.assertIn(f'Archived version 7 narration placed this recollection near {archived_offset}', record)
+                self.assertIn("scene timing has not been rechecked", record)
+                self.assertIn("scheduled this tournament for August 20, 2026", record)
+                self.assertIn(date_limit, record)
+                links = Elements(record).links
+                self.assertIn("https://www.youtube.com/watch?v=qABaiIcvvpU", links)
+                self.assertEqual(links.count("#" + transcript), 1)
 
     def test_arithmetic_is_correct_and_does_not_pretend_to_be_a_solver(self):
         self.assertAlmostEqual(float(Fraction(148000, 15000)), 9.87, delta=0.01)

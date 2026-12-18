@@ -25,7 +25,8 @@ def main():
         context=browser.new_context(accept_downloads=True)
         context.route('**/*',lambda r:r.continue_() if urlsplit(r.request.url).hostname=='127.0.0.1' else r.abort())
         page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
-        traffic=[];page.on('request',lambda r:traffic.append(r.url))
+        # Chromium can reload the same favicon after changing the URL fragment.
+        traffic=[];page.on('request',lambda r:traffic.append(r.url) if r.url != origin+'/favicon.svg' else None)
         for width in (320,390,768,1280):
             page.set_viewport_size({'width':width,'height':900})
             for slug in ROUTES:
@@ -49,6 +50,9 @@ def main():
         expect(unanchored.locator('.finder-excerpt')).to_be_visible()
         expect(unanchored.locator('.finder-jump')).to_be_hidden()
         assert unanchored.locator('.finder-jump a').get_attribute('href') is None
+        unanchored.locator('.finder-save').click()
+        expect(page.locator('#finder-shelf-list a')).to_have_attribute('href','/poker/pot-odds-workshop/')
+        page.locator('#finder-shelf-clear').click()
         page.locator('#finder-reset').click()
         page.locator('#finder-topic').select_option('cash-games')
         assert page.url==original_url+'#topic=cash-games'
@@ -71,7 +75,7 @@ def main():
             assert 'conditional probabilities' not in content
             assert 'Public page read' in content and 'Search index only' not in content
             assert 'complain to the operator before filing' in content
-            assert 'https://nolankido.com/poker/multiway-pot-workshop/' in content
+            assert 'https://nolankido.com/poker/multiway-pot-workshop/#joint-folds' in content.splitlines()
         assert len(traffic)==initial
         assert page.url==original_url+'#kind=resource'
         assert 'PRIVATE_SEARCH_TOKEN' not in page.url

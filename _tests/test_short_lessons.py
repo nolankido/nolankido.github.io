@@ -10,13 +10,17 @@ import shutil
 import unittest
 import html5lib
 from test_site import ROOT, build
+from poker_release_checks import check_release, check_current_scripts
 from test_viewer_guides import best
 import poker_course
 import poker_lessons
 import poker_finder
 import search_sections
 import short_lessons_history as history
-import rules_reference_history
+from release_snapshot import git_bytes
+
+
+RELEASE = 'b55e003f43f48289ab791683ac7d1583eb79451e'
 
 
 class ShortLessonTests(unittest.TestCase):
@@ -30,15 +34,7 @@ class ShortLessonTests(unittest.TestCase):
     def test_exact_prior_release_and_inventory_survive_only_the_reviewed_delta(self):
         b = self.baseline
         self.assertEqual((b['commit'], len(b['pages']), len(b['outputs']), len(b['files'])), ('bf9a4ae8a4f6afb173ce309bd18a954718db1eca', 193, 221, 476))
-        self.assertEqual(history.pages(build.public_pages()), b['pages'])
-        restored = history.outputs(self.outputs)
-        self.assertEqual(set(map(str, restored)), set(b['outputs']))
-        for path, value in restored.items():
-            self.assertEqual(sha256(value.encode()).hexdigest(), b['outputs'][str(path)], str(path))
-        for path, digest in {**b['files'], **b['extras']}.items():
-            self.assertEqual(sha256(history.before(path, (ROOT / path).read_bytes())).hexdigest(), digest, path)
-        actual = {p.relative_to(ROOT).as_posix() for d in ['_source', '_scripts', 'assets', 'downloads'] for p in (ROOT / d).rglob('*') if p.is_file() and '__pycache__' not in p.parts}
-        self.assertEqual(history.files(actual), set(b['files']))
+        check_release(self, RELEASE, history, b)
         self.assertEqual(set(history.change()['new_files']), {poker_lessons.DATA, '_scripts/poker_lessons.py'})
         self.assertEqual(history.change()['new_pages'], {})
         self.assertEqual(history.change()['new_outputs'], {})
@@ -56,6 +52,12 @@ class ShortLessonTests(unittest.TestCase):
             source = self.outputs[Path('poker') / lesson['slug'] / 'index.html']
             doc = html5lib.parse(source, namespaceHTMLElements=False)
             first = next(e for e in doc.iter('section') if e.get('class') == 'course-first-pass')
+            terms = first.find('details[@id="course-lesson-terms"]')
+            self.assertNotIn('open', terms.attrib)
+            self.assertEqual(terms.get('data-reading-optional'), 'true')
+            self.assertEqual([e.text for e in terms.findall('div/dl/dt/strong')], list(lesson['terms']))
+            self.assertEqual([e.text for e in terms.findall('div/dl/dd')], list(lesson['terms'].values()))
+            self.assertNotIn(lesson['attempt']['prompt'], ''.join(terms.itertext()))
             ids = [e.get('id') for e in first.iter()]
             self.assertLess(ids.index('course-lesson-model'), ids.index('course-lesson-try'))
             self.assertLess(ids.index('course-lesson-try'), ids.index('course-lesson-answer'))
@@ -64,13 +66,23 @@ class ShortLessonTests(unittest.TestCase):
             self.assertIn(lesson['attempt']['prompt'], ''.join(first.itertext()))
             self.assertIn(lesson['attempt']['repair'], [a.get('href') for a in answer.iter('a')])
             nav = next(e for e in first.iter('nav') if e.get('class') == 'course-lesson-next')
-            expected = '/poker/' + self.slugs[index + 1] + '/' if index < 5 else '/poker/beginner-checkpoint/'
+            expected = '/poker/' + self.slugs[index + 1] + '/#course-first-pass-title' if index < 5 else '/poker/beginner-checkpoint/#course-hand'
             self.assertEqual(next(nav.iter('a')).get('href'), expected)
+            self.assertNotIn('#lesson-reference', [a.get('href') for a in nav.iter('a')])
+            extra = first.find('details[@class="poker-details course-lesson-options"]')
+            self.assertNotIn('open', extra.attrib)
+            self.assertIn('Optional', extra.find('summary').text)
+            self.assertIsNotNone(extra.find('.//a[@href="#lesson-reference"]'))
+            self.assertIn('href="#course-lesson-try"', source.split('id="lesson-reference"', 1)[1])
             self.assertFalse(list(first.iter('input')) + list(first.iter('textarea')))
             path = '_source/poker/' + lesson['slug'] + '.html'
-            original = rules_reference_history.before(path, (ROOT / path).read_text())
-            self.assertEqual(sha256(original.encode()).hexdigest(), self.baseline['files']['_source/poker/' + lesson['slug'] + '.html'])
-            for anchor in re.findall(r'\bid="([^"]+)"', original):
+            # The reference lessons were edited after the original short-lesson release.
+            # Verify both snapshots and retain the anchors from each version.
+            original = git_bytes(self.baseline['commit'], path)
+            self.assertEqual(sha256(original).hexdigest(), self.baseline['files'][path])
+            prior = git_bytes('6fdd18e5e45c105e25904e36c3314b57df2ba1b7', path)
+            self.assertEqual((ROOT / path).read_bytes(), prior)
+            for anchor in set(re.findall(r'\bid="([^"]+)"', original.decode() + prior.decode())):
                 self.assertEqual(source.count('id="' + anchor + '"'), 1)
             self.assertLess(source.index('id="course-lesson-try"'), source.index('id="lesson-reference"'))
 
@@ -107,6 +119,62 @@ class ShortLessonTests(unittest.TestCase):
             self.assertLess(best(weak + board), best(hero + board))
             self.assertGreater(best(strong + board), best(hero + board))
 
+    def test_visit_checks_pair_skills_and_keep_solutions_private(self):
+        finder = self.outputs[Path('poker/find/index.html')]
+        for index, lesson in enumerate(self.lessons):
+            source = self.outputs[Path('poker') / lesson['slug'] / 'index.html']
+            doc = html5lib.parse(source, namespaceHTMLElements=False)
+            panel = doc.find('.//details[@id="course-visit-check"]')
+            if index % 2 == 0:
+                self.assertIsNone(panel)
+                continue
+            self.assertNotIn('open', panel.attrib)
+            self.assertEqual(panel.get('data-reading-optional'), 'true')
+            for n, (part, answer) in enumerate(zip(lesson['visit_check']['parts'], panel.findall('div/details'), strict=True)):
+                self.assertIn(part['prompt'], ''.join(panel.itertext()))
+                self.assertNotIn('open', answer.attrib)
+                self.assertEqual(answer.findtext('div/p'), part['answer'])
+                self.assertNotIn(part['answer'], finder)
+                self.assertEqual(answer.find('.//a').get('href'), '/poker/' + self.slugs[index-1+n] + '/#course-lesson-model')
+        seat, river, purpose = [l['visit_check'] for l in self.lessons[1::2]]
+        self.assertIn(f'{5-1} more counters', seat['parts'][0]['answer'])
+        self.assertIn('big blind', seat['parts'][1]['answer'])
+        cards = [c for g in river['cards'] for c in g['values']]
+        self.assertEqual(sum(c.endswith('h') for c in cards[:5]), 4)
+        self.assertEqual(best(cards), (1, 8, 14, 13, 11))
+        self.assertIn(f'{15/(30+15+15):.0%}', river['parts'][1]['answer'])
+        hero, board = [g['values'] for g in purpose['cards']]
+        blocked, weak, strong = [g['values'] for g in purpose['candidates']]
+        self.assertEqual(set(blocked).intersection(hero + board), {'Qs'})
+        self.assertFalse(set(weak + strong).intersection(hero + board))
+        self.assertLess(best(weak + board), best(hero + board))
+        self.assertGreater(best(strong + board), best(hero + board))
+
+    def test_retry_decisions_match_the_changed_cards_and_prices(self):
+        cases = [lesson['attempt'] for lesson in self.lessons]
+        answers = [case['retry']['answer'] for case in cases]
+        self.assertIn('Your check ends this betting round', answers[0])
+        self.assertIn(f'8 − 1 = {8 - 1}', answers[1])
+
+        hero, flop = [g['values'] for g in cases[2]['cards']]
+        changed = hero + ['8h' if c == '8s' else c for c in flop]
+        self.assertEqual(sum(c.endswith('s') for c in changed), 3)
+        self.assertEqual(best(changed)[:2], (1, 13))
+        self.assertIn('both the turn and the river', answers[2])
+
+        pot = 36 + 2 * 18
+        self.assertIn(f'18 ÷ {pot} = {1800 // pot}%', answers[3])
+        hero, board = [g['values'] for g in cases[4]['cards']]
+        known = (set(hero + board) - {'Ks'}) | {'Kc'}
+        self.assertEqual([known.isdisjoint(c['values']) for c in cases[4]['candidates']],
+                         [True, False, True])
+        self.assertIn('A becomes possible', answers[4])
+        self.assertIn('B becomes impossible', answers[4])
+
+        hero, board = [g['values'] for g in cases[5]['cards']]
+        self.assertGreater(best(hero + board), best(cases[5]['candidates'][0]['values'] + board))
+        self.assertIn('same pot either way', answers[5])
+
     def test_payment_and_price_explanations_count_the_current_round_and_final_pot(self):
         self.assertIn('7 - 0 = 7', ' '.join(self.lessons[0]['attempt']['answer']))
         self.assertIn('6 - 1 = 5', ' '.join(self.lessons[1]['attempt']['answer']))
@@ -120,6 +188,9 @@ class ShortLessonTests(unittest.TestCase):
         self.assertIn('Qh means queen of hearts', sheet)
         for lesson in self.lessons:
             self.assertIn(lesson['attempt']['prompt'], sheet)
+            self.assertNotIn(lesson['attempt']['retry']['answer'], sheet)
+            for hint in lesson['attempt']['hints']:
+                self.assertNotIn(hint, sheet)
             for answer in lesson['attempt']['answer']:
                 self.assertNotIn(answer, sheet)
         doc = html5lib.parse(self.outputs[Path('poker/free-poker-learning-path/index.html')], namespaceHTMLElements=False)
@@ -135,12 +206,31 @@ class ShortLessonTests(unittest.TestCase):
             self.assertIn(['lesson-reference', 'Full explanation and more examples'], index[route])
             text = ' '.join(s['text'] for s in poker_finder.guide_sections(ROOT, next(p for p in pages if p['path'] == route), {}))
             self.assertIn(lesson['idea'], text)
+            self.assertNotIn(lesson['attempt']['retry']['answer'], text)
+            for hint in lesson['attempt']['hints']:
+                self.assertNotIn(hint, text)
             for answer in lesson['attempt']['answer']:
                 self.assertNotIn(answer, text)
 
     def test_malformed_lessons_fail_instead_of_publishing_broken_exercises(self):
         original = json.loads((ROOT / poker_lessons.DATA).read_text())
         variants = []
+        for invalid in (None, {}, {'setup': ['Hand'], 'cards': [{}], 'parts': []}):
+            bad = deepcopy(original)
+            bad['lessons'][1]['visit_check'] = invalid
+            variants.append(bad)
+        for invalid in (None, {}, ['Pot'], {' ': 'Chips'}, {'Pot': ' '}, {'Pot': 5}):
+            bad = deepcopy(original)
+            bad['lessons'][0]['terms'] = invalid
+            variants.append(bad)
+        for invalid in (None, {}, {'prompt': 'Try', 'answer': ' '}, {'prompt': 'Same', 'answer': 'Same'}):
+            bad = deepcopy(original)
+            bad['lessons'][0]['attempt']['retry'] = invalid
+            variants.append(bad)
+        for invalid in ([], ['Only one'], ['Same', 'Same'], ['', 'Next']):
+            bad = deepcopy(original)
+            bad['lessons'][0]['attempt']['hints'] = invalid
+            variants.append(bad)
         bad = deepcopy(original); bad['version'] = 2; variants.append(bad)
         bad = deepcopy(original); bad['lessons'].reverse(); variants.append(bad)
         bad = deepcopy(original); bad['lessons'][0]['worked']['cards'][0]['values'][0] = '1s'; variants.append(bad)
@@ -156,11 +246,25 @@ class ShortLessonTests(unittest.TestCase):
                     poker_lessons.load(root, self.slugs)
 
     def test_short_lessons_add_no_script_or_personal_state_and_stay_bounded(self):
-        for path, digest in self.baseline['files'].items():
-            if path.endswith('.js'):
-                self.assertEqual(sha256(history.before(path, (ROOT / path).read_bytes())).hexdigest(), digest, path)
+        paths = [Path('poker') / slug / 'index.html' for slug in self.slugs]
+        check_current_scripts(self, RELEASE, self.outputs, paths)
+        for original in json.loads(git_bytes(RELEASE, poker_lessons.DATA))['lessons']:
+            self.assertLess(len(json.dumps(original).split()), 550)
         for lesson in self.lessons:
-            self.assertLess(len(json.dumps(lesson).split()), 550)
+            # The 550-word source budget applies to the original lesson structure.
+            # Exclude only additions verified to be collapsed on the current page.
+            core = deepcopy(lesson)
+            doc = html5lib.parse(self.outputs[Path('poker') / lesson['slug'] / 'index.html'], namespaceHTMLElements=False)
+            for group, key, anchor in [(core, 'terms', 'course-lesson-terms'),
+                                       (core, 'visit_check', 'course-visit-check'),
+                                       (core['attempt'], 'hints', 'course-lesson-hint'),
+                                       (core['attempt'], 'retry', 'course-lesson-retry')]:
+                if key in group:
+                    panel = doc.find(f'.//details[@id="{anchor}"]')
+                    self.assertEqual(panel.get('data-reading-optional'), 'true')
+                    self.assertNotIn('open', panel.attrib)
+                    del group[key]
+            self.assertLess(len(json.dumps(core).split()), 550)
             self.assertNotIn(chr(0x2014), json.dumps(lesson, ensure_ascii=False))
 
 

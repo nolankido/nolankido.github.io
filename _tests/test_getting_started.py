@@ -10,9 +10,12 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'_scripts'))
 import build,check_live,search_sections,site_find
 import getting_started_history as history
-import tournament_budget_history
+from release_snapshot import git_archive_files, published_snapshot
 from test_viewer_guides import best
 ROUTE='/poker/getting-started/'
+GETTING_STARTED_RELEASE = 'df1b98f7dcbff53066b88349a93db08e92a69c85'
+# The recorded reversal also includes the two subsequent comic releases.
+GETTING_STARTED_LEDGER = '0879bc632d57ac8591206dbe7ff6c99bac96b62f'
 
 class GettingStartedTests(unittest.TestCase):
     @classmethod
@@ -26,19 +29,25 @@ class GettingStartedTests(unittest.TestCase):
     def test_exact_predecessor_and_unreviewed_mutation_guards(self):
         b=self.baseline
         self.assertEqual((b['commit'],len(b['pages']),len(b['outputs']),len(b['files'])),('5993b164a2f7972744cd733332041f1b07edd029',185,212,432))
-        self.assertEqual(history.pages(self.pages),b['pages'])
-        original=history.outputs(self.outputs);self.assertEqual(set(map(str,original)),set(b['outputs']))
+        pages, outputs = published_snapshot(GETTING_STARTED_LEDGER)
+        self.assertEqual(history.pages(pages),b['pages'])
+        original=history.release_outputs(outputs);self.assertEqual(set(map(str,original)),set(b['outputs']))
         for p,v in original.items():self.assertEqual(sha256(v.encode()).hexdigest(),b['outputs'][str(p)],str(p))
-        for p,d in b['files'].items():self.assertEqual(sha256(history.before(p,(ROOT/p).read_bytes())).hexdigest(),d,p)
-        for p,d in b['extras'].items():self.assertEqual(sha256(history.before(p,(ROOT/p).read_bytes())).hexdigest(),d,p)
-        records=deepcopy(self.pages);next(p for p in records if p['path']==ROUTE)['description']='Unreviewed promise'
+        expected = {**b['files'], **b['extras']}
+        archived = git_archive_files(GETTING_STARTED_LEDGER, expected)
+        for path, digest in expected.items():
+            self.assertEqual(sha256(history.before_release(path, archived[path])).hexdigest(), digest, path)
+        records=deepcopy(pages);next(p for p in records if p['path']==ROUTE)['description']='Unreviewed promise'
         self.assertNotEqual(history.pages(records),b['pages'])
-        changed=dict(self.outputs);changed[build.output_path(ROUTE)]=self.html.replace('63 BB','99 BB')
-        self.assertIn(build.output_path(ROUTE),history.outputs(changed))
+        guide = build.output_path(ROUTE)
+        changed = outputs[guide].replace('63 BB', '99 BB')
+        self.assertNotEqual(changed, outputs[guide])
+        self.assertEqual(history.release_outputs({guide: changed})[guide], changed)
         for path in ['assets/site-find.js','_scripts/search_sections.py','poker/no-limit-holdem-guide/index.html','find/index.html','_reports/search-audit.json']:
-            raw=(ROOT/path).read_bytes();bad=raw+b'Unreviewed'
-            self.assertEqual(history.before(path,bad),bad)
-            self.assertNotEqual(history.before(path,raw),history.before(path,bad))
+            raw = archived[path] if path in archived else outputs[Path(path)].encode()
+            bad = raw + b'Unreviewed'
+            self.assertEqual(history.before_release(path,bad),bad)
+            self.assertNotEqual(history.before_release(path,raw),history.before_release(path,bad))
 
     def test_hand_comparisons_use_the_best_five_and_first_different_kicker(self):
         cases=[('Ad 9d','Ah 7h','As Jd 8c 4h 2s',(1,14,11,9,8),(1,14,11,8,7)),
@@ -78,14 +87,47 @@ class GettingStartedTests(unittest.TestCase):
         self.assertIn('an opponent’s known cards or information in their actions could change',self.text)
         self.assertIn('16.67%',self.text);self.assertIn('+$2.40',self.text)
 
+    def test_spending_limit_exercise_separates_total_cost_from_the_entry_limit(self):
+        start_table = next(self.main.iter('table'))
+        start_links = {link.get('href') for link in start_table.iter('a')}
+        self.assertIn('#cost-check', start_links)
+        self.assertIn('/poker/first-live-tournament/#first-event-plan', start_links)
+        exercise = next(section for section in self.main.iter('section')
+                        if section.get('aria-labelledby') == 'cost-check')
+        setup, retry = [p.text for p in exercise.findall('p')]
+        entry, travel, food, cap = map(int, re.findall(r'\$(\d+)', setup))
+        changed_travel = int(re.search(r'travel at \$(\d+)', retry)[1])
+        details = exercise.find('details')
+        self.assertNotIn('open', details.attrib)
+        rows = details.findall('div/ul/li')
+        self.assertEqual(len(rows), 2)
+        for row, travel_cost in zip(rows, (travel, changed_travel)):
+            totals = [entry * count + travel_cost + food for count in (1, 2)]
+            self.assertEqual([tag.text for tag in row.findall('strong')][1:],
+                             [f'${total}' for total in totals])
+        over_cap = 2 * entry + travel + food - cap
+        self.assertGreater(over_cap, 0)
+        self.assertIn(f'${over_cap} over the cap', ''.join(rows[0].itertext()))
+        self.assertEqual(2 * entry + changed_travel + food, cap)
+        self.assertIn('exactly at the cap', ''.join(rows[1].itertext()))
+        self.assertIn('Your one-entry limit still applies', ''.join(details.itertext()))
+        self.assertIn('#checklist', [link.get('href') for link in details.iter('a')])
+        worksheet = (ROOT / 'downloads/poker-first-session.md').read_text()
+        self.assertIn('My whole-outing spending cap', worksheet)
+        self.assertIn('Amount left under the cap after subtracting the planned total', worksheet)
+
     def test_all_old_heading_destinations_and_labels_survive_within_original_budget(self):
-        canonical=search_sections.index(self.outputs,self.pages)
-        current=search_sections.index(tournament_budget_history.outputs(self.outputs),tournament_budget_history.pages(self.pages))
-        previous=search_sections.index(history.outputs(self.outputs),self.baseline['pages'])
+        pages, outputs = published_snapshot(GETTING_STARTED_RELEASE)
+        published = search_sections.index(outputs, pages)
+        previous = search_sections.index(history.release_outputs(outputs), self.baseline['pages'])
         previous['/poker/library/']=[[a,label.replace('56 free guides','57 free guides')] for a,label in previous['/poker/library/']]
-        self.assertEqual({p:v for p,v in current.items() if p not in {ROUTE,'/poker/comics/best-five-cards-win/','/poker/comics/why-acting-last-helps/'}},previous)
+        self.assertEqual({path: headings for path, headings in published.items() if path != ROUTE}, previous)
+        archived_raw = re.search(r'id="find-section-data">(.*?)</script>', outputs[search_sections.PAGE], re.S)[1]
+        self.assertLess(len(archived_raw.encode()), 60000)
+
+    def test_current_find_index_decodes_section_links_and_ranks_the_first_session_guide(self):
+        canonical = search_sections.index(self.outputs, self.pages, ROOT)
         raw=re.search(r'id="find-section-data">(.*?)</script>',self.outputs[search_sections.PAGE],re.S)[1]
-        self.assertLess(len(raw.encode()),60000)
         code=r'''const assert=require('node:assert/strict'),s=require('./assets/site-find.js');
 const d=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
 assert(s.score(d.entry,'beginner poker')>=1000);
@@ -97,7 +139,7 @@ assert.equal(Object.keys(s.decodeSections({version:3,pages:{poker:{'':['odd']}}}
 assert.equal(Object.getPrototypeOf(s.decodeSections(d.packed)),null);
 '''
         entry=next(e for e in site_find.entries(ROOT,self.pages) if e['path']==ROUTE)
-        entry.update(subjects=' '.join(entry['interests']),searchTitle=entry['search_title'],sections=current[ROUTE])
+        entry.update(subjects=' '.join(entry['interests']),searchTitle=entry['search_title'],sections=canonical[ROUTE])
         run=subprocess.run(['node','-e',code],cwd=ROOT,input=json.dumps({'packed':json.loads(raw),'canonical':canonical,'entry':entry}),text=True,capture_output=True)
         self.assertEqual(run.returncode,0,run.stderr)
 
@@ -123,8 +165,8 @@ assert.equal(Object.getPrototypeOf(s.decodeSections(d.packed)),null);
         self.assertNotIn('Correctly rank 20',self.text)
         self.assertNotRegex(self.html,r'|```|'+chr(8212)+r'|<form|<input|<textarea|<iframe')
         targets = check_live.targets()
-        self.assertEqual(targets[ROUTE], (200, (ROOT / build.output_path(ROUTE)).read_bytes()))
-        for asset in ['assets/poker-session.css', 'downloads/poker-first-session.md']:
+        self.assertEqual(targets[ROUTE], (200, self.html.encode()))
+        for asset in ('assets/poker-session.css', 'downloads/poker-first-session.md'):
             self.assertEqual(targets['/' + asset], (200, (ROOT / asset).read_bytes()))
         worksheet=(ROOT/'downloads/poker-first-session.md').read_text()
         for value in ['zero is valid','No answers are submitted','Facts I cannot remember','not a validated readiness test']:

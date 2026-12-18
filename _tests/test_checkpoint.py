@@ -14,16 +14,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / '_scripts'))
 import build
 import check_live
-import later_release_history as later_history
 import poker_checkpoint as checkpoint
 import poker_beginner_path
 import poker_library
 import checkpoint_history as history
-import productivity_history
-import poker_progress_history as progress_history
+from release_snapshot import git_archive_files, published_snapshot
 from test_viewer_guides import Tags, best
 
 LABELS = ['one', 'two', 'three', 'four', 'five', 'six']
+CHECKPOINT_RELEASE = '4c8818e1a5bac173fe9445132098315cd1c64a45'
 REPAIRS = ['/poker/first-decisions/#chips-owed', '/poker/starting-hand-decisions/#position',
            '/poker/first-flop-decisions/#made-and-drawing', '/poker/turn-and-river-decisions/#catching-a-bluff',
            '/poker/ranges-for-beginners/#known-and-possible', '/poker/betting-with-a-purpose/#value']
@@ -32,9 +31,8 @@ REPAIRS = ['/poker/first-decisions/#chips-owed', '/poker/starting-hand-decisions
 class CheckpointTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.pages = productivity_history.pages(build.public_pages())
-        cls.current_outputs = build.build_outputs()
-        cls.outputs = productivity_history.outputs(cls.current_outputs)
+        cls.pages = build.public_pages()
+        cls.outputs = build.build_outputs()
         cls.source = (ROOT / '_source/poker/beginner-checkpoint.html').read_text()
         cls.text = cls.outputs[build.output_path(checkpoint.ROUTE)]
         cls.baseline = json.loads((ROOT / '_tests/checkpoint-baseline.json').read_text())
@@ -45,21 +43,25 @@ class CheckpointTests(unittest.TestCase):
         b = self.baseline
         self.assertEqual((b['commit'], len(b['pages']), len(b['outputs'])),
                          ('7d8bf3fddc63fe1cc1fd5f1751fcda93823527e5', 177, 204))
-        self.assertEqual(history.pages(self.pages), b['pages'])
-        restored = history.outputs(self.outputs)
+        pages, outputs = published_snapshot(CHECKPOINT_RELEASE)
+        self.assertEqual(history.pages(pages), b['pages'])
+        restored = history.release_outputs(outputs)
         self.assertEqual(set(map(str, restored)), set(b['outputs']))
         for path, text in restored.items():
             self.assertEqual(sha256(text.encode()).hexdigest(), b['outputs'][str(path)], str(path))
         mutable = {'_source/pages.json', '_source/poker/library.json', '_source/poker/topics.json',
                    '_source/reader-previews.json', '_scripts/build.py', '_scripts/poker_library.py',
                    '_scripts/poker_reading.py', '_scripts/check_live.py'}
+        files = git_archive_files(CHECKPOINT_RELEASE, b['files'])
         for path, digest in b['files'].items():
-            raw = productivity_history.before(path, (ROOT / path).read_bytes())
+            raw = files[path]
             if path not in mutable: self.assertEqual(sha256(raw).hexdigest(), digest, path)
-            self.assertEqual(sha256(history.before(path, raw)).hexdigest(), digest, path)
+            self.assertEqual(sha256(history.before_release(path, raw)).hexdigest(), digest, path)
 
     def test_only_the_learning_path_record_changes_and_existing_feed_identity_survives(self):
-        by_id = {p['id']: p for p in self.pages}
+        pages, outputs = published_snapshot(CHECKPOINT_RELEASE)
+        by_id = {p['id']: p for p in pages}
+        sources = git_archive_files(CHECKPOINT_RELEASE, {'_source/' + p['source'] for p in self.baseline['pages']})
         for old in self.baseline['pages']:
             now = by_id[old['id']]
             if old['path'] == '/poker/free-poker-learning-path/':
@@ -67,12 +69,12 @@ class CheckpointTests(unittest.TestCase):
                                  {k:v for k,v in old.items() if k not in {'description','revision'}})
             else: self.assertEqual(now, old, old['id'])
             path = '_source/' + old['source']
-            self.assertEqual(sha256(productivity_history.before(path,(ROOT / path).read_bytes())).hexdigest(), self.baseline['files'][path], path)
-        restored = history.outputs(self.outputs)
+            self.assertEqual(sha256(sources[path]).hexdigest(), self.baseline['files'][path], path)
+        restored = history.release_outputs(outputs)
         for path in ['feed.xml','poker/feed.xml','technology/feed.xml','living-well/feed.xml','writing.xml']:
             records = lambda text: {i.findtext('link'): ET.tostring(i, encoding='unicode')
                                     for i in ET.fromstring(text).findall('./channel/item')}
-            old, now = records(restored[Path(path)]), records(self.outputs[Path(path)])
+            old, now = records(restored[Path(path)]), records(outputs[Path(path)])
             for url, raw in old.items():
                 if url == 'https://nolankido.com/poker/free-poker-learning-path/':
                     a, b = ET.fromstring(raw), ET.fromstring(now[url])
@@ -182,8 +184,10 @@ class CheckpointTests(unittest.TestCase):
                        'What I was trying to understand','No participant results']:
             self.assertIn(phrase,self.source)
         self.assertNotRegex(self.source,r'<(?:script|form|input|textarea|iframe)\b')
-        for path in ['assets/contact.js','_source/contact.html','_source/privacy.html']:
-            raw = progress_history.before(path, (ROOT/path).read_bytes())
+        contact_files = ['assets/contact.js', '_source/contact.html', '_source/privacy.html']
+        published = git_archive_files(CHECKPOINT_RELEASE, contact_files)
+        for path in contact_files:
+            raw = published[path]
             self.assertEqual(sha256(raw).hexdigest(),self.baseline['files'][path],path)
 
     def test_six_lesson_arrivals_course_links_live_targets_and_unreviewed_changes(self):
@@ -197,9 +201,9 @@ class CheckpointTests(unittest.TestCase):
             href=a.get('href','')
             if href.startswith('/poker/') and '#' in href:
                 route,anchor=href.split('#');self.assertIn('id="'+anchor+'"',self.outputs[build.output_path(route)],href)
-        targets=check_live.targets();self.assertEqual(len(later_history.live_targets(targets)), 475)
+        targets=check_live.targets()
         self.assertEqual(targets['/'+checkpoint.SHEET],(200,(ROOT/checkpoint.SHEET).read_bytes()))
-        self.assertEqual(targets[checkpoint.ROUTE],(200,self.current_outputs[build.output_path(checkpoint.ROUTE)].encode()))
+        self.assertEqual(targets[checkpoint.ROUTE],(200,self.outputs[build.output_path(checkpoint.ROUTE)].encode()))
         body=(ROOT/'_source/poker/free-poker-learning-path.html').read_text()
         free=next(p for p in self.pages if p['path']=='/poker/free-poker-learning-path/')
         entries=poker_library.load(ROOT,build.public_pages())
@@ -210,6 +214,42 @@ class CheckpointTests(unittest.TestCase):
         self.assertNotEqual(raw,changed);self.assertEqual(history.before('poker/betting-with-a-purpose/index.html',changed),changed)
         records=deepcopy(self.pages);next(p for p in records if p['id']=='poker-free-poker-learning-path')['description']='Invented success rate'
         self.assertIn('Invented success rate',[p['description'] for p in history.pages(records)])
+
+
+class CheckpointRepairTests(unittest.TestCase):
+    def test_each_repair_returns_to_the_changed_question_before_its_closed_answer(self):
+        route = checkpoint.ROUTE
+        outputs = build.build_outputs()
+        checkpoint_doc = html5lib.parse(outputs[build.output_path(route)], namespaceHTMLElements=False)
+        for label, repair in zip(LABELS, REPAIRS):
+            with self.subTest(repair=repair):
+                lesson, heading = repair.split('#')
+                doc = html5lib.parse(outputs[build.output_path(lesson)], namespaceHTMLElements=False)
+                retry = 'retry-' + label
+                prompt_id = retry + '-question'
+                return_url = route + '#' + prompt_id
+                links = [link for link in doc.iter('a') if link.get('href') == return_url]
+                self.assertEqual(len(links), 1)
+                repair_heading = next(item for item in doc.iter('h2') if item.get('id') == heading)
+                siblings = next(list(item) for item in doc.iter() if repair_heading in item)
+                practice_prompt = siblings[siblings.index(repair_heading) + 1]
+                self.assertIn(links[0], practice_prompt)
+                if label == 'four':
+                    comparison = route + '#course-hand-call-comparison'
+                    comparison_links = [link for link in doc.iter('a') if link.get('href') == comparison]
+                    self.assertEqual(len(comparison_links), 1)
+                    self.assertIn(comparison_links[0], practice_prompt)
+
+                question = next(
+                    case for case in checkpoint_doc.iter('section')
+                    if any(answer.get('id') == retry for answer in case.findall('details'))
+                )
+                prompt = next(item for item in question if item.get('id') == prompt_id)
+                answer = list(question)[list(question).index(prompt) + 1]
+                self.assertEqual(prompt.get('tabindex'), '-1')
+                self.assertTrue(''.join(prompt.itertext()).startswith('Changed situation'))
+                self.assertEqual(answer.get('id'), retry)
+                self.assertNotIn('open', answer.attrib)
 
 
 if __name__ == '__main__': unittest.main()

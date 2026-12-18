@@ -1,20 +1,21 @@
 """The personal About page earns trust with source-linked, bounded claims."""
+from datetime import date
 import json
 import re
-import sys
 import unittest
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / '_scripts'))
-import build
+from test_site import Page, build
 
 
 class AboutEvidenceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.page = next(page for page in build.public_pages() if page['id'] == 'about')
-        cls.html = build.build_outputs()[Path('about/index.html')]
+        outputs = build.build_outputs()
+        cls.html = outputs[Path('about/index.html')]
+        cls.sitemap = ET.fromstring(outputs[Path('sitemap.xml')])
 
     def test_name_and_evidence_are_immediately_discoverable(self):
         self.assertIn('<h1 class="page-title">About Nolan Kido</h1>', self.html)
@@ -22,7 +23,6 @@ class AboutEvidenceTests(unittest.TestCase):
         self.assertLess(self.html.index('id="about-evidence-title"'), self.html.index('id="what-matters-in-the-work"'))
         self.assertEqual(self.html.count('class="identity-reading"'), 3)
         self.assertIn('AI Works, Human Decides', self.html)
-        self.assertEqual(self.page['updated'], '2026-11-13')
 
     def test_evidence_links_to_existing_work_and_primary_publication(self):
         for link in (
@@ -39,13 +39,26 @@ class AboutEvidenceTests(unittest.TestCase):
 
     def test_metadata_and_structured_profile_stay_consistent(self):
         self.assertIn('<title>About Nolan Kido: Practical AI | AI Works, Human Decides</title>', self.html)
-        self.assertIn('Explore documented projects, published accounting research, and poker.', self.html)
+        canonical = 'https://nolankido.com/about/'
+        tags = Page(self.html)
+        self.assertEqual([link['href'] for link in tags.tags('link') if link.get('rel') == 'canonical'], [canonical])
+        description = self.page['description']
+        for phrase in ('practical AI', 'accounting research', 'poker'):
+            self.assertIn(phrase, description)
+        for attribute, name in (('name', 'description'), ('property', 'og:description'), ('name', 'twitter:description')):
+            self.assertEqual([tag['content'] for tag in tags.tags('meta') if tag.get(attribute) == name], [description])
         schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html).group(1))
         self.assertEqual(schema['@type'], 'ProfilePage')
-        self.assertEqual(schema['mainEntity']['@id'], 'https://nolankido.com/about/#nolan-kido')
+        self.assertEqual(schema['url'], canonical)
+        self.assertEqual(schema['description'], description)
+        self.assertEqual(schema['mainEntity']['@id'], canonical + '#nolan-kido')
         self.assertNotIn('jobTitle', schema['mainEntity'])
         self.assertNotIn('hasCredential', schema['mainEntity'])
         self.assertNotIn('Hawaii Dental Clinic and Affiliates', self.html)
+        sitemap_dates = [entry.findtext('{*}lastmod') for entry in self.sitemap
+                         if entry.findtext('{*}loc') == canonical]
+        self.assertGreaterEqual(date.fromisoformat(self.page['updated']), date(2026, 11, 13))
+        self.assertEqual(sitemap_dates, [self.page['updated']])
 
 
 if __name__ == '__main__':

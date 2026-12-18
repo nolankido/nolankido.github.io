@@ -81,7 +81,12 @@ def add_shelf_card(page, identifier, query=None):
     search = page.locator('#finder-search')
     search.fill(query or record['title'])
     search.press('Enter')
-    button = page.locator(f'[data-finder-card][data-id="{identifier}"] .finder-save')
+    card = page.locator(f'[data-finder-card][data-id="{identifier}"]')
+    section = card.locator('.finder-jump a:visible')
+    if section.count():
+        record['section_url'] = section.get_attribute('href')
+        record['section_heading'] = section.inner_text().removeprefix('Read: ')
+    button = card.locator('.finder-save')
     expect(button).to_be_visible()
     button.click()
     expect(button).to_have_attribute('aria-pressed', 'true')
@@ -110,7 +115,10 @@ def assert_shelf_export(page, records, download=True):
     lines = ['# My poker study list', '', 'Public links selected on Nolan Kido Poker. This is a snapshot, not a new source review.', '']
     for identifier in shelf_ids(page):
         record = records[identifier]
-        lines.extend(['## ' + record['title'], '', public_url(record['url']), ''])
+        title = record['title']
+        if 'section_heading' in record:
+            title += ' · ' + record['section_heading']
+        lines.extend(['## ' + title, '', public_url(record.get('section_url', record['url'])), ''])
         for paragraph in record['paragraphs']:
             lines.extend([paragraph['text'], ''])
             for link in paragraph['links']:
@@ -143,6 +151,149 @@ def assert_shelf_private(context, page, requests, before, url):
     assert page.url == url
     assert context.cookies() == []
     assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
+
+
+def study_section_browser(browser, origin, errors):
+    context, page, requests = shelf_page(browser, origin, errors, 320)
+    try:
+        initial_requests, initial_url = list(requests), page.url
+        search = page.locator('#finder-search')
+        search.fill('river call prices')
+        search.press('Enter')
+        card = page.locator('[data-id="poker-beginner-checkpoint"]')
+        anchor = '#course-hand-call-comparison'
+        destination = '/poker/beginner-checkpoint/' + anchor
+        heading = 'Compare the two river call prices'
+        expect(card.locator('.finder-jump a')).to_have_attribute('href', destination)
+        expect(card.locator('.finder-jump a')).to_be_visible()
+        add = card.locator('.finder-save')
+        add.focus()
+        add.press('Enter')
+        shelf = page.locator('#finder-shelf-list')
+        saved_link = shelf.locator(f'a[href="{destination}"]')
+        expect(saved_link).to_contain_text(heading)
+
+        second_destination = '/poker/beginner-checkpoint/#try'
+        second_heading = 'Try six fresh situations'
+        search.fill(second_heading)
+        search.press('Enter')
+        expect(card.locator('.finder-jump a')).to_have_attribute('href', second_destination)
+        expect(add).to_have_attribute('aria-pressed', 'false')
+        expect(add).to_have_text('Add section to study list')
+        add.focus()
+        add.press('Enter')
+        expect(add).to_have_attribute('aria-pressed', 'true')
+        expect(shelf.locator('a')).to_have_count(2)
+        second_link = shelf.locator(f'a[href="{second_destination}"]')
+        expect(second_link).to_contain_text(second_heading)
+
+        search.fill('river call prices')
+        search.press('Enter')
+        expect(add).to_have_attribute('aria-pressed', 'true')
+        expect(page.locator('#finder-shelf-count')).to_contain_text('2 of 12')
+        content = page.locator('#finder-shelf-text').input_value()
+        for href in (destination, second_destination):
+            assert content.splitlines().count(public_url(href)) == 1
+        assert 'In this guide:' not in content
+
+        search.fill('private-study-query-613')
+        search.press('Enter')
+        expect(page.locator('#finder-empty')).to_be_visible()
+        expect(saved_link).to_have_attribute('href', destination)
+        with page.expect_download() as pending:
+            page.locator('#finder-shelf-download').click()
+        assert Path(pending.value.path()).read_text(encoding='utf-8') == content
+        page.locator('#finder-shelf-copy').click()
+        expect(page.locator('#finder-shelf-status')).to_contain_text('Study list copied')
+        assert page.evaluate('__studyTest.writes') == [content]
+        assert 'private-study-query-613' not in content
+        assert_shelf_private(context, page, requests, initial_requests, initial_url)
+
+        remove_second = shelf.get_by_role('button', name=re.compile(f'Remove .*{second_heading}'))
+        remove_second.focus()
+        remove_second.press('Enter')
+        expect(shelf.locator('a')).to_have_count(1)
+        expect(shelf.get_by_role('button', name=re.compile(f'Remove .*{heading}'))).to_be_focused()
+        assert public_url(second_destination) not in page.locator('#finder-shelf-text').input_value()
+        search.fill(second_heading)
+        search.press('Enter')
+        expect(add).to_have_attribute('aria-pressed', 'false')
+        saved_link.focus()
+        saved_link.press('Enter')
+        expect(page).to_have_url(origin + destination)
+        expect(page.get_by_role('heading', name=heading, level=2)).to_be_in_viewport()
+        expect(page.locator(anchor + '-answer > div')).to_be_hidden()
+    finally:
+        context.close()
+
+
+def restore_study_list_browser(browser, origin, errors):
+    context, page, requests = shelf_page(browser, origin, errors, 320)
+    try:
+        for query in ('river call prices', 'Try six fresh situations'):
+            add_shelf_card(page, 'poker-beginner-checkpoint', query)
+        add_shelf_card(page, 'external-nj-dge-information', 'Internet gaming')
+        with page.expect_download() as pending:
+            page.locator('#finder-shelf-download').click()
+        download = pending.value
+        original = Path(download.path()).read_bytes()
+        file = {'name': download.suggested_filename, 'mimeType': 'text/markdown', 'buffer': original}
+
+        page.reload()
+        page.wait_for_load_state('networkidle')
+        initial_requests, initial_url = list(requests), page.url
+        expect(page.locator('#finder-shelf')).to_be_hidden()
+        open_list = page.get_by_text('Open a saved study list', exact=True)
+        expect(open_list).to_be_visible()
+        open_list.focus()
+        open_list.press('Enter')
+        picker = page.get_by_label('Study list file', exact=True)
+        expect(picker).to_be_visible()
+        picker.set_input_files(file)
+        status = page.locator('#finder-restore-status')
+        expect(status).to_contain_text('Restored 3 links.')
+        saved_text = page.locator('#finder-shelf-text')
+        assert saved_text.input_value().encode() == original
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+        picker.set_input_files(file)
+        expect(status).to_contain_text('3 already on your list.')
+        expect(page.locator('#finder-shelf-count')).to_contain_text('3 of 12')
+
+        picker.set_input_files({**file, 'buffer': b'# Private notes\nhttps://example.com/\n'})
+        expect(status).to_contain_text('Choose a Markdown study list from Poker Find.')
+        assert saved_text.input_value().encode() == original
+
+        extra = "# My poker study list\n\n## Private title\n\nhttps://nolankido.com/poker/glossary/#big-blind\n\n## Unknown link\n\nhttps://example.com/private-note\n"
+        picker.set_input_files({**file, 'buffer': extra.encode()})
+        expect(status).to_contain_text('Restored 1 link.')
+        expect(status).to_contain_text('1 unavailable in Poker Find.')
+        expect(page.locator('#finder-shelf-count')).to_contain_text('4 of 12')
+        content = saved_text.input_value()
+        assert 'https://nolankido.com/poker/glossary/#big-blind' in content.splitlines()
+        assert 'Private title' not in content and 'example.com' not in content
+
+        existing_links = page.locator('#finder-shelf-list a').evaluate_all('links => links.map(link => link.getAttribute("href"))')
+        catalogue_links = page.locator('[data-finder-card] h3 a').evaluate_all('links => links.map(link => link.getAttribute("href"))')
+        extra_links = [href for href in catalogue_links if href not in existing_links][:9]
+        overflow = '# My poker study list\r\n' + ''.join(f'\r\n## Entry\r\n\r\n{public_url(href)}\r\n' for href in extra_links)
+        picker.set_input_files({**file, 'buffer': overflow.encode('utf-8-sig')})
+        expect(status).to_contain_text('Restored 8 links.')
+        expect(status).to_contain_text('The list is full. 1 could not fit.')
+        expect(page.locator('#finder-shelf-count')).to_contain_text('12 of 12')
+        final_links = page.locator('#finder-shelf-list a').evaluate_all('links => links.map(link => link.getAttribute("href"))')
+        assert set(final_links) == set(existing_links + extra_links[:8])
+        assert_shelf_private(context, page, requests, initial_requests, initial_url)
+
+        anchor = '#course-hand-call-comparison'
+        destination = '/poker/beginner-checkpoint/' + anchor
+        comparison = page.locator(f'#finder-shelf-list a[href="{destination}"]')
+        comparison.focus()
+        comparison.press('Enter')
+        expect(page).to_have_url(origin + destination)
+        expect(page.locator(anchor + '-answer > div')).to_be_hidden()
+    finally:
+        context.close()
 
 
 def study_copy_focus_browser(browser, origin, errors):
@@ -195,7 +346,9 @@ def study_list_browser(browser, origin, errors, dest):
             expect(page.locator('#finder-shelf-status')).to_have_attribute('aria-atomic', 'true')
             for identifier in shelf_ids(page):
                 button = page.locator(f'[data-finder-remove="{identifier}"]')
-                expect(button).to_have_accessible_name('Remove ' + records[identifier]['title'] + ' from study list')
+                record = records[identifier]
+                title = record['title'] + (' · ' + record['section_heading'] if 'section_heading' in record else '')
+                expect(button).to_have_accessible_name('Remove ' + title + ' from study list')
                 assert button.bounding_box()['height'] >= 44
             content = assert_shelf_export(page, records)
             assert 'Before you use it:' in content
@@ -405,6 +558,8 @@ def study_list_browser(browser, origin, errors, dest):
     finally:
         context.close()
     study_copy_focus_browser(browser, origin, errors)
+    study_section_browser(browser, origin, errors)
+    restore_study_list_browser(browser, origin, errors)
 
 def main():
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))

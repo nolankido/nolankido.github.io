@@ -32,6 +32,203 @@ def reflow(page):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
 
 
+def check_river_math(page, origin, width):
+    page.set_viewport_size({'width': width, 'height': 850})
+    page.goto('about:blank')
+    page.goto(origin + ROUTE + '#river-call-self-check')
+    panel = page.locator('#river-math')
+    enter(page, panel.locator('summary'))
+    price, a, b = panel.locator('fieldset').all()
+    solution = page.locator('#check-river-call-models > div')
+    done = panel.locator('[data-river-complete]')
+    requests = []
+    watch = lambda request: requests.append(request.url)
+    page.on('request', watch)
+
+    def check(row, expected):
+        enter(page, row.get_by_role('button'))
+        expect(row.get_by_role('status')).to_contain_text(expected)
+        expect(solution).to_be_hidden()
+        reflow(page)
+
+    check(price, 'still need to add')
+    extra, percent = price.locator('input').all()
+    extra.fill('18')
+    check(price, 'Subtract the 6')
+    extra.fill('12')
+    percent.fill('31.6')
+    check(price, 'pot after calling')
+    percent.fill('24%')
+    percent.press('Enter')
+    expect(price.get_by_role('status')).to_contain_text('applies to both models')
+    for row, share, direction, amount in [(b, '25', 'gain', '0,5'), (a, '20', 'loss', '2')]:
+        equity, chips = row.locator('input').all()
+        equity.fill('24')
+        check(row, 'price of the call')
+        if row is b:
+            equity.fill('30')
+            check(row, 'total weight also rises')
+        equity.fill(share)
+        row.locator('select').select_option('even')
+        check(row, 'below the break-even price')
+        row.locator('select').select_option(direction)
+        chips.fill('-2')
+        check(row, 'without a plus or minus sign')
+        chips.fill('10')
+        check(row, 'difference between')
+        chips.fill(amount)
+        check(row, 'Correct')
+    expect(done).to_contain_text('All three checks match')
+    extra.fill('0xC')
+    expect(done).to_be_empty()
+    expect(price.get_by_role('status')).to_be_empty()
+    expect(b.get_by_role('status')).to_contain_text('Correct')
+    check(price, 'still need to add')
+    page.emulate_media(media='print')
+    expect(panel).to_be_hidden()
+    page.emulate_media(media='screen')
+    enter(page, panel.get_by_role('button', name='Clear my work'))
+    expect(extra).to_be_focused()
+    for field in panel.locator('input, select').all():
+        expect(field).to_have_value('')
+    for status in panel.get_by_role('status').all():
+        expect(status).to_be_empty()
+    expect(solution).to_be_hidden()
+    page.remove_listener('request', watch)
+    assert not requests, requests
+
+
+def river_practice_route(page, origin, width):
+    exercises = (
+        ('/poker/beginner-checkpoint/#course-hand-call-comparison', '#course-hand-call-comparison-answer'),
+        ('/poker/practice-room/#price-after-raise', '#price-after-raise + p + details'),
+        ('/poker/turn-and-river-decisions/#mixed-pot-share', '#check-mixed-share'),
+        ('/poker/ranges-for-beginners/#weight-a-tie', '#check-tie-weight'),
+        ('/poker/betting-with-a-purpose/#when-a-tie-folds', '#check-tie-response'),
+    )
+    page.set_viewport_size({'width': width, 'height': 900})
+    course_url = origin + ROUTE + '#river-practice'
+    page.goto(origin + ROUTE + '#course-finish')
+    enter(page, page.locator('section[aria-labelledby="course-finish"] a[href="#river-practice"]'))
+    expect(page).to_have_url(course_url)
+    links = page.locator('section[aria-labelledby="river-practice"] ol > li > a')
+    expect(links).to_have_count(5)
+    for index, (href, answer_selector) in enumerate(exercises):
+        page.goto(course_url)
+        expect(page.locator('#river-practice')).to_be_in_viewport()
+        reflow(page)
+        link = links.nth(index)
+        expect(link).to_have_attribute('href', href)
+        enter(page, link)
+        page.wait_for_url(origin + href, wait_until='load')
+        expect(page.locator('#' + href.split('#', 1)[1])).to_be_in_viewport()
+        answer = page.locator(answer_selector)
+        expect(answer.locator('summary')).to_be_visible()
+        expect(answer.locator(':scope > div')).to_be_hidden()
+    enter(page, answer.locator('summary'))
+    enter(page, answer.locator(f'a[href="{ROUTE}#river-practice"]'))
+    expect(page).to_have_url(course_url)
+    expect(page.locator('#river-practice')).to_be_in_viewport()
+
+    # The last answer also leads to a fresh problem, with its own answer closed.
+    enter(page, links.last)
+    page.wait_for_url(origin + exercises[-1][0], wait_until='load')
+    enter(page, answer.locator('summary'))
+    enter(page, answer.locator(f'a[href="{ROUTE}#river-call-self-check"]'))
+    expect(page).to_have_url(origin + ROUTE + '#river-call-self-check')
+    expect(page.locator('#river-call-self-check')).to_be_in_viewport()
+    mixed = page.locator('#check-river-call-models')
+    expect(mixed.locator(':scope > div')).to_be_hidden()
+    with page.expect_download() as event:
+        enter(page, page.locator('section[aria-labelledby="river-call-self-check"] a[download]'))
+    card = event.value
+    assert card.suggested_filename == 'poker-beginner-study-card.txt'
+    assert Path(card.path()).read_bytes() == (ROOT / 'downloads/poker-beginner-study-card.txt').read_bytes()
+    expect(mixed.locator(':scope > div')).to_be_hidden()
+    enter(page, mixed.locator('summary'))
+    expect(mixed.locator(':scope > div')).to_be_visible()
+    expect(mixed.locator(':scope > div')).to_contain_text('compared with folding')
+    reflow(page)
+    enter(page, mixed.get_by_role('link', name='review the weight of a tying hand'))
+    expect(page).to_have_url(origin + '/poker/ranges-for-beginners/#weight-a-tie')
+    expect(page.locator('#check-tie-weight > div')).to_be_hidden()
+
+    page.goto(origin + ROUTE + '#river-raise-retry')
+    expect(page.locator('#river-raise-retry')).to_be_in_viewport()
+    expect(mixed.locator(':scope > div')).to_be_hidden()
+    retry = page.locator('#check-river-raise-retry')
+    boundary = page.locator('#check-river-break-even')
+    expect(page.locator('#river-raise-retry-prompt')).to_contain_text('Compare a raise to 18 with a raise to 22')
+    expect(retry.locator(':scope > div')).to_be_hidden()
+    expect(boundary.locator('div')).to_be_hidden()
+    enter(page, retry.locator('summary'))
+    expect(retry.locator(':scope > div')).to_contain_text('gain 0.5 chips')
+    expect(retry.locator(':scope > div')).to_contain_text('lose 1.5 chips')
+    expect(boundary.locator('div')).to_be_hidden()
+    page.keyboard.press('Tab')
+    expect(boundary.locator('summary')).to_be_focused()
+    page.keyboard.press('Enter')
+    expect(boundary.locator('div')).to_be_visible()
+    expect(boundary.locator('div')).to_contain_text('0.25 × 52 − 13 = 0 chips')
+    expect(mixed.locator(':scope > div')).to_be_hidden()
+    reflow(page)
+    next_check = '/poker/beginner-checkpoint/#course-hand-same-share'
+    page.keyboard.press('Tab')
+    expect(page.locator(f'a[href="{next_check}"]')).to_be_focused()
+    page.keyboard.press('Enter')
+    page.wait_for_url(origin + next_check, wait_until='load')
+    expect(page.locator('#course-hand-same-share')).to_be_in_viewport()
+    prompt = page.locator('#course-hand-same-share + p')
+    for fact in ('21 chips', 'Hand B starts with 28', 'Calling costs 7 chips', '18%'):
+        expect(prompt).to_contain_text(fact)
+    expect(page.locator('#course-hand-call-comparison-answer > div')).to_be_hidden()
+    transfer = page.locator('#course-hand-same-share-answer')
+    expect(transfer.locator(':scope > div')).to_be_hidden()
+    hint = page.locator('#course-hand-same-share-hint')
+    expect(hint.locator('div')).to_be_hidden()
+    page.keyboard.press('Tab')
+    expect(hint.locator('summary')).to_be_focused()
+    page.keyboard.press('Enter')
+    expect(hint.locator('div')).to_be_visible()
+    expect(transfer.locator(':scope > div')).to_be_hidden()
+    page.keyboard.press('Tab')
+    expect(transfer.locator('summary')).to_be_focused()
+    page.keyboard.press('Enter')
+    expect(transfer.locator(':scope > div')).to_be_visible()
+    expect(transfer.locator('tbody tr').last.locator('td')).to_have_text(['−0.70', '+0.56'])
+    expect(transfer.locator(':scope > div')).to_contain_text('0.18 × 7 = 1.26 chips')
+    expect(page.locator('#course-hand-call-comparison-answer > div')).to_be_hidden()
+    reflow(page)
+
+
+def check_retry(page, index):
+    retry = page.locator('#course-lesson-retry')
+    case = SHORT[index]['attempt']['retry']
+    expect(retry.locator('p:visible')).to_have_count(0)
+    enter(page, retry.locator(':scope > summary'))
+    expect(retry.locator('p:visible')).to_have_text(case['prompt'])
+    enter(page, retry.locator('details summary'))
+    expect(retry.locator('p:visible')).to_have_text([case['prompt'], case['answer']])
+    expect(page.locator('#course-lesson-answer > div')).to_be_visible()
+    reflow(page)
+    enter(page, retry.locator('details summary'))
+    enter(page, retry.locator(':scope > summary'))
+
+
+def check_hints(page, index):
+    hint = page.locator('.course-hint')
+    first, second = SHORT[index]['attempt']['hints']
+    expect(hint.locator('p:visible')).to_have_count(0)
+    enter(page, hint.locator(':scope > summary'))
+    expect(hint.locator('p:visible')).to_have_text(first)
+    expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+    enter(page, hint.locator('details summary'))
+    expect(hint.locator('p:visible')).to_have_text([first, second])
+    expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+    reflow(page)
+    enter(page, hint.locator(':scope > summary'))
+
+
 def reveal_short_answer(page):
     # Same-document section navigation preserves native disclosure state.
     answer = page.locator('#course-lesson-answer')
@@ -191,8 +388,10 @@ def main():
                     if index == 1:
                         check_position_maps(page, shots, width)
                         report['position_maps'] += 1
+                    check_hints(page, index)
                     enter(page, first.locator('#course-lesson-answer > summary'))
                     expect(first.locator('#course-lesson-answer > div')).to_be_visible()
+                    check_retry(page, index)
                     if index == 1:
                         expect(first.locator('#course-lesson-answer .course-position-orders')).to_be_visible()
                         if shots and width in [390, 1440]:
@@ -227,14 +426,19 @@ def main():
                         expect(page.locator('#course-lesson-answer .course-position-orders')).to_be_visible()
                     page.emulate_media(media='screen')
                     enter(page, page.locator('.course-lesson-next a.button'))
-                    expected = '/poker/' + DATA['lessons'][index + 1]['slug'] + '/' if index < 5 else '/poker/beginner-checkpoint/'
+                    expected = '/poker/' + DATA['lessons'][index + 1]['slug'] + '/#course-first-pass-title' if index < 5 else '/poker/beginner-checkpoint/#course-hand'
                     expect(page).to_have_url(origin + expected)
+                    expect(page.locator('#' + expected.split('#')[1])).to_be_in_viewport()
                     report['short_lessons'] += 1
             for index, lesson in enumerate(DATA['lessons']):
                 page.goto(origin + '/poker/' + lesson['slug'] + '/')
                 first = page.locator('.course-first-pass')
                 expect(first).to_contain_text(f'Stage {index + 1} of 6')
                 enter(page, first.locator('.course-lesson-options > summary'))
+                enter(page, first.locator('a[href="#lesson-reference"]'))
+                expect(page.locator('#lesson-reference')).to_be_in_viewport()
+                enter(page, page.locator('.course-reference-note a'))
+                expect(page.locator('#course-lesson-try')).to_be_in_viewport()
                 enter(page, first.locator('a[href="#' + lesson['first_pass'][0][0] + '"]'))
                 expect(page).to_have_url(origin + '/poker/' + lesson['slug'] + '/#' + lesson['first_pass'][0][0])
                 expect(page.locator('#' + lesson['first_pass'][0][0])).to_be_in_viewport()
@@ -249,8 +453,9 @@ def main():
             page.goto(origin + ROUTE)
             enter(page, page.locator('#course-workbook-preview summary'))
             preview = page.locator('#course-workbook-preview pre').inner_text()
+            enter(page, page.locator('.course-notes > summary'))
             with page.expect_download() as event:
-                enter(page, page.locator('#beginner-practice a[download]'))
+                enter(page, page.locator('.course-notes a[download]'))
             assert Path(event.value.path()).read_text() == preview == (ROOT / 'downloads/poker-beginner-study-card.txt').read_text()
             page.emulate_media(media='print')
             expect(page.locator('[data-course-scene]:visible')).to_have_count(6)
@@ -258,6 +463,9 @@ def main():
             expect(page.locator('[data-choice-note]:visible')).to_have_count(18)
             expect(page.locator('[data-course-check]:visible')).to_have_count(0)
             page.emulate_media(media='screen')
+            for width in (320, 390, 768, 1440):
+                check_river_math(page, origin, width)
+            river_practice_route(page, origin, 1440)
             assert context.cookies() == []
             assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
             for scripting in [False, True]:
@@ -265,6 +473,8 @@ def main():
                 fallback.route('**/*', lambda r: r.abort() if 'poker-course.js' in r.request.url or urlsplit(r.request.url).hostname != '127.0.0.1' else r.continue_())
                 native = fallback.new_page()
                 native.goto(origin + ROUTE)
+                expect(native.locator('#river-math')).to_be_hidden()
+                expect(native.locator('#check-river-call-models summary')).to_be_visible()
                 expect(native.locator('[data-course-scene]:visible')).to_have_count(6)
                 expect(native.locator('[data-course-check]:visible')).to_have_count(0)
                 for scene in DATA['hand']['scenes']:
@@ -284,13 +494,18 @@ def main():
                         check_position_maps(native)
                         report['position_maps'] += 1
                     expect(native.locator('#course-lesson-answer > div')).to_be_hidden()
+                    check_hints(native, index)
                     enter(native, native.locator('#course-lesson-answer > summary'))
                     expect(native.locator('#course-lesson-answer > div')).to_be_visible()
+                    check_retry(native, index)
                     enter(native, native.locator('.course-lesson-next a.button'))
-                    expected = '/poker/' + DATA['lessons'][index + 1]['slug'] + '/' if index < 5 else '/poker/beginner-checkpoint/'
+                    expected = '/poker/' + DATA['lessons'][index + 1]['slug'] + '/#course-first-pass-title' if index < 5 else '/poker/beginner-checkpoint/#course-hand'
                     expect(native).to_have_url(origin + expected)
+                    expect(native.locator('#' + expected.split('#')[1])).to_be_in_viewport()
                     native.wait_for_load_state('domcontentloaded')
                     reflow(native)
+                if not scripting:
+                    river_practice_route(native, origin, 320)
                 fallback.close()
                 report['fallbacks'] += 1
             assert not errors, errors

@@ -10,9 +10,11 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'_scripts'))
 import build,ai_task_choice,check_live
 import answer_review_history
+from release_snapshot import git_archive_files
 from test_site import Page
 ID='ai-task-choice'
 PATH='/technology/should-i-use-ai/'
+TASK_CHOICE_RELEASE = '0ffc618d4b2b390f61dccde466aca60375600d43'
 OPTIONS={'goal':['clear','unclear'],'inputs':['allowed','restricted','unknown'],'stakes':['low','high'],
          'review':['ready','missing'],'simpler':['yes','no','unknown'],'scope':['draft','action']}
 ADDITION=re.compile(r'<!-- AI task choice: start -->\n.*?<!-- AI task choice: end -->\n',re.S)
@@ -36,6 +38,9 @@ class TaskChoiceTests(unittest.TestCase):
         cls.pages=build.public_pages(); cls.outputs=build.build_outputs()
         cls.html=cls.outputs[build.output_path(PATH)]
         cls.baseline=json.loads((ROOT/'_tests/ai-task-choice-baseline.json').read_text())
+        snapshot_paths = {'favicon.svg', '_source/pages.json'}.union(
+            *(cls.baseline[key] for key in ('files', 'feeds', 'bodies', 'all_bodies')))
+        cls.published = git_archive_files(TASK_CHOICE_RELEASE, snapshot_paths)
     def decisions(self,inputs):
         code="const {decide}=require('./assets/ai-task-choice.js');const fs=require('fs');console.log(JSON.stringify(JSON.parse(fs.readFileSync(0,'utf8')).map(x=>{try{return decide(x)}catch(e){return {error:e.name}}})));"
         return json.loads(subprocess.run(['node','-e',code],cwd=ROOT,input=json.dumps(inputs),capture_output=True,text=True,check=True).stdout)
@@ -66,13 +71,13 @@ class TaskChoiceTests(unittest.TestCase):
         self.assertTrue(all(x=={'error':'TypeError'} for x in self.decisions(invalid)))
     def test_every_original_source_asset_and_download_is_preserved(self):
         for path,expected in self.baseline['files'].items():
-            raw=original_source(path,(ROOT/path).read_bytes())
+            raw=original_source(path,self.published[path])
             self.assertEqual(sha256(raw).hexdigest(),expected,path)
     def test_original_page_identity_dates_and_feed_records_are_preserved(self):
-        now=json.loads(answer_review_history.before('_source/pages.json',(ROOT/'_source/pages.json').read_text()))
+        now=json.loads(answer_review_history.before('_source/pages.json',self.published['_source/pages.json']))
         self.assertEqual([p for p in now if p['id']!=ID],self.baseline['manifest'])
         for path,old in self.baseline['feeds'].items():
-            channel=ET.fromstring(answer_review_history.before(path,(ROOT/path).read_text())).find('channel')
+            channel=ET.fromstring(answer_review_history.before(path,self.published[path])).find('channel')
             items={i.findtext('guid'):signature(i) for i in channel.findall('item')}
             allowed='https://nolankido.com'+PATH
             self.assertEqual({k:v for k,v in items.items() if k!=allowed},old['items'],path)
@@ -82,15 +87,20 @@ class TaskChoiceTests(unittest.TestCase):
         # remain exact after removing the two explicitly marked hub additions.
         self.assertEqual(len(self.baseline['bodies']),167)
         for path,expected in self.baseline['bodies'].items():
-            body=re.search(r'<body\b[^>]*>(.*?)</body>',answer_review_history.before(path,self.outputs[Path(path)]),re.S)[1]
+            source = answer_review_history.before(path, self.published[path].decode('utf-8'))
+            body=re.search(r'<body\b[^>]*>(.*?)</body>',source,re.S)[1]
             self.assertEqual(sha256(ADDITION.sub('',body).encode()).hexdigest(),expected,path)
     def test_historical_adapter_reverses_only_reviewed_additions(self):
         import choice_history
+        parent = subprocess.check_output(
+            ['git', 'rev-parse', TASK_CHOICE_RELEASE + '^', TASK_CHOICE_RELEASE + '^^{tree}'],
+            cwd=ROOT, text=True).splitlines()
+        self.assertEqual(parent, [self.baseline['baseline_commit'], self.baseline['baseline_tree']])
         for path,expected in self.baseline['all_bodies'].items():
-            restored=choice_history.before(path,self.outputs[Path(path)])
+            restored=choice_history.before(path,self.published[path].decode('utf-8'))
             body=re.search(r'<body\b[^>]*>(.*?)</body>',restored,re.S)[1]
             self.assertEqual(sha256(body.encode()).hexdigest(),expected,path)
-        self.assertEqual(sha256((ROOT/'favicon.svg').read_bytes()).hexdigest(),self.baseline['icon'])
+        self.assertEqual(sha256(self.published['favicon.svg']).hexdigest(),self.baseline['icon'])
 
     def test_native_questions_match_rule_domains_without_free_text(self):
         tags=Page(self.html)

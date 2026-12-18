@@ -49,6 +49,10 @@
 #finder-shelf-preview > div { padding:16px; }
 #finder-shelf-preview label { display:block; margin-bottom:10px; }
 #finder-shelf-text { display:block; box-sizing:border-box; width:100%; max-width:100%; min-height:15rem; padding:12px; resize:vertical; font:inherit; line-height:1.5; color:var(--basalt); background:var(--paper-light); border:1px solid var(--line-dark); }
+.finder-restore { margin:16px 0 0; }
+#finder-shelf-file { max-width:100%; font:inherit; }
+#finder-shelf-file::file-selector-button { min-height:44px; font:inherit; }
+#finder-restore-status:empty { margin:0; }
 @media print { .finder-save, #finder-shelf-clear, .finder-shelf-actions, .finder-shelf-remove, #finder-shelf-status, #finder-shelf-preview { display:none!important; } }
 .finder-refine > div { flex:1 1 190px; }
 #finder-topic { min-width:0; }

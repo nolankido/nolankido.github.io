@@ -82,15 +82,22 @@ class Turn79CompletionToTenBB(unittest.TestCase):
         self.assertTrue((ROOT / 'downloads/ten-bb-tournament-checklist.md').is_file())
         self.assertTrue((ROOT / 'downloads/ten-bb-playbook-icm-verify.py').is_file())
 
-    def test_publication_meta_dates_and_canonicals_remain_original(self):
+    def test_original_publication_current_revision_and_full_page_estimate(self):
         pages = json.loads((ROOT / '_source/pages.json').read_text(encoding='utf-8'))
         course = next(p for p in pages if p['path'] == '/poker/free-poker-learning-path/')
-        self.assertEqual((course['date'], course['updated']), ('2026-10-08', '2026-10-16'))
+        self.assertEqual((course['date'], course['updated']), ('2026-10-08', '2026-12-15'))
         self.assertIn('<link rel="canonical" href="https://nolankido.com/poker/free-poker-learning-path/">',
                       self.public)
         self.assertIn('"datePublished": "2026-10-08"', self.public)
-        self.assertIn('"dateModified": "2026-10-16"', self.public)
-        self.assertIn('About 51 min read', self.public)
+        self.assertIn(f'"dateModified": "{course["updated"]}"', self.public)
+        self.assertIn(f'<time datetime="{course["updated"]}">', self.public)
+        import poker_beginner_path
+        import poker_checkpoint
+        import poker_read_time
+        body = (ROOT / '_source' / course['source']).read_text(encoding='utf-8')
+        body = poker_checkpoint.decorate(course, poker_beginner_path.decorate(course, body, ROOT), ROOT)
+        minutes = poker_read_time.minutes(body)
+        self.assertIn(f'Full page · <a href="/poker/library/#reading-times">About {minutes} min read</a>', self.public)
 
     def test_builder_still_owns_generated_output(self):
         import build

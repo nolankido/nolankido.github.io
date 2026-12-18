@@ -2,14 +2,17 @@
 from html import escape
 from hashlib import sha256
 from pathlib import Path
+from textwrap import fill
 import json
 import re
 import poker_practice
 import poker_lessons
 import poker_final_hands
+from poker_read_time import PlainText
 
 ROUTE = '/poker/free-poker-learning-path/'
 DATA = '_source/poker/beginner-course.json'
+OVERVIEW_SOURCE = '_source/poker/beginner-learning-path.html'
 CSS = 'assets/poker-course.css'
 SCRIPT = 'assets/poker-course.js'
 LESSONS = (
@@ -20,6 +23,26 @@ LESSONS = (
     ('ranges-for-beginners', 'Your first range'),
     ('betting-with-a-purpose', 'Betting with a purpose'),
 )
+# Suggested time for reading, working through the cards and explaining an answer.
+# The library estimates reading time separately for the full article.
+LESSON_MINUTES = 10
+VISIT_GOALS = (
+    'Work out the cost of a call and who acts next.',
+    'Read the flop and rebuild your hand on the river.',
+    'List possible hands and explain the purpose of a bet.',
+)
+RIVER_PRACTICE = (
+    ('Compare two river call prices', '/poker/beginner-checkpoint/#course-hand-call-comparison'),
+    ('Price a call after a raise', '/poker/practice-room/#price-after-raise'),
+    ('Count wins and ties in a river call', '/poker/turn-and-river-decisions/#mixed-pot-share'),
+    ('Change the weight of a tying hand', '/poker/ranges-for-beginners/#weight-a-tie'),
+    ('Compare betting and checking against a tying hand', '/poker/betting-with-a-purpose/#when-a-tie-folds'),
+)
+RIVER_RETRY = ('Retry with a larger raise', ROUTE + '#river-raise-retry')
+
+
+def river_plan_anchor(href):
+    return 'plan-river-' + href.split('#', 1)[1].removeprefix('river-')
 
 
 def load(root):
@@ -118,16 +141,31 @@ def lesson_support(page, body, root):
     round_case = {"first-decisions":"preflop", "starting-hand-decisions":"preflop", "first-flop-decisions":"flop"}.get(lesson["slug"])
     round_practice = f'<p><a href="{ROUTE}#round-practice-{round_case}">Rehearse the actions with counters</a>. Choose the moves yourself and track who still needs a turn.</p>' if round_case else ''
     next_route = '/poker/' + routes[index+1]['slug'] + '/' if index+1 < len(routes) else '/poker/beginner-checkpoint/'
-    next_label = 'Next lesson: ' + routes[index+1]['title'] if index+1 < len(routes) else 'Next: try the beginner checkpoint'
+    short_route = next_route + ('#course-first-pass-title' if index+1 < len(routes) else '#course-hand')
+    next_label = 'Next lesson: ' + routes[index+1]['title'] if index+1 < len(routes) else 'Finish with Hand A'
+    study_link = '/poker/study/#progress-title-' + lesson['slug']
     optional = (f'<p>Use a full section when it answers your question:</p><ul>{links}</ul>'
                 f'<p>Choose one extra practice task when useful.</p>{card_practice}{round_practice}'
                 f'<p><a href="{poker_practice.lesson_link(lesson["slug"])}">See another worked example, then try three changed questions</a>.</p>'
                 f'<p><a href="{lesson["practice"]}">Try this stage’s fresh practice situation</a>. Explain it before opening the answer.</p>')
     short = poker_lessons.load(root, [r['slug'] for r in routes])[index]
+    visit = index // 2 + 1
+    pause = ''
+    if index % 2 == 1:
+        following = f'lesson {index + 2}' if index + 1 < len(routes) else 'Hand A'
+        pause = poker_lessons.visit_check(short['visit_check'], visit, routes[index-1:index+1], cards)
+        pause += (f'<p class="course-visit-end"><strong>End of visit {visit}.</strong> '
+                 f'You can pause here and start with {following} next time. '
+                 f'<a href="{ROUTE}#course-visit-plan">See the four-visit plan</a> '
+                 f'<a class="course-plan-next" href="/poker/study/#plan-visit-{visit + 1}">'
+                 f'Plan visit {visit + 1} in the Study Desk</a></p>')
     first = ('<section class="course-first-pass" aria-labelledby="course-first-pass-title"><h2 id="course-first-pass-title">Start with the short lesson.</h2>'
+             f'<p class="course-pace"><strong>Allow {LESSON_MINUTES} minutes</strong> · '
+             f'Visit {visit} of 4</p>'
              f'<p><strong>Stage {index+1} of 6:</strong> {escape(lesson["goal"])}</p>'
-             + poker_lessons.render(short, cards, next_route, next_label, optional, page['revision'], page['updated']) + '</section>'
-             '<h2 id="lesson-reference">Full explanation and more examples</h2>')
+             + poker_lessons.render(short, cards, short_route, next_label, optional, page['revision'], page['updated'], study_link=study_link, pause=pause) + '</section>'
+             '<h2 id="lesson-reference">Full explanation and more examples</h2>'
+             '<p class="course-reference-note"><strong>Optional reference.</strong> Look up a point you want to review, or <a href="#course-lesson-try">return to the short lesson’s question</a>.</p>')
     anchor = '<p class="article-lead">'
     if body.count(anchor) != 1 or 'id="course-first-pass-title"' in body:
         raise ValueError('A course lesson needs one introduction and one first-pass guide')
@@ -137,11 +175,134 @@ def lesson_support(page, body, root):
     end = ('<aside class="course-stage-end" aria-labelledby="course-stage-end-title"><h2 id="course-stage-end-title">Pause, explain, then choose the next step</h2>'
            f'<p>Close the explanation and try this from memory: {escape(lesson["recall"])}</p>'
            f'<p>Compare your reason with <a href="{lesson["practice"]}">a fresh practice situation</a>. If a part is unclear, use its repair link and return later.</p>'
-           f'<nav aria-label="Continue the six-stage course"><a class="button" href="{next_route}">{escape(next_label)}</a><a href="{prev_route}">Previous stage or course overview</a><a href="{ROUTE}#beginner-practice">Six-stage map</a></nav></aside>')
+           f'<nav aria-label="Continue the six-stage course"><a class="button" href="{next_route}">{escape(next_label)}</a>'
+           f'<a href="{study_link}">Pause at this lesson</a><a href="{prev_route}">Previous stage or course overview</a>'
+           f'<a href="{ROUTE}#beginner-practice">Six-stage map</a></nav></aside>')
     anchor = '<nav class="article-navigation"'
     if body.count(anchor) != 1:
         raise ValueError('A course lesson needs one original continuation')
     return body.replace(anchor, end + anchor, 1)
+
+
+def worksheet_prompt(source, prompt_id):
+    prompt = re.search(rf'<div id="{re.escape(prompt_id)}">(.*?)</div>', source, re.S)
+    paragraphs = re.findall(r'<p\b[^>]*>(.*?)</p>', prompt[1], re.S) if prompt else []
+    if not paragraphs:
+        raise ValueError(f'The course overview needs study-card prompt {prompt_id}')
+    return '\n\n'.join(fill(''.join(PlainText(p).parts), width=76) for p in paragraphs)
+
+
+def paper_context(lesson):
+    """Include the comparison facts that the online prompt assumes are visible."""
+    if lesson['slug'] in ('starting-hand-decisions', 'betting-with-a-purpose'):
+        return ['Earlier example. ' + ' '.join(lesson['worked']['setup'])]
+    if lesson['slug'] == 'turn-and-river-decisions':
+        return ['Assume two players, no fees and no side pots. Count chip value only.']
+    return []
+
+
+def sheet_document(root, title, instructions, pages):
+    template = (root / '_source/poker/lesson-sheets.html').read_text(encoding='utf-8')
+    marker = '<!-- Lesson sheets -->'
+    if template.count(marker) != 1:
+        raise ValueError('Expected one lesson sheets marker')
+    template = template.replace('{{title}}', title).replace('{{instructions}}', instructions)
+    return template.replace(marker, '\n'.join(pages))
+
+
+def hand_a_sheets(root):
+    hand = poker_final_hands.load(root)[0]
+    instructions = (f'Allow {poker_final_hands.HAND_A_MINUTES} minutes. Write your answer before opening each explanation. '
+                    'Follow the scripted play even if you chose differently. For paper practice, set pages 5 and 6 aside until you finish.')
+    rules = ('<p>Six players start with 100 practice chips each. Blinds are 1 and 2. There are no antes, fees or side pots. '
+             'Follow the same hand through four rounds. T means ten.</p>')
+    screen, paper, key = [], [], []
+    for number, stop in enumerate(hand['stops'], 1):
+        street = escape(stop['street'])
+        groups = [('Your cards', hand['hero'])]
+        if stop['board_count']:
+            groups.append(('Board', hand['board'][:stop['board_count']]))
+        groups.extend((item['label'], item['values']) for item in stop.get('candidates', []))
+        layout = ''.join(f'<div class="group">{escape(label)}{cards(values)}</div>' for label, values in groups)
+        heading = f'<h2>{number}. {street}</h2>'
+        question = ((rules if number == 1 else '') +
+                    f'<p>{escape(stop["setup"])}</p><div class="groups">{layout}</div>'
+                    f'<p>Pot including bets <strong>{sum(stop["paid"])}</strong> · Current wager <strong>{stop["wager"]}</strong> · '
+                    f'You paid this round <strong>{stop["street_paid"]}</strong></p>'
+                    f'<p><strong>{escape(stop["prompt"])}</strong></p>')
+        answer = poker_final_hands.paragraphs(stop['answer'])
+        activity = (question + f'<details><summary>Hint</summary><p>{escape(stop["hint"])}</p></details>'
+                    f'<details><summary>Check my reasoning</summary>{answer}</details>')
+        if number > 1:
+            activity = f'<details><summary>Reveal the {street.lower()}</summary>{activity}</details>'
+        screen.append(f'<section>{heading}{activity}</section>')
+        paper.append(f'<section><p class="meta">Visit 4 · Hand A · {number} of 4</p>{heading}{question}'
+                     '<h3>My reasoning</h3>' + '<div class="line"></div>' * 8 +
+                     '<p>Finish this round before turning the page. Follow the printed action on the next sheet.</p></section>')
+        key.append(f'<h3>{street}</h3>{answer}')
+    checks = ''.join(f'<li><strong>{street}</strong> · {escape(skill)}</li>'
+                     for street, skill in poker_final_hands.HAND_A_CHECKS.items())
+    result = (f'<div class="group">Big blind{cards(hand["opponent"])}</div>' +
+              poker_final_hands.paragraphs(hand['ending']) +
+              '<h3>Check your reasoning</h3><p>On paper, tick each statement you can explain without looking at the key. '
+              f'Retry the first round you missed and write one correction.</p><ul>{checks}</ul>')
+    screen.append(f'<section><h2>Showdown</h2><details><summary>Reveal the result and self-check</summary>{result}</details></section>')
+    screen.append(poker_final_hands.seat_practice())
+    paper.append('<section><h2>Hand A · Answer key</h2>' + ''.join(key) + '</section>')
+    paper.append('<section><h2>Hand A · Showdown</h2>' + result + '<div class="line"></div>' * 2 +
+                 f'<article><h3>{poker_final_hands.SEAT_TITLE}</h3><p>{poker_final_hands.SEAT_SETUP}</p>'
+                 f'<p><strong>{poker_final_hands.SEAT_PROMPT}</strong></p>'
+                 '<p>Cover the answer below while you write your reasoning.</p><div class="line"></div><div class="line"></div>'
+                 '<div class="retry"><strong>Check the cost and action order</strong>' +
+                 poker_final_hands.paragraphs(poker_final_hands.SEAT_ANSWER) + '</div></article></section>')
+    return sheet_document(root, 'Visit 4 · Hand A', instructions,
+                          ['<div class="screen-only">', *screen, '</div><div class="print-only">', *paper, '</div>'])
+
+
+def lesson_sheets(root, *, answers=False):
+    lessons = poker_lessons.load(root, [slug for slug, _ in LESSONS])
+    document_title = 'Answer key for lessons 1–6' if answers else 'Practice sheets for lessons 1–6'
+    instructions = ('Use this key after trying both questions on the practice sheet. Print the page for your visit. '
+                    'Cover the next lesson while you compare your reasoning.' if answers else
+                    'Print all three sheets or choose the page for your visit. Use paper for your answers. '
+                    'These fictional hands need no wager. Check your work online or with the separate answer key.')
+    label = 'Answer key' if answers else 'Practice'
+    direction = ('Check your reasoning, then write one correction in your own words.' if answers else
+                 'Explain each decision on paper. For the retry, keep all other facts the same.')
+    pages = []
+    for visit, goal in enumerate(VISIT_GOALS, 1):
+        start = (visit - 1) * 2
+        rows = []
+        for index in (start, start + 1):
+            lesson = lessons[index]
+            slug, title = LESSONS[index]
+            case = lesson['attempt']
+            setup = ''.join(f'<p>{escape(line)}</p>' for line in paper_context(lesson) + case['setup'])
+            groups = ''.join(f'<div class="group">{escape(group["label"])}{cards(group["values"])}</div>'
+                             for group in case['cards'] + case.get('candidates', []))
+            if answers:
+                explanation = ''.join(f'<p>{escape(line)}</p>' for line in case['answer'])
+                rows.append(
+                    f'<article><h3>{index + 1}. {escape(title)}</h3><div class="groups">{groups}</div>'
+                    f'<p><strong>{escape(case["prompt"])}</strong></p>{explanation}'
+                    f'<div class="retry"><p><strong>Try one change.</strong> {escape(case["retry"]["prompt"])}</p>'
+                    f'<p>{escape(case["retry"]["answer"])}</p></div></article>'
+                )
+                continue
+            rows.append(
+                f'<article><h3>{index + 1}. {escape(title)}</h3>{setup}<div class="groups">{groups}</div>'
+                f'<p>{escape(case["prompt"])}</p><div class="line"></div><div class="line"></div>'
+                f'<p><strong>Try one change.</strong> {escape(case["retry"]["prompt"])}</p>'
+                '<div class="line"></div><div class="line"></div>'
+                f'<a href="https://nolankido.com/poker/{slug}/#course-lesson-try">Check lesson {index + 1} online</a></article>'
+            )
+        pages.append(
+            f'<section><div class="meta"><span>Poker Foundations · {label}</span><span>Visit {visit} · Lessons {start+1}–{start+2}</span></div>'
+            f'<h2>{escape(goal)}</h2><p>{direction}</p>'
+            + ''.join(rows) +
+            f'<footer><span>Nolan Kido · nolankido.com/poker/</span><span>Sheet {visit} of {len(VISIT_GOALS)}</span></footer></section>'
+        )
+    return sheet_document(root, document_title, instructions, pages)
 
 
 def workbook(root):
@@ -166,11 +327,14 @@ def workbook(root):
         short = short_lessons[number - 1]
         lines += [f'[ ] {number}. {lesson["title"].upper()}', 'https://nolankido.com/poker/' + lesson['slug'] + '/', lesson['goal'],
                   'First pass: ' + '; '.join(label for _, label in lesson['first_pass']),
-                  'SHORT LESSON: EXPLAIN A CHANGED SITUATION', *short['attempt']['setup'],
+                  'SHORT LESSON: EXPLAIN A CHANGED SITUATION', *paper_context(short), *short['attempt']['setup'],
                   *[g['label'] + ': ' + ', '.join(g['values']) for g in short['attempt'].get('cards', []) + short['attempt'].get('candidates', [])],
                   short['attempt']['prompt'], 'My first explanation before checking:',
                   'Compare: https://nolankido.com/poker/' + lesson['slug'] + '/#course-lesson-try',
                   'My explanation after checking:', 'One difference I can explain with the answer closed:',
+                  'TRY ONE CHANGE', short['attempt']['retry']['prompt'],
+                  'What changes and why:', '_' * 76, '_' * 76,
+                  'Check: https://nolankido.com/poker/' + lesson['slug'] + '/#course-lesson-retry',
                   'Recall: ' + lesson['recall'], 'Fresh practice: https://nolankido.com' + lesson['practice'],
                   'My explanation:', 'Still unclear:', 'One correction after checking:', '']
     lines += ['ONE SCRIPTED HAND', 'Six players start with 100 counters. Blinds 1/2. No ante, fees or side pots.',
@@ -185,27 +349,117 @@ def workbook(root):
               'Completing this card does not establish profitable play or readiness to risk money.',
               'Fictional practice is enough. Do not upload private hand notes or identifying information.',
               'Prepared with AI assistance. October 15, 2026. Blank educational worksheet.', '']
-    return '\n'.join(lines) + poker_final_hands.workbook(root)
+    overview_source = (root / OVERVIEW_SOURCE).read_text(encoding='utf-8')
+    river = ['', 'FIVE RIVER EXERCISES', 'Give your reason before opening each answer.', '']
+    for number, (label, href) in enumerate(RIVER_PRACTICE, 1):
+        river += [f'{number}. {label}', 'https://nolankido.com' + href, '']
+    river += ['One assumption that changed my answer ____________________',
+              'The exercise I want to retry ____________________', '',
+              'RIVER SELF-CHECK', '', worksheet_prompt(overview_source, 'river-call-prompt'), '',
+              'Extra chips to call __________________________________________',
+              'Final pot after calling ______________________________________',
+              'Break-even share _____________________________________________', '',
+              'Model A expected share _______________________________________',
+              'Model A chip gain or loss compared with folding ______________', '',
+              'Model B expected share _______________________________________',
+              'Model B chip gain or loss compared with folding ______________', '',
+              'Why the models give different answers',
+              '_' * 76, '_' * 76, '',
+              'Check your reasoning online',
+              'https://nolankido.com' + ROUTE + '#river-call-self-check', '',
+              RIVER_RETRY[0].upper(), '', worksheet_prompt(overview_source, 'river-raise-retry-prompt'), '',
+              'Model B expected share for both raises _______________________',
+              'Raise to 18    Extra to call ______    Final pot ______',
+              'Break-even share ______    Gain or loss compared with folding ______', '',
+              'Raise to 22    Extra to call ______    Final pot ______',
+              'Break-even share ______    Gain or loss compared with folding ______', '',
+              worksheet_prompt(overview_source, 'river-break-even-prompt'), '',
+              'Raise to ______    Extra to call ______    Final pot ______',
+              'How I know the call breaks even',
+              '_' * 76, '',
+              'Check the retry online',
+              'https://nolankido.com' + RIVER_RETRY[1], '']
+    return '\n'.join(lines) + poker_final_hands.workbook(root) + '\n'.join(river)
 
 
 def overview(root, source):
     marker = '<!-- Course workbook preview -->'
     if source.count(marker) != 1:
         raise ValueError('Course overview needs one workbook preview marker')
-    preview = '<details class="poker-details" id="course-workbook-preview"><summary>Preview the complete blank study card</summary><div><pre class="worksheet-preview">' + escape(workbook(root)) + '</pre></div></details>'
-    return source.replace(marker, preview, 1)
+    preview = ('<details class="poker-details" id="course-workbook-preview" data-reading-optional="true">'
+               '<summary>Preview the complete blank study card</summary><div><pre class="worksheet-preview">'
+               + escape(workbook(root)) + '</pre></div></details>')
+    river_marker = '<!-- River practice links -->'
+    if source.count(river_marker) != 1:
+        raise ValueError('Course overview needs one river practice link list')
+    river_rows = []
+    for label, href in RIVER_PRACTICE:
+        plan = escape(river_plan_anchor(href), quote=True)
+        river_rows.append(
+            f'<li><a id="{plan}-exercise" href="{escape(href, quote=True)}">{escape(label)}</a> '
+            f'<span class="small-copy">· <a href="/poker/study/#{plan}" '
+            f'aria-describedby="{plan}-exercise">Plan for later</a></span></li>'
+        )
+    river_links = '<ol>' + ''.join(river_rows) + '</ol>'
+    return source.replace(marker, preview, 1).replace(river_marker, river_links, 1)
+
+
+def study_visits():
+    """Each visit links to its first task. The five-minute warm-up is separate."""
+    visits = [
+        (f'Lessons {i + 1}–{i + 2}', goal, 2 * LESSON_MINUTES,
+         f'/poker/{LESSONS[i][0]}/#course-first-pass-title')
+        for i, goal in zip(range(0, len(LESSONS), 2), VISIT_GOALS, strict=True)
+    ]
+    visits.append(('Hand A', 'Explain one hand across all four betting rounds.',
+                   poker_final_hands.HAND_A_MINUTES, poker_final_hands.ROUTE + '#course-hand'))
+    return visits
+
+
+def visit_plan():
+    visits = study_visits()
+    total = sum(minutes for _, _, minutes, _ in visits)
+    links = ''.join(
+        f'<a href="{href}"><strong>Visit {number} · {label}</strong><span>{minutes} min</span>'
+        f'<small>{escape(goal)}</small></a>'
+        for number, (label, goal, minutes, href) in enumerate(visits, 1)
+    )
+    return (f'<details class="course-visits"><summary>Plan four visits · About {total} min</summary>'
+            '<div id="course-visit-plan" tabindex="-1">'
+            '<p>These suggested times include practice. Add 5 minutes if you try the opening activity. '
+            'Choose a visit to start or pick up where you left off.</p>'
+            + links + '</div></details>')
 
 
 def entry(page, header, body):
-    """Put the existing course start controls directly below its title."""
+    """Keep the short route and its single start button ahead of the full-page estimate."""
+    reading_link = '<a href="/poker/library/#reading-times">'
+    if page['path'] == poker_final_hands.ROUTE or any(
+            page['path'] == f'/poker/{slug}/' for slug, _ in LESSONS):
+        return header.replace(reading_link, 'Full page · ' + reading_link, 1), body
     if page['path'] != ROUTE:
         return header, body
-    rows = [row for row in re.findall(r'<div class="link-row">.*?</div>', body, re.S)
-            if 'href="/poker/first-decisions/"' in row and 'href="#card-basics"' in row]
-    if len(rows) != 1 or header.count('</h1>') != 1 or 'course-entry-actions' in header:
-        raise ValueError('Course entry needs one start row and one title')
-    actions = rows[0].replace('class="link-row"', 'class="link-row course-entry-actions"', 1)
-    return header.replace('</h1>', '</h1>' + actions, 1), body.replace(rows[0], '', 1)
+    start, end = '<!-- Course entrance -->', '<!-- End course entrance -->'
+    if body.count(start) != 1 or body.count(end) != 1 or header.count('</h1>') != 1:
+        raise ValueError('The course needs one entrance and one title')
+    before, _, rest = body.partition(start)
+    intro, marker, after = rest.partition(end)
+    if not marker or intro.count('class="button"') != 1:
+        raise ValueError('The course entrance needs one primary action')
+    rows = ''.join(
+        f'<li><a href="/poker/{slug}/"><span aria-hidden="true">{n:02}</span>{escape(title)}</a></li>'
+        for n, (slug, title) in enumerate(LESSONS, 1)
+    )
+    syllabus = ('<nav class="course-syllabus" aria-label="Course lessons">'
+                '<p>Core course</p><div class="course-syllabus-note">'
+                f'Allow {LESSON_MINUTES} minutes per short lesson and {poker_final_hands.HAND_A_MINUTES} minutes for Hand A. '
+                'Longer readings and extra practice are optional.</div><ol>' + rows + '</ol>'
+                '<a class="course-syllabus-finish" href="/poker/beginner-checkpoint/#course-hand">'
+                'Finish with Hand A <span aria-hidden="true">→</span></a></nav>')
+    title, _, meta = header.partition('</h1>')
+    title = title.replace('<h1 ', '<div class="course-welcome"><div><h1 ', 1)
+    meta = meta.replace(reading_link, 'Full page · ' + reading_link, 1)
+    return title + '</h1>' + intro + visit_plan() + '</div>' + syllabus + '</div>' + meta, before + after
 
 
 def head(page, root):

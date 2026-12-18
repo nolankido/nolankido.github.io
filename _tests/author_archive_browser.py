@@ -14,7 +14,7 @@ sys.path.insert(0,str(ROOT/'_scripts'))
 import build
 import author_archive
 
-EXPECTED_ARTICLE_PATHS={page['path'] for page in author_archive.records(build.public_pages())}
+EXPECTED_ARTICLE_PATHS={page['path'] for page in author_archive.records(build.public_pages(), ROOT)}
 NEW_CASE_PATHS={
     '/technology/local-ai-review-replies/',
     '/technology/ai-book-continuity-checker/',
