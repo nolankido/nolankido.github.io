@@ -26,7 +26,7 @@ CASES = {
     "check-ai-answers": "2026-10-27",
     "local-ai-gaming-laptop": "2026-11-02",
     "local-ai-review-replies": "2026-10-27",
-    "review-reply-evidence-audit": "2026-11-05",
+    "review-reply-evidence-audit": "2026-12-18",
 }
 STANDALONE = {"local-ai-gaming-laptop", "review-reply-evidence-audit"}
 

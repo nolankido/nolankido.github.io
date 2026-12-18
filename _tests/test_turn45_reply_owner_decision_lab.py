@@ -122,10 +122,10 @@ class OwnerDecisionLabTests(unittest.TestCase):
     def test_existing_article_date_sections_and_routes_unmodified(self):
         pages = json.loads((ROOT / "_source/pages.json").read_text(encoding="utf-8"))
         p = next(x for x in pages if x["path"] == ROUTE)
-        self.assertEqual((p["date"], p["updated"]), ("2026-10-27", "2026-11-18"))
+        self.assertEqual((p["date"], p["updated"]), ("2026-10-27", "2026-12-18"))
         self.assertIn('"datePublished": "2026-10-27"', self.output)
-        self.assertIn('"dateModified": "2026-11-18"', self.output)
-        self.assertIn("About 14 min read", self.output)
+        self.assertIn('"dateModified": "2026-12-18"', self.output)
+        self.assertIn("About 15 min read", self.output)
         self.assertIn('<link rel="canonical" href="https://nolankido.com' + ROUTE + '">', self.output)
         self.assertEqual(self.source.count('<h2'), 13)
         root = ElementTree.fromstring((ROOT / "sitemap.xml").read_text(encoding="utf-8"))

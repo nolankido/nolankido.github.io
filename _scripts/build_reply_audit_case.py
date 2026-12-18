@@ -23,10 +23,10 @@ OUTPUT = ROOT / "technology/review-reply-evidence-audit/index.html"
 URL = "https://nolankido.com/technology/review-reply-evidence-audit/"
 TITLE = "Checking AI Replies Against the Source | Nolan Kido"
 HEADLINE = "What a second check found in three AI-written replies."
-DESCRIPTION = ("An independent audit of three recorded Gemma replies: factual omissions, "
-               "unauthorized promises, synthetic controls, and human review limits.")
+DESCRIPTION = ("See why a checker flagged a refund but missed a reimbursement and a gift card. "
+               "Compare Nolan Kido’s four test sentences and three archived Gemma replies.")
 PUBLISHED = "2026-11-03"
-MODIFIED = "2026-11-05"
+MODIFIED = "2026-12-18"
 PERSON = "https://nolankido.com/about/#nolan-kido"
 OLD_TITLE = "Local AI Test Results: Timing, Errors & Limits | Nolan Kido"
 OLD_DESCRIPTION = ("Read a documented Gemma test on an Ubuntu CPU runner: per-case timings, "

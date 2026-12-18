@@ -2,7 +2,7 @@
 <section class="section folio-row" aria-labelledby="reply-audit-intro">
   <div class="section-meta"><p class="section-label">Practical AI / Recorded workflow / Separate check</p></div>
   <div class="section-content prose">
-    <h2 id="reply-audit-intro">Can a polished AI reply keep the facts straight?</h2>
+    <h2 id="reply-audit-intro">What did the AI review reply checker miss?</h2>
     <aside class="case-evidence-snapshot" aria-labelledby="reply-snapshot-title">
       <h3 id="reply-snapshot-title">Evidence at a glance</h3>
       <dl>
@@ -11,8 +11,9 @@
         <div><dt>Not established</dt><dd>No new model calls, human approval, production accuracy, customer pilot, or business outcome. <a href="#reply-audit-reproduce">Rerun the narrow check</a>.</dd></div>
       </dl>
     </aside>
-    <p class="intro">A small business should not judge an AI-written customer reply only by whether it sounds courteous. It needs to preserve what a customer actually reported, avoid promising actions nobody authorized, and remain editable until a person approves the final wording. I revisited three publicly recorded Gemma outputs from my Review Reply Writer project and tested them with an independent, narrow checker.</p>
-    <p>The exercise has an important distinction: the three retained model replies really came from a documented October 2026 model run, but the three deliberately corrupted versions were created later as <strong>synthetic negative controls</strong>. This was not another model inference run, a blind benchmark, a paying-customer pilot, or a test of live business outcomes.</p>
+    <p class="intro">In four constructed tests, the checker caught “We will refund the charge.” It missed “We will reimburse the charge” and a gift card offer. It also flagged a warning that quoted a refund claim. <a href="#reply-audit-boundaries">Compare the four sentences</a> with the expected decisions.</p>
+    <p>I tested the checker separately from the model. The original three replies came from an October 2026 Gemma run on fictional customer reviews. I used three deliberately damaged copies as <strong>synthetic negative controls</strong>. The four follow-up sentences test the checker’s blind spots. None of those seven edits or probes was a new model response.</p>
+    <p><strong>How to use this result.</strong> Read the sentence as a customer would. What would the business owe you if you took it literally? Check that commitment against the owner’s policy, even if the software stays silent. <a href="/technology/local-ai-review-replies/#reply-example">Practice removing an unauthorized promise</a> or <a href="/technology/check-ai-answers/#review-ticket-check">try a general fact check</a>.</p>
     <nav class="entry-jumps" aria-label="On this reply evidence audit"><a href="#reply-audit-cases">Compare the reply</a><a href="#reply-audit-source">Evidence</a><a href="#reply-audit-controls">Negative controls</a><a href="#reply-audit-boundaries">Blind spots</a><a href="#reply-audit-reproduce">Reproduce</a><a href="#reply-audit-human">Human decision</a><a href="#reply-audit-cost">Total cost</a></nav>
     <p><a href="/technology/local-ai-review-replies/">Start with the application and its approval workflow</a>. This page examines a separate question: what can a second, independently readable check establish about already recorded outputs?</p>
   </div>

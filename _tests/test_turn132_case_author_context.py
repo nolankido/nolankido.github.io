@@ -16,7 +16,7 @@ import build
 AUTHOR_ROUTE = "/about/#about-evidence-title"
 CASES = {
     "local-ai-review-replies": (
-        "reply-sources", "saved time or helped real customers", "2026-11-18"
+        "reply-sources", "saved time or helped real customers", "2026-12-18"
     ),
     "ai-book-continuity-checker": (
         "continuity-sources", "Preflight's accuracy, author time savings, or paying customers", "2026-11-18"

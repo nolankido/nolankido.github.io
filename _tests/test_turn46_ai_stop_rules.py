@@ -93,6 +93,27 @@ class CrossCaseStopRulesTests(unittest.TestCase):
         cls.public = PUBLIC.read_text(encoding="utf-8")
         cls.worksheet = WORKSHEET.read_text(encoding="utf-8")
 
+    def test_ticket_claims_and_owner_exercise_have_distinct_checks(self):
+        ticket = self.public.split('id="review-ticket-check"', 1)[1].split('</details>', 1)[0]
+        source, key = ticket.split('<details class="worked-example">')
+        for term in ('$18 each', '$4 per order', '$44 including fees', 'refund until Friday'):
+            self.assertIn(term, source)
+        for term in ('Supported.', 'Contradicted.', 'Unresolved.', f'${2 * 18 + 4}', 'nothing about refunds'):
+            self.assertIn(term, key)
+        self.assertIn('href="/technology/local-ai-review-replies/#reply-example"', self.public)
+        case = (ROOT / "technology/local-ai-review-replies/index.html").read_text()
+        self.assertLess(case.index('id="reply-example"'), case.index('id="reply-draft-check"'))
+        draft, edit = case.split('id="reply-draft-check"', 1)[1].split('</details>', 1)[0].split('<summary>')
+        self.assertIn('will refund you today', draft)
+        self.assertIn('approved no refund', draft)
+        self.assertIn('You mentioned seeing two charges', edit)
+        self.assertIn('question about the bill went unanswered', edit)
+        self.assertIn('href="/technology/review-reply-evidence-audit/#reply-audit-boundaries"', edit)
+        audit = (ROOT / "technology/review-reply-evidence-audit/index.html").read_text()
+        self.assertIn('href="/technology/check-ai-answers/#review-ticket-check"', audit)
+        self.assertIn('four follow-up sentences', audit)
+        self.assertIn('None of those seven edits or probes was a new model response', audit)
+
     def test_one_synthesis_and_same_source_rendered_block(self):
         self.assertEqual(failures(self.source), [])
         self.assertEqual(failures(self.public), [])
@@ -163,12 +184,12 @@ class CrossCaseStopRulesTests(unittest.TestCase):
         items = [x for x in pages if x["path"] == "/technology/check-ai-answers/"]
         self.assertEqual(len(items), 1)
         page = items[0]
-        self.assertEqual((page["date"], page["updated"]), ("2026-10-12", "2026-11-20"))
+        self.assertEqual((page["date"], page["updated"]), ("2026-10-12", "2026-12-18"))
         self.assertIn("four-case AI reliability and stop-rule matrix", page["revision"])
         self.assertIn('"datePublished": "2026-10-12"', self.public)
-        self.assertIn('"dateModified": "2026-11-20"', self.public)
-        self.assertIn('article:modified_time" content="2026-11-20"', self.public)
-        self.assertIn('Revision, <time datetime="2026-11-20">November 20, 2026</time>',
+        self.assertIn('"dateModified": "2026-12-18"', self.public)
+        self.assertIn('article:modified_time" content="2026-12-18"', self.public)
+        self.assertIn('Revision, <time datetime="2026-12-18">December 18, 2026</time>',
                       self.public)
         self.assertIn("About 24 min read", self.public)
         self.assertEqual(self.public.count(

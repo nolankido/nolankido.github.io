@@ -32,7 +32,7 @@ CASES = (
         "anchors": ["#reply-audit-source", "#reply-audit-boundaries", "#reply-audit-reproduce"],
         "facts": ["zero targeted flags", "three flags", "two missed unsupported offers",
                   "one quotation flagged in error", "No new model calls, human approval"],
-        "lastmod": "2026-11-05",
+        "lastmod": "2026-12-18",
         "render": build_reply_audit_case.render,
     },
 )

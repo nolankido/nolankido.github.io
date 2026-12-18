@@ -2,10 +2,22 @@
   <div class="section-meta"><p class="section-label">Start with the use</p></div>
   <div class="section-content prose">
     <h2 class="section-title" id="review-start">How do you check an AI-generated answer before using it?</h2>
-    <p class="intro">Pick one claim that could change your action. Check it against evidence outside the AI answer: open the cited passage, recalculate from the original inputs, compare with the source text, or run a test with a known expected result. Mark that claim <strong>supported</strong>, <strong>contradicted</strong>, or <strong>unresolved</strong>. Revise or pause the action when its important claims remain unsupported.</p>
+    <p class="intro">To fact-check an AI answer, pick a claim that could change what you do. Open the original source and compare the exact wording. Recalculate any numbers. Mark each claim <strong>supported</strong>, <strong>contradicted</strong> or <strong>unresolved</strong> before acting.</p>
     <p class="review-quick-action"><a class="button" href="/downloads/ai-answer-quick-check.txt" download>Download the one-page checking checklist (.txt)</a> <span class="small-copy">Plain text for private, offline use. Nothing to submit.</span></p>
-    <p>Before checking, name what you intend to do with the result. A draft you will edit, a figure you will publish, and code you will run need different evidence. Circle the parts that could change an action: a date, amount, promise, instruction, or conclusion. Start there.</p>
-    <p>A second AI answer can suggest questions to investigate. Agreement between answers still leaves you needing evidence outside those answers. This guide gives you six ways to obtain it.</p>
+    <div class="worksheet" id="review-ticket-check">
+      <h3>Can you trust the total on this AI answer?</h3>
+      <p><strong>Fictional box office notice.</strong> “Saturday tickets cost $18 each. Add $4 per order. Doors open at 6 p.m.”</p>
+      <p><strong>Sample AI answer.</strong> “Doors open at 6. Two tickets cost $44 including fees. You can get a refund until Friday.”</p>
+      <details class="worked-example">
+        <summary>Check all three claims before buying</summary>
+        <div class="prose">
+          <p><strong>Supported.</strong> The notice confirms the doors open at 6 p.m.</p>
+          <p><strong>Contradicted.</strong> Two tickets cost $36. Add the $4 fee once per order for a total of <strong>$40</strong>. The draft charged the fee twice.</p>
+          <p><strong>Unresolved.</strong> The notice says nothing about refunds. Check the seller’s cancellation terms before buying if you need that option.</p>
+        </div>
+      </details>
+    </div>
+    <p>Another chatbot agreeing is not independent evidence. For a <a href="/technology/check-ai-summary/">summary, compare each claim with the source</a>. For <a href="/technology/checking-ai-website-changes/#release-decision">code, test the changed behavior</a>. For a <a href="/technology/local-ai-review-replies/#reply-example">customer reply, verify who authorized the promise</a>.</p>
     <p class="small-copy"><strong>Want a source-to-claim example?</strong> <a href="#review-search-advice">Check a claim about Google's AI Overviews against Google's published requirements</a>, then decide which parts can be repeated and which remain unproved.</p>
     <p class="small-copy"><strong>Want a numerical claim check?</strong> <a href="#review-poker-solver-claim">Audit a fictional AI poker answer about a 10 BB tournament bubble call</a>, where a correct pot-odds fraction does not settle the decision.</p>
     <p class="small-copy"><strong>Should you proceed or stop?</strong> <a href="#review-stop-rules">Compare four source-backed AI stop rules</a> before using a checked claim, publishing a draft, or approving a tool's action.</p>
