@@ -77,8 +77,38 @@ html:has(.course-first-pass),html:has(.course-final),html:has(.course-tool-menu)
 #practice-tools { scroll-margin-top:160px; }
 @media print { .course-tool-menu { border:0; } .course-tool-choices > li { background:white; } }
 
-.course-entry-actions { margin:20px 0; }
-.course-entry-actions .button { white-space:normal; }
+.page-poker-free-poker-learning-path .page-hero { padding-block:26px 30px; }
+.page-poker-free-poker-learning-path .page-kicker { margin-bottom:12px; }
+.course-welcome { display:grid; gap:clamp(24px,4vw,60px); align-items:start; }
+.course-welcome > * { min-width:0; overflow-wrap:anywhere; }
+.course-welcome .page-title { font-size:clamp(1.78rem,3.25vw,3.05rem); line-height:1.04; text-wrap:balance; }
+.course-promise { max-width:45ch; text-wrap:balance; margin:18px 0 22px; font:1.23rem/1.5 var(--serif); }
+.course-entry-actions { display:grid; grid-template-columns:auto auto; justify-content:start; gap:6px 22px; }
+.course-entry-actions .button { grid-column:1/-1; justify-self:start; gap:26px; padding:14px 22px; font:700 1rem/1.3 var(--sans); white-space:normal; }
+.course-entry-actions .text-link { justify-content:start; }
+.course-terms { margin:4px 0 0; font:.87rem/1.55 var(--sans); color:var(--ink-soft); }
+.course-syllabus { padding:20px 24px 10px; background:var(--panel); border-top:3px solid var(--green); }
+.course-syllabus p { margin-bottom:9px; font:700 1.18rem/1.4 var(--sans); letter-spacing:-.025em; }
+.course-syllabus ol { padding:0; margin:0; list-style:none; }
+.course-syllabus a { display:flex; align-items:center; gap:15px; padding:10px 0; min-height:46px; font:600 .95rem/1.4 var(--sans); text-decoration:none; border-top:1px solid #b7c2b5; }
+.course-syllabus li a::after { content:""; margin-left:auto; flex:none; width:6px; height:6px; border:solid var(--ink-soft); border-width:1px 1px 0 0; transform:rotate(45deg); }
+.course-syllabus li span { flex:none; white-space:nowrap; color:var(--ink-soft); font:.85rem/1.4 var(--mono); }
+.course-syllabus .course-syllabus-finish { justify-content:space-between; font-size:.88rem; color:var(--green); }
+.course-syllabus a:hover,.course-syllabus a:focus-visible { text-decoration:underline; text-underline-offset:4px; }
+.course-welcome a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+@media(min-width:1050px) {
+  .course-welcome { grid-template-columns:1.12fr 1fr; align-items:center; }
+}
+@media(max-width:600px) {
+  .page-poker-free-poker-learning-path .page-hero { padding-block:14px 20px; }
+  .course-welcome .page-title { font-size:clamp(1.75rem,8.25vw,2.35rem); }
+  .course-promise { font-size:1.08rem; margin:12px 0 16px; }
+  .course-entry-actions { gap:3px 14px; justify-content:stretch; }
+  .course-entry-actions .button { justify-self:stretch; }
+  .course-entry-actions .text-link { font-size:.81rem; }
+  .course-syllabus { padding:16px 16px 8px; }
+}
+@media print { .course-welcome { display:block; } .course-syllabus { break-inside:avoid; } }
 
 /* Native six-seat maps retain clockwise document order at every width. */
 .course-position-map { margin:24px 0; }
@@ -107,3 +137,93 @@ html:has(.course-first-pass),html:has(.course-final),html:has(.course-tool-menu)
 .course-position-note { font:1rem/1.6 var(--sans); }
 @media(max-width:420px) { .course-position-seat { padding:10px 7px; font-size:.875rem; } }
 @media print { .course-position-map { break-inside:avoid; } .course-position-seat,.course-position-felt,.course-position-orders > div { background:white; } .course-position-seat.is-you { border:2px solid black; } }
+
+#river-math[hidden] { display:none; }
+#river-math fieldset { margin:18px 0; min-width:0; padding:16px 0 0; border:0; border-top:1px solid var(--line-dark); }
+#river-math legend { padding:0 12px 0 0; font:700 1.05rem/1.5 var(--sans); }
+#river-math .river-givens { margin:0 0 12px; font:600 .92rem/1.6 var(--sans); }
+.river-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:14px; align-items:end; }
+.river-fields label { min-width:0; font:600 .92rem/1.5 var(--sans); }
+.river-fields :is(input,select) { display:block; width:100%; min-width:0; min-height:44px; margin-top:6px; border:1px solid var(--line-dark); padding:8px; color:var(--basalt); background:white; font:1rem/1.4 var(--sans); }
+#river-math button { margin:14px 0; min-height:44px; padding:10px 14px; font:600 .95rem/1.5 var(--sans); cursor:pointer; border:1px solid var(--basalt); background:var(--basalt); color:var(--paper-light); }
+#river-math [data-river-clear] { color:var(--basalt); background:transparent; }
+#river-math :focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+#river-math [role="status"]:not(:empty) { margin:0; padding:12px 14px; border-left:3px solid var(--red); background:var(--panel); font:1rem/1.5 var(--sans); }
+#river-math [data-correct] [role="status"] { border-color:var(--basalt); }
+@media print { #river-math { display:none!important; } }
+
+/* First visit. The action labels double as native answer disclosures. */
+.course-starter { margin:20px 0 44px; padding:clamp(14px,3vw,30px); border:1px solid var(--line-dark); border-top:3px solid var(--green); background:var(--paper-light); overflow-wrap:anywhere; }
+.course-starter [hidden] { display:none!important; }
+.course-starter :is(#first-decisions-start,h3) { scroll-margin-top:0; }
+.course-starter #first-decisions-start { margin:0 0 12px; font-size:clamp(1.55rem,3vw,2.15rem); line-height:1.15; }
+.course-starter p { margin:0 0 16px; font:1.08rem/1.5 var(--serif); }
+.course-starter .starter-goal { font:1rem/1.5 var(--sans); color:var(--ink-soft); }
+.course-starter .starter-step h3 { margin:18px 0 10px; font:700 1.22rem/1.35 var(--sans); letter-spacing:-.02em; }
+.starter-step h3 span { display:block; color:var(--red); font:500 .8rem/1.6 var(--mono); letter-spacing:.05em; text-transform:uppercase; }
+.starter-step dl { display:grid; grid-template-columns:1fr 1fr; gap:1px; margin:14px 0; background:var(--line); }
+.starter-step dl div { display:flex; flex-direction:column; justify-content:space-between; gap:6px; padding:12px; background:var(--panel); }
+.starter-step dt { font:500 .87rem/1.4 var(--sans); }
+.starter-step dd { margin:0; font:700 1.28rem/1.3 var(--sans); }
+.starter-step > details { margin:8px 0; border:1px solid var(--line-dark); background:var(--paper-light); }
+.starter-step summary { cursor:pointer; padding:12px 14px; min-height:46px; font:600 1rem/1.45 var(--sans); }
+.starter-step summary:hover { background:var(--panel); }
+.starter-step > details[open] { border-left:4px solid var(--red); }
+.starter-step > details[data-match][open] { border-left-color:var(--green); background:var(--panel); }
+.starter-step > details > div { padding:0 14px 14px; }
+.starter-step p:last-child { margin-bottom:0; }
+.starter-recall summary { padding-inline:0; text-decoration:underline; }
+.course-starter nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 14px; margin-top:14px; }
+.course-starter button,.course-starter nav a { display:inline-flex; align-items:center; min-height:44px; background:transparent; border:0; padding:6px 0; color:var(--basalt); font:600 .93rem/1.45 var(--sans); cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+.course-starter [data-advance] { padding:10px 16px; background:var(--basalt); color:var(--paper-light); text-decoration:none; }
+.course-starter :is(summary,button,a):focus-visible { outline:3px solid var(--red); outline-offset:2px; }
+@media print {
+  .course-starter .starter-step[hidden],.starter-step details > div { display:block!important; }
+  .starter-step details::details-content { content-visibility:visible!important; }
+  .starter-step details { break-inside:avoid; }
+  /* Use the loaded text face when printing previously closed explanations. */
+  .starter-step em { font-style:normal; font-weight:700; }
+  .course-starter button,.course-starter nav { display:none!important; }
+}
+
+/* The short lessons lead directly to Hand A. Keep longer study separate. */
+.course-syllabus-note { margin:0 0 15px; font:.96rem/1.45 var(--sans); }
+.course-reference-note,.course-stop { margin:18px 0 26px; padding:16px 20px; background:var(--panel); border-left:4px solid var(--green); overflow-wrap:anywhere; }
+.course-stop > strong { font:700 1.17rem/1.4 var(--sans); }
+.course-stop p { margin:8px 0 0; }
+.course-reference-note a:focus-visible,.course-stop a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+@media print {
+  .course-after > div,.course-notes > div { display:block!important; }
+  :is(.course-after,.course-notes)::details-content { content-visibility:visible!important; }
+  .course-stop { break-inside:avoid; }
+}
+
+/* The suggested study time includes working through the examples. */
+.course-visits { max-width:32rem; margin-top:14px; border-block:1px solid var(--line-dark); }
+.course-visits summary { min-height:46px; padding:12px 0; cursor:pointer; font:650 1rem/1.4 var(--sans); }
+.course-visits summary:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+#course-visit-plan { scroll-margin-top:44px; outline-offset:6px; }
+.course-first-pass #course-first-pass-title,.course-final #course-hand { scroll-margin-top:12px; }
+.course-visits p { margin:0 0 12px; font:.96rem/1.5 var(--sans); }
+.course-visits a { display:grid; grid-template-columns:1fr auto; gap:5px 12px; padding:12px 0; border-top:1px solid var(--line); text-decoration:none; font:1rem/1.4 var(--sans); }
+.course-visits a strong { text-decoration:underline; text-underline-offset:3px; }
+.course-visits a span { font:500 .88rem/1.5 var(--mono); color:var(--green); }
+.course-visits a small { grid-column:1/-1; font-size:.93rem; color:var(--ink-soft); }
+.course-first-pass .course-pace,.course-final .course-pace { margin:0 0 14px; font:1rem/1.55 var(--sans); color:var(--green); }
+.course-first-pass .course-visit-end { margin:16px 0; padding:14px 16px; border-left:3px solid var(--green); background:var(--panel); font:1rem/1.5 var(--sans); }
+.course-plan-next { display:flex; align-items:center; min-height:44px; font-weight:700; }
+@media print {
+  .course-plan-next { display:none; }
+  .course-visits::details-content { content-visibility:visible!important; }
+  .course-visits > div { display:block!important; }
+  .course-visits,.course-visit-end { break-inside:avoid; }
+}
+
+.course-lesson-attempt .course-hint { margin-bottom:10px; border:0; background:var(--panel); }
+.course-hint + #course-lesson-answer { margin-top:10px; }
+:is(.course-hint,.course-retry) > div { padding:0 18px 12px; }
+:is(.course-hint,.course-retry) details { border-top:1px solid var(--line-dark); }
+:is(.course-hint,.course-retry) details summary { padding:12px 0; }
+:is(.course-hint,.course-retry) p { margin:0 0 12px; }
+
+.course-retry { border-left:4px solid var(--green); }

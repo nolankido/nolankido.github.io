@@ -41,15 +41,29 @@ class CourseRouteTests(unittest.TestCase):
         self.assertEqual(sorted(ordered,key=ids.index),ordered)
         for ident in self.baseline['course_anchors']:
             self.assertEqual(ids.count(ident),1,ident)
-        self.assertEqual(set(ids)-set(self.baseline['course_anchors']),{'practice-tools'})
+        # The later river exercises also have published deep links. Preserve every
+        # one exactly once when rearranging the entrance and the lesson map.
+        added = {
+            'course-visit-plan', 'practice-tools', 'river-practice', 'river-call-self-check', 'river-call-prompt',
+            'river-math', 'check-river-call-models', 'river-raise-retry', 'river-raise-retry-prompt',
+            'check-river-raise-retry', 'river-break-even-prompt', 'check-river-break-even',
+            'plan-river-course-hand-call-comparison-exercise', 'plan-river-price-after-raise-exercise',
+            'plan-river-mixed-pot-share-exercise', 'plan-river-weight-a-tie-exercise',
+            'plan-river-when-a-tie-folds-exercise',
+        }
+        self.assertEqual(set(ids) - set(self.baseline['course_anchors']), added)
+        self.assertEqual(len(ids), len(set(ids)))
         intro=next(e for e in self.doc.iter('div') if 'course-entry-actions' in e.get('class','').split())
         self.assertLess(self.html.index('course-entry-actions'),self.html.index('class="reader-meta"'))
         primary=next(a for a in intro.iter('a') if a.get('class')=='button')
-        self.assertEqual(primary.get('href'),'/poker/first-decisions/')
+        self.assertEqual(primary.get('href'),'#first-decisions-start')
         self.assertIn('#card-basics',[a.get('href') for a in intro.iter('a')])
         course=next(e for e in self.doc.iter('section') if e.get('id')=='beginner-practice')
         self.assertEqual([a.get('href') for h in course.iter('h3') for a in h.iter('a')],['/poker/'+slug+'/' for slug,_ in poker_course.LESSONS])
-        self.assertLess(len(re.sub('<[^>]+>',' ',self.html.split('id="beginner-practice"')[0]).split()),1000)
+        # Count reader content (including all the feedback), excluding schema and site chrome.
+        before_map = self.html.split('<main ', 1)[1].split('id="beginner-practice"', 1)[0]
+        self.assertLess(len(re.sub('<[^>]+>', ' ', before_map).split()), 1000)
+        self.assertLess(before_map.index('class="course-syllabus"'), before_map.index('id="first-decisions-start"'))
 
     def test_optional_menu_and_card_basics_provide_real_continuations(self):
         menu=next(e for e in self.doc.iter('section') if e.get('class')=='course-tool-menu')

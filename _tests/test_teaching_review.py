@@ -27,8 +27,12 @@ class TeachingReviewTests(unittest.TestCase):
     def test_committed_packet_covers_all_tasks_and_keeps_review_pending(self):
         packet.check(ROOT)
         scope = packet.read(ROOT, packet.FOLDER / 'scope.json')
-        self.assertEqual(scope['material_commit'], '8505785a02c2565e3dd97215f8ce7dc63aa6db43')
-        self.assertEqual(len(scope['source_files']), 14)
+        committed = packet.capture(ROOT, scope['material_commit'])
+        self.assertEqual(scope['source_files'], committed['source_files'])
+        self.assertEqual(scope['tda_record'], committed['tda_record'])
+        self.assertEqual(len(scope['source_files']), 18)
+        self.assertIn('poker/beginner-checkpoint/index.html', scope['source_files'])
+        self.assertIn('_source/poker/beginner-learning-path.html', scope['source_files'])
         self.assertEqual(scope['human_review'], 'pending')
         rubric = packet.read(ROOT, packet.FOLDER / 'rubric.json')['skills']
         self.assertEqual([s['id'] for s in rubric], ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'])
@@ -39,6 +43,88 @@ class TeachingReviewTests(unittest.TestCase):
         for task in [f'L{i}-A' for i in range(1, 7)] + [h + '-' + s for h in ['A', 'B'] for s in ['preflop', 'flop', 'turn', 'river']]:
             self.assertIn('### ' + task, exhibits)
         self.assertNotIn('Current selected answer:', exhibits)
+
+    def test_optional_questions_keep_hints_and_answers_in_the_key(self):
+        prompts = (FOLDER / 'packet.md').read_text()
+        key = (FOLDER / 'answer-key.md').read_text()
+        lessons = packet.read(ROOT, '_source/poker/course-lessons.json')['lessons']
+        for i, lesson in enumerate(lessons, 1):
+            attempt = lesson['attempt']
+            self.assertIn(f'### L{i}-R', prompts)
+            self.assertIn(attempt['retry']['prompt'], prompts)
+            for text in [*attempt['hints'], attempt['retry']['answer'], *lesson['terms'].values()]:
+                self.assertIn(text, key)
+                self.assertNotIn(text, prompts)
+            if i % 2 == 0:
+                self.assertIn(f'### V{i // 2}', prompts)
+                for part in lesson['visit_check']['parts']:
+                    self.assertIn(part['prompt'], prompts)
+                    self.assertIn(part['answer'], key)
+                    self.assertNotIn(part['answer'], prompts)
+        for n in (1, 2, 3):
+            self.assertIn(f'### Start-{n}', prompts)
+            self.assertIn(f'## Start-{n}', key)
+        self.assertIn('faced a raise to 9', prompts)
+        self.assertIn('9 − 2 = 7 chips', key)
+        self.assertNotIn('9 − 2 = 7 chips', prompts)
+        self.assertEqual(key.count('### Pot breakdown'), 8)
+        for hand in packet.read(ROOT, '_source/poker/final-hands.json')['hands']:
+            for stop in hand['stops']:
+                self.assertIn(stop['hint'], key)
+                self.assertNotIn(stop['hint'], prompts)
+        for task, solution in [('hand-a-seat', '6 − 2 = 4 more'),
+                               ('hand-b-turn-change', 'king beats the jack'),
+                               ('river-outcomes', '+35 chips, or +1.75 per call'),
+                               ('split-pot', 'Two half pots add up to one full pot'),
+                               ('course-hand-same-share', '−0.70')]:
+            self.assertIn('### ' + task, prompts)
+            self.assertIn('## ' + task, key)
+            self.assertIn(solution, key)
+            self.assertNotIn(solution, prompts)
+
+    def test_optional_exercises_have_independent_evidence(self):
+        rows = {row['task']: row for row in packet.audit(ROOT)['cases']}
+        seat = rows['hand-a-seat']
+        self.assertEqual((seat['pot'], seat['additional_call'], seat['raise_to_six_cost']), (5, 0, 4))
+        turn = rows['hand-b-turn-change']
+        self.assertEqual(turn['candidate_comparisons'], ['weaker', 'impossible'])
+        self.assertEqual((turn['hero_rank'][2], turn['candidate_a_rank'][2]), (13, 11))
+        self.assertEqual([h['net'] for h in rows['river-outcomes']['hands']], [35, -56])
+        split = rows['split-pot']
+        self.assertEqual((split['wins'], split['ties'], split['losses']), (4, 2, 14))
+        self.assertEqual((split['received'], split['paid'], split['net']), (280, 280, 0))
+        self.assertEqual(rows['course-hand-same-share']['net_by_hand'], ['-7/10', '14/25'])
+
+    def test_optional_evidence_rejects_wrong_answers_even_before_fingerprinting(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.copy_material(root)
+            checkpoint = root / packet.CHECKPOINT
+            original = checkpoint.read_text()
+            for old, wrong in [('6 − 2 = 4 more', '6 − 2 = 6 more'),
+                               ('A-K-Q-8-3 beats', 'A-K-J-8-3 beats'),
+                               ('+35 chips, or', '+30 chips, or'),
+                               ('A tie returns 28 chips', 'A tie returns 14 chips'),
+                               ('−0.70</td>', '+0.70</td>')]:
+                with self.subTest(old=old):
+                    checkpoint.write_text(original.replace(old, wrong))
+                    with self.assertRaises(ValueError):
+                        packet.audit(root)
+            checkpoint.write_text(original)
+            card = root / 'downloads/poker-beginner-study-card.txt'
+            answer = packet.CheckpointPanels(original).lines('hand-a-seat-answer')[2]
+            card.write_text(card.read_text() + answer)
+            with self.assertRaisesRegex(ValueError, 'study card'):
+                packet.audit(root)
+
+    def test_checkpoint_changes_invalidate_the_review(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.copy_material(root)
+            checkpoint = root / packet.CHECKPOINT
+            checkpoint.write_text(checkpoint.read_text().replace('king beats the jack', 'changed feedback'))
+            with self.assertRaisesRegex(ValueError, 'Teaching material changed'):
+                packet.check(root)
 
     def test_independent_ranker_handles_categories_ties_and_physical_limits(self):
         fixtures = [
@@ -63,7 +149,14 @@ class TeachingReviewTests(unittest.TestCase):
 
     def test_evidence_exposes_exact_prices_candidates_and_all_ending_stacks(self):
         rows = {r['task']: r for r in packet.audit(ROOT)['cases']}
-        self.assertEqual(len(rows), 28)
+        self.assertEqual(len(rows), 37)
+        self.assertEqual(rows['V1']['category'], 'preflop: no five-card hand')
+        self.assertEqual(rows['V2']['best_rank'], (1, 8, 14, 13, 11))
+        self.assertEqual(rows['V3']['candidate_comparisons'], ['impossible', 'weaker', 'stronger'])
+        comparison = rows['AB-river-price']
+        self.assertEqual(comparison['bet_and_call'], 7)
+        self.assertEqual([(row['pot_before_bet'], row['pot_after_call'], row['break_even_share'])
+                          for row in comparison['hands']], [(21, 35, '1/5'), (28, 42, '1/6')])
         self.assertEqual((rows['A-river']['pot'], rows['A-river']['additional_call'], rows['A-river']['pot_after_call'], rows['A-river']['break_even_share']), (28,7,35,'1/5'))
         self.assertEqual((rows['B-river']['pot'], rows['B-river']['additional_call'], rows['B-river']['pot_after_call'], rows['B-river']['break_even_share']), (42,14,56,'1/4'))
         self.assertEqual(rows['A-showdown']['ending_stacks'], [100,100,100,83,99,118])

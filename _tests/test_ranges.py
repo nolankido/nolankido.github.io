@@ -1,5 +1,6 @@
 """Beginner range teaching correctness and independent preservation of all prior content."""
 from copy import deepcopy
+from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -82,7 +83,7 @@ class RangeTests(unittest.TestCase):
 
     def test_six_native_exercises_and_accessible_cards(self):
         tags = Tags(self.source).items
-        questions = [a for tag, a in tags if tag == 'details']
+        questions = [a for tag, a in tags if tag == 'details' and 'viewer-question' in a.get('class', '').split()]
         self.assertEqual([a['id'] for a in questions], ['check-' + c for c in CHECKS])
         self.assertTrue(all('open' not in a for a in questions))
         self.assertEqual(len([a for tag, a in tags if tag == 'h2']), 8)
@@ -146,6 +147,35 @@ class RangeTests(unittest.TestCase):
                      '0.5 / 3.5 = 1 / 7','-60 / 7','-8.57','including the action history',
                      'do not multiply the same action history','no fees, side pots or tournament-prize effects']:
             self.assertIn(text,self.source)
+
+    def test_weighting_the_same_legal_tie_crosses_the_call_price(self):
+        known = next(a for _, a in Tags(self.source).items if a.get('data-example') == 'known')
+        hole = known['data-hole'].split()
+        board = known['data-board'].split()
+        opponent = ['Kd', 'Qc']
+        self.assertEqual(len(set(hole + board + opponent)), 9)
+        self.assertEqual(best(hole + board), best(opponent + board))
+
+        win_weight = Fraction(1, 2)
+        loss_weight = 3
+        threshold = Fraction(20, 80)
+        shares = [(win_weight + Fraction(tie_weight, 2)) / (win_weight + loss_weight + tie_weight)
+                  for tie_weight in (1, 2)]
+        self.assertLess(shares[0], threshold)
+        self.assertGreater(shares[1], threshold)
+        lesson = self.current_outputs[build.output_path(ROUTE)]
+        panel = next(a for tag, a in Tags(lesson).items if tag == 'details' and a.get('id') == 'check-tie-weight')
+        self.assertNotIn('open', panel)
+        answer = re.search(r'id="check-tie-weight"[^>]*>.*?<div>(.*?)</div>\s*</details>', lesson, re.S)[1]
+        self.assertIn('K-K-Q-9-5', answer)
+        page = next(p for p in build.public_pages() if p['path'] == ROUTE)
+        passage = next(section['text'] for section in build.poker_finder.guide_sections(ROOT, page, {})
+                       if section['anchor'] == 'unequal-weights')
+        self.assertIn('Add K♦ Q♣ to the model', passage)
+        for share in shares:
+            percent = f'{float(share * 100):.1f}%'
+            self.assertIn(percent, answer)
+            self.assertNotIn(percent, passage)
 
     def test_navigation_search_schema_and_exact_live_bytes(self):
         for path in ['poker/turn-and-river-decisions/index.html', 'poker/library/index.html',

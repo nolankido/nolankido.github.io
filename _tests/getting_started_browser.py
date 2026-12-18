@@ -13,6 +13,27 @@ from native_fragment import follow_fragment
 ROUTE='/poker/getting-started/'
 TITLE='Get started with no-limit Texas Hold’em'
 
+def follow_static_fragment(page, link, destination):
+    link.scroll_into_view_if_needed()
+    link.focus()
+    expect(link).to_be_focused()
+    page.keyboard.press('Enter')
+    page.wait_for_url('**' + destination)
+    expect(page.locator(destination)).to_be_in_viewport()
+
+def check_spending_exercise(page, *, scripting=True):
+    follow = follow_fragment if scripting else follow_static_fragment
+    follow(page, page.locator('main table a[href="#cost-check"]'), '#cost-check')
+    exercise = page.locator('section[aria-labelledby="cost-check"]')
+    answer = exercise.locator('details > div')
+    expect(answer).to_be_hidden()
+    exercise.get_by_text('Reveal the two budgets').press('Enter')
+    expect(answer).to_be_visible()
+    expect(answer.locator('li').first).to_contain_text('$5 over the cap')
+    expect(answer.locator('li').nth(1)).to_contain_text('exactly at the cap')
+    expect(answer).to_contain_text('Your one-entry limit still applies')
+    follow(page, answer.get_by_role('link', name='first-session worksheet'), '#checklist')
+
 def main():
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(ROOT)))
     Thread(target=server.serve_forever,daemon=True).start()
@@ -40,6 +61,7 @@ def main():
                 follow_fragment(page, page.locator('.reader-outline').first.locator('a[href="#format"]'), '#format')
                 table=page.locator('.session-table');table.focus();table.press('ArrowRight')
                 if width<768:page.wait_for_function('e=>e.scrollWidth>e.clientWidth && e.scrollLeft>0',arg=table.element_handle())
+                check_spending_exercise(page)
                 follow_fragment(page, page.locator('.reader-outline').first.locator('a[href="#math"]'), '#math')
                 question=page.locator('#price-check').locator('..');explanation=question.locator('details > div')
                 expect(explanation).not_to_be_visible()
@@ -91,15 +113,17 @@ def main():
             expect(page.locator('#price-check').locator('..').locator('details > div')).to_be_visible()
             assert page.locator('main form,main input,main textarea').count()==0
             assert page.evaluate('localStorage.length===0 && sessionStorage.length===0') and context.cookies()==[]
-            nojs=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':950})
+            nojs=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':950},reduced_motion='reduce')
             nojs.route('**/*',lambda r:r.continue_() if urlsplit(r.request.url).hostname=='127.0.0.1' else r.abort())
             static=nojs.new_page();static.goto(origin+ROUTE)
             static.locator('.reader-outline').first.locator('summary').press('Enter')
-            static.locator('.reader-outline').first.locator('a[href="#live"]').press('Enter')
-            expect(static.locator('#live')).to_be_in_viewport()
+            follow_static_fragment(static, static.locator('.reader-outline').first.locator('a[href="#live"]'), '#live')
             static.locator('#chip-check').locator('..').locator('summary').press('Enter')
             expect(static.locator('#chip-check').locator('..').locator('details')).to_have_attribute('open','')
             assert static.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+            static.goto('about:blank')
+            static.goto(origin+ROUTE)
+            check_spending_exercise(static, scripting=False)
             assert not errors,errors;browser.close()
     finally:server.shutdown();server.server_close()
     print('PASS: explained practice, keyboard outline and table scrolling, twelve integrated routes, section search, four widths, text spacing, print, no JavaScript and no data collection.')

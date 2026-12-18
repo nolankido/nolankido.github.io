@@ -41,6 +41,12 @@ My first explanation before checking:
 Compare: https://nolankido.com/poker/first-decisions/#course-lesson-try
 My explanation after checking:
 One difference I can explain with the answer closed:
+TRY ONE CHANGE
+Instead of betting 7 on the flop, your only opponent checks to you. Can you check? What happens if you do?
+What changes and why:
+____________________________________________________________________________
+____________________________________________________________________________
+Check: https://nolankido.com/poker/first-decisions/#course-lesson-retry
 Recall: You face a raise to 9 after posting a big blind of 2. Explain why a call adds 7, not 9.
 Fresh practice: https://nolankido.com/poker/beginner-checkpoint/#situation-one
 My explanation:
@@ -52,6 +58,7 @@ https://nolankido.com/poker/starting-hand-decisions/
 Describe position and earlier action before judging two private cards.
 First pass: Find who still has a turn; Read the earlier action
 SHORT LESSON: EXPLAIN A CHANGED SITUATION
+Earlier example. The first seat, next seat and cutoff fold. You are on the button with queen-jack of spades. The small blind has posted 1 and the big blind 2. Neither blind has taken its initial turn.
 You now sit in the small blind with the same private cards. The first two seats fold, the cutoff raises to 6, and the button calls 6. Your posted small blind is 1. The big blind has not yet acted.
 Your private cards: Qs, Js
 How much more would your call add? Who still has an initial decision after you? Explain two ways this situation differs from the worked example, despite the same private cards.
@@ -59,6 +66,12 @@ My first explanation before checking:
 Compare: https://nolankido.com/poker/starting-hand-decisions/#course-lesson-try
 My explanation after checking:
 One difference I can explain with the answer closed:
+TRY ONE CHANGE
+The cutoff raises to 8 and the button calls 8. You posted 1. What does calling cost?
+What changes and why:
+____________________________________________________________________________
+____________________________________________________________________________
+Check: https://nolankido.com/poker/starting-hand-decisions/#course-lesson-retry
 Recall: Three players fold before the button at a six-player table. Name the two players who still have initial decisions.
 Fresh practice: https://nolankido.com/poker/beginner-checkpoint/#situation-two
 My explanation:
@@ -78,6 +91,12 @@ My first explanation before checking:
 Compare: https://nolankido.com/poker/first-flop-decisions/#course-lesson-try
 My explanation after checking:
 One difference I can explain with the answer closed:
+TRY ONE CHANGE
+Replace the eight of spades with the eight of hearts. What hand do you have now? Can a spade on the turn complete a flush?
+What changes and why:
+____________________________________________________________________________
+____________________________________________________________________________
+Check: https://nolankido.com/poker/first-flop-decisions/#course-lesson-retry
 Recall: You hold two hearts and see two hearts on the flop. Explain why four hearts are a draw rather than a flush.
 Fresh practice: https://nolankido.com/poker/beginner-checkpoint/#situation-three
 My explanation:
@@ -89,6 +108,7 @@ https://nolankido.com/poker/turn-and-river-decisions/
 Rebuild the best five after each new card and distinguish a call price from a reason to call.
 First pass: Rebuild a missed draw; Separate price from hand strength
 SHORT LESSON: EXPLAIN A CHANGED SITUATION
+Assume two players, no fees and no side pots. Count chip value only.
 A different river pot contains 36 before the opponent bets 12. You have paid nothing on the river; a call ends betting under the same assumptions.
 Your private cards: Qs, Js
 Shared river board: Qh, 9s, 4s, 2c, 6d
@@ -97,6 +117,12 @@ My first explanation before checking:
 Compare: https://nolankido.com/poker/turn-and-river-decisions/#course-lesson-try
 My explanation after checking:
 One difference I can explain with the answer closed:
+TRY ONE CHANGE
+The opponent bets 18 into the same pot of 36. What share of the final pot would you need to break even on a call?
+What changes and why:
+____________________________________________________________________________
+____________________________________________________________________________
+Check: https://nolankido.com/poker/turn-and-river-decisions/#course-lesson-retry
 Recall: A river pot is 20 before a bet of 10. A call adds 10 and makes 40. Explain what 10 / 40 = 25% does and does not establish.
 Fresh practice: https://nolankido.com/poker/beginner-checkpoint/#situation-four
 My explanation:
@@ -119,6 +145,12 @@ My first explanation before checking:
 Compare: https://nolankido.com/poker/ranges-for-beginners/#course-lesson-try
 My explanation after checking:
 One difference I can explain with the answer closed:
+TRY ONE CHANGE
+Switch your king of spades to the king of clubs. Which candidate becomes possible, and which becomes impossible?
+What changes and why:
+____________________________________________________________________________
+____________________________________________________________________________
+Check: https://nolankido.com/poker/ranges-for-beginners/#course-lesson-retry
 Recall: You hold the ace of hearts. Explain why the opponent cannot hold that exact card, and why a check does not reveal their other cards.
 Fresh practice: https://nolankido.com/poker/beginner-checkpoint/#situation-five
 My explanation:
@@ -130,6 +162,7 @@ https://nolankido.com/poker/betting-with-a-purpose/
 Say which worse hands might call or better hands might fold, and compare betting with checking.
 First pass: Name the response you want; Explain the purpose without arithmetic
 SHORT LESSON: EXPLAIN A CHANGED SITUATION
+Earlier example. The opponent checks to you. Suppose, for this restricted example, a worse pair of nines always folds to your proposed bet and a better hand of three eights always calls. These are two illustrative candidates, not an estimated range.
 In a different hand, the opponent checks to you last to act. For a proposed bet of 4, suppose the worse eights call and the better jacks also call. No frequency or complete range has been supplied.
 Your private cards: 9h, 8h
 Shared river board: 9c, 7s, 4d, 2c, Js
@@ -140,6 +173,12 @@ My first explanation before checking:
 Compare: https://nolankido.com/poker/betting-with-a-purpose/#course-lesson-try
 My explanation after checking:
 One difference I can explain with the answer closed:
+TRY ONE CHANGE
+The eights now fold. Does betting gain anything against them over checking?
+What changes and why:
+____________________________________________________________________________
+____________________________________________________________________________
+Check: https://nolankido.com/poker/betting-with-a-purpose/#course-lesson-retry
 Recall: Your bet wins when everyone folds. Explain why that ending alone does not show the bet was better than checking.
 Fresh practice: https://nolankido.com/poker/beginner-checkpoint/#situation-six
 My explanation:
@@ -259,6 +298,34 @@ My explanation before the result:
 One thing the result shows; one thing it does not establish:
 Reveal only afterward: https://nolankido.com/poker/beginner-checkpoint/#course-hand-a-ending
 
+HAND A SELF-CHECK
+Explain each round with the answers closed. Mark one box per round.
+Preflop    [ ] On my own    [ ] Try again
+I counted what I would add to call or raise and named who still had a turn.
+Retry https://nolankido.com/poker/beginner-checkpoint/#course-hand-a-preflop-decision
+
+Flop    [ ] On my own    [ ] Try again
+I separated my best five from my draw, explained whether I could check and named a response that would give my bet value.
+Retry https://nolankido.com/poker/beginner-checkpoint/#course-hand-a-flop-decision
+
+Turn    [ ] On my own    [ ] Try again
+I rebuilt my best five, explained what a check leaves unknown and named who would act first on the river.
+Retry https://nolankido.com/poker/beginner-checkpoint/#course-hand-a-turn-decision
+
+River    [ ] On my own    [ ] Try again
+I named my best five, ruled out impossible cards and checked my legal actions. I calculated the break-even share from the call and final pot and named what I still needed to judge the call.
+Retry https://nolankido.com/poker/beginner-checkpoint/#course-hand-a-river-decision
+
+First round to retry: __________    One correction: _________________________
+If you can explain all four on your own, the core course is complete. Hand B is optional.
+
+Optional practice · Take the big blind
+Start a fresh six-player hand with the same ace and ten of hearts. You posted the big blind of 2. The first three players fold, the button calls 2 and the small blind folds after posting 1. There are 5 chips in the pot. Action is on you.
+Can you see the flop without adding chips? How much would you add to raise to 6 instead? If you check, who acts first on the flop, and why?
+My action: ______    Extra chips to raise: ______    First on the flop: ______
+My reason: ___________________________________________________________
+Check https://nolankido.com/poker/beginner-checkpoint/#hand-a-seat-answer
+
 Hand B: return later from the small blind
 Your cards: Kh Qh
 
@@ -284,12 +351,18 @@ Turn
 Scripted continuation: you call 7. The pot is 28. The turn is the five of hearts, and you act first. No one has bet this round.
 Board so far: Qd 8h 3h 5h
 Pot now: 28; your chips paid this round: 0; wager to match: 0
-A possible worse caller: Jh Th
-A possible better caller: Ah Jh
-Name your best five now. Compare the two possible holdings with yours. If both would call a proposed bet, does naming the worse caller alone establish a good value bet? What else would you compare with checking?
+Candidate A: Jh Th
+Candidate B: Ah Jh
+Name your best five. For each candidate, list their best five and compare them with yours. Suppose your opponent would call with either holding. What else would you need to compare betting with checking?
 My first explanation:
 One correction after comparing:
 Compare: https://nolankido.com/poker/beginner-checkpoint/#course-hand-b-turn-answer
+
+OPTIONAL · CHANGE ONE TURN CARD
+For this exercise only, replace the five of hearts on the turn with the ace of hearts. Which candidate is now impossible? Compare your best five with the remaining candidate’s. Which card decides it?
+My comparison: ________________________
+Check https://nolankido.com/poker/beginner-checkpoint/#hand-b-turn-change-answer
+Return to the original five of hearts before continuing to the river.
 
 River
 Scripted continuation: you check the turn and the cutoff checks behind. The river is the two of spades. You check; the cutoff bets 14 into the pot of 28. It is your turn again.
@@ -307,7 +380,132 @@ My explanation before the result:
 One thing the result shows; one thing it does not establish:
 Reveal only afterward: https://nolankido.com/poker/beginner-checkpoint/#course-hand-b-ending
 
+AFTER BOTH HANDS · 20 RIVER CALLS
+Imagine 20 versions of each river decision. Keep the original bets and vary the opponent’s cards. Assume no ties or fees. The win counts below are invented for practice.
+Hand A · The pot holds 28 chips including the bet. Calling costs 7. You win 5 times and lose 15.
+Hand B · The pot holds 42 chips including the bet. Calling costs 14. You win 4 times and lose 16.
+Compared with folding every time, how many chips would each set of calls gain or lose? How does that compare with the two scripted showdowns?
+Hand A    Gains ______    Losses ______    Total versus folding ______
+Hand B    Gains ______    Losses ______    Total versus folding ______
+What can one showdown tell me? ____________________________________
+Check https://nolankido.com/poker/beginner-checkpoint/#river-outcomes-answer
+
+TRY A NEW RIVER · SPLIT POTS
+Keep Hand B’s price but use these new cards. The pot holds 42 chips including the bet. Calling costs 14 and ends the hand. Two players remain, with no fees or side pots. Imagine 20 deals with this board and your cards fixed. Your opponent holds just one of A, B or C each time. The counts are invented for practice.
+Your cards    Qh Js
+Shared board    Kc Kd 9s 4h 2c
+A · 4 times    Qs Tc
+B · 2 times    Qs Jd
+C · 14 times    As Ts
+Which holding do you beat, which ties you and which beats you? Name the five cards that play.
+My reasoning: _________________________________________________
+Check https://nolankido.com/poker/beginner-checkpoint/#split-pot-1
+
+How much do you receive in a tie? After paying for all 20 calls, are you ahead, behind or even compared with folding?
+My reasoning: _________________________________________________
+Check https://nolankido.com/poker/beginner-checkpoint/#split-pot-2
+
+COMPARE THE TWO RIVER CALL PRICES
+Try this after Hand B.
+Start the river with 21 counters in Hand A’s pot and 28 in Hand B’s. In this exercise the opponent bets 7 counters in each hand, and calling ends the betting. How much of the final pot must you expect to win to break even in each hand? Explain what changes even though both calls cost the same.
+Hand A’s break-even share:
+Hand B’s break-even share:
+What made the prices differ:
+Compare: https://nolankido.com/poker/beginner-checkpoint/#course-hand-call-comparison
+Practice a river call after a raise at https://nolankido.com/poker/practice-room/#price-after-raise
+
+TRY THE SAME EXPECTED SHARE IN BOTH HANDS
+Hand A starts the river with 21 chips in the pot and Hand B starts with 28. In each hand your only opponent bets 7 chips. Calling costs 7 chips and ends the betting. There are no fees or side pots. Assume your expected share of each final pot is 18%, including any ties. How many chips does each call gain or lose on average compared with folding? Explain why the answers differ.
+Hand A    Final pot ______    Average return ______    Gain or loss ______
+Hand B    Final pot ______    Average return ______    Gain or loss ______
+Why the same share leads to different answers:
+Compare: https://nolankido.com/poker/beginner-checkpoint/#course-hand-same-share
+
 Without looking, I could explain:
 One repair and the section to revisit:
 On my later attempt, what changed:
 These are self-check notes, not a skill score. No answers are sent to the website.
+
+FIVE RIVER EXERCISES
+Give your reason before opening each answer.
+
+1. Compare two river call prices
+https://nolankido.com/poker/beginner-checkpoint/#course-hand-call-comparison
+
+2. Price a call after a raise
+https://nolankido.com/poker/practice-room/#price-after-raise
+
+3. Count wins and ties in a river call
+https://nolankido.com/poker/turn-and-river-decisions/#mixed-pot-share
+
+4. Change the weight of a tying hand
+https://nolankido.com/poker/ranges-for-beginners/#weight-a-tie
+
+5. Compare betting and checking against a tying hand
+https://nolankido.com/poker/betting-with-a-purpose/#when-a-tie-folds
+
+One assumption that changed my answer ____________________
+The exercise I want to retry ____________________
+
+RIVER SELF-CHECK
+
+Try this with the worked examples closed. You’re heads-up on the river with
+14 chips in the pot. You bet 6, and your opponent raises to 18. Calling ends
+the betting. There are no fees or side pots, and a tie splits the pot
+equally.
+
+Use two fictional models of the opponent’s raising range. In model A, the
+weights are 1 for hands you beat, 2 for hands you tie and 7 for hands you
+lose to. In model B, give the tying hands weight 4 and keep the other
+weights fixed.
+
+How many more chips must you call, and what share of the final pot breaks
+even? For each model, work out the share you expect and how many chips
+calling gains or loses on average compared with folding. Explain why the two
+models give different answers.
+
+Extra chips to call __________________________________________
+Final pot after calling ______________________________________
+Break-even share _____________________________________________
+
+Model A expected share _______________________________________
+Model A chip gain or loss compared with folding ______________
+
+Model B expected share _______________________________________
+Model B chip gain or loss compared with folding ______________
+
+Why the models give different answers
+____________________________________________________________________________
+____________________________________________________________________________
+
+Check your reasoning online
+https://nolankido.com/poker/free-poker-learning-path/#river-call-self-check
+
+RETRY WITH A LARGER RAISE
+
+You’re heads-up on the river with 14 chips in the pot. You bet 6. Compare a
+raise to 18 with a raise to 22. Calling ends the betting. There are no fees
+or side pots, and a tie splits the pot equally.
+
+Use model B for both raises. Give weight 1 to hands you beat, 4 to hands you
+tie and 7 to hands you lose to. For each raise, find the extra chips to call
+and the final pot. Compare your expected share with the break-even share.
+How much does calling gain or lose on average compared with folding?
+
+Model B expected share for both raises _______________________
+Raise to 18    Extra to call ______    Final pot ______
+Break-even share ______    Gain or loss compared with folding ______
+
+Raise to 22    Extra to call ______    Final pot ______
+Break-even share ______    Gain or loss compared with folding ______
+
+Which raise total between 18 and 22 makes calling exactly break even? Keep
+the starting pot, your bet and model B’s weights fixed. Try one whole-chip
+increase at a time.
+
+Raise to ______    Extra to call ______    Final pot ______
+How I know the call breaks even
+____________________________________________________________________________
+
+Check the retry online
+https://nolankido.com/poker/free-poker-learning-path/#river-raise-retry
