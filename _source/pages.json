@@ -1655,14 +1655,14 @@
     "section": "technology",
     "path": "/technology/ai-book-continuity-checker/",
     "title": "Using AI to check continuity across a book series.",
-    "seo_title": "AI Book Continuity Checker: Preflight Case | Nolan Kido",
-    "description": "Can AI find book continuity errors? Nolan Kido's Preflight test found 8 of 20 planted changes after rescoring. See its misses and a free author review log.",
+    "seo_title": "AI Book Continuity Checker: How to Verify Flags | Nolan Kido",
+    "description": "Check AI continuity flags against two manuscript excerpts. Try a free editorial log and see why Preflight found 8 of 20 planted changes after rescoring.",
     "kicker": "Technology / AI for creative work",
     "source": "technology/ai-book-continuity-checker.html",
     "date": "2026-10-27",
     "evidence_article": true,
-    "updated": "2026-11-18",
-    "revision": "Added an answer-first assessment of the Holmes benchmark and a practical source-first editorial decision log, with links from Technology and Creative Work."
+    "updated": "2026-12-18",
+    "revision": "Added a fictional boarding pass exercise for checking three continuity flags against two manuscript excerpts."
   },
   {
     "id": "dinner-on-time",

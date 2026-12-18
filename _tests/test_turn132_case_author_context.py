@@ -19,7 +19,7 @@ CASES = {
         "reply-sources", "saved time or helped real customers", "2026-12-18"
     ),
     "ai-book-continuity-checker": (
-        "continuity-sources", "Preflight's accuracy, author time savings, or paying customers", "2026-11-18"
+        "continuity-sources", "Preflight's accuracy, author time savings, or paying customers", "2026-12-18"
     ),
     "ai-poker-video-evidence": (
         "poker-ai-reuse", "does not certify a current video cut", "2026-12-16"
