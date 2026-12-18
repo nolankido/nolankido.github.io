@@ -26,6 +26,17 @@ def enter(page, locator):
     page.keyboard.press('Enter')
 
 
+def checkpoint_from_overview(page, origin):
+    page.goto(origin + '/poker/free-poker-learning-path/')
+    review = page.locator('[data-extra="review"]')
+    link = review.locator('#beginner-next-step a[href="' + ROUTE + '"]')
+    expect(link).to_be_hidden()
+    enter(page, review.locator(':scope > summary'))
+    expect(link).to_be_visible()
+    enter(page, link)
+    expect(page).to_have_url(origin + ROUTE)
+
+
 def repair_retries(page, origin, report):
     for width in (320, 1440):
         page.set_viewport_size({'width': width, 'height': 900})
@@ -456,9 +467,7 @@ def main():
                 link=page.locator('aside[aria-labelledby="beginner-checkpoint-invite"] a[href="'+ROUTE+'"]')
                 link.focus();page.keyboard.press('Enter');expect(page).to_have_url(origin+ROUTE)
                 report['lesson_arrivals']+=1
-            page.goto(origin+'/poker/free-poker-learning-path/')
-            link=page.locator('#beginner-next-step a[href="'+ROUTE+'"]')
-            link.focus();page.keyboard.press('Enter');expect(page).to_have_url(origin+ROUTE)
+            checkpoint_from_overview(page, origin)
             report['lesson_arrivals']+=1
             repair_retries(page, origin, report)
             retry_to_hand_a(page, origin, report)
@@ -490,9 +499,8 @@ def main():
             review_and_retry(page, origin, report, 'ab')
             offline=browser.new_context(java_script_enabled=False,accept_downloads=True,viewport={'width':390,'height':900})
             offline.route('**/*',lambda r:r.continue_() if urlsplit(r.request.url).hostname=='127.0.0.1' else r.abort())
-            static=offline.new_page();static.goto(origin+'/poker/free-poker-learning-path/')
-            static.locator('#beginner-next-step a[href="'+ROUTE+'"]').focus();static.keyboard.press('Enter')
-            expect(static).to_have_url(origin+ROUTE)
+            static = offline.new_page()
+            checkpoint_from_overview(static, origin)
             final_hands(static,report)
             review_and_retry(static, origin, report, 'ab')
             repair_retries(static, origin, report)
