@@ -21,7 +21,8 @@ FOLDER = Path('_reports/poker-teaching-review')
 SLUGS = ('first-decisions', 'starting-hand-decisions', 'first-flop-decisions',
          'turn-and-river-decisions', 'ranges-for-beginners', 'betting-with-a-purpose')
 CHECKPOINT = 'poker/beginner-checkpoint/index.html'
-INPUTS = (CHECKPOINT, '_source/poker/beginner-course.json', '_source/poker/course-lessons.json',
+INPUTS = (CHECKPOINT, 'downloads/poker-hand-a.html', 'downloads/poker-beginner-study-card.txt',
+          '_source/poker/beginner-course.json', '_source/poker/course-lessons.json',
           '_source/poker/final-hands.json', '_source/poker/free-poker-learning-path.html',
           '_source/poker/beginner-checkpoint.html', '_source/poker/beginner-learning-path.html',
           '_scripts/poker_course.py',
@@ -193,7 +194,9 @@ def audit(root):
         final_pot = pot + bet + bet
         comparison_rows.append({'hand': hand['id'].upper(), 'pot_before_bet': pot,
                                 'pot_after_call': final_pot, 'break_even_share': str(Fraction(bet, final_pot))})
-    rows.append({'task': 'AB-river-price', 'bet_and_call': bet, 'hands': comparison_rows})
+    prices = {'task': 'AB-river-price', 'bet_and_call': bet, 'hands': comparison_rows}
+    rows.append(prices)
+    rows.extend(optional_practice(root, hands, prices))
     guided = read(root, '_source/poker/beginner-course.json')['hand']
     if len(set(guided['hero'] + guided['opponent'] + guided['board'])) != 9:
         raise ValueError('Duplicate guided-hand cards')
@@ -217,7 +220,7 @@ def audit(root):
         rows.append(row)
     return {'status': 'mechanical cross-check only; human review pending', 'cases': rows,
             'limits': ['Prose numbers, legal-action wording and pedagogy require reviewer inspection.',
-                       'Candidate comparisons treat holdings as separate alternatives, without frequencies.',
+                       'Only split-pot candidate counts are weighted, using the supplied fictional frequencies.',
                        'No equity model, solver result, learner outcome or optimal-action grade is computed.']}
 
 
@@ -352,14 +355,121 @@ def opening_exhibits(root, packet, key):
     packet += ['### Start-recall', '', recall[1], '']
 
 
+def optional_practice(root, hands, prices):
+    """Recalculate the five fixed examples independently of the teaching renderers."""
+    source = (root / CHECKPOINT).read_text(encoding='utf-8')
+    panels = CheckpointPanels(source)
+
+    def require(anchor, *parts):
+        text = ' '.join(panels.lines(anchor))
+        for part in parts:
+            if part not in text:
+                raise ValueError(f'{anchor}: recheck example against {part!r}')
+
+    seat = 'hand-a-seat'
+    offline = (root / 'downloads/poker-hand-a.html').read_text(encoding='utf-8')
+    saved = CheckpointPanels(offline)
+    card = (root / 'downloads/poker-beginner-study-card.txt').read_text(encoding='utf-8')
+    printed = offline.split('<div class="print-only">', 1)[-1]
+    for anchor in (seat, seat + '-answer'):
+        if panels.lines(anchor) != saved.lines(anchor):
+            raise ValueError(f'{anchor}: offline exercise differs from checkpoint')
+        for line in filter(None, panels.lines(anchor)[2:]):
+            if line not in printed or (line in card) != (anchor == seat):
+                raise ValueError(f'{anchor}: check printed exercise and study card')
+    require(seat, 'big blind of 2', 'first three players fold, the button calls 2',
+            'small blind folds after posting 1', 'raise to 6')
+    button, small, big = 2, 1, 2
+    pot = button + small + big
+    owed, extra = button - big, 6 - big
+    require(seat, f'{pot} chips in the pot')
+    require(seat + '-answer', f'owe {button} − {big} = {owed}', f'6 − {big} = {extra} more',
+            'you act again first on the flop')
+    yield dict(task=seat, pot=pot, additional_call=owed, raise_to_six_cost=extra,
+               active_clockwise_after_button=['big blind', 'button'])
+
+    def cards(anchor, label):
+        line, = [line for line in panels.lines(anchor) if line.startswith(label + ' ')]
+        return line[len(label):].translate(str.maketrans('♠♥♦♣', 'shdc')).split()
+
+    turn = 'hand-b-turn-change'
+    hero = cards(turn, 'Your cards')
+    board = cards(turn, 'Changed board')
+    if hero != hands[1]['hero'] or board != hands[1]['board'][:3] + ['Ah']:
+        raise ValueError('Changed turn must replace only the fourth board card')
+    options = [cards(turn, 'Candidate ' + name) for name in 'AB']
+    results = [comparison(hero, board, option) for option in options]
+    ours, theirs = best(hero + board), best(options[0] + board)
+    if results != ['weaker', 'impossible'] or ours[:2] != (5, 14) or theirs[:2] != (5, 14):
+        raise ValueError('Changed turn needs two ace-high flushes and a blocked alternative')
+    def ranks(value):
+        return '-'.join('23456789TJQKA'[rank - 2] for rank in value[1:])
+    require(turn + '-answer', 'Candidate B would need the ace of hearts',
+            f'{ranks(ours)} beats {ranks(theirs)}')
+    yield dict(task=turn, hero_rank=ours, candidate_a_rank=theirs, candidate_comparisons=results)
+
+    outcomes, totals = 'river-outcomes', []
+    for hand, wins in zip(hands, (5, 4), strict=True):
+        river = hand['stops'][-1]
+        pot, cost = sum(river['paid']), river['wager'] - river['street_paid']
+        name, losses = hand['id'].upper(), 20 - wins
+        require(outcomes, f'Hand {name} · The pot holds {pot} chips including the bet. '
+                f'Calling costs {cost}. You win {wins} times and lose {losses}.')
+        net = wins * pot - losses * cost
+        require(outcomes + '-answer', f'Hand {name} · {wins} wins × {pot} chips = {wins * pot} gained. '
+                f'{losses} losses × {cost} chips = {losses * cost} lost. Total versus folding = '
+                f'{net:+} chips, or {net / 20:+.2f} per call.')
+        totals.append(dict(hand=name, wins=wins, losses=losses, net=net, per_call=str(Fraction(net, 20))))
+    yield dict(task=outcomes, hands=totals)
+
+    split = 'split-pot'
+    river_b = hands[1]['stops'][-1]
+    pot = sum(river_b['paid'])
+    cost = river_b['wager'] - river_b['street_paid']
+    require(split, f'The pot holds {pot} chips including the bet. Calling costs {cost}', 'Imagine 20 deals')
+    hero, board = cards(split, 'Your cards'), cards(split, 'Shared board')
+    counts = Counter()
+    for name, frequency in zip('ABC', (4, 2, 14), strict=True):
+        option = cards(split, f'{name} · {frequency} times')
+        result = comparison(hero, board, option)
+        if result == 'impossible':
+            raise ValueError('Blocked split-pot candidate')
+        counts[result] += frequency
+    wins, ties, losses = (counts[k] for k in ('weaker', 'tied', 'stronger'))
+    final = pot + cost
+    if final % 2 or (wins, ties, losses) != (4, 2, 14):
+        raise ValueError('Recheck split-pot outcomes and equal division')
+    received = wins * final + ties * (final // 2)
+    paid = (wins + ties + losses) * cost
+    require(split + '-2', f'A tie returns {final // 2} chips',
+            f'You receive {received} chips and pay 20 × {cost} = {paid}.')
+    yield dict(task=split, wins=wins, ties=ties, losses=losses, received=received,
+               paid=paid, net=received - paid, pot_share=str(Fraction(received, 20 * final)))
+
+    share = 'course-hand-same-share'
+    a, b = prices['hands']
+    cost = prices['bet_and_call']
+    setup = (f'Hand A starts the river with {a["pot_before_bet"]} chips in the pot and Hand B starts '
+             f'with {b["pot_before_bet"]}. In each hand your only opponent bets {cost} chips. '
+             f'Calling costs {cost} chips')
+    if setup not in source or 'expected share of each final pot is 18%' not in source:
+        raise ValueError('Recheck the assumed share and river prices')
+    rate = Fraction(18, 100)
+    nets = [rate * row['pot_after_call'] - cost for row in prices['hands']]
+    formatted = ' '.join(f'{float(value):+.2f}'.replace('-', '−') for value in nets)
+    require(share + '-answer', 'Net vs. folding ' + formatted)
+    yield dict(task=share, assumed_share=str(rate), net_by_hand=[str(value) for value in nets])
+
+
 def checkpoint_exhibits(source, panels, packet, key):
     exercises = {
+        'hand-a-seat': ['hand-a-seat-answer'],
         'hand-b-turn-change': ['hand-b-turn-change-answer'],
         'river-outcomes': ['river-outcomes-hint', 'river-outcomes-answer'],
         'split-pot': ['split-pot-1', 'split-pot-2'],
         'course-hand-same-share': ['course-hand-same-share-hint', 'course-hand-same-share-answer'],
     }
-    packet += ['## Additional river and turn practice', '',
+    packet += ['## Additional practice from the blinds to the river', '',
                'Treat each exercise separately. Check the board, bet size and assumed frequencies before carrying numbers into the next task.', '']
     for task, solutions in exercises.items():
         packet += ['### ' + task, '']
@@ -509,7 +619,7 @@ def documents(root, scope):
              '- Were the six full lesson articles, 12 short examples, eight final-hand stops, river price comparison, river call self-check and six guided scenes inspected? List omissions.',
              '- Did you check the three opening decisions, all nine explanations and the recall question?',
              '- List any lesson retries (L1-R through L6-R), glossary entries, hints or combined hands (V1 through V3) left unchecked.',
-             '- Verify the eight pot breakdowns, changed turn, 20 calls, split pots and equal-share comparison. Record missing or incorrect reasoning by task ID.',
+             '- Verify the big blind exercise (hand-a-seat), eight pot breakdowns, changed turn, 20 calls, split pots and equal-share comparison. Record missing or incorrect reasoning by task ID.',
              '- Open material issues:', '- Open teaching issues and proposed treatment:',
              '- Unresolved disagreements:', '- Accept this exact material scope / request revisions / incomplete:',
              '- Reviewer confirmation and date:',

@@ -21,8 +21,9 @@ been supplied. This preparation does not close the cycle's human-review gate.
    and the six-scene guided hand. Solve the six retries (L1-R through L6-R)
    and the two questions in each combined hand (V1 through V3). Check the
    glossary, hints and pot breakdowns in the key. Independently calculate the
-   changed turn, repeated calls, split pots and equal-share exercise. Those
-   four exercises reproduce the draft text and require a reviewer’s arithmetic.
+   big blind exercise, changed turn, repeated calls, split pots and equal-share exercise.
+   Compare your calculations with the five corresponding rows in mechanics.json.
+   Check that the big blind acts first on the flop and explain why.
    The twelve isolated checkpoint situations,
    best-five lab, betting rehearsal, optional practice banks and other guides
    are outside this review's scope.
@@ -60,8 +61,8 @@ conflicts. Playing experience alone does not establish teaching expertise.
 | [reference-text.md](reference-text.md) | Complete plain text of the six source articles, with links to the pinned originals |
 | [answer-key.md](answer-key.md) | Current feedback, repair links, recomputed ranks, candidate comparisons, ledgers and call prices |
 | [review-form.md](review-form.md) | Blank 18-criterion scorecard, issue/disagreement log and final disposition |
-| [scope.json](scope.json) | Material commit, 16 scoped input hashes, current TDA record, review-instrument hashes and packet fingerprint |
-| [mechanics.json](mechanics.json) | 32 reproducible mechanical evidence rows; no human approval or optimal-action score |
+| [scope.json](scope.json) | Material commit, 18 scoped input hashes, current TDA record, review-instrument hashes and packet fingerprint |
+| [mechanics.json](mechanics.json) | 37 reproducible mechanical evidence rows; no human approval or optimal-action score |
 | [rubric.json](rubric.json) | Authored acceptance criteria, misconception checks and cross-task mappings |
 | [build_packet.py](build_packet.py) | Standard-library generator and stale-packet check; no network requests |
 
@@ -73,12 +74,13 @@ conflicts. Playing experience alone does not establish teaching expertise.
 
 - The checkpoint now compares two river calls that cost the same. The final pot is 35 counters in Hand A and 42 in Hand B. [Checkpoint comparison](https://nolankido.com/poker/beginner-checkpoint/#course-hand-call-comparison)
 
-The packet has 18 rubric criteria and 32 mechanical evidence rows. Use the
+The packet has 18 rubric criteria and 37 mechanical evidence rows. Use the
 new blank form for this snapshot. The earlier packet is available in the
 [October release](https://github.com/nolankido/nolankido.github.io/tree/b923b06d4bc67ceb2ff1058262e219c996659c05/_reports/poker-teaching-review).
 
 The scope includes the course configuration, all six article sources, the
-overview and checkpoint sources, the generated checkpoint page and three teaching renderers. It pins the
+overview and checkpoint sources, the generated checkpoint page, the offline
+Hand A file, the study card and three teaching renderers. It pins the
 TDA record separately, so refreshing an unrelated resource review does not
 invalidate this course review. The checkpoint is pinned in full, so even layout changes there require
 a fresh snapshot. Unrelated pages remain outside the teaching scope. The named material commit remains the source of truth for the
@@ -89,7 +91,11 @@ renderers. It recomputes the 12 short examples, three combined hands, eight fina
 showdowns, the river price comparison and six guided scenes. Numeric final-hand fields are checked for
 monotonic contributions, current-round calls, river reconciliation, winner and
 ending-stack conservation. The guided states and ending must preserve 600 counters.
-The checker does not parse prose numbers, judge free-text explanations, estimate
+Five more rows check the optional exercises against selected prompt and answer
+text. The checker compares the online and offline big blind exercise and verifies
+that the study card carries its prompt without the answer. A change to a fixed
+example may require updating the independent assumptions in optional_practice.
+The checker does not verify every prose number, judge free-text explanations, estimate
 opponent frequencies or prove a legal scripted betting sequence solely from
 ledger snapshots. Those are explicit reviewer tasks. No material correction is
 proposed from this bounded cross-check; that is not a human accuracy finding.
@@ -135,7 +141,7 @@ material. Then use its full SHA:
 python _reports/poker-teaching-review/build_packet.py --write --material-commit FULL_COMMIT_SHA
 ```
 
-The writer compares all 16 inputs and the TDA record with that actual Git
+The writer compares all 18 inputs and the TDA record with that actual Git
 revision before naming it. It emits a new fingerprint and a blank, pending
 review form. Do not overwrite the only copy of a completed private review when
 preparing another draft. Check the rubric mappings and generated diffs, then

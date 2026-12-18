@@ -30,7 +30,7 @@ class TeachingReviewTests(unittest.TestCase):
         committed = packet.capture(ROOT, scope['material_commit'])
         self.assertEqual(scope['source_files'], committed['source_files'])
         self.assertEqual(scope['tda_record'], committed['tda_record'])
-        self.assertEqual(len(scope['source_files']), 16)
+        self.assertEqual(len(scope['source_files']), 18)
         self.assertIn('poker/beginner-checkpoint/index.html', scope['source_files'])
         self.assertIn('_source/poker/beginner-learning-path.html', scope['source_files'])
         self.assertEqual(scope['human_review'], 'pending')
@@ -72,7 +72,8 @@ class TeachingReviewTests(unittest.TestCase):
             for stop in hand['stops']:
                 self.assertIn(stop['hint'], key)
                 self.assertNotIn(stop['hint'], prompts)
-        for task, solution in [('hand-b-turn-change', 'king beats the jack'),
+        for task, solution in [('hand-a-seat', '6 − 2 = 4 more'),
+                               ('hand-b-turn-change', 'king beats the jack'),
                                ('river-outcomes', '+35 chips, or +1.75 per call'),
                                ('split-pot', 'Two half pots add up to one full pot'),
                                ('course-hand-same-share', '−0.70')]:
@@ -80,6 +81,41 @@ class TeachingReviewTests(unittest.TestCase):
             self.assertIn('## ' + task, key)
             self.assertIn(solution, key)
             self.assertNotIn(solution, prompts)
+
+    def test_optional_exercises_have_independent_evidence(self):
+        rows = {row['task']: row for row in packet.audit(ROOT)['cases']}
+        seat = rows['hand-a-seat']
+        self.assertEqual((seat['pot'], seat['additional_call'], seat['raise_to_six_cost']), (5, 0, 4))
+        turn = rows['hand-b-turn-change']
+        self.assertEqual(turn['candidate_comparisons'], ['weaker', 'impossible'])
+        self.assertEqual((turn['hero_rank'][2], turn['candidate_a_rank'][2]), (13, 11))
+        self.assertEqual([h['net'] for h in rows['river-outcomes']['hands']], [35, -56])
+        split = rows['split-pot']
+        self.assertEqual((split['wins'], split['ties'], split['losses']), (4, 2, 14))
+        self.assertEqual((split['received'], split['paid'], split['net']), (280, 280, 0))
+        self.assertEqual(rows['course-hand-same-share']['net_by_hand'], ['-7/10', '14/25'])
+
+    def test_optional_evidence_rejects_wrong_answers_even_before_fingerprinting(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.copy_material(root)
+            checkpoint = root / packet.CHECKPOINT
+            original = checkpoint.read_text()
+            for old, wrong in [('6 − 2 = 4 more', '6 − 2 = 6 more'),
+                               ('A-K-Q-8-3 beats', 'A-K-J-8-3 beats'),
+                               ('+35 chips, or', '+30 chips, or'),
+                               ('A tie returns 28 chips', 'A tie returns 14 chips'),
+                               ('−0.70</td>', '+0.70</td>')]:
+                with self.subTest(old=old):
+                    checkpoint.write_text(original.replace(old, wrong))
+                    with self.assertRaises(ValueError):
+                        packet.audit(root)
+            checkpoint.write_text(original)
+            card = root / 'downloads/poker-beginner-study-card.txt'
+            answer = packet.CheckpointPanels(original).lines('hand-a-seat-answer')[2]
+            card.write_text(card.read_text() + answer)
+            with self.assertRaisesRegex(ValueError, 'study card'):
+                packet.audit(root)
 
     def test_checkpoint_changes_invalidate_the_review(self):
         with TemporaryDirectory() as tmp:
@@ -113,7 +149,7 @@ class TeachingReviewTests(unittest.TestCase):
 
     def test_evidence_exposes_exact_prices_candidates_and_all_ending_stacks(self):
         rows = {r['task']: r for r in packet.audit(ROOT)['cases']}
-        self.assertEqual(len(rows), 32)
+        self.assertEqual(len(rows), 37)
         self.assertEqual(rows['V1']['category'], 'preflop: no five-card hand')
         self.assertEqual(rows['V2']['best_rank'], (1, 8, 14, 13, 11))
         self.assertEqual(rows['V3']['candidate_comparisons'], ['impossible', 'weaker', 'stronger'])

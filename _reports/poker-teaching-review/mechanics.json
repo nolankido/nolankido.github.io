@@ -1,5 +1,5 @@
 {
-  "scope_fingerprint": "b0996cdebba1063e8cc9b31cfbcf2a4af47125fc17a7d0ab6199510739e3ed57",
+  "scope_fingerprint": "71bc49c53eb011a633eb5dbbc36f3825d02dfff22ef355dcd23ef9889642b99b",
   "status": "mechanical cross-check only; human review pending",
   "cases": [
     {
@@ -368,6 +368,76 @@
       ]
     },
     {
+      "task": "hand-a-seat",
+      "pot": 5,
+      "additional_call": 0,
+      "raise_to_six_cost": 4,
+      "active_clockwise_after_button": [
+        "big blind",
+        "button"
+      ]
+    },
+    {
+      "task": "hand-b-turn-change",
+      "hero_rank": [
+        5,
+        14,
+        13,
+        12,
+        8,
+        3
+      ],
+      "candidate_a_rank": [
+        5,
+        14,
+        11,
+        10,
+        8,
+        3
+      ],
+      "candidate_comparisons": [
+        "weaker",
+        "impossible"
+      ]
+    },
+    {
+      "task": "river-outcomes",
+      "hands": [
+        {
+          "hand": "A",
+          "wins": 5,
+          "losses": 15,
+          "net": 35,
+          "per_call": "7/4"
+        },
+        {
+          "hand": "B",
+          "wins": 4,
+          "losses": 16,
+          "net": -56,
+          "per_call": "-14/5"
+        }
+      ]
+    },
+    {
+      "task": "split-pot",
+      "wins": 4,
+      "ties": 2,
+      "losses": 14,
+      "received": 280,
+      "paid": 280,
+      "net": 0,
+      "pot_share": "1/4"
+    },
+    {
+      "task": "course-hand-same-share",
+      "assumed_share": "9/50",
+      "net_by_hand": [
+        "-7/10",
+        "14/25"
+      ]
+    },
+    {
       "task": "G-position",
       "pot": 3,
       "best_rank": null,
@@ -446,7 +516,7 @@
   ],
   "limits": [
     "Prose numbers, legal-action wording and pedagogy require reviewer inspection.",
-    "Candidate comparisons treat holdings as separate alternatives, without frequencies.",
+    "Only split-pot candidate counts are weighted, using the supplied fictional frequencies.",
     "No equity model, solver result, learner outcome or optimal-action grade is computed."
   ]
 }
