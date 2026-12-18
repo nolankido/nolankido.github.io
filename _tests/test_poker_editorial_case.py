@@ -48,6 +48,21 @@ class PokerEditorialCaseTests(unittest.TestCase):
         self.assertIn('Its arithmetic was already consistent.', self.case)
         self.assertIn('presentation change, not the discovery of a miscounted pot', self.case)
 
+    def test_chapter_time_is_tied_to_the_archived_cut(self):
+        section = self.case.split('id="ai-poker-chapters">', 1)[1].split('<h2', 1)[0]
+        record = (ROOT / 'poker/episodes/portland-meadows-ep1/index.html').read_text()
+        hand = record.split('id="hand-64o-record"', 1)[1].split('</section>', 1)[0]
+        for phrase in ('version 7', 'near 6:08', 'newer cut'):
+            self.assertIn(phrase, hand)
+            self.assertIn(phrase, section)
+        self.assertIn('13 players remain with 10 paid', hand)
+        self.assertIn('13 left and 10 paid', section)
+        self.assertIn('Leave timestamps blank', section)
+        self.assertIn('href="#ai-poker-chapters"', self.case)
+        self.assertIn('/poker/episodes/portland-meadows-ep1/#hand-64o-record', section)
+        self.assertIn('/technology/ai-poker-video-evidence/#poker-ai-draft', section)
+        self.assertNotIn('watch?v=', section)
+
     def test_case_has_specific_scope_and_no_invented_research_result(self):
         self.assertIn('The page edit is real; the hand is fictional.', self.case)
         self.assertIn('no audience test or improvement in comprehension is claimed', self.case)
