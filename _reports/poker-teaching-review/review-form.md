@@ -1,7 +1,7 @@
 # Blank reviewer response
 
-Material commit: `95cb8ae209a43ef6e87e1aaf082c2dd36b0af7c6`.
-Packet fingerprint: `e1225d4c64455aae233808135a60a3a4c36e7dc6d5e3f820b1bd798344917c44`.
+Material commit: `f02a7f49323a3ed6fe4adefe7a0a232455ac11ff`.
+Packet fingerprint: `f8c4c8bc98e4a11361ddaf28c8adc4116fe9fd85380f6e1cd52347ff77dea3a0`.
 Prepared 2026-12-18 UTC. **Human review: pending.**
 
 Complete a copy outside this public repository. Name and contact details are optional for private coordination; publish only an approved summary.
