@@ -109,7 +109,7 @@ class ReserveCompanionTests(unittest.TestCase):
         ns = {"x": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         urls = [e.text for e in sitemap.findall("./x:url/x:loc", ns)]
         self.assertEqual(urls.count(reserve.URL), 1)
-        self.assertEqual(player_sitemap.MODIFIED, "2026-11-18")
+        self.assertEqual(player_sitemap.MODIFIED, "2026-12-18")
         for name in ("poker/feed.xml", "writing.xml"):
             rss = ET.parse(ROOT / name)
             items = rss.findall("./channel/item")
