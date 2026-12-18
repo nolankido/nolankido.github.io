@@ -36,6 +36,16 @@ html:has(.course-first-pass),html:has(.course-final),html:has(.course-tool-menu)
 .course-lesson-model { margin:24px 0; padding:18px; border-left:3px solid var(--red); background:var(--panel); }
 .course-lesson-model h3 { margin-top:0; }
 .course-lesson-attempt { margin:28px 0; padding-top:8px; border-top:1px solid var(--line-dark); }
+#course-price-practice > div { padding:0 14px 12px; }
+#course-price-practice details { border-top:1px solid var(--line-dark); break-inside:avoid; }
+#course-price-practice details summary { padding:12px 0; }
+#course-price-practice details > div { padding:12px; background:var(--panel); margin-bottom:12px; }
+#course-price-practice details p { margin:0 0 10px; font-size:1rem; }
+#course-price-practice details strong { font:700 1rem/1.5 var(--sans); }
+.pot-parts { display:flex; gap:3px; margin:12px 0; }
+.pot-parts span { flex:1 1 0; padding:9px 0; text-align:center; font:600 .95rem/1.4 var(--sans); border:1px solid var(--line-dark); background:var(--paper-light); }
+.pot-parts span:last-child { background:var(--basalt); color:var(--paper-light); outline:2px solid var(--basalt); outline-offset:-2px; }
+@media print { .pot-parts span:last-child { background:white; color:black; outline:3px double black; } }
 #course-action-practice section { margin-top:20px; padding:14px; background:var(--panel); break-inside:avoid; }
 #course-action-practice h4 { margin:0 0 8px; font:700 1.1rem/1.35 var(--sans); }
 #course-action-practice details { margin-top:8px; border:1px solid var(--line-dark); background:var(--paper-light); }

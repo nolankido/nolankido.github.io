@@ -143,6 +143,21 @@ class ShortLessonTests(unittest.TestCase):
             self.assertEqual(best(hand), best(pool))
             self.assertEqual(best(hand)[0], category)
 
+    def test_river_prices_include_the_call_once_in_each_final_pot(self):
+        doc = html5lib.parse(self.outputs[Path('poker/turn-and-river-decisions/index.html')], namespaceHTMLElements=False)
+        panel = doc.find('.//details[@id="course-price-practice"]')
+        self.assertEqual(panel.get('data-reading-optional'), 'true')
+        self.assertTrue(all('open' not in item.attrib for item in panel.iter('details')))
+        shares = [('16⅔%', Fraction(1, 6)), ('25%', Fraction(1, 4)), ('33⅓%', Fraction(1, 3))]
+        for choice, bet, (label, share) in zip(panel.findall('div/details'), [6, 12, 24], shares, strict=True):
+            self.assertEqual(choice.findtext('summary'), f'Opponent bets {bet} chips')
+            blocks = [int(cell.text) for cell in choice.findall('div/div/span')]
+            self.assertEqual(sum(blocks[:-1]), 24 + bet)
+            self.assertEqual(set(blocks), {bet})
+            self.assertEqual(Fraction(bet, sum(blocks)), share)
+            self.assertEqual(choice.find('div/strong/br').tail, f'{bet} ÷ {sum(blocks)} = {label}')
+            self.assertEqual((24 + bet) - (len(blocks) - 1) * bet, 0)
+
     def test_all_changed_hands_and_draws_match_an_independent_ranker(self):
         expectations = {
             0: [(1, 12, 11, 8, 3), (1, 12, 11, 9, 5)],

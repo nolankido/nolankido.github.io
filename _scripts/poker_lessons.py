@@ -224,6 +224,41 @@ def draw_practice(lesson, cards):
     )
 
 
+def river_price_practice(lesson):
+    """Show the call as one equal part of the final pot in each alternative."""
+    if lesson['slug'] != 'turn-and-river-decisions':
+        return ''
+    pot = 24
+    examples = []
+    for bet, percent in [(6, '16⅔%'), (12, '25%'), (24, '33⅓%')]:
+        current = pot + bet
+        final = current + bet
+        parts = final // bet
+        blocks = ''.join(f'<span>{bet}</span>' for _ in range(parts))
+        examples.append(
+            f'<details><summary>Opponent bets {bet} chips</summary><div>'
+            f'<p>There are {pot} + {bet} = {current} chips in the pot. Your call adds {bet}, making {final}.</p>'
+            f'<div class="pot-parts" aria-hidden="true">{blocks}</div>'
+            f'<p>Your call is the last block. It makes up 1 of {parts} equal parts.</p>'
+            f'<strong>Break-even share<br>{bet} ÷ {final} = {percent}</strong>'
+            '</div></details>'
+        )
+    return (
+        '<details id="course-price-practice" class="poker-details" data-reading-optional="true">'
+        '<summary>Optional practice · How does a bigger bet change the price of a call?</summary><div>'
+        '<p>Keep the same river hand. Start each example with 24 chips in the pot before the bet. '
+        'Only two players remain, calling ends the hand and there are no fees.</p>'
+        '<p>Pick a bet. Predict the final pot and the share you need to break even, then open it to check.</p>'
+        + ''.join(examples) +
+        '<p><strong>Why count your call?</strong> If you win, you get the whole pot back, including your call. '
+        'For the 12-chip bet, one win earns 36 chips after you subtract your call. Three losses cost 12 each, or 36 in total. '
+        'Over those four calls you break even.</p>'
+        '<p>The price tells you how much of the pot you need on average. '
+        'You still need to judge what your opponent could hold to estimate your actual share.</p>'
+        '</div></details>'
+    )
+
+
 def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause):
     terms = lesson['terms']
     glossary = ''.join(f'<dt><strong>{escape(term)}</strong></dt><dd>{escape(definition)}</dd>'
@@ -238,7 +273,8 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<div><dl>' + glossary + '</dl></div></details>'
             '<h3 id="course-lesson-idea">1. Learn one idea</h3><p><strong>' + escape(lesson['idea']) + '</strong></p>' + paragraphs(lesson['teach']) +
             '<section class="course-lesson-model" aria-labelledby="course-lesson-model"><h3 id="course-lesson-model">2. Follow a worked example</h3>' + case_display(lesson['worked'], card_renderer) + paragraphs(lesson['worked']['answer']) + position_orders(lesson['worked'].get('table')) + '</section>'
-            + best_five_practice(lesson, card_renderer) + action_practice(lesson) + draw_practice(lesson, card_renderer) +
+            + best_five_practice(lesson, card_renderer) + action_practice(lesson)
+            + draw_practice(lesson, card_renderer) + river_price_practice(lesson) +
             '<section class="course-lesson-attempt" aria-labelledby="course-lesson-try"><h3 id="course-lesson-try">3. Explain a changed situation</h3>' + case_display(attempt, card_renderer) +
             '<p><strong>Your task:</strong> ' + escape(attempt['prompt']) + '</p><p>Say your explanation or write it on paper before opening the answer.</p>'
             '<details id="course-lesson-hint" class="poker-details course-hint" data-reading-optional="true"><summary>Need a hint?</summary><div>'

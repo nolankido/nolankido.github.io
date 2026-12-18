@@ -253,6 +253,25 @@ def reveal_short_answer(page):
     expect(answer.locator(':scope > div')).to_be_visible()
 
 
+def check_price_practice(page):
+    panel = page.locator('#course-price-practice')
+    toggle = panel.locator(':scope > summary')
+    enter(page, toggle)
+    rows = panel.locator('.pot-parts:visible')
+    expect(rows).to_have_count(0)
+    for count, bet in enumerate([6, 12, 24], 1):
+        enter(page, panel.get_by_text(f'Opponent bets {bet} chips', exact=True))
+        expect(rows).to_have_count(count)
+        expect(rows.last.locator('span')).to_have_count(24 // bet + 2)
+        expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+        reflow(page)
+    enter(page, toggle)
+    expect(rows).to_have_count(0)
+    page.emulate_media(media='print')
+    expect(rows).to_have_count(3)
+    page.emulate_media(media='screen')
+
+
 def check_draw_practice(page):
     panel = page.locator('#course-draw-practice')
     toggle = panel.locator(':scope > summary')
@@ -453,6 +472,8 @@ def main():
                         report['position_maps'] += 1
                     if index == 2:
                         check_draw_practice(page)
+                    if index == 3:
+                        check_price_practice(page)
                     check_hints(page, index)
                     enter(page, first.locator('#course-lesson-answer > summary'))
                     expect(first.locator('#course-lesson-answer > div')).to_be_visible()
@@ -566,6 +587,8 @@ def main():
                     expect(native.locator('#course-lesson-answer > div')).to_be_hidden()
                     if index == 2:
                         check_draw_practice(native)
+                    if index == 3:
+                        check_price_practice(native)
                     check_hints(native, index)
                     enter(native, native.locator('#course-lesson-answer > summary'))
                     expect(native.locator('#course-lesson-answer > div')).to_be_visible()
