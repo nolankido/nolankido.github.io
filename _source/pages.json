@@ -48,8 +48,8 @@
     "description": "Who is Nolan Kido? Explore source-linked practical AI projects, accounting research and tournament poker. AI Works, Human Decides guides the work.",
     "kicker": "About",
     "source": "about.html",
-    "updated": "2026-12-17",
-    "revision": "Added a poker call calculation and three practice checks for AI answers in poker, dinner planning and customer service."
+    "updated": "2026-12-18",
+    "revision": "Organized Nolan Kido’s tournament record, NolanPoker videos, AI examples, software, books and research into a source-linked fact sheet."
   },
   {
     "id": "accounting-research",
