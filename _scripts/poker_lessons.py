@@ -259,6 +259,43 @@ def river_price_practice(lesson):
     )
 
 
+def range_practice(lesson, cards):
+    """Compare independent holdings against the same known river cards."""
+    if lesson['slug'] != 'ranges-for-beginners':
+        return ''
+    private, board = (group['values'] for group in lesson['worked']['cards'])
+    ten, eight, five, three, _ = board
+    cases = [
+        (['8c', '8d'], 'Impossible', [],
+         'The eight of clubs is already on the board. Your opponent cannot hold that exact card.'),
+        (['8h', '8d'], 'You lose', ['8h', '8d', eight, ten, five],
+         'Changing clubs to hearts makes this hand possible. The two private eights and the shared eight make three of a kind, beating your pair.'),
+        (['8s', '7s'], 'You win', ['8s', eight, ten, '7s', five],
+         'Your opponent has a pair of eights. Your pair of tens ranks higher.'),
+        (['Ad', 'Th'], 'You split the pot', ['Th', ten, 'Ad', eight, five],
+         'You both have two tens, an ace, an eight and a five. Different suits do not break the tie.'),
+    ]
+    choices = ''.join(
+        '<details><summary>' + cards(holding) + f'Hand {number}</summary>'
+        '<div class="best-five-result"><strong>' + escape(result) + '</strong>'
+        + ('<p class="range-caption">Opponent’s best five</p>' + cards(best) if best else '') +
+        '<p>' + escape(reason) + '</p></div></details>'
+        for number, (holding, result, best, reason) in enumerate(cases, 1)
+    )
+    return (
+        '<details id="course-range-practice" class="poker-details course-best-five" data-reading-optional="true">'
+        '<summary>Optional practice · Which hands can your opponent hold?</summary><div>'
+        '<strong>Your cards</strong>' + cards(private) + '<strong>Shared river board</strong>' + cards(board) +
+        '<p>Your opponent checks. You have a pair of tens. Test each hand separately. Does it reuse an exact card you can see? '
+        'If it’s possible, would you win, lose or split the pot at showdown?</p>'
+        + choices +
+        '<details><summary>Are the possible hands equally likely?</summary><div>'
+        '<p>We can’t tell. Three possible examples don’t give each a one-in-three chance. Other hands are possible too. '
+        'Seeing your opponent check once doesn’t tell you how often they check with each hand.</p>'
+        '</div></details></div></details>'
+    )
+
+
 def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause):
     terms = lesson['terms']
     glossary = ''.join(f'<dt><strong>{escape(term)}</strong></dt><dd>{escape(definition)}</dd>'
@@ -274,7 +311,8 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<h3 id="course-lesson-idea">1. Learn one idea</h3><p><strong>' + escape(lesson['idea']) + '</strong></p>' + paragraphs(lesson['teach']) +
             '<section class="course-lesson-model" aria-labelledby="course-lesson-model"><h3 id="course-lesson-model">2. Follow a worked example</h3>' + case_display(lesson['worked'], card_renderer) + paragraphs(lesson['worked']['answer']) + position_orders(lesson['worked'].get('table')) + '</section>'
             + best_five_practice(lesson, card_renderer) + action_practice(lesson)
-            + draw_practice(lesson, card_renderer) + river_price_practice(lesson) +
+            + draw_practice(lesson, card_renderer) + river_price_practice(lesson)
+            + range_practice(lesson, card_renderer) +
             '<section class="course-lesson-attempt" aria-labelledby="course-lesson-try"><h3 id="course-lesson-try">3. Explain a changed situation</h3>' + case_display(attempt, card_renderer) +
             '<p><strong>Your task:</strong> ' + escape(attempt['prompt']) + '</p><p>Say your explanation or write it on paper before opening the answer.</p>'
             '<details id="course-lesson-hint" class="poker-details course-hint" data-reading-optional="true"><summary>Need a hint?</summary><div>'

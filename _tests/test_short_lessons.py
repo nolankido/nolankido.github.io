@@ -174,6 +174,40 @@ class ShortLessonTests(unittest.TestCase):
                 known = [c for g in self.lessons[index][key]['cards'] for c in g['values']]
                 self.assertEqual(sum(c[1] == suit for c in known), 4)
 
+    def test_range_practice_checks_card_conflicts_and_each_showdown(self):
+        doc = html5lib.parse(self.outputs[Path('poker/ranges-for-beginners/index.html')], namespaceHTMLElements=False)
+        panel = doc.find('.//details[@id="course-range-practice"]')
+        self.assertEqual(panel.get('data-reading-optional'), 'true')
+        self.assertTrue(all('open' not in item.attrib for item in panel.iter('details')))
+        private, board = [g['values'] for g in self.lessons[4]['worked']['cards']]
+        hero = best(private + board)
+        suits = dict(zip('♠♥♦♣', 'shdc'))
+
+        def read_cards(row):
+            return [c.text + suits[c.findtext('small')] for c in row.findall('span/span')]
+
+        choices = panel.findall('div/details')
+        self.assertEqual(len(choices), 5)
+        results = []
+        for choice in choices[:-1]:
+            holding = read_cards(choice.find('summary/span'))
+            self.assertEqual(len(set(holding)), 2)
+            shown = choice.find('div/span')
+            if set(holding) & set(private + board):
+                self.assertIsNone(shown)
+                result = 'Impossible'
+            else:
+                hand = read_cards(shown)
+                self.assertEqual(len(set(hand)), 5)
+                self.assertTrue(set(hand) <= set(holding + board))
+                opponent = best(holding + board)
+                self.assertEqual(best(hand), opponent)
+                result = 'You win' if hero > opponent else 'You lose' if hero < opponent else 'You split the pot'
+            self.assertEqual(choice.findtext('div/strong'), result)
+            results.append(result)
+        self.assertEqual(results, ['Impossible', 'You lose', 'You win', 'You split the pot'])
+        self.assertIn('one-in-three', choices[-1].findtext('div/p'))
+
     def test_range_candidates_separate_impossible_legal_and_stronger(self):
         for key in ['worked', 'attempt']:
             case = self.lessons[4][key]

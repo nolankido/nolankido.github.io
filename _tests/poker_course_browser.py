@@ -253,6 +253,27 @@ def reveal_short_answer(page):
     expect(answer.locator(':scope > div')).to_be_visible()
 
 
+def check_range_practice(page):
+    panel = page.locator('#course-range-practice')
+    toggle = panel.locator(':scope > summary')
+    enter(page, toggle)
+    answers = panel.locator('details > div:visible')
+    expect(answers).to_have_count(0)
+    labels = ['Impossible', 'You lose', 'You win', 'You split the pot', 'one-in-three']
+    for count, label in enumerate(labels, 1):
+        choice = panel.locator('details').nth(count - 1)
+        enter(page, choice.locator('summary'))
+        expect(answers).to_have_count(count)
+        expect(choice.locator('div').first).to_contain_text(label)
+        expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+        reflow(page)
+    enter(page, toggle)
+    expect(answers).to_have_count(0)
+    page.emulate_media(media='print')
+    expect(answers).to_have_count(5)
+    page.emulate_media(media='screen')
+
+
 def check_price_practice(page):
     panel = page.locator('#course-price-practice')
     toggle = panel.locator(':scope > summary')
@@ -474,6 +495,8 @@ def main():
                         check_draw_practice(page)
                     if index == 3:
                         check_price_practice(page)
+                    if index == 4:
+                        check_range_practice(page)
                     check_hints(page, index)
                     enter(page, first.locator('#course-lesson-answer > summary'))
                     expect(first.locator('#course-lesson-answer > div')).to_be_visible()
@@ -589,6 +612,8 @@ def main():
                         check_draw_practice(native)
                     if index == 3:
                         check_price_practice(native)
+                    if index == 4:
+                        check_range_practice(native)
                     check_hints(native, index)
                     enter(native, native.locator('#course-lesson-answer > summary'))
                     expect(native.locator('#course-lesson-answer > div')).to_be_visible()
