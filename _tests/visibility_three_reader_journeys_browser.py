@@ -70,6 +70,8 @@ def read_resource(base, route):
 
 
 def check_reflow(page, route, width):
+    page.wait_for_load_state('load')
+    page.evaluate('document.fonts.ready')
     state = page.evaluate('''() => ({
       viewport: innerWidth,
       scroll: document.documentElement.scrollWidth,
@@ -127,7 +129,7 @@ def main():
                             check_reflow(page, '/', width)
                             keyboard_open(
                                 page,
-                                f'main a[href="{CASE}"]',
+                                f'main [data-home-choice="inspect"] a[href="{CASE}"]',
                                 base + CASE)
                             check_reflow(page, CASE, width)
                             keyboard_download(page, RESOURCES[0],
