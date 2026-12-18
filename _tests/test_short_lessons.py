@@ -118,6 +118,31 @@ class ShortLessonTests(unittest.TestCase):
             self.assertEqual([d.findtext('summary') for d in branch.findall('details')
                               if d.find('div/p/strong') is not None], [answer])
 
+    def test_draw_practice_uses_three_independent_turns_and_the_best_five(self):
+        doc = html5lib.parse(self.outputs[Path('poker/first-flop-decisions/index.html')], namespaceHTMLElements=False)
+        panel = doc.find('.//details[@id="course-draw-practice"]')
+        self.assertEqual(panel.get('data-reading-optional'), 'true')
+        self.assertTrue(all('open' not in elem.attrib for elem in panel.iter('details')))
+        known = [card for group in self.lessons[2]['worked']['cards'] for card in group['values']]
+        cases = [('9d', 'One pair · Tens', 1, 4), ('9h', 'Ace-high flush', 5, 5),
+                 ('Ts', 'Three of a kind · Tens', 3, 4)]
+        suits = dict(zip('♠♥♦♣', 'shdc'))
+
+        def read_cards(row):
+            return [card.text + suits[card.findtext('small')] for card in row.findall('span/span')]
+
+        for choice, (turn, label, category, hearts) in zip(panel.findall('div/details'), cases, strict=True):
+            self.assertEqual(read_cards(choice.find('summary/span/span')), [turn])
+            self.assertEqual(choice.findtext('div/strong'), label)
+            pool = known + [turn]
+            self.assertEqual(len(set(pool)), 6)
+            self.assertEqual(sum(c.endswith('h') for c in pool), hearts)
+            hand = read_cards(choice.find('div/span'))
+            self.assertEqual(len(set(hand)), 5)
+            self.assertTrue(set(hand) <= set(pool))
+            self.assertEqual(best(hand), best(pool))
+            self.assertEqual(best(hand)[0], category)
+
     def test_all_changed_hands_and_draws_match_an_independent_ranker(self):
         expectations = {
             0: [(1, 12, 11, 8, 3), (1, 12, 11, 9, 5)],

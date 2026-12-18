@@ -253,6 +253,27 @@ def reveal_short_answer(page):
     expect(answer.locator(':scope > div')).to_be_visible()
 
 
+def check_draw_practice(page):
+    panel = page.locator('#course-draw-practice')
+    toggle = panel.locator(':scope > summary')
+    enter(page, toggle)
+    results = panel.locator('.best-five-result:visible')
+    expect(results).to_have_count(0)
+    for count, name in enumerate(['Nine of diamonds', 'Nine of hearts', 'Ten of spades'], 1):
+        summary = panel.locator('details summary').nth(count - 1)
+        expect(summary).to_have_accessible_name(name)
+        enter(page, summary)
+        expect(results).to_have_count(count)
+        expect(results.last.locator('.viewer-card')).to_have_count(5)
+        expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+        reflow(page)
+    enter(page, toggle)
+    expect(results).to_have_count(0)
+    page.emulate_media(media='print')
+    expect(results).to_have_count(3)
+    page.emulate_media(media='screen')
+
+
 def check_action_practice(page):
     panel = page.locator('#course-action-practice')
     toggle = panel.locator(':scope > summary')
@@ -430,6 +451,8 @@ def main():
                         check_position_maps(page, shots, width)
                         check_action_practice(page)
                         report['position_maps'] += 1
+                    if index == 2:
+                        check_draw_practice(page)
                     check_hints(page, index)
                     enter(page, first.locator('#course-lesson-answer > summary'))
                     expect(first.locator('#course-lesson-answer > div')).to_be_visible()
@@ -541,6 +564,8 @@ def main():
                         check_action_practice(native)
                         report['position_maps'] += 1
                     expect(native.locator('#course-lesson-answer > div')).to_be_hidden()
+                    if index == 2:
+                        check_draw_practice(native)
                     check_hints(native, index)
                     enter(native, native.locator('#course-lesson-answer > summary'))
                     expect(native.locator('#course-lesson-answer > div')).to_be_visible()

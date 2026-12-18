@@ -46,6 +46,8 @@ html:has(.course-first-pass),html:has(.course-final),html:has(.course-tool-menu)
 .course-best-five strong { font:600 .96rem/1.4 var(--sans); }
 .course-best-five .viewer-cards { gap:4px; }
 .course-best-five .viewer-card { width:min(44px,calc((100% - 16px)/5)); min-height:54px; padding-inline:0; }
+#course-draw-practice details summary .viewer-cards { display:inline-flex; margin:0 10px 0 0; vertical-align:middle; }
+#course-draw-practice details summary .viewer-card { width:36px; }
 .best-five-result { border-left:3px solid var(--green); padding-left:10px; margin-bottom:18px; break-inside:avoid; }
 @media print { .course-first-pass .course-best-five { break-inside:auto; } }
 .course-lesson-cards { display:flex; flex-wrap:wrap; gap:16px 24px; margin:20px 0; }

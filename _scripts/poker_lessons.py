@@ -193,6 +193,37 @@ def action_practice(lesson):
     )
 
 
+def draw_practice(lesson, cards):
+    """Compare independent turns from the same five known cards."""
+    if lesson['slug'] != 'first-flop-decisions':
+        return ''
+    private, flop = (group['values'] for group in lesson['worked']['cards'])
+    ace, ten = private
+    club, seven, two = flop
+    cases = [
+        ('9d', 'Nine of diamonds', 'One pair · Tens', [ten, club, ace, '9d', seven],
+         'The diamond is red, but you still have only four hearts. The nine replaces the two in your best five. A heart on the river would complete your flush.'),
+        ('9h', 'Nine of hearts', 'Ace-high flush', [ace, ten, '9h', seven, two],
+         'The nine gives you a fifth heart. Keep the two of hearts and leave out the ten of clubs. The flush beats your pair.'),
+        ('Ts', 'Ten of spades', 'Three of a kind · Tens', [ten, club, 'Ts', ace, seven],
+         'The new ten matches the rank of two cards you already have. You still have four hearts, so a flush is possible on the river.'),
+    ]
+    choices = ''.join(
+        '<details><summary><span aria-hidden="true">' + cards([turn]) + '</span>' + escape(label) + '</summary>'
+        '<div class="best-five-result"><strong>' + escape(hand) + '</strong>'
+        + cards(values) + '<p>' + escape(reason) + '</p></div></details>'
+        for turn, label, hand, values, reason in cases
+    )
+    return (
+        '<details id="course-draw-practice" class="poker-details course-best-five" data-reading-optional="true">'
+        '<summary>Optional practice · Which turn card completes your flush?</summary><div>'
+        '<strong>Your cards</strong>' + cards(private) + '<strong>Shared flop</strong>' + cards(flop) +
+        '<p>T means ten. You have a pair of tens and four hearts. Try each card as the only new card. '
+        'Name your hand and count the hearts before opening each answer.</p>'
+        + choices + '</div></details>'
+    )
+
+
 def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause):
     terms = lesson['terms']
     glossary = ''.join(f'<dt><strong>{escape(term)}</strong></dt><dd>{escape(definition)}</dd>'
@@ -207,7 +238,7 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<div><dl>' + glossary + '</dl></div></details>'
             '<h3 id="course-lesson-idea">1. Learn one idea</h3><p><strong>' + escape(lesson['idea']) + '</strong></p>' + paragraphs(lesson['teach']) +
             '<section class="course-lesson-model" aria-labelledby="course-lesson-model"><h3 id="course-lesson-model">2. Follow a worked example</h3>' + case_display(lesson['worked'], card_renderer) + paragraphs(lesson['worked']['answer']) + position_orders(lesson['worked'].get('table')) + '</section>'
-            + best_five_practice(lesson, card_renderer) + action_practice(lesson) +
+            + best_five_practice(lesson, card_renderer) + action_practice(lesson) + draw_practice(lesson, card_renderer) +
             '<section class="course-lesson-attempt" aria-labelledby="course-lesson-try"><h3 id="course-lesson-try">3. Explain a changed situation</h3>' + case_display(attempt, card_renderer) +
             '<p><strong>Your task:</strong> ' + escape(attempt['prompt']) + '</p><p>Say your explanation or write it on paper before opening the answer.</p>'
             '<details id="course-lesson-hint" class="poker-details course-hint" data-reading-optional="true"><summary>Need a hint?</summary><div>'
