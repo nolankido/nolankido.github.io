@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "material_commit": "52ebbb5ea81746652fa89961f585b4f3eddad47c",
+  "material_commit": "bc546870fb6238b24cc9b9ac6f7adde8836a9b7e",
   "prepared_utc": "2026-12-18",
   "human_review": "pending",
   "source_files": {
-    "poker/beginner-checkpoint/index.html": "16954352cd311db0730aecc966a1306c1a73abd3868690d555ae97f3f7ec0fc3",
+    "poker/beginner-checkpoint/index.html": "cdeb27947a4cf33362c4872a7f682dc52bb302f764d266630afdc8adfb7cf5f9",
     "downloads/poker-hand-a.html": "bc7d751a011b3a00cd446fe71078013e3c1b4d5c754dfd68f7abb5e6f6291b6f",
     "downloads/poker-beginner-study-card.txt": "19d83fe5c652683a5bcfc7313760861bfc8bf4a306b2b93b412de2467a33ec70",
     "_source/poker/beginner-course.json": "99246f90e90d074262005b871693b8f43fbfb4f198a8b6ea37ec65f13eda42e4",
@@ -47,5 +47,5 @@
     "README.md": "6bfd0992bf706cbdabfa4ea76a5f62d13272f98a5965303709f491124bc4742d",
     "build_packet.py": "76b53f08de6740fb1dfa43bd20ca4f1246e4663f8c68893bfff3bc1d75ae8180"
   },
-  "fingerprint": "5b75919179a2c76c3cb549ba47286307fcbbaeb7eecf916b00fdb457ab4eb2a7"
+  "fingerprint": "4470472e2a39dc8204c744eeceaa6d015e283328f104151ce09b0167b2496bd4"
 }
