@@ -1,5 +1,6 @@
 """Beginner range teaching correctness and independent preservation of all prior content."""
 from copy import deepcopy
+from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -10,12 +11,12 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / '_scripts'))
 import build
-import holdem_essay_history
+from release_snapshot import git_archive_files, published_snapshot
 import check_live
 import ranges_history as history
-import betting_history
 from test_viewer_guides import Tags, best
 
+RELEASE = 'dc39792022e74088dceca1d25d7a6c34a5d8c562'
 ROUTE = '/poker/ranges-for-beginners/'
 CHECKS = ['check', 'remove', 'compare', 'equal', 'weight', 'reveal']
 
@@ -27,10 +28,10 @@ def feed_records(xml):
 class RangeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.pages = betting_history.pages(build.public_pages())
+        cls.pages, cls.outputs = published_snapshot(RELEASE)
         cls.current_outputs = build.build_outputs()
-        cls.outputs = betting_history.outputs(cls.current_outputs)
-        cls.text = cls.outputs[build.output_path(ROUTE)]
+        cls.files = git_archive_files(RELEASE, ['_source', 'assets', 'downloads'])
+        cls.text = cls.current_outputs[build.output_path(ROUTE)]
         cls.source = (ROOT / '_source/poker/ranges-for-beginners.html').read_text()
         cls.baseline = json.loads((ROOT / '_tests/ranges-baseline.json').read_text())
 
@@ -39,37 +40,35 @@ class RangeTests(unittest.TestCase):
         self.assertEqual((len(b['pages']), len(b['outputs']), len(b['files'])), (175, 202, 354))
         self.assertEqual(len(self.pages), 176)
         self.assertEqual(history.pages(self.pages), b['pages'])
-        outputs = history.outputs(self.outputs)
-        self.assertEqual(set(map(str, outputs)), set(b['outputs']))
-        for p, raw in outputs.items():
-            self.assertEqual(sha256(raw.encode()).hexdigest(), b['outputs'][str(p)], str(p))
-        files = {p.relative_to(ROOT).as_posix() for d in ['_source', 'assets', 'downloads']
-                 for p in (ROOT / d).rglob('*') if p.is_file()}
-        files = betting_history.files(files)
+        self.assertEqual(set(map(str, self.outputs)), set(b['outputs']) | {history.OUTPUT})
+        self.assertEqual(history.outputs({Path(history.OUTPUT): self.outputs[Path(history.OUTPUT)]}), {})
+        for name, digest in b['outputs'].items():
+            text = self.outputs[Path(name)]
+            self.assertEqual(sha256(history.before(name, text).encode()).hexdigest(), digest, name)
+        files = set(self.files)
         self.assertEqual(files - set(b['files']), set(history.change()['new_files']))
         self.assertEqual(set(history.change()['new_files']), {'_source/poker/ranges-for-beginners.html', 'assets/social/reader-poker-ranges-for-beginners.png'})
         changed = set()
         for p, digest in b['files'].items():
-            raw = betting_history.before(p, (ROOT / p).read_bytes())
+            raw = self.files[p]
             if sha256(raw).hexdigest() != digest: changed.add(p)
             self.assertEqual(sha256(history.before(p, raw)).hexdigest(), digest, p)
         self.assertEqual(changed, {'_source/pages.json', '_source/poker/library.json', '_source/poker/topics.json', '_source/reader-previews.json'})
 
     def test_all_existing_article_sources_metadata_assets_and_downloads_are_exact(self):
-        # Only the later essay publication is reversed; this lesson’s original
-        # sources and assets remain checked against their unchanged digests.
+        # Check the exact inventory from the original lesson release.
         current = {p['id']: p for p in self.pages}
         for old in self.baseline['pages']:
             self.assertEqual(current[old['id']], old)
             path = '_source/' + old['source']
-            self.assertEqual(sha256(holdem_essay_history.before(path,(ROOT / path).read_bytes())).hexdigest(), self.baseline['files'][path], path)
+            self.assertEqual(sha256(self.files[path]).hexdigest(), self.baseline['files'][path], path)
         for p, digest in self.baseline['files'].items():
             if p.startswith(('assets/', 'downloads/')):
-                self.assertEqual(sha256(holdem_essay_history.before(p,(ROOT / p).read_bytes())).hexdigest(), digest, p)
+                self.assertEqual(sha256(self.files[p]).hexdigest(), digest, p)
 
     def test_existing_catalog_records_and_each_feed_item_survive(self):
         for path, old in self.baseline['catalogs'].items():
-            now = json.loads(betting_history.before(path, (ROOT / path).read_text()))
+            now = json.loads(self.files[path].decode())
             if path.endswith('library.json'):
                 now['entries'] = [v for v in now['entries'] if v['slug'] != 'ranges-for-beginners']
             else:
@@ -82,7 +81,7 @@ class RangeTests(unittest.TestCase):
 
     def test_six_native_exercises_and_accessible_cards(self):
         tags = Tags(self.source).items
-        questions = [a for tag, a in tags if tag == 'details']
+        questions = [a for tag, a in tags if tag == 'details' and 'viewer-question' in a.get('class', '').split()]
         self.assertEqual([a['id'] for a in questions], ['check-' + c for c in CHECKS])
         self.assertTrue(all('open' not in a for a in questions))
         self.assertEqual(len([a for tag, a in tags if tag == 'h2']), 8)
@@ -147,10 +146,39 @@ class RangeTests(unittest.TestCase):
                      'do not multiply the same action history','no fees, side pots or tournament-prize effects']:
             self.assertIn(text,self.source)
 
+    def test_weighting_the_same_legal_tie_crosses_the_call_price(self):
+        known = next(a for _, a in Tags(self.source).items if a.get('data-example') == 'known')
+        hole = known['data-hole'].split()
+        board = known['data-board'].split()
+        opponent = ['Kd', 'Qc']
+        self.assertEqual(len(set(hole + board + opponent)), 9)
+        self.assertEqual(best(hole + board), best(opponent + board))
+
+        win_weight = Fraction(1, 2)
+        loss_weight = 3
+        threshold = Fraction(20, 80)
+        shares = [(win_weight + Fraction(tie_weight, 2)) / (win_weight + loss_weight + tie_weight)
+                  for tie_weight in (1, 2)]
+        self.assertLess(shares[0], threshold)
+        self.assertGreater(shares[1], threshold)
+        lesson = self.current_outputs[build.output_path(ROUTE)]
+        panel = next(a for tag, a in Tags(lesson).items if tag == 'details' and a.get('id') == 'check-tie-weight')
+        self.assertNotIn('open', panel)
+        answer = re.search(r'id="check-tie-weight"[^>]*>.*?<div>(.*?)</div>\s*</details>', lesson, re.S)[1]
+        self.assertIn('K-K-Q-9-5', answer)
+        page = next(p for p in build.public_pages() if p['path'] == ROUTE)
+        passage = next(section['text'] for section in build.poker_finder.guide_sections(ROOT, page, {})
+                       if section['anchor'] == 'unequal-weights')
+        self.assertIn('Add K♦ Q♣ to the model', passage)
+        for share in shares:
+            percent = f'{float(share * 100):.1f}%'
+            self.assertIn(percent, answer)
+            self.assertNotIn(percent, passage)
+
     def test_navigation_search_schema_and_exact_live_bytes(self):
         for path in ['poker/turn-and-river-decisions/index.html', 'poker/library/index.html',
                      'poker/topics/learn/index.html', 'poker/find/index.html', 'find/index.html', 'notes/index.html', 'sitemap.xml']:
-            self.assertIn(ROUTE, self.outputs[Path(path)], path)
+            self.assertIn(ROUTE, self.current_outputs[Path(path)], path)
         schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', self.text, re.S)[1])
         self.assertEqual(schema['@type'], 'Article')
         self.assertEqual(schema['datePublished'], '2026-10-14')
@@ -168,7 +196,7 @@ class RangeTests(unittest.TestCase):
         for path, old, new in [('poker/ranges-for-beginners/index.html', '20 / 80 = 25%', '20 / 80 = 50%'),
                                ('poker/turn-and-river-decisions/index.html', '12 / 48 = 25%', '12 / 48 = 50%'),
                                ('_source/pages.json', 'Your first poker range.', 'Invented expertise')]:
-            raw = self.outputs[Path(path)] if path in map(str, self.outputs) else (ROOT / path).read_text()
+            raw = self.outputs[Path(path)] if path in map(str, self.outputs) else self.files[path].decode()
             changed = raw.replace(old, new, 1)
             self.assertNotEqual(changed, raw)
             self.assertEqual(history.before(path, changed), changed)

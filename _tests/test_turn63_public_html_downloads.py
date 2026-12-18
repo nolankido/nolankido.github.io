@@ -15,7 +15,13 @@ sys.path.insert(0, str(ROOT / "_tests"))
 import check_html5
 
 
-DOWNLOADS = {
+COURSE_DOWNLOADS = {
+    "/downloads/poker-lesson-sheets.html",
+    "/downloads/poker-lesson-answers.html",
+    "/downloads/poker-hand-a.html",
+}
+
+DOWNLOADS = COURSE_DOWNLOADS | {
     "/downloads/poker-hand-review-practice-01.html",
     "/downloads/poker-hand-review-practice-01-key.html",
     "/downloads/nolanpoker-local-video-qa.html",
@@ -35,6 +41,23 @@ class PublicDownloadHtml5Tests(unittest.TestCase):
                 self.assertTrue(content.lstrip().lower().startswith("<!doctype html"))
                 self.assertIn('<meta name="robots" content="noindex,', content)
                 self.assertEqual(check_html5.parse_errors(content), [])
+
+    def test_course_downloads_match_the_build_without_tracking_or_remote_dependencies(self):
+        import build
+        from test_site import Page
+        sheets = build.course_downloads()
+        self.assertEqual({'/' + str(path) for path in sheets}, COURSE_DOWNLOADS)
+        for path, content in sheets.items():
+            with self.subTest(path=path):
+                self.assertEqual((ROOT / path).read_bytes(), content.encode('utf-8'))
+                page = Page(content)
+                self.assertEqual(len(page.tags('main')), 1)
+                self.assertEqual(len(page.tags('h1')), 1)
+                for tag in ('script', 'link', 'iframe', 'form', 'object', 'embed'):
+                    self.assertFalse(page.tags(tag))
+                for _, attrs in page.elements:
+                    self.assertFalse({'src', 'srcset', 'data-umami-event'} & attrs.keys())
+                self.assertNotRegex(content.lower(), r'@import|url\s*\(|umami')
 
     def test_downloads_do_not_become_canonical_sitemap_pages(self):
         import build

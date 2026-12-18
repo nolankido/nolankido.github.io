@@ -23,13 +23,100 @@ def enter(page,locator):
     page.keyboard.press('Enter')
 
 
-def course_route(page,origin,report,shots=None,width=390):
+def first_activity(page, origin, report, enhanced):
+    expect(page).to_have_url(origin + ROUTE + '#first-decisions-start')
+    panel = page.locator('.course-starter')
+    steps = panel.locator('.starter-step').all()
+    expect(panel.locator('details[open]')).to_have_count(0)
+    expect(panel.locator('.starter-step:visible')).to_have_count(1 if enhanced else 3)
+    expect(panel.locator('[data-restart]:visible')).to_have_count(int(enhanced))
+    for index, (step, answer) in enumerate(zip(steps, (0, 2, 1), strict=True)):
+        expect(step).to_be_visible()
+        choices = step.locator(':scope > details').all()
+        for option in [i for i in range(3) if i != answer] + [answer]:
+            choice = choices[option]
+            enter(page, choice.locator(':scope > summary'))
+            expect(choice.locator(':scope > div')).to_be_visible()
+            expect(step.locator(':scope > details[open]')).to_have_count(1)
+            expect(step.locator('[data-match] > div:visible')).to_have_count(int(option == answer))
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+            report['starter_choices'] += 1
+        if enhanced and index < 2:
+            enter(page, step.locator('[data-advance]'))
+            expect(step).to_be_hidden()
+            expect(steps[index + 1].locator('h3')).to_be_focused()
+    enter(page, panel.locator('.starter-recall summary'))
+    expect(panel.locator('.starter-recall p')).to_be_visible()
+    expect(panel.locator('.starter-recall p')).to_contain_text('9 − 2 = 7')
+    if enhanced:
+        expect(panel.locator('.starter-recall p')).to_be_in_viewport()
+        enter(page, panel.locator('[data-restart]'))
+        expect(panel.locator('h2')).to_be_focused()
+        expect(panel.locator('details[open]')).to_have_count(0)
+        expect(steps[0]).to_be_visible()
+        page.emulate_media(media='print')
+        expect(panel.locator('.starter-step:visible')).to_have_count(3)
+        expect(panel.locator('.starter-step > details > div:visible')).to_have_count(9)
+        page.emulate_media(media='screen')
+    else:
+        expect(panel.locator('button:visible')).to_have_count(0)
+    enter(page, panel.locator('nav a'))
+
+
+def visit_plan(page, origin, report):
+    plan = page.locator('#course-visit-plan')
+    expect(plan).to_be_hidden()
+    enter(page, page.locator('.course-visits summary'))
+    for index in range(4):
+        expect(plan).to_be_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        enter(page, plan.locator('a').nth(index))
+        if index == 3:
+            expect(page).to_have_url(origin + '/poker/beginner-checkpoint/#course-hand')
+            expect(page.locator('#course-hand')).to_be_in_viewport()
+            expect(page.locator('.course-pace')).to_contain_text('Visit 4 of 4')
+            report['visit_arrivals'] += 1
+            break
+        for offset in (0, 1):
+            lesson = LESSONS[2 * index + offset]
+            expect(page).to_have_url(origin + '/poker/' + lesson + '/#course-first-pass-title')
+            expect(page.locator('.course-pace')).to_contain_text(f'Visit {index + 1} of 4')
+            expect(page.locator('.course-pace')).to_be_in_viewport()
+            if not offset:
+                enter(page, page.locator('.course-lesson-next .button'))
+        enter(page, page.locator('.course-visit-end a[href$="#course-visit-plan"]'))
+        expect(page).to_have_url(origin + ROUTE + '#course-visit-plan')
+        expect(plan).to_be_in_viewport()
+        report['visit_arrivals'] += 1
+    page.goto(origin + ROUTE)
+
+
+def course_route(page,origin,report,shots=None,width=390,enhanced=True):
     page.evaluate('()=>document.fonts.ready.then(()=>true)')
     expect(page.locator('.course-entry-actions .button')).to_be_in_viewport(ratio=1)
     expect(page.locator('.course-entry-actions a[href="#card-basics"]')).to_be_in_viewport(ratio=1)
+    welcome = page.locator('.course-welcome')
+    expect(welcome.locator('.button')).to_have_count(1)
+    expect(welcome.locator('.course-promise')).to_be_in_viewport(ratio=1)
+    links = welcome.locator('ol li a')
+    assert links.evaluate_all('items => items.map(link => link.getAttribute("href"))') == [
+        '/poker/' + slug + '/' for slug in LESSONS]
+    assert links.locator('span').evaluate_all(
+        'nums => nums.every(n => n.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(n).lineHeight)))')
+    if width == 390:
+        visit_plan(page, origin, report)
+    enter(page, links.last)
+    expect(page).to_have_url(origin + '/poker/' + LESSONS[-1] + '/')
+    page.goto(origin + ROUTE)
+    enter(page, welcome.locator('.course-syllabus-finish'))
+    expect(page).to_have_url(origin + '/poker/beginner-checkpoint/#course-hand')
+    expect(page.locator('#course-hand')).to_be_in_viewport()
+    page.goto(origin + ROUTE)
     enter(page,page.locator('.course-entry-actions .button'))
-    expect(page).to_have_url(origin+'/poker/first-decisions/')
+    first_activity(page, origin, report, enhanced)
+    expect(page).to_have_url(origin+'/poker/first-decisions/#course-first-pass-title')
     page.wait_for_load_state('domcontentloaded')
+    expect(page.locator('#course-first-pass-title')).to_be_in_viewport()
     expect(page.locator('#course-first-pass-title')).to_have_text('Start with the short lesson.')
     enter(page,page.locator('#beginner-path-navigation > summary'))
     enter(page,page.locator('#beginner-path-navigation a[href="'+ROUTE+'#beginner-practice"]'))
@@ -79,7 +166,7 @@ def main():
     origin = 'http://127.0.0.1:' + str(server.server_port)
     shots = Path(os.environ['SCREENSHOT_DIR']) if os.environ.get('SCREENSHOT_DIR') else None
     if shots: shots.mkdir(parents=True, exist_ok=True)
-    report = {'viewport_checks': 0, 'keyboard_answers': 0, 'path_menus': 0, 'lesson_arrivals': 0, 'return_arrivals': 0, 'course_entries':0,'optional_arrivals':0,'axe': []}
+    report = {'visit_arrivals': 0, 'starter_choices': 0, 'viewport_checks': 0, 'keyboard_answers': 0, 'path_menus': 0, 'lesson_arrivals': 0, 'return_arrivals': 0, 'course_entries':0,'optional_arrivals':0,'axe': []}
     errors = []
     try:
         with sync_playwright() as pw:
@@ -113,6 +200,7 @@ def main():
                         page.screenshot(path=str(shots / f'learning-path-answer-{width}.png'))
                 expect(page.locator('#path-check-river')).to_contain_text('10 / 50 = 20%')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+                enter(page, page.locator('.course-visits summary'))
                 page.add_style_tag(content=SPACING)
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
                 report['viewport_checks'] += 3
@@ -131,6 +219,23 @@ def main():
                     expect(menu.locator('span[aria-current="page"]')).to_have_count(1)
                     expect(menu.locator('a[href="/poker/' + slug + '/"]')).to_have_count(0)
                     report['path_menus'] += 1
+                    check = page.locator('#course-visit-check')
+                    if index % 2 == 0:
+                        enter(page, check.locator(':scope > summary'))
+                        answers = check.locator('details')
+                        expect(check.locator('details[open]')).to_have_count(0)
+                        for part in (1, 0):
+                            enter(page, answers.nth(part).locator('summary'))
+                            expect(check.locator('details[open]')).to_have_count(1)
+                            expect(answers.nth(part).locator('a')).to_be_visible()
+                            enter(page, answers.nth(part).locator('summary'))
+                    else:
+                        expect(check).to_have_count(0)
+                    terms = page.locator('#course-lesson-terms')
+                    expect(terms.locator('dl')).to_be_hidden()
+                    enter(page, terms.locator('summary'))
+                    expect(terms.locator('dd:visible')).to_have_count(4)
+                    expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
                     page.add_style_tag(content=SPACING)
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
@@ -162,21 +267,90 @@ def main():
                 expect(page).to_have_url(origin + '/poker/' + slug + '/')
                 report['lesson_arrivals'] += 1
             page.goto(origin + ROUTE)
+            for selector, filename in [('.course-sheets', 'poker-lesson-sheets.html'),
+                                       ('.course-sheet-key', 'poker-lesson-answers.html')]:
+                with page.expect_download() as sheets_event:
+                    enter(page, page.locator(selector + ' a[download]'))
+                sheets = sheets_event.value
+                assert sheets.suggested_filename == filename
+                assert Path(sheets.path()).read_bytes() == (ROOT / 'downloads' / filename).read_bytes()
+                enter(page, page.locator(selector + ' a:not([download])'))
+                expect(page).to_have_url(origin + '/downloads/' + filename)
+                original_size = page.viewport_size
+                page.set_viewport_size({'width': 320, 'height': 800})
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.emulate_media(media='print')
+                expect(page.locator('main section:visible')).to_have_count(3)
+                expect(page.locator('article:visible')).to_have_count(6)
+                expect(page.locator('.retry:visible')).to_have_count(6 if selector == '.course-sheet-key' else 0)
+                page.emulate_media(media='screen')
+                page.set_viewport_size(original_size)
+                page.goto(origin + ROUTE)
+            with page.expect_download() as hand_event:
+                enter(page, page.locator('.course-hand-sheets a[download]'))
+            assert Path(hand_event.value.path()).read_bytes() == (ROOT / 'downloads/poker-hand-a.html').read_bytes()
+            enter(page, page.locator('.course-hand-sheets a:not([download])'))
+            expect(page).to_have_url(origin + '/downloads/poker-hand-a.html')
+            page.set_viewport_size({'width': 320, 'height': 800})
+            rounds = page.locator('.screen-only section')
+            expect(rounds).to_have_count(5)
+            for index in range(4):
+                current = rounds.nth(index)
+                if index:
+                    expect(current.locator('.groups')).to_be_hidden()
+                    enter(page, current.locator(':scope > details > summary'))
+                expect(current.locator('.groups')).to_be_visible()
+                for label in ('Hint', 'Check my reasoning'):
+                    toggle = current.locator('summary').filter(has_text=label)
+                    feedback = toggle.locator('+ p')
+                    expect(feedback).to_be_hidden()
+                    enter(page, toggle)
+                    expect(feedback).to_be_visible()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            expect(rounds.last.locator('li:visible')).to_have_count(0)
+            enter(page, rounds.last.locator('summary'))
+            expect(rounds.last.locator('li:visible')).to_have_count(4)
+            seat = page.locator('#hand-a-seat')
+            expect(seat.locator(':scope > div')).to_be_hidden()
+            enter(page, seat.locator(':scope > summary'))
+            expect(page.locator('#hand-a-seat-answer > div')).to_be_hidden()
+            enter(page, page.locator('#hand-a-seat-answer > summary'))
+            expect(page.locator('#hand-a-seat-answer > div')).to_contain_text('6 − 2 = 4')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+            page.emulate_media(media='print')
+            expect(page.locator('main section:visible')).to_have_count(6)
+            page.emulate_media(media='screen')
+            page.set_viewport_size(original_size)
+            page.goto(origin + ROUTE)
+            enter(page, page.locator('.course-after > summary'))
+            expect(page.locator('.course-after li')).to_have_count(5)
+            expect(page.locator('.course-after a[href="/poker/10bb/#six-checks"]')).to_be_visible()
+            enter(page, page.locator('.course-notes > summary'))
             with page.expect_download() as event:
-                page.locator('#beginner-practice a[download]').click()
+                page.locator('.course-notes a[download]').click()
             download = event.value
             assert download.suggested_filename == 'poker-beginner-study-card.txt'
             assert Path(download.path()).read_bytes() == (ROOT / 'downloads/poker-beginner-study-card.txt').read_bytes()
             page.emulate_media(media='print')
             expect(page.locator('#beginner-practice-heading')).to_be_visible()
             expect(page.locator('#how-to-use')).to_be_visible()
+            expect(page.locator('#course-visit-plan a:visible')).to_have_count(4)
             page.emulate_media(media='screen')
             assert context.cookies() == []
             assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
             offline = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 900})
             offline.route('**/*', lambda r: r.continue_() if urlsplit(r.request.url).hostname == '127.0.0.1' else r.abort())
             static = offline.new_page(); static.goto(origin + ROUTE)
-            course_route(static,origin,report)
+            course_route(static,origin,report,enhanced=False)
+            static.goto(origin + '/poker/starting-hand-decisions/')
+            enter(static, static.locator('#course-visit-check > summary'))
+            enter(static, static.locator('#course-visit-check details summary').first)
+            enter(static, static.locator('#course-visit-check details a').first)
+            expect(static.locator('#course-lesson-model')).to_be_in_viewport()
+            static.goto(origin + '/poker/first-decisions/')
+            enter(static, static.locator('#course-lesson-terms summary'))
+            expect(static.locator('#course-lesson-terms dl')).to_contain_text('practice chip')
+            static.goto(origin + ROUTE)
             static.locator('#path-check-flop summary').focus(); static.keyboard.press('Enter')
             expect(static.locator('#path-check-flop div')).to_contain_text('9-9-A-6-2')
             static.locator('#path-flop h3 a').focus(); static.keyboard.press('Enter')
@@ -188,7 +362,7 @@ def main():
             blocked=browser.new_context(viewport={'width':390,'height':900})
             blocked.route('**/*',lambda r:r.continue_() if urlsplit(r.request.url).hostname=='127.0.0.1' and r.request.resource_type!='script' else r.abort())
             native=blocked.new_page();native.goto(origin+ROUTE)
-            course_route(native,origin,report)
+            course_route(native,origin,report,enhanced=False)
             assert not errors, errors
             browser.close()
     finally:

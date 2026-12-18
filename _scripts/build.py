@@ -498,6 +498,19 @@ def build_outputs() -> dict[Path, str]:
         extra += page_sharing.head(p, ROOT)
         extra += practical_navigation.head(p, ROOT)
         schema, header = search_visibility.decorate(p, pages, site, schema, header, presentation_config)
+        if p['path'] == poker_course.ROUTE:
+            schema['mainEntity'] = {
+                '@type': 'Course', '@id': canonical + '#course', 'url': canonical,
+                'name': 'Poker Foundations', 'description': p['description'],
+                'provider': {'@id': schema['author']['@id']},
+                'isAccessibleForFree': True, 'educationalLevel': 'Beginner', 'inLanguage': 'en',
+                'hasPart': [
+                    {'@type': 'LearningResource', 'learningResourceType': 'Lesson',
+                     'name': lesson['title'], 'description': lesson['goal'], 'position': position,
+                     'url': f"{site['url']}/poker/{lesson['slug']}/"}
+                    for position, lesson in enumerate(poker_course.load(ROOT)['lessons'], 1)
+                ],
+            }
         if p['id'] == 'accounting-research':
             paper = 'https://doi.org/10.1111/j.1475-679X.2012.00447.x'
             schema['about'] = {
@@ -611,12 +624,29 @@ def build_outputs() -> dict[Path, str]:
     return search_sections.apply(font_delivery.apply(core_styles.apply(outputs, ROOT), ROOT), pages, ROOT)
 
 
+def course_downloads() -> dict[Path, str]:
+    """Standalone worksheets bypass the site layout, scripts and analytics."""
+    return {
+        Path('downloads/poker-lesson-sheets.html'): poker_course.lesson_sheets(ROOT),
+        Path('downloads/poker-lesson-answers.html'): poker_course.lesson_sheets(ROOT, answers=True),
+        Path('downloads/poker-hand-a.html'): poker_course.hand_a_sheets(ROOT),
+    }
+
+
+def all_outputs() -> dict[Path, str]:
+    outputs = build_outputs()
+    worksheets = course_downloads()
+    if outputs.keys() & worksheets.keys():
+        raise ValueError('Offline worksheet path already used by site build')
+    return outputs | worksheets
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Fail if committed pages differ from source')
     args = parser.parse_args()
     try:
-        outputs = build_outputs()
+        outputs = all_outputs()
         differences = []
         # A removed guide or hub can remain publishable just like an old episode.
         # Refuse all stale generated Poker HTML before writing any build outputs.

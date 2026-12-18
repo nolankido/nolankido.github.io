@@ -79,18 +79,19 @@ no retained scroll or open feedback. Start timing after reading:
 > you have found it.
 
 Say no menu, course, lesson or button labels. At 30 seconds, quietly record
-whether they have reached either advertised starting activity without help:
+whether they have reached a valid starting activity without help:
 
 | Accepted route | Observed activity required |
 | --- | --- |
+| /poker/free-poker-learning-path/#first-decisions-start | Learner points out the check-or-call exercise and identifies the decision facing them. No answer is required. |
 | /poker/first-decisions/ | Learner identifies its short first-pass explanation, worked example or independent attempt. |
 | /poker/free-poker-learning-path/#card-basics | Learner identifies the card names, goal or worked selection offered by the site's explicit new-to-cards route. |
 
-The course overview alone or an unrelated reference is not arrival. A person
-choosing the advertised card-basics prerequisite has found a valid first activity;
-record which route they chose and analyze the two routes separately as well as
-combined. Do not code card basics as a wrong destination because it precedes
-lesson 1. The URL fragment alone does not prove the activity was identified.
+Count the five-minute activity, card basics and a direct start at lesson 1
+separately and together. The overview alone, the returning learner’s Resume
+link and unrelated references do not count. A fragment alone cannot establish
+arrival. If the learner identifies the exercise without clicking a link, record
+the visible activity and the actual URL.
 Record the URL/fragment and what they identify, not just a yes/no. Continue
 unaided to 180 seconds unless they stop. Record eventual arrival separately
 from arrival within 30 seconds. This same start/prompt/definition can be reused

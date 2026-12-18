@@ -1,5 +1,6 @@
 """Turn and river teaching correctness and independent preservation of all prior content."""
 from copy import deepcopy
+from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -10,12 +11,12 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / '_scripts'))
 import build
-import holdem_essay_history
+from release_snapshot import git_archive_files, published_snapshot
 import check_live
 import river_history as history
-import learning_path_history
 from test_viewer_guides import Tags, best
 
+RELEASE = '2dcf972a85ab3cf6c5e21539fe489805df5400b9'
 ROUTE = '/poker/turn-and-river-decisions/'
 CHECKS = ['turn', 'river', 'check', 'ace-high', 'call', 'share']
 
@@ -27,10 +28,10 @@ def feed_records(xml):
 class RiverTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.pages = learning_path_history.pages(build.public_pages())
+        cls.pages, cls.outputs = published_snapshot(RELEASE)
         cls.current_outputs = build.build_outputs()
-        cls.outputs = learning_path_history.outputs(cls.current_outputs)
-        cls.text = cls.outputs[build.output_path(ROUTE)]
+        cls.files = git_archive_files(RELEASE, ['_source', 'assets', 'downloads'])
+        cls.text = cls.current_outputs[build.output_path(ROUTE)]
         cls.source = (ROOT / '_source/poker/turn-and-river-decisions.html').read_text()
         cls.baseline = json.loads((ROOT / '_tests/river-baseline.json').read_text())
 
@@ -39,37 +40,35 @@ class RiverTests(unittest.TestCase):
         self.assertEqual((len(b['pages']), len(b['outputs']), len(b['files'])), (174, 201, 349))
         self.assertEqual(len(self.pages), 175)
         self.assertEqual(history.pages(self.pages), b['pages'])
-        outputs = history.outputs(self.outputs)
-        self.assertEqual(set(map(str, outputs)), set(b['outputs']))
-        for p, raw in outputs.items():
-            self.assertEqual(sha256(raw.encode()).hexdigest(), b['outputs'][str(p)], str(p))
-        files = {p.relative_to(ROOT).as_posix() for d in ['_source', 'assets', 'downloads']
-                 for p in (ROOT / d).rglob('*') if p.is_file()}
-        files = learning_path_history.files(files)
+        self.assertEqual(set(map(str, self.outputs)), set(b['outputs']) | {history.OUTPUT})
+        self.assertEqual(history.outputs({Path(history.OUTPUT): self.outputs[Path(history.OUTPUT)]}), {})
+        for name, digest in b['outputs'].items():
+            text = self.outputs[Path(name)]
+            self.assertEqual(sha256(history.before(name, text).encode()).hexdigest(), digest, name)
+        files = set(self.files)
         self.assertEqual(files - set(b['files']), set(history.change()['new_files']))
         self.assertEqual(set(history.change()['new_files']), {'_source/poker/turn-and-river-decisions.html', 'assets/social/reader-poker-turn-and-river-decisions.png'})
         changed = set()
         for p, digest in b['files'].items():
-            raw = learning_path_history.before(p, (ROOT / p).read_bytes())
+            raw = self.files[p]
             if sha256(raw).hexdigest() != digest: changed.add(p)
             self.assertEqual(sha256(history.before(p, raw)).hexdigest(), digest, p)
         self.assertEqual(changed, {'_source/pages.json', '_source/poker/library.json', '_source/poker/topics.json', '_source/reader-previews.json'})
 
     def test_all_existing_article_sources_metadata_assets_and_downloads_are_exact(self):
-        # Only the later essay publication is reversed; this lesson’s original
-        # sources and assets remain checked against their unchanged digests.
+        # Check the exact inventory from the original lesson release.
         current = {p['id']: p for p in self.pages}
         for old in self.baseline['pages']:
             self.assertEqual(current[old['id']], old)
             path = '_source/' + old['source']
-            self.assertEqual(sha256(holdem_essay_history.before(path,(ROOT / path).read_bytes())).hexdigest(), self.baseline['files'][path], path)
+            self.assertEqual(sha256(self.files[path]).hexdigest(), self.baseline['files'][path], path)
         for p, digest in self.baseline['files'].items():
             if p.startswith(('assets/', 'downloads/')):
-                self.assertEqual(sha256(holdem_essay_history.before(p,(ROOT / p).read_bytes())).hexdigest(), digest, p)
+                self.assertEqual(sha256(self.files[p]).hexdigest(), digest, p)
 
     def test_existing_catalog_records_and_each_feed_item_survive(self):
         for path, old in self.baseline['catalogs'].items():
-            now = json.loads(learning_path_history.before(path, (ROOT / path).read_text()))
+            now = json.loads(self.files[path].decode())
             if path.endswith('library.json'):
                 now['entries'] = [v for v in now['entries'] if v['slug'] != 'turn-and-river-decisions']
             else:
@@ -82,7 +81,7 @@ class RiverTests(unittest.TestCase):
 
     def test_six_native_exercises_and_accessible_cards(self):
         tags = Tags(self.source).items
-        questions = [a for tag, a in tags if tag == 'details']
+        questions = [a for tag, a in tags if tag == 'details' and 'viewer-question' in a.get('class', '').split()]
         self.assertEqual([a['id'] for a in questions], ['check-' + c for c in CHECKS])
         self.assertTrue(all('open' not in a for a in questions))
         self.assertEqual(len([a for tag, a in tags if tag == 'h2']), 8)
@@ -135,7 +134,6 @@ class RiverTests(unittest.TestCase):
         self.assertIn('Your equity is <strong>50%</strong>', self.source)
 
     def test_river_call_and_shared_pot_accounting_with_fractional_equity(self):
-        from fractions import Fraction
         initial_pot, stack, bet = 24, 60, 12
         current = initial_pot + bet; final = current + bet; remaining = stack - bet
         self.assertEqual((current, final, remaining), (36, 48, 48))
@@ -154,10 +152,47 @@ class RiverTests(unittest.TestCase):
                        'only when the required action is complete']:
             self.assertIn(phrase.lower(), self.source.lower())
 
+    def test_mixed_outcomes_count_half_the_ties_without_revealing_the_answer_in_search(self):
+        wins, ties, losses = 2, 2, 6
+        call, final_pot = 12, 48
+        outcomes = wins + ties + losses
+        equity = (wins + Fraction(ties, 2)) / outcomes
+        threshold = Fraction(call, final_pot)
+        returned = equity * final_pot
+        gain = returned - call
+        self.assertLess(Fraction(wins, outcomes), threshold)
+        self.assertGreater(equity, threshold)
+        lesson = self.current_outputs[build.output_path(ROUTE)]
+        panel = next(a for tag, a in Tags(lesson).items if tag == 'details' and a.get('id') == 'check-mixed-share')
+        self.assertNotIn('open', panel)
+        answer = re.search(r'id="check-mixed-share"[^>]*>.*?<div>(.*?)</div>\s*</details>', lesson, re.S)[1]
+        for phrase in (f'{float(equity * 100):g}%', f'{float(threshold * 100):g}%',
+                       f'{float(returned):g} chips', f'{float(gain):g} chips more than folding'):
+            self.assertIn(phrase, answer)
+        retry_wins, retry_ties = wins - 1, ties + 1
+        retry_equity = (retry_wins + Fraction(retry_ties, 2)) / outcomes
+        retry_return = retry_equity * final_pot
+        self.assertEqual(retry_wins + retry_ties, wins + ties)
+        self.assertEqual(retry_equity, threshold)
+        self.assertEqual(retry_return - call, 0)
+        retry = next(a for tag, a in Tags(lesson).items if tag == 'details' and a.get('id') == 'check-mixed-share-retry')
+        self.assertNotIn('open', retry)
+        retry_answer = re.search(r'id="check-mixed-share-retry"[^>]*>.*?<div>(.*?)</div>\s*</details>', lesson, re.S)[1]
+        self.assertIn(f'({retry_wins} + {retry_ties} × ½) / {outcomes} = {float(retry_equity * 100):g}%', retry_answer)
+        self.assertIn(f'{float(retry_equity):g} × {final_pot} = {float(retry_return):g} chips', retry_answer)
+        self.assertIn(f'{float(retry_return):g} − {call} = 0 chips', retry_answer)
+        page = next(p for p in build.public_pages() if p['path'] == ROUTE)
+        passage = next(section['text'] for section in build.poker_finder.guide_sections(ROOT, page, {})
+                       if section['anchor'] == 'shared-pot')
+        self.assertIn('ten equally weighted outcomes', passage)
+        self.assertIn('change one win to a tie', passage)
+        self.assertNotIn(f'{float(gain):g} chips more than folding', passage)
+        self.assertNotIn('12 − 12 = 0 chips', passage)
+
     def test_navigation_search_schema_and_exact_live_bytes(self):
         for path in ['poker/first-flop-decisions/index.html', 'poker/library/index.html',
                      'poker/topics/learn/index.html', 'poker/find/index.html', 'find/index.html', 'notes/index.html', 'sitemap.xml']:
-            self.assertIn(ROUTE, self.outputs[Path(path)], path)
+            self.assertIn(ROUTE, self.current_outputs[Path(path)], path)
         schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', self.text, re.S)[1])
         self.assertEqual(schema['@type'], 'Article')
         self.assertEqual(schema['datePublished'], '2026-10-14')
@@ -175,7 +210,7 @@ class RiverTests(unittest.TestCase):
         for path, old, new in [('poker/turn-and-river-decisions/index.html', '12 / 48 = 25%', '12 / 48 = 50%'),
                                ('poker/first-flop-decisions/index.html', '21.6%', '50%'),
                                ('_source/pages.json', 'Your turn and river decisions.', 'Invented expertise')]:
-            raw = self.outputs[Path(path)] if path in map(str, self.outputs) else (ROOT / path).read_text()
+            raw = self.outputs[Path(path)] if path in map(str, self.outputs) else self.files[path].decode()
             changed = raw.replace(old, new, 1)
             self.assertNotEqual(changed, raw)
             self.assertEqual(history.before(path, changed), changed)

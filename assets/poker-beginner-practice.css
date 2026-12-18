@@ -22,6 +22,7 @@
 .drill-room button { min-height:44px; padding:10px 14px; background:var(--basalt); color:var(--paper-light); border:1px solid var(--basalt); font:600 .9rem/1.5 var(--sans); cursor:pointer; }
 .drill-room button:disabled { background:var(--panel); color:var(--ink-soft); border-color:var(--line-dark); cursor:default; }
 .drill-checks,.drill-steps { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0; }
+.drill-steps [data-drill-skip] { background:transparent; color:var(--basalt); }
 .drill-card-state { display:flex; flex-wrap:wrap; gap:18px 28px; margin:22px 0; }
 .drill-card-state > div { min-width:0; }
 .drill-card-label { font:.75rem/1.6 var(--mono)!important; margin:0 0 10px!important; }

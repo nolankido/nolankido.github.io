@@ -9,7 +9,7 @@ import unittest
 
 import best_five_history as history
 import time_print_history
-import answer_review_print_history as subsequent_changes
+from release_snapshot import git_bytes
 from reviewed_release import read as reviewed_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,12 +23,12 @@ class BestFiveHistoryTests(unittest.TestCase):
         self.assertEqual(set(history.change()['paths']), history.PATHS)
         for name, record in history.change()['paths'].items():
             with self.subTest(path=name):
-                # The library page changed in later releases. Recover this
-                # exact successor from the reviewed original Git release.
+                # Read each file at release time and also check the pinned
+                # library blob against its independent ledger.
                 if name == LIBRARY_FILE:
                     raw = reviewed_bytes(BEST_FIVE_RELEASE, name, LIBRARY_RELEASE_BLOB)
                 else:
-                    raw = subsequent_changes.before(name, (ROOT / name).read_bytes())
+                    raw = git_bytes(BEST_FIVE_RELEASE, name)
                 self.assertEqual(sha256(raw).hexdigest(), record['new_sha256'])
                 old = history.before(name, raw)
                 self.assertEqual(sha256(old).hexdigest(), record['old_sha256'])
@@ -69,7 +69,7 @@ class BestFiveHistoryTests(unittest.TestCase):
 
     def test_corrupt_records_cannot_reconstruct_history(self):
         name = 'poker/hand-rankings/index.html'
-        raw = subsequent_changes.before(name, (ROOT / name).read_bytes())
+        raw = git_bytes(BEST_FIVE_RELEASE, name)
         corrupt = deepcopy(history.change())
         corrupt['paths'][name]['old_sha256'] = '0' * 64
         with patch.object(history, 'change', return_value=corrupt), self.assertRaises(ValueError):

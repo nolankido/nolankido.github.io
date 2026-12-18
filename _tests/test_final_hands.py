@@ -1,7 +1,6 @@
 """Independent card/accounting checks and preservation of the published course."""
 from copy import deepcopy
 from fractions import Fraction
-from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
@@ -9,6 +8,7 @@ import shutil
 import unittest
 import html5lib
 from test_site import ROOT, build
+from poker_release_checks import check_release, check_current_scripts
 from test_viewer_guides import best
 import poker_course
 import poker_final_hands as final
@@ -16,25 +16,20 @@ import poker_finder
 import final_hands_history as history
 
 
+RELEASE = '2e9f369d57be882cc9ffbaf983056af3f4d1e07e'
+
+
 class FinalHandTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.hands = final.load(ROOT)
-        cls.outputs = build.build_outputs()
+        cls.outputs = build.all_outputs()
         cls.baseline = json.loads((ROOT / '_tests/final-hands-baseline.json').read_text())
 
     def test_exact_predecessor_is_preserved_without_refreshing_old_contracts(self):
         b = self.baseline
         self.assertEqual((b['commit'], len(b['pages']), len(b['outputs']), len(b['files'])), ('b55e003f43f48289ab791683ac7d1583eb79451e', 193, 221, 478))
-        self.assertEqual(history.pages(build.public_pages()), b['pages'])
-        restored = history.outputs(self.outputs)
-        self.assertEqual(set(map(str, restored)), set(b['outputs']))
-        for path, text in restored.items():
-            self.assertEqual(sha256(text.encode()).hexdigest(), b['outputs'][str(path)], str(path))
-        for path, digest in {**b['files'], **b['extras']}.items():
-            self.assertEqual(sha256(history.before(path, (ROOT / path).read_bytes())).hexdigest(), digest, path)
-        actual = {p.relative_to(ROOT).as_posix() for d in ['_source', '_scripts', 'assets', 'downloads'] for p in (ROOT / d).rglob('*') if p.is_file() and '__pycache__' not in p.parts}
-        self.assertEqual(history.files(actual), set(b['files']))
+        check_release(self, RELEASE, history, b)
         self.assertEqual(set(history.change()['new_files']), {final.DATA, '_scripts/poker_final_hands.py'})
         self.assertEqual(history.change()['new_pages'], {})
         self.assertEqual(history.change()['new_outputs'], {})
@@ -63,6 +58,104 @@ class FinalHandTests(unittest.TestCase):
         self.assertLess(best(worse + board), best(hand['hero'] + board))
         self.assertGreater(best(better + board), best(hand['hero'] + board))
 
+    def test_hand_b_turn_change_removes_one_candidate_and_compares_second_ranks(self):
+        hand = self.hands[1]
+        turn = hand['stops'][2]
+        self.assertEqual([c['label'] for c in turn['candidates']], ['Candidate A', 'Candidate B'])
+        a, b = [c['values'] for c in turn['candidates']]
+        board = hand['board'][:3] + ['Ah']
+        known = hand['hero'] + board
+        self.assertEqual(len(set(known + a)), 8)
+        self.assertEqual(set(b).intersection(known), {'Ah'})
+        self.assertEqual(best(known), (5, 14, 13, 12, 8, 3))
+        self.assertEqual(best(a + board), (5, 14, 11, 10, 8, 3))
+        self.assertEqual(hand['board'][3], '5h')
+        source = self.outputs[build.output_path(final.ROUTE)]
+        doc = html5lib.parse(source, namespaceHTMLElements=False)
+        change = doc.find('.//details[@id="course-hand-b-turn"]/div/details[@id="hand-b-turn-change"]')
+        self.assertIn(poker_course.cards(board), source)
+        self.assertEqual(change.findtext('div/p'), final.TURN_CHANGE)
+        self.assertEqual(change.findtext('div/details/div/p'), final.TURN_FEEDBACK)
+        sheet = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
+        self.assertIn(final.TURN_CHANGE, sheet)
+        self.assertLess(sheet.index(final.TURN_RESET), sheet.index(hand['stops'][3]['setup']))
+        self.assertNotIn(final.TURN_FEEDBACK, sheet)
+        self.assertNotIn(final.TURN_FEEDBACK, self.outputs[Path('poker/find/index.html')])
+        for text in (sheet, source):
+            self.assertNotIn('A possible worse caller', text)
+            self.assertNotIn('A possible better caller', text)
+
+    def test_pot_breakdowns_separate_earlier_chips_from_current_round(self):
+        doc = html5lib.parse(self.outputs[build.output_path(final.ROUTE)], namespaceHTMLElements=False)
+        for hand, earlier, current, folded in zip(self.hands, [[0, 13, 21, 21], [0, 14, 28, 28]],
+                                                  [[3, 0, 0, 7], [9, 7, 0, 14]],
+                                                  ['Small blind', 'Big blind'], strict=True):
+            for stop, old, now in zip(hand['stops'], earlier, current, strict=True):
+                sid = f'course-hand-{hand["id"]}-{stop["street"].lower()}'
+                pot = doc.find(f'.//details[@id="{sid}-pot"]')
+                self.assertEqual(pot.get('data-reading-optional'), 'true')
+                self.assertEqual(pot.findtext('div/p/strong'), f'{old} from earlier rounds + {now} this round = {old + now}')
+                rows = [''.join(row.itertext()) for row in pot.findall('div/ul/li')]
+                self.assertEqual(sum(int(row.split(' = ')[1]) for row in rows), old + now)
+                hero = next(row for row in rows if '(you)' in row)
+                self.assertIn(f"+ {stop['street_paid']} this round", hero)
+                if old:
+                    blind = 1 if folded == 'Small blind' else 2
+                    self.assertIn(f'{folded} (folded) · {blind} earlier + 0 this round = {blind}', rows)
+                else:
+                    self.assertNotIn('folded', ''.join(rows))
+
+    def test_original_calls_compare_twenty_results_with_folding(self):
+        prompts, hint, explanations = final.repeated_calls(self.hands)
+        source = self.outputs[build.output_path(final.ROUTE)]
+        doc = html5lib.parse(source, namespaceHTMLElements=False)
+        panel = doc.find('.//details[@id="course-hand-b"]//details[@id="river-outcomes"]')
+        self.assertEqual(panel.get('data-reading-optional'), 'true')
+        self.assertEqual([p.text for p in panel.findall('div/div/p')], prompts)
+        self.assertEqual(panel.findtext('div/details[@id="river-outcomes-hint"]/div/p'), hint)
+        self.assertEqual([p.text for p in panel.findall('div/details[@id="river-outcomes-answer"]/div/p')], explanations)
+        for i, (hand, wins, net) in enumerate(zip(self.hands, (5, 4), (35, -56), strict=True)):
+            pot = sum(hand['finish_paid'])
+            call = pot - sum(hand['stops'][-1]['paid'])
+            self.assertEqual(wins * pot - 20 * call, net)
+            self.assertEqual(hand['winner_seat'] == hand['hero_seat'], net < 0)
+            self.assertIn(f'{net:+d} chips, or {net / 20:+.2f} per call', explanations[i])
+        sheet = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
+        for prompt in prompts:
+            self.assertIn(prompt, sheet)
+        self.assertIn(final.ROUTE + '#river-outcomes-answer', sheet)
+        for hidden in [hint, *explanations]:
+            self.assertNotIn(hidden, sheet)
+            self.assertNotIn(hidden, self.outputs[Path('poker/find/index.html')])
+
+    def test_split_pot_counts_ties_and_keeps_both_solutions_closed(self):
+        hero, board, *opponents = [cards for _, cards in final.SPLIT_CARDS]
+        for opponent in opponents:
+            self.assertEqual(len(set(hero + board + opponent)), 9)
+        ours = best(hero + board)
+        self.assertEqual(ours, (1, 13, 12, 11, 9))
+        ranks = [best(cards + board) for cards in opponents]
+        self.assertLess(ranks[0], ours)
+        self.assertEqual(ranks[1], ours)
+        self.assertGreater(ranks[2], ours)
+        counts = [int(label.split()[2]) for label, _ in final.SPLIT_CARDS[2:]]
+        self.assertEqual(counts, [4, 2, 14])
+        river = self.hands[1]['stops'][-1]
+        cost = river['wager'] - river['street_paid']
+        pot = sum(river['paid']) + cost
+        self.assertEqual((cost, pot), (14, 56))
+        self.assertEqual(counts[0] * pot + counts[1] * pot // 2, sum(counts) * cost)
+        doc = html5lib.parse(self.outputs[build.output_path(final.ROUTE)], namespaceHTMLElements=False)
+        panel = doc.find('.//details[@id="course-hand-b"]//details[@id="split-pot"]')
+        sheet = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
+        self.assertIn(final.SPLIT_SETUP, sheet)
+        for n, (_, question, answer) in enumerate(final.SPLIT_STEPS, 1):
+            self.assertIn(question, sheet)
+            self.assertIn(final.ROUTE + '#split-pot-' + str(n), sheet)
+            self.assertEqual(panel.findtext(f'div/details[@id="split-pot-{n}"]/div/p'), answer)
+            self.assertNotIn(answer, sheet)
+            self.assertNotIn(answer, self.outputs[Path('poker/find/index.html')])
+
     def test_one_ledger_carries_blinds_and_bets_through_all_four_rounds(self):
         for hand, pots, stacks, price in zip(self.hands, [[3,13,21,28], [9,21,28,42]], [[100,94,90,90], [99,94,87,87]], [Fraction(1,5), Fraction(1,4)]):
             self.assertEqual([sum(s['paid']) for s in hand['stops']], pots)
@@ -80,29 +173,167 @@ class FinalHandTests(unittest.TestCase):
             self.assertEqual(ending[hand['hero_seat']], 83 if hand['id']=='a' else 129)
         self.assertEqual([h['stops'][0]['wager'] - h['stops'][0]['street_paid'] for h in self.hands], [2,5])
 
+    def test_hand_a_finish_check_matches_paper_and_retries_each_exact_decision(self):
+        source = self.outputs[build.output_path(final.ROUTE)]
+        doc = html5lib.parse(source, namespaceHTMLElements=False)
+        review = doc.find('.//aside[@class="course-stop"]')
+        self.assertEqual(review.find('h3').get('id'), 'course-hand-review')
+        self.assertLess(source.index('id="course-hand-review"'), source.index('id="course-hand-b"'))
+        self.assertNotIn('completed draw and price change', source)
+        paper = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
+        check = paper.split('HAND A SELF-CHECK', 1)[1].split(self.hands[1]['title'], 1)[0]
+        self.assertEqual(check.count('[ ] On my own    [ ] Try again'), 4)
+        for stop, row in zip(self.hands[0]['stops'], review.findall('ol/li'), strict=True):
+            street = stop['street']
+            self.assertEqual(row.findtext('strong'), street)
+            self.assertIn(final.HAND_A_CHECKS[street], ''.join(row.itertext()))
+            self.assertIn(final.HAND_A_CHECKS[street], check)
+            url = final.ROUTE + '#course-hand-a-' + street.lower() + '-decision'
+            self.assertEqual(row.find('a').get('href'), url)
+            self.assertIn('https://nolankido.com' + url, check)
+            for hidden in [stop['hint'], *stop['answer']]:
+                self.assertNotIn(hidden, check)
+                self.assertNotIn(hidden, ''.join(review.itertext()))
+
+    def test_big_blind_practice_across_formats(self):
+        card = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
+        self.assertIn(final.SEAT_PROMPT, card)
+        self.assertIn(final.ROUTE + '#hand-a-seat-answer', card)
+        for path in (build.output_path(final.ROUTE), Path('downloads/poker-hand-a.html')):
+            doc = html5lib.parse(self.outputs[path], namespaceHTMLElements=False)
+            panel = doc.find('.//details[@id="hand-a-seat"]')
+            self.assertNotIn('open', panel.attrib)
+            self.assertEqual(panel.findtext('div/p'), final.SEAT_SETUP)
+            self.assertEqual(panel.findtext('div/p/strong'), final.SEAT_PROMPT)
+            answer = panel.find('div/details[@id="hand-a-seat-answer"]')
+            self.assertNotIn('open', answer.attrib)
+            feedback = ''.join(answer.itertext())
+            for phrase in ('2 − 2 = 0', '6 − 2 = 4', 'you act again first on the flop'):
+                self.assertIn(phrase, feedback)
+                self.assertNotIn(phrase, card)
+        printed = ''.join(doc.findall('.//div[@class="print-only"]/section')[-1].itertext())
+        self.assertLess(printed.index(final.SEAT_PROMPT), printed.index(final.SEAT_ANSWER[0]))
+
     def test_future_cards_results_and_feedback_start_closed_without_choices(self):
         doc = html5lib.parse(self.outputs[build.output_path(final.ROUTE)], namespaceHTMLElements=False)
         section = next(e for e in doc.iter('section') if e.get('class')=='course-final')
         details = list(section.iter('details'))
-        self.assertEqual(len(details), 17)
+        hints = [e for e in details if e.get('class') == 'poker-details course-final-hint']
+        self.assertEqual(len(hints), 8)
+        changes = [e for e in details if e.get('id') in ('hand-b-turn-change', 'hand-b-turn-change-answer')]
+        self.assertEqual(len(changes), 2)
+        pots = [e for e in details if e.get('class') == 'poker-details course-pot']
+        self.assertEqual(len(pots), 8)
+        outcomes = [e for e in details if e.get('id', '').startswith('river-outcomes')]
+        self.assertEqual(len(outcomes), 3)
+        split = [e for e in details if e.get('id', '').startswith('split-pot')]
+        self.assertEqual(len(split), 3)
+        seat = [e for e in details if e.get('id') in ('hand-a-seat', 'hand-a-seat-answer')]
+        self.assertEqual(len(seat), 2)
+        self.assertEqual(len(details) - len(seat) - len(hints) - len(changes) - len(pots) - len(outcomes) - len(split), 17)
+        workbook = final.workbook(ROOT)
         self.assertFalse(any('open' in e.attrib for e in details))
         self.assertFalse(list(section.iter('input')) + list(section.iter('textarea')) + list(section.iter('button')))
         for hand in self.hands:
             for stop in hand['stops']:
                 answer = next(e for e in details if e.get('id')=='course-hand-'+hand['id']+'-'+stop['street'].lower()+'-answer')
-                self.assertTrue(all(url in [a.get('href') for a in answer.iter('a')] for url, _ in stop['repairs']))
+                hint = next(e for e in hints if e.get('id') == answer.get('id').removesuffix('-answer') + '-hint')
+                self.assertLess(details.index(hint), details.index(answer))
+                self.assertEqual(hint.findtext('div/p'), stop['hint'])
+                self.assertNotIn(stop['hint'], workbook)
+                self.assertFalse(list(hint.iter('span')))
+                links = list(answer.iter('a'))
+                self.assertEqual([a.get('href') for a in links[:-1]], [url for url, _ in stop['repairs']])
+                target = answer.get('id').removesuffix('-answer') + '-decision'
+                self.assertEqual(links[-1].get('href'), final.ROUTE + '#' + target)
+                self.assertEqual(section.find(f'.//h4[@id="{target}"]').get('tabindex'), '-1')
+                for link in links:
+                    self.assertEqual(link.get('target'), '_blank')
+                    self.assertIn('noopener', link.get('rel').split())
+                    self.assertIn('(new tab)', link.text)
         page = next(p for p in build.public_pages() if p['path']==final.ROUTE)
         passages = poker_finder.guide_sections(ROOT,page,{})
         searchable = ' '.join(s['text'] for s in passages)
         self.assertIn('course-hand', [s['anchor'] for s in passages])
         for hand in self.hands:
             for stop in hand['stops']:
+                self.assertNotIn(stop['hint'], searchable)
                 for answer in stop['answer']:
                     self.assertNotIn(answer, searchable)
             for stop in hand['stops'][1:]:
                 self.assertNotIn(stop['setup'], searchable)
             for ending in hand['ending']:
                 self.assertNotIn(ending, searchable)
+
+    def test_equal_river_calls_compare_different_pots_without_spoiling_the_workbook(self):
+        start_pots = [sum(hand['stops'][-2]['paid']) for hand in self.hands]
+        bet = self.hands[0]['stops'][-1]['wager']
+        self.assertEqual((start_pots, bet), ([21, 28], 7))
+        final_pots = [pot + bet + bet for pot in start_pots]
+        self.assertEqual([Fraction(bet, pot) for pot in final_pots], [Fraction(1, 5), Fraction(1, 6)])
+        html = self.outputs[build.output_path(final.ROUTE)]
+        doc = html5lib.parse(html, namespaceHTMLElements=False)
+        exercise = next(section for section in doc.iter('section')
+                        if section.get('aria-labelledby') == 'course-hand-call-comparison')
+        prompt = exercise.find('p[2]').text
+        answer = exercise.find('details')
+        self.assertNotIn('open', answer.attrib)
+        feedback = ' '.join(answer.itertext())
+        for value in ('7 ÷ 35, or 20%', '7 ÷ 42, or about 16.7%', 'including ties'):
+            self.assertIn(value, feedback)
+            self.assertNotIn(value, prompt)
+        workbook = (ROOT / 'downloads/poker-beginner-study-card.txt').read_text()
+        self.assertIn(prompt, workbook)
+        self.assertIn(final.ROUTE + '#course-hand-call-comparison', workbook)
+        self.assertIn(final.CALL_PRICE_PRACTICE, workbook)
+        self.assertIn(final.CALL_PRICE_PRACTICE, {link.get('href') for link in answer.iter('a')})
+        self.assertNotIn('7 ÷ 42', workbook)
+        self.assertNotIn('23.5%', workbook)
+        page = next(page for page in build.public_pages() if page['path'] == final.ROUTE)
+        passages = {entry['anchor']: entry['text'] for entry in poker_finder.guide_sections(ROOT, page, {})}
+        self.assertIn(prompt, passages['course-hand-call-comparison'])
+        self.assertNotIn(prompt, passages['course-hand'])
+        self.assertNotIn('7 ÷ 42', ' '.join(passages.values()))
+        self.assertIn(['course-hand-call-comparison', exercise.find('h2').text], build.search_sections.headings(html))
+        outline = next(nav for nav in doc.iter('nav') if nav.get('aria-label') == 'On this page')
+        self.assertEqual([link.get('href') for link in outline.iter('a')].count('#course-hand-call-comparison'), 1)
+
+        share = Fraction(18, 100)
+        payouts = [share * pot for pot in final_pots]
+        self.assertEqual([payout - bet for payout in payouts], [Fraction(-7, 10), Fraction(14, 25)])
+        self.assertLess(share, Fraction(bet, final_pots[0]))
+        self.assertGreater(share, Fraction(bet, final_pots[1]))
+        retry_prompt = exercise.findall('p')[-1].text
+        self.assertIn(f'Hand A starts the river with {start_pots[0]} chips in the pot and Hand B starts with {start_pots[1]}', retry_prompt)
+        self.assertIn(f'Calling costs {bet} chips and ends the betting', retry_prompt)
+        self.assertIn(f'{float(share):.0%}, including any ties', retry_prompt)
+        hint = exercise.find('details[@id="course-hand-same-share-hint"]')
+        self.assertNotIn('open', hint.attrib)
+        hint_text = ' '.join(hint.itertext())
+        self.assertIn('Add the opponent’s bet and your call', hint_text)
+        retry = exercise.find('details[@id="course-hand-same-share-answer"]')
+        self.assertNotIn('open', retry.attrib)
+        retry_answer = ' '.join(retry.itertext())
+        table = retry.find('div/table')
+        self.assertEqual([h.text for h in table.findall('thead/tr/th[@scope="col"]')], ['Step', 'Hand A', 'Hand B'])
+        rows = {row.find('th[@scope="row"]').text: [cell.text for cell in row.findall('td')]
+                for row in table.findall('tbody/tr')}
+        self.assertEqual(rows, {
+            'Before your call': [str(pot + bet) for pot in start_pots],
+            'After your call': [str(pot) for pot in final_pots],
+            '18% of final pot': [f'{float(amount):.2f}' for amount in payouts],
+            'Call cost': [str(bet), str(bet)],
+            'Net vs. folding': ['−0.70', '+0.56'],
+        })
+        self.assertIn(retry_prompt, workbook)
+        self.assertEqual(workbook.count('Average return ______'), 2)
+        self.assertIn(final.ROUTE + '#course-hand-same-share', workbook)
+        self.assertIn(retry_prompt, passages['course-hand-call-comparison'])
+        for value in ('6.30', '7.56', '−0.70 chips', '+0.56 chips', '0.18 × 7 = 1.26 chips'):
+            self.assertIn(value, retry_answer)
+            self.assertNotIn(value, hint_text)
+            self.assertNotIn(value, workbook)
+            self.assertNotIn(value, ' '.join(passages.values()))
 
     def test_paper_prompts_match_the_page_without_solutions_or_revealed_opponents(self):
         paper = final.workbook(ROOT)
@@ -115,13 +346,32 @@ class FinalHandTests(unittest.TestCase):
                     self.assertNotIn(answer, paper)
             for ending in hand['ending']:
                 self.assertNotIn(ending, paper)
-        for path,digest in self.baseline['files'].items():
-            if path.endswith('.js'):
-                self.assertEqual(sha256(history.before(path,(ROOT/path).read_bytes())).hexdigest(),digest,path)
+
+    def test_checkpoint_scripts_match_the_final_hands_release(self):
+        check_current_scripts(self, RELEASE, self.outputs, [build.output_path(final.ROUTE)])
+
+    def test_unreviewed_script_changes_are_detected_on_current_checkpoint(self):
+        path = build.output_path(final.ROUTE)
+        source = self.outputs[path]
+        for extra in ('<script>void 0</script>', '<script src="/assets/ai-task-choice.js"></script>'):
+            changed = source.replace('</body>', extra + '</body>')
+            with self.subTest(extra=extra), self.assertRaises(AssertionError):
+                check_current_scripts(self, RELEASE, {path: changed}, [path])
 
     def test_bad_cards_ledger_timing_and_repairs_fail_before_publication(self):
         data = json.loads((ROOT/final.DATA).read_text())
         variants = []
+        for street in (0, 1):
+            bad = deepcopy(data)
+            bad['hands'][0]['stops'][street]['wager'] += 1
+            variants.append(bad)
+        bad = deepcopy(data)
+        bad['hands'][1]['stops'][2]['candidates'][0]['label'] = 'Weaker hand'
+        variants.append(bad)
+        for invalid in (None, ' ', data['hands'][0]['stops'][0]['answer'][0]):
+            bad = deepcopy(data)
+            bad['hands'][0]['stops'][0]['hint'] = invalid
+            variants.append(bad)
         bad = deepcopy(data);bad['hands'][0]['opponent'][0]='Ah';variants.append(bad)
         bad = deepcopy(data);bad['hands'][0]['stops'][0]['board_count']=5;variants.append(bad)
         bad = deepcopy(data);bad['hands'][0]['stops'][1]['paid'][3]=101;variants.append(bad)

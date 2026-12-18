@@ -28,7 +28,11 @@ def load(root, slugs):
     data = json.loads((root / DATA).read_text(encoding='utf-8'))
     if data.get('version') != 1 or [r['slug'] for r in data['lessons']] != list(slugs):
         raise ValueError('Short lessons must match the six canonical course lessons')
-    for lesson in data['lessons']:
+    for index, lesson in enumerate(data['lessons']):
+        terms = lesson.get('terms')
+        if (not isinstance(terms, dict) or not terms
+                or any(not isinstance(text, str) or not text.strip() for pair in terms.items() for text in pair)):
+            raise ValueError('Each lesson needs named terms with definitions')
         for key in ['idea', 'recall']:
             if not isinstance(lesson.get(key), str) or not lesson[key].strip():
                 raise ValueError('Short lessons need an idea and a recall task')
@@ -37,9 +41,28 @@ def load(root, slugs):
                 raise ValueError('Short lessons need teaching, examples and explained attempts')
         if not lesson['attempt']['prompt'].strip():
             raise ValueError('Each attempt needs a learner explanation prompt')
-        for case in [lesson['worked'], lesson['attempt']]:
-            if lesson['slug'] == 'starting-hand-decisions' and 'table' not in case:
-                raise ValueError('Both position examples need their six-seat map')
+        retry = lesson['attempt'].get('retry')
+        if (not isinstance(retry, dict) or set(retry) != {'prompt', 'answer'}
+                or any(not isinstance(v, str) or not v.strip() for v in retry.values())
+                or retry['prompt'] in (lesson['attempt']['prompt'], retry['answer'])):
+            raise ValueError('Each lesson needs a changed question and a separate explanation')
+        hints = lesson['attempt'].get('hints')
+        if (not isinstance(hints, list) or len(hints) != 2
+                or any(not isinstance(h, str) or not h.strip() for h in hints)
+                or hints[0] == hints[1] or any(h in lesson['attempt']['answer'] for h in hints)):
+            raise ValueError('Each practice question needs two distinct hints before the answer')
+        cases = [lesson['worked'], lesson['attempt']]
+        if index % 2:
+            check = lesson.get('visit_check')
+            if (not isinstance(check, dict) or not check.get('setup') or not check.get('cards')
+                    or not isinstance(check.get('parts'), list) or len(check['parts']) != 2
+                    or any(not isinstance(part, dict) or any(not isinstance(part.get(k), str) or not part[k].strip()
+                           for k in ('prompt', 'answer')) for part in check['parts'])):
+                raise ValueError('Each visit needs a hand and two explained questions')
+            cases.append(check)
+        if lesson['slug'] == 'starting-hand-decisions' and any('table' not in c for c in cases[:2]):
+            raise ValueError('Both position examples need their six-seat map')
+        for case in cases:
             if 'table' in case:
                 if lesson['slug'] != 'starting-hand-decisions':
                     raise ValueError('The six-seat preflop maps belong to the position lesson')
@@ -95,18 +118,49 @@ def case_display(case, card_renderer):
     return paragraphs(case['setup']) + position_map(case.get('table')) + cards
 
 
-def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15'):
+def visit_check(check, visit, lessons, card_renderer):
+    parts = []
+    for number, (part, lesson) in enumerate(zip(check['parts'], lessons, strict=True), 1):
+        url = '/poker/' + lesson['slug'] + '/#course-lesson-model'
+        parts.append(f'<p><strong>{number}.</strong> {escape(part["prompt"])}</p>'
+                     f'<details><summary>Check part {number}</summary><div><p>{escape(part["answer"])}</p>'
+                     f'<p><a href="{url}">Review the example from lesson {2 * visit - 2 + number}</a></p></div></details>')
+    return ('<details class="poker-details" id="course-visit-check" data-reading-optional="true">'
+            f'<summary>Visit {visit} practice · Use both lessons in one hand</summary><div>'
+            + case_display(check, card_renderer) + '<p>Try both questions before opening either answer.</p>'
+            + ''.join(parts) + '</div></details>')
+
+
+def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause):
+    terms = lesson['terms']
+    glossary = ''.join(f'<dt><strong>{escape(term)}</strong></dt><dd>{escape(definition)}</dd>'
+                       for term, definition in terms.items())
     attempt = lesson['attempt']
+    retry = attempt['retry']
     revised = date.fromisoformat(updated)
     stamp = f'{revised:%B} {revised.day}, {revised.year}'
-    return ('<p class="course-lesson-intro">Work through this short lesson, then pause or continue. The full explanation and other practice are available below.</p>'
+    return ('<p class="course-lesson-intro">Read the idea and worked example. Save about half your time to explain the new situation and check your answer.</p>'
+            '<details class="poker-details" id="course-lesson-terms" data-reading-optional="true">'
+            '<summary>Quick definitions · ' + escape(', '.join(terms)) + '</summary>'
+            '<div><dl>' + glossary + '</dl></div></details>'
             '<h3 id="course-lesson-idea">1. Learn one idea</h3><p><strong>' + escape(lesson['idea']) + '</strong></p>' + paragraphs(lesson['teach']) +
             '<section class="course-lesson-model" aria-labelledby="course-lesson-model"><h3 id="course-lesson-model">2. Follow a worked example</h3>' + case_display(lesson['worked'], card_renderer) + paragraphs(lesson['worked']['answer']) + position_orders(lesson['worked'].get('table')) + '</section>'
             '<section class="course-lesson-attempt" aria-labelledby="course-lesson-try"><h3 id="course-lesson-try">3. Explain a changed situation</h3>' + case_display(attempt, card_renderer) +
             '<p><strong>Your task:</strong> ' + escape(attempt['prompt']) + '</p><p>Say your explanation or write it on paper before opening the answer.</p>'
+            '<details id="course-lesson-hint" class="poker-details course-hint" data-reading-optional="true"><summary>Need a hint?</summary><div>'
+            '<p>' + escape(attempt['hints'][0]) + '</p>'
+            '<details><summary>Show a second hint</summary><div><p>' + escape(attempt['hints'][1]) + '</p></div></details>'
+            '</div></details>'
             '<details class="poker-details" id="course-lesson-answer"><summary>Check your explanation</summary><div>' + paragraphs(attempt['answer']) + position_orders(attempt.get('table')) +
-            '<p><a href="' + escape(attempt['repair'], quote=True) + '">Revisit the exact explanation</a> if your reason differed, then close this answer and explain what changed.</p></div></details></section>'
+            '<p><a href="' + escape(attempt['repair'], quote=True) + '">Revisit the exact explanation</a> if your reason differed, then close this answer and explain what changed.</p></div></details>'
+            '<details id="course-lesson-retry" class="poker-details course-retry" data-reading-optional="true">'
+            '<summary>Try again with one change</summary><div>'
+            '<p>' + escape(retry['prompt']) + '</p>'
+            '<details><summary>Check the new situation</summary><div><p>' + escape(retry['answer']) + '</p></div></details>'
+            '</div></details></section>'
             '<p class="course-lesson-recall"><strong>Before you move on:</strong> ' + escape(lesson['recall']) + ' If that is still difficult, use the repair link or pause and return. Your explanation stays with you.</p>'
-            '<nav class="course-lesson-next" aria-label="Continue from the short lesson"><a class="button" href="' + escape(next_route, quote=True) + '">' + escape(next_label) + '</a><a href="#lesson-reference">Read the full explanation</a></nav>'
-            '<details class="poker-details course-lesson-options"><summary>Full explanation and other practice</summary><div>' + optional + '</div></details>'
+            + pause +
+            '<nav class="course-lesson-next" aria-label="Continue from the short lesson"><a class="button" href="' + escape(next_route, quote=True) + '">' + escape(next_label) + '</a>'
+            '<a href="' + escape(study_link, quote=True) + '">Pause at this lesson</a></nav>'
+            '<details class="poker-details course-lesson-options"><summary>Optional practice and reference links</summary><div><p><a href="#lesson-reference">Read the full explanation</a></p>' + optional + '</div></details>'
             '<p class="editorial-note">Updated ' + stamp + ': ' + escape(revision) + ' Prepared with AI assistance. All scenes are fictional teaching examples. This is a self-check, not a skill score or betting recommendation.</p>')

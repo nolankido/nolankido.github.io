@@ -740,7 +740,7 @@
     "source": "poker/practice-room.html",
     "section": "poker",
     "date": "2026-10-06",
-    "updated": "2026-10-06",
+    "updated": "2026-12-07",
     "poker_guide": true
   },
   {
@@ -941,13 +941,13 @@
     "title": "Poker Foundations: a free beginner course.",
     "seo_title": "Poker Foundations: Free Texas Hold’em Beginner Course | Nolan Kido",
     "description": "Learn no-limit Texas Hold’em with six connected lessons, card practice, a guided hand and betting rehearsal. Free, self-paced and no signup needed.",
-    "kicker": "Poker / Free beginner course",
+    "kicker": "No-limit Texas Hold’em / 6 lessons",
     "source": "poker/free-poker-learning-path.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-10-16",
+    "updated": "2026-12-15",
     "poker_guide": true,
-    "revision": "Put the course start controls, six-lesson route and finish first; grouped optional practice and stabilized card-practice bookmarks."
+    "revision": "Added a four-visit plan with suggested study times for the six short lessons and Hand A."
   },
   {
     "id": "poker-cash-game-study",
@@ -1497,9 +1497,9 @@
     "source": "poker/turn-and-river-decisions.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-10-15",
+    "updated": "2026-12-07",
     "poker_guide": true,
-    "revision": "Added a short course lesson with a worked example, a changed situation to explain and a direct next lesson; the full reference remains below."
+    "revision": "Added a river call exercise with wins, ties and losses to practice counting your share of a tied pot."
   },
   {
     "id": "poker-ranges-for-beginners",
@@ -1511,9 +1511,9 @@
     "source": "poker/ranges-for-beginners.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-10-15",
+    "updated": "2026-12-07",
     "poker_guide": true,
-    "revision": "Added a short course lesson with a worked example, a changed situation to explain and a direct next lesson; the full reference remains below."
+    "revision": "Added a practice case comparing two weights for the same tying hand at a fixed river call price."
   },
   {
     "id": "poker-betting-with-a-purpose",
@@ -1525,9 +1525,9 @@
     "source": "poker/betting-with-a-purpose.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-10-15",
+    "updated": "2026-12-07",
     "poker_guide": true,
-    "revision": "Added a short course lesson with a worked example, a changed situation to explain and a direct next lesson; the full reference remains below."
+    "revision": "Added a river practice case comparing checking with betting when a tying hand can call or fold."
   },
   {
     "id": "poker-beginner-checkpoint",
@@ -1539,9 +1539,9 @@
     "source": "poker/beginner-checkpoint.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-10-16",
+    "updated": "2026-12-06",
     "poker_guide": true,
-    "revision": "Added two connected final hands with explanations at each street, precise repairs and a changed later attempt in the private-use study card."
+    "revision": "Added a river call comparison with the same bet in both final hands."
   },
   {
     "id": "poker-no-limit-holdem-guide",
@@ -1579,7 +1579,7 @@
     "source": "poker/getting-started.html",
     "section": "poker",
     "date": "2026-10-14",
-    "updated": "2026-10-14",
+    "updated": "2026-12-06",
     "poker_guide": true
   },
   {

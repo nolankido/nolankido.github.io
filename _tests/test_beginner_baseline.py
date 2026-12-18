@@ -80,13 +80,19 @@ class BeginnerBaselineTests(unittest.TestCase):
 
     def test_entry_definition_accepts_both_advertised_beginner_starts(self):
         source = (ROOT / '_source/poker/free-poker-learning-path.html').read_text()
-        controls = re.search(r'<div class="link-row">(.*?)</div>', source).group(1)
+        controls = re.search(r'<div class="link-row course-entry-actions">(.*?)</div>', source).group(1)
         advertised = {urljoin('/poker/free-poker-learning-path/', href)
                       for href in re.findall(r'href="([^"]+)"', controls)}
         protocol = (FOLDER / 'protocol.md').read_text().split('## E:', 1)[1].split('## L:', 1)[0]
         accepted = set(re.findall(r'^\| (/poker/\S+) \|', protocol, re.M))
-        self.assertTrue(advertised <= accepted, advertised - accepted)
-        self.assertEqual(len(advertised), 2)
+        resume = '/poker/study/#progress-resume'
+        self.assertIn(resume, advertised)
+        self.assertNotIn(resume, accepted)
+        self.assertEqual(advertised - {resume}, {
+            '/poker/free-poker-learning-path/#first-decisions-start',
+            '/poker/free-poker-learning-path/#card-basics',
+        })
+        self.assertEqual(accepted, (advertised - {resume}) | {'/poker/first-decisions/'})
         for route in accepted:
             target = urlsplit(route)
             page = (ROOT / target.path.lstrip('/') / 'index.html').read_text()
