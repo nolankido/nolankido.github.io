@@ -76,6 +76,19 @@ class Rule49PlayerSpecificTests(unittest.TestCase):
         self.assertIn('id="self-check"',self.src)
         self.assertNotIn(chr(0x2014),self.src)
 
+    def test_ai_assistance_distinguishes_table_and_operator_policies(self):
+        for page in (self.src, self.public):
+            part = page.split('id="online-tools">', 1)[1].split('<h2', 1)[0]
+            for item in ('real-time assistance (RTA)', 'At a table using Rule 5D, no.',
+                         'https://www.pokertda.com/view-poker-tda-rules/',
+                         'https://www.pokerstars.com/poker/room/prohibited/',
+                         'https://legal.ggpoker.com/network/security-ecology-policy/',
+                         '/poker/study/#ai-poker-study', 'while its software is open',
+                         '/poker/reviewing-a-hand/#hand-review-prompt'):
+                self.assertIn(item, part)
+            self.assertEqual(Links(page).ids.count("ai-after-folding"), 1)
+            self.assertIn('datetime="2026-11-20">November 20, 2026', page)
+
     def test_betting_primer_links_exactly_once_to_this_example(self):
         for page in (self.bsrc,self.bpub):
             self.assertEqual(Links(page).hrefs.count(DEST),1)
@@ -88,19 +101,19 @@ class Rule49PlayerSpecificTests(unittest.TestCase):
     def test_article_date_revision_not_false_external_source_recheck(self):
         manifest=json.loads((ROOT/"_source/pages.json").read_text(encoding="utf-8"))
         rules=next(p for p in manifest if p["path"]=="/poker/poker-rules-and-fair-play/")
-        self.assertEqual((rules["date"],rules["updated"]),("2026-10-08","2026-11-20"))
+        self.assertEqual((rules["date"],rules["updated"]),("2026-10-08","2026-12-18"))
         for required in (
             'article:published_time" content="2026-10-08"',
-            'article:modified_time" content="2026-11-20"',
-            '"datePublished": "2026-10-08"','"dateModified": "2026-11-20"',
-            'Updated <time datetime="2026-11-20">November 20, 2026</time>',
+            'article:modified_time" content="2026-12-18"',
+            '"datePublished": "2026-10-08"','"dateModified": "2026-12-18"',
+            'Updated <time datetime="2026-12-18">December 18, 2026</time>',
         ):
             self.assertIn(required,self.public)
         self.assertIn("earlier October 16 rules-directory review",self.src)
         root=ET.fromstring((ROOT/"sitemap.xml").read_text(encoding="utf-8"))
         rows=[r for r in root if r.findtext("{*}loc")=="https://nolankido.com/poker/poker-rules-and-fair-play/"]
         self.assertEqual(len(rows),1)
-        self.assertEqual(rows[0].findtext("{*}lastmod"),"2026-11-20")
+        self.assertEqual(rows[0].findtext("{*}lastmod"),"2026-12-18")
         betting=next(p for p in manifest if p["path"]=="/poker/betting-and-pots/")
         self.assertEqual((betting["date"],betting["updated"]),("2026-10-05","2026-10-05"))
 
