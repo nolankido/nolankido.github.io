@@ -95,6 +95,16 @@ class FinalHandTests(unittest.TestCase):
                 pot = doc.find(f'.//details[@id="{sid}-pot"]')
                 self.assertEqual(pot.get('data-reading-optional'), 'true')
                 self.assertEqual(pot.findtext('div/p/strong'), f'{old} from earlier rounds + {now} this round = {old + now}')
+                figure = pot.find('div/figure')
+                self.assertEqual(figure.findtext('div/span/b'), f'Pot · {old + now} chips')
+                seats = figure.findall('div/ol/li')
+                self.assertEqual(len(seats), 6)
+                self.assertEqual([len(row.findall('.//i')) for row in seats], final.round_payments(hand, stop))
+                self.assertEqual(sum(len(row.findall('.//i')) for row in seats), now)
+                self.assertIn('is-acting', seats[hand['hero_seat']].get('class'))
+                if old:
+                    self.assertEqual([i for i, row in enumerate(seats) if 'is-folded' not in row.get('class')],
+                                     sorted([hand['hero_seat'], hand['opponent_seat']]))
                 rows = [''.join(row.itertext()) for row in pot.findall('div/ul/li')]
                 self.assertEqual(sum(int(row.split(' = ')[1]) for row in rows), old + now)
                 hero = next(row for row in rows if '(you)' in row)

@@ -87,17 +87,48 @@ def paragraphs(values):
     return ''.join('<p>' + escape(value) + '</p>' for value in values)
 
 
+def teaching_table(hero, paid, folded, actor, caption, *, earlier=0, initial=False):
+    """Keep the same clockwise seats as action moves. Paid is this round only."""
+    if len(paid) != len(SEATS) or actor in folded or hero in folded:
+        raise ValueError('Six payments and live seats for the learner and next actor are required')
+    seats = []
+    for i, name in enumerate(SEATS):
+        classes = ['course-position-seat']
+        if i == hero:
+            classes.append('is-you')
+        if i in folded:
+            classes.append('is-folded')
+            state = 'Folded'
+        elif i == actor:
+            classes.append('is-acting')
+            state = 'You: your turn' if i == hero else 'Acts now'
+        elif initial:
+            state = 'Already acted' if i < hero else 'Not acted yet'
+        else:
+            state = 'You' if i == hero else 'In hand'
+        button = '<span class="course-position-button">Dealer button</span> ' if i == 3 else ''
+        chips = '<span class="seat-chips" aria-hidden="true">' + '<i></i>' * paid[i] + '</span>' if paid[i] else ''
+        seats.append(f'<li class="{" ".join(classes)}"><span class="course-position-number">'
+                     f'<span class="visually-hidden">Seat </span>{i + 1}</span> <strong>{name}</strong> '
+                     f'{button}<span>{state}</span> <span class="seat-payment">Paid {paid[i]}</span>{chips}</li>')
+    total = earlier + sum(paid)
+    label = 'Your turn' if actor == hero else SEATS[actor] + ' acts'
+    kind = 'course-position-map' if initial else 'course-table-step'
+    return (f'<figure class="{kind}"><figcaption>{caption}</figcaption>'
+            f'<div class="course-position-layout"><span class="table-pot"><b>Pot · {total} chips</b>'
+            f'<span>{label} · Seat {actor + 1}</span></span>'
+            '<span class="course-position-felt" aria-hidden="true"></span>'
+            '<ol role="list" aria-label="Six seats clockwise. Payments this round only.">'
+            + ''.join(seats) + '</ol></div></figure>')
+
+
 def position_map(table):
     if table is None:
         return ''
-    seats = []
-    for i, name in enumerate(SEATS):
-        state = 'Folded' if i in table['folded'] else 'You: your turn' if i == table['hero'] else 'Already acted' if i < table['hero'] else 'Not acted yet'
-        classes = 'course-position-seat' + (' is-you' if i == table['hero'] else '') + (' is-folded' if i in table['folded'] else '')
-        button = '<span class="course-position-button">Dealer button</span> ' if i == 3 else ''
-        seats.append('<li class="' + classes + '"><span class="course-position-number"><span class="visually-hidden">Seat </span>' + str(i + 1) + '</span> <strong>' + name + '</strong> ' + button + '<span>' + state + '</span> <span>Paid ' + str(table['paid'][i]) + '</span></li>')
-    return ('<figure class="course-position-map"><figcaption><strong>Find your seat before reading your cards.</strong> Six seats, numbered clockwise for this hand. Seat 1 starts preflop; the button moves for the next hand. Payments are counters on this round.</figcaption>'
-            '<div class="course-position-layout"><span class="course-position-felt" aria-hidden="true"></span><ol role="list" aria-label="Six seats in clockwise initial preflop order">' + ''.join(seats) + '</ol></div></figure>')
+    return teaching_table(table['hero'], table['paid'], table['folded'], table['hero'],
+                          '<strong>Find your seat before reading your cards.</strong> Six seats, numbered clockwise for this hand. '
+                          'Seat 1 starts preflop. The button moves for the next hand. Payments are chips on this round.',
+                          initial=True)
 
 
 def position_orders(table):
@@ -163,12 +194,25 @@ def action_practice(lesson):
     """Compare two possible endings to the same preflop sequence."""
     if lesson['slug'] != 'starting-hand-decisions':
         return ''
+    table = lesson['worked']['table']
+    hero = table['hero']
+    paid = table['paid'].copy()
+    paid[hero] = max(paid)
+    folded = [*table['folded'], 4]
+    before = teaching_table(hero, paid, folded, 5,
+                            'Your call takes the pot from 3 to 5. The small blind’s chip stays in. Follow the seat numbers clockwise.')
+    flop = teaching_table(hero, [0] * 6, folded, 5,
+                          'Flop · The pot keeps all 5 chips. Payments start at zero again. Start after the button and skip seat 5.',
+                          earlier=sum(paid))
+    paid[5] = 8
+    raised = teaching_table(hero, paid, folded, hero,
+                            'Still preflop · The pot grows from 5 to 11. Compare the two rows of chips at seats 4 and 6.')
     return (
         '<details id="course-action-practice" class="poker-details" data-reading-optional="true">'
         '<summary>Optional practice · What if the big blind raises after you call?</summary><div>'
         '<p>Stay on the button with the queen and jack of spades. The first three players fold. '
         'You call 2 chips and the small blind folds. Only you and the big blind remain.</p>'
-        '<p>Try both endings. Choose an answer to see what happens.</p>'
+        + before + '<p>Try both endings. Choose an answer to see what happens.</p>'
         '<section><h4>1. The big blind checks</h4>'
         '<p>The dealer puts out the flop. Who acts first?</p>'
         '<details name="flop-first"><summary>You on the button</summary><div>'
@@ -176,9 +220,10 @@ def action_practice(lesson):
         'Skip the folded small blind. Which seat comes next?</p></div></details>'
         '<details name="flop-first"><summary>The big blind</summary><div>'
         '<p><strong>Right.</strong> Both of you put in 2, so the check ends preflop betting. '
-        'The big blind is the first active seat after the button. You act last on the flop.</p></div></details></section>'
+        'The big blind is the first active seat after the button. You act last on the flop.</p>'
+        + flop + '</div></details></section>'
         '<section><h4>2. The big blind raises to 8 instead</h4>'
-        '<p>Go back to the same deal, before the flop. You already called 2. '
+        + raised + '<p>Go back to the same deal, before the flop. You already called 2. '
         'How many more chips would you need to call now?</p>'
         '<details name="raise-price"><summary>0 chips</summary><div>'
         '<p>Your first call matched the original 2. The raise brings the action back to you before the flop. '

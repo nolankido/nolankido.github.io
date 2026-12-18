@@ -4,6 +4,8 @@ from html import escape
 import json
 import re
 
+from poker_lessons import teaching_table
+
 DATA = '_source/poker/final-hands.json'
 ROUTE = '/poker/beginner-checkpoint/'
 HAND_A_MINUTES = 15
@@ -43,10 +45,19 @@ def pot_breakdown(hand, stop, sid):
         rows.append(f'<li><strong>{label}</strong> · {paid - now} earlier + {now} this round = {paid}</li>')
     note = ('A folded player’s chips stay in the pot. Only chips you paid this round count toward matching a bet.'
             if stop['board_count'] else 'The blinds count as payments this round, even before those players act.')
+    hero, other = hand['hero_seat'], hand['opponent_seat']
+    if stop['board_count']:
+        folded = set(range(6)) - {hero, other}
+    else:
+        # In both scripted openings the earlier seats fold unless they raised.
+        folded = {seat for seat in range(hero) if not current[seat]}
+    diagram = teaching_table(hero, current, folded, hero,
+                             'Follow the seats clockwise. Paid shows this round only.',
+                             earlier=total - sum(current))
     return (f'<details class="poker-details course-pot" id="{sid}-pot" data-reading-optional="true">'
             f'<summary>How did the pot reach {total}?</summary><div>'
             f'<p><strong>{total - sum(current)} from earlier rounds + {sum(current)} this round = {total}</strong></p>'
-            f'<ul>{"".join(rows)}</ul><p>{note}</p></div></details>')
+            f'<ul>{"".join(rows)}</ul><p>{note}</p>{diagram}</div></details>')
 
 
 def load(root):

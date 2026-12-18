@@ -111,6 +111,14 @@ class ShortLessonTests(unittest.TestCase):
         panel = doc.find('.//details[@id="course-action-practice"]')
         self.assertEqual(panel.get('data-reading-optional'), 'true')
         self.assertTrue(all('open' not in item.attrib for item in panel.iter('details')))
+        diagrams = panel.findall('.//figure')
+        for diagram, pot, actor, payments in zip(diagrams, [5, 5, 11], [5, 5, 3],
+                [[0, 0, 0, 2, 1, 2], [0] * 6, [0, 0, 0, 2, 1, 8]], strict=True):
+            self.assertEqual(diagram.findtext('div/span/b'), f'Pot · {pot} chips')
+            rows = diagram.findall('div/ol/li')
+            self.assertEqual([len(row.findall('.//i')) for row in rows], payments)
+            self.assertIn('is-acting', rows[actor].get('class'))
+            self.assertIn('is-folded', rows[4].get('class'))
         check, raise_to_eight = panel.findall('div/section')
         live = [seat for seat in [4, 5, 0, 1, 2, 3] if seat not in table['folded'] + [4]]
         self.assertEqual(live, [5, 3])
