@@ -189,7 +189,8 @@ try:
             page.emulate_media(media='screen')
 
         page.goto(base)
-        approach = page.locator('.identity-actions a.button')
+        expect(page.locator('.identity-actions a.button')).to_have_attribute('href', '/poker/')
+        approach = page.locator('.story-sources a[href*="ai-works-human-decides"]')
         expect(approach).to_have_attribute('href', '/technology/#ai-works-human-decides')
         approach.click()
         expect(page).to_have_url(base + '/technology/#ai-works-human-decides')
@@ -201,7 +202,7 @@ try:
         expect(page.locator('.identity-reading')).to_have_count(3)
         page.get_by_role('link', name='About Nolan', exact=True).click()
         expect(page).to_have_url(base + '/about/')
-        plain = browser.new_context(java_script_enabled=False)
+        plain = browser.new_context(java_script_enabled=False, reduced_motion='reduce')
         plain.route('**/*', lambda route: route.continue_() if urlsplit(route.request.url).hostname == '127.0.0.1' else route.abort())
         plain_page = plain.new_page()
         plain_page.goto(base + '/start-here/')
