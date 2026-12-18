@@ -52,3 +52,31 @@
 @media print {
   .page-about .about-jump-nav { display: none; }
 }
+
+.page-about #who-is-nolan-kido:target {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+.page-about .profile-facts > div {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: .25rem 1rem;
+  border-top: 1px solid var(--line-dark);
+  padding-block: .9rem;
+  break-inside: avoid;
+  overflow-wrap: anywhere;
+}
+.page-about .profile-facts dt,
+.page-about .profile-sources summary {
+  font: 600 1rem/1.55 var(--sans);
+}
+.page-about .profile-facts dd { margin: 0; }
+.page-about .profile-sources summary {
+  color: var(--red);
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: .65rem;
+}
+@media (max-width: 760px) {
+  .page-about .profile-facts > div { grid-template-columns: minmax(0, 1fr); }
+}

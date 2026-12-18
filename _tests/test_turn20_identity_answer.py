@@ -47,26 +47,33 @@ def answer_errors(value):
     if not body:
         return ['missing bounded answer section']
     errors = []
+    fields = re.findall(r'<dt>([^<]+)</dt>', body)
+    if fields != ['Tournament poker', 'NolanPoker', 'Practical AI', 'Software',
+                  'Books', 'Accounting research'] or body.count('<dd>') != len(fields):
+        errors.append('incomplete profile fact sheet')
     links = LinksAndIds(body).links
     for target in (
         RRW, PREFLIGHT, DOI, '/technology/local-ai-review-replies/',
         '/technology/ai-book-continuity-checker/', '/projects/#projects-checks',
         '/poker/nolan-kido/#player-record-title', '/bio/#profile-fact-check',
-        'https://www.youtube.com/@NolanPoker',
+        'https://www.youtube.com/@NolanPoker', '#about-books', '/bio/',
+        'https://www.wsop.com/tournaments/result/17989/',
+        '/poker/episodes/portland-meadows-ep1/#hand-64o-record',
+        '/ai-in-real-life/#dinner-plan-check', '#public-work-profiles',
     ):
         if links.count(target) != 1:
             errors.append('source route missing or duplicated: ' + target)
     for claim in (
         'Who is Nolan Kido, and what has he built?',
-        'Short answer:',
-        'Public AI work:',
-        'Independent records and other interests:',
-        'a writer and builder documenting practical AI projects',
+        'a tournament poker player, author and software builder',
+        '13th in the 2026', 'AI Works, Human Decides',
+        'The Influence of Elections on the Accounting Choices of Governmental Entities',
+        'One Workflow at a Time', 'How to Play No-Limit Texas Hold’em',
         'archived fictional review-reply tests',
         'Sherlock Holmes continuity audit, misses and false alarms',
-        'not</strong> independently measured client results',
+        'not establish independently measured client results',
         'The paper does not establish a current faculty appointment',
-        'a tournament listing does not establish net profit',
+        'A tournament listing does not establish net profit',
         'not an independently verified full résumé',
     ):
         if claim not in body:
@@ -140,11 +147,13 @@ class SourceBoundedIdentityTests(unittest.TestCase):
     def test_claim_inflation_and_link_drift_are_rejected(self):
         source = self.source
         mutations = (
+            source.replace('13th in the 2026', '1st in the 2026', 1),
+            source.replace('/result/17989/', '/result/18650/', 1),
             source.replace('archived fictional review-reply tests', 'real paying clients', 1),
-            source.replace('not</strong> independently measured client results',
-                           'yes</strong> independently measured client results', 1),
-            source.replace('a tournament listing does not establish net profit',
-                           'a tournament listing establishes net profit', 1),
+            source.replace('do not establish independently measured client results',
+                           'establish independently measured client results', 1),
+            source.replace('A tournament listing does not establish net profit',
+                           'A tournament listing establishes net profit', 1),
             source.replace('The paper does not establish a current faculty appointment',
                            'The paper establishes a current faculty appointment', 1),
             source.replace('href="' + DOI + '"', 'href="https://doi.example/false"', 1),

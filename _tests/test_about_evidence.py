@@ -22,7 +22,7 @@ class AboutEvidenceTests(unittest.TestCase):
         self.assertLess(self.html.index('id="about-evidence-title"'), self.html.index('id="what-matters-in-the-work"'))
         self.assertEqual(self.html.count('class="identity-reading"'), 3)
         self.assertIn('AI Works, Human Decides', self.html)
-        self.assertEqual(self.page['updated'], '2026-12-17')
+        self.assertEqual(self.page['updated'], '2026-12-18')
 
     def test_practice_links_reach_specific_examples(self):
         section = self.html.split('id="nolan-kido-ai-examples">', 1)[1].split('</section>', 1)[0]
