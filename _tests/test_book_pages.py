@@ -88,11 +88,12 @@ class BookPublicationTests(unittest.TestCase):
             with self.subTest(path=path):
                 doc = (ROOT / path).read_text(encoding="utf-8")
                 self.assertEqual(doc.count('href="' + route + '"'), 1)
-                self.assertIn('<meta property="article:modified_time" content="2026-11-20">', doc)
+                updated = "2026-12-18" if path == "technology/ai-workflow-pilot/index.html" else "2026-11-20"
+                self.assertIn(f'<meta property="article:modified_time" content="{updated}">', doc)
                 raw = re.search(r'<script type="application/ld\+json">(.*?)</script>', doc, re.S)
                 self.assertIsNotNone(raw)
                 schema = json.loads(raw.group(1))
-                self.assertEqual(schema["dateModified"], "2026-11-20")
+                self.assertEqual(schema["dateModified"], updated)
 
     def test_author_bibliography_links_to_exact_books_and_shared_identity(self):
         from html import unescape

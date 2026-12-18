@@ -128,7 +128,7 @@ class Turn68WorkflowPilotDiscovery(unittest.TestCase):
             rows = [node for node in xml if node.findtext("{*}loc") == "https://nolankido.com" + route]
             self.assertEqual(len(rows), 1)
             self.assertEqual(rows[0].findtext("{*}lastmod"), by_path[route]["updated"])
-        self.assertEqual(by_path["/technology/ai-workflow-pilot/"]["updated"], "2026-11-20")
+        self.assertEqual(by_path["/technology/ai-workflow-pilot/"]["updated"], "2026-12-18")
 
     def test_current_generator_produces_both_unchanged_public_shapes(self):
         outputs = build.build_outputs()

@@ -47,9 +47,27 @@ class AIWorkflowPilotTests(unittest.TestCase):
         sitemap_hits = [entry for entry in root.findall(namespace + 'url')
                         if entry.findtext(namespace + 'loc') == 'https://nolankido.com' + ROUTE]
         self.assertEqual(len(sitemap_hits), 1)
-        self.assertEqual(sitemap_hits[0].findtext(namespace + 'lastmod'), '2026-11-20')
+        self.assertEqual(sitemap_hits[0].findtext(namespace + 'lastmod'), '2026-12-18')
         self.assertIn(ROUTE, (ROOT / 'find/index.html').read_text(encoding='utf-8'))
         self.assertIn(ROUTE, (ROOT / 'technology/feed.xml').read_text(encoding='utf-8'))
+
+    def test_print_shop_trial_separates_stock_from_authority(self):
+        html = PAGE.read_text(encoding="utf-8")
+        self.assertIn("How to Run a Small Business AI Pilot | Nolan Kido", html)
+        self.assertIn('"dateModified": "2026-12-18"', html)
+        self.assertEqual(html.count('id="pilot-print-shop"'), 1)
+        protocol = html.split('id="pilot-protocol"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('href="#pilot-example"', protocol)
+        trial = protocol.split('id="pilot-print-shop"', 1)[1]
+        question, answer = trial.split('<details class="worked-example">', 1)
+        for fact in ("Fictional practice run", "120 printed cards", "90 blank cards",
+                     "150 blank cards", "No approval has been given", "Do not contact"):
+            self.assertIn(fact, question)
+        for check in ("A is short by 30", "B has 30 to spare",
+                      "Stop if any draft promises Friday pickup", "one row for A and one for B",
+                      'href="/downloads/ai-workflow-pilot-blank.csv" download',
+                      "six timing examples below are a separate exercise"):
+            self.assertIn(check, answer)
 
     def test_worked_example_and_evidence_limits(self):
         source = (ROOT / '_source/technology/ai-workflow-pilot.html').read_text(encoding='utf-8')

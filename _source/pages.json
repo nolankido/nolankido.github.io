@@ -1370,12 +1370,13 @@
     "section": "technology",
     "path": "/technology/ai-workflow-pilot/",
     "title": "How to test an AI workflow before adopting it.",
-    "seo_title": "How to Measure AI Workflow Time Savings: Pilot Guide | Nolan Kido",
-    "description": "Test whether an AI workflow saves real effort at acceptable quality. Compare human review, repairs and setup with a six-case example, free CSV log and offline checker.",
+    "seo_title": "How to Run a Small Business AI Pilot | Nolan Kido",
+    "description": "Plan a small business AI pilot with Nolan Kido’s print shop exercise. Set a stop rule, compare manual and AI drafts, and track review time in a free CSV log.",
     "kicker": "Technology / Reproducible pilot guide",
     "source": "technology/ai-workflow-pilot.html",
     "date": "2026-11-13",
-    "updated": "2026-11-20",
+    "updated": "2026-12-18",
+    "revision": "Added a two-case print shop exercise for comparing manual and AI drafts under the same approval rule.",
     "worked_guide": true
   },
   {
