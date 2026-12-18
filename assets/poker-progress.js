@@ -94,6 +94,9 @@
   const readSaved = () => window.localStorage.getItem(key);
   const earlierNotes = 'These marks are from an earlier version of Poker Foundations. Review them with the current lessons.';
   function showStorage(message, open = false) {
+    storageDetails.querySelector('summary').textContent = remember
+      ? 'Saved in this browser · Manage saving'
+      : 'Saving is off · Save my place';
     storageStatus.textContent = message;
     if (open) storageDetails.open = true;
     rememberInput.checked = remember;

@@ -894,15 +894,20 @@ def check_river_resume(browser, origin, errors, report):
         assert_state(page, selected)
         expect(page.locator('#progress-resume')).to_be_focused()
         assert stored(page) is None
+        saving = page.locator('.progress-next #progress-storage summary')
+        expect(saving).to_contain_text('Saving is off')
         saved_file = export_json(page)
         private_actions(context, page, observed)
 
         remember(page)
+        expect(saving).to_contain_text('Saved in this browser')
         page.goto(origin + '/poker/free-poker-learning-path/')
         enter(page, page.get_by_role('link', name='Resume in the Study Desk'))
         expect(page).to_have_url(origin + ROUTE + '#progress-resume')
         resume = page.locator('#progress-resume')
         expect(resume).to_be_in_viewport()
+        expect(saving).to_be_in_viewport()
+        expect(saving).to_contain_text('Saved in this browser')
         assert_state(page, selected)
         assert stored(page) == selected
         assert all(call['op'] != 'set' for call in page.evaluate('__progressTest.calls'))
