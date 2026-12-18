@@ -123,6 +123,19 @@ class TaskChoiceTests(unittest.TestCase):
         self.assertEqual(unescape(preview),(ROOT/ai_task_choice.SHEET).read_text())
         self.assertEqual(self.html.count('class="choice-example"'),4)
         for phrase in ['No AI runs here','not a validated assessment','Fictional','not a NIST assessment','cannot supply another person']:self.assertIn(phrase,self.html)
+    def test_email_privacy_prompt_works_without_private_inputs(self):
+        self.assertIn('href="#email-privacy"', self.html)
+        exercise = self.html.split('id="email-privacy">', 1)[1].split('</section>', 1)[0]
+        self.assertIn('permission to share', exercise)
+        self.assertIn('fictional example', exercise)
+        self.assertNotRegex(exercise, r'<(?:input|form|textarea)\b')
+        prompt = exercise.split('<blockquote>', 1)[1].split('</blockquote>', 1)[0]
+        self.assertIn('Leave every field empty', prompt)
+        for detail in ('Saturday', 'noon', 'storage unit', 'gate code', 'phone number'):
+            self.assertNotIn(detail, prompt)
+        for link in ('check-ai-summary/#email-summary', 'ai-time-savings/#email-summary-time'):
+            self.assertIn(f'href="/technology/{link}"', exercise)
+
     def test_discovery_authorship_feeds_and_canonical(self):
         for path in ['technology/index.html','resources/index.html','notes/index.html','find/index.html']:
             self.assertIn(PATH,self.outputs[Path(path)],path)
