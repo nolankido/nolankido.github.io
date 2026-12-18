@@ -30,7 +30,7 @@ ROUTES = {
         "published_date": "2026-10-27",
     },
 }
-UPDATED = {"summary": "2026-12-17", "notes": "2026-11-21"}
+UPDATED = {"summary": "2026-12-17", "notes": "2026-12-18"}
 URL = "https://nolankido.com"
 
 

@@ -1,11 +1,38 @@
 <section class="section folio-row" aria-labelledby="notes-task">
   <div class="section-meta"><p class="section-label">Recorded work / Actual input and output</p></div>
   <div class="section-content prose">
-    <h2 id="notes-task">Turn scattered preparation notes into a usable action list.</h2>
+    <h2 id="notes-task">How can AI organize messy notes without inventing tasks?</h2>
+    <p><strong>Give each note a number and require a source for every action.</strong> Separate commitments from suggestions and open questions. Check the verb, owner, deadline and conditions against the original wording. If a detail is missing, leave it open.</p>
     <p>During preparation of this website's public project articles, an assistant organized eight working notes into a publication checklist. The notes mixed available project material, editorial requirements, and personal reports for which no publishable record had been supplied. The useful result was a list that kept those differences visible.</p>
     <p>This page preserves the actual instruction, selected unchanged output rows, and a subsequent source check. It documents this notes-organization task. It does not reconstruct a response from another model service or claim a measured productivity benefit.</p>
-    <div class="entry-jumps"><a href="#notes-input">Read the task</a><a href="#notes-output">Inspect the output</a><a href="#notes-check">Check the source mapping</a><a href="#notes-repro-audit">Reproduce a bounded audit</a><a href="#notes-reuse">Use the method</a></div>
+    <div class="entry-jumps"><a href="#notes-practice">Try three meeting notes</a><a href="#notes-input">Read the task</a><a href="#notes-output">Inspect the output</a><a href="#notes-check">Check the source mapping</a><a href="#notes-repro-audit">Reproduce a bounded audit</a><a href="#notes-reuse">Use the method</a></div>
     <p><a href="/downloads/public-notes-action-record.txt" download>Download the complete input, instruction, and verbatim output (.txt)</a></p>
+  </div>
+</section>
+
+<section class="section folio-row" aria-labelledby="notes-practice">
+  <div class="section-meta"><p class="section-label">Practice / Fictional meeting notes</p></div>
+  <div class="section-content prose">
+    <h2 id="notes-practice">Which action did someone actually agree to?</h2>
+    <p>These three lines are a fictional exercise. The <a href="#notes-input">recorded publication checklist</a> below uses different notes.</p>
+    <ol>
+      <li>“Could we move the demo to Friday?”</li>
+      <li>“Lee will check room availability by Tuesday.”</li>
+      <li>“Hold invitations until the date is confirmed.”</li>
+    </ol>
+    <p>A draft task list says, “Lee will book the room for Friday and send invitations by Tuesday.” Which parts would you keep?</p>
+    <details>
+      <summary>Compare your list with the source notes</summary>
+      <ul>
+        <li><strong>Action (2).</strong> Lee will check room availability by Tuesday. Checking leaves the booking decision open.</li>
+        <li><strong>Open question (1).</strong> Is Friday the new demo date? Nobody has confirmed it.</li>
+        <li><strong>On hold (3).</strong> Wait for date confirmation before sending invitations. The notes give no sender or deadline.</li>
+      </ul>
+      <p>The draft uses names and dates from the notes but connects them to the wrong actions. Tuesday belongs to the room check. Even if Friday is later confirmed, the notes still leave the sender undecided.</p>
+    </details>
+    <h3>Try this prompt with your own notes</h3>
+    <blockquote><p>Sort my numbered notes into agreed actions, open questions and items on hold. For each entry, quote the words that support it and cite the note number. Keep conditions attached. Include an owner or deadline only when the note assigns it to that action. Mark missing details as unknown. Leave out your own suggestions.</p></blockquote>
+    <p>Remove private details before sharing notes with a tool. Keep the original so you can check each quotation and look for commitments the draft missed.</p>
   </div>
 </section>
 
@@ -45,6 +72,7 @@
   <div class="section-meta"><p class="section-label">Source check / All eleven rows</p></div>
   <div class="section-content prose">
     <h2 id="notes-check">Check conditions and unknowns as carefully as the task names.</h2>
+    <p><strong>Why does “requires source material” matter?</strong> In the <a href="#notes-output">travel row</a>, N6 says there was no publishable travel plan. The assistant suggested obtaining the plan before writing about it. That is a prerequisite for a possible article. No one agreed to plan a trip, and N7 supplied no deadline.</p>
     <p>A subsequent AI-assisted check compared every output row with N1–N8. <strong>No substantive correction was found in that source check.</strong> The mapping was:</p>
     <ul>
       <li><strong>Review Reply Writer, N1 and N2:</strong> historical model evidence stayed separate from current-source quality.</li>

@@ -135,15 +135,33 @@ class NotesReceiptGateTests(unittest.TestCase):
             self.assertEqual(invalid.returncode, 1)
             self.assertIn("Input error", invalid.stderr)
 
+    def test_meeting_exercise_distinguishes_commitments_from_suggestions(self):
+        for html in (self.source, self.html):
+            self.assertEqual(html.count('id="notes-practice"'), 1)
+            self.assertIn('href="#notes-practice"', html)
+            exercise = html.split('id="notes-practice"')[1].split('</section>')[0]
+            notes, answer = exercise.split('<details>')
+            self.assertIn("fictional exercise", notes)
+            self.assertEqual(notes.count("<li>"), 3)
+            self.assertIn("Lee will check room availability by Tuesday.", notes)
+            self.assertIn("Action (2)", answer)
+            self.assertIn("Open question (1)", answer)
+            self.assertIn("On hold (3)", answer)
+            self.assertIn("no sender or deadline", answer)
+            self.assertIn("cite the note number", answer)
+            self.assertIn("N7 supplied no deadline", html)
+        hub = (ROOT / "technology/index.html").read_text()
+        self.assertIn('href="/technology/organize-public-notes/#notes-practice"', hub)
+
     def test_updated_publication_metadata_and_find_are_consistent(self):
         page = next(p for p in build.public_pages() if p["id"] == "organize-public-notes")
         self.assertEqual(page["date"], "2026-10-27")
-        self.assertEqual(page["updated"], "2026-11-21")
+        self.assertEqual(page["updated"], "2026-12-18")
         schema_text = re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html).group(1)
         schema = json.loads(schema_text)
         self.assertEqual(schema["datePublished"], "2026-10-27")
-        self.assertEqual(schema["dateModified"], "2026-11-21")
-        self.assertEqual(self.html.count('property="article:modified_time" content="2026-11-21"'), 1)
+        self.assertEqual(schema["dateModified"], "2026-12-18")
+        self.assertEqual(self.html.count('property="article:modified_time" content="2026-12-18"'), 1)
         self.assertIn('<link rel="canonical" href="https://nolankido.com/technology/organize-public-notes/">', self.html)
         index_html = (ROOT / "find/index.html").read_text(encoding="utf-8")
         data = json.loads(re.search(r'<script type="application/json" id="find-section-data">(.*?)</script>', index_html).group(1))
@@ -158,7 +176,7 @@ class NotesReceiptGateTests(unittest.TestCase):
             e.findtext("{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod")
             for e in xml
         }
-        self.assertEqual(dates[loc], "2026-11-21")
+        self.assertEqual(dates[loc], "2026-12-18")
         self.assertEqual(list(dates).count(loc), 1)
 
     def test_build_owned_outputs_match_the_committed_release(self):
