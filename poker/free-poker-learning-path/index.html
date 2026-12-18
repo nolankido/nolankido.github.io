@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="/assets/poker-reader.css?v=1abf953c98fd">
   <link rel="stylesheet" href="/assets/page-sharing.css?v=2632f6372419">
   <script defer src="/assets/page-sharing.js?v=3c95f5f6edcb"></script>
-  <link rel="stylesheet" href="/assets/poker-course.css?v=24619852f9d0">
+  <link rel="stylesheet" href="/assets/poker-course.css?v=43495856665a">
   <script defer src="/assets/poker-course.js?v=b87a975d218b"></script>
   <link rel="stylesheet" href="/assets/poker-hand-lab.css?v=323ddbb97bd6">
   <script defer src="/assets/poker-hand-lab.js?v=4793b11a3f93"></script>
@@ -99,6 +99,7 @@
 </div></details>
 <details name="starter-bet" data-match><summary>Call 4 chips</summary><div>
 <p><strong>Yes. You add 4 chips.</strong> You started this round at zero. Calling brings your total to 4, the same as your opponent’s.</p>
+<div class="starter-chips" aria-hidden="true"><span>To match · 4</span><div><i></i><i></i><i></i><i></i></div><span>0 paid + 4 added = 4</span><div><i></i><i></i><i></i><i></i></div></div>
 <button type="button" data-advance hidden>Try a new hand →</button>
 </div></details>
 </div>
@@ -108,14 +109,19 @@
 <dl><div><dt>Bet to match</dt><dd>6 chips</dd></div><div><dt>Paid this round</dt><dd>2 chips</dd></div></dl>
 <details name="starter-raise"><summary>Add 2 chips</summary><div>
 <p><strong>That brings you to 4.</strong> You still need to reach 6. Try counting up from the 2 chips you already put in.</p>
+<div class="starter-chips" aria-hidden="true"><span>To match · 6</span><div><i></i><i></i><i></i><i></i><i></i><i></i></div><span>2 paid + 2 added = 4</span><div><i class="paid"></i><i class="paid"></i><i></i><i></i></div></div>
 </div></details>
 <details name="starter-raise" data-match><summary>Add 4 chips</summary><div>
 <p><strong>Yes. You add 6 − 2 = 4 chips.</strong> Both calls cost 4. This time, the 2 chips you already paid this round count toward the 6.</p>
+<div class="starter-chips" aria-hidden="true"><span>To match · 6</span><div><i></i><i></i><i></i><i></i><i></i><i></i></div><span>2 paid + 4 added = 6</span><div><i class="paid"></i><i class="paid"></i><i></i><i></i><i></i><i></i></div></div>
 <p><strong>Explain it back.</strong> When can you check? If you posted 2 and faced a raise to 9 instead, how many more chips would you need to call?</p>
-<details class="starter-recall"><summary>Compare your explanation</summary><div><p>You can check when you owe nothing. Here, you would add <strong>9 − 2 = 7 chips</strong>. To call, subtract what you’ve already put in <em>this betting round</em> from the total to match. Chips from earlier rounds stay in the pot. Knowing the price alone can’t tell you whether a call is worth making.</p></div></details>
+<details class="starter-recall"><summary>Compare your explanation</summary><div><p>You can check when you owe nothing. Here, you would add <strong>9 − 2 = 7 chips</strong>. To call, subtract what you’ve already put in <em>this betting round</em> from the total to match. Chips from earlier rounds stay in the pot. Knowing the price alone can’t tell you whether a call is worth making.</p>
+<div class="starter-chips" aria-hidden="true"><span>To match · 9</span><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>2 paid + 7 added = 9</span><div><i class="paid"></i><i class="paid"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</div></details>
 </div></details>
 <details name="starter-raise"><summary>Add 6 chips</summary><div>
 <p><strong>That would bring you to 8.</strong> The raise was <em>to</em> 6. Count your big blind once, then add only what’s missing.</p>
+<div class="starter-chips" aria-hidden="true"><span>To match · 6</span><div><i></i><i></i><i></i><i></i><i></i><i></i></div><span>2 paid + 6 added = 8</span><div><i class="paid"></i><i class="paid"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </div></details>
 </div>
 <nav aria-label="First activity controls">

@@ -28,6 +28,7 @@ def first_activity(page, origin, report, enhanced):
     panel = page.locator('.course-starter')
     steps = panel.locator('.starter-step').all()
     expect(panel.locator('details[open]')).to_have_count(0)
+    expect(panel.locator('.starter-chips:visible')).to_have_count(0)
     expect(panel.locator('.starter-step:visible')).to_have_count(1 if enhanced else 3)
     expect(panel.locator('[data-restart]:visible')).to_have_count(int(enhanced))
     for index, (step, answer) in enumerate(zip(steps, (0, 2, 1), strict=True)):
@@ -40,6 +41,10 @@ def first_activity(page, origin, report, enhanced):
             expect(step.locator(':scope > details[open]')).to_have_count(1)
             expect(step.locator('[data-match] > div:visible')).to_have_count(int(option == answer))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+            diagram = step.locator('.starter-chips:visible')
+            expect(diagram).to_have_count(int(index == 2 or (index == 1 and option == answer)))
+            if enhanced and diagram.count():
+                expect(diagram).to_be_in_viewport()
             report['starter_choices'] += 1
         if enhanced and index < 2:
             enter(page, step.locator('[data-advance]'))
@@ -57,6 +62,7 @@ def first_activity(page, origin, report, enhanced):
         page.emulate_media(media='print')
         expect(panel.locator('.starter-step:visible')).to_have_count(3)
         expect(panel.locator('.starter-step > details > div:visible')).to_have_count(9)
+        expect(panel.locator('.starter-chips:visible')).to_have_count(5)
         page.emulate_media(media='screen')
     else:
         expect(panel.locator('button:visible')).to_have_count(0)

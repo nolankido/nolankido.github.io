@@ -431,6 +431,19 @@ def visit_plan():
             + links + '</div></details>')
 
 
+def chip_comparison(match):
+    """Illustrate the attempted action inside its feedback, including short and excess amounts."""
+    target, paid, added = map(int, match.groups())
+    chips = '<i></i>'
+    posted = '<i class="paid"></i>'
+    return (
+        '<div class="starter-chips" aria-hidden="true">'
+        f'<span>To match · {target}</span><div>{chips * target}</div>'
+        f'<span>{paid} paid + {added} added = {paid + added}</span>'
+        f'<div>{posted * paid}{chips * added}</div></div>'
+    )
+
+
 def entry(page, header, body):
     """Keep the short route and its single start button ahead of the full-page estimate."""
     reading_link = '<a href="/poker/library/#reading-times">'
@@ -442,6 +455,7 @@ def entry(page, header, body):
     start, end = '<!-- Course entrance -->', '<!-- End course entrance -->'
     if body.count(start) != 1 or body.count(end) != 1 or header.count('</h1>') != 1:
         raise ValueError('The course needs one entrance and one title')
+    body = re.sub(r'<!-- Compare chips: (\d+) (\d+) (\d+) -->', chip_comparison, body)
     before, _, rest = body.partition(start)
     intro, marker, after = rest.partition(end)
     if not marker or intro.count('class="button"') != 1:
