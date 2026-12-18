@@ -1358,12 +1358,12 @@
     "section": "technology",
     "path": "/technology/ai-time-savings/",
     "title": "Does AI actually save you time?",
-    "seo_title": "AI Time Savings Calculator: Count the Full Workflow | Nolan Kido",
-    "description": "Does AI save time after fact-checking? Use Nolan Kido’s free calculator, an email summary exercise and a source-bounded review-reply example.",
+    "seo_title": "AI Time Savings Calculator: Include Review and Rework | Nolan Kido",
+    "description": "Calculate AI time savings after setup, checking and repairs. Follow six paired email examples and see when one correction erases the saving.",
     "kicker": "Technology / A practical calculator",
     "source": "technology/ai-time-savings.html",
-    "updated": "2026-12-17",
-    "revision": "Added an email summary exercise showing how review time changes the break-even point."
+    "updated": "2026-12-18",
+    "revision": "Added six paired email timings and a worked example of how one repair changes the result."
   },
   {
     "id": "ai-workflow-pilot",
