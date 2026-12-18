@@ -1,0 +1,2 @@
+/* A smooth fragment jump can finish at the pre-font position of the prompt. */
+html { scroll-behavior: auto; }
