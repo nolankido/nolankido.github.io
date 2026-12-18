@@ -48,7 +48,7 @@ class CourseRouteTests(unittest.TestCase):
         # The later river exercises also have published deep links. Preserve every
         # one exactly once when rearranging the entrance and the lesson map.
         added = {
-            'course-visit-plan', 'practice-tools', 'river-practice', 'river-call-self-check', 'river-call-prompt',
+            'course-menu', 'course-visit-plan', 'practice-tools', 'river-practice', 'river-call-self-check', 'river-call-prompt',
             'river-math', 'check-river-call-models', 'river-raise-retry', 'river-raise-retry-prompt',
             'check-river-raise-retry', 'river-break-even-prompt', 'check-river-break-even',
             'plan-river-course-hand-call-comparison-exercise', 'plan-river-price-after-raise-exercise',
