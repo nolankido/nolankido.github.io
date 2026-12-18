@@ -159,6 +159,40 @@ def best_five_practice(lesson, cards):
     )
 
 
+def action_practice(lesson):
+    """Compare two possible endings to the same preflop sequence."""
+    if lesson['slug'] != 'starting-hand-decisions':
+        return ''
+    return (
+        '<details id="course-action-practice" class="poker-details" data-reading-optional="true">'
+        '<summary>Optional practice · What if the big blind raises after you call?</summary><div>'
+        '<p>Stay on the button with the queen and jack of spades. The first three players fold. '
+        'You call 2 chips and the small blind folds. Only you and the big blind remain.</p>'
+        '<p>Try both endings. Choose an answer to see what happens.</p>'
+        '<section><h4>1. The big blind checks</h4>'
+        '<p>The dealer puts out the flop. Who acts first?</p>'
+        '<details name="flop-first"><summary>You on the button</summary><div>'
+        '<p>You acted before the big blind preflop. On the flop, start clockwise after the button. '
+        'Skip the folded small blind. Which seat comes next?</p></div></details>'
+        '<details name="flop-first"><summary>The big blind</summary><div>'
+        '<p><strong>Right.</strong> Both of you put in 2, so the check ends preflop betting. '
+        'The big blind is the first active seat after the button. You act last on the flop.</p></div></details></section>'
+        '<section><h4>2. The big blind raises to 8 instead</h4>'
+        '<p>Go back to the same deal, before the flop. You already called 2. '
+        'How many more chips would you need to call now?</p>'
+        '<details name="raise-price"><summary>0 chips</summary><div>'
+        '<p>Your first call matched the original 2. The raise brings the action back to you before the flop. '
+        'Compare your 2 with the new total of 8.</p></div></details>'
+        '<details name="raise-price"><summary>6 chips</summary><div>'
+        '<p><strong>Right. 8 − 2 = 6.</strong> Your 2 still count. '
+        'You can fold, call or raise. Call 6 more and the big blind acts first on the flop.</p></div></details>'
+        '<details name="raise-price"><summary>8 chips</summary><div>'
+        '<p>The raise is <em>to</em> 8. Adding 8 to your 2 would bring you to 10. '
+        'How many chips fill the gap from 2 to 8?</p></div></details></section>'
+        '</div></details>'
+    )
+
+
 def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause):
     terms = lesson['terms']
     glossary = ''.join(f'<dt><strong>{escape(term)}</strong></dt><dd>{escape(definition)}</dd>'
@@ -173,7 +207,7 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<div><dl>' + glossary + '</dl></div></details>'
             '<h3 id="course-lesson-idea">1. Learn one idea</h3><p><strong>' + escape(lesson['idea']) + '</strong></p>' + paragraphs(lesson['teach']) +
             '<section class="course-lesson-model" aria-labelledby="course-lesson-model"><h3 id="course-lesson-model">2. Follow a worked example</h3>' + case_display(lesson['worked'], card_renderer) + paragraphs(lesson['worked']['answer']) + position_orders(lesson['worked'].get('table')) + '</section>'
-            + best_five_practice(lesson, card_renderer) +
+            + best_five_practice(lesson, card_renderer) + action_practice(lesson) +
             '<section class="course-lesson-attempt" aria-labelledby="course-lesson-try"><h3 id="course-lesson-try">3. Explain a changed situation</h3>' + case_display(attempt, card_renderer) +
             '<p><strong>Your task:</strong> ' + escape(attempt['prompt']) + '</p><p>Say your explanation or write it on paper before opening the answer.</p>'
             '<details id="course-lesson-hint" class="poker-details course-hint" data-reading-optional="true"><summary>Need a hint?</summary><div>'

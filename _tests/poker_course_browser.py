@@ -253,6 +253,28 @@ def reveal_short_answer(page):
     expect(answer.locator(':scope > div')).to_be_visible()
 
 
+def check_action_practice(page):
+    panel = page.locator('#course-action-practice')
+    toggle = panel.locator(':scope > summary')
+    expect(panel.locator(':scope > div')).to_be_hidden()
+    enter(page, toggle)
+    expect(panel.locator('details > div:visible')).to_have_count(0)
+    for group, answers in [('flop-first', ['You acted before', 'Right.']),
+                           ('raise-price', ['Your first call', 'Right. 8 − 2 = 6.', 'bring you to 10'])]:
+        options = panel.locator(f'details[name="{group}"]')
+        for option, answer in zip(options.all(), answers, strict=True):
+            enter(page, option.locator('summary'))
+            expect(options.locator('div:visible')).to_have_count(1)
+            expect(option.locator('div')).to_contain_text(answer)
+            expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+            reflow(page)
+    expect(panel.locator('details > div:visible')).to_have_count(2)
+    enter(page, toggle)
+    page.emulate_media(media='print')
+    expect(panel.locator('details > div:visible')).to_have_count(5)
+    page.emulate_media(media='screen')
+
+
 def check_position_maps(page, shots=None, width=390):
     maps = page.locator('.course-position-map')
     expect(maps).to_have_count(2)
@@ -406,6 +428,7 @@ def main():
                         check_best_five(page)
                     if index == 1:
                         check_position_maps(page, shots, width)
+                        check_action_practice(page)
                         report['position_maps'] += 1
                     check_hints(page, index)
                     enter(page, first.locator('#course-lesson-answer > summary'))
@@ -515,6 +538,7 @@ def main():
                     if index == 1:
                         native.evaluate('()=>document.fonts.ready.then(()=>true)')
                         check_position_maps(native)
+                        check_action_practice(native)
                         report['position_maps'] += 1
                     expect(native.locator('#course-lesson-answer > div')).to_be_hidden()
                     check_hints(native, index)

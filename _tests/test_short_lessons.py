@@ -103,6 +103,21 @@ class ShortLessonTests(unittest.TestCase):
             self.assertEqual(best(private + board), rank)
             self.assertEqual(best(hand), rank)
 
+    def test_button_call_credit_and_flop_order_after_the_small_blind_folds(self):
+        table = self.lessons[1]['worked']['table']
+        self.assertEqual((table['hero'], table['folded']), (3, [0, 1, 2]))
+        first_call = max(table['paid']) - table['paid'][table['hero']]
+        doc = html5lib.parse(self.outputs[Path('poker/starting-hand-decisions/index.html')], namespaceHTMLElements=False)
+        panel = doc.find('.//details[@id="course-action-practice"]')
+        self.assertEqual(panel.get('data-reading-optional'), 'true')
+        self.assertTrue(all('open' not in item.attrib for item in panel.iter('details')))
+        check, raise_to_eight = panel.findall('div/section')
+        live = [seat for seat in [4, 5, 0, 1, 2, 3] if seat not in table['folded'] + [4]]
+        self.assertEqual(live, [5, 3])
+        for branch, answer in [(check, 'The big blind'), (raise_to_eight, f'{8 - first_call} chips')]:
+            self.assertEqual([d.findtext('summary') for d in branch.findall('details')
+                              if d.find('div/p/strong') is not None], [answer])
+
     def test_all_changed_hands_and_draws_match_an_independent_ranker(self):
         expectations = {
             0: [(1, 12, 11, 8, 3), (1, 12, 11, 9, 5)],
