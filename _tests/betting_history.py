@@ -20,7 +20,11 @@ def change():
 
 
 def before(path, data):
-    data = checkpoint_history.before(path, data)
+    return before_release(path, checkpoint_history.before(path, data))
+
+
+def before_release(path, data):
+    """Reverse only this release when given bytes from the pinned Git tree."""
     entry = change()['paths'].get(str(path))
     binary = isinstance(data, bytes)
     raw = data if binary else data.encode()
@@ -40,8 +44,15 @@ def pages(records):
 
 
 def outputs(records):
-    records = checkpoint_history.outputs(records)
-    return {p: before(p, value) for p, value in records.items()
+    return _restore_outputs(checkpoint_history.outputs(records), before)
+
+
+def release_outputs(records):
+    return _restore_outputs(records, before_release)
+
+
+def _restore_outputs(records, reverse):
+    return {p: reverse(p, value) for p, value in records.items()
             if change()['new_outputs'].get(str(p)) != sha256(value.encode()).hexdigest()}
 
 

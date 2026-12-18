@@ -42,12 +42,12 @@ class BettingPurposeTests(unittest.TestCase):
                    '_source/reader-previews.json', '_scripts/poker_reading.py'}
         files = git_archive_files(BETTING_RELEASE, b['files'])
         for path, digest in b['files'].items():
-            raw = checkpoint_history.before(path, files[path])
+            raw = files[path]  # The pinned tree predates the checkpoint release.
             if path not in changed:
                 self.assertEqual(sha256(raw).hexdigest(), digest, path)
-            self.assertEqual(sha256(history.before(path, raw)).hexdigest(), digest, path)
+            self.assertEqual(sha256(history.before_release(path, raw)).hexdigest(), digest, path)
         self.assertEqual(history.pages(pages), b['pages'])
-        restored = history.outputs(outputs)
+        restored = history.release_outputs(outputs)
         self.assertEqual(set(map(str, restored)), set(b['outputs']))
         for path, raw in restored.items():
             self.assertEqual(sha256(raw.encode()).hexdigest(), b['outputs'][str(path)], str(path))
@@ -58,7 +58,7 @@ class BettingPurposeTests(unittest.TestCase):
             items = lambda text: {i.findtext('link'): ET.tostring(i, encoding='unicode')
                                   for i in ET.fromstring(text).findall('./channel/item')}
             released = outputs[Path(path)]
-            old, new = items(history.before(path, released)), items(released)
+            old, new = items(history.before_release(path, released)), items(released)
             self.assertEqual({k: new[k] for k in old}, old, path)
             self.assertEqual(set(new) - set(old), {'https://nolankido.com' + ROUTE}
                              if path in ['poker/feed.xml', 'writing.xml'] else set(), path)
