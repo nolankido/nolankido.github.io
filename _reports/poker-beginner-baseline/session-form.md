@@ -23,7 +23,7 @@ Copy outside the repository before completing. No session has been recorded.
 | Start URL and state; timer start | |
 | First activity identified, URL/fragment and observed path | |
 | At 30 seconds: correct task reached unaided yes/no/not observable, reason | |
-| Valid route chosen: lesson 1 or card-basics prerequisite | |
+| Valid route chosen: five-minute activity, card basics or lesson 1 | |
 | Eventual arrival elapsed seconds; stopped or timed out at 180 seconds | |
 | Help request time; every facilitator prompt/cue and its time | |
 | Technical/access barrier, actual elapsed time and separate explanation | |

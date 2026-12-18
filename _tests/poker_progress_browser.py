@@ -603,6 +603,9 @@ def check_visit_plans(browser, origin, errors, report):
     for width, scripting, saving in ((320, True, False), (1280, True, True), (390, False, False)):
         context, page = local_context(browser, errors, width, scripting=scripting)
         try:
+            if width < 400:
+                page.set_viewport_size({'width': width, 'height': 568})
+                page.emulate_media(reduced_motion='no-preference')
             if scripting:
                 load(page, origin)
                 if saving:
@@ -615,6 +618,13 @@ def check_visit_plans(browser, origin, errors, report):
                 panel = page.locator(f'#plan-visit-{number}')
                 expect(panel).to_be_in_viewport()
                 expect(panel.locator('a')).to_have_attribute('href', expected_url(task))
+                page.wait_for_load_state('load')
+                page.evaluate('document.fonts.ready')
+                action = panel.locator('button' if scripting else 'a')
+                expect(action).to_be_in_viewport(ratio=1)
+                top = panel.bounding_box()['y']
+                header = page.locator('.site-header').bounding_box()
+                assert top >= header['y'] + header['height'] - 1, (width, number, top, header)
                 reflow(page, (number, width))
                 if scripting:
                     assert_state(page, baseline)

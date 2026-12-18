@@ -1,4 +1,6 @@
-/* Study Desk only. The course and its teaching controls are unchanged. */
+/* The site already reserves the sticky header height with scroll-padding.
+   Use immediate jumps so loading fonts cannot strand the next task below the fold. */
+html { scroll-behavior:auto; }
 #course-progress .section-content { min-width:0; }
 #course-progress [data-progress-enhanced][hidden], #progress-revisit-empty[hidden], #progress-fallback[hidden],
 #progress-import-preview[hidden], #progress-import-backup[hidden], #progress-import-backup-text[hidden],
@@ -13,14 +15,13 @@
 #course-progress :where(a,button,input,select,textarea,summary,h3):focus-visible { outline:3px solid var(--red); outline-offset:4px; }
 .progress-next { padding:18px; margin:24px 0 16px; background:var(--paper-light); border:1px solid var(--line-dark); }
 .progress-next p:last-child { margin-bottom:0; }
-#progress-resume { max-width:100%; white-space:normal; line-height:1.5; scroll-margin-top:8rem; }
-#progress-hand-b { scroll-margin-top:8rem; }
-:is(.progress-river-plan, .progress-question-plan) { margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--line-dark); scroll-margin-top:8rem; }
+#progress-resume { max-width:100%; white-space:normal; line-height:1.5; }
+:is(.progress-river-plan, .progress-question-plan) { margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--line-dark); }
 :is(.progress-river-plan, .progress-question-plan):not(:target) { display:none; }
 #progress-status:empty, #progress-storage-status:empty, #progress-transfer-status:empty { margin:0; }
 .progress-lessons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 28px; list-style:none; padding:0; margin:24px 0; }
 .progress-lesson { min-width:0; padding:18px 0; border-top:1px solid var(--line-dark); }
-.progress-lesson h3 { font-size:1.12rem; line-height:1.4; margin-bottom:10px; scroll-margin-top:8rem; }
+.progress-lesson h3 { font-size:1.12rem; line-height:1.4; margin-bottom:10px; }
 .progress-lesson p { margin-bottom:12px; }
 .progress-lesson-links { display:flex; flex-wrap:wrap; gap:10px 18px; }
 .progress-lesson-links a { display:inline-flex; align-items:center; min-height:44px; padding:4px 0; }

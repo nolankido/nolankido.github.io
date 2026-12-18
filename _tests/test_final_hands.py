@@ -23,7 +23,7 @@ class FinalHandTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.hands = final.load(ROOT)
-        cls.outputs = build.build_outputs()
+        cls.outputs = build.all_outputs()
         cls.baseline = json.loads((ROOT / '_tests/final-hands-baseline.json').read_text())
 
     def test_exact_predecessor_is_preserved_without_refreshing_old_contracts(self):

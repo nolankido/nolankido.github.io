@@ -122,6 +122,12 @@ class SiteTests(unittest.TestCase):
         reply_case = build.reply_audit_case.record(ROOT)
         if reply_case is not None:
             expected.add(reply_case['url'])
+        hub = build.book_pages.hub_record(ROOT)
+        if hub is not None:
+            expected.add(hub['url'])
+        for book in build.book_pages.published(ROOT):
+            expected.add(build.book_pages.ORIGIN + build.book_pages.route(book))
+        expected.add(build.tenbb_companion.record(ROOT)['url'])
         self.assertEqual(set(urls), expected)
         self.assertEqual(len(urls), len(set(urls)))
         self.assertNotIn('https://nolankido.com/404.html', urls)
@@ -145,6 +151,7 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(scripts.count('https://cloud.umami.is/script.js'), 1)
             other_scripts = [src for src in scripts if src != 'https://cloud.umami.is/script.js']
             allowed = {Path('technology/should-i-use-ai/index.html'): '/assets/ai-task-choice.js', Path('bio/index.html'): '/assets/public-profile.js', Path('technology/ai-time-savings/index.html'): '/assets/workflow-time.js', Path('technology/task-brief/index.html'): '/assets/task-brief.js', Path('find/index.html'): '/assets/site-find.js', Path('living-well/find/index.html'): '/assets/living-well-directory.js', Path('poker/find/index.html'): '/assets/poker-finder.js', Path('poker/study-calculators/index.html'): '/assets/poker-study-tools.js', Path('poker/resources/index.html'): '/assets/poker-resources.js', Path('contact/index.html'): '/assets/contact.js', Path('poker/library/index.html'): '/assets/poker-library.js'}
+            allowed[Path('ai-in-real-life/index.html')] = '/assets/review-reply-pilot.js'
             allowed[Path('poker/beginner-practice/index.html')] = '/assets/poker-beginner-practice.js'
             allowed[Path('poker/school/index.html')] = '/assets/poker-school-interest.js'
             allowed[Path('poker/study/index.html')] = '/assets/poker-progress.js'

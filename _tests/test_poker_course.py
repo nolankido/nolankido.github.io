@@ -30,7 +30,7 @@ class PokerCourseTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.pages = build.public_pages()
-        cls.outputs = build.build_outputs()
+        cls.outputs = build.all_outputs()
         cls.data = course.load(ROOT)
         cls.baseline = json.loads((ROOT / '_tests/poker-course-baseline.json').read_text())
 

@@ -209,7 +209,7 @@ class ButtonActionContrastTests(unittest.TestCase):
             self.assertNotIn("umami.track(", content)
 
     def test_reading_time_and_existing_publication_metadata_remain_stable(self):
-        self.assertIn("About 17 min read", self.public)
+        self.assertIn("About 18 min read", self.public.split("</section>", 1)[0])
         self.assertIn("About 5 min read", self.position_public)
         self.assertIn('"dateModified": "2026-10-16"', self.public)
         self.assertNotIn(chr(0x2014), self.source)

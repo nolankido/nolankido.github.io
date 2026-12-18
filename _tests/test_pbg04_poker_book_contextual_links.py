@@ -53,7 +53,9 @@ class BookContextualLinkTests(unittest.TestCase):
     def test_all_six_source_public_links_are_exactly_identical(self):
         for slug in NEW:
             with self.subTest(slug=slug):
-                source = read("_source/poker/" + slug + ".html")
+                # The course overview includes a separately authored six-lesson section.
+                source_slug = "beginner-learning-path" if slug == "free-poker-learning-path" else slug
+                source = read("_source/poker/" + source_slug + ".html")
                 public = read("poker/" + slug + "/index.html")
                 a, b = PARAGRAPH.findall(source), PARAGRAPH.findall(public)
                 self.assertEqual(len(a), 1)

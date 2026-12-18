@@ -33,7 +33,7 @@ class LearningPathTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.pages, cls.outputs = published_snapshot(PATH_RELEASE)
-        cls.current_outputs = build.build_outputs()
+        cls.current_outputs = build.all_outputs()
         cls.current_pages = build.public_pages()
         cls.files = git_archive_files(PATH_RELEASE, ['_source', 'assets', 'downloads'])
         cls.baseline = json.loads((ROOT / '_tests/learning-path-baseline.json').read_text())

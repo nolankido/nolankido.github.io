@@ -621,12 +621,24 @@ def build_outputs() -> dict[Path, str]:
     book_pages.validate_identity_graph(identity_document)
     outputs[Path('assets/nolan-kido-identity.jsonld')] = json.dumps(identity_document, ensure_ascii=False, indent=2) + '\n'
     outputs[practical_path.WORKBOOK] = practical_path.workbook(pages, ROOT)
-    outputs = search_sections.apply(font_delivery.apply(core_styles.apply(outputs, ROOT), ROOT), pages, ROOT)
-    # This standalone download has its own offline print styles.
-    outputs[Path('downloads/poker-lesson-sheets.html')] = poker_course.lesson_sheets(ROOT)
-    outputs[Path('downloads/poker-lesson-answers.html')] = poker_course.lesson_sheets(ROOT, answers=True)
-    outputs[Path('downloads/poker-hand-a.html')] = poker_course.hand_a_sheets(ROOT)
-    return outputs
+    return search_sections.apply(font_delivery.apply(core_styles.apply(outputs, ROOT), ROOT), pages, ROOT)
+
+
+def course_downloads() -> dict[Path, str]:
+    """Standalone worksheets bypass the site layout, scripts and analytics."""
+    return {
+        Path('downloads/poker-lesson-sheets.html'): poker_course.lesson_sheets(ROOT),
+        Path('downloads/poker-lesson-answers.html'): poker_course.lesson_sheets(ROOT, answers=True),
+        Path('downloads/poker-hand-a.html'): poker_course.hand_a_sheets(ROOT),
+    }
+
+
+def all_outputs() -> dict[Path, str]:
+    outputs = build_outputs()
+    worksheets = course_downloads()
+    if outputs.keys() & worksheets.keys():
+        raise ValueError('Offline worksheet path already used by site build')
+    return outputs | worksheets
 
 
 def main() -> int:
@@ -634,7 +646,7 @@ def main() -> int:
     parser.add_argument('--check', action='store_true', help='Fail if committed pages differ from source')
     args = parser.parse_args()
     try:
-        outputs = build_outputs()
+        outputs = all_outputs()
         differences = []
         # A removed guide or hub can remain publishable just like an old episode.
         # Refuse all stale generated Poker HTML before writing any build outputs.

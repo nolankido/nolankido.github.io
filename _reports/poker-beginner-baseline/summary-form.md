@@ -18,7 +18,7 @@ Do not fill gaps with assumed passes, invented quotations or synthetic learners.
 | Measure | Actual count / denominator and eligibility |
 | --- | --- |
 | Accepted first learning activity reached within 30 seconds without help | |
-| Accepted entry route: lesson 1 or card basics, separate counts and combined | |
+| Accepted entry route: five-minute activity, card basics or lesson 1, separate counts and combined | |
 | Eventual unaided arrival within 180 seconds | |
 | Requested or received navigation help | |
 | Wrong destination; overview mistaken for first activity | |
