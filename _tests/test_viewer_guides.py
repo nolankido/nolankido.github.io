@@ -118,6 +118,25 @@ class ViewerGuidesTests(unittest.TestCase):
         self.assertEqual(five('As 2d 3h 4s 5c'.split()),(4,5))
         self.assertEqual(five('Qs Kd Ah 2s 3c'.split())[0],0)
 
+    def test_printable_showdowns_match_canonical_answers(self):
+        import showdown_cards
+        page = self.outputs[Path('poker/hand-rankings/index.html')]
+        self.assertIn('href="/downloads/poker-showdown-cards.pdf" download', page)
+        pdf = (ROOT / 'downloads/poker-showdown-cards.pdf').read_bytes()
+        self.assertTrue(pdf.startswith(b'%PDF-'))
+        hands = showdown_cards.deals()
+        self.assertEqual(len(hands), 6)
+        for n, (deal, key) in enumerate(zip(hands, showdown_cards.KEY, strict=True), 1):
+            board, a, b = [s.split() for s in deal]
+            self.assertEqual(len(set(board+a+b)), 9)
+            first, second = best(board+a), best(board+b)
+            self.assertEqual(key[0], 'A wins' if first>second else 'B wins' if second>first else 'Split pot')
+            for cards, ranks in zip((board+a, board+b), key[1:3]):
+                hand = max(combinations(cards, 5), key=five)
+                self.assertEqual(sorted(c[0] for c in hand), sorted(ranks.replace('10','T').split()))
+            self.assertEqual(page.count(f'id="answer-{n}"'), 1)
+            self.assertEqual(pdf.count((showdown_cards.URL+str(n)).encode()), 2)
+
     def test_four_showdown_answers_are_independently_correct(self):
         text=self.outputs[Path('poker/hand-rankings/index.html')]
         cases=[a for _,a in Tags(text).items if 'data-winner' in a]
