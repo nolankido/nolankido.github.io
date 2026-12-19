@@ -469,14 +469,15 @@
   {
     "id": "poker-poker-math",
     "path": "/poker/poker-math/",
-    "title": "What the percentages mean.",
-    "seo_title": "Poker Math: Pot Odds, Outs and Equity | Nolan Kido",
-    "description": "Separate the price of a call, the chance of completing a draw, and the uncertainty in a hand review. They are not interchangeable numbers.",
+    "title": "How to calculate poker pot odds and equity thresholds",
+    "seo_title": "Poker Pot Odds Explained: Formula, Outs and Equity | Nolan Kido",
+    "description": "Learn how to calculate poker pot odds, convert 3 to 1 into 25% break-even equity and check whether a pot graphic already includes the bet.",
     "kicker": "Poker / Viewer library",
     "source": "poker/poker-math.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-10-05",
+    "updated": "2026-12-19",
+    "revision": "Added a pot odds formula and two replay examples showing how the timing of a bet changes the break-even percentage.",
     "poker_guide": true
   },
   {

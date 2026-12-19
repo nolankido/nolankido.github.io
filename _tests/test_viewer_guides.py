@@ -183,12 +183,30 @@ class ViewerGuidesTests(unittest.TestCase):
         for phrase in ['10 ÷ 40 = 25%','0.30 × 30 − 0.70 × 10 = +2','0.30 × 0.30 = 9%']:
             self.assertIn(phrase,text)
 
+    def test_pot_display_timing_changes_the_equity_threshold(self):
+        page = self.outputs[Path('poker/poker-math/index.html')]
+        example = page.split('id="pot-display">')[1].split('id="outs">')[0]
+        scenarios = example.split('<summary>')[1:]
+        self.assertEqual(len(scenarios), 2)
+        for block, current, timing in zip(scenarios, (40, 30), ('before', 'after')):
+            final = current + 10
+            threshold = Fraction(10, final)
+            change = Fraction(22, 100) * final - 10
+            self.assertIn(timing + ' the bet', block)
+            self.assertIn(f'{current // 10} to 1', block)
+            self.assertIn(f'10 ÷ {final} = {int(100 * threshold)}%', block)
+            self.assertIn(f'{float(change):+g} chip'.replace('-', '−'), block)
+        for route in ('study-calculators/#call-title', 'pot-odds-workshop/#facing-a-raise',
+                      'poker-math-reference/#bet-size-table'):
+            self.assertIn(f'href="/poker/{route}"', example)
+        self.assertIn('href="#pot-display"', page)
+
     def test_reference_and_no_account_practice(self):
         text=(ROOT/'downloads/poker-viewer-reference.md').read_text()
         self.assertIn('call 10: final pot 40',text)
         self.assertIn('/downloads/poker-viewer-reference.md',check_live.targets())
         total=sum(s.count('class="poker-details viewer-question"') for p,s in self.outputs.items() if p in {Path('poker') / slug / 'index.html' for slug in GUIDES})
-        self.assertEqual(total,26)
+        self.assertEqual(total,28)  # Original 26 plus both pot-display cases.
         for p,s in self.outputs.items():
             if str(p).startswith('poker/') and p.suffix=='.html':
                 self.assertNotIn('class="poker-details viewer-question" open',s)

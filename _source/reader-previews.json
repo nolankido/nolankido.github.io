@@ -218,21 +218,21 @@
     },
     "poker-poker-math": {
       "path": "/poker/poker-math/",
-      "title": "What the percentages mean.",
+      "title": "How to calculate poker pot odds and equity thresholds",
       "label": "POKER / PRACTICAL GUIDE",
       "src": "/assets/social/reader-poker-poker-math.png",
-      "sha256": "6614f56946a45de6215e027b2b5ea8019441050a4e102eeb2f417cf6a947a343",
+      "sha256": "048c665e4d5febd307238886d0f0fa15612abb76511bd2820af5b3857be5a5c7",
       "layout": {
         "lines": [
-          "What the percentages",
-          "mean."
+          "How to calculate poker pot",
+          "odds and equity thresholds"
         ],
         "font_size": 64,
         "bounds": [
           94,
           205,
-          897,
-          339
+          1083,
+          352
         ]
       }
     },
