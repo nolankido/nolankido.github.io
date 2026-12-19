@@ -65,6 +65,22 @@ class TournamentBudgetTests(unittest.TestCase):
         self.assertIn('Unspent reserves are not expenses or losses',self.text)
         self.assertIn('not a guarantee that every disruption fits',self.text)
 
+    def test_overnight_limit_protects_both_nights(self):
+        room = D('204.75')
+        entry = D(400)
+        base = entry + D('37.50') + 12 + room + 65 + 15
+        backup = room + 35 + 10
+        limit = D(1000)
+        required = base + backup
+        revised = required + 2 * 12
+        section = self.html.split('id="trip-limit"', 1)[1].split('<h2', 1)[0]
+        for phrase in (f'${limit - base}.</li>', f'${base} + ${backup} = <strong>${required:.0f}</strong>',
+                       f'${limit - required:.0f} to spare', f'${required + entry - limit:.0f} over the limit',
+                       f'${revised:,.0f}, or ${revised - limit:.0f} more than the limit'):
+            self.assertIn(phrase, section)
+        self.assertIn('zero-payout amount minus F', self.text)
+        self.assertIn('"dateModified": "2026-12-19"', self.html)
+
     def test_adjustments_sharing_and_payouts_use_all_actual_costs_once(self):
         room=D('204.75');overnight=D('734.25');weekend=D('1417.50')
         self.assertEqual(overnight+400,D('1134.25'))

@@ -1590,14 +1590,15 @@
     "id": "poker-tournament-trip-budget",
     "path": "/poker/tournament-trip-budget/",
     "title": "What does a $400 poker tournament really cost?",
-    "seo_title": "$400 Poker Tournament Trip Budget | Nolan Kido",
-    "description": "Plan a poker tournament trip budget: three worked $400 WSOP Circuit examples separate entry fees, travel, hotels, meals, re-entry reserves, time and actual profit.",
+    "seo_title": "Poker Tournament Trip Budget: What a $400 Entry Costs | Nolan Kido",
+    "description": "Compare local, hotel and weekend costs for a $400 WSOP Circuit entry. Check a $1,000 trip limit and download a free poker tournament budget worksheet.",
     "find_aliases": ["WSOPC"],
     "kicker": "Poker / Tournament planning",
     "source": "poker/tournament-trip-budget.html",
     "section": "poker",
     "date": "2026-10-15",
-    "updated": "2026-10-15",
+    "updated": "2026-12-19",
+    "revision": "Added a $1,000 overnight trip limit example and a worksheet check for changes in hotel rates.",
     "poker_guide": true
   },
   {
