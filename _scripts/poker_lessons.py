@@ -70,6 +70,12 @@ def load(root, slugs):
                 raise ValueError('Short lessons need teaching, examples and explained attempts')
         if not lesson['attempt']['prompt'].strip():
             raise ValueError('Each attempt needs a learner explanation prompt')
+        guide = lesson['attempt'].get('guide')
+        if (not isinstance(guide, list) or not 2 <= len(guide) <= 6
+                or any(not isinstance(part, dict) or any(not isinstance(part.get(k), str) or not part[k].strip()
+                       for k in ('label', 'question', 'answer')) for part in guide)
+                or len({part['question'] for part in guide}) != len(guide)):
+            raise ValueError('Each attempt needs distinct guided questions with labels and answers')
         retry = lesson['attempt'].get('retry')
         validate_retry(lesson['attempt'], retry)
         hints = lesson['attempt'].get('hints')
@@ -515,6 +521,22 @@ def retry_practice(attempt, cards):
             '<div class="retry-options">' + ''.join(options) + '</div></div></details>')
 
 
+def guided_attempt(attempt):
+    guide = attempt['guide']
+    rows = []
+    for n, part in enumerate(guide, 1):
+        opened = ' open' if n == 1 else ''
+        rows.append(f'<details name="lesson-question"{opened}>'
+                    f'<summary>{n} of {len(guide)} · {escape(part["label"])}</summary>'
+                    f'<div><p>{escape(part["question"])}</p>'
+                    f'<details><summary>Check answer {n}</summary>'
+                    f'<div><p>{escape(part["answer"])}</p></div></details></div></details>')
+    return ('<p>Say or write your answer before you check it. Then open the next question.</p>'
+            '<div class="lesson-questions">' + ''.join(rows) +
+            '<details name="lesson-question"><summary>Try the whole task at once</summary>'
+            '<div><p>' + escape(attempt['prompt']) + '</p></div></details></div>')
+
+
 def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause, rankings):
     terms = lesson['terms']
     glossary = ''.join(f'<dt><strong>{escape(term)}</strong></dt><dd>{escape(definition)}</dd>'
@@ -549,7 +571,7 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<a href="#step-idea">← Idea</a><a href="#course-first-pass-title">Show all steps</a></div></div>'
             '<div class="lesson-step" id="step-practice" tabindex="-1" role="group" aria-labelledby="course-lesson-try">'
             '<section class="course-lesson-attempt" aria-labelledby="course-lesson-try"><h3 id="course-lesson-try">3. Explain a changed situation</h3>' + case_display(attempt, card_renderer) +
-            '<p><strong>Your task:</strong> ' + escape(attempt['prompt']) + '</p><p>Say your explanation or write it on paper before opening the answer.</p>'
+            guided_attempt(attempt) +
             '<details id="course-lesson-hint" class="poker-details course-hint" data-reading-optional="true"><summary>Need a hint?</summary><div>'
             '<p>' + escape(attempt['hints'][0]) + '</p>'
             '<details><summary>Show a second hint</summary><div><p>' + escape(attempt['hints'][1]) + '</p></div></details>'

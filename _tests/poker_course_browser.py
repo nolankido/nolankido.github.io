@@ -286,7 +286,31 @@ def check_retry(page, index):
     enter(page, retry.locator(':scope > summary'))
 
 
+def check_guided_questions(page, index):
+    attempt = SHORT[index]['attempt']
+    rows = page.locator('.lesson-questions > details')
+    for n, part in enumerate(attempt['guide']):
+        row = rows.nth(n)
+        if n:
+            enter(page, row.locator(':scope > summary'))
+        expect(page.locator('.lesson-questions > details[open]')).to_have_count(1)
+        expect(row.locator(':scope > div > p')).to_be_visible()
+        answer = row.locator('details p')
+        expect(answer).to_be_hidden()
+        enter(page, row.locator('details summary'))
+        expect(answer).to_be_visible()
+        expect(answer).to_have_text(part['answer'])
+        expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+        reflow(page)
+        enter(page, row.locator('details summary'))
+    enter(page, rows.last.locator('summary'))
+    expect(rows.last.locator('p')).to_be_visible()
+    expect(rows.last.locator('p')).to_have_text(attempt['prompt'])
+    enter(page, rows.first.locator(':scope > summary'))
+
+
 def check_hints(page, index):
+    check_guided_questions(page, index)
     hint = page.locator('.course-hint')
     first, second = SHORT[index]['attempt']['hints']
     expect(hint.locator('p:visible')).to_have_count(0)

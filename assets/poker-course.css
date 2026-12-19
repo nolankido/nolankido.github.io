@@ -425,3 +425,14 @@ html:has(.course-mast) { scroll-padding-top:80px; }
   .course-first-pass:has(#step-example:target) .lesson-steps a[href="#step-example"],
   .course-first-pass:has(#step-practice:target) .lesson-steps a[href="#step-practice"] { background:var(--basalt); color:var(--paper-light); text-decoration:none; }
 }
+
+.lesson-questions { margin:18px 0; }
+.lesson-questions > details { border-bottom:1px solid var(--line-dark); }
+.lesson-questions > details[open] { background:var(--panel); border-left:3px solid var(--green); }
+.lesson-questions summary { padding:12px; min-height:44px; cursor:pointer; font:600 1rem/1.4 var(--sans); }
+.lesson-questions > details > div { padding:0 12px 12px; }
+.lesson-questions p { margin:0 0 8px; }
+.lesson-questions details details { background:var(--paper-light); }
+.lesson-questions details details summary { text-decoration:underline; text-underline-offset:3px; }
+.lesson-questions details details p { padding:0 12px 12px; }
+@media print { .lesson-questions > details { break-inside:avoid; } }

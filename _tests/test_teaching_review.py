@@ -50,6 +50,10 @@ class TeachingReviewTests(unittest.TestCase):
         lessons = packet.read(ROOT, '_source/poker/course-lessons.json')['lessons']
         for i, lesson in enumerate(lessons, 1):
             attempt = lesson['attempt']
+            for part in attempt['guide']:
+                self.assertIn(part['question'], prompts)
+                self.assertIn(part['answer'], key)
+                self.assertNotIn(part['answer'], prompts)
             self.assertIn(f'### L{i}-R', prompts)
             self.assertIn(attempt['retry']['prompt'], prompts)
             for text in [*attempt['hints'], attempt['retry']['answer'], *lesson['terms'].values()]:
