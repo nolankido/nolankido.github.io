@@ -109,12 +109,12 @@
   {
     "id": "contact",
     "path": "/contact/",
-    "title": "Get in touch.",
-    "seo_title": "Contact | Nolan Kido",
-    "description": "Write to Nolan Kido with a shared interest, a different perspective, a collaboration idea, or a simple hello. No pitch required.",
+    "title": "Contact Nolan Kido.",
+    "seo_title": "Contact Nolan Kido | Poker and Practical AI Interviews",
+    "description": "Contact Nolan Kido about tournament poker, AI in real life, interviews, or collaborations. Explore three examples for podcasts and articles or send a correction.",
     "kicker": "Contact",
     "source": "contact.html",
-    "updated": "2026-10-05"
+    "updated": "2026-12-19"
   },
   {
     "id": "bio",
