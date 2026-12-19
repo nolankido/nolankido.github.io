@@ -1414,12 +1414,12 @@
     "path": "/technology/check-ai-summary/",
     "title": "Check an AI summary against its source.",
     "seo_title": "How to Check AI Summaries of Emails and Notes | Nolan Kido",
-    "description": "Check an AI summary against the original email thread or meeting notes. Try two fictional examples, a reusable prompt and a free review checklist.",
+    "description": "Check an AI email summary before adding a calendar event. Try a changed pickup date, spot an unconfirmed time and use the prompt to verify each detail.",
     "kicker": "Technology / Worked guide",
     "source": "technology/check-ai-summary.html",
     "date": "2026-10-12",
-    "updated": "2026-12-17",
-    "revision": "Added an email thread exercise and a prompt for checking calendar details against the original messages.",
+    "updated": "2026-12-19",
+    "revision": "Added a rescheduled pickup exercise showing when to set a reminder and when to book the event.",
     "worked_guide": true
   },
   {
