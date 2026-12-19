@@ -1,7 +1,7 @@
 # Poker Foundations: independent teaching review
 
-Material commit: `afc7645a581ced68e918c6445d3cf957cc11a0b1`.
-Packet fingerprint: `243bb8115e126dbcb85537f607c4e0033b8fa8ee509dc6d91e6b64770c4486ac`.
+Material commit: `5a322741559c59c6dbac54fc2a494c89d491bbcd`.
+Packet fingerprint: `2bf2c843f24cff33ddc1a95f812d55854f7f1c893282805f36221f349e7a18ee`.
 Prepared 2026-12-19 UTC. **Human review: pending.**
 
 Read README.md for the review protocol. Work through the prompts before opening answer-key.md. Use reference-text.md to inspect the complete source-article text. This is a reviewer packet with fictional examples, not a beginner outcome study.
@@ -48,7 +48,7 @@ When can you check? If you posted 2 and faced a raise to 9, how many more chips 
 
 ## S1. Cards, legal actions and additional payment
 
-Full source: https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/first-decisions.html
+Full source: https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/first-decisions.html
 Live lesson: https://nolankido.com/poker/first-decisions/#course-first-pass-title
 
 ### Accuracy and misconception criteria
@@ -94,7 +94,7 @@ Which five cards make your hand?
 
 ### L1-A2 · Call price
 
-How much more would you pay to call?
+You paid 6 preflop. What does calling the flop bet of 7 cost?
 
 ### L1-A3 · Legal actions
 
@@ -110,7 +110,7 @@ Before approving: inspect the full source article, its first-pass sections, and 
 
 ## S2. Position and players still to act
 
-Full source: https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/starting-hand-decisions.html
+Full source: https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/starting-hand-decisions.html
 Live lesson: https://nolankido.com/poker/starting-hand-decisions/#course-first-pass-title
 
 ### Accuracy and misconception criteria
@@ -154,15 +154,15 @@ How much more would your call add? Who still has an initial decision after you? 
 
 ### L2-A1 · Call price
 
-How much more do you owe to call?
+You posted 1. How much more to match 6?
 
 ### L2-A2 · Next player
 
-Who still has a first decision?
+You’re the small blind. Who acts next?
 
 ### L2-A3 · Same cards
 
-What changed from the example?
+What changed besides your seat?
 
 ### L2-R
 
@@ -184,7 +184,7 @@ Before approving: inspect the full source article, its first-pass sections, and 
 
 ## S3. Made hand, draw and observed action
 
-Full source: https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/first-flop-decisions.html
+Full source: https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/first-flop-decisions.html
 Live lesson: https://nolankido.com/poker/first-flop-decisions/#course-first-pass-title
 
 ### Accuracy and misconception criteria
@@ -232,11 +232,11 @@ What could one more spade complete?
 
 ### L3-A3 · Legal actions
 
-Can you check?
+Can you check facing a bet of 5?
 
 ### L3-A4 · Possible result
 
-Would a fifth spade guarantee you win?
+Would a flush guarantee a win?
 
 ### L3-R
 
@@ -248,7 +248,7 @@ Before approving: inspect the full source article, its first-pass sections, and 
 
 ## S4. Rebuild the hand and distinguish price from equity
 
-Full source: https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/turn-and-river-decisions.html
+Full source: https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/turn-and-river-decisions.html
 Live lesson: https://nolankido.com/poker/turn-and-river-decisions/#course-first-pass-title
 
 ### Accuracy and misconception criteria
@@ -298,15 +298,15 @@ Did you make a flush?
 
 ### L4-A3 · Pot now
 
-How much is in the pot after their bet?
+They bet 12 into 36. How big is the pot now?
 
 ### L4-A4 · Pot after calling
 
-How big would the pot be after calling?
+How big is the pot if you call 12?
 
 ### L4-A5 · Break-even share
 
-What share of that final pot covers your call?
+What share of the final pot covers your 12?
 
 ### L4-A6 · Decision
 
@@ -335,7 +335,7 @@ Before approving: inspect the full source article, its first-pass sections, and 
 
 ## S5. Known cards, possible holdings and frequencies
 
-Full source: https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/ranges-for-beginners.html
+Full source: https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/ranges-for-beginners.html
 Live lesson: https://nolankido.com/poker/ranges-for-beginners/#course-first-pass-title
 
 ### Accuracy and misconception criteria
@@ -389,7 +389,7 @@ Which possible hand beats your queens?
 
 ### L5-A3 · Evidence
 
-Does one showdown tell you how often this player checks that hand?
+Does one showdown tell you how often they check?
 
 ### L5-R
 
@@ -401,7 +401,7 @@ Before approving: inspect the full source article, its first-pass sections, and 
 
 ## S6. Bet purpose, alternatives and outcome bias
 
-Full source: https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/betting-with-a-purpose.html
+Full source: https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/betting-with-a-purpose.html
 Live lesson: https://nolankido.com/poker/betting-with-a-purpose/#course-first-pass-title
 
 ### Accuracy and misconception criteria
@@ -455,7 +455,7 @@ Which caller beats you?
 
 ### L6-A3 · Compare
 
-What do you need to compare betting with checking?
+Bet 4 or check? What’s missing?
 
 ### L6-R
 
@@ -495,9 +495,9 @@ Cumulative paid by seat: [0, 0, 0, 0, 1, 2]. Current-round hero payment: 0; curr
 2. If you raise to 6 instead, how many chips leave your stack?
 3. Who still gets a turn after you? Why can the action come back?
 
-Count the additional chips. Snapshot repair: [first-decisions #chips-owed](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/first-decisions.html#L28); [readable exhibit](reference-text.md#ref-first-decisions-chips-owed). Live navigation: https://nolankido.com/poker/first-decisions/#chips-owed
+Count the additional chips. Snapshot repair: [first-decisions #chips-owed](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/first-decisions.html#L28); [readable exhibit](reference-text.md#ref-first-decisions-chips-owed). Live navigation: https://nolankido.com/poker/first-decisions/#chips-owed
 
-Follow the players still to act. Snapshot repair: [starting-hand-decisions #position](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/starting-hand-decisions.html#L17); [readable exhibit](reference-text.md#ref-starting-hand-decisions-position). Live navigation: https://nolankido.com/poker/starting-hand-decisions/#position
+Follow the players still to act. Snapshot repair: [starting-hand-decisions #position](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/starting-hand-decisions.html#L17); [readable exhibit](reference-text.md#ref-starting-hand-decisions-position). Live navigation: https://nolankido.com/poker/starting-hand-decisions/#position
 
 ### A-flop
 
@@ -511,9 +511,9 @@ Cumulative paid by seat: [0, 0, 0, 6, 1, 6]. Current-round hero payment: 0; curr
 3. Can you check here? Why?
 4. If you bet for value, who do you want to call? What would you compare with checking?
 
-Separate the made hand and draw. Snapshot repair: [first-flop-decisions #made-and-drawing](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/first-flop-decisions.html#L5); [readable exhibit](reference-text.md#ref-first-flop-decisions-made-and-drawing). Live navigation: https://nolankido.com/poker/first-flop-decisions/#made-and-drawing
+Separate the made hand and draw. Snapshot repair: [first-flop-decisions #made-and-drawing](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/first-flop-decisions.html#L5); [readable exhibit](reference-text.md#ref-first-flop-decisions-made-and-drawing). Live navigation: https://nolankido.com/poker/first-flop-decisions/#made-and-drawing
 
-Explain the response a value bet needs. Snapshot repair: [betting-with-a-purpose #value](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/betting-with-a-purpose.html#L12); [readable exhibit](reference-text.md#ref-betting-with-a-purpose-value). Live navigation: https://nolankido.com/poker/betting-with-a-purpose/#value
+Explain the response a value bet needs. Snapshot repair: [betting-with-a-purpose #value](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/betting-with-a-purpose.html#L12); [readable exhibit](reference-text.md#ref-betting-with-a-purpose-value). Live navigation: https://nolankido.com/poker/betting-with-a-purpose/#value
 
 ### A-turn
 
@@ -526,9 +526,9 @@ Cumulative paid by seat: [0, 0, 0, 10, 1, 10]. Current-round hero payment: 0; cu
 2. What did the big blind’s check tell you? What is still uncertain?
 3. If you check too, who acts first on the river?
 
-Review what the new card changes. Snapshot repair: [turn-and-river-decisions #turn-reset](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/turn-and-river-decisions.html#L5); [readable exhibit](reference-text.md#ref-turn-and-river-decisions-turn-reset). Live navigation: https://nolankido.com/poker/turn-and-river-decisions/#turn-reset
+Review what the new card changes. Snapshot repair: [turn-and-river-decisions #turn-reset](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/turn-and-river-decisions.html#L5); [readable exhibit](reference-text.md#ref-turn-and-river-decisions-turn-reset). Live navigation: https://nolankido.com/poker/turn-and-river-decisions/#turn-reset
 
-Separate observed action from assumptions. Snapshot repair: [ranges-for-beginners #known-and-possible](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/ranges-for-beginners.html#L5); [readable exhibit](reference-text.md#ref-ranges-for-beginners-known-and-possible). Live navigation: https://nolankido.com/poker/ranges-for-beginners/#known-and-possible
+Separate observed action from assumptions. Snapshot repair: [ranges-for-beginners #known-and-possible](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/ranges-for-beginners.html#L5); [readable exhibit](reference-text.md#ref-ranges-for-beginners-known-and-possible). Live navigation: https://nolankido.com/poker/ranges-for-beginners/#known-and-possible
 
 ### A-river
 
@@ -546,9 +546,9 @@ Cumulative paid by seat: [0, 0, 0, 10, 1, 17]. Current-round hero payment: 0; cu
 4. What would the final pot be? What share would break even?
 5. What else would you need to judge the call?
 
-Separate call price from equity. Snapshot repair: [turn-and-river-decisions #catching-a-bluff](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/turn-and-river-decisions.html#L29); [readable exhibit](reference-text.md#ref-turn-and-river-decisions-catching-a-bluff). Live navigation: https://nolankido.com/poker/turn-and-river-decisions/#catching-a-bluff
+Separate call price from equity. Snapshot repair: [turn-and-river-decisions #catching-a-bluff](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/turn-and-river-decisions.html#L29); [readable exhibit](reference-text.md#ref-turn-and-river-decisions-catching-a-bluff). Live navigation: https://nolankido.com/poker/turn-and-river-decisions/#catching-a-bluff
 
-Check candidates before assigning frequencies. Snapshot repair: [ranges-for-beginners #known-and-possible](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/ranges-for-beginners.html#L5); [readable exhibit](reference-text.md#ref-ranges-for-beginners-known-and-possible). Live navigation: https://nolankido.com/poker/ranges-for-beginners/#known-and-possible
+Check candidates before assigning frequencies. Snapshot repair: [ranges-for-beginners #known-and-possible](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/ranges-for-beginners.html#L5); [readable exhibit](reference-text.md#ref-ranges-for-beginners-known-and-possible). Live navigation: https://nolankido.com/poker/ranges-for-beginners/#known-and-possible
 
 ## Hand B: return later from the small blind
 
@@ -564,9 +564,9 @@ Cumulative paid by seat: [0, 0, 6, 0, 1, 2]. Current-round hero payment: 1; curr
 
 1. How many additional chips would calling cost? Who still has an initial decision? If only you and the cutoff reach the flop, who acts first after the flop? Explain what changed from the button hand.
 
-Count only the additional chips. Snapshot repair: [first-decisions #chips-owed](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/first-decisions.html#L28); [readable exhibit](reference-text.md#ref-first-decisions-chips-owed). Live navigation: https://nolankido.com/poker/first-decisions/#chips-owed
+Count only the additional chips. Snapshot repair: [first-decisions #chips-owed](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/first-decisions.html#L28); [readable exhibit](reference-text.md#ref-first-decisions-chips-owed). Live navigation: https://nolankido.com/poker/first-decisions/#chips-owed
 
-Rebuild the action order. Snapshot repair: [starting-hand-decisions #position](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/starting-hand-decisions.html#L17); [readable exhibit](reference-text.md#ref-starting-hand-decisions-position). Live navigation: https://nolankido.com/poker/starting-hand-decisions/#position
+Rebuild the action order. Snapshot repair: [starting-hand-decisions #position](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/starting-hand-decisions.html#L17); [readable exhibit](reference-text.md#ref-starting-hand-decisions-position). Live navigation: https://nolankido.com/poker/starting-hand-decisions/#position
 
 ### B-flop
 
@@ -577,9 +577,9 @@ Cumulative paid by seat: [0, 0, 13, 0, 6, 2]. Current-round hero payment: 0; cur
 
 1. Name your best five and draw. How much would a call add? Can you check again? Explain why the chips you paid preflop do or do not reduce this call.
 
-Name the current hand and draw. Snapshot repair: [first-flop-decisions #made-and-drawing](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/first-flop-decisions.html#L5); [readable exhibit](reference-text.md#ref-first-flop-decisions-made-and-drawing). Live navigation: https://nolankido.com/poker/first-flop-decisions/#made-and-drawing
+Name the current hand and draw. Snapshot repair: [first-flop-decisions #made-and-drawing](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/first-flop-decisions.html#L5); [readable exhibit](reference-text.md#ref-first-flop-decisions-made-and-drawing). Live navigation: https://nolankido.com/poker/first-flop-decisions/#made-and-drawing
 
-Reset the contribution for a new round. Snapshot repair: [first-decisions #chips-owed](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/first-decisions.html#L28); [readable exhibit](reference-text.md#ref-first-decisions-chips-owed). Live navigation: https://nolankido.com/poker/first-decisions/#chips-owed
+Reset the contribution for a new round. Snapshot repair: [first-decisions #chips-owed](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/first-decisions.html#L28); [readable exhibit](reference-text.md#ref-first-decisions-chips-owed). Live navigation: https://nolankido.com/poker/first-decisions/#chips-owed
 
 ### B-turn
 
@@ -592,9 +592,9 @@ Cumulative paid by seat: [0, 0, 13, 0, 13, 2]. Current-round hero payment: 0; cu
 
 1. Name your best five. For each candidate, list their best five and compare them with yours. Suppose your opponent would call with either holding. What else would you need to compare betting with checking?
 
-Rebuild the hand when a draw arrives. Snapshot repair: [turn-and-river-decisions #turn-reset](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/turn-and-river-decisions.html#L5); [readable exhibit](reference-text.md#ref-turn-and-river-decisions-turn-reset). Live navigation: https://nolankido.com/poker/turn-and-river-decisions/#turn-reset
+Rebuild the hand when a draw arrives. Snapshot repair: [turn-and-river-decisions #turn-reset](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/turn-and-river-decisions.html#L5); [readable exhibit](reference-text.md#ref-turn-and-river-decisions-turn-reset). Live navigation: https://nolankido.com/poker/turn-and-river-decisions/#turn-reset
 
-Compare the responses with checking. Snapshot repair: [betting-with-a-purpose #value](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/betting-with-a-purpose.html#L12); [readable exhibit](reference-text.md#ref-betting-with-a-purpose-value). Live navigation: https://nolankido.com/poker/betting-with-a-purpose/#value
+Compare the responses with checking. Snapshot repair: [betting-with-a-purpose #value](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/betting-with-a-purpose.html#L12); [readable exhibit](reference-text.md#ref-betting-with-a-purpose-value). Live navigation: https://nolankido.com/poker/betting-with-a-purpose/#value
 
 ### B-river
 
@@ -608,9 +608,9 @@ Cumulative paid by seat: [0, 0, 27, 0, 13, 2]. Current-round hero payment: 0; cu
 
 1. Name your best five. Classify the candidates as impossible, legal and stronger, or legal and weaker. Did the checked turn rule out the stronger hand? Count the call and final pot, calculate the break-even equity and explain why the result will not measure the opponent's range.
 
-Calculate the changed call price. Snapshot repair: [turn-and-river-decisions #catching-a-bluff](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/turn-and-river-decisions.html#L29); [readable exhibit](reference-text.md#ref-turn-and-river-decisions-catching-a-bluff). Live navigation: https://nolankido.com/poker/turn-and-river-decisions/#catching-a-bluff
+Calculate the changed call price. Snapshot repair: [turn-and-river-decisions #catching-a-bluff](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/turn-and-river-decisions.html#L29); [readable exhibit](reference-text.md#ref-turn-and-river-decisions-catching-a-bluff). Live navigation: https://nolankido.com/poker/turn-and-river-decisions/#catching-a-bluff
 
-Keep possibility separate from frequency. Snapshot repair: [ranges-for-beginners #known-and-possible](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/ranges-for-beginners.html#L5); [readable exhibit](reference-text.md#ref-ranges-for-beginners-known-and-possible). Live navigation: https://nolankido.com/poker/ranges-for-beginners/#known-and-possible
+Keep possibility separate from frequency. Snapshot repair: [ranges-for-beginners #known-and-possible](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/ranges-for-beginners.html#L5); [readable exhibit](reference-text.md#ref-ranges-for-beginners-known-and-possible). Live navigation: https://nolankido.com/poker/ranges-for-beginners/#known-and-possible
 
 ## Additional practice from the blinds to the river
 
@@ -697,7 +697,7 @@ After your initial action on the button, who still has an initial decision?
 - **B.** The small blind and the big blind.
 - **C.** Only the big blind.
 
-Snapshot repair: [starting-hand-decisions #position](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/starting-hand-decisions.html#L17); [readable exhibit](reference-text.md#ref-starting-hand-decisions-position). Live navigation: https://nolankido.com/poker/starting-hand-decisions/#position
+Snapshot repair: [starting-hand-decisions #position](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/starting-hand-decisions.html#L17); [readable exhibit](reference-text.md#ref-starting-hand-decisions-position). Live navigation: https://nolankido.com/poker/starting-hand-decisions/#position
 
 ### G-call
 
@@ -708,7 +708,7 @@ How many additional counters does the big blind need to call?
 - **B.** 8 more.
 - **C.** 4 more.
 
-Snapshot repair: [first-decisions #chips-owed](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/first-decisions.html#L28); [readable exhibit](reference-text.md#ref-first-decisions-chips-owed). Live navigation: https://nolankido.com/poker/first-decisions/#chips-owed
+Snapshot repair: [first-decisions #chips-owed](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/first-decisions.html#L28); [readable exhibit](reference-text.md#ref-first-decisions-chips-owed). Live navigation: https://nolankido.com/poker/first-decisions/#chips-owed
 
 ### G-flop
 
@@ -719,7 +719,7 @@ Which description fits your cards on this flop?
 - **B.** A completed heart flush.
 - **C.** Only a draw, with no made hand.
 
-Snapshot repair: [first-flop-decisions #made-and-drawing](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/first-flop-decisions.html#L5); [readable exhibit](reference-text.md#ref-first-flop-decisions-made-and-drawing). Live navigation: https://nolankido.com/poker/first-flop-decisions/#made-and-drawing
+Snapshot repair: [first-flop-decisions #made-and-drawing](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/first-flop-decisions.html#L5); [readable exhibit](reference-text.md#ref-first-flop-decisions-made-and-drawing). Live navigation: https://nolankido.com/poker/first-flop-decisions/#made-and-drawing
 
 ### G-raise
 
@@ -730,7 +730,7 @@ How many more counters would a flop call add?
 - **B.** 8 more.
 - **C.** 16 more.
 
-Snapshot repair: [first-decisions #chips-owed](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/first-decisions.html#L28); [readable exhibit](reference-text.md#ref-first-decisions-chips-owed). Live navigation: https://nolankido.com/poker/first-decisions/#chips-owed
+Snapshot repair: [first-decisions #chips-owed](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/first-decisions.html#L28); [readable exhibit](reference-text.md#ref-first-decisions-chips-owed). Live navigation: https://nolankido.com/poker/first-decisions/#chips-owed
 
 ### G-river
 
@@ -741,7 +741,7 @@ Which statement is justified before you decide?
 - **B.** Your draw can wait for one more community card.
 - **C.** You have a pair of jacks; a call would add 10.
 
-Snapshot repair: [turn-and-river-decisions #river-reset](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/turn-and-river-decisions.html#L12); [readable exhibit](reference-text.md#ref-turn-and-river-decisions-river-reset). Live navigation: https://nolankido.com/poker/turn-and-river-decisions/#river-reset
+Snapshot repair: [turn-and-river-decisions #river-reset](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/turn-and-river-decisions.html#L12); [readable exhibit](reference-text.md#ref-turn-and-river-decisions-river-reset). Live navigation: https://nolankido.com/poker/turn-and-river-decisions/#river-reset
 
 ### G-showdown
 
@@ -752,11 +752,11 @@ Which conclusion follows from this ending?
 - **B.** You make a profit of 57.
 - **C.** Winning proves every earlier bet and call was best.
 
-Snapshot repair: [ranges-for-beginners #one-reveal](https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/ranges-for-beginners.html#L46); [readable exhibit](reference-text.md#ref-ranges-for-beginners-one-reveal). Live navigation: https://nolankido.com/poker/ranges-for-beginners/#one-reveal
+Snapshot repair: [ranges-for-beginners #one-reveal](https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/ranges-for-beginners.html#L46); [readable exhibit](reference-text.md#ref-ranges-for-beginners-one-reveal). Live navigation: https://nolankido.com/poker/ranges-for-beginners/#one-reveal
 
 ## River call self-check
 
-Pinned source: https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/beginner-learning-path.html
+Pinned source: https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/beginner-learning-path.html
 Public route: https://nolankido.com/poker/free-poker-learning-path/#river-call-self-check
 
 Recompute the extra call, final pot and both expected shares. Check that changing only the tie weight flips the comparison with folding.

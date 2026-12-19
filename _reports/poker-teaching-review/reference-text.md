@@ -1,14 +1,14 @@
 # Full source-article text for the reviewer
 
-Material commit: `afc7645a581ced68e918c6445d3cf957cc11a0b1`.
-Packet fingerprint: `243bb8115e126dbcb85537f607c4e0033b8fa8ee509dc6d91e6b64770c4486ac`.
+Material commit: `5a322741559c59c6dbac54fc2a494c89d491bbcd`.
+Packet fingerprint: `2bf2c843f24cff33ddc1a95f812d55854f7f1c893282805f36221f349e7a18ee`.
 Prepared 2026-12-19 UTC. **Human review: pending.**
 
 Plain text extraction from the six source articles. The short-lesson additions and final hands are in packet.md. Follow source links when table layout or a diagram matters; this text extraction is not an accessibility audit.
 
 ## first-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/first-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/first-decisions.html
 
 Knowing the hand rankings is a start. The next step is looking at a table and understanding what you can do, what it costs, and what your cards actually make. Work through one small decision at a time.
 
@@ -264,7 +264,7 @@ Continue the free learning pathAll Poker guidesSend a correction
 
 ## starting-hand-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/starting-hand-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/starting-hand-decisions.html
 
 “Should I play these cards?” becomes a much better question when you can describe the table around them. Learn how position, earlier action, the price and stack depth change what a starting hand can do. Then use eight small exercises to practice seeing those differences.
 
@@ -510,7 +510,7 @@ Review the first decisionsLearn to read preflop chartsContinue the free learning
 
 ## first-flop-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/first-flop-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/first-flop-decisions.html
 
 The flop gives you three new cards and a new decision. Start by naming what you have, what could change, whose turn it is and what continuing would cost. These eight lessons turn those questions into a repeatable way to study a hand.
 
@@ -750,7 +750,7 @@ Review starting-hand decisionsExplore board readingContinue the free learning pa
 
 ## turn-and-river-decisions
 
-https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/turn-and-river-decisions.html
+https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/turn-and-river-decisions.html
 
 The turn leaves one card to come. The river leaves none. That small change transforms the questions worth asking: what can still improve, what already wins at showdown, and what a bet or call could actually accomplish.
 
@@ -984,7 +984,7 @@ Review flop decisionsContinue to the river Decision LabExplore beginner lessonsS
 
 ## ranges-for-beginners
 
-https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/ranges-for-beginners.html
+https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/ranges-for-beginners.html
 
 “They might have aces” names one possibility. It does not explain what else the opponent could hold, which hands your cards beat, or how often each hand takes this action. A range is a way to make those missing parts visible.
 
@@ -1194,7 +1194,7 @@ Return to the beginner pathStudy combinationsTry the river Decision LabSend a co
 
 ## betting-with-a-purpose
 
-https://github.com/nolankido/nolankido.github.io/blob/afc7645a581ced68e918c6445d3cf957cc11a0b1/_source/poker/betting-with-a-purpose.html
+https://github.com/nolankido/nolankido.github.io/blob/5a322741559c59c6dbac54fc2a494c89d491bbcd/_source/poker/betting-with-a-purpose.html
 
 “I have a good hand” describes your cards. “I want a worse hand to call this amount” explains a reason to bet. Learning the difference makes both your own study notes and a commentator's explanation easier to question.
 
