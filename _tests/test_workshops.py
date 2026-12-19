@@ -128,6 +128,28 @@ class WorkshopTests(unittest.TestCase):
             self.assertNotIn(chr(0x2014), source)
         self.assertIn('before revealing the answers', (ROOT / 'downloads/poker-study-cycle.md').read_text())
 
+    def test_two_pot_displays_share_one_call_price_and_calculator(self):
+        guide = self.outputs[Path('poker/poker-math/index.html')]
+        calculator = self.outputs[Path('poker/study-calculators/index.html')]
+        drill = self.texts['pot-odds-workshop'].split('id="pot-odds-drill"', 1)[1].split('<h2', 1)[0]
+        current, call = [int(a['value']) for a in Page(calculator).tags('input')
+                         if a.get('id') in ('call-0', 'call-1')]
+        self.assertEqual((current, call), (210, 90))
+        final = current + call
+        for shown, timing in [(current - call, 'before'), (current, 'after')]:
+            self.assertIn(f'pot of {shown} {timing} the opponent bets {call}', drill)
+        self.assertIn(f'{call} ÷ {final} = {Fraction(call, final) * 100}%', drill)
+        self.assertEqual(Fraction(current, call), Fraction(7, 3))
+        for denominator in (current, final + call):
+            self.assertIn(f'{call / denominator:.1%}', drill)
+        self.assertIn(f'{call} ÷ ({current} + {call}) = ', guide)
+        self.assertIn(f'{call} / {final} = {call / final:.2%}', calculator)
+        for page in (guide, calculator):
+            self.assertIn('href="/poker/pot-odds-workshop/#pot-odds-drill"', page)
+        for page in (drill, calculator):
+            self.assertIn('href="/poker/poker-math/#odds"', page)
+        self.assertIn('href="/poker/study-calculators/#call-title"', drill)
+
     def test_call_and_raise_prices_match_published_work(self):
         content = self.texts['pot-odds-workshop']
         self.assertEqual(Fraction(10, 20 + 10 + 10), Fraction(1, 4))

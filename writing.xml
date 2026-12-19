@@ -914,7 +914,7 @@
     <item>
       <title>Check the calculation. Keep the assumptions.</title>
       <link>https://nolankido.com/poker/study-calculators/</link>
-      <description>Three local-only, study-purpose calculators for call thresholds, pure-bluff fold rates and pot-limit raise accounting.</description>
+      <description>Calculate break-even equity from the current pot and call amount. Check a 90-chip river call, a pure bluff or a pot-limit raise. Inputs stay on this page.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/study-calculators/</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>
@@ -962,7 +962,7 @@
     <item>
       <title>Pot odds, with the assumptions visible.</title>
       <link>https://nolankido.com/poker/pot-odds-workshop/</link>
-      <description>Calculate pot odds after a raise, check a sample AI answer against the bets, and see when future betting changes the decision.</description>
+      <description>Practice pot odds with two replays of one river bet. Count a raise correctly, check an AI answer and see when future betting changes the decision.</description>
       <guid isPermaLink="true">https://nolankido.com/poker/pot-odds-workshop/</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
       <source url="https://nolankido.com/poker/feed.xml">Nolan Kido Poker</source>

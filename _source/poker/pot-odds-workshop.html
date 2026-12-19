@@ -6,7 +6,22 @@
     <h2 id="price-the-decision">The price is exact. The range usually is not.</h2>
     <p>A useful hand review has two different jobs: reconstruct the money and decide what the opponent could have. Do them in that order. You can be certain that a call costs five big blinds while remaining uncertain whether the hand has enough equity to call. Keeping those two levels of confidence separate is more useful than an impressive-looking percentage with missing assumptions.</p>
     <p>This workshop builds on <a href="/poker/poker-math/">the viewer's poker-math guide</a>. Work in chips or big blinds, but use the same unit throughout one calculation. Put earlier contributions inside the pot. Do not charge yourself for them a second time.</p>
-    <nav class="poker-jump" aria-label="Workshop sections"><a href="#call-price">Price a call</a><a href="#facing-a-raise">Facing a raise</a><a href="#ai-pot-odds">Check AI pot odds</a><a href="#draws">Draws and future bets</a><a href="#bluffs">Bluffing</a><a href="#review-output">Your review output</a></nav>
+    <nav class="poker-jump" aria-label="Workshop sections"><a href="#pot-odds-drill">Try the pot odds drill</a><a href="#call-price">Price a call</a><a href="#facing-a-raise">Facing a raise</a><a href="#ai-pot-odds">Check AI pot odds</a><a href="#draws">Draws and future bets</a><a href="#bluffs">Bluffing</a><a href="#review-output">Your review output</a></nav>
+    <h2 id="pot-odds-drill">Pot odds drill: does the pot include the bet?</h2>
+    <p>You face a 90-chip river bet heads-up. Calling ends the betting. There is one pot and no rake. Two replays show the same hand.</p>
+    <ul>
+      <li><strong>Replay A</strong> shows a pot of 120 before the opponent bets 90.</li>
+      <li><strong>Replay B</strong> shows a pot of 210 after the opponent bets 90.</li>
+    </ul>
+    <p>For each replay, write down the current pot, the extra amount to call and the final pot. What share of that final pot would let you break even?</p>
+    <details class="poker-details" id="pot-odds-answer">
+      <summary>Check both replays and spot the counting mistake</summary>
+      <div>
+        <p>In A, add the bet once. In B, it’s already there. Both give a current pot of <strong>120 + 90 = 210</strong>. Your call adds another 90, making <strong>300</strong>. You’re getting 210 to 90, or 7 to 3. Break-even equity is <strong>90 ÷ 300 = 30%</strong>.</p>
+        <p>If you got 42.9%, you divided by 210 and left out your call. If you got 23.1%, you counted the opponent’s bet twice and used 390. The price tells you how much equity you need. You still have to estimate what hands your opponent bets.</p>
+      </div>
+    </details>
+    <p><a href="/poker/study-calculators/#call-title">Check this hand in the pot odds calculator</a> or <a href="/poker/poker-math/#odds">review the pot odds formula</a>.</p>
     <h2 id="call-price">One definition prevents most mistakes.</h2>
     <p>Let <strong>P</strong> be the pot already in the middle when it is your turn, including the opponent's latest bet. Let <strong>C</strong> be the additional amount you must call. If your call closes the action and all of that pot is available to you, the final pot is P + C. The break-even equity is <strong>C / (P + C)</strong>.</p>
     <p>Here, equity means your expected fraction of that final pot, including your share of ties. With no future betting, no deductions and no tournament-prize adjustment, the value of calling relative to folding is <strong>equity × (P + C) − C</strong>. This is a chip-value calculation. <a href="/poker/tournament-equity/">Tournament equity</a> asks a different question.</p>

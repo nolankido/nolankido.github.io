@@ -592,13 +592,13 @@
     "path": "/poker/pot-odds-workshop/",
     "title": "Pot odds, with the assumptions visible.",
     "seo_title": "How to Calculate Poker Pot Odds After a Raise | Nolan Kido",
-    "description": "Calculate pot odds after a raise, check a sample AI answer against the bets, and see when future betting changes the decision.",
+    "description": "Practice pot odds with two replays of one river bet. Count a raise correctly, check an AI answer and see when future betting changes the decision.",
     "kicker": "Poker / After-play study",
     "source": "poker/pot-odds-workshop.html",
     "section": "poker",
     "date": "2026-10-06",
-    "updated": "2026-12-17",
-    "revision": "Added a worked check of an AI pot odds calculation using the fictional K-Q hand.",
+    "updated": "2026-12-19",
+    "revision": "Added a two-display pot odds drill linked to the formula and call calculator.",
     "poker_guide": true
   },
   {
@@ -1272,12 +1272,13 @@
     "path": "/poker/study-calculators/",
     "title": "Check the calculation. Keep the assumptions.",
     "seo_title": "Poker Calculators: Pot Odds, Bluffs & Pot-Limit Raises | Nolan Kido",
-    "description": "Three local-only, study-purpose calculators for call thresholds, pure-bluff fold rates and pot-limit raise accounting.",
+    "description": "Calculate break-even equity from the current pot and call amount. Check a 90-chip river call, a pure bluff or a pot-limit raise. Inputs stay on this page.",
     "kicker": "Poker / Study utilities",
     "source": "poker/study-calculators.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-10-08"
+    "updated": "2026-12-19",
+    "revision": "Connected the default call calculation to the same river hand shown before and after a bet."
   },
   {
     "id": "poker-resource-quality",
