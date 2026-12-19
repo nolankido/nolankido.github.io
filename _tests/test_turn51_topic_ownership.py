@@ -13,7 +13,7 @@ PAIRS = (
      'To <em>calculate</em> whole-task time',
      '/technology/ai-workflow-pilot/#pilot-protocol'),
     ("_source/technology/ai-time-savings.html", "technology/ai-time-savings/index.html",
-     'Which page owns this question?',
+     'Need times to compare?',
      '/technology/ai-workflow-pilot/#pilot-protocol'),
     ("_source/technology/ai-workflow-pilot.html", "technology/ai-workflow-pilot/index.html",
      'Different question, different tool:',

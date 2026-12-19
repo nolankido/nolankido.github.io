@@ -99,6 +99,20 @@ class ContinuityAnswerTests(unittest.TestCase):
                     self.creative, (ROOT / "creative/index.html").read_text()):
             self.assertIn('href="' + ROUTE + "#" + CHECK + '"', hub)
 
+    def test_fictional_exercise_keeps_sources_and_decisions_distinct(self):
+        for html in (self.source, self.public):
+            self.assertEqual(html.count('id="boarding-pass-check"'), 1)
+            self.assertIn('href="#boarding-pass-check"', html)
+            exercise = decision_section(html).split('id="boarding-pass-check"')[1].split('</details>', 2)
+            passages, first_answer = exercise[0].split('<details>')
+            for phrase in ("fictional exercise", "Gate 5, seat 14A", "gate change",
+                           "At Gate 9", "same slip of paper", "14C"):
+                self.assertIn(phrase, passages)
+            self.assertIn("Keep Gate 9", first_answer)
+            self.assertIn("Flag 14C for revision", first_answer)
+            self.assertIn("unsupported by these excerpts", exercise[1])
+            self.assertNotIn("<form", exercise[0])
+
     def test_download_is_grounded_private_and_reusable(self):
         self.assertIn("## Blank editorial decision record", self.worksheet)
         self.assertIn("Exact first quote, book, chapter, edition", self.worksheet)
@@ -115,20 +129,20 @@ class ContinuityAnswerTests(unittest.TestCase):
     def test_original_canonical_and_publication_date_remain_stable(self):
         manifest = json.loads((ROOT / "_source/pages.json").read_text())
         case = next(page for page in manifest if page["path"] == ROUTE)
-        self.assertEqual((case["date"], case["updated"]), ("2026-10-27", "2026-11-18"))
+        self.assertEqual((case["date"], case["updated"]), ("2026-10-27", "2026-12-18"))
         self.assertTrue(case["evidence_article"])
         self.assertIn("8 of 20", case["description"])
         creative = next(page for page in manifest if page["path"] == "/creative/")
-        self.assertEqual(creative["updated"], "2026-11-18")
+        self.assertEqual(creative["updated"], "2026-11-24")
         self.assertIn('<link rel="canonical" href="' + URL + '">', self.public)
         schemas = [json.loads(s) for s in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.public, re.S)]
         articles = [s for s in schemas if s.get("@type") == "Article"]
         self.assertEqual(len(articles), 1)
-        self.assertEqual((articles[0]["datePublished"], articles[0]["dateModified"]), ("2026-10-27", "2026-11-18"))
+        self.assertEqual((articles[0]["datePublished"], articles[0]["dateModified"]), ("2026-10-27", "2026-12-18"))
         sitemap = ET.fromstring((ROOT / "sitemap.xml").read_text())
         entries = [node for node in sitemap if node.findtext("{*}loc") == URL]
         self.assertEqual(len(entries), 1)
-        self.assertEqual(entries[0].findtext("{*}lastmod"), "2026-11-18")
+        self.assertEqual(entries[0].findtext("{*}lastmod"), "2026-12-18")
 
     def test_negative_controls_reject_overclaim_and_link_drift(self):
         broken = (

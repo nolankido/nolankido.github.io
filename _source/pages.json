@@ -469,14 +469,15 @@
   {
     "id": "poker-poker-math",
     "path": "/poker/poker-math/",
-    "title": "What the percentages mean.",
-    "seo_title": "Poker Math: Pot Odds, Outs and Equity | Nolan Kido",
-    "description": "Separate the price of a call, the chance of completing a draw, and the uncertainty in a hand review. They are not interchangeable numbers.",
+    "title": "How to calculate poker pot odds and equity thresholds",
+    "seo_title": "Poker Pot Odds Explained: Formula, Outs and Equity | Nolan Kido",
+    "description": "Learn how to calculate poker pot odds, convert 3 to 1 into 25% break-even equity and check whether a pot graphic already includes the bet.",
     "kicker": "Poker / Viewer library",
     "source": "poker/poker-math.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-10-05",
+    "updated": "2026-12-19",
+    "revision": "Added a pot odds formula and two replay examples showing how the timing of a bet changes the break-even percentage.",
     "poker_guide": true
   },
   {
@@ -1358,12 +1359,12 @@
     "section": "technology",
     "path": "/technology/ai-time-savings/",
     "title": "Does AI actually save you time?",
-    "seo_title": "AI Time Savings Calculator: Count the Full Workflow | Nolan Kido",
-    "description": "Does AI save time after fact-checking? Use Nolan Kido’s free calculator, an email summary exercise and a source-bounded review-reply example.",
+    "seo_title": "AI Time Savings Calculator: Include Review and Rework | Nolan Kido",
+    "description": "Calculate AI time savings after setup, checking and repairs. Follow six paired email examples and see when one correction erases the saving.",
     "kicker": "Technology / A practical calculator",
     "source": "technology/ai-time-savings.html",
-    "updated": "2026-12-17",
-    "revision": "Added an email summary exercise showing how review time changes the break-even point."
+    "updated": "2026-12-18",
+    "revision": "Added six paired email timings and a worked example of how one repair changes the result."
   },
   {
     "id": "ai-workflow-pilot",
@@ -1424,14 +1425,14 @@
     "section": "technology",
     "path": "/technology/should-i-use-ai/",
     "title": "Should I use AI for this task?",
-    "seo_title": "Should I Use AI? Task Decision Guide & Checklist | Nolan Kido",
-    "description": "Decide whether to use AI with six questions. Check email privacy, try a prompt that keeps messages private and save your completed checklist.",
+    "seo_title": "Should I Use AI for This Task? Six Questions | Nolan Kido",
+    "description": "Decide when to use AI, choose a simpler tool or pause. Try a six-question checklist with poker hand review and email privacy examples.",
     "kicker": "Technology / A decision guide",
     "source": "technology/should-i-use-ai.html",
     "date": "2026-10-12",
     "worked_guide": true,
-    "updated": "2026-12-17",
-    "revision": "Added a fictional email privacy exercise and a calendar prompt that works without sharing the thread."
+    "updated": "2026-12-19",
+    "revision": "Added a poker study example comparing an AI draft, a pot odds calculation and a private hand history."
   },
   {
     "id": "ai-answer-review",
@@ -1655,14 +1656,14 @@
     "section": "technology",
     "path": "/technology/ai-book-continuity-checker/",
     "title": "Using AI to check continuity across a book series.",
-    "seo_title": "AI Book Continuity Checker: Preflight Case | Nolan Kido",
-    "description": "Can AI find book continuity errors? Nolan Kido's Preflight test found 8 of 20 planted changes after rescoring. See its misses and a free author review log.",
+    "seo_title": "AI Book Continuity Checker: How to Verify Flags | Nolan Kido",
+    "description": "Check AI continuity flags against two manuscript excerpts. Try a free editorial log and see why Preflight found 8 of 20 planted changes after rescoring.",
     "kicker": "Technology / AI for creative work",
     "source": "technology/ai-book-continuity-checker.html",
     "date": "2026-10-27",
     "evidence_article": true,
-    "updated": "2026-11-18",
-    "revision": "Added an answer-first assessment of the Holmes benchmark and a practical source-first editorial decision log, with links from Technology and Creative Work."
+    "updated": "2026-12-18",
+    "revision": "Added a fictional boarding pass exercise for checking three continuity flags against two manuscript excerpts."
   },
   {
     "id": "dinner-on-time",
@@ -1681,10 +1682,12 @@
     "section": "technology",
     "path": "/technology/ai-weekly-reset/",
     "title": "Using AI to turn guidance into a weekly-reset note.",
-    "seo_title": "AI Weekly-Reset Worksheet: Recorded Editing Case | Nolan Kido",
-    "description": "Inspect a real AI-assisted editing exercise: three public guides, the original draft, five source checks, corrections, and a reusable weekly-reset note.",
+    "seo_title": "Weekly Planning with AI: From Notes to a Plan | Nolan Kido",
+    "description": "Turn weekly notes into a plan with AI. Spot a scheduling conflict, try a reusable prompt and see how five source checks changed a weekly reset worksheet.",
     "kicker": "Technology / Recorded editing case",
     "source": "technology/ai-weekly-reset.html",
+    "updated": "2026-12-18",
+    "revision": "Added a fictional scheduling conflict and a prompt for separating fixed times from personal choices.",
     "date": "2026-10-27",
     "evidence_article": true
   },
@@ -1722,12 +1725,13 @@
     "section": "technology",
     "path": "/technology/organize-public-notes/",
     "title": "Using AI to turn source notes into a checked action list.",
-    "seo_title": "Organize Notes with AI: Actual Input, Output & Review | Nolan Kido",
-    "description": "Follow eight public source notes through an actual AI-generated publication checklist. Inspect the prompt, complete output, source checks, and unresolved items.",
+    "seo_title": "Organize Notes with AI Without Inventing Tasks | Nolan Kido",
+    "description": "Turn messy notes into action items without inventing owners or deadlines. Try three meeting notes, reuse the prompt and inspect a real eight-note checklist.",
     "kicker": "Technology / Recorded everyday workflow",
     "source": "technology/organize-public-notes.html",
     "date": "2026-10-27",
-    "updated": "2026-11-21",
+    "updated": "2026-12-18",
+    "revision": "Added a meeting notes exercise, a reusable prompt and a closer look at the blocked travel article.",
     "evidence_article": true
   },
   {

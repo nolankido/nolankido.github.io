@@ -30,7 +30,7 @@ ROUTES = {
         "published_date": "2026-10-27",
     },
 }
-UPDATED = {"summary": "2026-12-17", "notes": "2026-11-21"}
+UPDATED = {"summary": "2026-12-17", "notes": "2026-12-18"}
 URL = "https://nolankido.com"
 
 
@@ -109,6 +109,22 @@ class Turn69SourceCaseLinks(unittest.TestCase):
                 entry = [x for x in xml if x.findtext("{*}loc") == URL + data["path"]]
                 self.assertEqual(len(entry), 1)
                 self.assertEqual(entry[0].findtext("{*}lastmod"), UPDATED[kind])
+
+    def test_weekly_practice_is_distinct_from_the_recorded_case(self):
+        for html in ((ROOT / "_source/technology/ai-weekly-reset.html").read_text(), self.target):
+            self.assertEqual(html.count('id="weekly-plan-practice"'), 1)
+            self.assertIn('href="#weekly-plan-practice"', html)
+            practice, case = html.split('id="notes-to-plan-case"', 1)
+            self.assertIn("This scheduling exercise is fictional", practice)
+            self.assertIn("At most 20 minutes", practice)
+            self.assertIn("4:20 p.m.", practice)
+            self.assertIn("My choice in this example", practice)
+            self.assertIn("Cite the note numbers", practice)
+            self.assertIn('href="/technology/organize-public-notes/#notes-practice"', practice)
+            self.assertEqual(case.count('data-case-check='), 5)
+            self.assertIn("No calendar was accessed", case)
+        self.assertIn('property="article:published_time" content="2026-10-27"', self.target)
+        self.assertIn('property="article:modified_time" content="2026-12-18"', self.target)
 
     def test_email_summary_separates_confirmed_time_from_proposed_location(self):
         page = self.texts["summary"]["published"]

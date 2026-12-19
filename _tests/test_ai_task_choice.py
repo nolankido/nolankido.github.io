@@ -123,6 +123,23 @@ class TaskChoiceTests(unittest.TestCase):
         self.assertEqual(unescape(preview),(ROOT/ai_task_choice.SHEET).read_text())
         self.assertEqual(self.html.count('class="choice-example"'),4)
         for phrase in ['No AI runs here','not a validated assessment','Fictional','not a NIST assessment','cannot supply another person']:self.assertIn(phrase,self.html)
+    def test_poker_study_examples_match_rules_and_chip_arithmetic(self):
+        self.assertIn('href="#poker-task-choice"', self.html)
+        section = self.html.split('id="poker-task-choice">', 1)[1].split('</section>', 1)[0]
+        recap = dict(goal='clear', inputs='allowed', stakes='low', review='ready',
+                     simpler='no', scope='draft')
+        results = self.decisions([recap, dict(recap, simpler='yes'), dict(recap, inputs='unknown')])
+        self.assertEqual([r['kind'] for r in results], ['trial', 'simpler', 'pause'])
+        examples = section.split('<details>')[1:]
+        self.assertEqual(len(examples), 3)
+        for result, example in zip(results, examples):
+            self.assertIn(result['title'], example)
+        self.assertIn(f'10 ÷ (20 + 10 + 10) = {10 / (20 + 10 + 10):.0%}', examples[1])
+        self.assertIn('after the session is over', section)
+        self.assertIn('href="/poker/reviewing-a-hand/#ai-hand-review"', section)
+        self.assertIn('href="/poker/poker-math/#odds"', section)
+        self.assertNotRegex(section, r'<(?:input|form|textarea)\b')
+
     def test_email_privacy_prompt_works_without_private_inputs(self):
         self.assertIn('href="#email-privacy"', self.html)
         exercise = self.html.split('id="email-privacy">', 1)[1].split('</section>', 1)[0]
