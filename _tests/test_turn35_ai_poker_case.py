@@ -22,6 +22,37 @@ OUTPUT = ROOT / "technology/ai-poker-video-evidence/index.html"
 
 
 class CrossInterestArticleTests(unittest.TestCase):
+    def test_recap_benchmark_questions_and_key(self):
+        def read(part):
+            path = f"downloads/poker-recap-v1-{part}.json"
+            self.assertIn(f'href="/{path}" download', self.output)
+            return json.loads((ROOT / path).read_text())
+
+        questions, key = read("questions"), read("answers")
+        self.assertEqual(questions["version"], key["version"])
+        self.assertEqual(set(questions), {"version", "date", "prompt", "cases"})
+        self.assertIn(questions["prompt"], self.output)
+        self.assertIn(key["rubric"], self.output)
+        self.assertEqual(len(questions["cases"]), 9)
+        self.assertEqual(len(key["answers"]), 9)
+        labels = "supported contradicted unknown unknown contradicted supported supported contradicted unknown"
+        source_pages = set()
+        for i, (item, answer, label) in enumerate(zip(questions["cases"], key["answers"], labels.split()), 1):
+            self.assertEqual(set(item), {"id", "note", "claim"})
+            self.assertEqual(item["id"], f"P{i:02}")
+            self.assertEqual(answer["id"], item["id"])
+            self.assertEqual(answer["label"], label)
+            for phrase in (item["note"], item["claim"], answer["reason"]):
+                self.assertIn(phrase, self.output)
+            link = answer["source"].removeprefix("https://nolankido.com")
+            self.assertTrue(link.startswith("/poker/episodes/"))
+            self.assertIn(f'href="{link}"', self.output.split('id="recap-key"')[1])
+            page, anchor = link.split("#")
+            source_pages.add(page)
+            article = (ROOT / page.lstrip("/") / "index.html").read_text()
+            self.assertEqual(article.count(f'id="{anchor}"'), 1)
+        self.assertEqual(len(source_pages), 3)
+
     @classmethod
     def setUpClass(cls):
         cls.pages = build.public_pages()

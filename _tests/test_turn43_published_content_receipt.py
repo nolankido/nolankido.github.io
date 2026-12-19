@@ -76,7 +76,7 @@ class PublishedContentWorkflowTests(unittest.TestCase):
             '<link rel="canonical" href="https://nolankido.com' + ROUTE + '">'), 1)
         self.assertIn('"datePublished": "2026-11-04"', self.public)
         self.assertIn('"dateModified": "2026-12-19"', self.public)
-        self.assertIn("About 12 min read", self.public)
+        self.assertIn("About 15 min read", self.public)
         self.assertIn('datetime="2026-11-02"', self.companion)
 
     def test_receipt_is_a_real_stage_by_stage_publishing_account(self):

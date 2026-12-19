@@ -75,7 +75,7 @@ class PokerPublishedRevisionTests(unittest.TestCase):
         self.assertEqual(self.public.count('<link rel="canonical" href="https://nolankido.com' + ROUTE + '">'), 1)
         self.assertIn('"datePublished": "2026-11-04"', self.public)
         self.assertIn('"dateModified": "2026-12-19"', self.public)
-        self.assertIn("About 12 min read", self.public)
+        self.assertIn("About 15 min read", self.public)
         sitemap = ET.fromstring(read("sitemap.xml"))
         match = [x for x in sitemap if x.findtext("{*}loc") == "https://nolankido.com" + ROUTE]
         self.assertEqual(len(match), 1)
