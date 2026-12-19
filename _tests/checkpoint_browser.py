@@ -158,6 +158,39 @@ def review_and_retry(page, origin, report, hands):
                 expect(answer.locator('div')).to_be_visible()
 
 
+def finish_paths(page, origin, *, touch=False):
+    page.goto(origin + ROUTE + '#course-hand-review')
+    menu = page.locator('#finish-practice')
+    expect(menu.locator('nav')).to_be_hidden()
+    expect(page.locator('.course-wrap')).to_contain_text('You can stop here.')
+
+    def activate(link):
+        if touch:
+            link.tap()
+        else:
+            enter(page, link)
+
+    activate(menu.locator('summary'))
+    expect(menu.locator('nav a')).to_have_count(6)
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    for label, link in zip(LABELS, menu.locator('nav a').all(), strict=True):
+        with page.context.expect_page() as popup:
+            activate(link)
+        tab = popup.value
+        try:
+            expect(tab).to_have_url(origin + ROUTE + '#situation-' + label)
+            expect(tab.locator('#situation-' + label)).to_be_in_viewport()
+            expect(tab.locator('#answer-' + label + ' > div')).to_be_hidden()
+        finally:
+            tab.close()
+        expect(menu.locator('nav')).to_be_visible()
+    expect(page.locator('#course-hand-b > div')).to_be_hidden()
+    activate(page.locator('.course-wrap a'))
+    expect(page.locator('#course-hand-b-title')).to_be_in_viewport()
+    expect(page.locator('#course-hand-b-preflop-answer > div')).to_be_hidden()
+    expect(page.locator('#course-hand-b-flop > div')).to_be_hidden()
+
+
 def final_hands(page, report, shots=None, width=390):
     expect(page.locator('.course-final details[open]')).to_have_count(0)
     for hand in ['a','b']:
@@ -509,6 +542,7 @@ def main():
             expect(page.locator('#course-hand-b-ending > div')).to_be_visible()
             page.emulate_media(media='screen')
             review_and_retry(page, origin, report, 'ab')
+            finish_paths(page, origin)
             offline=browser.new_context(java_script_enabled=False,accept_downloads=True,viewport={'width':390,'height':900})
             offline.route('**/*',lambda r:r.continue_() if urlsplit(r.request.url).hostname=='127.0.0.1' else r.abort())
             static = offline.new_page()
@@ -517,6 +551,7 @@ def main():
             review_and_retry(static, origin, report, 'ab')
             repair_retries(static, origin, report)
             retry_to_hand_a(static, origin, report)
+            finish_paths(static, origin)
             hand_b_comparison_plan(static, origin, report, scripting=False)
             river_comparison_repair(static, origin)
             river_raise_practice(static, origin)

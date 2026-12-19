@@ -262,7 +262,7 @@ html:has(.course-first-pass),html:has(.course-final),html:has(.course-tool-menu)
 @media print {
   .course-after > div,.course-notes > div { display:block!important; }
   :is(.course-after,.course-notes)::details-content { content-visibility:visible!important; }
-  .course-stop { break-inside:avoid; }
+  .course-stop li,.course-wrap,#finish-practice { break-inside:avoid; }
 }
 
 /* The suggested study time includes working through the examples. */
@@ -445,3 +445,12 @@ html:has(.course-mast) { scroll-padding-top:80px; }
   h2:target + p + .review-return, h2:target + .review-return { display:inline-block; min-height:44px; padding:10px 0; }
 }
 #lesson-self-check { scroll-margin-top:100px; }
+
+.course-stop ol { padding-left:1.3em; }
+.course-stop li > a, #finish-practice a { display:block; width:fit-content; min-height:44px; padding:10px 0; font:600 1rem/1.5 var(--sans); }
+#finish-practice { margin:14px 0; border-block:1px solid var(--line-dark); }
+#finish-practice summary { padding:12px 0; font:600 1rem/1.5 var(--sans); cursor:pointer; }
+#finish-practice nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:0 18px; }
+.course-wrap { background:var(--paper-light); padding:16px; margin-top:16px; }
+.course-wrap p:first-child { margin-top:0; }
+@media(max-width:600px) { .course-stop { padding:12px; } }

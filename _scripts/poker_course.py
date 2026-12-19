@@ -254,7 +254,8 @@ def hand_a_sheets(root):
     result = (f'<div class="group">Big blind{cards(hand["opponent"])}</div>' +
               poker_final_hands.paragraphs(hand['ending']) +
               '<h3>Check your reasoning</h3><p>On paper, tick each statement you can explain without looking at the key. '
-              f'Retry the first round you missed and write one correction.</p><ul>{checks}</ul>')
+              f'Retry the first round you missed and write one correction.</p><ul>{checks}</ul>'
+              f'<p><strong>{poker_final_hands.FINISH}</strong></p><p>{poker_final_hands.TAKEAWAY}</p>')
     screen.append(f'<section><h2>Showdown</h2><details><summary>Reveal the result and self-check</summary>{result}</details></section>')
     screen.append(poker_final_hands.seat_practice())
     paper.append('<section><h2>Hand A · Answer key</h2>' + ''.join(key) + '</section>')

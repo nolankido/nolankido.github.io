@@ -274,10 +274,21 @@ def river_share_answer(pots, bet, share):
 
 
 HAND_A_CHECKS = {
-    'Preflop': 'I counted what I would add to call or raise and named who still had a turn.',
-    'Flop': 'I separated my best five from my draw, explained whether I could check and named a response that would give my bet value.',
-    'Turn': 'I rebuilt my best five, explained what a check leaves unknown and named who would act first on the river.',
-    'River': 'I named my best five, ruled out impossible cards and checked my legal actions. I calculated the break-even share from the call and final pot and named what I still needed to judge the call.',
+    'Preflop': 'I counted the extra chips to call or raise and named who still acts.',
+    'Flop': 'I named my best five and my draw, explained whether checking was legal and named a worse hand that might call a bet.',
+    'Turn': 'I rebuilt my best five, explained what a check leaves unknown and named who acts first on the river.',
+    'River': 'I named my best five and legal moves, ruled out impossible cards and divided the call by the final pot. I explained what else I need to judge the call.',
+}
+
+FINISH = 'If you can explain all four rounds on your own, you’ve finished the core course. You can stop here.'
+TAKEAWAY = 'Keep one idea for your next hand. “Before I ___, I’ll check ___ because ___.”'
+SKILL_PRACTICE = {
+    'one': 'Count the chips I still owe',
+    'two': 'Work out who acts next',
+    'three': 'Tell a made hand from a draw',
+    'four': 'Find the break-even price of a call',
+    'five': 'Rule out impossible cards',
+    'six': 'Explain why I would bet',
 }
 
 
@@ -310,16 +321,24 @@ def hand_a_review(hand):
         f'<a href="{ROUTE}#course-hand-a-{street.lower()}-decision" target="_blank" rel="noopener">'
         f'Retry {street.lower()} (new tab)</a></li>'
         for street, skill in HAND_A_CHECKS.items())
+    practice = ''.join(
+        f'<a href="{ROUTE}#situation-{key}" target="_blank" rel="noopener">{escape(skill)} (new tab)</a>'
+        for key, skill in SKILL_PRACTICE.items())
     return ('<aside class="course-stop" aria-label="End of the core course">'
             '<h3 id="course-hand-review" tabindex="-1">Can I explain Hand A on my own?</h3>'
-            '<p>Put the answers aside. For each round, say how you reached your decision. '
-            'On paper, mark it “on my own” or “try again” based on your reasoning, regardless of who won.</p>'
+            '<p>Cover the answers. Mark each round “on my own” or “try again” on paper. '
+            'Judge your reasoning before you saw the result. You’re done when you can explain all four independently.</p>'
             f'<ol>{rows}</ol>'
-            '<p><strong>Need another try?</strong> Pick the first uncertain round. Retry it with the answers closed, '
-            'then compare your explanation and write down one correction.</p>'
-            '<p><strong>All four on your own?</strong> You’ve finished the core course. '
-            'Hand B, the river comparison and the individual questions are optional. '
-            'Try Hand B another day to see how your reasoning holds up when the facts change.</p></aside>')
+            '<p><strong>Still unsure?</strong> Retry the first round that gave you trouble. '
+            'Compare your reasoning with the explanation and write one correction.</p>'
+            '<details id="finish-practice" data-reading-optional="true">'
+            '<summary>Remember the answer? Try a different question</summary><div>'
+            '<p>Pick one skill. Explain the new situation before revealing the answer. '
+            'Then come back to this tab and explain the original round again.</p>'
+            f'<nav aria-label="Practice one skill from Hand A">{practice}</nav></div></details>'
+            f'<div class="course-wrap"><p><strong>{FINISH}</strong></p><p>{TAKEAWAY}</p>'
+            '<p>Optional for another day · <a href="#course-hand-b-title">Try Hand B from the small blind</a>. '
+            'What changes when you’ve already put chips in?</p></div></aside>')
 
 
 TURN_CHANGE = 'For this exercise only, replace the five of hearts on the turn with the ace of hearts. Which candidate is now impossible? Compare your best five with the remaining candidate’s. Which card decides it?'
@@ -460,7 +479,10 @@ def workbook(root):
                 lines += [street + '    [ ] On my own    [ ] Try again', skill,
                           'Retry https://nolankido.com' + ROUTE + '#course-hand-a-' + street.lower() + '-decision', '']
             lines += ['First round to retry: __________    One correction: _________________________',
-                      'If you can explain all four on your own, the core course is complete. Hand B is optional.', '',
+                      'For a different question, pick one skill and explain it before revealing the answer.']
+            for key, skill in SKILL_PRACTICE.items():
+                lines += [skill, 'https://nolankido.com' + ROUTE + '#situation-' + key]
+            lines += ['', FINISH, TAKEAWAY, 'Hand B is optional. Try it another day from the small blind.', '',
                       SEAT_TITLE, SEAT_SETUP, SEAT_PROMPT,
                       'My action: ______    Extra chips to raise: ______    First on the flop: ______',
                       'My reason: ___________________________________________________________',
