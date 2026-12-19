@@ -77,6 +77,25 @@ class TopicTests(unittest.TestCase):
             self.assertIn(f'{bluffs / 8:.1%}', spot)
         self.assertIn(f'+{(3 * 60 - 5 * 20) // 8} chips', spot)
 
+    def test_study_list_tool_selection_and_directory_have_distinct_routes(self):
+        directory, guide, study = [self.outputs[Path('poker') / path / 'index.html']
+                                   for path in ('resources', 'choosing-study-tools', 'topics/study')]
+        self.assertIn('Poker Study List:', study)
+        self.assertIn('Pick one task from this poker study list', study)
+        self.assertIn('href="#tools" data-resource-jump', directory)
+        for page in (study, guide):
+            self.assertIn('href="/poker/resources/#tools"', page)
+        for page in (guide, directory):
+            self.assertIn('href="/poker/topics/study/"', page)
+        self.assertIn('href="#wilson-poker-software"', guide)
+        self.assertIn("wilson-poker-software", self.outputs[Path("find/index.html")])
+        history = guide.split('id="wilson-poker-software"', 1)[1].split('<h2', 1)[0]
+        self.assertIn('https://archive.org/details/Holddemo_exe', history)
+        self.assertIn('https://archive.org/details/030805-1204', history)
+        self.assertIn('current support, compatibility or download safety', history)
+        self.assertNotIn('archive.org/download/', history)
+        self.assertIn('/poker/free-poker-learning-path/#first-decisions-start', history)
+
     def test_topic_index_and_all_filter_links_exist(self):
         text = self.outputs[Path('poker/topics/index.html')]
         home = self.outputs[Path('poker/index.html')]

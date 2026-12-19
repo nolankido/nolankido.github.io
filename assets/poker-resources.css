@@ -46,3 +46,13 @@
 #poker-resources [data-resource-section] h2,
 #poker-resources #resource-count { scroll-margin-top:120px; }
 #poker-resources #resource-search-help { margin-top:12px; }
+
+/* On long, script-free directory pages, late font swaps can move a linked
+   section several screens after the browser has already scrolled to it. */
+@media (scripting: none) {
+  .page-poker-resources {
+    --sans: "Segoe UI", Arial, sans-serif;
+    --serif: Georgia, serif;
+    --mono: "Courier New", monospace;
+  }
+}

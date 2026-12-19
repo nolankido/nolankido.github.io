@@ -59,6 +59,19 @@ def main():
             for enhanced in (True, False):
                 for motion in ('reduce', 'no-preference'):
                     free_route(browser, base, 320, enhanced, motion)
+            # A late font swap on this long directory can move the heading
+            # out of view after native fragment navigation has finished.
+            tablet = browser.new_context(viewport={'width': 768, 'height': 844},
+                                         java_script_enabled=False, reduced_motion='reduce')
+            tablet.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base + '/') else r.abort())
+            reader = tablet.new_page()
+            for path in ('/poker/choosing-study-tools/', '/poker/topics/study/'):
+                reader.goto(base + path)
+                reader.locator('main a[href="/poker/resources/#tools"]').first.press('Enter')
+                reader.wait_for_url(base + '/poker/resources/#tools')
+                reader.evaluate('document.fonts.ready')
+                expect(reader.locator('#tools-heading')).to_be_in_viewport()
+            tablet.close()
             # Keep rapid filter changes independent of in-flight smooth scrolling.
             context = browser.new_context(reduced_motion='reduce')
             context.route('**/*', lambda r: r.continue_() if urlsplit(r.request.url).hostname == '127.0.0.1' else r.abort())
