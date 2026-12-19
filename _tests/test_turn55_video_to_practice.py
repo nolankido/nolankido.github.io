@@ -145,8 +145,8 @@ class NolanPokerAfterWatchTests(unittest.TestCase):
                 "https://www.youtube.com/watch?v="+v["video_id"]),1)
             self.assertIn(v["title"],hub)
         pages={p["path"]:p for p in json.loads(read("_source/pages.json"))}
-        self.assertEqual(pages["/poker/"]["updated"],"2026-12-07")
-        self.assertIn('"dateModified": "2026-12-07"',hub)
+        self.assertEqual(pages["/poker/"]["updated"],"2026-12-19")
+        self.assertIn('"dateModified": "2026-12-19"',hub)
         self.assertEqual(pages["/poker/six-to-ten-bb-tournament-decisions/"]["updated"],"2026-11-20")
         for p in self.generated:
             self.assertNotIn("youtube.com/embed",p)
