@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "material_commit": "d3b2d6f8a094f82d0e05f46ce558b35dd9517c38",
+  "material_commit": "caaddab821f9ac9031bd95186e74a869edefc4a4",
   "prepared_utc": "2026-12-19",
   "human_review": "pending",
   "source_files": {
-    "poker/beginner-checkpoint/index.html": "c3e7167286b3c198cec51926a6216a76a588e29a5096a68c7e8781fca4e53389",
+    "poker/beginner-checkpoint/index.html": "58c88cdb285dc54d36b97f57bc76e3bae68ebb65488e23b54fc80100fa19b013",
     "downloads/poker-hand-a.html": "6ec82226cef82178784c286e9c023e99497928a33222bef39bad473417a94ab8",
     "downloads/poker-beginner-study-card.txt": "0b5bbff1bab64c11e9dd4b64ad38b2a8ed48f6737d07fe713a668b9e29d765ec",
     "_source/poker/beginner-course.json": "99246f90e90d074262005b871693b8f43fbfb4f198a8b6ea37ec65f13eda42e4",
-    "_source/poker/course-lessons.json": "937c56a7303d3d8c75f626b5a8633144668ec1a5e72346be09666beb5a0e429c",
+    "_source/poker/course-lessons.json": "c26d9e775a21c80e04c17f10085a9f585fea7b4d0994ea1a52ced1b9b03d067b",
     "_source/poker/final-hands.json": "fcdbcb8ffa9ffaa47e610cc4060a73416c79bb35947effe52ac9b2a7485b2317",
     "_source/poker/free-poker-learning-path.html": "02c5a3e7b7e669299f5e5634ca9d00d02a6b24bc02b7243bd70c6a7aa3c99066",
     "_source/poker/beginner-checkpoint.html": "9a8b54c18684c1261b26b11e65b2367462440135b1f463aab8ac0aeb0a128d4e",
     "_source/poker/beginner-learning-path.html": "7f027b712d9e46fbf4db40d85f894cd5b9485429c768a331076d5318e1da30a9",
-    "_scripts/poker_course.py": "89e4c279b51246917ebe7f7ac8514b27c67ada23e5fa8caae21e4ae5f33f1924",
-    "_scripts/poker_lessons.py": "3addd54c440c2d2f064c7c67f94f3b8f882436c0ec2274e460daa1fd991fffb3",
+    "_scripts/poker_course.py": "c242f982670496f957d5a92f45b80f3127db1c4933bd4c729e1a310ec78241a5",
+    "_scripts/poker_lessons.py": "93760801d0893f372ce495efa4ee6c1c8a7674361f1930b11558cf4883e8b0c1",
     "_scripts/poker_final_hands.py": "cc3760db70a141bbf0c34b6469b98ff14889449d92d6731fa8d1bb6478ed6c61",
     "_source/poker/first-decisions.html": "d3cb4a41627b6406c30d6d5f2723a4722121db837a87b661a582fb4609c354f1",
     "_source/poker/starting-hand-decisions.html": "59978d52076151e577930189fc3cb2c1f3fc3ea81e9176d65bdf5cc5912356c9",
@@ -45,7 +45,7 @@
   "instrument_files": {
     "rubric.json": "1183b1f564d918f6447a03f88284897b4b8fe37d36dfb3e307d39db56041a8c8",
     "README.md": "6bfd0992bf706cbdabfa4ea76a5f62d13272f98a5965303709f491124bc4742d",
-    "build_packet.py": "ab4cb905fc70a3274448fc39da12de06d7c23ee7479cb20ebe81dd68fc06e029"
+    "build_packet.py": "6bf52c5ae9c4317490e898be0e96fcd366632c5b9224ba7996929974e848deb6"
   },
-  "fingerprint": "b148e9500ec897eb667e5d47a5ce51c24be67a4f6d6d0dcc4e0f4fe14e28dd40"
+  "fingerprint": "163026b0631756d9aa017b93ffc3255720083ba22159d5f0a983fc914761c867"
 }
