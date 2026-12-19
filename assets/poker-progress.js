@@ -97,14 +97,20 @@
     config.lessons.forEach((lesson, index) => {
       const note = byId('progress-title-' + lesson.id)?.parentElement.querySelector('[data-pause-note]');
       if (!note) return;
+      const quick = note.parentElement.querySelector('[data-save-lesson]');
+      quick.hidden = remember || expectedRaw !== null;
       const selected = state.next === 'read:' + lesson.id;
       const name = 'Lesson ' + (index + 1);
+      note.parentElement.querySelector('[data-progress-next]').textContent = remember
+        ? 'Choose ' + name + ' as my next task' : 'Use ' + name + ' without saving';
       if (remember) {
         note.textContent = selected
-          ? name + ' is saved in this browser. You can close this tab.'
+          ? name + ' is saved in this browser. You can close this tab. Return through “Resume in the Study Desk” on the course page.'
           : 'Saving is on. Choose ' + name + ' below to replace your saved next task.';
       } else {
-        note.textContent = 'Saving is off. Choose ' + name + ' below, then check “Remember on this device” before leaving.';
+        note.textContent = quick.hidden
+          ? 'Saving is off. Review the existing copy in the saving settings before replacing it. Unsaved changes disappear if you reload or close this page.'
+          : 'Saving is off. Anyone using this browser can see saved places and marks. Unsaved changes disappear if you reload or close this page.';
       }
     });
   }
@@ -119,6 +125,11 @@
       ? 'Saved in this browser · Manage saving'
       : 'Saving is off · Save my place';
     updatePauseNotes();
+    byId('progress-return-note').textContent = remember
+      ? 'Saved in this browser. Open your next task in a new tab.'
+      : expectedRaw === null
+        ? 'No saved place is active. Start here or choose another task above.'
+        : 'Saved progress is not loaded. Review the saving message below.';
     storageStatus.textContent = message;
     if (open) storageDetails.open = true;
     rememberInput.checked = remember;
@@ -330,13 +341,37 @@
       resume.focus();
     }
   }));
-  rememberInput.addEventListener('change', () => {
-    const enabling = rememberInput.checked;
+  // A fresh lesson shortcut must never replace a record from another tab.
+  root.querySelectorAll('[data-save-lesson]').forEach(button => button.addEventListener('click', () => {
+    if (remember || expectedRaw !== null || !destinations.has(button.value)) return;
+    const note = button.parentElement.querySelector('[data-pause-note]');
+    try {
+      const current = readSaved();
+      if (current !== null) {
+        externalChange(current);
+        note.focus();
+        return;
+      }
+    } catch (_) {
+      showStorage('Device saving is unavailable. Bookmark the lesson link or download a progress file.', true);
+      note.textContent = 'Could not save. Bookmark the Read lesson link below to return later.';
+      note.focus();
+      return;
+    }
+    if (!chooseNext(button.value)) return;
+    setRemember(true, true);
+    if (!remember) note.textContent = 'Could not save. Bookmark the Read lesson link below or keep a progress file.';
+    note.focus();
+  }));
+  rememberInput.addEventListener('change', () => setRemember(rememberInput.checked));
+  function setRemember(enabling, freshOnly = false) {
     stateRevision += 1;
     invalidateImport('The saving setting changed. Review an import again before replacing anything.');
     if (!enabling) { removeSavedCopy(false); return; }
     try {
-      expectedRaw = readSaved();
+      const current = readSaved();
+      if (freshOnly && current !== null) { externalChange(current); return; }
+      expectedRaw = current;
       const saved = {...state, revision: config.revision};
       const text = serializeRecord(saved);
       window.localStorage.setItem(key, text);
@@ -354,7 +389,7 @@
       status.textContent = 'Device saving was not enabled.';
     }
     rememberInput.checked = remember;
-  });
+  }
   forget.addEventListener('click', () => removeSavedCopy(false));
   function resetProgress() {
     if (!checkBeforeChange(true)) return;

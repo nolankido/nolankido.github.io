@@ -70,8 +70,10 @@ class TeachingReviewTests(unittest.TestCase):
         self.assertEqual(key.count('### Pot breakdown'), 8)
         for hand in packet.read(ROOT, '_source/poker/final-hands.json')['hands']:
             for stop in hand['stops']:
-                self.assertIn(stop['hint'], key)
-                self.assertNotIn(stop['hint'], prompts)
+                for part in [stop, *stop.get('followups', [])]:
+                    self.assertIn(part['prompt'], prompts)
+                    self.assertIn(part['hint'], key)
+                    self.assertNotIn(part['hint'], prompts)
         for task, solution in [('hand-a-seat', '6 − 2 = 4 more'),
                                ('hand-b-turn-change', 'king beats the jack'),
                                ('river-outcomes', '+35 chips, or +1.75 per call'),

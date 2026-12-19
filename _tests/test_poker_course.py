@@ -361,6 +361,10 @@ class PokerCourseTests(unittest.TestCase):
                 visit = index // 2
                 self.assertIn(f'Visit {visit + 1} of 4', pace)
                 budget = minutes[visit] if route == checkpoint else minutes[visit] // 2
+                short = meta.find("span/a/strong")
+                label = "Hand A" if route == checkpoint else "Short lesson"
+                self.assertEqual(short.text, f"{label} · {budget} min")
+                self.assertIn("Including optional reading", "".join(meta.itertext()))
                 self.assertIn(f'Allow {budget} minutes', pace)
                 end = page.find('.//p[@class="course-visit-end"]')
                 if index % 2:
@@ -385,6 +389,23 @@ class PokerCourseTests(unittest.TestCase):
         checkpoint = self.outputs[build.output_path('/poker/beginner-checkpoint/')]
         self.assertLess(checkpoint.index('id="course-hand-a-ending"'), checkpoint.index('class="course-stop"'))
         self.assertLess(checkpoint.index('class="course-stop"'), checkpoint.index('id="course-hand-b"'))
+
+    def test_first_hand_reveals_the_same_board_and_the_winning_pair(self):
+        page = document(self.outputs[build.output_path(course.ROUTE)])
+        hand = page.find('.//details[@class="first-hand"]')
+        hero, opponent = ['Qh', 'Js'], ['8s', 'Kd']
+        board = ['Qc', '8d', '3s', '5h', '2c']
+        groups = hand.findall('.//span[@class="viewer-cards"]')
+        for group, values in zip(groups, [hero, board[:3], board[:4], board, hero, opponent], strict=True):
+            self.assertEqual([c.get('aria-label') for c in group],
+                             [c.get('aria-label') for c in document(course.cards(values)).findall('.//*[@role="img"]')])
+        self.assertEqual(len(set(hero + opponent + board)), 9)
+        self.assertEqual(best(hero + board), (1, 12, 11, 8, 5))
+        self.assertEqual(best(opponent + board), (1, 8, 13, 12, 5))
+        fold, call = hand.findall('div/ol/li/details')
+        self.assertIn('unmatched 4', ''.join(fold.itertext()))
+        self.assertIn('12 chips', ''.join(call.itertext()))
+        self.assertIn('gained 6 chips', ''.join(call.itertext()))
 
     def test_chip_rows_compare_each_attempt_only_inside_its_feedback(self):
         page = document(self.outputs[build.output_path(course.ROUTE)])

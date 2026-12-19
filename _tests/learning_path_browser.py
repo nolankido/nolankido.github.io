@@ -66,6 +66,18 @@ def first_activity(page, origin, report, enhanced):
         page.emulate_media(media='screen')
     else:
         expect(panel.locator('button:visible')).to_have_count(0)
+    hand = panel.locator('.first-hand')
+    enter(page, hand.locator(':scope > summary'))
+    fold, call = hand.locator('li > details').all()
+    enter(page, fold.locator('summary'))
+    expect(fold.locator('p')).to_contain_text('without showing')
+    expect(call.locator('.viewer-cards').first).to_be_hidden()
+    enter(page, call.locator(':scope > summary'))
+    answer = call.locator('details')
+    expect(answer.locator('p').first).to_be_hidden()
+    enter(page, answer.locator('summary'))
+    expect(answer).to_contain_text('gained 6 chips')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
     enter(page, panel.locator('nav a'))
 
 
