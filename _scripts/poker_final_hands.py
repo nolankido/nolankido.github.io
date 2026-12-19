@@ -4,6 +4,8 @@ from html import escape
 import json
 import re
 
+from poker_lessons import river_chip_steps, teaching_table
+
 DATA = '_source/poker/final-hands.json'
 ROUTE = '/poker/beginner-checkpoint/'
 HAND_A_MINUTES = 15
@@ -43,10 +45,35 @@ def pot_breakdown(hand, stop, sid):
         rows.append(f'<li><strong>{label}</strong> · {paid - now} earlier + {now} this round = {paid}</li>')
     note = ('A folded player’s chips stay in the pot. Only chips you paid this round count toward matching a bet.'
             if stop['board_count'] else 'The blinds count as payments this round, even before those players act.')
+    hero, other = hand['hero_seat'], hand['opponent_seat']
+    if stop['board_count']:
+        folded = set(range(6)) - {hero, other}
+    else:
+        # In both scripted openings the earlier seats fold unless they raised.
+        folded = {seat for seat in range(hero) if not current[seat]}
+    diagram = teaching_table(hero, current, folded, hero,
+                             'Follow the seats clockwise. Paid shows this round only.',
+                             earlier=total - sum(current))
     return (f'<details class="poker-details course-pot" id="{sid}-pot" data-reading-optional="true">'
             f'<summary>How did the pot reach {total}?</summary><div>'
             f'<p><strong>{total - sum(current)} from earlier rounds + {sum(current)} this round = {total}</strong></p>'
-            f'<ul>{"".join(rows)}</ul><p>{note}</p></div></details>')
+            f'<ul>{"".join(rows)}</ul><p>{note}</p>{diagram}</div></details>')
+
+
+def questions(stop):
+    return [stop, *stop.get('followups', [])]
+
+
+def guided_questions(stop, sid):
+    rows = []
+    for n, part in enumerate(questions(stop), 1):
+        suffix = '' if n == 1 else f'-{n}'
+        rows.append(f'<li><p>{escape(part["prompt"])}</p>'
+                    f'<details id="{sid}-hint{suffix}" class="step-clue"><summary>Hint for step {n}</summary>'
+                    f'<div><p>{escape(part["hint"])}</p></div></details></li>')
+    return ('<p><strong>Take one step at a time.</strong> Say your answer first. Open a hint only if you need it.</p>'
+            '<ol class="hand-steps">' + ''.join(rows) + '</ol>'
+            '<p>Close the hints and explain the whole round in your own words.</p>')
 
 
 def load(root):
@@ -73,9 +100,20 @@ def load(root):
             for key in ['setup', 'prompt']:
                 if not isinstance(stop[key], str) or not stop[key].strip():
                     raise ValueError('Every stop needs the available facts and an open prompt')
-            hint = stop.get('hint')
-            if not isinstance(hint, str) or not hint.strip() or hint in [stop['prompt'], *stop['answer']]:
-                raise ValueError('Each final decision needs a separate hint')
+            if hand['id'] == 'a':
+                extra = stop.get('followups')
+                if not isinstance(extra, list) or not extra or any(
+                        not isinstance(part, dict) or set(part) != {'prompt', 'hint'} for part in extra):
+                    raise ValueError('Hand A needs a question and a hint for each guided step')
+            elif 'followups' in stop:
+                raise ValueError('Hand B is independent practice')
+            seen = set(stop['answer'])
+            for part in questions(stop):
+                for field in ('prompt', 'hint'):
+                    text = part.get(field)
+                    if not isinstance(text, str) or not text.strip() or text in seen:
+                        raise ValueError('Each step needs a distinct question and hint')
+                    seen.add(text)
             if not stop['answer'] or any(not p.strip() for p in stop['answer']):
                 raise ValueError('Each open attempt needs explained feedback')
             for index, candidate in enumerate(stop.get('candidates', [])):
@@ -322,16 +360,25 @@ def render(root, cards):
             state += '<p>Counters behind: you ' + str(100 - stop['paid'][hand['hero_seat']]) + '; ' + SEATS[hand['opponent_seat']] + ' ' + str(100 - stop['paid'][hand['opponent_seat']]) + '.</p>'
             state += pot_breakdown(hand, stop, sid)
             decision = f'Hand {hand["id"].upper()} · {number}. {stop["street"]}'
-            content = f'<h4 id="{sid}-decision" tabindex="-1">{escape(decision)}</h4><p>' + escape(stop['setup']) + '</p>' + groups + state + '<p><strong>Explain before opening the feedback:</strong> ' + escape(stop['prompt']) + '</p>'
-            content += (f'<details class="poker-details course-final-hint" id="{sid}-hint" data-reading-optional="true">'
-                        f'<summary>Hint for the {stop["street"].lower()} decision</summary>'
-                        f'<div><p>{escape(stop["hint"])}</p><p>Close the hint and try explaining the decision again.</p></div></details>')
+            content = f'<h4 id="{sid}-decision" tabindex="-1">{escape(decision)}</h4><p>' + escape(stop['setup']) + '</p>' + groups + state
+            if hand['id'] == 'a':
+                content += guided_questions(stop, sid)
+            else:
+                content += '<p><strong>Explain before opening the feedback:</strong> ' + escape(stop['prompt']) + '</p>'
+                content += (f'<details class="poker-details course-final-hint" id="{sid}-hint" data-reading-optional="true">'
+                            f'<summary>Hint for the {stop["street"].lower()} decision</summary>'
+                            f'<div><p>{escape(stop["hint"])}</p><p>Close the hint and try explaining the decision again.</p></div></details>')
             reviews = ' · '.join(
                 f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener">{escape(label)} (new tab)</a>'
                 for url, label in stop['repairs'])
+            price = ''
+            if stop['street'] == 'River':
+                if stop['street_paid']:
+                    raise ValueError('The closing call diagram assumes no earlier river payment')
+                price = river_chip_steps(sum(stop['paid']) - stop['wager'], stop['wager'])
             content += (f'<details class="poker-details course-final-answer" id="{sid}-answer">'
                         f'<summary>Compare your {stop["street"].lower()} explanation</summary><div>'
-                        + paragraphs(stop['answer']) +
+                        + paragraphs(stop['answer']) + price +
                         f'<p><strong>Review a step</strong> · {reviews}</p>'
                         '<p>Close the lesson tab to return here. Then explain the same decision without looking at the feedback.</p>'
                         f'<p><a href="{ROUTE}#{sid}-decision" target="_blank" rel="noopener">'
@@ -397,7 +444,11 @@ def workbook(root):
                       'Pot now: ' + str(sum(stop['paid'])) + '; your chips paid this round: ' + str(stop['street_paid']) + '; wager to match: ' + str(stop['wager'])]
             for candidate in stop.get('candidates', []):
                 lines.append(candidate['label'] + ': ' + ' '.join(candidate['values']))
-            lines += [stop['prompt'], 'My first explanation:', 'One correction after comparing:', 'Compare: https://nolankido.com' + ROUTE + '#' + anchor + '-answer']
+            if hand['id'] == 'a':
+                lines.extend(f'{n}. {part["prompt"]}' for n, part in enumerate(questions(stop), 1))
+            else:
+                lines.append(stop['prompt'])
+            lines += ['My first explanation:', 'One correction after comparing:', 'Compare: https://nolankido.com' + ROUTE + '#' + anchor + '-answer']
             if hand['id'] == 'b' and stop['street'] == 'Turn':
                 lines += ['', 'OPTIONAL · CHANGE ONE TURN CARD', TURN_CHANGE, 'My comparison: ________________________',
                           'Check https://nolankido.com' + ROUTE + '#hand-b-turn-change-answer', TURN_RESET]

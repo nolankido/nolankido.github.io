@@ -93,15 +93,38 @@ class ShortLessonTests(unittest.TestCase):
         private, flop = [group['values'] for group in self.lessons[0]['worked']['cards']]
         turn = flop + ['8s']
         river = turn + ['8c']
-        self.assertEqual(len(set(private + river)), 7)
-        rows = [private, turn, ['Qh', 'Qs', '8d', '8s', 'Jc'], river, ['8d', '8s', '8c', 'Qh', 'Qs']]
-        for row, values in zip(panel.findall('.//span[@class="viewer-cards"]'), rows, strict=True):
-            self.assertEqual([''.join(card.itertext()) for card in row],
-                             [c[0] + dict(s='♠', h='♥', d='♦', c='♣')[c[1]] for c in values])
-        for board, hand, rank in [(turn, rows[2], (2, 12, 8, 11)), (river, rows[4], (6, 8, 12))]:
-            self.assertTrue(set(hand) <= set(private + board))
-            self.assertEqual(best(private + board), rank)
-            self.assertEqual(best(hand), rank)
+        opponent = ['Qd', 'Tc']
+        self.assertEqual(len(set(private + opponent + river)), 9)
+        compare = doc.find('.//section[@id="course-compare"]')
+        def read(row):
+            suits = dict(zip('♠♥♦♣', 'shdc'))
+            return [text[0] + suits[text[-1]] for text in (''.join(c.itertext()) for c in row)]
+        groups = [read(row) for row in panel.findall('.//span[@class="viewer-cards"]')]
+        self.assertEqual([groups[0], groups[1], groups[4]], [private, turn, river])
+        first = [read(row) for row in compare.findall('.//span[@class="viewer-cards"]')]
+        for board, rows, expected in [
+                (flop, first, [(1, 12, 11, 8, 3), (1, 12, 10, 8, 3)]),
+                (turn, groups[2:4], [(2, 12, 8, 11), (2, 12, 8, 10)]),
+                (river, groups[5:], [(6, 8, 12), (6, 8, 12)])]:
+            for holding, hand, rank in zip([private, opponent], rows, expected, strict=True):
+                self.assertEqual(len(hand), 5)
+                self.assertEqual(len(set(hand)), 5)
+                self.assertTrue(set(hand) <= set(holding + board))
+                self.assertEqual(best(holding + board), rank)
+                self.assertEqual(best(hand), rank)
+
+    def test_lesson_one_rank_examples_run_from_royal_flush_to_high_card(self):
+        doc = html5lib.parse(self.outputs[Path('poker/first-decisions/index.html')], namespaceHTMLElements=False)
+        guide = doc.find('.//details[@id="course-ranks"]')
+        self.assertNotIn('open', guide.attrib)
+        rows = guide.findall('div/ol/li')
+        hands = [row.get('data-rank-cards').split() for row in rows]
+        self.assertEqual([best(hand)[0] for hand in hands], [8, 8, 7, 6, 5, 4, 3, 2, 1, 0])
+        self.assertEqual(best(hands[0]), (8, 14))
+        self.assertGreater(best(hands[0]), best(hands[1]))
+        for row, hand in zip(rows, hands, strict=True):
+            self.assertEqual([''.join(c.itertext()).replace('10', 'T') for c in row.find('span')],
+                             [c[0] + dict(s='♠', h='♥', d='♦', c='♣')[c[1]] for c in hand])
 
     def test_button_call_credit_and_flop_order_after_the_small_blind_folds(self):
         table = self.lessons[1]['worked']['table']
@@ -111,6 +134,14 @@ class ShortLessonTests(unittest.TestCase):
         panel = doc.find('.//details[@id="course-action-practice"]')
         self.assertEqual(panel.get('data-reading-optional'), 'true')
         self.assertTrue(all('open' not in item.attrib for item in panel.iter('details')))
+        diagrams = panel.findall('.//figure')
+        for diagram, pot, actor, payments in zip(diagrams, [5, 5, 11], [5, 5, 3],
+                [[0, 0, 0, 2, 1, 2], [0] * 6, [0, 0, 0, 2, 1, 8]], strict=True):
+            self.assertEqual(diagram.findtext('div/span/b'), f'Pot · {pot} chips')
+            rows = diagram.findall('div/ol/li')
+            self.assertEqual([len(row.findall('.//i')) for row in rows], payments)
+            self.assertIn('is-acting', rows[actor].get('class'))
+            self.assertIn('is-folded', rows[4].get('class'))
         check, raise_to_eight = panel.findall('div/section')
         live = [seat for seat in [4, 5, 0, 1, 2, 3] if seat not in table['folded'] + [4]]
         self.assertEqual(live, [5, 3])
@@ -142,6 +173,27 @@ class ShortLessonTests(unittest.TestCase):
             self.assertTrue(set(hand) <= set(pool))
             self.assertEqual(best(hand), best(pool))
             self.assertEqual(best(hand)[0], category)
+
+    def test_chip_groups_and_break_even_examples_balance(self):
+        doc = html5lib.parse(self.outputs[Path('poker/turn-and-river-decisions/index.html')], namespaceHTMLElements=False)
+        for panel, start in [(doc.find('.//section[@class="course-lesson-model"]'), 24),
+                             (doc.find('.//details[@id="course-lesson-answer"]'), 36)]:
+            figure = panel.find('.//figure[@class="call-price"]')
+            rows = figure.findall('ol/li')
+            for row, amount in zip(rows, [start, start + 12, start + 24], strict=True):
+                stacks = row.findall('span[@class="call-groups"]/span')
+                self.assertEqual([len(g.findall('i')) for g in stacks], [12] * (amount // 12))
+            self.assertEqual(len(figure.findall('.//span[@class="call-stack your-call"]')), 1)
+            final = start + 24
+            self.assertIn(f'12 ÷ {final} = {1200 // final}%', ''.join(figure.itertext()))
+            example = panel.find('.//details[@class="break-even-example"]')
+            self.assertNotIn('open', example.attrib)
+            outcomes = [int(x.text.replace('−', '-')) for x in example.findall('.//span[@class="call-outcomes"]/span')]
+            self.assertEqual(outcomes, [final - 12] + [-12] * (final // 12 - 1))
+            self.assertEqual(sum(outcomes), 0)
+        for invalid in [(24, 0), (25, 12), (12, 12)]:
+            with self.assertRaises(ValueError):
+                poker_lessons.river_chip_steps(*invalid)
 
     def test_river_prices_include_the_call_once_in_each_final_pot(self):
         doc = html5lib.parse(self.outputs[Path('poker/turn-and-river-decisions/index.html')], namespaceHTMLElements=False)
@@ -301,6 +353,37 @@ class ShortLessonTests(unittest.TestCase):
         self.assertGreater(best(hero + board), best(cases[5]['candidates'][0]['values'] + board))
         self.assertIn('same pot either way', answers[5])
 
+    def test_retry_choices_link_each_mistake_to_its_explanation(self):
+        correct = ['Yes, and the turn comes next.', 'Add 7 chips.',
+                   'A pair of kings. One more spade is still short.', '25%',
+                   'A is possible and B is impossible.', 'No change in what I win.']
+        for index, lesson in enumerate(self.lessons):
+            doc = html5lib.parse(self.outputs[Path('poker') / lesson['slug'] / 'index.html'], namespaceHTMLElements=False)
+            panel = doc.find('.//details[@id="course-lesson-retry"]')
+            retry = lesson['attempt']['retry']
+            options = panel.findall('.//details[@name="lesson-retry"]')
+            self.assertEqual(len(options), 3)
+            self.assertEqual([o.findtext('summary') for o in options if o.get('class') == 'retry-match'], [correct[index]])
+            for option, choice in zip(options, retry['choices'], strict=True):
+                self.assertNotIn('open', option.attrib)
+                self.assertEqual(option.findtext('div/p'), choice.get('feedback', retry['answer']))
+            if index in (2, 4):
+                groups = panel.findall('.//span[@class="viewer-cards"]')
+                expected = [['K♠', 'Q♠'], ['K♦', '8♥', '3♠']] if index == 2 else [
+                    ['K♣', 'Q♥'], ['Q♠', '9♦', '6♣', '4♠', '2♥'], ['K♠', 'J♥'], ['K♥', 'K♣'], ['J♦', 'T♦']]
+                self.assertEqual([[''.join(c.itertext()) for c in g] for g in groups], expected)
+
+    def test_retry_validation_rejects_ambiguous_choices_and_impossible_swaps(self):
+        attempt = self.lessons[2]['attempt']
+        for swap in (['8s', 'Ks'], ['7d', '8h'], ['8s', '1h']):
+            with self.assertRaises(ValueError):
+                poker_lessons.validate_retry(attempt, dict(attempt['retry'], swap=swap))
+        right, wrong, other = attempt['retry']['choices']
+        for choices in ([right, wrong], [right, right, wrong], [wrong, other, wrong],
+                        [right, wrong, dict(other, feedback='')], [right, wrong, dict(other, label=wrong['label'])]):
+            with self.assertRaises(ValueError):
+                poker_lessons.validate_retry(attempt, dict(attempt['retry'], choices=choices))
+
     def test_payment_and_price_explanations_count_the_current_round_and_final_pot(self):
         self.assertIn('7 - 0 = 7', ' '.join(self.lessons[0]['attempt']['answer']))
         self.assertIn('6 - 1 = 5', ' '.join(self.lessons[1]['attempt']['answer']))
@@ -333,6 +416,9 @@ class ShortLessonTests(unittest.TestCase):
             text = ' '.join(s['text'] for s in poker_finder.guide_sections(ROOT, next(p for p in pages if p['path'] == route), {}))
             self.assertIn(lesson['idea'], text)
             self.assertNotIn(lesson['attempt']['retry']['answer'], text)
+            for choice in lesson['attempt']['retry']['choices']:
+                if 'feedback' in choice:
+                    self.assertNotIn(choice['feedback'], text)
             for hint in lesson['attempt']['hints']:
                 self.assertNotIn(hint, text)
             for answer in lesson['attempt']['answer']:

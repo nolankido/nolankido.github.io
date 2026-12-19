@@ -17,8 +17,12 @@
           "street_paid": 0,
           "wager": 2,
           "setup": "You are on the button. The first seat, next seat and cutoff fold. The small blind posted 1 and the big blind posted 2. It is your turn; neither blind has taken a turn yet.",
-          "hint": "Imagine two separate moves. For each, subtract what you personally posted from the total you would reach. Then move clockwise from the button and ask who has only posted a blind.",
-          "prompt": "How much would calling add? If you instead raise to a total of 6, how much do you add, and who still has an initial decision? Explain why the button does not end this preflop round.",
+          "hint": "Find the wager to match. Subtract only what you paid this round.",
+          "prompt": "How many chips would you add to call?",
+          "followups": [
+            {"prompt": "If you raise to 6 instead, how many chips leave your stack?", "hint": "Imagine moving chips from your stack until your own total reaches 6. Who posted the big blind?"},
+            {"prompt": "Who still gets a turn after you? Why can the action come back?", "hint": "Move clockwise from the button. Posting a blind still leaves a player a decision. What if someone raises?"}
+          ],
           "answer": ["Calling adds 2 - 0 = 2. Raising to 6 adds 6 because you have paid nothing this round. The small blind and big blind still have initial decisions; either could raise and return the action to you. Being on the button does not put you last preflop.", "If you said 4 for the raise, you counted the increase over the big blind rather than your own total contribution. If you said the round was over, you skipped two players."],
           "repairs": [["/poker/first-decisions/#chips-owed", "Count the additional chips"], ["/poker/starting-hand-decisions/#position", "Follow the players still to act"]]
         },
@@ -29,8 +33,13 @@
           "street_paid": 0,
           "wager": 0,
           "setup": "Scripted continuation: you raise to 6, the small blind folds and the big blind calls by adding 4. The pot is 13. The flop is dealt, and the big blind checks to you.",
-          "hint": "Sort the five cards once by rank and once by suit. Count how many hearts you still need. Look at the wager before deciding whether you can check. For a bet, picture a weaker hand and say what you want it to do.",
-          "prompt": "Name your current best five and a possible improvement. Is checking available? If you bet for value, which response would help, and what would you need to compare the bet with checking?",
+          "hint": "Group cards of the same rank. Include the other cards until you have five.",
+          "prompt": "Which five cards make your hand right now?",
+          "followups": [
+            {"prompt": "How could another heart improve your hand?", "hint": "Count hearts in your hand and on the board. A flush takes five."},
+            {"prompt": "Can you check here? Why?", "hint": "Look at the wager on this round. Did the big blind bet or check?"},
+            {"prompt": "If you bet for value, who do you want to call? What would you compare with checking?", "hint": "Consider how often weaker and stronger hands call, and what might happen on later rounds."}
+          ],
           "answer": ["Your best five are T-T-A-7-2: a pair of tens. Your two hearts plus two board hearts give a heart-flush draw, not a made flush. Checking is available because no one has bet on this round.", "A value bet needs calls from worse hands. You would need assumptions about which worse and better hands call, how often, and what can happen later to compare betting with checking. A pair plus a draw alone does not establish that a particular bet is best. Confusing four hearts with five overstates your current hand; naming only a worse hand without its response does not explain value."],
           "repairs": [["/poker/first-flop-decisions/#made-and-drawing", "Separate the made hand and draw"], ["/poker/betting-with-a-purpose/#value", "Explain the response a value bet needs"]]
         },
@@ -41,8 +50,12 @@
           "street_paid": 0,
           "wager": 0,
           "setup": "Scripted continuation: you bet 4 on the flop and the big blind calls 4. The pot becomes 21. The turn is the four of clubs. The big blind checks to you again.",
-          "hint": "Set aside the one card that helps least. Count your hearts again. Separate what you saw the big blind do from what you think they hold. Start the next round clockwise from the button.",
-          "prompt": "Rebuild your best five. Has the heart flush arrived? What does the opponent's check establish, and what does it leave unknown? If you both check, who acts first on the river?",
+          "hint": "Set aside the card that helps least. Count the hearts again.",
+          "prompt": "Which five cards play now? Did your flush arrive?",
+          "followups": [
+            {"prompt": "What did the big blind’s check tell you? What is still uncertain?", "hint": "Separate the action you saw from a guess about the cards behind it."},
+            {"prompt": "If you check too, who acts first on the river?", "hint": "Start clockwise after the button and skip the folded seats."}
+          ],
           "answer": ["Your best five are now T-T-A-7-4. You still have four hearts among your available cards, so the flush has not arrived. The new card replaces the two as a kicker; it does not change the pair into a different category.", "The check establishes that this opponent declined to bet at this turn. It does not identify their cards or measure how often they hold a strong hand. If you check, both players have checked and the round ends. The big blind, the first remaining seat clockwise from the button, acts first on the river."],
           "repairs": [["/poker/turn-and-river-decisions/#turn-reset", "Review what the new card changes"], ["/poker/ranges-for-beginners/#known-and-possible", "Separate observed action from assumptions"]]
         },
@@ -54,8 +67,14 @@
           "wager": 7,
           "setup": "Scripted continuation: you check the turn. The river is the nine of spades. From the pot of 21, the big blind bets 7. The displayed pot now includes that bet. It is your turn.",
           "candidates": [{"label": "Candidate A", "values": ["Ah", "Kd"]}, {"label": "Candidate B", "values": ["Qh", "Jh"]}, {"label": "Candidate C", "values": ["9c", "9d"]}],
-          "hint": "Cross out exact cards you can see before comparing pairs or stronger hands. For the price, check whether you owe chips, then divide the extra call by the pot after calling. What would you need to estimate how often you win or tie?",
-          "prompt": "Name your best five and what happened to the draw. Which candidate conflicts with a known card? Which legal candidate is weaker and which is stronger? Count the call and final pot, calculate the break-even equity, and state what is still missing before judging a call. Is checking available?",
+          "hint": "Rebuild your hand using the last shared card. Count the hearts one final time.",
+          "prompt": "What are your best five? What happened to your draw?",
+          "followups": [
+            {"prompt": "Which candidate shares a card you can see? Which of the others beats you?", "hint": "Cross out any exact duplicate, matching rank and suit. Compare each remaining hand with yours."},
+            {"prompt": "Can you check? How many chips would you add to call?", "hint": "Find the bet on this round. Only a payment on this same round reduces what you owe."},
+            {"prompt": "What would the final pot be? What share would break even?", "hint": "The displayed pot already includes the bet. Add your call once, then divide the call by that new total."},
+            {"prompt": "What else would you need to judge the call?", "hint": "Why might the opponent bet some hands more often than others? Consider wins, losses and ties."}
+          ],
           "answer": ["You have T-T-A-9-7, still one pair. The heart draw missed. Candidate A is impossible because you hold the ace of hearts. B is legal and weaker: its queen-high hand loses to your pair. C is legal and stronger: three nines beat your pair. These are alternatives to compare, not a complete range or a probability estimate.", "Calling adds 7 - 0 = 7. The pot is 21 + 7 = 28 before your call and 35 after it. The break-even equity is 7 / 35 = 20% when this heads-up cash-style call ends the betting, with no fees or prize effects. That is a price, not your measured chance of winning. You still need an appropriate opponent range and frequencies, including any ties. Checking is unavailable while facing the bet; fold, call or a legal raise are the relevant actions.", "If you subtracted your earlier 10 from this call, you mixed betting rounds. If you divided by 28, you omitted your own additional 7 from the final pot. One possible missed draw does not show that you meet the price."],
           "repairs": [["/poker/turn-and-river-decisions/#catching-a-bluff", "Separate call price from equity"], ["/poker/ranges-for-beginners/#known-and-possible", "Check candidates before assigning frequencies"]]
         }

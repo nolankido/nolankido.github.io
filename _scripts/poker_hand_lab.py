@@ -53,13 +53,18 @@ def card_groups(item, ident=None):
     return '<div class="hand-lab-card-groups">' + ''.join(groups) + '</div>'
 
 
-def render(root):
-    from poker_course import cards
-    data = load(root)
+def visual_rankings(root):
+    """Share the hand-ranking guide's examples with both beginner entry points."""
     ranking_source = (root / '_source/poker/hand-rankings.html').read_text()
     ranking = re.search(r'<ol class="viewer-rankings">.*?</ol>', ranking_source, re.S)
     if ranking is None or ranking[0].count('data-rank-cards=') != 10:
         raise ValueError('Reuse the complete published visual ranking reference')
+    return ranking[0]
+
+
+def render(root):
+    from poker_course import cards
+    data = load(root)
     model = data['example']
     example = '<details class="poker-details hand-lab-model" open><summary>See one worked selection first</summary><div>' + card_groups(model) + '<p><strong>One best five:</strong></p>' + cards(model['solution']) + f'<p>{escape(model["reason"])}</p></div></details>'
     cases = []
@@ -77,7 +82,7 @@ def render(root):
             '<p>You win a hand when every other player folds, or by having the strongest five-card hand among players who reach the showdown. A tied best hand can share the pot. You do not have to bet on every turn to keep playing; the guided hand below explains the actions.</p>'
             '<p>A standard deck has 52 different cards: thirteen ranks in each of four suits. The usual high-to-low rank order is <strong>A K Q J T 9 8 7 6 5 4 3 2</strong>. A is ace, K king, Q queen, J jack and T ten. The four suits are spades ♠, hearts ♥, diamonds ♦ and clubs ♣. Suits do not outrank one another.</p>'
             '<p>You receive <strong>two private cards</strong>. The shared board arrives as three cards on the flop, one on the turn, then one on the river. Once all five shared cards are out, choose the strongest five from your seven available cards. Use zero, one or two private cards. An ace can be low in A-2-3-4-5, but a straight cannot wrap through K-A-2-3-4.</p>'
-            '<details class="poker-details hand-lab-rankings"><summary>What beats what? Open the visual ranking reference</summary><div><p>Read strongest to weakest. A royal flush is the highest straight flush. Compare the hand category first, then the relevant ranks and kickers. There is no sixth-card tiebreaker.</p>' + ranking[0] +
+            '<details class="poker-details hand-lab-rankings"><summary>What beats what? Open the visual ranking reference</summary><div><p>Read strongest to weakest. A royal flush is the highest straight flush. Compare the hand category first, then the relevant ranks and kickers. There is no sixth-card tiebreaker.</p>' + visual_rankings(root) +
             '<p><a href="/poker/hand-rankings/">Read the complete rankings and tie explanations</a>.</p></div></details>'
             '<p class="hand-basics-ready"><strong>Ready for the course?</strong> <a href="/poker/first-decisions/">Begin lesson 1</a> after these basics and the worked selection below. The ten changed hands are optional extra practice.</p>'
             '<section id="hand-lab" class="hand-lab" data-hand-lab aria-labelledby="hand-lab-title"><h2 id="hand-lab-title">Build the best five yourself.</h2>'

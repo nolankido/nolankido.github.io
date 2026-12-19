@@ -24,6 +24,35 @@ def validate_table(table):
         raise ValueError('Earlier live seats must have matched a legal opening wager')
 
 
+def validate_retry(attempt, retry):
+    def text(value):
+        return isinstance(value, str) and bool(value.strip())
+
+    if (not isinstance(retry, dict) or not text(retry.get('prompt')) or not text(retry.get('answer'))
+            or retry['prompt'] in (attempt['prompt'], retry['answer'])):
+        raise ValueError('Each lesson needs a changed question and a separate explanation')
+    choices = retry.get('choices')
+    if not isinstance(choices, list) or len(choices) != 3:
+        raise ValueError('A retry needs three choices')
+    for choice in choices:
+        if not isinstance(choice, dict) or not text(choice.get('label')):
+            raise ValueError('Each retry choice needs a label')
+        if set(choice) == {'label', 'correct'} and choice['correct'] is True:
+            continue
+        if set(choice) != {'label', 'feedback'} or not text(choice['feedback']):
+            raise ValueError('Each mistake needs its own feedback')
+    if (sum('correct' in c for c in choices) != 1
+            or len({c['label'].strip().casefold() for c in choices}) != 3
+            or len({c.get('feedback', retry['answer']).strip().casefold() for c in choices}) != 3):
+        raise ValueError('Use three distinct choices and explanations with one correct answer')
+    if 'swap' in retry:
+        known = [card for group in attempt['cards'] for card in group['values']]
+        swap = retry['swap']
+        if (not isinstance(swap, list) or len(swap) != 2 or swap[0] not in known or swap[1] in known
+                or not isinstance(swap[1], str) or not re.fullmatch(r'[2-9TJQKA][shdc]', swap[1])):
+            raise ValueError('Replace a visible card with a different available card')
+
+
 def load(root, slugs):
     data = json.loads((root / DATA).read_text(encoding='utf-8'))
     if data.get('version') != 1 or [r['slug'] for r in data['lessons']] != list(slugs):
@@ -42,10 +71,7 @@ def load(root, slugs):
         if not lesson['attempt']['prompt'].strip():
             raise ValueError('Each attempt needs a learner explanation prompt')
         retry = lesson['attempt'].get('retry')
-        if (not isinstance(retry, dict) or set(retry) != {'prompt', 'answer'}
-                or any(not isinstance(v, str) or not v.strip() for v in retry.values())
-                or retry['prompt'] in (lesson['attempt']['prompt'], retry['answer'])):
-            raise ValueError('Each lesson needs a changed question and a separate explanation')
+        validate_retry(lesson['attempt'], retry)
         hints = lesson['attempt'].get('hints')
         if (not isinstance(hints, list) or len(hints) != 2
                 or any(not isinstance(h, str) or not h.strip() for h in hints)
@@ -87,17 +113,48 @@ def paragraphs(values):
     return ''.join('<p>' + escape(value) + '</p>' for value in values)
 
 
+def teaching_table(hero, paid, folded, actor, caption, *, earlier=0, initial=False):
+    """Keep the same clockwise seats as action moves. Paid is this round only."""
+    if len(paid) != len(SEATS) or actor in folded or hero in folded:
+        raise ValueError('Six payments and live seats for the learner and next actor are required')
+    seats = []
+    for i, name in enumerate(SEATS):
+        classes = ['course-position-seat']
+        if i == hero:
+            classes.append('is-you')
+        if i in folded:
+            classes.append('is-folded')
+            state = 'Folded'
+        elif i == actor:
+            classes.append('is-acting')
+            state = 'You: your turn' if i == hero else 'Acts now'
+        elif initial:
+            state = 'Already acted' if i < hero else 'Not acted yet'
+        else:
+            state = 'You' if i == hero else 'In hand'
+        button = '<span class="course-position-button">Dealer button</span> ' if i == 3 else ''
+        chips = '<span class="seat-chips" aria-hidden="true">' + '<i></i>' * paid[i] + '</span>' if paid[i] else ''
+        seats.append(f'<li class="{" ".join(classes)}"><span class="course-position-number">'
+                     f'<span class="visually-hidden">Seat </span>{i + 1}</span> <strong>{name}</strong> '
+                     f'{button}<span>{state}</span> <span class="seat-payment">Paid {paid[i]}</span>{chips}</li>')
+    total = earlier + sum(paid)
+    label = 'Your turn' if actor == hero else SEATS[actor] + ' acts'
+    kind = 'course-position-map' if initial else 'course-table-step'
+    return (f'<figure class="{kind}"><figcaption>{caption}</figcaption>'
+            f'<div class="course-position-layout"><span class="table-pot"><b>Pot · {total} chips</b>'
+            f'<span>{label} · Seat {actor + 1}</span></span>'
+            '<span class="course-position-felt" aria-hidden="true"></span>'
+            '<ol role="list" aria-label="Six seats clockwise. Payments this round only.">'
+            + ''.join(seats) + '</ol></div></figure>')
+
+
 def position_map(table):
     if table is None:
         return ''
-    seats = []
-    for i, name in enumerate(SEATS):
-        state = 'Folded' if i in table['folded'] else 'You: your turn' if i == table['hero'] else 'Already acted' if i < table['hero'] else 'Not acted yet'
-        classes = 'course-position-seat' + (' is-you' if i == table['hero'] else '') + (' is-folded' if i in table['folded'] else '')
-        button = '<span class="course-position-button">Dealer button</span> ' if i == 3 else ''
-        seats.append('<li class="' + classes + '"><span class="course-position-number"><span class="visually-hidden">Seat </span>' + str(i + 1) + '</span> <strong>' + name + '</strong> ' + button + '<span>' + state + '</span> <span>Paid ' + str(table['paid'][i]) + '</span></li>')
-    return ('<figure class="course-position-map"><figcaption><strong>Find your seat before reading your cards.</strong> Six seats, numbered clockwise for this hand. Seat 1 starts preflop; the button moves for the next hand. Payments are counters on this round.</figcaption>'
-            '<div class="course-position-layout"><span class="course-position-felt" aria-hidden="true"></span><ol role="list" aria-label="Six seats in clockwise initial preflop order">' + ''.join(seats) + '</ol></div></figure>')
+    return teaching_table(table['hero'], table['paid'], table['folded'], table['hero'],
+                          '<strong>Find your seat before reading your cards.</strong> Six seats, numbered clockwise for this hand. '
+                          'Seat 1 starts preflop. The button moves for the next hand. Payments are chips on this round.',
+                          initial=True)
 
 
 def position_orders(table):
@@ -131,30 +188,63 @@ def visit_check(check, visit, lessons, card_renderer):
             + ''.join(parts) + '</div></details>')
 
 
+def ranking_guide(rankings):
+    if not rankings:
+        return ''
+    examples = rankings.replace('<h3>', '<strong>').replace('</h3>', '</strong>')
+    return ('<details id="course-ranks" class="poker-details" data-reading-optional="true">'
+            '<summary>What beats what? See the hands in order</summary><div>'
+            '<p>Start at the top. Each example beats the one below it. For instance, a flush beats a straight. A royal flush is the highest straight flush. '
+            'A ten can appear as 10 or T. Aces can be low in A–2–3–4–5 or high in T–J–Q–K–A.</p>'
+            + examples + '<p>Same kind of hand? Compare the ranks. Suits never break a tie.</p></div></details>')
+
+
 def best_five_practice(lesson, cards):
-    """Continue the first worked flop, revealing the river only after the turn check."""
+    """Compare the same two holdings as the worked board grows."""
     if lesson['slug'] != 'first-decisions':
         return ''
     private, flop = (group['values'] for group in lesson['worked']['cards'])
+    opponent = ['Qd', 'Tc']
     turn = flop + ['8s']
     river = turn + ['8c']
+    if len(set(private + opponent + river)) != 9:
+        raise ValueError('The worked hand and its opponent need nine distinct cards')
+
+    def compare(select, deciding):
+        rows = []
+        for label, holding in [('You', private), ('Opponent', opponent)]:
+            values = select(*holding)
+            rows.append('<strong>' + label + '</strong>' + cards(values))
+        return f'<div class="compare-five {deciding}">' + ''.join(rows) + '</div>'
+
     return (
+        '<section id="course-compare" class="course-best-five" aria-labelledby="compare-title">'
+        '<h4 id="compare-title">You both have a pair. Who’s ahead?</h4>'
+        '<p>Imagine your opponent shows the queen of diamonds and ten of clubs (T). '
+        'Here are both hands on the same flop. Read each row from left to right.</p>'
+        + compare(lambda queen, kicker: [queen, flop[0], kicker, flop[1], flop[2]], 'third-counts') +
+        '<details><summary>Compare the pairs</summary><div>'
+        '<p><strong>You’re ahead for now.</strong> Both pairs are queens. Compare the remaining cards, '
+        'called kickers, starting with the highest. Your jack beats the ten. '
+        'If your opponent had two pair, that would beat one pair before any kickers mattered.</p></div></details></section>'
         '<details id="course-best-five" class="poker-details course-best-five" data-reading-optional="true">'
         '<summary>Optional practice · Which five cards count on the turn and river?</summary><div>'
-        '<p>Keep the same two private cards. Each time a shared card arrives, pick your strongest five again.</p>'
+        '<p>Keep both hands. Each time a shared card arrives, pick the strongest five again.</p>'
         '<strong>Your cards</strong>' + cards(private) +
         '<strong>Turn · The fourth shared card is the 8 of spades.</strong>' + cards(turn) +
-        '<p>Which card would you leave out? Say your five before you check.</p>'
+        '<p>Which card would you leave out? Does the jack still matter?</p>'
         '<details><summary>Check my five and deal the river</summary><div>'
         '<section class="best-five-result"><strong>Two pair · Queens and eights</strong>'
-        + cards([private[0], turn[0], turn[1], turn[3], private[1]]) +
-        '<p>Leave out the 3. Both pairs fit, and the jack beats the 3 for the last spot. That fifth card is called the kicker.</p></section>'
+        + compare(lambda queen, kicker: [queen, turn[0], turn[1], turn[3], kicker], 'fifth-counts') +
+        '<p>Leave out the 3. Both pairs match, so the fifth card decides who’s ahead. '
+        'Your jack still beats the ten.</p></section>'
         '<strong>River · The last shared card is the 8 of clubs.</strong>' + cards(river) +
-        '<p>Do you still need the jack? Pick five and count how many of your private cards you used.</p>'
+        '<p>Do you still need the jack? Pick five for each player. Who wins at showdown?</p>'
         '<details><summary>Check my river hand</summary><div>'
         '<section class="best-five-result"><strong>Full house · Eights full of queens</strong>'
-        + cards([river[1], river[3], river[4], private[0], river[0]]) +
-        '<p>Three eights and two queens fill all five spots. Only your queen plays. Leave out the jack and the 3.</p></section>'
+        + compare(lambda queen, kicker: [river[1], river[3], river[4], queen, river[0]], 'same-five') +
+        '<p><strong>You split the pot.</strong> Three eights and two queens fill all five spots for both players. '
+        'Only your queen plays. The jack and ten are out. Neither a sixth card nor the suit of a queen can break the tie.</p></section>'
         '</div></details></div></details></div></details>'
     )
 
@@ -163,12 +253,25 @@ def action_practice(lesson):
     """Compare two possible endings to the same preflop sequence."""
     if lesson['slug'] != 'starting-hand-decisions':
         return ''
+    table = lesson['worked']['table']
+    hero = table['hero']
+    paid = table['paid'].copy()
+    paid[hero] = max(paid)
+    folded = [*table['folded'], 4]
+    before = teaching_table(hero, paid, folded, 5,
+                            'Your call takes the pot from 3 to 5. The small blind’s chip stays in. Follow the seat numbers clockwise.')
+    flop = teaching_table(hero, [0] * 6, folded, 5,
+                          'Flop · The pot keeps all 5 chips. Payments start at zero again. Start after the button and skip seat 5.',
+                          earlier=sum(paid))
+    paid[5] = 8
+    raised = teaching_table(hero, paid, folded, hero,
+                            'Still preflop · The pot grows from 5 to 11. Compare the two rows of chips at seats 4 and 6.')
     return (
         '<details id="course-action-practice" class="poker-details" data-reading-optional="true">'
         '<summary>Optional practice · What if the big blind raises after you call?</summary><div>'
         '<p>Stay on the button with the queen and jack of spades. The first three players fold. '
         'You call 2 chips and the small blind folds. Only you and the big blind remain.</p>'
-        '<p>Try both endings. Choose an answer to see what happens.</p>'
+        + before + '<p>Try both endings. Choose an answer to see what happens.</p>'
         '<section><h4>1. The big blind checks</h4>'
         '<p>The dealer puts out the flop. Who acts first?</p>'
         '<details name="flop-first"><summary>You on the button</summary><div>'
@@ -176,9 +279,10 @@ def action_practice(lesson):
         'Skip the folded small blind. Which seat comes next?</p></div></details>'
         '<details name="flop-first"><summary>The big blind</summary><div>'
         '<p><strong>Right.</strong> Both of you put in 2, so the check ends preflop betting. '
-        'The big blind is the first active seat after the button. You act last on the flop.</p></div></details></section>'
+        'The big blind is the first active seat after the button. You act last on the flop.</p>'
+        + flop + '</div></details></section>'
         '<section><h4>2. The big blind raises to 8 instead</h4>'
-        '<p>Go back to the same deal, before the flop. You already called 2. '
+        + raised + '<p>Go back to the same deal, before the flop. You already called 2. '
         'How many more chips would you need to call now?</p>'
         '<details name="raise-price"><summary>0 chips</summary><div>'
         '<p>Your first call matched the original 2. The raise brings the action back to you before the flop. '
@@ -218,10 +322,57 @@ def draw_practice(lesson, cards):
         '<details id="course-draw-practice" class="poker-details course-best-five" data-reading-optional="true">'
         '<summary>Optional practice · Which turn card completes your flush?</summary><div>'
         '<strong>Your cards</strong>' + cards(private) + '<strong>Shared flop</strong>' + cards(flop) +
-        '<p>T means ten. You have a pair of tens and four hearts. Try each card as the only new card. '
+        '<p>A ten can appear as 10 or T. You have a pair of tens and four hearts. Try each card as the only new card. '
         'Name your hand and count the hearts before opening each answer.</p>'
         + choices + '</div></details>'
     )
+
+
+def river_chip_steps(start, bet):
+    """Illustrate a closing river call with no prior payment and equal chip groups."""
+    if start <= 0 or bet <= 0 or start % bet:
+        raise ValueError('The starting pot must be a positive whole number of call-sized groups')
+    current = start + bet
+    final = current + bet
+    parts = final // bet
+    if 100 % parts:
+        raise ValueError('These diagrams show exact whole percentages')
+    percent = 100 // parts
+    stack = '<span class="call-stack">' + '<i></i>' * bet + '</span>'
+    base = stack * (start // bet)
+    wager = stack.replace('call-stack', 'call-stack their-bet')
+    call = stack.replace('call-stack', 'call-stack your-call')
+    rows = [
+        ('Before the bet', f'{start} chips', base),
+        ('Add their bet', f'{start} + {bet} = {current}', base + wager),
+        ('Add your call', f'{current} + {bet} = {final}', base + wager + call),
+    ]
+    steps = ''.join(f'<li><span>{label}</span> <b>{amount}</b>'
+                    f'<span class="call-groups" aria-hidden="true">{groups}</span></li>'
+                    for label, amount, groups in rows)
+    return ('<figure class="call-price"><figcaption><strong>Count the final pot</strong>'
+            f'Each group holds {bet} chips. Read each row as the same pot one step later.</figcaption>'
+            f'<ol>{steps}</ol><p>Your call is the last group, <strong>1 of {parts}</strong> equal parts.</p>'
+            f'<p><strong>{bet} ÷ {final} = {percent}%</strong> of the final pot. '
+            'That’s the average share you need to break even.</p></figure>')
+
+
+def break_even_example(start, bet):
+    """Compare a hypothetical sequence of wins and losses with folding each time."""
+    current = start + bet
+    total = current + bet
+    losses = current // bet
+    outcomes = f'<span>+{current}</span>' + f'<span>−{bet}</span>' * losses
+    return (f'<details id="break-even-{total}" class="break-even-example" data-reading-optional="true">'
+            f'<summary>How can one win cover {losses} losses?</summary><div>'
+            f'<p>Imagine {losses + 1} calls at this price with one win, no ties and no fees. '
+            'Compare each call with folding at that moment.</p>'
+            f'<p>Win once and collect {total}. Subtract the {bet} you called to get a gain of {current}. '
+            f'Lose {losses} times and you give up {losses} × {bet} = {current}.</p>'
+            f'<span class="call-outcomes" aria-hidden="true">{outcomes}</span>'
+            f'<p><strong>{current} − {current} = 0 chips.</strong> That’s break-even. '
+            'These imagined results tell you nothing about how often your hand will win. '
+            'If you tie, count the share of the pot you receive.</p></div></details>')
 
 
 def river_price_practice(lesson):
@@ -250,9 +401,6 @@ def river_price_practice(lesson):
         'Only two players remain, calling ends the hand and there are no fees.</p>'
         '<p>Pick a bet. Predict the final pot and the share you need to break even, then open it to check.</p>'
         + ''.join(examples) +
-        '<p><strong>Why count your call?</strong> If you win, you get the whole pot back, including your call. '
-        'For the 12-chip bet, one win earns 36 chips after you subtract your call. Three losses cost 12 each, or 36 in total. '
-        'Over those four calls you break even.</p>'
         '<p>The price tells you how much of the pot you need on average. '
         'You still need to judge what your opponent could hold to estimate your actual share.</p>'
         '</div></details>'
@@ -345,20 +493,48 @@ def bet_practice(lesson, cards):
     )
 
 
-def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause):
+def retry_practice(attempt, cards):
+    retry = attempt['retry']
+    display = ''
+    if 'swap' in retry:
+        old, new = retry['swap']
+        groups = [{**group, 'values': [new if card == old else card for card in group['values']]}
+                  for group in attempt['cards']]
+        display = case_display({'setup': [], 'cards': groups, 'candidates': attempt.get('candidates', [])}, cards)
+    options = []
+    for choice in retry['choices']:
+        correct = choice.get('correct')
+        cue = 'Correct.' if correct else 'Try again.'
+        feedback = retry['answer'] if correct else choice['feedback']
+        kind = 'match' if correct else 'miss'
+        options.append(f'<details name="lesson-retry" class="retry-{kind}"><summary>{escape(choice["label"])}</summary>'
+                       f'<div><strong>{cue}</strong> <p>{escape(feedback)}</p></div></details>')
+    return ('<details id="course-lesson-retry" class="poker-details course-retry" data-reading-optional="true">'
+            '<summary>Try again with one change · Pick an answer</summary><div>'
+            '<p>' + escape(retry['prompt']) + '</p>' + display +
+            '<div class="retry-options">' + ''.join(options) + '</div></div></details>')
+
+
+def render(lesson, card_renderer, next_route, next_label, optional, revision, updated='2026-10-15', *, study_link, pause, rankings):
     terms = lesson['terms']
     glossary = ''.join(f'<dt><strong>{escape(term)}</strong></dt><dd>{escape(definition)}</dd>'
                        for term, definition in terms.items())
     attempt = lesson['attempt']
-    retry = attempt['retry']
+    model_price = attempt_price = ''
+    if lesson['slug'] == 'turn-and-river-decisions':
+        model_price = river_chip_steps(24, 12) + break_even_example(24, 12)
+        attempt_price = (river_chip_steps(36, 12)
+                         + '<p>Same 12-chip call, bigger starting pot. Your call now fills one of five groups '
+                           'instead of one of four. That lowers the share you need from 25% to 20%.</p>'
+                         + break_even_example(36, 12))
     revised = date.fromisoformat(updated)
     stamp = f'{revised:%B} {revised.day}, {revised.year}'
-    return ('<p class="course-lesson-intro">Read the idea and worked example. Save about half your time to explain the new situation and check your answer.</p>'
+    return ('<p class="course-lesson-intro">Read the idea and example. Explain the new situation and check your answer. Then move on or use the optional reference below.</p>'
             '<details class="poker-details" id="course-lesson-terms" data-reading-optional="true">'
             '<summary>Quick definitions · ' + escape(', '.join(terms)) + '</summary>'
             '<div><dl>' + glossary + '</dl></div></details>'
-            '<h3 id="course-lesson-idea">1. Learn one idea</h3><p><strong>' + escape(lesson['idea']) + '</strong></p>' + paragraphs(lesson['teach']) +
-            '<section class="course-lesson-model" aria-labelledby="course-lesson-model"><h3 id="course-lesson-model">2. Follow a worked example</h3>' + case_display(lesson['worked'], card_renderer) + paragraphs(lesson['worked']['answer']) + position_orders(lesson['worked'].get('table')) + '</section>'
+            '<h3 id="course-lesson-idea">1. Learn one idea</h3><p><strong>' + escape(lesson['idea']) + '</strong></p>' + paragraphs(lesson['teach']) + ranking_guide(rankings) +
+            '<section class="course-lesson-model" aria-labelledby="course-lesson-model"><h3 id="course-lesson-model">2. Follow a worked example</h3>' + case_display(lesson['worked'], card_renderer) + model_price + paragraphs(lesson['worked']['answer']) + position_orders(lesson['worked'].get('table')) + '</section>'
             + best_five_practice(lesson, card_renderer) + action_practice(lesson)
             + draw_practice(lesson, card_renderer) + river_price_practice(lesson)
             + range_practice(lesson, card_renderer) + bet_practice(lesson, card_renderer) +
@@ -368,16 +544,12 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<p>' + escape(attempt['hints'][0]) + '</p>'
             '<details><summary>Show a second hint</summary><div><p>' + escape(attempt['hints'][1]) + '</p></div></details>'
             '</div></details>'
-            '<details class="poker-details" id="course-lesson-answer"><summary>Check your explanation</summary><div>' + paragraphs(attempt['answer']) + position_orders(attempt.get('table')) +
+            '<details class="poker-details" id="course-lesson-answer"><summary>Check your explanation</summary><div>' + paragraphs(attempt['answer']) + attempt_price + position_orders(attempt.get('table')) +
             '<p><a href="' + escape(attempt['repair'], quote=True) + '">Revisit the exact explanation</a> if your reason differed, then close this answer and explain what changed.</p></div></details>'
-            '<details id="course-lesson-retry" class="poker-details course-retry" data-reading-optional="true">'
-            '<summary>Try again with one change</summary><div>'
-            '<p>' + escape(retry['prompt']) + '</p>'
-            '<details><summary>Check the new situation</summary><div><p>' + escape(retry['answer']) + '</p></div></details>'
-            '</div></details></section>'
+            + retry_practice(attempt, card_renderer) + '</section>'
             '<p class="course-lesson-recall"><strong>Before you move on:</strong> ' + escape(lesson['recall']) + ' If that is still difficult, use the repair link or pause and return. Your explanation stays with you.</p>'
             + pause +
             '<nav class="course-lesson-next" aria-label="Continue from the short lesson"><a class="button" href="' + escape(next_route, quote=True) + '">' + escape(next_label) + '</a>'
-            '<a href="' + escape(study_link, quote=True) + '">Pause at this lesson · Set your place in the Study Desk</a></nav>'
+            '<a href="' + escape(study_link, quote=True) + '">Pause at this lesson · Open the Study Desk</a></nav>'
             '<details class="poker-details course-lesson-options"><summary>Optional practice and reference links</summary><div><p><a href="#lesson-reference">Read the full explanation</a></p>' + optional + '</div></details>'
             '<p class="editorial-note">Updated ' + stamp + ': ' + escape(revision) + ' Prepared with AI assistance. All scenes are fictional teaching examples. This is a self-check, not a skill score or betting recommendation.</p>')

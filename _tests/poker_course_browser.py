@@ -33,16 +33,28 @@ def reflow(page):
 
 
 def check_best_five(page):
+    guide = page.locator('#course-ranks')
+    enter(page, guide.locator('summary'))
+    expect(guide.locator('.viewer-card:visible')).to_have_count(50)
+    reflow(page)
+    enter(page, guide.locator('summary'))
+    compare = page.locator('#course-compare')
+    expect(compare.locator('.viewer-card:visible')).to_have_count(10)
+    expect(compare.locator('details > div')).to_be_hidden()
+    enter(page, compare.locator('summary'))
+    expect(compare.locator('details > div')).to_contain_text('jack beats the ten')
+    enter(page, compare.locator('summary'))
     panel = page.locator('#course-best-five')
     summaries = panel.locator('summary').all()
     results = panel.locator('.best-five-result:visible')
     expect(panel.locator('.viewer-card:visible')).to_have_count(0)
-    for summary, answers, cards in zip(summaries, [0, 1, 2], [6, 16, 21], strict=True):
+    for summary, answers, cards in zip(summaries, [0, 1, 2], [6, 21, 31], strict=True):
         enter(page, summary)
         expect(results).to_have_count(answers)
         expect(panel.locator('.viewer-card:visible')).to_have_count(cards)
         expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
         reflow(page)
+    expect(results.last).to_contain_text('split the pot')
     enter(page, summaries[0])
     expect(results).to_have_count(0)
 
@@ -222,12 +234,27 @@ def check_retry(page, index):
     case = SHORT[index]['attempt']['retry']
     expect(retry.locator('p:visible')).to_have_count(0)
     enter(page, retry.locator(':scope > summary'))
-    expect(retry.locator('p:visible')).to_have_text(case['prompt'])
-    enter(page, retry.locator('details summary'))
-    expect(retry.locator('p:visible')).to_have_text([case['prompt'], case['answer']])
-    expect(page.locator('#course-lesson-answer > div')).to_be_visible()
-    reflow(page)
-    enter(page, retry.locator('details summary'))
+    expect(retry.locator(':scope > div > p')).to_have_text(case['prompt'])
+    if 'swap' in case:
+        groups = retry.locator('.viewer-cards')
+        expect(groups).to_have_count(2 + len(SHORT[index]['attempt'].get('candidates', [])))
+        assert groups.evaluate_all('rows => rows.every(row => [...row.children].every(card => card.offsetWidth >= 30 && card.scrollWidth <= card.clientWidth + 1))')
+    options = retry.locator('details[name="lesson-retry"]')
+    expect(options).to_have_count(3)
+    expect(options.locator('div:visible')).to_have_count(0)
+    # Try each misconception before finding the right explanation.
+    order = sorted(range(3), key=lambda i: 'correct' in case['choices'][i])
+    for i in order:
+        option, choice = options.nth(i), case['choices'][i]
+        expect(option.locator('summary')).to_have_text(choice['label'])
+        enter(page, option.locator('summary'))
+        expect(options.locator('div:visible')).to_have_count(1)
+        expect(option.locator('strong')).to_have_text('Correct.' if choice.get('correct') else 'Try again.')
+        expect(option.locator('p')).to_have_text(choice.get('feedback', case['answer']))
+        expect(page.locator('#course-lesson-answer > div')).to_be_visible()
+        reflow(page)
+    enter(page, options.nth(order[-1]).locator('summary'))
+    expect(options.locator('div:visible')).to_have_count(0)
     enter(page, retry.locator(':scope > summary'))
 
 
@@ -296,6 +323,14 @@ def check_range_practice(page):
 
 
 def check_price_practice(page):
+    worked = page.locator('.course-lesson-model')
+    expect(worked.locator('.call-price')).to_contain_text('12 ÷ 48 = 25%')
+    expect(page.locator('#course-lesson-answer .call-price')).to_be_hidden()
+    toggle = worked.locator('.break-even-example summary')
+    enter(page, toggle)
+    expect(worked.locator('.call-outcomes span')).to_have_text(['+36', '−12', '−12', '−12'])
+    reflow(page)
+    enter(page, toggle)
     panel = page.locator('#course-price-practice')
     toggle = panel.locator(':scope > summary')
     enter(page, toggle)
@@ -346,11 +381,14 @@ def check_action_practice(page):
         options = panel.locator(f'details[name="{group}"]')
         for option, answer in zip(options.all(), answers, strict=True):
             enter(page, option.locator('summary'))
-            expect(options.locator('div:visible')).to_have_count(1)
-            expect(option.locator('div')).to_contain_text(answer)
+            expect(options.locator(':scope > div:visible')).to_have_count(1)
+            expect(option.locator(':scope > div')).to_contain_text(answer)
             expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
             reflow(page)
     expect(panel.locator('details > div:visible')).to_have_count(2)
+    diagrams = panel.locator('.course-table-step')
+    expect(diagrams.locator('.table-pot b')).to_have_text(['Pot · 5 chips', 'Pot · 5 chips', 'Pot · 11 chips'])
+    expect(diagrams.locator('.is-acting strong')).to_have_text(['Big blind', 'Big blind', 'Button'])
     enter(page, toggle)
     page.emulate_media(media='print')
     expect(panel.locator('details > div:visible')).to_have_count(5)

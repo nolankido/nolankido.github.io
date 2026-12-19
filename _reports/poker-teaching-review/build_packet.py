@@ -558,11 +558,13 @@ def documents(root, scope):
                        'Board available now: ' + (', '.join(hand['board'][:stop['board_count']]) or 'none') + '.',
                        'Cumulative paid by seat: ' + str(stop['paid']) + '. Current-round hero payment: ' + str(stop['street_paid']) + '; current wager: ' + str(stop['wager']) + '.', '']
             for c in stop.get('candidates', []): packet.append('- ' + c['label'] + ': ' + ', '.join(c['values']))
-            packet += ['', stop['prompt'], '']
+            steps = [stop, *stop.get('followups', [])]
+            packet += [''] + [f'{n}. {part["prompt"]}' for n, part in enumerate(steps, 1)] + ['']
             for url, label in stop['repairs']:
                 packet += [label + '. ' + repair_exhibit(root, scope, url), '']
             key += ['## ' + task, '']
-            key += ['**Hint** · ' + stop['hint'], '', '### Pot breakdown', '',
+            key += [f'**Hint {n}** · {part["hint"]}' for n, part in enumerate(steps, 1)]
+            key += ['', '### Pot breakdown', '',
                     *panels.lines('course-hand-' + task.lower() + '-pot'), '### Explanation', '']
             for paragraph in stop['answer']: key.extend([paragraph, ''])
         key += ['## ' + hand['id'].upper() + '-showdown', '', 'Opponent: ' + ', '.join(hand['opponent']) + '.', '']

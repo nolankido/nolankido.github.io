@@ -67,6 +67,9 @@ COMPATIBLE_REVISIONS = {
     '4c10507968fc3a2bbdf913d5e6b126b7496f0062833a3fb65e30b3474911f3ed': '89288bccfc0396bd7d2e8100ba77cace5cf39888',
     '5a5ef9843741c750736ee23f42b07c36731d8a1baedb14d7bb9a6af38e6ba0da': '305049e6c2873dd300f4e4c47aa47ea49601bea2',
     '17b46eade034691e151c2abdc6c29354f0d6e770549e46746e86f3f797e7d83d': '4c4fb1cc42ca7d4ca9ac98e25613a227c83a2ce1',
+    '67e3293b14bcf23d0607a3c336071925eb5fb024c22e65596cc788f84f634b9f': '2d3cfd4faf63140aeeb70ef707445be4d74d8e9d',
+    'acf505084919691caf61f23d6e632b17c56c3eba10d9366cf177eeaa7f5eabb9': '688ab6480af85500777f619fadfd03c885db4495',
+    'b451a01c4821b9348f524d5e890ad9190371d90d1e0a38e79bd9ba17be575a12': '2601522f2bcaf2778880dfc54a9b69e511768be6',
 }
 STATES = (
     ('not-started', 'Not started'),
@@ -149,7 +152,8 @@ def render(root):
             '<div class="progress-pause">'
             '<p class="small-copy">To return later, bookmark the “Read lesson” link below.</p>'
             '<div class="progress-state-control" data-progress-enhanced hidden>'
-            '<p class="small-copy" data-pause-note></p>'
+            f'<p class="small-copy" id="pause-note-{ident}" data-pause-note tabindex="-1"></p>'
+            f'<button type="button" value="read:{ident}" data-save-lesson hidden aria-describedby="pause-note-{ident}">Save Lesson {number} on this device</button>'
             f'<button type="button" value="read:{ident}" data-progress-next aria-describedby="progress-title-{ident}">Choose Lesson {number} as my next task</button></div>'
             '</div>'
             f'<p class="small-copy">{escape(lesson["goal"])}</p>'
@@ -220,7 +224,7 @@ def render(root):
         '<div class="progress-next">' + ''.join(exercise_plans) +
         '<div id="progress-next-field" data-progress-enhanced hidden><label for="progress-next">Where do you want to pick up next time?</label>'
         f'<select id="progress-next">{next_options}</select></div>'
-        '<p>' + new_tab_link(first['href'], first['label'], ' class="button" id="progress-resume"') + '</p>'
+        '<p class="resume-choice"><span id="progress-return-note" class="small-copy" data-progress-enhanced hidden></span>' + new_tab_link(first['href'], first['label'], ' class="button" id="progress-resume"') + '</p>'
         '<details class="poker-details" id="progress-storage" data-progress-enhanced hidden><summary>Saving is off · Save my place</summary><div>'
         '<label class="progress-checkbox" for="progress-remember"><input type="checkbox" id="progress-remember">Remember on this device</label>'
         '<p id="progress-storage-status" role="status" aria-live="polite" aria-atomic="true"></p>'

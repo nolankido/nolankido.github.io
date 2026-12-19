@@ -1,21 +1,21 @@
 {
   "version": 1,
-  "material_commit": "014428dbcda834f67f2c63c7079d89e955fac84f",
-  "prepared_utc": "2026-12-18",
+  "material_commit": "76634b8b89c5eff96a9e8e52b86b9d738a05ff36",
+  "prepared_utc": "2026-12-19",
   "human_review": "pending",
   "source_files": {
-    "poker/beginner-checkpoint/index.html": "64785975a6f60ca642353b9c814ad2cfaf3cd118149e80b25bc6fe4a6eb441f5",
-    "downloads/poker-hand-a.html": "bc7d751a011b3a00cd446fe71078013e3c1b4d5c754dfd68f7abb5e6f6291b6f",
-    "downloads/poker-beginner-study-card.txt": "19d83fe5c652683a5bcfc7313760861bfc8bf4a306b2b93b412de2467a33ec70",
+    "poker/beginner-checkpoint/index.html": "f9d0ee680ec587f77b377c7ada5c432b7f8ad13d95aa7f7e2125bfb371bc73e2",
+    "downloads/poker-hand-a.html": "6ec82226cef82178784c286e9c023e99497928a33222bef39bad473417a94ab8",
+    "downloads/poker-beginner-study-card.txt": "0b5bbff1bab64c11e9dd4b64ad38b2a8ed48f6737d07fe713a668b9e29d765ec",
     "_source/poker/beginner-course.json": "99246f90e90d074262005b871693b8f43fbfb4f198a8b6ea37ec65f13eda42e4",
-    "_source/poker/course-lessons.json": "9b8ca0dde0904e86fadc9df6405cfd56919b275ee4ac2c7e38ae31cef8fea118",
-    "_source/poker/final-hands.json": "64a2e870b87e59dcba692d49b5664b38ba4e86d8996bae46d69a271b922a0869",
-    "_source/poker/free-poker-learning-path.html": "5469128d71180e6732785df0f3e67ca310ee9b4ec8699455169263b2df7baa21",
+    "_source/poker/course-lessons.json": "6808472743fb17fe62799b0e5ec1c3b11827876191c9ddc866606675ab08c682",
+    "_source/poker/final-hands.json": "fcdbcb8ffa9ffaa47e610cc4060a73416c79bb35947effe52ac9b2a7485b2317",
+    "_source/poker/free-poker-learning-path.html": "1f2c4549db9e17afc03a337caeef276cde5be8eacb2de8f534c316f0ecd16d20",
     "_source/poker/beginner-checkpoint.html": "9a8b54c18684c1261b26b11e65b2367462440135b1f463aab8ac0aeb0a128d4e",
     "_source/poker/beginner-learning-path.html": "7f027b712d9e46fbf4db40d85f894cd5b9485429c768a331076d5318e1da30a9",
-    "_scripts/poker_course.py": "b656a46efdafebc5651a45aabd7ee8226b666e42cda4d6df13e902e8bc8883b8",
-    "_scripts/poker_lessons.py": "d628c48dbc70b763af706565a09a5c72e63cf68d667c30a112476bff280f3190",
-    "_scripts/poker_final_hands.py": "362112a31bd760e6f1bfef66737ace198b223c0f0a981e763f225c1547e8dca3",
+    "_scripts/poker_course.py": "89e4c279b51246917ebe7f7ac8514b27c67ada23e5fa8caae21e4ae5f33f1924",
+    "_scripts/poker_lessons.py": "26091922b19cffebda2b9d69a79e1770f9e9ee5534c72e633a2858ad7efd6ce4",
+    "_scripts/poker_final_hands.py": "cc3760db70a141bbf0c34b6469b98ff14889449d92d6731fa8d1bb6478ed6c61",
     "_source/poker/first-decisions.html": "d3cb4a41627b6406c30d6d5f2723a4722121db837a87b661a582fb4609c354f1",
     "_source/poker/starting-hand-decisions.html": "59978d52076151e577930189fc3cb2c1f3fc3ea81e9176d65bdf5cc5912356c9",
     "_source/poker/first-flop-decisions.html": "42daabd4204d4c3d3e5617fde7328e6652d119f3fc507866f92af9fd53f61dda",
@@ -45,7 +45,7 @@
   "instrument_files": {
     "rubric.json": "1183b1f564d918f6447a03f88284897b4b8fe37d36dfb3e307d39db56041a8c8",
     "README.md": "6bfd0992bf706cbdabfa4ea76a5f62d13272f98a5965303709f491124bc4742d",
-    "build_packet.py": "76b53f08de6740fb1dfa43bd20ca4f1246e4663f8c68893bfff3bc1d75ae8180"
+    "build_packet.py": "1758c124e7106f954537e320d7e15c3220e1cf21a14ba6d2cc4ec68f8607d148"
   },
-  "fingerprint": "4df62938b948380961ac55cbc866af60aab38b5c36b58c9c09bd8c19789aec4d"
+  "fingerprint": "8fd38bcd14b5be00437020304b3abd6b6c1be0ebd6d4e3280e0ea2926aa1fc57"
 }
