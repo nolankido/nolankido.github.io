@@ -293,6 +293,61 @@ def phone_walkthrough(page, origin):
     expect(page.locator('#course-hand-b > div')).to_be_hidden()
 
 
+def shared_starter(context, origin, enhanced):
+    page = context.new_page()
+    start = origin + ROUTE + '#first-decisions-start'
+    page.goto(origin + ROUTE + '?ref=private')
+    link = page.locator('[data-starter-link]')
+    expect(link).to_have_attribute('href', ROUTE + '#first-decisions-start')
+    if enhanced:
+        # Capture only the outgoing text without touching the system clipboard.
+        page.evaluate("""Object.defineProperty(navigator, 'clipboard', {value: {
+            writeText: async text => { window.copiedLesson = text; }
+        }})""")
+        enter(page, page.locator('[data-copy-starter]'))
+        expect(page.locator('[data-copy-status]')).to_contain_text('copied')
+        assert page.evaluate('window.copiedLesson') == start
+        page.evaluate("navigator.clipboard.writeText = async () => { throw Error('denied'); }; void 0")
+        enter(page, page.locator('[data-copy-starter]'))
+        expect(page.locator('[data-copy-status]')).to_contain_text('link menu')
+    else:
+        expect(page.locator('[data-copy-starter]')).to_be_hidden()
+    with context.expect_page() as shared:
+        enter(page, link)
+    page.close()
+    page = shared.value
+    expect(page).to_have_url(start)
+    expect(page.locator('#first-decisions-start')).to_be_in_viewport()
+    expect(page.locator('.course-starter details[open]')).to_have_count(0)
+    for i, step in enumerate(page.locator('.starter-step').all()):
+        enter(page, step.locator('[data-match] > summary'))
+        if enhanced and i < 2:
+            enter(page, step.locator('[data-advance]'))
+    recall = page.locator('.starter-recall')
+    enter(page, recall.locator('summary'))
+    expect(recall).to_contain_text('Five-minute practice complete.')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    enter(page, recall.locator('a[href^="/poker/study/"]'))
+    expect(page.locator('#progress-title-first-decisions')).to_be_in_viewport()
+    if enhanced:
+        enter(page, page.locator('[data-save-lesson][value="read:first-decisions"]'))
+        expect(page.locator('#progress-remember')).to_be_checked()
+        page.close()
+        page = context.new_page()
+        page.goto(origin + ROUTE)
+        enter(page, page.locator('.course-entry-actions a[href$="#progress-resume"]'))
+        expect(page.locator('#progress-remember')).to_be_checked()
+        resume = page.locator('#progress-resume')
+    else:
+        resume = page.locator('[data-progress-read="first-decisions"]')
+    with context.expect_page() as resumed:
+        enter(page, resume)
+    expect(resumed.value).to_have_url(origin + '/poker/first-decisions/#course-first-pass-title')
+    expect(resumed.value.locator('#course-first-pass-title')).to_be_in_viewport()
+    resumed.value.close()
+    page.close()
+
+
 def main():
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
@@ -306,6 +361,12 @@ def main():
             opts = {'headless': True}
             if os.environ.get('CHROMIUM_PATH'): opts['executable_path'] = os.environ['CHROMIUM_PATH']
             browser = pw.chromium.launch(**opts)
+            for enhanced in (True, False):
+                practice = browser.new_context(viewport={'width': 390, 'height': 844},
+                                               java_script_enabled=enhanced, reduced_motion='reduce')
+                practice.route('**/*', lambda r: r.continue_() if r.request.url.startswith(origin + '/') else r.abort())
+                shared_starter(practice, origin, enhanced)
+                practice.close()
             phone = browser.new_context(viewport={'width': 320, 'height': 568}, has_touch=True, reduced_motion='reduce')
             phone.route('**/*', lambda r: r.continue_() if urlsplit(r.request.url).hostname == '127.0.0.1' else r.abort())
             mobile = phone.new_page()

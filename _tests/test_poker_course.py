@@ -455,6 +455,19 @@ class PokerCourseTests(unittest.TestCase):
         self.assertIn('9 − 2 = 7 chips', ''.join(recall.itertext()))
         self.assertEqual(starter.find('nav/a').get('href'), '/poker/first-decisions/#course-first-pass-title')
 
+    def test_shareable_starter_and_lesson_one_handoff(self):
+        page = document(self.outputs[build.output_path(course.ROUTE)])
+        starter = page.find('.//section[@class="course-starter"]')
+        link = starter.find('.//a[@data-starter-link]')
+        self.assertEqual(link.get('href'), course.ROUTE + '#' + starter.find('h2').get('id'))
+        self.assertIn('hidden', starter.find('.//button[@data-copy-starter]').attrib)
+        recall = starter.find('.//details[@class="starter-recall"]')
+        self.assertIn('Five-minute practice complete.', ''.join(recall.itertext()))
+        self.assertEqual([a.get('href') for a in recall.findall('.//a')], [
+            '/poker/first-decisions/#course-first-pass-title',
+            '/poker/study/#progress-title-first-decisions',
+        ])
+
     def test_course_entrance_links_to_the_study_desk_resume_control(self):
         page = document(self.outputs[build.output_path(course.ROUTE)])
         entrance = page.find('.//div[@class="link-row course-entry-actions"]')
