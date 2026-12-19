@@ -669,15 +669,15 @@
     "id": "poker-tournament-entry-prize-pool-ledger",
     "path": "/poker/tournament-entry-prize-pool-ledger/",
     "title": "Where the $400 poker tournament buy-in goes",
-    "seo_title": "Poker Tournament Buy-Ins, Fees, Guarantees & Bounties | Nolan Kido",
-    "description": "Check a $400 entry split, 120 paid entries versus 100 players, prize-pool guarantees and overlay, an entire payout ladder, separate bounty funding and re-entry costs.",
+    "seo_title": "Poker Tournament Buy-In Breakdown: Fees & Prizes | Nolan Kido",
+    "description": "Where does a $400 poker tournament buy-in go? Compare three WSOP Circuit fees, separate bounties from finishing prizes and check a $50,000 guarantee.",
     "kicker": "Poker / Entry and prize-pool accounting",
     "source": "poker/tournament-entry-prize-pool-ledger.html",
     "section": "poker",
     "date": "2026-11-15",
-    "updated": "2026-11-20",
+    "updated": "2026-12-19",
     "poker_guide": true,
-    "revision": "Reconciled the two-entry and one-entry personal cash examples with the fictional payout ladder\u0027s $1,000 lowest prize."
+    "revision": "Compared three WSOP Circuit fees and flagged a conflicting price. The November 20 correction reconciled the two-entry and one-entry personal cash examples with the fictional payout ladder\u0027s $1,000 lowest prize."
   },
   {
     "id": "poker-tournament-equity",
