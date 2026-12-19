@@ -21,7 +21,26 @@ def change():
         raise ValueError('Unknown study-inquiry predecessor')
     return record
 
+
+def before_interview_topics(path, data):
+    """Reverse only the two reviewed Contact files for historical comparisons."""
+    from release_snapshot import git_archive_files
+    expected = {
+        '_source/contact.html': '6220741b2a1126c8f34ce15999d04932d77b09d3c9966832a946c0656a169717',
+        'contact/index.html': 'd3d20aa97ca59f12570062e3d86bf184eb27c909a2da8576c9b11be0629bd502',
+    }
+    name = str(path)
+    if name not in expected:
+        return data
+    raw = data if isinstance(data, bytes) else data.encode()
+    if sha256(raw).hexdigest() != expected[name]:
+        return data
+    parent = git_archive_files('b6980c5857ddfe28ec65b0edd3848566d39ba739', [name])[name]
+    return parent if isinstance(data, bytes) else parent.decode()
+
+
 def before(path,data):
+    data = before_interview_topics(path, data)
     import turn30_evidence_index_history
     data = turn30_evidence_index_history.before(path, data)
     # Shared predecessor for the independent full-site history chains.

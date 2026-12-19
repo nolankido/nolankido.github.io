@@ -43,6 +43,22 @@ def digest(value):
 
 
 class FeedbackContextTests(unittest.TestCase):
+    def test_contact_interview_examples_link_to_public_evidence(self):
+        page = (ROOT / 'contact/index.html').read_text()
+        self.assertIn('Contact Nolan Kido', page)
+        self.assertIn('href="/bio/"', page)
+        for target in ('interview-topics', 'say-hello'):
+            self.assertEqual(page.count(f'id="{target}"'), 1)
+            self.assertIn(f'href="#{target}"', page)
+        topics = page.split('id="interview-topics"', 1)[1].split('</section>', 1)[0]
+        for route, anchor in (
+            ('poker/episodes/portland-meadows-ep1', 'episode-stack-depth'),
+            ('technology/ai-poker-video-evidence', 'poker-ai-stack-check'),
+            ('technology/check-ai-summary', 'email-summary'),
+        ):
+            self.assertIn(f'href="/{route}/#{anchor}"', topics)
+            self.assertIn(f'id="{anchor}"', (ROOT / route / 'index.html').read_text())
+
     @classmethod
     def setUpClass(cls):
         cls.outputs = build.build_outputs()
