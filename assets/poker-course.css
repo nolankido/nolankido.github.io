@@ -239,7 +239,7 @@ html:has(.course-first-pass),html:has(.course-final),html:has(.course-tool-menu)
 .starter-recall summary { padding-inline:0; text-decoration:underline; }
 .course-starter nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 14px; margin-top:14px; }
 .course-starter button,.course-starter nav a { display:inline-flex; align-items:center; min-height:44px; background:transparent; border:0; padding:6px 0; color:var(--basalt); font:600 .93rem/1.45 var(--sans); cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
-.course-starter [data-advance] { padding:10px 16px; background:var(--basalt); color:var(--paper-light); text-decoration:none; }
+.course-starter :is([data-advance], [data-retry-choice]) { padding:10px 16px; background:var(--basalt); color:var(--paper-light); text-decoration:none; }
 .course-starter :is(summary,button,a):focus-visible { outline:3px solid var(--red); outline-offset:2px; }
 @media print {
   .course-starter .starter-step[hidden],.starter-step details > div { display:block!important; }

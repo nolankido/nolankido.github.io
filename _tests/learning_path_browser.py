@@ -45,6 +45,16 @@ def first_activity(page, origin, report, enhanced):
             expect(diagram).to_have_count(int(index == 2 or (index == 1 and option == answer)))
             if enhanced and diagram.count():
                 expect(diagram).to_be_in_viewport()
+            retry = choice.locator('[data-retry-choice]')
+            expect(retry).to_have_count(int(enhanced and option != answer))
+            if enhanced and option != answer:
+                expect(retry).to_be_in_viewport()
+                enter(page, retry)
+                expect(step.locator('h3')).to_be_focused()
+                expect(step.locator(':scope > details[open]')).to_have_count(0)
+                expect(step.locator('dl')).to_be_in_viewport()
+                page.keyboard.press('Tab')
+                expect(choices[0].locator('summary')).to_be_focused()
             report['starter_choices'] += 1
         if enhanced and index < 2:
             enter(page, step.locator('[data-advance]'))
@@ -63,6 +73,7 @@ def first_activity(page, origin, report, enhanced):
         expect(panel.locator('.starter-step:visible')).to_have_count(3)
         expect(panel.locator('.starter-step > details > div:visible')).to_have_count(9)
         expect(panel.locator('.starter-chips:visible')).to_have_count(5)
+        expect(panel.locator('[data-retry-choice]:visible')).to_have_count(0)
         page.emulate_media(media='screen')
     else:
         expect(panel.locator('button:visible')).to_have_count(0)
