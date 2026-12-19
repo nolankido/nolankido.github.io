@@ -118,6 +118,23 @@ class NolanPokerHandStudyBridgeTests(unittest.TestCase):
                          BRIDGE.search(self.public).group(0))
         self.assertNotIn("—", BRIDGE.search(self.public).group(0))
 
+    def test_ak_archive_distinguishes_the_call_from_the_reshove(self):
+        stand = '/poker/episodes/portland-meadows-standoff/'
+        reserve = '/poker/episodes/reserve-day-1/'
+        entry = self.public.split('id="nolanpoker-ak-hands"', 1)[1].split('</p>', 1)[0]
+        self.assertEqual(re.findall(r'href="([^"]+)"', entry),
+                         [stand + '#standoff-hotel-review', reserve + '#reserve-ak-action'])
+        search = (ROOT / 'find/index.html').read_text(encoding='utf-8')
+        for route, question, other in (
+                (stand, 'Why did I rethink my A-K call at Portland Meadows?', reserve + '#reserve-pots'),
+                (reserve, 'How did I lose both pots with A-K and still have chips left?', stand + '#standoff-hotel-review')):
+            page = (ROOT / route.strip('/') / 'index.html').read_text(encoding='utf-8')
+            self.assertIn(question, page)
+            self.assertIn(question, search)
+            self.assertIn(f'href="{other}"', page)
+            self.assertIn('"dateModified": "2026-12-19"', page)
+            self.assertIn('datetime="2026-12-19"', page)
+
     def test_source_records_support_each_number_and_anchor(self):
         deepstack = (ROOT / "_source/poker/portland-meadows-ep1.html").read_text(encoding="utf-8")
         standoff = (ROOT / "_source/poker/portland-meadows-standoff.html").read_text(encoding="utf-8")

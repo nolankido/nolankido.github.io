@@ -21,13 +21,12 @@ OUTPUT = ROOT / "poker/episodes/portland-meadows-standoff/index.html"
 URL = "https://nolankido.com/poker/episodes/portland-meadows-standoff/"
 TITLE = "Portland Meadows Stand Off: A-K and Two Shoves | Nolan Kido"
 DESCRIPTION = (
-    "Nolan Kido reviews a Portland Meadows Stand Off A-K hand, a 15,000 flat, "
-    "two shoves, a 46,000 call, K-K versus Q-Q, and a later rethink."
+    "Why did Nolan Kido rethink calling roughly 46,000 more with A-K at Portland Meadows? Review the two shoves and the big blind’s option to call just 9,000 more."
 )
 HEADLINE = "Portland Meadows Stand Off: A-K Facing Two Shoves"
 LABEL = "Portland Meadows Stand Off"
 PUBLISHED = "2026-11-04"
-MODIFIED = "2026-12-07"
+MODIFIED = "2026-12-19"
 VIDEO = "https://www.youtube.com/watch?v=I75GOBVXij4"
 MARKER = (
     "<!-- Stand Off companion: edit _source/poker/portland-meadows-standoff.html; "

@@ -22,13 +22,12 @@ OUTPUT = ROOT / "poker/episodes/reserve-day-1/index.html"
 URL = "https://nolankido.com/poker/episodes/reserve-day-1/"
 TITLE = "WSOP Circuit Reserve Day 1: 7 BB and a Three-Way A-K Pot | Nolan Kido"
 DESCRIPTION = (
-    "Nolan Kido's source-bounded Reserve Poker Club WSOP Circuit Day 1 account: "
-    "seven big blinds near the money, an A-K three-way pot and 63rd for $800."
+    "How did Nolan Kido lose both pots with A-K and get about 10 big blinds back? Follow the three-way all-in and uncalled chips at the WSOP Circuit Reserve Day 1."
 )
 HEADLINE = "Seven Big Blinds and a Three-Way A-K Pot at the Reserve"
 LABEL = "WSOP Circuit Reserve Day 1"
 PUBLISHED = "2026-11-18"
-MODIFIED = "2026-11-18"
+MODIFIED = "2026-12-19"
 VIDEO = "https://www.youtube.com/watch?v=edNSD5BjIV8"
 MARKER = (
     "<!-- Reserve Day 1 companion: edit _source/poker/reserve-day-1.html; "

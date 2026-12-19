@@ -40,7 +40,7 @@ class ReserveCompanionTests(unittest.TestCase):
         info = reserve.record(ROOT)
         self.assertEqual(info["route"], reserve.ROUTE)
         self.assertEqual(info["date"], "2026-11-18")
-        self.assertEqual(info["modified"], "2026-11-18")
+        self.assertEqual(info["modified"], "2026-12-19")
         self.assertEqual(self.html.count('<link rel="canonical" href="' + reserve.URL + '">'), 1)
         self.assertIn('property="article:published_time" content="2026-11-18"', self.html)
         match = re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html, re.S)

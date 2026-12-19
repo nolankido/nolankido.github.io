@@ -43,6 +43,9 @@ Transport home and necessary household funds protected separately:
 Calendar window protected, including travel/rest and possible extension:
 Foregone income or personal time valuation (separate from cash receipts):
 Zero-payout amount I accept spending:
+Amount left under my limit = zero-payout amount minus F:
+If negative, what can I change or cancel while keeping a safe return?
+If a room rate changes, update both booked and backup nights, then recheck F.
 My stop rule (losses do not expand it):
 Unresolved details to confirm before committing:
 
