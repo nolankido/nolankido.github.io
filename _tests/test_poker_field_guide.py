@@ -21,6 +21,24 @@ class FieldGuideTests(unittest.TestCase):
     def content(self, slug):
         return self.outputs[Path('poker') / slug / 'index.html']
 
+    def test_reentry_deadlines_depth_and_spending_limit(self):
+        page = self.content('registration-and-reentry')
+        self.assertIn('/poker/registration-and-reentry/#reentry-cutoff',
+                      self.content('live-tournament-guide'))
+        self.assertEqual(page.count('id="reentry-cutoff"'), 1)
+        for event, cutoff in [(2, 9), (7, 10)]:
+            row = page.split(f'.pdf#page={event}">Event #{event},')[1].split('</li>')[0]
+            self.assertIn(f'beginning of Level {cutoff}', row)
+        for blind in (200, 1500):
+            self.assertIn(f'{Fraction(30000, blind)} big blinds', page)
+        prize, fee, limit = 330, 70, 700
+        total = 2 * (prize + fee)
+        self.assertIn(f'${limit - prize - fee} left under your limit', page)
+        self.assertIn(f'${2 * prize} in prizes plus ${2 * fee} in fees, or ${total} total', page)
+        self.assertIn(f'${total - limit} over your limit', page)
+        self.assertIn('"dateModified": "2026-12-19"', page)
+
+
     def test_every_new_guide_is_discoverable_published_and_verified(self):
         hub = self.content('live-tournament-guide')
         feed = ET.fromstring(self.outputs[Path('poker/feed.xml')])
