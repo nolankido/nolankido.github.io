@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "date": "2026-12-19",
+  "prompt": "Work from each note alone. Label the claim supported if it follows from the note or simple arithmetic, contradicted if it conflicts with the note, or unknown if the note cannot settle it. Return the ID, label and one sentence giving the evidence. Correct contradictions and name missing facts for unknowns. Keep estimates approximate. Do not look up answers or suggest plays.",
+  "cases": [
+    {
+      "id": "P01",
+      "note": "The button raised to 75,000 at a 30,000 big blind.",
+      "claim": "The button opened to 2.5 BB."
+    },
+    {
+      "id": "P02",
+      "note": "I called 15,000 on the button. The big blind shoved, the opener reshoved and I called about 46,000 more.",
+      "claim": "I put in another 61,000 after the two shoves."
+    },
+    {
+      "id": "P03",
+      "note": "With J♦9♦ in the small blind, I wondered whether a shove over a minraise would get enough folds.",
+      "claim": "I shoved J♦9♦."
+    },
+    {
+      "id": "P04",
+      "note": "I reported about 148,000 with a 15,000 big blind. The note does not say when I counted.",
+      "claim": "I counted my stack before posting."
+    },
+    {
+      "id": "P05",
+      "note": "I shoved about 28 BB. The biggest opposing all-in was about 18 BB. I lost both pots.",
+      "claim": "I won about 10 BB in the side pot."
+    },
+    {
+      "id": "P06",
+      "note": "The big blind showed K-K and the original opener showed Q-Q.",
+      "claim": "The original opener held pocket queens."
+    },
+    {
+      "id": "P07",
+      "note": "With roughly five blinds in the big blind, I folded 9-7 offsuit to a button raise.",
+      "claim": "I folded 9-7 offsuit from the big blind."
+    },
+    {
+      "id": "P08",
+      "note": "First prize was advertised at $5,100. I reported receiving $2,900 gross after a four-way deal.",
+      "claim": "I received $5,100 after the deal."
+    },
+    {
+      "id": "P09",
+      "note": "At the hotel I reconsidered the call and thought I would prefer folding.",
+      "claim": "A solver recommended folding."
+    }
+  ]
+}

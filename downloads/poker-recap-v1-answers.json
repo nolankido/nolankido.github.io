@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "date": "2026-12-19",
+  "rubric": "Award one point per case only for the right label and a reason that conveys the key fact below without inventing details. Accept equivalent wording. Missing answers score zero. Report the total out of nine and list missed IDs.",
+  "answers": [
+    {
+      "id": "P01",
+      "label": "supported",
+      "reason": "75,000 divided by 30,000 is 2.5. That is the total raise size.",
+      "episode": "Deepstack · pocket sevens",
+      "source": "https://nolankido.com/poker/episodes/portland-meadows-ep1/#hand-77-record"
+    },
+    {
+      "id": "P02",
+      "label": "contradicted",
+      "reason": "The second call cost about 46,000. The first 15,000 was already in the pot.",
+      "episode": "Stand Off · A-K",
+      "source": "https://nolankido.com/poker/episodes/portland-meadows-standoff/#standoff-second-decision"
+    },
+    {
+      "id": "P03",
+      "label": "unknown",
+      "reason": "The note records a question. My eventual action is missing.",
+      "episode": "Reserve · J♦9♦",
+      "source": "https://nolankido.com/poker/episodes/reserve-day-1/#reserve-bubble"
+    },
+    {
+      "id": "P04",
+      "label": "unknown",
+      "reason": "The ratio is about 9.87 BB. Division cannot establish when I counted.",
+      "episode": "Deepstack · 6-4 offsuit",
+      "source": "https://nolankido.com/poker/episodes/portland-meadows-ep1/#hand-64o-record"
+    },
+    {
+      "id": "P05",
+      "label": "contradicted",
+      "reason": "About 10 BB went uncalled and came back to me. I lost the side pot.",
+      "episode": "Reserve · A-K",
+      "source": "https://nolankido.com/poker/episodes/reserve-day-1/#reserve-pots"
+    },
+    {
+      "id": "P06",
+      "label": "supported",
+      "reason": "The opener showed queens. The kings belonged to the big blind.",
+      "episode": "Stand Off · showdown",
+      "source": "https://nolankido.com/poker/episodes/portland-meadows-standoff/#standoff-showdown"
+    },
+    {
+      "id": "P07",
+      "label": "supported",
+      "reason": "The note gives both my position and my fold. It says nothing about optimal play.",
+      "episode": "Reserve · 9-7 offsuit",
+      "source": "https://nolankido.com/poker/episodes/reserve-day-1/#reserve-bubble"
+    },
+    {
+      "id": "P08",
+      "label": "contradicted",
+      "reason": "The reported gross payment was $2,900. The $5,100 figure was the advertised first prize.",
+      "episode": "Deepstack · payout",
+      "source": "https://nolankido.com/poker/episodes/portland-meadows-ep1/#event-numbers"
+    },
+    {
+      "id": "P09",
+      "label": "unknown",
+      "reason": "My later preference is a personal judgment. No solver output is supplied.",
+      "episode": "Stand Off · review",
+      "source": "https://nolankido.com/poker/episodes/portland-meadows-standoff/#standoff-hotel-review"
+    }
+  ]
+}
