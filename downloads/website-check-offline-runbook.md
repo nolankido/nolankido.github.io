@@ -18,6 +18,18 @@ Then run:
 
 Expected: a JSON result with \`"status": "pass"\`. The deliberately invalid fragment must report \`"code": "end-tag-too-early"\` with \`"name": "div"\`; the corrected fragment must have no errors. A different parser error, or success for both fragments, is not the intended negative-control result.
 
+## Test each file separately
+
+Save [website-broken.txt](https://nolankido.com/downloads/website-broken.txt) and [website-fixed.txt](https://nolankido.com/downloads/website-fixed.txt) next to the script. Both are complete HTML teaching examples in plain text. Run each command separately from that folder.
+
+    python website-check-reproduction.py --file website-broken.txt
+
+Expect exit 1 and a single `end-tag-too-early` error for `div`.
+
+    python website-check-reproduction.py --file website-fixed.txt
+
+Expect exit 0 and an empty errors list. Try removing one adjacent closing `</div>` from a copy of the broken file and check the copy with `--file`. The combined demonstration above always uses the embedded examples.
+
 ## Check one of your own built pages
 
 Run this command with a path to a **local built HTML file** you own or may inspect:

@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 import unittest
 from html.parser import HTMLParser
@@ -76,6 +77,30 @@ class WebsiteRepairProofTests(unittest.TestCase):
         cls.source = SOURCE.read_text(encoding="utf-8")
         cls.output = OUTPUT.read_text(encoding="utf-8")
         cls.record = json.loads(RECORD.read_text(encoding="utf-8"))
+
+    def test_downloadable_pages_reproduce_the_specific_repair(self):
+        import check_live
+        targets = check_live.targets(ROOT)
+        folder = ROOT / 'downloads'
+        script = 'website-check-reproduction.py'
+        runbook = (folder / 'website-check-offline-runbook.md').read_text()
+        pages = []
+        for name, code in [('website-broken.txt', 1), ('website-fixed.txt', 0)]:
+            route = '/downloads/' + name
+            raw = (folder / name).read_bytes()
+            pages.append(raw)
+            self.assertEqual(targets[route], (200, raw))
+            for text in (self.source, self.output, runbook):
+                self.assertIn(route, text)
+                self.assertIn(f'python {script} --file {name}', text)
+            run = subprocess.run([sys.executable, script, '--file', name],
+                                 cwd=folder, capture_output=True, text=True)
+            self.assertEqual(run.returncode, code, run.stderr)
+            result = json.loads(run.stdout)
+            self.assertEqual(result['status'], 'fail' if code else 'pass')
+            errors = [(e['code'], e['details'].get('name')) for e in result['errors']]
+            self.assertEqual(errors, [('end-tag-too-early', 'div')] if code else [])
+        self.assertEqual(pages[0].replace(b'</div></div>', b'</div>', 1), pages[1])
 
     def test_source_and_published_proof_are_identical_and_early(self):
         source = proof_block(self.source)
