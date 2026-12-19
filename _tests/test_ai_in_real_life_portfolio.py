@@ -72,6 +72,26 @@ class AIRealLifeTests(unittest.TestCase):
         self.assertIn("Not established:", source)
         self.assertIn("not the full archived release", source)
 
+    def test_everyday_pilot_is_private_and_separate_from_demo_results(self):
+        import check_live
+        path = "downloads/everyday-task-pilot.html"
+        timer = read(path)
+        self.assertEqual(check_live.targets()["/" + path], (200, (ROOT / path).read_bytes()))
+        for page in ("_source/ai-in-real-life.html", "ai-in-real-life/index.html"):
+            guide = read(page)
+            self.assertEqual(guide.count('id="everyday-task-study"'), 1)
+            self.assertIn("No measured result yet", guide)
+            self.assertIn("Local timing consent alone does not authorize publication", guide)
+            self.assertIn('href="/' + path + '" download', guide)
+        for token in ("localStorage", "sessionStorage", "fetch(", "XMLHttpRequest",
+                      "sendBeacon", "<script src=", "umami", "<form"):
+            self.assertNotIn(token, timer)
+        for token in ("default-src 'none'", "if(!el('consent').checked)return",
+                      "rows.every(r=>r.status==='accepted')",
+                      "prep_s,draft_s,review_s,repair_s,total_s,quality",
+                      "window.addEventListener('pagehide',reset)"):
+            self.assertIn(token, timer)
+
     def test_real_machine_measurements_and_unmeasured_pilot(self):
         from csv import DictReader
         from io import StringIO

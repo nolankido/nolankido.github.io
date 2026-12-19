@@ -22,6 +22,7 @@ COURSE_DOWNLOADS = {
 }
 
 DOWNLOADS = COURSE_DOWNLOADS | {
+    "/downloads/everyday-task-pilot.html",
     "/downloads/poker-hand-review-practice-01.html",
     "/downloads/poker-hand-review-practice-01-key.html",
     "/downloads/nolanpoker-local-video-qa.html",
