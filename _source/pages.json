@@ -897,7 +897,7 @@
     "date": "2026-10-08",
     "updated": "2026-12-19",
     "poker_guide": true,
-    "revision": "Added a worked river call with three range assumptions and a break-even check."
+    "revision": "Linked the tool comparison to the study list and software directory and documented two historical Wilson Software releases."
   },
   {
     "id": "poker-evaluating-poker-advice",
