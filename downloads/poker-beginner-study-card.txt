@@ -259,7 +259,9 @@ Preflop
 You are on the button. The first seat, next seat and cutoff fold. The small blind posted 1 and the big blind posted 2. It is your turn; neither blind has taken a turn yet.
 Board so far: none
 Pot now: 3; your chips paid this round: 0; wager to match: 2
-How much would calling add? If you instead raise to a total of 6, how much do you add, and who still has an initial decision? Explain why the button does not end this preflop round.
+1. How many chips would you add to call?
+2. If you raise to 6 instead, how many chips leave your stack?
+3. Who still gets a turn after you? Why can the action come back?
 My first explanation:
 One correction after comparing:
 Compare: https://nolankido.com/poker/beginner-checkpoint/#course-hand-a-preflop-answer
@@ -268,7 +270,10 @@ Flop
 Scripted continuation: you raise to 6, the small blind folds and the big blind calls by adding 4. The pot is 13. The flop is dealt, and the big blind checks to you.
 Board so far: Tc 7h 2h
 Pot now: 13; your chips paid this round: 0; wager to match: 0
-Name your current best five and a possible improvement. Is checking available? If you bet for value, which response would help, and what would you need to compare the bet with checking?
+1. Which five cards make your hand right now?
+2. How could another heart improve your hand?
+3. Can you check here? Why?
+4. If you bet for value, who do you want to call? What would you compare with checking?
 My first explanation:
 One correction after comparing:
 Compare: https://nolankido.com/poker/beginner-checkpoint/#course-hand-a-flop-answer
@@ -277,7 +282,9 @@ Turn
 Scripted continuation: you bet 4 on the flop and the big blind calls 4. The pot becomes 21. The turn is the four of clubs. The big blind checks to you again.
 Board so far: Tc 7h 2h 4c
 Pot now: 21; your chips paid this round: 0; wager to match: 0
-Rebuild your best five. Has the heart flush arrived? What does the opponent's check establish, and what does it leave unknown? If you both check, who acts first on the river?
+1. Which five cards play now? Did your flush arrive?
+2. What did the big blind’s check tell you? What is still uncertain?
+3. If you check too, who acts first on the river?
 My first explanation:
 One correction after comparing:
 Compare: https://nolankido.com/poker/beginner-checkpoint/#course-hand-a-turn-answer
@@ -289,7 +296,11 @@ Pot now: 28; your chips paid this round: 0; wager to match: 7
 Candidate A: Ah Kd
 Candidate B: Qh Jh
 Candidate C: 9c 9d
-Name your best five and what happened to the draw. Which candidate conflicts with a known card? Which legal candidate is weaker and which is stronger? Count the call and final pot, calculate the break-even equity, and state what is still missing before judging a call. Is checking available?
+1. What are your best five? What happened to your draw?
+2. Which candidate shares a card you can see? Which of the others beats you?
+3. Can you check? How many chips would you add to call?
+4. What would the final pot be? What share would break even?
+5. What else would you need to judge the call?
 My first explanation:
 One correction after comparing:
 Compare: https://nolankido.com/poker/beginner-checkpoint/#course-hand-a-river-answer

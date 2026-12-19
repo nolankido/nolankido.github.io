@@ -245,7 +245,10 @@ class FinalHandTests(unittest.TestCase):
         section = next(e for e in doc.iter('section') if e.get('class')=='course-final')
         details = list(section.iter('details'))
         hints = [e for e in details if e.get('class') == 'poker-details course-final-hint']
-        self.assertEqual(len(hints), 8)
+        self.assertEqual(len(hints), 4)
+        guided = [e for e in details if e.get('class') == 'step-clue']
+        self.assertEqual(len(guided), 15)
+        hints += guided
         changes = [e for e in details if e.get('id') in ('hand-b-turn-change', 'hand-b-turn-change-answer')]
         self.assertEqual(len(changes), 2)
         pots = [e for e in details if e.get('class') == 'poker-details course-pot']
@@ -263,11 +266,14 @@ class FinalHandTests(unittest.TestCase):
         for hand in self.hands:
             for stop in hand['stops']:
                 answer = next(e for e in details if e.get('id')=='course-hand-'+hand['id']+'-'+stop['street'].lower()+'-answer')
-                hint = next(e for e in hints if e.get('id') == answer.get('id').removesuffix('-answer') + '-hint')
-                self.assertLess(details.index(hint), details.index(answer))
-                self.assertEqual(hint.findtext('div/p'), stop['hint'])
-                self.assertNotIn(stop['hint'], workbook)
-                self.assertFalse(list(hint.iter('span')))
+                for n, part in enumerate(final.questions(stop), 1):
+                    suffix = '' if n == 1 else f'-{n}'
+                    target = answer.get('id').removesuffix('-answer') + '-hint' + suffix
+                    hint = next(e for e in hints if e.get('id') == target)
+                    self.assertLess(details.index(hint), details.index(answer))
+                    self.assertEqual(hint.findtext('div/p'), part['hint'])
+                    self.assertNotIn(part['hint'], workbook)
+                    self.assertFalse(list(hint.iter('span')))
                 links = list(answer.iter('a'))
                 self.assertEqual([a.get('href') for a in links[:-1]], [url for url, _ in stop['repairs']])
                 target = answer.get('id').removesuffix('-answer') + '-decision'
@@ -283,7 +289,8 @@ class FinalHandTests(unittest.TestCase):
         self.assertIn('course-hand', [s['anchor'] for s in passages])
         for hand in self.hands:
             for stop in hand['stops']:
-                self.assertNotIn(stop['hint'], searchable)
+                for part in final.questions(stop):
+                    self.assertNotIn(part['hint'], searchable)
                 for answer in stop['answer']:
                     self.assertNotIn(answer, searchable)
             for stop in hand['stops'][1:]:
@@ -361,6 +368,26 @@ class FinalHandTests(unittest.TestCase):
             self.assertNotIn(value, workbook)
             self.assertNotIn(value, ' '.join(passages.values()))
 
+    def test_guided_steps_match_online_offline_and_study_card(self):
+        web = html5lib.parse(self.outputs[build.output_path(final.ROUTE)], namespaceHTMLElements=False)
+        offline = html5lib.parse(self.outputs[Path('downloads/poker-hand-a.html')], namespaceHTMLElements=False)
+        card = final.workbook(ROOT)
+        for stop, count in zip(self.hands[0]['stops'], [3, 4, 3, 5], strict=True):
+            steps = final.questions(stop)
+            self.assertEqual(len(steps), count)
+            sid = 'course-hand-a-' + stop['street'].lower()
+            guide = web.find(f'.//*[@id="{sid}"]//ol[@class="hand-steps"]')
+            for n, (part, row) in enumerate(zip(steps, guide.findall('li'), strict=True), 1):
+                self.assertEqual(row.findtext('p'), part['prompt'])
+                self.assertEqual(row.findtext('details/div/p'), part['hint'])
+                self.assertIn(f'{n}. ' + part['prompt'], card)
+                for mode in ['screen-only', 'print-only']:
+                    body = offline.find(f'.//div[@class="{mode}"]')
+                    self.assertIn(part['prompt'], [li.text for li in body.iter('li')])
+                    self.assertEqual(part['hint'] in ''.join(body.itertext()), mode == 'screen-only')
+        self.assertEqual(len(web.findall('.//ol[@class="hand-steps"]')), 4)
+        self.assertTrue(all('followups' not in stop for stop in self.hands[1]['stops']))
+
     def test_paper_prompts_match_the_page_without_solutions_or_revealed_opponents(self):
         paper = final.workbook(ROOT)
         self.assertIn(paper, poker_course.workbook(ROOT))
@@ -387,6 +414,10 @@ class FinalHandTests(unittest.TestCase):
     def test_bad_cards_ledger_timing_and_repairs_fail_before_publication(self):
         data = json.loads((ROOT/final.DATA).read_text())
         variants = []
+        for hand, extra in [(0, []), (0, [{'prompt': 'Why?', 'hint': ' '}]), (1, [{'prompt': 'Why?', 'hint': 'Hint'}])]:
+            bad = deepcopy(data)
+            bad['hands'][hand]['stops'][0]['followups'] = extra
+            variants.append(bad)
         for street in (0, 1):
             bad = deepcopy(data)
             bad['hands'][0]['stops'][street]['wager'] += 1

@@ -230,10 +230,13 @@ def hand_a_sheets(root):
         question = ((rules if number == 1 else '') +
                     f'<p>{escape(stop["setup"])}</p><div class="groups">{layout}</div>'
                     f'<p>Pot including bets <strong>{sum(stop["paid"])}</strong> · Current wager <strong>{stop["wager"]}</strong> · '
-                    f'You paid this round <strong>{stop["street_paid"]}</strong></p>'
-                    f'<p><strong>{escape(stop["prompt"])}</strong></p>')
+                    f'You paid this round <strong>{stop["street_paid"]}</strong></p>')
+        steps = poker_final_hands.questions(stop)
+        prompts = ''.join(f'<li>{escape(part["prompt"])}</li>' for part in steps)
+        hints = ''.join(f'<p>{n}. {escape(part["hint"])}</p>' for n, part in enumerate(steps, 1))
+        question += f'<ol>{prompts}</ol>'
         answer = poker_final_hands.paragraphs(stop['answer'])
-        activity = (question + f'<details><summary>Hint</summary><p>{escape(stop["hint"])}</p></details>'
+        activity = (question + f'<details><summary>Hints by step</summary>{hints}</details>'
                     f'<details><summary>Check my reasoning</summary>{answer}</details>')
         if number > 1:
             activity = f'<details><summary>Reveal the {street.lower()}</summary>{activity}</details>'
