@@ -529,15 +529,25 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
                          + break_even_example(36, 12))
     revised = date.fromisoformat(updated)
     stamp = f'{revised:%B} {revised.day}, {revised.year}'
-    return ('<p class="course-lesson-intro">Read the idea and example. Explain the new situation and check your answer. Then move on or use the optional reference below.</p>'
+    return ('<p class="course-lesson-intro">Read straight through or choose one step at a time.</p>'
             '<details class="poker-details" id="course-lesson-terms" data-reading-optional="true">'
             '<summary>Quick definitions · ' + escape(', '.join(terms)) + '</summary>'
             '<div><dl>' + glossary + '</dl></div></details>'
+            '<nav class="lesson-steps" aria-label="Choose a lesson step">'
+            '<a href="#step-idea">1. Idea</a><a href="#step-example">2. Example</a>'
+            '<a href="#step-practice">3. Your turn</a></nav>'
+            '<div class="lesson-step" id="step-idea" tabindex="-1" role="group" aria-labelledby="course-lesson-idea">'
             '<h3 id="course-lesson-idea">1. Learn one idea</h3><p><strong>' + escape(lesson['idea']) + '</strong></p>' + paragraphs(lesson['teach']) + ranking_guide(rankings) +
+            '<div class="step-links"><a href="#step-example">Next · See the example →</a>'
+            '<a href="#course-first-pass-title">Show all steps</a></div></div>'
+            '<div class="lesson-step" id="step-example" tabindex="-1" role="group" aria-labelledby="course-lesson-model">'
             '<section class="course-lesson-model" aria-labelledby="course-lesson-model"><h3 id="course-lesson-model">2. Follow a worked example</h3>' + case_display(lesson['worked'], card_renderer) + model_price + paragraphs(lesson['worked']['answer']) + position_orders(lesson['worked'].get('table')) + '</section>'
             + best_five_practice(lesson, card_renderer) + action_practice(lesson)
             + draw_practice(lesson, card_renderer) + river_price_practice(lesson)
             + range_practice(lesson, card_renderer) + bet_practice(lesson, card_renderer) +
+            '<div class="step-links"><a href="#step-practice">Next · Try it yourself →</a>'
+            '<a href="#step-idea">← Idea</a><a href="#course-first-pass-title">Show all steps</a></div></div>'
+            '<div class="lesson-step" id="step-practice" tabindex="-1" role="group" aria-labelledby="course-lesson-try">'
             '<section class="course-lesson-attempt" aria-labelledby="course-lesson-try"><h3 id="course-lesson-try">3. Explain a changed situation</h3>' + case_display(attempt, card_renderer) +
             '<p><strong>Your task:</strong> ' + escape(attempt['prompt']) + '</p><p>Say your explanation or write it on paper before opening the answer.</p>'
             '<details id="course-lesson-hint" class="poker-details course-hint" data-reading-optional="true"><summary>Need a hint?</summary><div>'
@@ -549,6 +559,8 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             + retry_practice(attempt, card_renderer) + '</section>'
             '<p class="course-lesson-recall"><strong>Before you move on:</strong> ' + escape(lesson['recall']) + ' If that is still difficult, use the repair link or pause and return. Your explanation stays with you.</p>'
             + pause +
+            '<div class="step-links"><a href="#step-example">← Example</a>'
+            '<a href="#course-first-pass-title">Show all steps</a></div></div>'
             '<nav class="course-lesson-next" aria-label="Continue from the short lesson"><a class="button" href="' + escape(next_route, quote=True) + '">' + escape(next_label) + '</a>'
             '<a href="' + escape(study_link, quote=True) + '">Pause at this lesson · Open the Study Desk</a></nav>'
             '<details class="poker-details course-lesson-options"><summary>Optional practice and reference links</summary><div><p><a href="#lesson-reference">Read the full explanation</a></p>' + optional + '</div></details>'

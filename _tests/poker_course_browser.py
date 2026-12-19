@@ -32,6 +32,34 @@ def reflow(page):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
 
 
+def check_lesson_steps(page):
+    first = page.locator('.course-first-pass')
+    steps = first.locator('.lesson-step:visible')
+    expect(steps).to_have_count(3)
+    enter(page, first.locator('.lesson-steps a').first)
+    for number, name in enumerate(('idea', 'example', 'practice')):
+        expect(steps).to_have_count(1)
+        expect(steps).to_have_id('step-' + name)
+        expect(steps).to_be_focused()
+        expect(steps.locator('h3').first).to_be_in_viewport()
+        expect(first.locator('.course-lesson-next a[href*="progress-title"]')).to_be_visible()
+        reflow(page)
+        if number < 2:
+            expect(first.locator('.course-lesson-next .button')).to_be_hidden()
+            enter(page, steps.locator('.step-links a').first)
+    expect(first.locator('.course-lesson-next .button')).to_be_visible()
+    expect(first.locator('#course-lesson-answer > div')).to_be_hidden()
+    enter(page, steps.locator('.step-links a[href="#step-example"]'))
+    expect(steps).to_have_id('step-example')
+    page.emulate_media(media='print')
+    expect(steps).to_have_count(3)
+    expect(first.locator('.step-links:visible')).to_have_count(0)
+    page.emulate_media(media='screen')
+    enter(page, steps.get_by_role('link', name='Show all steps'))
+    expect(steps).to_have_count(3)
+    expect(first.locator('#course-first-pass-title')).to_be_in_viewport()
+
+
 def check_best_five(page):
     guide = page.locator('#course-ranks')
     enter(page, guide.locator('summary'))
@@ -542,6 +570,8 @@ def main():
                     expect(first.locator('input,textarea,button')).to_have_count(0)
                     expect(first.locator('#course-first-pass-title')).to_be_in_viewport()
                     reflow(page)
+                    if width == 320 or (index == 1 and width == 1440):
+                        check_lesson_steps(page)
                     if shots and index == 0 and width in [390, 1440]:
                         page.screenshot(path=str(shots / f'short-lesson-start-{width}.png'))
                     if index == 0:
@@ -665,6 +695,8 @@ def main():
                     native.goto(origin + '/poker/' + lesson['slug'] + '/#course-lesson-try')
                     if index == 1:
                         native.evaluate('()=>document.fonts.ready.then(()=>true)')
+                        check_lesson_steps(native)
+                        native.goto(origin + "/poker/" + lesson["slug"] + "/#course-lesson-try")
                         check_position_maps(native)
                         check_action_practice(native)
                         report['position_maps'] += 1

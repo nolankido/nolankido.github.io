@@ -408,3 +408,20 @@ html:has(.course-mast) { scroll-padding-top:80px; }
 .step-clue summary { min-height:44px; padding:12px 0; font:500 .95rem/1.4 var(--sans); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 .step-clue summary:focus-visible { outline:3px solid var(--red); outline-offset:2px; }
 .step-clue p { margin:0 0 12px; font-size:1rem; }
+
+/* A step link selects one part. Existing lesson anchors and print keep the entire lesson. */
+.lesson-steps,.step-links { display:none; }
+@media screen {
+  .lesson-steps,.lesson-step:target .step-links { display:flex; flex-wrap:wrap; gap:6px; margin:18px 0; }
+  .lesson-steps a,.step-links a { display:flex; justify-content:center; align-items:center; text-align:center; min-height:44px; padding:8px; font:600 .93rem/1.35 var(--sans); }
+  .lesson-steps a { flex:1 1 0; border:1px solid var(--line-dark); background:var(--panel); }
+  .lesson-step { scroll-margin-top:88px; }
+  .lesson-step:target > :first-child { margin-top:0; }
+  .lesson-step:target .step-links { gap:4px 12px; justify-content:space-between; }
+  .lesson-step:not(#step-practice) .step-links a:first-child { flex-basis:100%; background:var(--basalt); color:var(--paper-light); text-decoration:none; }
+  .course-first-pass:has(> .lesson-step:target) > .lesson-step:not(:target),
+  .course-first-pass:has(> :is(#step-idea,#step-example):target) .course-lesson-next .button { display:none; }
+  .course-first-pass:has(#step-idea:target) .lesson-steps a[href="#step-idea"],
+  .course-first-pass:has(#step-example:target) .lesson-steps a[href="#step-example"],
+  .course-first-pass:has(#step-practice:target) .lesson-steps a[href="#step-practice"] { background:var(--basalt); color:var(--paper-light); text-decoration:none; }
+}
