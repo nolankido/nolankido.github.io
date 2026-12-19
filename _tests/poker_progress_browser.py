@@ -683,6 +683,13 @@ def check_quick_save(browser, origin, errors, report):
             expect(page.locator('#progress-return-note')).to_contain_text('Saved in this browser')
             expect(page.locator('#progress-resume')).to_have_attribute('href', expected_url(task))
             assert_state(page, saved)
+            with page.expect_popup() as pending:
+                enter(page, page.locator('#progress-resume'))
+            resumed = pending.value
+            expect(resumed).to_have_url(origin + expected_url(task))
+            expect(resumed.locator('#course-first-pass-title')).to_be_in_viewport()
+            resumed.close()
+            assert stored(page) == saved
             report['quick_saves'] += 1
         finally:
             context.close()
@@ -735,7 +742,21 @@ def check_lesson_pause(browser, origin, errors, report):
             prompt = heading.locator('..').locator('[data-pause-note]')
             expect(prompt).to_be_in_viewport()
             expect(prompt).to_contain_text('replace your saved next task' if saving else 'Saving is off')
-            button = heading.locator('..').get_by_role('button', name='Choose Lesson 3 as my next task' if saving else 'Use Lesson 3 for this tab only')
+            button = heading.locator('..').get_by_role('button', name='Choose Lesson 3 as my next task' if saving else 'Use Lesson 3 without saving')
+            if not saving:
+                expect(prompt).to_contain_text('reload or close this page')
+                enter(page, button)
+                assert stored(page) is None
+                assert state(page)['next'] == 'read:' + lesson
+                private_actions(context, page, observed)
+                page.reload()
+                assert_state(page, initial)
+                # Reload restores the scroll position at the resume control.
+                page.goto(lesson_url)
+                enter(page, page.locator('.course-lesson-next').get_by_role('link', name='Pause at this lesson'))
+                expect(page).to_have_url(study_url)
+                page.wait_for_load_state('networkidle')
+                observed = request_watch(page)
             expect(button).to_be_in_viewport()
             enter(page, button)
             selected = {**initial, 'next': 'read:' + lesson}

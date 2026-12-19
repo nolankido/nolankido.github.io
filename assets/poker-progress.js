@@ -102,15 +102,15 @@
       const selected = state.next === 'read:' + lesson.id;
       const name = 'Lesson ' + (index + 1);
       note.parentElement.querySelector('[data-progress-next]').textContent = remember
-        ? 'Choose ' + name + ' as my next task' : 'Use ' + name + ' for this tab only';
+        ? 'Choose ' + name + ' as my next task' : 'Use ' + name + ' without saving';
       if (remember) {
         note.textContent = selected
           ? name + ' is saved in this browser. You can close this tab. Return through “Resume in the Study Desk” on the course page.'
           : 'Saving is on. Choose ' + name + ' below to replace your saved next task.';
       } else {
         note.textContent = quick.hidden
-          ? 'Saving is off. Review the existing copy in the saving settings before replacing it.'
-          : 'Saving is off. Saving keeps your place and updates your lesson marks. Anyone using this browser can see them.';
+          ? 'Saving is off. Review the existing copy in the saving settings before replacing it. Unsaved changes disappear if you reload or close this page.'
+          : 'Saving is off. Anyone using this browser can see saved places and marks. Unsaved changes disappear if you reload or close this page.';
       }
     });
   }
