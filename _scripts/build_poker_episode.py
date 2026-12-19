@@ -23,8 +23,8 @@ ORIGIN = "https://nolankido.com"
 URL = ORIGIN + "/poker/episodes/portland-meadows-ep1/"
 TITLE = "Portland Meadows Ep1: From 6.5 BB to a Trophy | Nolan Kido"
 MODIFIED = "2026-11-20"
-DESCRIPTION = ("Nolan Kido's Portland Meadows poker-vlog episode: the short-stack comeback, "
-               "6-4 versus A-K, sevens versus A-T, four-way deal and official trophy.")
+DESCRIPTION = ("Follow Nolan Kido's comeback from 6.5 big blinds at Portland Meadows. "
+               "Review uncalled shoves, 6-4 versus A-K, sevens versus A-T and the four-way deal.")
 OLD_TITLE = "Learn Poker: Free Beginner Course & Resources | Nolan Kido"
 OLD_DESCRIPTION = ("Start Poker Foundations, a free Texas Hold’em beginner course. "
                    "Practice decisions, prepare for live play and explore guides and outside resources.")

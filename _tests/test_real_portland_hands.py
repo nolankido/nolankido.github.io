@@ -32,6 +32,21 @@ class RealHandRecordsTests(unittest.TestCase):
         cls.published = HTML.read_text(encoding="utf-8")
         cls.dom = Elements(cls.published)
 
+    def test_comeback_uses_the_blind_at_each_stage(self):
+        anchor = "episode-stack-depth"
+        self.assertEqual(self.dom.ids.get(anchor), 1)
+        self.assertIn("#" + anchor, self.dom.links)
+        hub = (ROOT / "poker/index.html").read_text(encoding="utf-8")
+        self.assertIn(URL + "#" + anchor, Elements(hub).links)
+        section = self.source.split('id="' + anchor + '"', 1)[1].split("</section>", 1)[0]
+        for chips, blind in [(65000, 10000), (148000, 15000), (585000, 30000)]:
+            depth = round(chips / blind, 2)
+            self.assertIn(f"{chips:,} ÷ {blind:,} = <strong>{depth} BB</strong>", section)
+        for hand in ("hand-64o-record", "hand-77-record"):
+            self.assertIn("#" + hand, Elements(section).links)
+        self.assertIn("uncalled shoves", self.source)
+        self.assertIn(anchor, (ROOT / "find/index.html").read_text(encoding="utf-8"))
+
     def test_two_unique_hand_accounts_with_source_attribution_and_no_stale_offsets(self):
         self.assertIn(self.source, self.published)
         for anchor in ("hand-64o-record", "hand-77-record",
