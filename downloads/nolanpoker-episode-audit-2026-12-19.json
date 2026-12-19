@@ -1,0 +1,69 @@
+{
+  "reviewed_on": "2026-12-19",
+  "scope": "Three written NolanPoker companions. Dates refer to event listings and articles. Decision links open text sections.",
+  "youtube_access": "Watch and oEmbed requests blocked for all three during this review. Playback, current captions and video offsets unverified.",
+  "listing_history": "/downloads/nolanpoker-video-title-link-audit-2026-11-20.json",
+  "independent_checks": "Portland Meadows schedule reviewed on pages 1 and 2. Reserve sources could not be refreshed. Neither schedule establishes attendance.",
+  "episodes": [
+    {
+      "companion": "/poker/episodes/portland-meadows-ep1/",
+      "companion_published": "2026-11-02",
+      "watch_url": "https://www.youtube.com/watch?v=qABaiIcvvpU",
+      "upload_date_verified": null,
+      "decision_links": [
+        "/poker/episodes/portland-meadows-ep1/#six-four-decision",
+        "/poker/episodes/portland-meadows-ep1/#sevens-decision"
+      ],
+      "transcript_evidence": "Five viewer transcript entries sampled November 20. No audio comparison.",
+      "source_record": "/downloads/portland-meadows-public-transcript-audit-2026-11-20.json",
+      "event_calendar_dates": [
+        "2026-08-20"
+      ],
+      "independent_sources": [
+        "https://img1.wsimg.com/blobby/go/d6503eb7-9b1f-4048-b895-1b68f9534a37/Wild%20West%20Schedule%202026.pdf"
+      ],
+      "scope": "Scheduled at noon for $200. The four-way deal and $2,900 payment are player reports."
+    },
+    {
+      "companion": "/poker/episodes/portland-meadows-standoff/",
+      "companion_published": "2026-11-04",
+      "watch_url": "https://www.youtube.com/watch?v=I75GOBVXij4",
+      "upload_date_verified": null,
+      "decision_links": [
+        "/poker/episodes/portland-meadows-standoff/#standoff-first-decision",
+        "/poker/episodes/portland-meadows-standoff/#standoff-hotel-review"
+      ],
+      "transcript_evidence": "Archived script and player correction. No current transcript checked.",
+      "source_record": "/downloads/portland-meadows-standoff-ak-source-ledger.json",
+      "event_calendar_dates": [
+        "2026-08-20"
+      ],
+      "independent_sources": [
+        "https://img1.wsimg.com/blobby/go/d6503eb7-9b1f-4048-b895-1b68f9534a37/Wild%20West%20Schedule%202026.pdf"
+      ],
+      "scope": "Scheduled at 6 p.m. for $200. The organizer describes a random hand count after 12 levels and ICM payouts. The A-K decisions are personal recollections."
+    },
+    {
+      "companion": "/poker/episodes/reserve-day-1/",
+      "companion_published": "2026-11-18",
+      "watch_url": "https://www.youtube.com/watch?v=edNSD5BjIV8",
+      "upload_date_verified": null,
+      "decision_links": [
+        "/poker/episodes/reserve-day-1/#reserve-bubble",
+        "/poker/episodes/reserve-day-1/#reserve-ak-action"
+      ],
+      "transcript_evidence": "Caption track advertised November 18. Text unavailable. Written review uses an archived script.",
+      "source_record": "/downloads/reserve-day1-public-source-ledger.json",
+      "event_calendar_dates": [
+        "2026-10-29",
+        "2026-10-30"
+      ],
+      "independent_sources": [
+        "https://www.wsop.com/tournaments/result/19248/",
+        "https://www.globalpokerindex.com/tournaments/2026/united-states/world-series-of-poker-circuit-wsopc-reserve-poker-club-no-limit-hold-em-double-stak-kick-off-ring-event-1-1629128/",
+        "https://pokerdb.thehendonmob.com/event.php?a=r&n=1439413"
+      ],
+      "scope": "Saved listings support the event and 63rd for $800 gross. They do not establish profit or the action in either hand."
+    }
+  ]
+}

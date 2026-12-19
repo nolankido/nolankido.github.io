@@ -68,6 +68,35 @@ def gallery_errors(html: str, css: str) -> list[str]:
 
 
 class NolanPokerGalleryTests(unittest.TestCase):
+    def test_episode_sources_and_written_decision_links(self):
+        asset = "downloads/nolanpoker-episode-audit-2026-12-19.json"
+        hub = (ROOT / "poker/index.html").read_text()
+        section = hub.split('id="nolanpoker-episode-audit"', 1)[1].split('</section>', 1)[0]
+        self.assertIn(f'href="/{asset}" download', section)
+        audit = json.loads((ROOT / asset).read_text())
+        self.assertEqual(audit["reviewed_on"], "2026-12-19")
+        self.assertIn("unverified", audit["youtube_access"])
+        self.assertIn("remain unverified", section)
+        self.assertEqual(len(audit["episodes"]), 3)
+        links = set()
+        for episode, video in zip(audit["episodes"], ("qABaiIcvvpU", "I75GOBVXij4", "edNSD5BjIV8")):
+            path = episode["companion"]
+            page = (ROOT / path.lstrip("/") / "index.html").read_text()
+            self.assertIn(f'href="https://www.youtube.com/watch?v={video}"', page)
+            self.assertEqual(episode["watch_url"], "https://www.youtube.com/watch?v=" + video)
+            self.assertIn('"datePublished": "' + episode["companion_published"] + '"', page)
+            self.assertIsNone(episode["upload_date_verified"])
+            self.assertTrue((ROOT / episode["source_record"].lstrip("/")).is_file())
+            self.assertTrue(episode["transcript_evidence"])
+            self.assertEqual(len(episode["decision_links"]), 2)
+            for link in episode["decision_links"]:
+                route, fragment = link.split("#")
+                self.assertEqual(route, path)
+                self.assertIn(f'href="{link}"', section)
+                self.assertEqual(page.count(f'id="{fragment}"'), 1)
+                links.add(link)
+        self.assertEqual(len(links), 6)
+
     @classmethod
     def setUpClass(cls):
         cls.source = (ROOT / "_source/poker/home.html").read_text(encoding="utf-8")
