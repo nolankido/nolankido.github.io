@@ -78,13 +78,13 @@ class WebsiteVisibilityArticleTests(unittest.TestCase):
         records = [p for p in manifest if p["path"] == ROUTE]
         self.assertEqual(len(records), 1)
         page = records[0]
-        self.assertEqual((page["date"], page["updated"]), ("2026-11-03", "2026-12-15"))
+        self.assertEqual((page["date"], page["updated"]), ("2026-11-03", "2026-12-19"))
         self.assertTrue(page["evidence_article"])
         schemas = [json.loads(t) for t in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.public, re.S)]
         articles = [s for s in schemas if s.get("@type") == "Article"]
         self.assertEqual(len(articles), 1)
         article = articles[0]
-        self.assertEqual((article["datePublished"], article["dateModified"]), ("2026-11-03", "2026-12-15"))
+        self.assertEqual((article["datePublished"], article["dateModified"]), ("2026-11-03", "2026-12-19"))
         self.assertEqual(article["author"]["@id"], "https://nolankido.com/about/#nolan-kido")
         self.assertIn('rel="canonical" href="' + URL + '"', self.public)
         self.assertIn('datetime="2026-11-03"', self.article)
@@ -94,7 +94,7 @@ class WebsiteVisibilityArticleTests(unittest.TestCase):
         sitemap = ET.fromstring((ROOT / "sitemap.xml").read_text())
         entries = [node for node in sitemap if node.findtext("{*}loc") == URL]
         self.assertEqual(len(entries), 1)
-        self.assertEqual(entries[0].findtext("{*}lastmod"), "2026-12-15")
+        self.assertEqual(entries[0].findtext("{*}lastmod"), "2026-12-19")
         for feed in ("technology/feed.xml", "writing.xml"):
             items = ET.fromstring((ROOT / feed).read_text()).findall("./channel/item")
             cases = [item for item in items if item.findtext("link") == URL]
