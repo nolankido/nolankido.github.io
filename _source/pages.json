@@ -849,13 +849,14 @@
     "id": "poker-registration-and-reentry",
     "path": "/poker/registration-and-reentry/",
     "title": "Registration, re-entry and the cost of another attempt.",
-    "seo_title": "Registration, re-entry and the cost of another attempt | Nolan Kido Poker",
-    "description": "Separate advance registration, starting flights, re-entry and rebuys, then account for each payment without treating previous losses as a reason to continue.",
+    "seo_title": "Poker Tournament Re-Entry Rules, Deadlines & Costs | Nolan Kido",
+    "description": "Can you re-enter after busting out? Compare two WSOP registration deadlines, see how re-entry differs from a rebuy and count the cost of a second $400 entry.",
     "kicker": "Poker / Live tournament field guide",
     "source": "poker/registration-and-reentry.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-10-08",
+    "updated": "2026-12-19",
+    "revision": "Compared two WSOP Circuit registration deadlines and added a worked example of a $700 entry limit.",
     "poker_guide": true
   },
   {
