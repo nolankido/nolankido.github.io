@@ -16,6 +16,37 @@ class Quiet(SimpleHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError): pass
 
 
+def free_route(browser, base, width, enhanced, motion='reduce'):
+    context = browser.new_context(viewport={'width': width, 'height': 844},
+                                  java_script_enabled=enhanced, reduced_motion=motion)
+    context.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base + '/') else r.abort())
+    page = context.new_page()
+    url = base + '/poker/resources/'
+    page.goto(url)
+    links = page.locator('#free-poker-route a')
+    expect(links).to_have_count(3)
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    for i, key in enumerate(('tda-rules', 'mit-theory', 'hu-push-fold')):
+        target = '#resource-' + key
+        if enhanced:
+            page.locator('#resource-search').fill('no-match-zzzz')
+            expect(page.locator(target)).to_be_hidden()
+        links.first.focus()
+        for _ in range(i):
+            page.keyboard.press('Tab')
+        expect(links.nth(i)).to_be_focused()
+        expect(links.nth(i)).to_be_in_viewport()
+        page.keyboard.press('Enter')
+        expect(page).to_have_url(url + target)
+        expect(page.locator(target)).to_be_in_viewport()
+        if enhanced:
+            expect(page.locator(target)).to_be_focused()
+            expect(page.locator('#resource-search')).to_have_value('')
+        page.keyboard.press('Tab')
+        expect(page.locator(target + ' h3 a[rel="external"]')).to_be_focused()
+    context.close()
+
+
 def main():
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
@@ -25,7 +56,11 @@ def main():
             options = {'headless': True}
             if os.environ.get('CHROMIUM_PATH'): options['executable_path'] = os.environ['CHROMIUM_PATH']
             browser = pw.chromium.launch(**options)
-            context = browser.new_context()
+            for enhanced in (True, False):
+                for motion in ('reduce', 'no-preference'):
+                    free_route(browser, base, 320, enhanced, motion)
+            # Keep rapid filter changes independent of in-flight smooth scrolling.
+            context = browser.new_context(reduced_motion='reduce')
             context.route('**/*', lambda r: r.continue_() if urlsplit(r.request.url).hostname == '127.0.0.1' else r.abort())
             page = context.new_page(); errors = []; requests = []
             page.on('pageerror', lambda e: errors.append(str(e)))
@@ -45,6 +80,8 @@ def main():
             expect(page).to_have_url(base + '/poker/resources/#regional-operator-links')
             expect(page.locator('#regional-operator-links')).to_be_visible()
             page.goto(base + '/poker/resources/')
+            # Let Chromium finish fetching the favicon after fragment navigation.
+            page.wait_for_load_state("networkidle")
             baseline = len(requests); original_url = page.url
             cards = page.locator('[data-resource-card]:visible')
             search = page.locator('#resource-search')
@@ -138,7 +175,7 @@ def main():
                 expect(p.locator('#resource-stars-tool-policy .resource-region')).to_be_visible()
                 p.locator('#resource-starting-points summary').click()
                 p.locator('#resource-starting-points a[href="#resource-brad-owen-wpt-vlog"]').click()
-                expect(p.locator('#resource-brad-owen-wpt-vlog')).to_be_visible()
+                expect(p.locator('#resource-brad-owen-wpt-vlog')).to_be_in_viewport()
                 p.locator('.resource-topic-index summary').click()
                 p.locator('a[data-resource-jump][href="#math"]').click()
                 expect(p.locator('#resource-pot-odds')).to_be_visible()

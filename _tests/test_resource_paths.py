@@ -15,6 +15,18 @@ class ResourcePathTests(unittest.TestCase):
         cls.by_id = {entry['id']: entry for entry in cls.entries}
         cls.output = build.build_outputs()[Path('poker/resources/index.html')]
 
+    def test_free_preflop_route_matches_reviewed_directory(self):
+        route = self.output.split('id="free-poker-route"', 1)[1].split('</nav>', 1)[0]
+        links = Page(route).tags('a')
+        ids = ['tda-rules', 'mit-theory', 'hu-push-fold']
+        self.assertEqual([a['href'] for a in links], ['#resource-' + key for key in ids])
+        for key, link in zip(ids, links):
+            self.assertIn('data-resource-jump', link)
+            self.assertEqual(self.by_id[key]['access'], 'Free')
+            self.assertEqual(self.output.count('id="resource-' + key + '"'), 1)
+        self.assertIn('without payment or an account', route)
+        self.assertIn('<time datetime="2026-12-19">December 19, 2026</time>', route)
+
     def test_six_paths_resolve_to_existing_ids_with_access_labels(self):
         rendered = resources.starting_paths(self.entries)
         self.assertEqual(len(resources.STARTING_PATHS), 6)
