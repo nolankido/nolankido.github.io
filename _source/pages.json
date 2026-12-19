@@ -723,13 +723,13 @@
     "path": "/poker/hand-to-vlog/",
     "title": "From hand notes to a poker vlog.",
     "seo_title": "Poker Vlog Editing: Hand Notes & AI Chapter Titles | Nolan Kido",
-    "description": "Turn poker hand notes into a vlog. Check AI-generated YouTube chapters against Nolan Kido’s Portland Meadows record, then review graphics and narration.",
+    "description": "Turn a poker hand history into a vlog voiceover. Try Nolan Kido’s three-part A-K script, check AI chapter titles and download a free episode planning sheet.",
     "kicker": "Poker / After-play study",
     "source": "poker/hand-to-vlog.html",
     "section": "poker",
     "date": "2026-10-06",
-    "updated": "2026-12-18",
-    "revision": "Added a NolanPoker chapter exercise distinguishing archived narration times from the current video cut.",
+    "updated": "2026-12-19",
+    "revision": "Added a three-part Reserve Day 1 voiceover exercise and a pre-recording check to the planning sheet.",
     "poker_guide": true
   },
   {
@@ -1714,13 +1714,13 @@
     "path": "/technology/ai-poker-video-evidence/",
     "title": "What AI can draft for my poker vlog, and what it cannot verify.",
     "seo_title": "How to Fact-Check AI Poker Hand Recaps | Nolan Kido",
-    "description": "Nolan Kido checks AI poker captions against two Portland Meadows hands and a four-way deal. Try the prompt, verify stack sizes and spot a misleading payout claim.",
+    "description": "Fact-check AI poker recaps with Nolan Kido’s Portland Meadows and Reserve Day 1 hands. Catch a misplaced stack, uncalled chips and a misleading payout.",
     "kicker": "Technology / AI and poker video editing",
     "source": "technology/ai-poker-video-evidence.html",
     "date": "2026-11-04",
-    "updated": "2026-12-16",
+    "updated": "2026-12-19",
     "worked_guide": true,
-    "revision": "Added a reusable hand-history prompt, a pocket sevens example and a payout check using the Portland Meadows record."
+    "revision": "Added a Reserve Day 1 example showing how to check a player, stack size and tournament stage against the hand record."
   },
   {
     "id": "organize-public-notes",
