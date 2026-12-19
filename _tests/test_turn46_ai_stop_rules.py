@@ -221,7 +221,7 @@ class CrossCaseStopRulesTests(unittest.TestCase):
             self.assertIn('href="/technology/check-ai-answers/"', html)
         manifest = json.loads((ROOT / "_source/pages.json").read_text(encoding="utf-8"))
         hub = next(p for p in manifest if p["id"] == "technology")
-        self.assertEqual(hub["updated"], "2026-12-18")
+        self.assertEqual(hub["updated"], "2026-12-19")
 
     def test_public_download_registered_exact_bytes(self):
         import check_live

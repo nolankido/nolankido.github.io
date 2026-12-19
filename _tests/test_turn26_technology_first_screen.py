@@ -71,6 +71,20 @@ class TechnologyFirstScreenTests(unittest.TestCase):
         parsed.feed(self.intro)
         self.assertEqual(parsed.stack, [])
 
+    def test_direct_task_links_precede_case_and_resolve(self):
+        opening = self.intro.split('id="technology-intro-title"', 1)[0]
+        self.assertIn('aria-label="Practical AI tools and guides"', opening)
+        links = re.findall(r'href="([^"]+)"', opening)
+        self.assertEqual(links, [
+            '/technology/check-ai-answers/#review-fast-method',
+            '/technology/ai-time-savings/#time-workspace',
+            '/technology/task-brief/#brief-workspace',
+        ])
+        for link in links:
+            route, anchor = link.split('#')
+            page = ROOT / route.strip('/') / 'index.html'
+            self.assertIn(f'id="{anchor}"', page.read_text(encoding='utf-8'))
+
     def test_three_native_starting_choices_before_deeper_navigation(self):
         self.assertEqual(self.intro.count('class="identity-reading"'), 3)
         self.assertEqual(self.intro.count("<article"), 3)

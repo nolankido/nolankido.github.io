@@ -15,7 +15,7 @@ TAGLINE = "AI Works, Human Decides"
 ROUTES = {
     "/": ("index.html", "2026-12-18"),
     "/about/": ("about/index.html", "2026-12-18"),
-    "/technology/": ("technology/index.html", "2026-12-18"),
+    "/technology/": ("technology/index.html", "2026-12-19"),
     "/notes/keep-the-judgment/": ("notes/keep-the-judgment/index.html", "2026-11-06"),
 }
 
