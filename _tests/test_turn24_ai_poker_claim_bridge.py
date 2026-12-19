@@ -151,7 +151,7 @@ class AiPokerClaimBridgeTests(unittest.TestCase):
                     ROUTE: '2026-12-18',
                     '/poker/evaluating-poker-advice/': '2026-12-19',
                     '/poker/poker-research-guide/': '2026-11-19',
-                    '/technology/': '2026-12-18',
+                    '/technology/': '2026-12-19',
                 }[path]
                 self.assertEqual(record['updated'], expected_update)
                 url = 'https://nolankido.com' + path
