@@ -48,6 +48,25 @@ class PokerEditorialCaseTests(unittest.TestCase):
         self.assertIn('Its arithmetic was already consistent.', self.case)
         self.assertIn('presentation change, not the discovery of a miscounted pot', self.case)
 
+    def test_reserve_voiceover_and_recap_follow_the_record(self):
+        recap = (ROOT / 'technology/ai-poker-video-evidence/index.html').read_text()
+        record = (ROOT / 'poker/episodes/reserve-day-1/index.html').read_text()
+        script = self.case.split('id="reserve-voiceover"', 1)[1].split('<h2', 1)[0]
+        check = recap.split('id="poker-ai-stack-check"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('/technology/ai-poker-video-evidence/#poker-ai-stack-check', script)
+        self.assertIn('/poker/hand-to-vlog/#reserve-voiceover', check)
+        for anchor in ('reserve-bubble', 'reserve-ak-action', 'reserve-pots'):
+            self.assertIn('/poker/episodes/reserve-day-1/#' + anchor, check)
+            self.assertIn(f'id="{anchor}"', record)
+        for value in ('28 − 18 = 10 BB', '94 players left', '80 paid'):
+            self.assertIn(value, record)
+        self.assertIn('28 − 18 = 10 BB went uncalled', check)
+        self.assertIn('deliberately flawed', check)
+        self.assertLess(script.index('Who can still act'), script.index('comes along for about seven'))
+        self.assertLess(script.index('comes along for about seven'), script.index('I lose both pots'))
+        sheet = (ROOT / 'downloads/poker-episode-plan.md').read_text()
+        self.assertIn('player, stage, unit and supporting note', sheet)
+
     def test_chapter_time_is_tied_to_the_archived_cut(self):
         section = self.case.split('id="ai-poker-chapters">', 1)[1].split('<h2', 1)[0]
         record = (ROOT / 'poker/episodes/portland-meadows-ep1/index.html').read_text()

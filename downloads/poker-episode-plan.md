@@ -35,6 +35,14 @@ Repeat for each candidate. Use neutral participant labels.
 - Uncertainty that changes the analysis:
 - Verification still needed:
 
+## Before recording the voiceover
+
+- What can the viewer know when I pause at the decision?
+- What must stay off screen until the next action or showdown?
+- For each number, record player, stage, unit and supporting note:
+- Separate chips won from unmatched chips returned:
+- Unsupported line to remove or correct before recording:
+
 ## Three narration layers
 
 WHAT HAPPENED:
