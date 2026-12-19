@@ -1441,14 +1441,14 @@
     "path": "/technology/check-ai-answers/",
     "title": "How to check an AI answer.",
     "seo_title": "How to Fact-Check AI Answers, Math and Sources | Nolan Kido",
-    "description": "Check an AI answer against the original source. Try a ticket price example, catch a double-counted fee and spot an invented refund deadline with Nolan Kido.",
+    "description": "Fact-check AI answers with a free claim-to-source worksheet. Quote the source, catch a double-counted fee and spot an invented refund deadline.",
     "kicker": "Practical AI / Verification",
     "source": "technology/check-ai-answers.html",
     "section": "technology",
     "worked_guide": true,
     "date": "2026-10-12",
-    "updated": "2026-12-18",
-    "revision": "Added a three-claim ticket exercise before the four-case AI reliability and stop-rule matrix, with separate checks for summaries, code and customer replies."
+    "updated": "2026-12-19",
+    "revision": "Added a claim-to-source worksheet and a completed ticket example before the four-case AI reliability and stop-rule matrix."
   },
   {
     "id": "poker-first-decisions",
