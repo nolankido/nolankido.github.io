@@ -810,13 +810,13 @@
     "id": "poker-resources",
     "path": "/poker/resources/",
     "title": "The wider poker web.",
-    "seo_title": "Poker Resource Directory | Nolan Kido",
-    "description": "Find external poker rules, strategy articles, study tools, tournament schedules, results, podcasts, communities, and research with clear access and review notes.",
+    "seo_title": "Free Poker Resources, Rules and Study Tools | Nolan Kido",
+    "description": "Find free poker lessons, tournament rules and study tools. Browse external resources by access level or download a hand review worksheet.",
     "kicker": "Poker / External resources",
     "source": "poker/resources.html",
     "section": "poker",
-    "updated": "2026-11-18",
-    "revision": "Added a direct route to an independently reproducible ten-blind solver-fit check alongside the existing poker advice directory."
+    "updated": "2026-12-19",
+    "revision": "Added free resource counts and direct study, tool comparison and hand review routes."
   },
   {
     "id": "poker-first-live-tournament",
@@ -889,15 +889,15 @@
     "id": "poker-choosing-study-tools",
     "path": "/poker/choosing-study-tools/",
     "title": "Choose a study tool by the question it answers.",
-    "seo_title": "Choose a study tool by the question it answers | Nolan Kido Poker",
-    "description": "Match a study question to free lessons, equity tools or solver documentation. Compare fit, first steps, limits and access without unsupported product rankings.",
+    "seo_title": "Poker Study Tools: Pot Odds, Equity or Solver? | Nolan Kido",
+    "description": "Compare poker study tools using one river call. Calculate pot odds, test bluff frequencies and see when a solver, trainer or ICM calculator helps.",
     "kicker": "Poker / Study resources",
     "source": "poker/choosing-study-tools.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-10-08",
+    "updated": "2026-12-19",
     "poker_guide": true,
-    "revision": "Added task-based resource shortlists and reconciled the guide with the shared study-topic navigation."
+    "revision": "Added a worked river call with three range assumptions and a break-even check."
   },
   {
     "id": "poker-evaluating-poker-advice",
