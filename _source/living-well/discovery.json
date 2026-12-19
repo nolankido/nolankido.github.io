@@ -191,10 +191,10 @@
     {
       "slug": "scattered-notes-to-next-step",
       "title": "Turn scattered notes into one useful next step",
-      "description": "Separate actions, references, and open questions in a small note, with an optional AI grouping step that does not invent obligations.",
+      "description": "Use paper or an existing notebook to separate personal reminders, useful references and open questions. Choose one next step.",
       "topic": "everyday-ai",
       "kind": "guide",
-      "lead": "A useful note is not the one that captures everything. It is the one that lets you recognize what matters next, without turning every thought into an obligation.",
+      "lead": "Take one messy note and a sheet of paper. In three columns, separate what you’ll do next, what you want to keep and what you still need to ask.",
       "sections": [
         {
           "heading": "Choose a small enough pile",
@@ -212,10 +212,10 @@
           ]
         },
         {
-          "heading": "Give AI a bounded job, when useful",
+          "heading": "When should I use a different method?",
           "paragraphs": [
-            "For a longer non-sensitive list, an optional prompt is: <em>Group these notes under Next action, Reference, and Question to resolve. Preserve conditions and uncertainty. Do not add deadlines, priorities, promises, or tasks that are not in the notes. Flag ambiguous items instead of deciding what I meant.</em>",
-            "The example above is an editorial illustration, not an executed model response. A prompt expresses what you are requesting; it does not certify the result. Compare each proposed action with the original and remove invented urgency. A phrase such as \"maybe\" must not disappear merely because the output looks cleaner.",
+            "If the book swap goes ahead, move “bring a small box” into your next actions. If it’s cancelled, cross that line out. Keep the article link either way.",
+            "For a longer list of meeting notes, <a href=\"/technology/organize-public-notes/#notes-prompt\">use the AI prompt to extract agreed actions</a> and check each one against the original. If the problem is finding the note later, <a href=\"/living-well/tasks/organize-notes/\">compare note-taking tools</a>.",
             "For a recorded example, <a href=\"/technology/organize-public-notes/#notes-check\">follow eight preparation notes into a checked action list</a>. The original instruction, unchanged output, and AI-assisted source check show how available work and missing material stayed separate."
           ]
         },
@@ -253,12 +253,12 @@
       ],
       "utility": {
         "start": "A short set of your own non-sensitive notes, with an untouched copy.",
-        "simplest_route": "Use three headings in a paper or digital note. AI grouping is optional.",
+        "simplest_route": "Draw three columns on paper or use three headings in your usual notebook.",
         "finish": "You can name one next action and trace it back to the original note without inventing a deadline.",
         "starter": "ORIGINAL NOTES\n[Keep a copy here or record where they are.]\n\nNEXT ACTION\n[What I have actually decided to do.]\n\nKEEP FOR REFERENCE\n[The useful detail and where to find its source.]\n\nQUESTION TO RESOLVE\n[What is unknown, conditional, or still a possibility.]\n\nLEAVE FOR LATER\n[Something that does not need to become a task.]\n\nCHECK\nDid I keep every condition, uncertainty, and genuine commitment?\nCan I close this note and name the next step?\n"
       },
-      "updated": "2026-10-28",
-      "revision": "Added a link to a recorded notes checklist and its AI-assisted source check."
+      "updated": "2026-12-19",
+      "revision": "Expanded the paper exercise and linked to the AI prompt and note-taking tool comparison."
     },
     {
       "slug": "shared-plan-people-can-use",

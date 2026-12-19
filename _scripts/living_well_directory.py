@@ -140,10 +140,15 @@ def render(root: Path, page: dict, section) -> str:
     if page['directory_kind'] == 'finder':
         return finder(library, section, data['tasks'])
     task = next(t for t in data['tasks'] if t['id'] == page['directory_task'])
+    notes_routes = ''
+    if task['id'] == 'organize-notes':
+        notes_routes = ('<p>Already have a place for notes? '
+                        '<a href="/living-well/scattered-notes-to-next-step/#part-2">Sort a personal list by hand</a> '
+                        'or <a href="/technology/organize-public-notes/#notes-prompt">use AI to extract action items from meeting notes</a>.</p>')
     body = section('a-useful-result', 'Start with life', 'What would be useful?',
         '<p class="section-deck">' + escape(task['purpose']) + '</p><div class="prose">'
         + '<p><strong>The simpler starting point:</strong> ' + escape(task['simplest']) + '</p>'
-        + '<p><strong>Finish when:</strong> ' + escape(task['finish']) + '</p></div>' + nav())
+        + '<p><strong>Finish when:</strong> ' + escape(task['finish']) + '</p>' + notes_routes + '</div>' + nav())
     choices = []
     for choice in task['choices']:
         e = entries[choice['resource']]

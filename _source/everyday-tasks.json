@@ -7,10 +7,10 @@
   "tasks": [
     {
       "slug": "scattered-notes-to-next-step",
-      "label": "Organize notes into action items",
-      "seo_title": "Organize Notes into Action Items, with Optional AI | Nolan Kido",
-      "description": "Turn scattered notes into actions, references, and open questions. Includes a fictional example, an optional AI prompt, and a free text worksheet.",
-      "cue": "Group notes without inventing obligations."
+      "label": "Sort personal notes by hand",
+      "seo_title": "Sort Personal Notes by Hand: A Free Worksheet | Nolan Kido",
+      "description": "Sort personal notes into next actions, references and open questions. Try the book swap example and download a plain-text worksheet for your own list.",
+      "cue": "Use three headings to choose one next step."
     },
     {
       "slug": "shared-plan-people-can-use",
