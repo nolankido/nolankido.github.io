@@ -2,6 +2,8 @@
 import json
 import re
 import sys
+import shutil
+import subprocess
 from pathlib import Path
 from xml.etree import ElementTree as ET
 import unittest
@@ -408,6 +410,34 @@ class AIRealLifeTests(unittest.TestCase):
         self.assertIn('href="/technology/dinner-on-time/#dinner-demo"', demo)
         self.assertIn("eleven moved future steps", read("_source/technology/dinner-on-time.html"))
         self.assertIn('href="/technology/ai-poker-video-evidence/#poker-ai-case-intro"', page)
+
+    def test_busy_oven_schedule_and_printable_fallback(self):
+        import check_live
+        page = read("ai-in-real-life/index.html")
+        exercise = page.split('id="dinner-plan-check"', 1)[1].split("</details>", 1)[0]
+        route = "/downloads/dinner-schedule.pdf"
+        self.assertIn(f'href="{route}" download', exercise.split("<details")[0])
+        pdf = ROOT / route.lstrip("/")
+        self.assertEqual(check_live.targets()[route], (200, pdf.read_bytes()))
+        self.assertIn(b"https://nolankido.com/ai-in-real-life/#dinner-plan-check", pdf.read_bytes())
+        now, target = 6 * 60 + 10, 7 * 60 + 30
+        start, bake, rest = now + 50, 25, 10
+        def clock(t):
+            return f"{t // 60}:{t % 60:02d}"
+        times = [now, start, start + bake, target, start + bake + rest]
+        self.assertEqual(re.findall(r"<li><strong>([0-9]:[0-9]{2})</strong>", exercise),
+                         list(map(clock, times)))
+        late = start + 15
+        fallback = [late, late + bake, late + bake + rest]
+        self.assertEqual(target - bake - rest, start - 5)
+        self.assertIn(f"ready at {clock(late)}, bake until {clock(late+bake)} and rest until {clock(late+bake+rest)}", exercise)
+        if shutil.which("pdftotext"):
+            text = subprocess.check_output(["pdftotext", "-layout", str(pdf), "-"], text=True)
+            self.assertEqual(text.count(chr(12)), 1)
+            for t in times + fallback + [target - bake - rest]:
+                self.assertIn(clock(t), text)
+            self.assertIn("25 min bake", text)
+            self.assertIn("10 min rest", text)
 
     def test_everyday_prompts_and_workflow_results_have_distinct_entry_points(self):
         guide = read("ai-in-real-life/index.html")

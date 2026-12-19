@@ -147,6 +147,7 @@ def targets(root: Path = ROOT) -> dict[str, tuple[int, bytes]]:
     assets += ['fad988cb80ec4bc36cf2965cf1c64577.txt']
     assets += ['assets/practical-ai-navigation.css', 'downloads/poker-beginner-study-card.txt', 'downloads/poker-lesson-sheets.html', 'downloads/poker-lesson-answers.html', 'downloads/poker-hand-a.html', 'assets/poker-beginner-path.css']
     assets += ['downloads/website-broken.txt', 'downloads/website-fixed.txt']
+    assets += ['downloads/dinner-schedule.pdf']
     assets += ['downloads/poker-showdown-cards.pdf']
     assets += ['downloads/poker-beginner-checkpoint.txt', 'assets/poker-comics.css']
     assets += [p.relative_to(root).as_posix() for p in sorted((root / 'assets/poker/comics').glob('*')) if p.is_file()]
