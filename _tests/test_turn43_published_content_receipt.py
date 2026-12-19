@@ -71,12 +71,12 @@ class PublishedContentWorkflowTests(unittest.TestCase):
         self.assertEqual(len(matched), 1)
         self.assertEqual(matched[0]["id"], "ai-poker-video-evidence")
         self.assertEqual((matched[0]["date"], matched[0]["updated"]),
-                         ("2026-11-04", "2026-12-16"))
+                         ("2026-11-04", "2026-12-19"))
         self.assertEqual(self.public.count(
             '<link rel="canonical" href="https://nolankido.com' + ROUTE + '">'), 1)
         self.assertIn('"datePublished": "2026-11-04"', self.public)
-        self.assertIn('"dateModified": "2026-12-16"', self.public)
-        self.assertIn("About 11 min read", self.public)
+        self.assertIn('"dateModified": "2026-12-19"', self.public)
+        self.assertIn("About 12 min read", self.public)
         self.assertIn('datetime="2026-11-02"', self.companion)
 
     def test_receipt_is_a_real_stage_by_stage_publishing_account(self):
