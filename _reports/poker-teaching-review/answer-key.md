@@ -1,8 +1,8 @@
 # Current feedback and mechanical cross-check
 
-Material commit: `014428dbcda834f67f2c63c7079d89e955fac84f`.
-Packet fingerprint: `4df62938b948380961ac55cbc866af60aab38b5c36b58c9c09bd8c19789aec4d`.
-Prepared 2026-12-18 UTC. **Human review: pending.**
+Material commit: `85c19281d72c3ce0fca9e32caab1e08f046f42be`.
+Packet fingerprint: `d8539430b4305608deaa3ba6ab6ad4873bc6a870ea9c69d771f2f07e625d17b3`.
+Prepared 2026-12-19 UTC. **Human review: pending.**
 
 This key reproduces the current teaching feedback for inspection. It is not an independent human approval. Check the current prose against the recomputed card and ledger evidence below.
 
@@ -54,6 +54,46 @@ You can check when you owe nothing. Here, you would add 9 − 2 = 7 chips. To ca
 
 That would bring you to 8. The raise was to 6. Count your big blind once, then add only what’s missing.
 
+See how to win the pot · One hand, two endings
+
+The pot is the pile of chips in the middle. You win it if everyone else folds or you have the best five cards when hands are shown. Tied winners share it.
+
+Replay the first two decisions with one opponent and pretend chips. Each of you gets two private cards.
+
+Your cards
+
+- Deal · 3 chips in blinds
+
+Before the deal, you put in 1 chip and your opponent puts in 2. These required bets, called blinds, start the pot. Once you get your cards, you add 1 to match. Your opponent checks. Now there are 4 chips.
+
+- Flop · 4 chips
+
+Both players can use these three shared cards. You have a pair of queens. Your opponent checks, then you check too. Neither of you pays.
+
+- Turn · 8 chips after the bet
+
+The fourth card is a five. Your opponent bets 4 into the pot of 4. What happens if you fold? What if you call?
+
+You fold · Who wins?
+
+Your opponent wins without showing a card, even if you had the better hand. The unmatched 4 goes back to them and they collect the original 4. Your 2 chips stay in that pot. The hand ends here.
+
+You call 4 · Deal the river
+
+You match the bet. The pot has 12 chips (4 + 4 + 4). The river is the last shared card. You both check.
+
+Five shared cards Your cards Opponent’s cards
+
+Both hands are now visible. This is the showdown. Who has the higher pair?
+
+Compare the best five
+
+You · Q Q J 8 5Opponent · 8 8 K Q 5
+
+Your queens beat the eights. Compare the pairs first. The king cannot make up the difference. You collect 12 chips. You put in 6, so you gained 6 chips.
+
+Why could your opponent win with eights in the other ending? A fold gives up your claim before the cards are compared.
+
 ## L1-W
 
 Your best five are Q-Q-J-8-3: a pair of queens. Calling adds 4 - 0 = 4 counters. You can fold, call 4 or make a legal raise; checking is unavailable. Having a pair does not choose an action for you.
@@ -64,7 +104,7 @@ Your best five are Q-Q-J-9-5, a pair of queens. A call adds 7 - 0 = 7. The 6 was
 
 Look for both parts in your explanation: five actual cards, and a payment counted on the current round. If you subtracted the earlier 6, reset the round's contribution to zero before counting again.
 
-Snapshot repair: [first-decisions #chips-owed](https://github.com/nolankido/nolankido.github.io/blob/014428dbcda834f67f2c63c7079d89e955fac84f/_source/poker/first-decisions.html#L28); [readable exhibit](reference-text.md#ref-first-decisions-chips-owed). Live navigation: https://nolankido.com/poker/first-decisions/#chips-owed
+Snapshot repair: [first-decisions #chips-owed](https://github.com/nolankido/nolankido.github.io/blob/85c19281d72c3ce0fca9e32caab1e08f046f42be/_source/poker/first-decisions.html#L28); [readable exhibit](reference-text.md#ref-first-decisions-chips-owed). Live navigation: https://nolankido.com/poker/first-decisions/#chips-owed
 
 ### Optional hints for the first attempt
 
@@ -92,7 +132,7 @@ A call adds 6 - 1 = 5. The big blind still has an initial decision, and a raise 
 
 Your two cards did not change, but the earlier action, price and position did. If you reach a flop, the small blind acts before the other remaining seats in this six-player hand. The price alone does not settle whether to continue.
 
-Snapshot repair: [starting-hand-decisions #position](https://github.com/nolankido/nolankido.github.io/blob/014428dbcda834f67f2c63c7079d89e955fac84f/_source/poker/starting-hand-decisions.html#L17); [readable exhibit](reference-text.md#ref-starting-hand-decisions-position). Live navigation: https://nolankido.com/poker/starting-hand-decisions/#position
+Snapshot repair: [starting-hand-decisions #position](https://github.com/nolankido/nolankido.github.io/blob/85c19281d72c3ce0fca9e32caab1e08f046f42be/_source/poker/starting-hand-decisions.html#L17); [readable exhibit](reference-text.md#ref-starting-hand-decisions-position). Live navigation: https://nolankido.com/poker/starting-hand-decisions/#position
 
 ### Optional hints for the first attempt
 
@@ -126,7 +166,7 @@ Your best five are K-K-Q-8-3, a pair of kings with a queen kicker. Four spades g
 
 Another spade would complete a flush, but it would not guarantee a win. A stronger flush or another stronger hand can be possible, depending on the later board and opposing cards. Keep 'improves my hand' separate from 'wins the pot.'
 
-Snapshot repair: [first-flop-decisions #made-and-drawing](https://github.com/nolankido/nolankido.github.io/blob/014428dbcda834f67f2c63c7079d89e955fac84f/_source/poker/first-flop-decisions.html#L5); [readable exhibit](reference-text.md#ref-first-flop-decisions-made-and-drawing). Live navigation: https://nolankido.com/poker/first-flop-decisions/#made-and-drawing
+Snapshot repair: [first-flop-decisions #made-and-drawing](https://github.com/nolankido/nolankido.github.io/blob/85c19281d72c3ce0fca9e32caab1e08f046f42be/_source/poker/first-flop-decisions.html#L5); [readable exhibit](reference-text.md#ref-first-flop-decisions-made-and-drawing). Live navigation: https://nolankido.com/poker/first-flop-decisions/#made-and-drawing
 
 ### Optional hints for the first attempt
 
@@ -154,7 +194,7 @@ Your best five are Q-Q-J-9-6. Four spades leave a missed flush draw and a pair o
 
 The same bet of 12 has a different price because the earlier pot changed. You still need a justified model of the opponent's possible hands and their frequencies to estimate your pot share, including ties. The arithmetic alone does not show that calling is best.
 
-Snapshot repair: [turn-and-river-decisions #catching-a-bluff](https://github.com/nolankido/nolankido.github.io/blob/014428dbcda834f67f2c63c7079d89e955fac84f/_source/poker/turn-and-river-decisions.html#L29); [readable exhibit](reference-text.md#ref-turn-and-river-decisions-catching-a-bluff). Live navigation: https://nolankido.com/poker/turn-and-river-decisions/#catching-a-bluff
+Snapshot repair: [turn-and-river-decisions #catching-a-bluff](https://github.com/nolankido/nolankido.github.io/blob/85c19281d72c3ce0fca9e32caab1e08f046f42be/_source/poker/turn-and-river-decisions.html#L29); [readable exhibit](reference-text.md#ref-turn-and-river-decisions-catching-a-bluff). Live navigation: https://nolankido.com/poker/turn-and-river-decisions/#catching-a-bluff
 
 ### Optional hints for the first attempt
 
@@ -188,7 +228,7 @@ A is impossible because you hold the king of spades. B and C reuse none of the k
 
 Neither physical possibility nor one reveal establishes a frequency. Different models can allow the same observed hand. Say which cards and actions are known, then label any frequency as an assumption needing evidence.
 
-Snapshot repair: [ranges-for-beginners #known-and-possible](https://github.com/nolankido/nolankido.github.io/blob/014428dbcda834f67f2c63c7079d89e955fac84f/_source/poker/ranges-for-beginners.html#L5); [readable exhibit](reference-text.md#ref-ranges-for-beginners-known-and-possible). Live navigation: https://nolankido.com/poker/ranges-for-beginners/#known-and-possible
+Snapshot repair: [ranges-for-beginners #known-and-possible](https://github.com/nolankido/nolankido.github.io/blob/85c19281d72c3ce0fca9e32caab1e08f046f42be/_source/poker/ranges-for-beginners.html#L5); [readable exhibit](reference-text.md#ref-ranges-for-beginners-known-and-possible). Live navigation: https://nolankido.com/poker/ranges-for-beginners/#known-and-possible
 
 ### Optional hints for the first attempt
 
@@ -216,7 +256,7 @@ Your best five are 9-9-J-8-7. The eights are worse and, under the supplied respo
 
 That is useful evidence within the example, not a complete verdict. You still need the frequencies of opposing hands, other possible holdings and their responses, including raises. Compare the resulting expectation with checking. Winning one pot would not fill those gaps or prove the bet was best.
 
-Snapshot repair: [betting-with-a-purpose #value](https://github.com/nolankido/nolankido.github.io/blob/014428dbcda834f67f2c63c7079d89e955fac84f/_source/poker/betting-with-a-purpose.html#L12); [readable exhibit](reference-text.md#ref-betting-with-a-purpose-value). Live navigation: https://nolankido.com/poker/betting-with-a-purpose/#value
+Snapshot repair: [betting-with-a-purpose #value](https://github.com/nolankido/nolankido.github.io/blob/85c19281d72c3ce0fca9e32caab1e08f046f42be/_source/poker/betting-with-a-purpose.html#L12); [readable exhibit](reference-text.md#ref-betting-with-a-purpose-value). Live navigation: https://nolankido.com/poker/betting-with-a-purpose/#value
 
 ### Optional hints for the first attempt
 
@@ -242,7 +282,9 @@ Nothing. Your nines beat eights at showdown. You win the same pot either way.
 
 ## A-preflop
 
-**Hint** · Imagine two separate moves. For each, subtract what you personally posted from the total you would reach. Then move clockwise from the button and ask who has only posted a blind.
+**Hint 1** · Find the wager to match. Subtract only what you paid this round.
+**Hint 2** · Imagine moving chips from your stack until your own total reaches 6. Who posted the big blind?
+**Hint 3** · Move clockwise from the button. Posting a blind still leaves a player a decision. What if someone raises?
 
 ### Pot breakdown
 
@@ -256,7 +298,19 @@ Small blind · 0 earlier + 1 this round = 1
 
 Big blind · 0 earlier + 2 this round = 2
 
-The blinds count as payments this round, even before those players act.
+The blinds count as payments this round, even before those players act.Follow the seats clockwise. Paid shows this round only. Pot · 3 chips Your turn · Seat 4
+
+Seat 1 First seat Folded Paid 0
+
+Seat 2 Next seat Folded Paid 0
+
+Seat 3 Cutoff Folded Paid 0
+
+Seat 4 Button Dealer button You: your turn Paid 0
+
+Seat 5 Small blind In hand Paid 1
+
+Seat 6 Big blind In hand Paid 2
 
 ### Explanation
 
@@ -266,7 +320,10 @@ If you said 4 for the raise, you counted the increase over the big blind rather 
 
 ## A-flop
 
-**Hint** · Sort the five cards once by rank and once by suit. Count how many hearts you still need. Look at the wager before deciding whether you can check. For a bet, picture a weaker hand and say what you want it to do.
+**Hint 1** · Group cards of the same rank. Include the other cards until you have five.
+**Hint 2** · Count hearts in your hand and on the board. A flush takes five.
+**Hint 3** · Look at the wager on this round. Did the big blind bet or check?
+**Hint 4** · Consider how often weaker and stronger hands call, and what might happen on later rounds.
 
 ### Pot breakdown
 
@@ -280,7 +337,19 @@ Small blind (folded) · 1 earlier + 0 this round = 1
 
 Big blind · 6 earlier + 0 this round = 6
 
-A folded player’s chips stay in the pot. Only chips you paid this round count toward matching a bet.
+A folded player’s chips stay in the pot. Only chips you paid this round count toward matching a bet.Follow the seats clockwise. Paid shows this round only. Pot · 13 chips Your turn · Seat 4
+
+Seat 1 First seat Folded Paid 0
+
+Seat 2 Next seat Folded Paid 0
+
+Seat 3 Cutoff Folded Paid 0
+
+Seat 4 Button Dealer button You: your turn Paid 0
+
+Seat 5 Small blind Folded Paid 0
+
+Seat 6 Big blind In hand Paid 0
 
 ### Explanation
 
@@ -290,7 +359,9 @@ A value bet needs calls from worse hands. You would need assumptions about which
 
 ## A-turn
 
-**Hint** · Set aside the one card that helps least. Count your hearts again. Separate what you saw the big blind do from what you think they hold. Start the next round clockwise from the button.
+**Hint 1** · Set aside the card that helps least. Count the hearts again.
+**Hint 2** · Separate the action you saw from a guess about the cards behind it.
+**Hint 3** · Start clockwise after the button and skip the folded seats.
 
 ### Pot breakdown
 
@@ -304,7 +375,19 @@ Small blind (folded) · 1 earlier + 0 this round = 1
 
 Big blind · 10 earlier + 0 this round = 10
 
-A folded player’s chips stay in the pot. Only chips you paid this round count toward matching a bet.
+A folded player’s chips stay in the pot. Only chips you paid this round count toward matching a bet.Follow the seats clockwise. Paid shows this round only. Pot · 21 chips Your turn · Seat 4
+
+Seat 1 First seat Folded Paid 0
+
+Seat 2 Next seat Folded Paid 0
+
+Seat 3 Cutoff Folded Paid 0
+
+Seat 4 Button Dealer button You: your turn Paid 0
+
+Seat 5 Small blind Folded Paid 0
+
+Seat 6 Big blind In hand Paid 0
 
 ### Explanation
 
@@ -314,7 +397,11 @@ The check establishes that this opponent declined to bet at this turn. It does n
 
 ## A-river
 
-**Hint** · Cross out exact cards you can see before comparing pairs or stronger hands. For the price, check whether you owe chips, then divide the extra call by the pot after calling. What would you need to estimate how often you win or tie?
+**Hint 1** · Rebuild your hand using the last shared card. Count the hearts one final time.
+**Hint 2** · Cross out any exact duplicate, matching rank and suit. Compare each remaining hand with yours.
+**Hint 3** · Find the bet on this round. Only a payment on this same round reduces what you owe.
+**Hint 4** · The displayed pot already includes the bet. Add your call once, then divide the call by that new total.
+**Hint 5** · Why might the opponent bet some hands more often than others? Consider wins, losses and ties.
 
 ### Pot breakdown
 
@@ -328,7 +415,19 @@ Small blind (folded) · 1 earlier + 0 this round = 1
 
 Big blind · 10 earlier + 7 this round = 17
 
-A folded player’s chips stay in the pot. Only chips you paid this round count toward matching a bet.
+A folded player’s chips stay in the pot. Only chips you paid this round count toward matching a bet.Follow the seats clockwise. Paid shows this round only. Pot · 28 chips Your turn · Seat 4
+
+Seat 1 First seat Folded Paid 0
+
+Seat 2 Next seat Folded Paid 0
+
+Seat 3 Cutoff Folded Paid 0
+
+Seat 4 Button Dealer button You: your turn Paid 0
+
+Seat 5 Small blind Folded Paid 0
+
+Seat 6 Big blind In hand Paid 7
 
 ### Explanation
 
@@ -348,7 +447,7 @@ This reveal settles this showdown. It does not establish the opponent's earlier 
 
 ## B-preflop
 
-**Hint** · Start with the chip you posted. Trace the remaining preflop turns clockwise from your seat. For the flop, start again just after the button and skip everyone who folded.
+**Hint 1** · Start with the chip you posted. Trace the remaining preflop turns clockwise from your seat. For the flop, start again just after the button and skip everyone who folded.
 
 ### Pot breakdown
 
@@ -362,7 +461,19 @@ Small blind (you) · 0 earlier + 1 this round = 1
 
 Big blind · 0 earlier + 2 this round = 2
 
-The blinds count as payments this round, even before those players act.
+The blinds count as payments this round, even before those players act.Follow the seats clockwise. Paid shows this round only. Pot · 9 chips Your turn · Seat 5
+
+Seat 1 First seat Folded Paid 0
+
+Seat 2 Next seat Folded Paid 0
+
+Seat 3 Cutoff In hand Paid 6
+
+Seat 4 Button Dealer button Folded Paid 0
+
+Seat 5 Small blind You: your turn Paid 1
+
+Seat 6 Big blind In hand Paid 2
 
 ### Explanation
 
@@ -372,7 +483,7 @@ With only you and the cutoff remaining, you act first after the flop. You are no
 
 ## B-flop
 
-**Hint** · Separate the five cards you have from the improvement you hope for. Draw a line where the flop was dealt. Which payments fall after that line, and what has changed since your check?
+**Hint 1** · Separate the five cards you have from the improvement you hope for. Draw a line where the flop was dealt. Which payments fall after that line, and what has changed since your check?
 
 ### Pot breakdown
 
@@ -386,7 +497,19 @@ Small blind (you) · 6 earlier + 0 this round = 6
 
 Big blind (folded) · 2 earlier + 0 this round = 2
 
-A folded player’s chips stay in the pot. Only chips you paid this round count toward matching a bet.
+A folded player’s chips stay in the pot. Only chips you paid this round count toward matching a bet.Follow the seats clockwise. Paid shows this round only. Pot · 21 chips Your turn · Seat 5
+
+Seat 1 First seat Folded Paid 0
+
+Seat 2 Next seat Folded Paid 0
+
+Seat 3 Cutoff In hand Paid 7
+
+Seat 4 Button Dealer button Folded Paid 0
+
+Seat 5 Small blind You: your turn Paid 0
+
+Seat 6 Big blind Folded Paid 0
 
 ### Explanation
 
@@ -396,7 +519,7 @@ Checking is unavailable now because the cutoff's bet created a new decision for 
 
 ## B-turn
 
-**Hint** · Try different groups of five from the six available cards. Do that separately for each opposing hand. If both call, ask how often you would face each one and what you could win by checking.
+**Hint 1** · Try different groups of five from the six available cards. Do that separately for each opposing hand. If both call, ask how often you would face each one and what you could win by checking.
 
 ### Pot breakdown
 
@@ -410,7 +533,19 @@ Small blind (you) · 13 earlier + 0 this round = 13
 
 Big blind (folded) · 2 earlier + 0 this round = 2
 
-A folded player’s chips stay in the pot. Only chips you paid this round count toward matching a bet.
+A folded player’s chips stay in the pot. Only chips you paid this round count toward matching a bet.Follow the seats clockwise. Paid shows this round only. Pot · 28 chips Your turn · Seat 5
+
+Seat 1 First seat Folded Paid 0
+
+Seat 2 Next seat Folded Paid 0
+
+Seat 3 Cutoff In hand Paid 0
+
+Seat 4 Button Dealer button Folded Paid 0
+
+Seat 5 Small blind You: your turn Paid 0
+
+Seat 6 Big blind Folded Paid 0
 
 ### Explanation
 
@@ -420,7 +555,7 @@ A worse caller is relevant to value, but naming one does not establish that bett
 
 ## B-river
 
-**Hint** · Check each candidate for an exact card collision, then compare the best five for each legal hand. Could different hands take the same turn action? Count the river bet once and your call once. Think about what a single showdown can tell you.
+**Hint 1** · Check each candidate for an exact card collision, then compare the best five for each legal hand. Could different hands take the same turn action? Count the river bet once and your call once. Think about what a single showdown can tell you.
 
 ### Pot breakdown
 
@@ -434,7 +569,19 @@ Small blind (you) · 13 earlier + 0 this round = 13
 
 Big blind (folded) · 2 earlier + 0 this round = 2
 
-A folded player’s chips stay in the pot. Only chips you paid this round count toward matching a bet.
+A folded player’s chips stay in the pot. Only chips you paid this round count toward matching a bet.Follow the seats clockwise. Paid shows this round only. Pot · 42 chips Your turn · Seat 5
+
+Seat 1 First seat Folded Paid 0
+
+Seat 2 Next seat Folded Paid 0
+
+Seat 3 Cutoff In hand Paid 14
+
+Seat 4 Button Dealer button Folded Paid 0
+
+Seat 5 Small blind You: your turn Paid 0
+
+Seat 6 Big blind Folded Paid 0
 
 ### Explanation
 
@@ -526,7 +673,7 @@ Hand B gives 7 / 42 = 1/6.
 
 The larger final pot requires a smaller break-even share for the same call. An estimate of equity still needs assumptions about the opponent’s possible hands.
 
-Snapshot repair: [turn-and-river-decisions #catching-a-bluff](https://github.com/nolankido/nolankido.github.io/blob/014428dbcda834f67f2c63c7079d89e955fac84f/_source/poker/turn-and-river-decisions.html#L29); [readable exhibit](reference-text.md#ref-turn-and-river-decisions-catching-a-bluff). Live navigation: https://nolankido.com/poker/turn-and-river-decisions/#catching-a-bluff
+Snapshot repair: [turn-and-river-decisions #catching-a-bluff](https://github.com/nolankido/nolankido.github.io/blob/85c19281d72c3ce0fca9e32caab1e08f046f42be/_source/poker/turn-and-river-decisions.html#L29); [readable exhibit](reference-text.md#ref-turn-and-river-decisions-catching-a-bluff). Live navigation: https://nolankido.com/poker/turn-and-river-decisions/#catching-a-bluff
 
 ## G-position
 
@@ -537,7 +684,7 @@ The small blind and big blind still act. Before the flop, the initial action beg
 - **B:** Yes. The two seats after the button still have their initial decisions.
 - **C:** The small blind still acts before the big blind. Its forced post was not its initial decision.
 
-Snapshot repair: [starting-hand-decisions #position](https://github.com/nolankido/nolankido.github.io/blob/014428dbcda834f67f2c63c7079d89e955fac84f/_source/poker/starting-hand-decisions.html#L17); [readable exhibit](reference-text.md#ref-starting-hand-decisions-position). Live navigation: https://nolankido.com/poker/starting-hand-decisions/#position
+Snapshot repair: [starting-hand-decisions #position](https://github.com/nolankido/nolankido.github.io/blob/85c19281d72c3ce0fca9e32caab1e08f046f42be/_source/poker/starting-hand-decisions.html#L17); [readable exhibit](reference-text.md#ref-starting-hand-decisions-position). Live navigation: https://nolankido.com/poker/starting-hand-decisions/#position
 
 ## G-call
 
@@ -548,7 +695,7 @@ The call adds 6 - 2 = 4. The big blind's total contribution becomes 6. The pot t
 - **B:** Adding the posted 2 to the total 6 counts those forced chips twice.
 - **C:** Yes. Subtract the big blind's 2 already paid from the total wager of 6.
 
-Snapshot repair: [first-decisions #chips-owed](https://github.com/nolankido/nolankido.github.io/blob/014428dbcda834f67f2c63c7079d89e955fac84f/_source/poker/first-decisions.html#L28); [readable exhibit](reference-text.md#ref-first-decisions-chips-owed). Live navigation: https://nolankido.com/poker/first-decisions/#chips-owed
+Snapshot repair: [first-decisions #chips-owed](https://github.com/nolankido/nolankido.github.io/blob/85c19281d72c3ce0fca9e32caab1e08f046f42be/_source/poker/first-decisions.html#L28); [readable exhibit](reference-text.md#ref-first-decisions-chips-owed). Live navigation: https://nolankido.com/poker/first-decisions/#chips-owed
 
 ## G-flop
 
@@ -559,7 +706,7 @@ Your current best five are J-J-A-7-2. You have a pair of jacks with an ace kicke
 - **B:** A flush needs five hearts. Only four hearts are available to you now.
 - **C:** The board's jack and your private jack already make a pair, even though you also have a draw.
 
-Snapshot repair: [first-flop-decisions #made-and-drawing](https://github.com/nolankido/nolankido.github.io/blob/014428dbcda834f67f2c63c7079d89e955fac84f/_source/poker/first-flop-decisions.html#L5); [readable exhibit](reference-text.md#ref-first-flop-decisions-made-and-drawing). Live navigation: https://nolankido.com/poker/first-flop-decisions/#made-and-drawing
+Snapshot repair: [first-flop-decisions #made-and-drawing](https://github.com/nolankido/nolankido.github.io/blob/85c19281d72c3ce0fca9e32caab1e08f046f42be/_source/poker/first-flop-decisions.html#L5); [readable exhibit](reference-text.md#ref-first-flop-decisions-made-and-drawing). Live navigation: https://nolankido.com/poker/first-flop-decisions/#made-and-drawing
 
 ## G-raise
 
@@ -570,7 +717,7 @@ The call adds 12 - 4 = 8, making the pot 37. Each remaining player has put in 6 
 - **B:** Yes. Match 12 total after accounting for your 4 already paid on the flop.
 - **C:** The raise is to 12 total, not by another 12 on top of your bet of 4.
 
-Snapshot repair: [first-decisions #chips-owed](https://github.com/nolankido/nolankido.github.io/blob/014428dbcda834f67f2c63c7079d89e955fac84f/_source/poker/first-decisions.html#L28); [readable exhibit](reference-text.md#ref-first-decisions-chips-owed). Live navigation: https://nolankido.com/poker/first-decisions/#chips-owed
+Snapshot repair: [first-decisions #chips-owed](https://github.com/nolankido/nolankido.github.io/blob/85c19281d72c3ce0fca9e32caab1e08f046f42be/_source/poker/first-decisions.html#L28); [readable exhibit](reference-text.md#ref-first-decisions-chips-owed). Live navigation: https://nolankido.com/poker/first-decisions/#chips-owed
 
 ## G-river
 
@@ -583,7 +730,7 @@ Your best five are J-J-A-9-7. The flush did not arrive, but your pair remains. A
 
 Optional after stage 4: if a call ends this heads-up cash-game hand, 10 / 57 is about 17.54%. With no fees or side pots this prices a call in chips; it does not measure your hand's equity or prove that calling is correct.
 
-Snapshot repair: [turn-and-river-decisions #river-reset](https://github.com/nolankido/nolankido.github.io/blob/014428dbcda834f67f2c63c7079d89e955fac84f/_source/poker/turn-and-river-decisions.html#L12); [readable exhibit](reference-text.md#ref-turn-and-river-decisions-river-reset). Live navigation: https://nolankido.com/poker/turn-and-river-decisions/#river-reset
+Snapshot repair: [turn-and-river-decisions #river-reset](https://github.com/nolankido/nolankido.github.io/blob/85c19281d72c3ce0fca9e32caab1e08f046f42be/_source/poker/turn-and-river-decisions.html#L12); [readable exhibit](reference-text.md#ref-turn-and-river-decisions-river-reset). Live navigation: https://nolankido.com/poker/turn-and-river-decisions/#river-reset
 
 ## G-showdown
 
@@ -594,7 +741,7 @@ Your J-J-A-9-7 beats the opponent's J-J-Q-9-7 because the ace kicker outranks th
 - **B:** You receive 57, but 28 of it is your own earlier contribution. The net gain is 29.
 - **C:** One ending does not compare your choices against the alternatives or validate an assumed range.
 
-Snapshot repair: [ranges-for-beginners #one-reveal](https://github.com/nolankido/nolankido.github.io/blob/014428dbcda834f67f2c63c7079d89e955fac84f/_source/poker/ranges-for-beginners.html#L46); [readable exhibit](reference-text.md#ref-ranges-for-beginners-one-reveal). Live navigation: https://nolankido.com/poker/ranges-for-beginners/#one-reveal
+Snapshot repair: [ranges-for-beginners #one-reveal](https://github.com/nolankido/nolankido.github.io/blob/85c19281d72c3ce0fca9e32caab1e08f046f42be/_source/poker/ranges-for-beginners.html#L46); [readable exhibit](reference-text.md#ref-ranges-for-beginners-one-reveal). Live navigation: https://nolankido.com/poker/ranges-for-beginners/#one-reveal
 
 ## Independent recomputation from structured fields
 
