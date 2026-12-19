@@ -147,19 +147,20 @@ class ConsistentTournamentPayoutTests(unittest.TestCase):
         pages = json.loads(read("_source/pages.json"))
         record = next(p for p in pages if p["path"] == ROUTE)
         self.assertEqual((record["date"], record["updated"]),
-                         ("2026-11-15", "2026-11-20"))
+                         ("2026-11-15", "2026-12-19"))
         self.assertIn('"datePublished": "2026-11-15"', self.public)
-        self.assertIn('"dateModified": "2026-11-20"', self.public)
+        self.assertIn('"dateModified": "2026-12-19"', self.public)
         self.assertIn('article:published_time" content="2026-11-15"', self.public)
-        self.assertIn('article:modified_time" content="2026-11-20"', self.public)
-        self.assertIn("About 12 min read", self.public)
+        self.assertIn('article:modified_time" content="2026-12-19"', self.public)
+        self.assertIn("About 13 min read", self.public)
         self.assertIn('datetime="2026-11-15"', self.source)
         self.assertIn('datetime="2026-11-20"', self.source)
+        self.assertIn('datetime="2026-12-19"', self.source)
         sitemap = ET.fromstring(read("sitemap.xml"))
         row = [x for x in sitemap if x.findtext("{*}loc") ==
                "https://nolankido.com" + ROUTE]
         self.assertEqual(len(row), 1)
-        self.assertEqual(row[0].findtext("{*}lastmod"), "2026-11-20")
+        self.assertEqual(row[0].findtext("{*}lastmod"), "2026-12-19")
         feed = read("poker/feed.xml")
         self.assertIn("<pubDate>Sun, 15 Nov 2026 00:00:00 GMT</pubDate>", feed)
 
