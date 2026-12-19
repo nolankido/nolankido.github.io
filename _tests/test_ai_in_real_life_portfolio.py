@@ -1,5 +1,6 @@
 """Regressions for the public AI in Real Life portfolio."""
 import json
+import re
 import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -13,6 +14,21 @@ def read(path):
     return (ROOT / path).read_text(encoding="utf-8")
 
 class AIRealLifeTests(unittest.TestCase):
+    def test_exercises_before_dinner_and_project_history(self):
+        page = read("ai-in-real-life/index.html")
+        opening = page.split('aria-label="Everyday AI exercises"', 1)[1].split("</nav>", 1)[0]
+        self.assertLess(page.index(opening), page.index('id="real-life-intro-title"'))
+        links = re.findall(r'href="([^"]+)"', opening)
+        self.assertEqual(links, [
+            "#dinner-plan-check",
+            "/technology/check-ai-summary/#email-summary",
+            "/technology/organize-public-notes/#notes-practice",
+        ])
+        for link in links:
+            route, anchor = link.split("#")
+            target = read(route.lstrip("/") + "index.html") if route else page
+            self.assertEqual(target.count(f'id="{anchor}"'), 1)
+
     def test_source_and_manifest(self):
         pages = json.loads(read("_source/pages.json"))
         matches = [p for p in pages if p.get("id") == "ai-in-real-life" or p.get("path") == "/ai-in-real-life/"]
@@ -20,7 +36,7 @@ class AIRealLifeTests(unittest.TestCase):
         record = matches[0]
         self.assertEqual(record["source"], "ai-in-real-life.html")
         self.assertEqual(record["section"], "technology")
-        self.assertEqual(record["updated"], "2026-12-18")
+        self.assertEqual(record["updated"], "2026-12-19")
         self.assertNotIn("date", record)
         self.assertFalse(record.get("noindex"))
         self.assertFalse(record.get("evidence_article"))
