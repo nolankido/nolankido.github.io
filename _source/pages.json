@@ -903,15 +903,15 @@
     "id": "poker-evaluating-poker-advice",
     "path": "/poker/evaluating-poker-advice/",
     "title": "Read poker advice without borrowing its certainty.",
-    "seo_title": "How to Evaluate Poker Solver Advice & Charts | Nolan Kido",
-    "description": "Evaluate poker solver charts, videos and tournament advice. Check a 10 BB bubble example where chip pot odds and modeled ICM prize equity differ, and audit an AI answer about the call.",
+    "seo_title": "How to Check AI Poker Advice and Solver Charts | Nolan Kido",
+    "description": "Compare two NolanPoker A-K hands to see when a solver chart fits. Check AI poker advice, test a 10 BB bubble call and download a free study worksheet.",
     "kicker": "Poker / Study resources",
     "source": "poker/evaluating-poker-advice.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-11-19",
+    "updated": "2026-12-19",
     "poker_guide": true,
-    "revision": "Linked the independently reproducible four-player bubble example to a new AI-answer claim audit while preserving chip-price, classic-ICM and unknown-hand boundaries."
+    "revision": "Added a comparison of two A-K decisions and a worksheet for checking AI advice against the actions available in a hand."
   },
   {
     "id": "poker-live-tournament-guide",

@@ -83,6 +83,23 @@ class PokerSolverFitTests(unittest.TestCase):
         cls.source = (ROOT / '_source/poker/evaluating-poker-advice.html').read_text()
         cls.public = (ROOT / 'poker/evaluating-poker-advice/index.html').read_text()
 
+    def test_ace_king_exercise_tracks_the_two_decisions(self):
+        hub = (ROOT / 'poker/index.html').read_text()
+        self.assertIn(ROUTE + '#ace-king-advice', Nodes(hub).links)
+        section = self.public.split('id="ace-king-advice"', 1)[1].split('<h2', 1)[0]
+        for slug, anchor, evidence in (
+                ('portland-meadows-standoff', 'standoff-second-decision', 'both all-in players covered'),
+                ('reserve-day-1', 'reserve-ak-action', 'cutoff moved all-in')):
+            route = '/poker/episodes/' + slug + '/'
+            self.assertIn(route + '#' + anchor, Nodes(section).links)
+            record = (ROOT / route.strip('/') / 'index.html').read_text()
+            self.assertIn(evidence, record.split('id="' + anchor + '"')[1].split('</section>')[0])
+        self.assertIn(f'61,000 − 15,000 = {61000 - 15000:,}', section)
+        self.assertIn('Only at the Reserve.', section)
+        self.assertIn('never win the whole pot uncontested', section)
+        self.assertIn('fictional AI answer', section)
+        self.assertIn('who can still act?', (ROOT / 'downloads/poker-resource-check.md').read_text())
+
     def test_one_direct_answer_and_old_guide_anchors(self):
         for html in (self.source, self.public):
             with self.subTest(public=html is self.public):
@@ -122,21 +139,21 @@ class PokerSolverFitTests(unittest.TestCase):
                 self.assertEqual(Nodes((ROOT / path).read_text()).links.count(target), 1)
         manifest = json.loads((ROOT / '_source/pages.json').read_text())
         record = next(p for p in manifest if p['path'] == ROUTE)
-        self.assertEqual((record['date'], record['updated']), ('2026-10-08', '2026-11-19'))
-        self.assertIn('How to Evaluate Poker Solver Advice', record['seo_title'])
-        self.assertIn('10 BB bubble example', record['description'])
+        self.assertEqual((record['date'], record['updated']), ('2026-10-08', '2026-12-19'))
+        self.assertIn('How to Check AI Poker Advice and Solver Charts', record['seo_title'])
+        self.assertIn('10 BB bubble call', record['description'])
         self.assertIn('<link rel="canonical" href="' + URL + '">', self.public)
         schemas = [json.loads(s) for s in re.findall(
             r'<script type="application/ld\+json">(.*?)</script>', self.public, re.S)]
         self.assertNotIn('FAQPage', [x.get('@type') for x in schemas])
         article = next(x for x in schemas if x.get('@type') == 'Article')
         self.assertEqual(article['datePublished'], '2026-10-08')
-        self.assertEqual(article['dateModified'], '2026-11-19')
+        self.assertEqual(article['dateModified'], '2026-12-19')
         self.assertEqual(article['author']['@id'], 'https://nolankido.com/about/#nolan-kido')
         sitemap = ET.fromstring((ROOT / 'sitemap.xml').read_text())
         matches = [x for x in sitemap if x.findtext('{*}loc') == URL]
         self.assertEqual(len(matches), 1)
-        self.assertEqual(matches[0].findtext('{*}lastmod'), '2026-11-19')
+        self.assertEqual(matches[0].findtext('{*}lastmod'), '2026-12-19')
 
     def test_negative_mutations_catch_unjustified_solver_verdicts(self):
         source = self.source
