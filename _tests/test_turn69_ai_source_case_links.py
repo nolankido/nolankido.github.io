@@ -30,7 +30,7 @@ ROUTES = {
         "published_date": "2026-10-27",
     },
 }
-UPDATED = {"summary": "2026-12-17", "notes": "2026-12-18"}
+UPDATED = {"summary": "2026-12-19", "notes": "2026-12-18"}
 URL = "https://nolankido.com"
 
 
@@ -135,6 +135,21 @@ class Turn69SourceCaseLinks(unittest.TestCase):
                      "Leave unconfirmed fields blank", 'href="#summary-worksheet"'):
             self.assertIn(text, example)
         self.assertIn('id="email-summary-prompt"', example)
+
+    def test_changed_date_does_not_confirm_a_new_time(self):
+        from datetime import date
+        self.assertEqual(date(2027, 5, 7).weekday(), 4)
+        self.assertEqual(date(2027, 5, 9).weekday(), 6)
+        for page in self.texts["summary"].values():
+            self.assertEqual(page.count('id="email-date-change"'), 1)
+            case = page.split('id="email-date-change"', 1)[1].split('id="email-summary-prompt"', 1)[0]
+            thread, answer = case.split('id="email-date-answer"')
+            self.assertIn("Sunday, May 9 works. I’ll check whether I can make 11.", thread)
+            before, after = answer.split("Yes, 11 a.m. Sunday works for me.")
+            for phrase in ("Remove Saturday’s event", "Personal reminder", "Leave it blank",
+                           "Storage unit, 12 Oak Lane", "only to Saturday"):
+                self.assertIn(phrase, before)
+            self.assertIn("Sunday, May 9, 2027 at 11 a.m. at the storage unit, 12 Oak Lane", after)
 
     def test_original_guides_keep_their_content_and_evidence_status(self):
         summary = self.texts["summary"]["source"]
