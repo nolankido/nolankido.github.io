@@ -1424,14 +1424,14 @@
     "section": "technology",
     "path": "/technology/should-i-use-ai/",
     "title": "Should I use AI for this task?",
-    "seo_title": "Should I Use AI? Task Decision Guide & Checklist | Nolan Kido",
-    "description": "Decide whether to use AI with six questions. Check email privacy, try a prompt that keeps messages private and save your completed checklist.",
+    "seo_title": "Should I Use AI for This Task? Six Questions | Nolan Kido",
+    "description": "Decide when to use AI, choose a simpler tool or pause. Try a six-question checklist with poker hand review and email privacy examples.",
     "kicker": "Technology / A decision guide",
     "source": "technology/should-i-use-ai.html",
     "date": "2026-10-12",
     "worked_guide": true,
-    "updated": "2026-12-17",
-    "revision": "Added a fictional email privacy exercise and a calendar prompt that works without sharing the thread."
+    "updated": "2026-12-19",
+    "revision": "Added a poker study example comparing an AI draft, a pot odds calculation and a private hand history."
   },
   {
     "id": "ai-answer-review",
