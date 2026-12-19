@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "_scripts"))
 
 ROUTE = "/technology/ai-website-visibility/"
 ORIGIN = "https://nolankido.com"
-DATE = "2026-12-15"
+DATE = "2026-12-19"
 FOLLOWUP = "site-visibility-followup"
 TARGETS = (
     ("/sitemap.xml", None),
@@ -185,7 +185,7 @@ class Turn70VisibilityStatus(unittest.TestCase):
         self.assertEqual(rows[0].findtext("{*}lastmod"), DATE)
 
     def test_existing_reading_estimate_and_metadata_stay_in_scope(self):
-        self.assertEqual(self.page.count("About 17 min read"), 1)
+        self.assertEqual(self.page.count("About 19 min read"), 1)
         self.assertEqual(self.source.count('class="small-copy ' + FOLLOWUP + '"'), 1)
         self.assertEqual(self.page.count('class="small-copy ' + FOLLOWUP + '"'), 1)
         self.assertEqual(self.page.count('<link rel="canonical" href="' +

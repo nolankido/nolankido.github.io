@@ -81,7 +81,7 @@ class TechnologyCaseRouteTests(unittest.TestCase):
         manifest = json.loads((ROOT / "_source/pages.json").read_text())
         dates = {page["path"]: page.get("updated", page.get("date")) for page in manifest}
         self.assertEqual(dates["/technology/"], "2026-12-18")
-        self.assertEqual(dates[VISIBILITY], "2026-12-15")
+        self.assertEqual(dates[VISIBILITY], "2026-12-19")
         self.assertEqual(dates[VERIFICATION], "2026-11-18")
         sitemap = ET.fromstring((ROOT / "sitemap.xml").read_text())
         modified = {item.findtext("{*}loc"): item.findtext("{*}lastmod") for item in sitemap}
