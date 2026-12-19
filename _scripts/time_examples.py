@@ -13,6 +13,17 @@ BEGIN = '<!-- Editable time examples: start -->'
 END = '<!-- Editable time examples: end -->'
 
 
+def break_even_summary():
+    return (
+        '<p class="evidence-note" id="ai-break-even">'
+        'Fictional example with 75 minutes of setup and upkeep. '
+        '<strong>At 7 minutes of review, five summaries break even. Six save 15 minutes.</strong> '
+        'At 22 minutes of review each, AI never breaks even.</p>'
+        '<p><a href="#time-workspace">Calculate your time savings</a> · '
+        '<a href="#setup-payback">Try both scenarios</a></p>'
+    )
+
+
 def marked(text):
     return BEGIN + text + END
 

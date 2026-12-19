@@ -271,6 +271,8 @@ def build_outputs() -> dict[Path, str]:
             heading = ''
             heading += poker_topics.breadcrumb(p, topics)
             heading += f'<p class="page-kicker">{text(p["kicker"])}</p><h1 class="page-title">{text(p["title"])}</h1>'
+            if p['id'] == 'ai-time-savings':
+                heading += time_examples.break_even_summary()
             if p.get('note'):
                 heading += f'<p class="note-meta">Published <time datetime="{p["date"]}">{date_label(p["date"])}</time> · <a href="/about/">Nolan Kido</a> · About {poker_library.minutes(body)} min read</p>'
                 heading += '<p class="essay-context"><a href="#about-this-essay">AI-assisted essay</a></p>'
