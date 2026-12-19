@@ -84,7 +84,7 @@ class BrowserFocusContractTests(unittest.TestCase):
             with self.subTest(file=target):
                 page = target.read_text(encoding="utf-8")
                 self.assertEqual(page.count('href="' + expected + '"'), 1)
-                modified = "2026-12-07" if "standoff" in str(target) else "2026-11-20"
+                modified = "2026-12-19" if "standoff" in str(target) else "2026-11-20"
                 self.assertIn(f'article:modified_time" content="{modified}"', page)
                 self.assertNotIn("—", page)
         for page in ("poker/index.html", "poker/library/index.html"):
