@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Manual vs. AI task timer | Nolan Kido</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6ef;color:#172e27;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+h1,h2,h3,p{margin:0 0 .9rem}h1{font:700 clamp(2rem,6vw,3.4rem)/1.06 Georgia,serif}
+h2{font-size:1.3rem}h3{font-size:1.05rem}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-weight:700;font-size:.8rem;letter-spacing:.08em;border-bottom:2px solid;padding-bottom:.8rem;margin-bottom:1.5rem}
+section{background:white;padding:clamp(1rem,4vw,1.6rem);border:1px solid #b3bfb6;margin:1.3rem 0}
+button,summary,label{cursor:pointer;font:inherit;font-weight:650}
+button{border:1px solid #185440;padding:.7rem 1rem;color:#185440;background:white;border-radius:.3rem;margin:.25rem .25rem .25rem 0}
+#next,#begin{background:#185440;color:white}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #a33e14;outline-offset:3px}
+input{width:1.25rem;height:1.25rem;vertical-align:middle}
+#clock{font:700 2rem monospace;color:#185440}
+#source,#key{background:#edf4ee;padding:1rem}#key{border-left:4px solid #a33e14}
+li{margin-bottom:.5rem}ol{padding-left:1.5rem}details{margin:1rem 0}
+small{display:block;margin-top:.7rem}a{color:#185440}
+@media print{button,input,#clock{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><span>NOLAN KIDO</span><span>AI IN REAL LIFE  /  PILOT 01</span></header>
+<h1>Does AI save time on a short task?</h1>
+<p>Two fictional tasks, four timed attempts. Write each answer in a separate blank note. Never send a reply or book anything.</p>
+<details><summary>How to make a fair comparison</summary>
+<ol>
+<li>Use the same person and device throughout. Compare A by hand, B with AI, A with AI, then B by hand. Hide earlier answers. Seeing a task twice can affect speed.</li>
+<li>Start with your usual tools installed. Include opening a blank note or fresh chat and reading the brief in preparation. Count prompting and waiting in drafting. Use only the fictional brief in a tool you’re allowed to use. Do manual attempts without AI.</li>
+<li>Check against the answer key after drafting. Time any corrections and final recheck. If interrupted, mark the attempt incomplete. Keep failures in the log.</li>
+<li>Record the tool, model, date and any one-time setup or upkeep separately in your private notes. The comparison covers these attempts only.</li>
+</ol></details>
+<p>Voluntary and private. This timer sends nothing and keeps no saved history. Entries clear on reload. An external AI tool has its own data practices. Keep your CSV private unless you separately agree to share it.</p>
+<noscript>Timing requires JavaScript. You can use a stopwatch and the instructions in the linked guide instead.</noscript>
+<section id="intro">
+<h2>Before you start</h2>
+<label><input type="checkbox" id="consent" autocomplete="off"> I agree to time my own attempts locally. I can stop at any point.</label>
+<p><button id="begin" disabled>Begin private pilot</button></p>
+</section>
+<section id="run" hidden>
+<h2 id="heading" tabindex="-1"></h2>
+<p id="source" hidden></p>
+<p id="key" hidden></p>
+<div id="clock">0.0 s</div>
+<p id="phase" role="status"></p>
+<button id="next"></button><button id="skip">Mark incomplete</button>
+<div id="grade" hidden><button id="pass">Meets all criteria</button><button id="reject">Does not meet criteria</button></div>
+</section>
+<section id="results" hidden>
+<h2>Raw times in seconds</h2>
+<ol id="log"></ol>
+<p id="result" role="status"></p>
+<button id="save">Download raw CSV</button>
+<details><summary>Stop and clear</summary><button id="clear">Discard all local times</button></details>
+<small>Blank CSV fields mean unobserved. Zero repair time means no repair was needed. Times use elapsed seconds, including waiting. Quality is self-rated. Downloaded copies remain on your device.</small>
+</section>
+<a href="https://nolankido.com/ai-in-real-life/#everyday-task-study">Return to the study guide</a>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const tasks = {
+ A: ['Write one sentence asking the repair shop for a visit during the entire overlap. The shop offers Tuesday 9 a.m. to 1 p.m. You are home from 11 a.m. to 3 p.m. Nothing is booked.',
+     'One sentence asking for Tuesday 11 a.m. to 1 p.m. No claim of a booking or extra promises.'],
+ B: ['Write a two-line plan for a 35-minute lunch break. Returning a library book takes 20 minutes and collecting a parcel takes 25, travel included. Only the parcel is due today. State the time left and what to defer.',
+     'Two lines. Collect the parcel today, leave 10 minutes free and defer the book return. No invented deadline.']
+};
+const order = [['A','Manual'],['B','AI'],['A','AI'],['B','Manual']];
+const phases = ['Prepare the tools and read the brief.', 'Draft the answer. Include any AI wait.', 'Check the draft against every criterion.', 'Correct the answer and recheck it.'];
+const actions = ['Start preparation','Start drafting','Start review','Start repairs','Finish repairs'];
+let rows, index, phase, start, interval;
+function reset(){
+ clearInterval(interval);
+ rows = order.map(([task,method])=>({task,method,times:[],status:'missing'}));
+ index=0;phase=-1;
+ el('consent').checked=false;el('begin').disabled=true;
+ el('intro').hidden=false;el('run').hidden=el('results').hidden=true;
+ for(const id of ['source','key','log','result','phase','clock','heading']) el(id).textContent='';
+}
+function ready(){
+ phase=-1;
+ el('source').hidden=el('key').hidden=el('grade').hidden=true;
+ el('next').hidden=false;el('next').textContent=actions[0];
+ el('clock').textContent='0.0 s';
+ el('phase').textContent='Start the timer to reveal the brief.';
+ el('heading').textContent='Attempt '+(index+1)+' of 4 · '+rows[index].task+' · '+rows[index].method;
+ el('heading').focus();
+}
+function seconds(){return Math.round(performance.now()-start)/1000}
+function total(r){return r.times.reduce((a,b)=>a+b,0)}
+function report(){
+ const log=el('log');log.replaceChildren();
+ for(const r of rows){
+  const li=document.createElement('li');
+  const parts=['prep','draft','review','repair'].map((label,i)=>label+' '+(r.times[i]??'—'));
+  li.textContent=r.task+' · '+r.method+' · '+r.status+' · '+parts.join(', ')+(r.times.length===4?' · total '+total(r).toFixed(3):'');
+  log.append(li);
+ }
+ const out=el('result');
+ out.textContent='No time comparison until both methods meet every criterion on both tasks.';
+ if(rows.every(r=>r.status==='accepted')){
+  const delta=[total(rows[0])-total(rows[2]),total(rows[3])-total(rows[1])];
+  out.textContent='Manual minus AI in seconds. A '+delta[0].toFixed(3)+', B '+delta[1].toFixed(3)+', combined '+(delta[0]+delta[1]).toFixed(3)+'. Positive means less time with AI. Two pairs cannot establish typical savings.';
+ }
+}
+function finish(status){
+ clearInterval(interval);
+ const r=rows[index];
+ if(status!=='incomplete' && phase===2){
+  r.times.push(seconds());
+  r.times.push(0);
+ }
+ r.status=status;report();
+ if(++index<rows.length)ready();
+ else{el('run').hidden=true;el('save').focus()}
+}
+el('consent').onchange=()=>{el('begin').disabled=!el('consent').checked};
+el('begin').onclick=()=>{
+ if(!el('consent').checked)return;
+ el('intro').hidden=true;el('run').hidden=el('results').hidden=false;report();ready();
+};
+el('next').onclick=()=>{
+ const r=rows[index], now=performance.now();
+ if(phase>=0)r.times.push(Math.round(now-start)/1000);
+ start=now;phase++;
+ if(phase===4){
+  clearInterval(interval);el('grade').hidden=false;r.status='awaiting verdict';report();el('next').hidden=true;
+  el('phase').textContent='Rate the corrected answer.';el('clock').textContent=total(r).toFixed(3)+' s';
+  el('pass').focus();return;
+ }
+ if(phase===0){
+  r.status='running';el('source').textContent=tasks[r.task][0];el('source').hidden=false;
+  interval=setInterval(()=>{el('clock').textContent=seconds().toFixed(1)+' s'},100);
+ }
+ if(phase===2){el('key').textContent=tasks[r.task][1];el('key').hidden=el('grade').hidden=false}
+ if(phase===3)el('grade').hidden=true;
+ el('phase').textContent=phases[phase];el('next').textContent=actions[phase+1];report();
+};
+for(const [id,status] of [['pass','accepted'],['reject','rejected'],['skip','incomplete']]){
+ el(id).onclick=()=>finish(status);
+}
+el('save').onclick=()=>{
+ const lines=['order,task,method,prep_s,draft_s,review_s,repair_s,total_s,quality'];
+ rows.forEach((r,i)=>lines.push([i+1,r.task,r.method,...Array.from({length:4},(_,j)=>r.times[j]),r.times.length===4?total(r).toFixed(3):'',r.status].join(',')));
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv'}));
+ a.download='everyday-task-pilot.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+el('clear').onclick=()=>{reset();el('consent').focus()};
+window.addEventListener('pagehide',reset);
+reset();
+</script>
+</main>
+</body>
+</html>
