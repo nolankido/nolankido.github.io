@@ -60,3 +60,10 @@ html { scroll-behavior:auto; }
   .progress-state-print { display:block; }
   .progress-next { background:white; }
 }
+
+#course-progress [data-save-lesson] { display:none; }
+#course-progress h3:target + .progress-pause [data-save-lesson]:not([hidden]) {
+  display:block; background:var(--basalt); color:var(--paper-light); font-weight:600;
+}
+#progress-return-note { display:none; }
+.resume-choice:has(#progress-resume:target) #progress-return-note:not([hidden]) { display:block; margin-bottom:8px; }

@@ -361,6 +361,10 @@ class PokerCourseTests(unittest.TestCase):
                 visit = index // 2
                 self.assertIn(f'Visit {visit + 1} of 4', pace)
                 budget = minutes[visit] if route == checkpoint else minutes[visit] // 2
+                short = meta.find("span/a/strong")
+                label = "Hand A" if route == checkpoint else "Short lesson"
+                self.assertEqual(short.text, f"{label} · {budget} min")
+                self.assertIn("Including optional reading", "".join(meta.itertext()))
                 self.assertIn(f'Allow {budget} minutes', pace)
                 end = page.find('.//p[@class="course-visit-end"]')
                 if index % 2:

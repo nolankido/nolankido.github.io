@@ -529,7 +529,7 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
                          + break_even_example(36, 12))
     revised = date.fromisoformat(updated)
     stamp = f'{revised:%B} {revised.day}, {revised.year}'
-    return ('<p class="course-lesson-intro">Read the idea and worked example. Save about half your time to explain the new situation and check your answer.</p>'
+    return ('<p class="course-lesson-intro">Read the idea and example. Explain the new situation and check your answer. Then move on or use the optional reference below.</p>'
             '<details class="poker-details" id="course-lesson-terms" data-reading-optional="true">'
             '<summary>Quick definitions · ' + escape(', '.join(terms)) + '</summary>'
             '<div><dl>' + glossary + '</dl></div></details>'
@@ -550,6 +550,6 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '<p class="course-lesson-recall"><strong>Before you move on:</strong> ' + escape(lesson['recall']) + ' If that is still difficult, use the repair link or pause and return. Your explanation stays with you.</p>'
             + pause +
             '<nav class="course-lesson-next" aria-label="Continue from the short lesson"><a class="button" href="' + escape(next_route, quote=True) + '">' + escape(next_label) + '</a>'
-            '<a href="' + escape(study_link, quote=True) + '">Pause at this lesson · Set your place in the Study Desk</a></nav>'
+            '<a href="' + escape(study_link, quote=True) + '">Pause at this lesson · Open the Study Desk</a></nav>'
             '<details class="poker-details course-lesson-options"><summary>Optional practice and reference links</summary><div><p><a href="#lesson-reference">Read the full explanation</a></p>' + optional + '</div></details>'
             '<p class="editorial-note">Updated ' + stamp + ': ' + escape(revision) + ' Prepared with AI assistance. All scenes are fictional teaching examples. This is a self-check, not a skill score or betting recommendation.</p>')

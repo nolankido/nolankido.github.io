@@ -653,6 +653,61 @@ def check_visit_plans(browser, origin, errors, report):
             context.close()
 
 
+def check_quick_save(browser, origin, errors, report):
+    report['quick_saves'] = 0
+    for number, lesson in enumerate(LESSONS, 1):
+        context, page = local_context(browser, errors, 320 if number % 2 else 1280)
+        try:
+            if number % 2:
+                page.set_viewport_size({'width': 320, 'height': 568})
+            task = 'read:' + lesson
+            page.goto(origin + expected_url(task))
+            enter(page, page.locator('.course-lesson-next a[href*="progress-title"]'))
+            expect(page).to_have_url(origin + ROUTE + '#progress-title-' + lesson)
+            quick = page.locator('[data-save-lesson]:visible')
+            expect(quick).to_have_count(1)
+            expect(quick).to_be_in_viewport()
+            assert stored(page) is None
+            enter(page, quick)
+            saved = stored(page)
+            assert saved['next'] == task
+            note = page.locator('#pause-note-' + lesson)
+            expect(note).to_contain_text(f'Lesson {number} is saved')
+            expect(note).to_be_focused()
+            page.close()
+            page = context.new_page()
+            watch_errors(page, errors)
+            page.goto(origin + '/poker/free-poker-learning-path/')
+            enter(page, page.get_by_role('link', name='Resume in the Study Desk'))
+            expect(page.locator('#progress-return-note')).to_be_visible()
+            expect(page.locator('#progress-return-note')).to_contain_text('Saved in this browser')
+            expect(page.locator('#progress-resume')).to_have_attribute('href', expected_url(task))
+            assert_state(page, saved)
+            report['quick_saves'] += 1
+        finally:
+            context.close()
+
+    for fault in ('get', 'set', 'other-tab'):
+        context, page = local_context(browser, errors, 320)
+        try:
+            page.goto(origin + ROUTE + '#progress-title-' + LESSONS[1])
+            quick = page.locator('[data-save-lesson]:visible')
+            expect(quick).to_be_visible()
+            original = None
+            if fault == 'other-tab':
+                original = state(page)
+                page.evaluate('args => __progressTest.put(...args)', [KEY, json_text(original)])
+            else:
+                page.evaluate('fault => __progressTest.storageFault = fault', fault)
+            enter(page, quick)
+            page.evaluate('__progressTest.storageFault = ""')
+            assert stored(page) == original
+            if not original:
+                expect(page.locator('#pause-note-' + LESSONS[1])).to_contain_text('Could not save')
+        finally:
+            context.close()
+
+
 def check_lesson_pause(browser, origin, errors, report):
     lesson = LESSONS[2]
     lesson_url = origin + expected_url('read:' + lesson)
@@ -680,7 +735,7 @@ def check_lesson_pause(browser, origin, errors, report):
             prompt = heading.locator('..').locator('[data-pause-note]')
             expect(prompt).to_be_in_viewport()
             expect(prompt).to_contain_text('replace your saved next task' if saving else 'Saving is off')
-            button = heading.locator('..').get_by_role('button', name='Choose Lesson 3 as my next task')
+            button = heading.locator('..').get_by_role('button', name='Choose Lesson 3 as my next task' if saving else 'Use Lesson 3 for this tab only')
             expect(button).to_be_in_viewport()
             enter(page, button)
             selected = {**initial, 'next': 'read:' + lesson}
@@ -1775,6 +1830,7 @@ def main():
             try:
                 check_ui(browser, origin, errors, report, shots)
                 check_navigation(browser, origin, errors, report)
+                check_quick_save(browser, origin, errors, report)
                 check_lesson_pause(browser, origin, errors, report)
                 check_visit_plans(browser, origin, errors, report)
                 check_hand_b_plan(browser, origin, errors, report)

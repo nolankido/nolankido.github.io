@@ -178,7 +178,7 @@ def lesson_support(page, body, root):
            f'<p>Close the explanation and try this from memory: {escape(lesson["recall"])}</p>'
            f'<p>Compare your reason with <a href="{lesson["practice"]}">a fresh practice situation</a>. If a part is unclear, use its repair link and return later.</p>'
            f'<nav aria-label="Continue the six-stage course"><a class="button" href="{next_route}">{escape(next_label)}</a>'
-           f'<a href="{study_link}">Pause at this lesson · Set your place in the Study Desk</a><a href="{prev_route}">Previous stage or course overview</a>'
+           f'<a href="{study_link}">Pause at this lesson · Open the Study Desk</a><a href="{prev_route}">Previous stage or course overview</a>'
            f'<a href="{ROUTE}#beginner-practice">Six-stage map</a></nav></aside>')
     anchor = '<nav class="article-navigation"'
     if body.count(anchor) != 1:
@@ -452,9 +452,15 @@ def chip_comparison(match):
 def entry(page, header, body):
     """Keep the short route and its single start button ahead of the full-page estimate."""
     reading_link = '<a href="/poker/library/#reading-times">'
-    if page['path'] == poker_final_hands.ROUTE or any(
+    def timing(source, label, anchor):
+        short = f'<span><a href="#{anchor}"><strong>{label}</strong></a></span>'
+        return source.replace('<span>' + reading_link, short + '<span>Including optional reading · Full page · ' + reading_link, 1)
+
+    if page['path'] == poker_final_hands.ROUTE:
+        return timing(header, f'Hand A · {poker_final_hands.HAND_A_MINUTES} min', 'course-hand'), body
+    if any(
             page['path'] == f'/poker/{slug}/' for slug, _ in LESSONS):
-        return header.replace(reading_link, 'Full page · ' + reading_link, 1), body
+        return timing(header, f'Short lesson · {LESSON_MINUTES} min', 'course-first-pass-title'), body
     if page['path'] != ROUTE:
         return header, body
     start, end = '<!-- Course entrance -->', '<!-- End course entrance -->'
@@ -473,13 +479,13 @@ def entry(page, header, body):
     )
     syllabus = ('<nav class="course-syllabus" aria-label="Course lessons">'
                 '<p>Core course</p><div class="course-syllabus-note">'
-                f'Allow {LESSON_MINUTES} minutes per short lesson and {poker_final_hands.HAND_A_MINUTES} minutes for Hand A. '
-                'Longer readings and extra practice are optional.</div><ol>' + rows + '</ol>'
+                f'{len(LESSONS)} short lessons × {LESSON_MINUTES} min + Hand A ({poker_final_hands.HAND_A_MINUTES} min). '
+                'The opening activity adds 5 min. Extra reading and practice are optional.</div><ol>' + rows + '</ol>'
                 '<a class="course-syllabus-finish" href="/poker/beginner-checkpoint/#course-hand">'
                 'Finish with Hand A <span aria-hidden="true">→</span></a></nav>')
     title, _, meta = header.partition('</h1>')
     title = title.replace('<h1 ', '<div class="course-welcome"><div><h1 ', 1)
-    meta = meta.replace(reading_link, 'Full page · ' + reading_link, 1)
+    meta = meta.replace(reading_link, 'Including optional reading · Full page · ' + reading_link, 1)
     return title + '</h1>' + intro + visit_plan() + '</div>' + syllabus + '</div>' + meta, before + after
 
 
