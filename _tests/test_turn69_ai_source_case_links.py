@@ -30,7 +30,7 @@ ROUTES = {
         "published_date": "2026-10-27",
     },
 }
-UPDATED = {"summary": "2026-12-19", "notes": "2026-12-18"}
+UPDATED = {"summary": "2026-12-19", "notes": "2026-12-19"}
 URL = "https://nolankido.com"
 
 
@@ -150,6 +150,22 @@ class Turn69SourceCaseLinks(unittest.TestCase):
                            "Storage unit, 12 Oak Lane", "only to Saturday"):
                 self.assertIn(phrase, before)
             self.assertIn("Sunday, May 9, 2027 at 11 a.m. at the storage unit, 12 Oak Lane", after)
+
+    def test_notes_routes_distinguish_prompt_paper_and_tools(self):
+        ai = '/technology/organize-public-notes/'
+        paper = '/living-well/scattered-notes-to-next-step/'
+        tools = '/living-well/tasks/organize-notes/'
+        for path, title in [(ai, 'Organize Notes with AI'), (paper, 'Sort Personal Notes by Hand'),
+                            (tools, 'Choose a note-taking app')]:
+            page = (ROOT / path.strip('/') / 'index.html').read_text()
+            self.assertIn('<title>' + title, page)
+            self.assertIn(f'<link rel="canonical" href="https://nolankido.com{path}">', page)
+            self.assertNotIn('noindex', page)
+            self.assertNotIn('http-equiv="refresh"', page)
+            for route, fragment in [(ai, '#notes-prompt'), (paper, '#part-2'), (tools, '')]:
+                if route != path:
+                    self.assertIn(f'href="{route}{fragment}"', page)
+        self.assertEqual(self.texts['notes']['published'].count('id="notes-prompt"'), 1)
 
     def test_original_guides_keep_their_content_and_evidence_status(self):
         summary = self.texts["summary"]["source"]
