@@ -241,6 +241,58 @@ def course_menu(browser, origin, errors, report):
             ctx.close()
 
 
+def phone_walkthrough(page, origin):
+    """Stay in one tab through mistakes, the six short lessons and Hand A."""
+    page.goto(origin + ROUTE)
+    page.locator('.course-entry-actions .button').tap()
+    for i, step in enumerate(page.locator('.starter-step').all()):
+        step.locator(':scope > details:not([data-match]) > summary').first.tap()
+        step.locator('[data-retry-choice]:visible').tap()
+        expect(step.locator('details[open]')).to_have_count(0)
+        step.locator(':scope > [data-match] > summary').tap()
+        if i < 2:
+            step.locator('[data-advance]').tap()
+    page.locator('.starter-recall summary').tap()
+    page.locator('.course-starter nav a').tap()
+    for slug in LESSONS:
+        expect(page).to_have_url(origin + '/poker/' + slug + '/#course-first-pass-title')
+        page.locator('.lesson-steps a[href="#step-idea"]').tap()
+        page.locator('#step-idea a[href="#step-example"]').tap()
+        page.locator('#step-example a[href="#step-practice"]').tap()
+        rows = page.locator('.lesson-questions > details:has(details)')
+        expect(rows.first.locator('details summary')).to_be_visible()
+        for i, row in enumerate(rows.all()):
+            if i:
+                row.locator(':scope > summary').tap()
+            row.locator('details summary').tap()
+            expect(row.locator('details p')).to_be_visible()
+            # A single question and its explanation must fit below the fixed header.
+            assert row.evaluate("""el => el.offsetHeight <= innerHeight -
+                document.querySelector('.site-header').offsetHeight"""), (slug, i)
+        page.locator('#course-lesson-retry > summary').tap()
+        page.locator('.retry-miss summary').first.tap()
+        page.locator('.retry-miss[open] a').tap()
+        page.locator('.review-return:visible').tap()
+        expect(page.locator('.retry-miss[open] p')).to_be_visible()
+        page.locator('.retry-match summary').tap()
+        expect(page.locator('.retry-match p')).to_be_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), slug
+        page.locator('.course-lesson-next .button').tap()
+    expect(page.locator('#course-hand')).to_be_in_viewport()
+    for street in ('preflop', 'flop', 'turn', 'river'):
+        stop = '#course-hand-a-' + street
+        if street != 'preflop':
+            page.locator(stop + ' > summary').tap()
+        page.locator(stop + '-answer > summary').tap()
+        expect(page.locator(stop + '-answer > div')).to_be_visible()
+    page.locator('#course-hand-a-ending > summary').tap()
+    page.locator('#course-hand-a-ending a[href="#course-hand-review"]').tap()
+    expect(page.locator('#course-hand-review')).to_be_in_viewport()
+    page.locator('#finish-practice summary').tap()
+    expect(page.locator('#finish-practice a:visible')).to_have_count(6)
+    expect(page.locator('#course-hand-b > div')).to_be_hidden()
+
+
 def main():
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
@@ -254,6 +306,12 @@ def main():
             opts = {'headless': True}
             if os.environ.get('CHROMIUM_PATH'): opts['executable_path'] = os.environ['CHROMIUM_PATH']
             browser = pw.chromium.launch(**opts)
+            phone = browser.new_context(viewport={'width': 320, 'height': 568}, has_touch=True, reduced_motion='reduce')
+            phone.route('**/*', lambda r: r.continue_() if urlsplit(r.request.url).hostname == '127.0.0.1' else r.abort())
+            mobile = phone.new_page()
+            mobile.on('pageerror', lambda error: errors.append(str(error)))
+            phone_walkthrough(mobile, origin)
+            phone.close()
             course_menu(browser, origin, errors, report)
             context = browser.new_context(accept_downloads=True)
             context.route('**/*', lambda r: r.continue_() if urlsplit(r.request.url).hostname == '127.0.0.1' else r.abort())

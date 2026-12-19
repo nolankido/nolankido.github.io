@@ -159,6 +159,7 @@ def review_and_retry(page, origin, report, hands):
 
 
 def finish_paths(page, origin, *, touch=False):
+    page.goto('about:blank')
     page.goto(origin + ROUTE + '#course-hand-review')
     menu = page.locator('#finish-practice')
     expect(menu.locator('nav')).to_be_hidden()
@@ -185,10 +186,25 @@ def finish_paths(page, origin, *, touch=False):
             tab.close()
         expect(menu.locator('nav')).to_be_visible()
     expect(page.locator('#course-hand-b > div')).to_be_hidden()
-    activate(page.locator('.course-wrap a'))
-    expect(page.locator('#course-hand-b-title')).to_be_in_viewport()
-    expect(page.locator('#course-hand-b-preflop-answer > div')).to_be_hidden()
-    expect(page.locator('#course-hand-b-flop > div')).to_be_hidden()
+    # A learner who has already reviewed Hand B should also get a fresh attempt.
+    for returning in (False, True):
+        if returning:
+            for anchor in ('course-hand-b', 'course-hand-b-preflop-answer', 'course-hand-b-ending'):
+                activate(page.locator('#' + anchor + ' > summary'))
+            expect(page.locator('#course-hand-b-ending > div')).to_be_visible()
+        with page.context.expect_page() as popup:
+            activate(page.locator('.course-wrap a'))
+        hand = popup.value
+        try:
+            expect(hand).to_have_url(origin + ROUTE + '#course-hand-b-title')
+            expect(hand.locator('#course-hand-b-title')).to_be_in_viewport()
+            expect(hand.locator('#course-hand-b-preflop-answer > div')).to_be_hidden()
+            expect(hand.locator('#course-hand-b-flop > div')).to_be_hidden()
+            expect(hand.locator('#course-hand-b-ending > div')).to_be_hidden()
+            assert hand.evaluate('window.opener === null')
+        finally:
+            hand.close()
+        expect(menu.locator('nav')).to_be_visible()
 
 
 def final_hands(page, report, shots=None, width=390):

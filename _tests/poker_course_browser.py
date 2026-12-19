@@ -677,7 +677,7 @@ def main():
                 expect(page.locator('#lesson-reference')).to_be_in_viewport()
                 enter(page, page.locator('.course-reference-note a'))
                 expect(page.locator('#course-lesson-try')).to_be_in_viewport()
-                enter(page, first.locator('a[href="#' + lesson['first_pass'][0][0] + '"]'))
+                enter(page, first.locator('.course-lesson-options a[href="#' + lesson['first_pass'][0][0] + '"]'))
                 expect(page).to_have_url(origin + '/poker/' + lesson['slug'] + '/#' + lesson['first_pass'][0][0])
                 expect(page.locator('#' + lesson['first_pass'][0][0])).to_be_in_viewport()
                 enter(page, first.locator('a[href="' + lesson['practice'] + '"]'))

@@ -241,7 +241,9 @@ class FinalHandTests(unittest.TestCase):
             self.assertIn('noopener', link.get('rel').split())
             self.assertIn(final.SKILL_PRACTICE[label], link.text)
             self.assertIn(final.SKILL_PRACTICE[label] + '\nhttps://nolankido.com' + url, card)
-        self.assertIsNotNone(review.find('.//a[@href="#course-hand-b-title"]'))
+        fresh = review.find(f'.//a[@href="{final.ROUTE}#course-hand-b-title"]')
+        self.assertEqual(fresh.get('target'), '_blank')
+        self.assertIn('noopener', fresh.get('rel').split())
         self.assertNotIn('open', doc.find('.//details[@id="course-hand-b"]').attrib)
 
     def test_big_blind_practice_across_formats(self):

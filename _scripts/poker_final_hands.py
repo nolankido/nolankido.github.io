@@ -337,7 +337,8 @@ def hand_a_review(hand):
             'Then come back to this tab and explain the original round again.</p>'
             f'<nav aria-label="Practice one skill from Hand A">{practice}</nav></div></details>'
             f'<div class="course-wrap"><p><strong>{FINISH}</strong></p><p>{TAKEAWAY}</p>'
-            '<p>Optional for another day · <a href="#course-hand-b-title">Try Hand B from the small blind</a>. '
+            f'<p>Optional for another day · <a href="{ROUTE}#course-hand-b-title" target="_blank" rel="noopener">'
+            'Try Hand B from the small blind (new tab)</a>. '
             'What changes when you’ve already put chips in?</p></div></aside>')
 
 

@@ -227,6 +227,7 @@ class PokerCourseTests(unittest.TestCase):
         overview = document(self.outputs[build.output_path(course.ROUTE)])
         study_desk = document(self.outputs[build.output_path('/poker/study/')])
         study_ids = {element.get('id') for element in study_desk.iter()}
+        short = json.loads((ROOT / '_source/poker/course-lessons.json').read_text())['lessons']
         path = next(e for e in overview.iter('section') if e.get('id') == 'beginner-practice')
         self.assertEqual([e.get('href') for h in path.iter('h3') for e in h.iter('a')], ['/poker/' + slug + '/' for slug, _ in course.LESSONS])
         later = next(e for e in overview.iter('section') if e.get('class') == 'course-later')
@@ -235,9 +236,12 @@ class PokerCourseTests(unittest.TestCase):
             doc = document(self.outputs[build.output_path('/poker/' + lesson['slug'] + '/')])
             first = next(e for e in doc.iter('section') if e.get('class') == 'course-first-pass')
             self.assertIn(f'Stage {index + 1} of 6:', ''.join(first.itertext()))
-            self.assertEqual([a.get('href') for ul in first.iter('ul') for a in ul.iter('a')], ['#' + a for a, _ in lesson['first_pass']])
+            review = list(short[index]['recall'])
+            references = [anchor for anchor, _ in lesson['first_pass']]
+            self.assertEqual([[a.get('href') for a in ul.iter('a')] for ul in first.iter('ul')],
+                             [['#' + anchor for anchor in group] for group in (review, references)])
             ids = {e.get('id') for e in doc.iter()}
-            self.assertTrue(all(a in ids for a, _ in lesson['first_pass']))
+            self.assertTrue(all(a in ids for a in review + references))
             end = next(e for e in doc.iter('aside') if e.get('class') == 'course-stage-end')
             next_route = '/poker/' + self.data['lessons'][index + 1]['slug'] + '/' if index < 5 else '/poker/beginner-checkpoint/'
             self.assertEqual(next(a.get('href') for a in end.iter('a') if a.get('class') == 'button'), next_route)

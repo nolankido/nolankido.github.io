@@ -454,3 +454,10 @@ html:has(.course-mast) { scroll-padding-top:80px; }
 .course-wrap { background:var(--paper-light); padding:16px; margin-top:16px; }
 .course-wrap p:first-child { margin-top:0; }
 @media(max-width:600px) { .course-stop { padding:12px; } }
+
+@media screen and (max-width:480px) {
+  .lesson-questions > details > div { padding:0 8px 8px; }
+  .lesson-questions summary { padding:11px 8px; }
+  .lesson-questions p { font-size:1rem; line-height:1.45; margin-bottom:6px; }
+  .lesson-questions details details p { padding:0 8px 8px; margin:0; }
+}

@@ -25,7 +25,7 @@
         "cards": [{"label":"Your private cards","values":["Qh","Jc"]},{"label":"Shared flop","values":["Qd","9c","5h"]}],
         "guide": [
           {"label": "Best five", "question": "Which five cards make your hand?", "answer": "Q-Q-J-9-5. Your queen pairs the queen on the flop."},
-          {"label": "Call price", "question": "How much more would you pay to call?", "answer": "7 chips. Your earlier 6 went in before the flop. You have paid zero this round."},
+          {"label": "Call price", "question": "You paid 6 preflop. What does calling the flop bet of 7 cost?", "answer": "7 chips. Your earlier 6 went in before the flop. You have paid zero this round."},
           {"label": "Legal actions", "question": "Can you check here?", "answer": "No. Facing 7, you can fold, call or raise."}
         ],
         "hints": ["Look for a rank that appears twice among your five cards. Then find the moment the flop was dealt.", "Draw a line between preflop and the flop. On the flop side, subtract your payment from the bet. If you still owe chips, can you check?"],
@@ -106,9 +106,9 @@
         "table": {"hero":4,"paid":[0,0,6,6,1,2],"folded":[0,1]},
         "cards": [{"label":"Your private cards","values":["Qs","Js"]}],
         "guide": [
-          {"label": "Call price", "question": "How much more do you owe to call?", "answer": "5 chips. Your posted 1 counts toward the 6."},
-          {"label": "Next player", "question": "Who still has a first decision?", "answer": "The big blind. Posting 2 was compulsory."},
-          {"label": "Same cards", "question": "What changed from the example?", "answer": "You moved from the button to the small blind. A raise and a call came before you."}
+          {"label": "Call price", "question": "You posted 1. How much more to match 6?", "answer": "5 chips. Your posted 1 counts toward the 6."},
+          {"label": "Next player", "question": "You’re the small blind. Who acts next?", "answer": "The big blind. Posting 2 was compulsory."},
+          {"label": "Same cards", "question": "What changed besides your seat?", "answer": "The cutoff raised and the button called before you."}
         ],
         "hints": ["Find your seat on the map. Which chips went in before you saw your cards?", "Count up from your posted blind to the raise total. Move clockwise from your seat to find anyone who hasn’t acted. Compare your position and the earlier action with the example."],
         "prompt": "How much more would your call add? Who still has an initial decision after you? Explain two ways this situation differs from the worked example, despite the same private cards.",
@@ -163,8 +163,8 @@
         "guide": [
           {"label": "Made hand", "question": "What are your best five right now?", "answer": "K-K-Q-8-3. You have a pair of kings."},
           {"label": "Draw", "question": "What could one more spade complete?", "answer": "A flush. Two spades in your hand plus two on the board make four so far."},
-          {"label": "Legal actions", "question": "Can you check?", "answer": "No. Your opponent bet 5. You can fold, call or raise."},
-          {"label": "Possible result", "question": "Would a fifth spade guarantee you win?", "answer": "No. An opponent with the ace of spades and another spade could make a higher flush."}
+          {"label": "Legal actions", "question": "Can you check facing a bet of 5?", "answer": "No. Your opponent bet 5. You can fold, call or raise."},
+          {"label": "Possible result", "question": "Would a flush guarantee a win?", "answer": "No. An ace-high flush could beat yours."}
         ],
         "hints": ["Sort the cards by rank first, then by suit. What do you already have, and what would need another card?", "Count how many spades you have toward a flush. Could an opponent hold a higher spade? Check whether there’s a bet to match before naming your options."],
         "prompt": "Name your best five and your draw separately. Is checking available? Does another spade guarantee that you win?",
@@ -268,9 +268,9 @@
         "guide": [
           {"label": "Best five", "question": "Which five cards play on the river?", "answer": "Q-Q-J-9-6. Keep the pair and the three highest remaining ranks."},
           {"label": "Flush draw", "question": "Did you make a flush?", "answer": "No. Four spades leave you one short. No cards remain."},
-          {"label": "Pot now", "question": "How much is in the pot after their bet?", "answer": "36 + 12 = 48 chips. Their bet counts."},
-          {"label": "Pot after calling", "question": "How big would the pot be after calling?", "answer": "48 + 12 = 60 chips. Add your call once."},
-          {"label": "Break-even share", "question": "What share of that final pot covers your call?", "answer": "12 ÷ 60 = 20%. One fifth of the final pot returns your 12 chips."},
+          {"label": "Pot now", "question": "They bet 12 into 36. How big is the pot now?", "answer": "36 + 12 = 48 chips. Their bet counts."},
+          {"label": "Pot after calling", "question": "How big is the pot if you call 12?", "answer": "48 + 12 = 60 chips. Add your call once."},
+          {"label": "Break-even share", "question": "What share of the final pot covers your 12?", "answer": "12 ÷ 60 = 20%. One fifth of the pot returns your 12."},
           {"label": "Decision", "question": "What else matters before calling?", "answer": "Estimate which hands bet and how often. Compare your expected share, including ties, with the price."}
         ],
         "hints": ["Count the spades and check whether any shared cards are left to come. Then separate the chips already in the pot from the chips you would add.", "Start with the pot before the bet. Add the opponent’s bet, then your call. Divide the call by that final total. What would you need to know about the opponent’s hands to use that price?"],
@@ -328,7 +328,7 @@
         "guide": [
           {"label": "Card check", "question": "Which candidate repeats a known card?", "answer": "A. You already hold the king of spades."},
           {"label": "Stronger hand", "question": "Which possible hand beats your queens?", "answer": "B. Its pair of kings beats queens. C has no pair."},
-          {"label": "Evidence", "question": "Does one showdown tell you how often this player checks that hand?", "answer": "No. One reveal shows what happened once. You need more evidence to estimate a frequency."}
+          {"label": "Evidence", "question": "Does one showdown tell you how often they check?", "answer": "No. It only shows what happened once."}
         ],
         "hints": ["Compare each candidate with your cards and the board. Match both rank and suit. Test each candidate separately.", "Cross out any holding that repeats an exact known card. Build the best five for each remaining hand and compare it with yours. What evidence would tell you how often each hand checks?"],
         "prompt": "Which candidate is impossible? Can a legal candidate beat your queens? Does a candidate being legal, or appearing once at showdown, establish how often it checks?",
@@ -447,7 +447,7 @@
         "guide": [
           {"label": "Value", "question": "Which worse hand calls?", "answer": "The eights. Unlike the example, a worse hand calls."},
           {"label": "Risk", "question": "Which caller beats you?", "answer": "The jacks beat your nines and cost you 4 more chips."},
-          {"label": "Compare", "question": "What do you need to compare betting with checking?", "answer": "How often each hand appears and responds, including possible raises. Checking reaches showdown for free."}
+          {"label": "Compare", "question": "Bet 4 or check? What’s missing?", "answer": "Which hands call, fold or raise, and how often."}
         ],
         "hints": ["Compare your pair with each possible opponent’s pair. Imagine checking and going straight to showdown.", "Now imagine each opponent calls. Compared with checking, who gets the extra chips in each case? Did the example tell you how often each case occurs?"],
         "prompt": "Which candidate could pay a value bet, and which beats you? What changed from the worked example? What is still missing before saying betting is better than checking?",
