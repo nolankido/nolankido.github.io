@@ -55,6 +55,28 @@ class TopicTests(unittest.TestCase):
             if before['kind'] in ('resource', 'glossary'):
                 self.assertTrue(after['topics'])
 
+    def test_free_study_paths_and_river_comparison(self):
+        directory = self.outputs[Path('poker/resources/index.html')]
+        study = self.outputs[Path('poker/topics/study/index.html')]
+        guide = self.outputs[Path('poker/choosing-study-tools/index.html')]
+        topic = next(t for t in self.topics if t['id'] == 'study')
+        free = [r['id'] for r in self.resources if r['access'] == 'Free']
+        self.assertIn(f'{len(free)} are labeled Free', directory)
+        for name in ('mit-theory', 'tda-rules', 'mit-icm-lecture'):
+            self.assertIn(name, free)
+            self.assertIn('#resource-' + name, directory + study)
+        n = sum(r['id'] in free for r in topic['resources'])
+        self.assertIn(f'{n} outside listings carry the Free label', study)
+        for text in (directory, study):
+            self.assertIn('/poker/choosing-study-tools/#one-call-three-tools', text)
+        for text in (directory, guide):
+            self.assertIn('href="/downloads/poker-hand-review.md" download', text)
+        spot = guide.split('id="one-call-three-tools"')[1].split('<h2', 1)[0]
+        self.assertIn(f'{20 / (60 + 20):.0%}', spot)
+        for bluffs in (1, 3):
+            self.assertIn(f'{bluffs / 8:.1%}', spot)
+        self.assertIn(f'+{(3 * 60 - 5 * 20) // 8} chips', spot)
+
     def test_topic_index_and_all_filter_links_exist(self):
         text = self.outputs[Path('poker/topics/index.html')]
         home = self.outputs[Path('poker/index.html')]

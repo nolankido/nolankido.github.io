@@ -98,7 +98,7 @@ def manifest(root: Path) -> list[dict]:
              'title': t['title'], 'seo_title': t['title'] + ' | Poker Resources | Nolan Kido',
              'description': t['summary'] + ' Find starting guides and selected outside sources, with access labels and review context.',
              'kicker': 'Poker / Topics', 'section': 'poker', 'source': 'poker/topic.html',
-             'poker_topic': t['id'], 'updated': '2026-10-08'} for t in data['entries']]
+             'poker_topic': t['id'], 'updated': '2026-12-19' if t['id'] == 'study' else '2026-10-08'} for t in data['entries']]
 
 
 def finder_url(topic: dict, kind: str = '') -> str:
@@ -250,7 +250,19 @@ def detail(topic: dict, root: Path | None = None) -> str:
     markup = supplement([topic])['poker_topic_sections']
     # The shared page header already contains this subject's name.
     markup = markup.replace('Browse / 01', 'Read / Compare / Continue')
-    markup = markup.replace('>' + escape(topic['title']) + '</h2>', '>A useful starting point.</h2>', 1)
+    intro = 'A useful starting point.</h2>'
+    if topic['id'] == 'study':
+        free = sum(r['access'] == 'Free' for r in topic['resources'])
+        intro = (
+            'Where should I start studying poker?</h2>'
+            f'<p>Compare {len(topic["guides"])} on-site guides and {len(topic["resources"])} outside sources. '
+            f'{free} outside listings carry the Free label. Check the access notes before signing up.</p>'
+            '<ul><li><strong>Review a recent hand.</strong> <a href="/poker/reviewing-a-hand/#decision-summary">Rebuild the pot</a> '
+            'before you look at the result.</li>'
+            '<li><strong>Check a close call.</strong> <a href="/poker/choosing-study-tools/#one-call-three-tools">Compare three tools for one river decision</a>.</li>'
+            '<li><strong>Study tournament payouts.</strong> <a href="/poker/resources/#resource-mit-icm-lecture">Find MIT’s free Independent Chip Model lecture</a> '
+            'and its review notes.</li></ul>')
+    markup = markup.replace('>' + escape(topic['title']) + '</h2>', '>' + intro, 1)
     if topic['id'] == 'tournaments':
         # Unlike the manifest-owned guide catalog, this standalone
         # companion must pass its own page/worksheet/code publication gate.
