@@ -1,5 +1,5 @@
-AI ANSWER QUICK CHECK                         Nolan Kido
-https://nolankido.com/technology/check-ai-answers/
+AI ANSWER QUICK CHECK | CLAIM-TO-SOURCE WORKSHEET       Nolan Kido
+https://nolankido.com/technology/check-ai-answers/#claim-to-source
 
 Use this one-claim checklist before relying on an AI answer.
 Keep it in your own notes. This file collects or sends nothing.
@@ -30,21 +30,22 @@ Keep it in your own notes. This file collects or sends nothing.
    seek better evidence, or leave the claim unused. Keep the
    decision with the responsible person. Significant legal,
    medical, financial, or safety actions need qualified review.
-ONE-CLAIM RECORD
+ONE-CLAIM RECORD | Copy this block for each claim.
 Intended action: ___________________________________________
-Exact claim: ______________________________________________
-Original input / conditions: ______________________________
-Independent source or test (with date/version): ____________
-Observed result: __________________________________________
-Status (supported / contradicted / unresolved): ___________
-Remaining unknown: ________________________________________
+Exact claim: _______________________________________________
+Source title, URL or file, date/version: ___________________
+Page, section or timestamp: ________________________________
+Exact quote with conditions: _______________________________
+Independent check or calculation: __________________________
+Contradiction, if any: _____________________________________
+Verdict (supported / contradicted / unresolved): ____________
+Corrected wording, or omit the claim: ______________________
+Remaining unknown: _________________________________________
 Next action and responsible person: ________________________
 
-Example: A fictional AI summary says a Sunday meeting is
-confirmed; the source says it may happen if weather allows.
-The summary misstates the source. Revise to "A Sunday meeting
-is possible, weather permitting." The event status is still
-unverified. This exercise is not a recorded model output.
-
-More detail and a complete review record:
-https://nolankido.com/technology/check-ai-answers/
+Fictional example
+Claim: "Two tickets cost $44 including fees."
+Box office notice: "Saturday tickets cost $18 each. Add $4 per order."
+Contradiction: $44 counts the fee twice. Two in one order cost
+2 x $18 + $4 = $40. Verdict: contradicted.
+Corrected wording: "Two Saturday tickets in one order cost $40."

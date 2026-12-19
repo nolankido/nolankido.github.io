@@ -93,6 +93,26 @@ class CrossCaseStopRulesTests(unittest.TestCase):
         cls.public = PUBLIC.read_text(encoding="utf-8")
         cls.worksheet = WORKSHEET.read_text(encoding="utf-8")
 
+    def test_claim_to_source_worksheet_and_worked_example_agree(self):
+        sheet = (ROOT / 'downloads/ai-answer-quick-check.txt').read_text()
+        self.assertIn('https://nolankido.com/technology/check-ai-answers/#claim-to-source', sheet)
+        self.assertEqual(self.public.count('id="claim-to-source"'), 1)
+        self.assertIn('href="/downloads/ai-answer-quick-check.txt" download', self.public)
+        self.assertLessEqual(len(sheet.splitlines()), 52)
+        self.assertLessEqual(max(map(len, sheet.splitlines())), 74)
+        blank, example = sheet.split('Fictional example')
+        for field in ('Exact claim', 'Source title', 'Page, section or timestamp',
+                      'Exact quote', 'Contradiction', 'Verdict', 'Corrected wording'):
+            self.assertIn(field, blank)
+        ticket = self.public.split('id="review-ticket-check"', 1)[1].split('</details>', 1)[0]
+        for text in ('Two tickets cost $44 including fees.',
+                     'Saturday tickets cost $18 each. Add $4 per order.',
+                     f'Two Saturday tickets in one order cost ${2 * 18 + 4}.'):
+            self.assertIn(text, ticket)
+            self.assertIn(text, example)
+        self.assertIn('Verdict: contradicted', example)
+        self.assertIn('Remove the Friday deadline', ticket)
+
     def test_ticket_claims_and_owner_exercise_have_distinct_checks(self):
         ticket = self.public.split('id="review-ticket-check"', 1)[1].split('</details>', 1)[0]
         source, key = ticket.split('<details class="worked-example">')
@@ -184,12 +204,12 @@ class CrossCaseStopRulesTests(unittest.TestCase):
         items = [x for x in pages if x["path"] == "/technology/check-ai-answers/"]
         self.assertEqual(len(items), 1)
         page = items[0]
-        self.assertEqual((page["date"], page["updated"]), ("2026-10-12", "2026-12-18"))
+        self.assertEqual((page["date"], page["updated"]), ("2026-10-12", "2026-12-19"))
         self.assertIn("four-case AI reliability and stop-rule matrix", page["revision"])
         self.assertIn('"datePublished": "2026-10-12"', self.public)
-        self.assertIn('"dateModified": "2026-12-18"', self.public)
-        self.assertIn('article:modified_time" content="2026-12-18"', self.public)
-        self.assertIn('Revision, <time datetime="2026-12-18">December 18, 2026</time>',
+        self.assertIn('"dateModified": "2026-12-19"', self.public)
+        self.assertIn('article:modified_time" content="2026-12-19"', self.public)
+        self.assertIn('Revision, <time datetime="2026-12-19">December 19, 2026</time>',
                       self.public)
         self.assertIn("About 24 min read", self.public)
         self.assertEqual(self.public.count(
