@@ -221,6 +221,31 @@ class FinalHandTests(unittest.TestCase):
                 self.assertNotIn(hidden, check)
                 self.assertNotIn(hidden, ''.join(review.itertext()))
 
+    def test_finish_offers_one_fresh_question_per_skill_and_an_optional_return(self):
+        doc = html5lib.parse(self.outputs[build.output_path(final.ROUTE)], namespaceHTMLElements=False)
+        review = doc.find('.//aside[@class="course-stop"]')
+        menu = review.find('details[@id="finish-practice"]')
+        self.assertNotIn('open', menu.attrib)
+        card = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
+        offline = self.outputs[Path('downloads/poker-hand-a.html')]
+        for message in (final.FINISH, final.TAKEAWAY):
+            self.assertIn(message, ''.join(review.itertext()))
+            self.assertIn(message, card)
+            self.assertEqual(offline.count(message), 2)
+        cases = ('call', 'position', 'draw', 'price', 'range', 'purpose')
+        for case, link, label in zip(cases, menu.iter('a'), final.SKILL_PRACTICE, strict=True):
+            target = doc.find(f'.//section[@data-case="{case}"]/h3')
+            url = final.ROUTE + '#' + target.get('id')
+            self.assertEqual(link.get('href'), url)
+            self.assertEqual(link.get('target'), '_blank')
+            self.assertIn('noopener', link.get('rel').split())
+            self.assertIn(final.SKILL_PRACTICE[label], link.text)
+            self.assertIn(final.SKILL_PRACTICE[label] + '\nhttps://nolankido.com' + url, card)
+        fresh = review.find(f'.//a[@href="{final.ROUTE}#course-hand-b-title"]')
+        self.assertEqual(fresh.get('target'), '_blank')
+        self.assertIn('noopener', fresh.get('rel').split())
+        self.assertNotIn('open', doc.find('.//details[@id="course-hand-b"]').attrib)
+
     def test_big_blind_practice_across_formats(self):
         card = self.outputs[Path('downloads/poker-beginner-study-card.txt')]
         self.assertIn(final.SEAT_PROMPT, card)
@@ -259,7 +284,9 @@ class FinalHandTests(unittest.TestCase):
         self.assertEqual(len(split), 3)
         seat = [e for e in details if e.get('id') in ('hand-a-seat', 'hand-a-seat-answer')]
         self.assertEqual(len(seat), 2)
-        self.assertEqual(len(details) - len(seat) - len(hints) - len(changes) - len(pots) - len(outcomes) - len(split), 17)
+        practice = [e for e in details if e.get('id') == 'finish-practice']
+        self.assertEqual(len(practice), 1)
+        self.assertEqual(len(details) - len(practice) - len(seat) - len(hints) - len(changes) - len(pots) - len(outcomes) - len(split), 17)
         workbook = final.workbook(ROOT)
         self.assertFalse(any('open' in e.attrib for e in details))
         self.assertFalse(list(section.iter('input')) + list(section.iter('textarea')) + list(section.iter('button')))

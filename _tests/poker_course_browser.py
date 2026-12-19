@@ -32,6 +32,34 @@ def reflow(page):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
 
 
+def check_lesson_steps(page):
+    first = page.locator('.course-first-pass')
+    steps = first.locator('.lesson-step:visible')
+    expect(steps).to_have_count(3)
+    enter(page, first.locator('.lesson-steps a').first)
+    for number, name in enumerate(('idea', 'example', 'practice')):
+        expect(steps).to_have_count(1)
+        expect(steps).to_have_id('step-' + name)
+        expect(steps).to_be_focused()
+        expect(steps.locator('h3').first).to_be_in_viewport()
+        expect(first.locator('.course-lesson-next a[href*="progress-title"]')).to_be_visible()
+        reflow(page)
+        if number < 2:
+            expect(first.locator('.course-lesson-next .button')).to_be_hidden()
+            enter(page, steps.locator('.step-links a').first)
+    expect(first.locator('.course-lesson-next .button')).to_be_visible()
+    expect(first.locator('#course-lesson-answer > div')).to_be_hidden()
+    enter(page, steps.locator('.step-links a[href="#step-example"]'))
+    expect(steps).to_have_id('step-example')
+    page.emulate_media(media='print')
+    expect(steps).to_have_count(3)
+    expect(first.locator('.step-links:visible')).to_have_count(0)
+    page.emulate_media(media='screen')
+    enter(page, steps.get_by_role('link', name='Show all steps'))
+    expect(steps).to_have_count(3)
+    expect(first.locator('#course-first-pass-title')).to_be_in_viewport()
+
+
 def check_best_five(page):
     guide = page.locator('#course-ranks')
     enter(page, guide.locator('summary'))
@@ -258,7 +286,44 @@ def check_retry(page, index):
     enter(page, retry.locator(':scope > summary'))
 
 
+def check_guided_questions(page, index):
+    attempt = SHORT[index]['attempt']
+    rows = page.locator('.lesson-questions > details')
+    for n, part in enumerate(attempt['guide']):
+        row = rows.nth(n)
+        if n:
+            enter(page, row.locator(':scope > summary'))
+        expect(page.locator('.lesson-questions > details[open]')).to_have_count(1)
+        expect(row.locator(':scope > div > p')).to_be_visible()
+        answer = row.locator('details p')
+        expect(answer).to_be_hidden()
+        enter(page, row.locator('details summary'))
+        expect(answer).to_be_visible()
+        expect(answer).to_have_text(part['answer'])
+        expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+        reflow(page)
+        enter(page, row.locator('details summary'))
+    enter(page, rows.last.locator('summary'))
+    expect(rows.last.locator('p')).to_be_visible()
+    expect(rows.last.locator('p')).to_have_text(attempt['prompt'])
+    enter(page, rows.first.locator(':scope > summary'))
+
+
+def check_self_review(page, index):
+    panel = page.locator('#lesson-self-check')
+    expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+    for anchor, question in SHORT[index]['recall'].items():
+        link = panel.get_by_role('link', name=question, exact=True)
+        enter(page, link)
+        expect(page.locator('#' + anchor)).to_be_in_viewport()
+        enter(page, page.locator('.review-return:visible'))
+        expect(panel).to_be_in_viewport()
+        expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+        reflow(page)
+
+
 def check_hints(page, index):
+    check_guided_questions(page, index)
     hint = page.locator('.course-hint')
     first, second = SHORT[index]['attempt']['hints']
     expect(hint.locator('p:visible')).to_have_count(0)
@@ -542,6 +607,8 @@ def main():
                     expect(first.locator('input,textarea,button')).to_have_count(0)
                     expect(first.locator('#course-first-pass-title')).to_be_in_viewport()
                     reflow(page)
+                    if width == 320 or (index == 1 and width == 1440):
+                        check_lesson_steps(page)
                     if shots and index == 0 and width in [390, 1440]:
                         page.screenshot(path=str(shots / f'short-lesson-start-{width}.png'))
                     if index == 0:
@@ -558,6 +625,7 @@ def main():
                         check_range_practice(page)
                     if index == 5:
                         check_bet_practice(page)
+                    check_self_review(page, index)
                     check_hints(page, index)
                     enter(page, first.locator('#course-lesson-answer > summary'))
                     expect(first.locator('#course-lesson-answer > div')).to_be_visible()
@@ -609,7 +677,7 @@ def main():
                 expect(page.locator('#lesson-reference')).to_be_in_viewport()
                 enter(page, page.locator('.course-reference-note a'))
                 expect(page.locator('#course-lesson-try')).to_be_in_viewport()
-                enter(page, first.locator('a[href="#' + lesson['first_pass'][0][0] + '"]'))
+                enter(page, first.locator('.course-lesson-options a[href="#' + lesson['first_pass'][0][0] + '"]'))
                 expect(page).to_have_url(origin + '/poker/' + lesson['slug'] + '/#' + lesson['first_pass'][0][0])
                 expect(page.locator('#' + lesson['first_pass'][0][0])).to_be_in_viewport()
                 enter(page, first.locator('a[href="' + lesson['practice'] + '"]'))
@@ -665,6 +733,8 @@ def main():
                     native.goto(origin + '/poker/' + lesson['slug'] + '/#course-lesson-try')
                     if index == 1:
                         native.evaluate('()=>document.fonts.ready.then(()=>true)')
+                        check_lesson_steps(native)
+                        native.goto(origin + "/poker/" + lesson["slug"] + "/#course-lesson-try")
                         check_position_maps(native)
                         check_action_practice(native)
                         report['position_maps'] += 1
@@ -677,6 +747,7 @@ def main():
                         check_range_practice(native)
                     if index == 5:
                         check_bet_practice(native)
+                    check_self_review(native, index)
                     check_hints(native, index)
                     enter(native, native.locator('#course-lesson-answer > summary'))
                     expect(native.locator('#course-lesson-answer > div')).to_be_visible()

@@ -41,8 +41,8 @@
   <link rel="stylesheet" href="/assets/poker-reader.css?v=1abf953c98fd">
   <link rel="stylesheet" href="/assets/page-sharing.css?v=2632f6372419">
   <script defer src="/assets/page-sharing.js?v=3c95f5f6edcb"></script>
-  <link rel="stylesheet" href="/assets/poker-course.css?v=0b833ccefb53">
-  <script defer src="/assets/poker-course.js?v=b87a975d218b"></script>
+  <link rel="stylesheet" href="/assets/poker-course.css?v=a2368da0e4b4">
+  <script defer src="/assets/poker-course.js?v=2d12f49175c3"></script>
   <link rel="stylesheet" href="/assets/poker-hand-lab.css?v=323ddbb97bd6">
   <script defer src="/assets/poker-hand-lab.js?v=4793b11a3f93"></script>
   <link rel="stylesheet" href="/assets/poker-round-practice.css?v=9a34288f41a9">
@@ -81,10 +81,10 @@
 <button type="button" data-advance hidden>Next betting round →</button>
 </div></details>
 <details name="starter-check"><summary>Call</summary><div>
-<p><strong>Nothing to call.</strong> Calling matches a bet.</p>
+<p><strong>No bet to call.</strong> Try checking for free.</p>
 </div></details>
 <details name="starter-check"><summary>Bet 4 chips</summary><div>
-<p><strong>Betting costs 4.</strong> Can you stay for free?</p>
+<p><strong>Betting costs 4.</strong> Try checking to pay nothing.</p>
 </div></details>
 </div>
 <div class="starter-step">
@@ -92,10 +92,10 @@
 <p>A shared card starts a new round. Your opponent bets 4 chips. Your move?</p>
 <dl><div><dt>Bet to match</dt><dd>4 chips</dd></div><div><dt>Paid this round</dt><dd>0 chips</dd></div></dl>
 <details name="starter-bet"><summary>Check</summary><div>
-<p><strong>You owe 4 to stay.</strong> Which action matches the bet?</p>
+<p><strong>You can’t check.</strong> Try calling to match the 4-chip bet.</p>
 </div></details>
 <details name="starter-bet"><summary>Fold</summary><div>
-<p><strong>Folding ends your hand.</strong> How could you stay?</p>
+<p><strong>Folding ends your hand.</strong> Try calling to stay in.</p>
 </div></details>
 <details name="starter-bet" data-match><summary>Call 4 chips</summary><div>
 <p><strong>Yes.</strong> Calling matches the 4-chip bet.</p>
@@ -108,7 +108,7 @@
 <p>New hand. Your big blind (required bet) was 2 chips. Someone raises to 6. Everyone else folds. How much more to call?</p>
 <dl><div><dt>Bet to match</dt><dd>6 chips</dd></div><div><dt>Paid this round</dt><dd>2 chips</dd></div></dl>
 <details name="starter-raise"><summary>Add 2 chips</summary><div>
-<p><strong>That totals 4.</strong> You need 6.</p>
+<p><strong>That totals 4.</strong> Count up from 2 to 6.</p>
 <div class="starter-chips" aria-hidden="true"><span>To match · 6</span><div><i></i><i></i><i></i><i></i><i></i><i></i></div><span>2 paid + 2 added = 4</span><div><i class="paid"></i><i class="paid"></i><i></i><i></i></div></div>
 </div></details>
 <details name="starter-raise" data-match><summary>Add 4 chips</summary><div>
@@ -120,7 +120,7 @@
 </div></details>
 </div></details>
 <details name="starter-raise"><summary>Add 6 chips</summary><div>
-<p><strong>That totals 8.</strong> Match 6 including your blind.</p>
+<p><strong>That totals 8.</strong> Subtract your 2 from 6 first.</p>
 <div class="starter-chips" aria-hidden="true"><span>To match · 6</span><div><i></i><i></i><i></i><i></i><i></i><i></i></div><span>2 paid + 6 added = 8</span><div><i class="paid"></i><i class="paid"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </div></details>
 </div>
@@ -529,23 +529,39 @@ Reveal only afterward: https://nolankido.com/poker/beginner-checkpoint/#course-h
 HAND A SELF-CHECK
 Explain each round with the answers closed. Mark one box per round.
 Preflop    [ ] On my own    [ ] Try again
-I counted what I would add to call or raise and named who still had a turn.
+I counted the extra chips to call or raise and named who still acts.
 Retry https://nolankido.com/poker/beginner-checkpoint/#course-hand-a-preflop-decision
 
 Flop    [ ] On my own    [ ] Try again
-I separated my best five from my draw, explained whether I could check and named a response that would give my bet value.
+I named my best five and my draw, explained whether checking was legal and named a worse hand that might call a bet.
 Retry https://nolankido.com/poker/beginner-checkpoint/#course-hand-a-flop-decision
 
 Turn    [ ] On my own    [ ] Try again
-I rebuilt my best five, explained what a check leaves unknown and named who would act first on the river.
+I rebuilt my best five, explained what a check leaves unknown and named who acts first on the river.
 Retry https://nolankido.com/poker/beginner-checkpoint/#course-hand-a-turn-decision
 
 River    [ ] On my own    [ ] Try again
-I named my best five, ruled out impossible cards and checked my legal actions. I calculated the break-even share from the call and final pot and named what I still needed to judge the call.
+I named my best five and legal moves, ruled out impossible cards and divided the call by the final pot. I explained what else I need to judge the call.
 Retry https://nolankido.com/poker/beginner-checkpoint/#course-hand-a-river-decision
 
 First round to retry: __________    One correction: _________________________
-If you can explain all four on your own, the core course is complete. Hand B is optional.
+For a different question, pick one skill and explain it before revealing the answer.
+Count the chips I still owe
+https://nolankido.com/poker/beginner-checkpoint/#situation-one
+Work out who acts next
+https://nolankido.com/poker/beginner-checkpoint/#situation-two
+Tell a made hand from a draw
+https://nolankido.com/poker/beginner-checkpoint/#situation-three
+Find the break-even price of a call
+https://nolankido.com/poker/beginner-checkpoint/#situation-four
+Rule out impossible cards
+https://nolankido.com/poker/beginner-checkpoint/#situation-five
+Explain why I would bet
+https://nolankido.com/poker/beginner-checkpoint/#situation-six
+
+If you can explain all four rounds on your own, you’ve finished the core course. You can stop here.
+Keep one idea for your next hand. “Before I ___, I’ll check ___ because ___.”
+Hand B is optional. Try it another day from the small blind.
 
 Optional practice · Take the big blind
 Start a fresh six-player hand with the same ace and ten of hearts. You posted the big blind of 2. The first three players fold, the button calls 2 and the small blind folds after posting 1. There are 5 chips in the pot. Action is on you.

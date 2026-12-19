@@ -312,23 +312,39 @@ Reveal only afterward: https://nolankido.com/poker/beginner-checkpoint/#course-h
 HAND A SELF-CHECK
 Explain each round with the answers closed. Mark one box per round.
 Preflop    [ ] On my own    [ ] Try again
-I counted what I would add to call or raise and named who still had a turn.
+I counted the extra chips to call or raise and named who still acts.
 Retry https://nolankido.com/poker/beginner-checkpoint/#course-hand-a-preflop-decision
 
 Flop    [ ] On my own    [ ] Try again
-I separated my best five from my draw, explained whether I could check and named a response that would give my bet value.
+I named my best five and my draw, explained whether checking was legal and named a worse hand that might call a bet.
 Retry https://nolankido.com/poker/beginner-checkpoint/#course-hand-a-flop-decision
 
 Turn    [ ] On my own    [ ] Try again
-I rebuilt my best five, explained what a check leaves unknown and named who would act first on the river.
+I rebuilt my best five, explained what a check leaves unknown and named who acts first on the river.
 Retry https://nolankido.com/poker/beginner-checkpoint/#course-hand-a-turn-decision
 
 River    [ ] On my own    [ ] Try again
-I named my best five, ruled out impossible cards and checked my legal actions. I calculated the break-even share from the call and final pot and named what I still needed to judge the call.
+I named my best five and legal moves, ruled out impossible cards and divided the call by the final pot. I explained what else I need to judge the call.
 Retry https://nolankido.com/poker/beginner-checkpoint/#course-hand-a-river-decision
 
 First round to retry: __________    One correction: _________________________
-If you can explain all four on your own, the core course is complete. Hand B is optional.
+For a different question, pick one skill and explain it before revealing the answer.
+Count the chips I still owe
+https://nolankido.com/poker/beginner-checkpoint/#situation-one
+Work out who acts next
+https://nolankido.com/poker/beginner-checkpoint/#situation-two
+Tell a made hand from a draw
+https://nolankido.com/poker/beginner-checkpoint/#situation-three
+Find the break-even price of a call
+https://nolankido.com/poker/beginner-checkpoint/#situation-four
+Rule out impossible cards
+https://nolankido.com/poker/beginner-checkpoint/#situation-five
+Explain why I would bet
+https://nolankido.com/poker/beginner-checkpoint/#situation-six
+
+If you can explain all four rounds on your own, you’ve finished the core course. You can stop here.
+Keep one idea for your next hand. “Before I ___, I’ll check ___ because ___.”
+Hand B is optional. Try it another day from the small blind.
 
 Optional practice · Take the big blind
 Start a fresh six-player hand with the same ace and ten of hearts. You posted the big blind of 2. The first three players fold, the button calls 2 and the small blind folds after posting 1. There are 5 chips in the pot. Action is on you.

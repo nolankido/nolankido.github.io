@@ -198,6 +198,21 @@
     }
     choice.scrollIntoView({block: 'nearest', behavior: 'instant'});
   }));
+  for (const step of steps) {
+    for (const choice of step.querySelectorAll(':scope > details:not([data-match])')) {
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.textContent = 'Try this decision again';
+      retry.setAttribute('data-retry-choice', '');
+      retry.addEventListener('click', () => {
+        choice.open = false;
+        const heading = step.querySelector('h3');
+        heading.focus({preventScroll: true});
+        heading.scrollIntoView({block: 'start', behavior: 'instant'});
+      });
+      choice.querySelector(':scope > div').append(retry);
+    }
+  }
   advance.forEach((button, i) => {
     button.addEventListener('click', () => show(i + 1));
     button.hidden = false;

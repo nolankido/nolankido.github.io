@@ -423,10 +423,58 @@ class ShortLessonTests(unittest.TestCase):
                 self.assertNotIn(hint, text)
             for answer in lesson['attempt']['answer']:
                 self.assertNotIn(answer, text)
+            for part in lesson['attempt']['guide']:
+                self.assertNotIn(part['answer'], text)
+
+    def test_visible_self_checks_and_retry_help(self):
+        for lesson in self.lessons:
+            source = self.outputs[Path('poker') / lesson['slug'] / 'index.html']
+            doc = html5lib.parse(source, namespaceHTMLElements=False)
+            panel = doc.find('.//section[@class="course-lesson-attempt"]/div[@id="lesson-self-check"]')
+            self.assertEqual([(a.get('href'), a.text) for a in panel.iter('a')],
+                             [('#' + key, text) for key, text in lesson['recall'].items()])
+            self.assertEqual(len(doc.findall('.//a[@class="review-return"][@href="#lesson-self-check"]')), 2)
+            self.assertLess(source.index('id="lesson-self-check"'), source.index('id="course-lesson-retry"'))
+            links = doc.findall('.//details[@class="retry-miss"]/div/a')
+            self.assertEqual([a.get('href') for a in links], ['#' + lesson['attempt']['retry']['review']] * 2)
+            self.assertFalse(doc.findall('.//details[@class="retry-match"]//a'))
+
+    def test_guided_questions(self):
+        for lesson, count in zip(self.lessons, (3, 3, 4, 6, 3, 3), strict=True):
+            attempt = lesson['attempt']
+            doc = html5lib.parse(self.outputs[Path('poker') / lesson['slug'] / 'index.html'],
+                                 namespaceHTMLElements=False)
+            rows = doc.findall('.//div[@class="lesson-questions"]/details')
+            self.assertEqual(len(rows), count + 1)
+            self.assertTrue(all(row.get('name') == 'lesson-question' for row in rows))
+            self.assertEqual([row for row in rows if 'open' in row.attrib], rows[:1])
+            for n, (row, part) in enumerate(zip(rows[:-1], attempt['guide'], strict=True), 1):
+                self.assertEqual(row.findtext('summary'), f"{n} of {count} · {part['label']}")
+                self.assertEqual(row.findtext('div/p'), part['question'])
+                check = row.find('div/details')
+                self.assertNotIn('open', check.attrib)
+                self.assertEqual(check.findtext('div/p'), part['answer'])
+            self.assertEqual(rows[-1].findtext('div/p'), attempt['prompt'])
+        river = self.lessons[3]['attempt']['guide']
+        for part, fact in zip(river, ('Q-Q-J-9-6', 'Four spades', '36 + 12 = 48',
+                                      '48 + 12 = 60', '12 ÷ 60 = 20%', 'including ties'), strict=True):
+            self.assertIn(fact, part['answer'])
 
     def test_malformed_lessons_fail_instead_of_publishing_broken_exercises(self):
         original = json.loads((ROOT / poker_lessons.DATA).read_text())
         variants = []
+        for invalid in (None, {}, {'chips-owed': 'Why?', 'missing': 'How?'}, {'chips-owed': 'Why?', 'legal-actions': ''}):
+            bad = deepcopy(original)
+            bad['lessons'][0]['recall'] = invalid
+            variants.append(bad)
+        bad = deepcopy(original)
+        bad['lessons'][0]['attempt']['retry']['review'] = 'missing'
+        variants.append(bad)
+        guide = original['lessons'][0]['attempt']['guide']
+        for invalid in (None, [], [guide[0]] * 2, [guide[0], {**guide[1], 'answer': ''}]):
+            bad = deepcopy(original)
+            bad['lessons'][0]['attempt']['guide'] = invalid
+            variants.append(bad)
         for invalid in (None, {}, {'setup': ['Hand'], 'cards': [{}], 'parts': []}):
             bad = deepcopy(original)
             bad['lessons'][1]['visit_check'] = invalid

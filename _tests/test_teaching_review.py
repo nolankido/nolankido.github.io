@@ -50,6 +50,10 @@ class TeachingReviewTests(unittest.TestCase):
         lessons = packet.read(ROOT, '_source/poker/course-lessons.json')['lessons']
         for i, lesson in enumerate(lessons, 1):
             attempt = lesson['attempt']
+            for part in attempt['guide']:
+                self.assertIn(part['question'], prompts)
+                self.assertIn(part['answer'], key)
+                self.assertNotIn(part['answer'], prompts)
             self.assertIn(f'### L{i}-R', prompts)
             self.assertIn(attempt['retry']['prompt'], prompts)
             for text in [*attempt['hints'], attempt['retry']['answer'], *lesson['terms'].values()]:
@@ -181,6 +185,9 @@ class TeachingReviewTests(unittest.TestCase):
             return match[1]
         groups = [(lesson['attempt']['repair'], section(key, f'L{i}-A', 2))
                   for i, lesson in enumerate(packet.read(ROOT, '_source/poker/course-lessons.json')['lessons'], 1)]
+        groups += [(f"/poker/{lesson['slug']}/#{anchor}", section(key, f'L{i}-A', 2))
+                   for i, lesson in enumerate(packet.read(ROOT, '_source/poker/course-lessons.json')['lessons'], 1)
+                   for anchor in lesson['recall']]
         groups += [(url, section(prompts, h['id'].upper() + '-' + s['street'].lower(), 3))
                    for h in packet.read(ROOT, '_source/poker/final-hands.json')['hands']
                    for s in h['stops'] for url, _ in s['repairs']]
