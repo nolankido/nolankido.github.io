@@ -110,6 +110,16 @@ class NolanPokerHandStudyBridgeTests(unittest.TestCase):
         cls.source = SOURCE.read_text(encoding="utf-8")
         cls.public = PUBLIC.read_text(encoding="utf-8")
 
+    def test_poker_opening_offers_three_direct_choices_before_copy(self):
+        for document in (self.source, self.public):
+            opening = document.split('id="poker-intro-title"', 1)[1].split('<p ', 1)[0]
+            self.assertIn('aria-label="Start learning poker"', opening)
+            self.assertEqual(re.findall(r'href="([^"]+)"', opening), [
+                '/poker/free-poker-learning-path/',
+                '/poker/beginner-practice/#practice-calls',
+                '/poker/episodes/portland-meadows-ep1/#six-four-decision',
+            ])
+
     def test_identical_accessible_hand_study_bridge_in_both_pages(self):
         for document in (self.source, self.public):
             with self.subTest(rendered=document is self.public):
@@ -160,8 +170,8 @@ class NolanPokerHandStudyBridgeTests(unittest.TestCase):
         self.assertEqual(build.build_outputs()[Path("poker/index.html")], self.public)
         pages = json.loads((ROOT / "_source/pages.json").read_text(encoding="utf-8"))
         poker = next(page for page in pages if page["path"] == "/poker/")
-        self.assertEqual(poker["updated"], "2026-12-07")
-        self.assertIn('"dateModified": "2026-12-07"', self.public)
+        self.assertEqual(poker["updated"], "2026-12-19")
+        self.assertIn('"dateModified": "2026-12-19"', self.public)
 
     def test_broken_hand_guide_pair_and_missing_source_boundary_are_detected(self):
         mutations = (
