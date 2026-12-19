@@ -224,3 +224,20 @@
   restart.hidden = false;
   steps.slice(1).forEach(step => { step.hidden = true; });
 })();
+
+/* Share only the public starting point, even on a visit with query parameters. */
+(() => {
+  const link = document.querySelector('[data-starter-link]');
+  const copy = document.querySelector('[data-copy-starter]');
+  const status = document.querySelector('[data-copy-status]');
+  if (!link || !copy || !status || !navigator.clipboard?.writeText) return;
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(link.href);
+      status.textContent = 'Lesson link copied. It opens at decision 1.';
+    } catch {
+      status.textContent = 'Copy the direct link above using your browser’s link menu.';
+    }
+  });
+})();
