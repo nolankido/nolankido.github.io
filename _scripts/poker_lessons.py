@@ -62,9 +62,8 @@ def load(root, slugs):
         if (not isinstance(terms, dict) or not terms
                 or any(not isinstance(text, str) or not text.strip() for pair in terms.items() for text in pair)):
             raise ValueError('Each lesson needs named terms with definitions')
-        for key in ['idea', 'recall']:
-            if not isinstance(lesson.get(key), str) or not lesson[key].strip():
-                raise ValueError('Short lessons need an idea and a recall task')
+        if not isinstance(lesson.get('idea'), str) or not lesson['idea'].strip():
+            raise ValueError('Short lessons need an idea')
         for paragraphs in [lesson['teach'], lesson['worked']['setup'], lesson['worked']['answer'], lesson['attempt']['setup'], lesson['attempt']['answer']]:
             if not paragraphs or any(not isinstance(p, str) or not p.strip() for p in paragraphs):
                 raise ValueError('Short lessons need teaching, examples and explained attempts')
@@ -110,7 +109,14 @@ def load(root, slugs):
             if len(set(known)) != len(known):
                 raise ValueError('Private and shared cards must not overlap')
         route, anchor = lesson['attempt']['repair'].split('#')
-        if route != '/poker/' + lesson['slug'] + '/' or 'id="' + anchor + '"' not in (root / '_source/poker' / (lesson['slug'] + '.html')).read_text():
+        source = (root / '_source/poker' / (lesson['slug'] + '.html')).read_text()
+        recall = lesson.get('recall')
+        if (not isinstance(recall, dict) or len(recall) != 2
+                or any(not re.fullmatch('[a-z0-9-]+', key) or f'<h2 id="{key}">' not in source
+                       or not isinstance(task, str) or not task.strip() for key, task in recall.items())
+                or len(set(recall.values())) != 2 or retry.get('review') not in recall):
+            raise ValueError('Each self-check needs two distinct tasks linked to lesson sections and a retry topic')
+        if route != '/poker/' + lesson['slug'] + '/' or 'id="' + anchor + '"' not in source:
             raise ValueError('Each explanation must repair to its own published lesson')
     return data['lessons']
 
@@ -499,6 +505,14 @@ def bet_practice(lesson, cards):
     )
 
 
+def self_check(lesson):
+    links = ''.join(f'<li><a href="#{anchor}">{escape(task)}</a></li>'
+                    for anchor, task in lesson['recall'].items())
+    return ('<div class="course-lesson-recall" id="lesson-self-check" tabindex="-1"><h4>Ready to move on?</h4>'
+            '<p>Answer both from memory. If you get stuck, open that question to review it. '
+            'Then return here for another try.</p><ul>' + links + '</ul></div>')
+
+
 def retry_practice(attempt, cards):
     retry = attempt['retry']
     display = ''
@@ -513,8 +527,9 @@ def retry_practice(attempt, cards):
         cue = 'Correct.' if correct else 'Try again.'
         feedback = retry['answer'] if correct else choice['feedback']
         kind = 'match' if correct else 'miss'
+        help_link = '' if correct else f'<a href="#{retry["review"]}">Review this step</a>'
         options.append(f'<details name="lesson-retry" class="retry-{kind}"><summary>{escape(choice["label"])}</summary>'
-                       f'<div><strong>{cue}</strong> <p>{escape(feedback)}</p></div></details>')
+                       f'<div><strong>{cue}</strong> <p>{escape(feedback)}</p>{help_link}</div></details>')
     return ('<details id="course-lesson-retry" class="poker-details course-retry" data-reading-optional="true">'
             '<summary>Try again with one change · Pick an answer</summary><div>'
             '<p>' + escape(retry['prompt']) + '</p>' + display +
@@ -578,8 +593,7 @@ def render(lesson, card_renderer, next_route, next_label, optional, revision, up
             '</div></details>'
             '<details class="poker-details" id="course-lesson-answer"><summary>Check your explanation</summary><div>' + paragraphs(attempt['answer']) + attempt_price + position_orders(attempt.get('table')) +
             '<p><a href="' + escape(attempt['repair'], quote=True) + '">Revisit the exact explanation</a> if your reason differed, then close this answer and explain what changed.</p></div></details>'
-            + retry_practice(attempt, card_renderer) + '</section>'
-            '<p class="course-lesson-recall"><strong>Before you move on:</strong> ' + escape(lesson['recall']) + ' If that is still difficult, use the repair link or pause and return. Your explanation stays with you.</p>'
+            + self_check(lesson) + retry_practice(attempt, card_renderer) + '</section>'
             + pause +
             '<div class="step-links"><a href="#step-example">← Example</a>'
             '<a href="#course-first-pass-title">Show all steps</a></div></div>'

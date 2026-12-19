@@ -171,6 +171,10 @@ def lesson_support(page, body, root):
     anchor = '<p class="article-lead">'
     if body.count(anchor) != 1 or 'id="course-first-pass-title"' in body:
         raise ValueError('A course lesson needs one introduction and one first-pass guide')
+    for topic in short['recall']:
+        body = re.sub(rf'(<h2 id="{topic}">.*?</h2>)',
+                      r'\1<a class="review-return" href="#lesson-self-check">← Return to self-check</a>',
+                      body, count=1, flags=re.S)
     body = body.replace(anchor, first + anchor, 1)
     next_label = 'Next stage: ' + routes[index+1]['title'] if index+1 < len(routes) else 'Next: try the beginner checkpoint'
     prev_route = '/poker/' + routes[index-1]['slug'] + '/' if index else ROUTE

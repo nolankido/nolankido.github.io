@@ -539,6 +539,9 @@ def documents(root, scope):
             task = f'L{i}-A{n} · ' + part['label']
             packet += ['### ' + task, '', part['question'], '']
             key += ['### ' + task, '', part['answer'], '']
+        for anchor, task in lesson['recall'].items():
+            route = f"/poker/{lesson['slug']}/#{anchor}"
+            key += [task, '', repair_exhibit(root, scope, route), '']
         packet += [f'### L{i}-R', '', 'Keep the facts from the independent attempt except for this change.', '',
                    attempt['retry']['prompt'], '']
         key += ['### Optional hints for the first attempt', '', *attempt['hints'], '',

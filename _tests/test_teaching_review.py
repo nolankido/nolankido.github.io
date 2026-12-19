@@ -185,6 +185,9 @@ class TeachingReviewTests(unittest.TestCase):
             return match[1]
         groups = [(lesson['attempt']['repair'], section(key, f'L{i}-A', 2))
                   for i, lesson in enumerate(packet.read(ROOT, '_source/poker/course-lessons.json')['lessons'], 1)]
+        groups += [(f"/poker/{lesson['slug']}/#{anchor}", section(key, f'L{i}-A', 2))
+                   for i, lesson in enumerate(packet.read(ROOT, '_source/poker/course-lessons.json')['lessons'], 1)
+                   for anchor in lesson['recall']]
         groups += [(url, section(prompts, h['id'].upper() + '-' + s['street'].lower(), 3))
                    for h in packet.read(ROOT, '_source/poker/final-hands.json')['hands']
                    for s in h['stops'] for url, _ in s['repairs']]

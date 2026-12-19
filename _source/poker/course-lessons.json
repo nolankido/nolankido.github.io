@@ -32,6 +32,7 @@
         "prompt": "Name your best five. How many additional counters would a call add? Explain whether checking is available and whether the earlier 6 reduces the call.",
         "answer": ["Your best five are Q-Q-J-9-5, a pair of queens. A call adds 7 - 0 = 7. The 6 was paid preflop and does not pay for a flop bet. Facing this wager, you may fold, call 7 or make a legal raise; you cannot check.","Look for both parts in your explanation: five actual cards, and a payment counted on the current round. If you subtracted the earlier 6, reset the round's contribution to zero before counting again."],
         "retry": {
+          "review": "legal-actions",
           "prompt": "Instead of betting 7 on the flop, your only opponent checks to you. Can you check? What happens if you do?",
           "answer": "Yes. There’s no flop bet to match. Your check ends this betting round, and the turn card comes out. The 6 you paid preflop stays in the pot.",
           "choices": [
@@ -51,7 +52,10 @@
         },
         "repair": "/poker/first-decisions/#chips-owed"
       },
-      "recall": "Explain why paying on the previous round does not cover a new bet."
+      "recall": {
+        "chips-owed": "Can I explain which payments count toward a call this round?",
+        "legal-actions": "Can I tell when checking is allowed and what happens next?"
+      }
     },
     {
       "slug": "starting-hand-decisions",
@@ -110,6 +114,7 @@
         "prompt": "How much more would your call add? Who still has an initial decision after you? Explain two ways this situation differs from the worked example, despite the same private cards.",
         "answer": ["A call adds 6 - 1 = 5. The big blind still has an initial decision, and a raise could return action to you or the earlier players. The pot has already been raised and called, and you are in the small blind rather than on the button.","Your two cards did not change, but the earlier action, price and position did. If you reach a flop, the small blind acts before the other remaining seats in this six-player hand. The price alone does not settle whether to continue."],
         "retry": {
+          "review": "price-and-action",
           "prompt": "The cutoff raises to 8 and the button calls 8. You posted 1. What does calling cost?",
           "answer": "Add 8 − 1 = 7. The big blind still acts after you.",
           "choices": [
@@ -129,7 +134,10 @@
         },
         "repair": "/poker/starting-hand-decisions/#position"
       },
-      "recall": "Name the players still to act and the earlier action before describing your private cards."
+      "recall": {
+        "position": "Can I name who still acts after me?",
+        "price-and-action": "Can I use the raise and my posted blind to price a call?"
+      }
     },
     {
       "slug": "first-flop-decisions",
@@ -162,6 +170,7 @@
         "prompt": "Name your best five and your draw separately. Is checking available? Does another spade guarantee that you win?",
         "answer": ["Your best five are K-K-Q-8-3, a pair of kings with a queen kicker. Four spades give you a spade-flush draw. You may fold, call 5 or make a legal raise; you cannot check past the bet.","Another spade would complete a flush, but it would not guarantee a win. A stronger flush or another stronger hand can be possible, depending on the later board and opposing cards. Keep 'improves my hand' separate from 'wins the pot.'"],
         "retry": {
+          "review": "made-and-drawing",
           "prompt": "Replace the eight of spades with the eight of hearts. What hand do you have now? Can a spade on the turn complete a flush?",
           "answer": "You still have a pair of kings. The king, queen and three of spades give you three spades. You need spades on both the turn and the river to make a flush.",
           "choices": [
@@ -185,7 +194,10 @@
         },
         "repair": "/poker/first-flop-decisions/#made-and-drawing"
       },
-      "recall": "Say what your cards make now before naming a card you hope to receive."
+      "recall": {
+        "made-and-drawing": "Can I name my hand now and count the cards still needed for a flush?",
+        "shared-improvement": "Can I show how a helpful card could help my opponent more?"
+      }
     },
     {
       "slug": "turn-and-river-decisions",
@@ -265,6 +277,7 @@
         "prompt": "List the best five. Did the spade draw arrive? Give the current pot, the pot after calling and the break-even share. What is still missing before recommending a call?",
         "answer": ["Your best five are Q-Q-J-9-6. Four spades leave a missed flush draw and a pair of queens. The current pot is 48; your additional 12 makes 60. The break-even share is 12 / 60 = 20%.","The same bet of 12 has a different price because the earlier pot changed. You still need a justified model of the opponent's possible hands and their frequencies to estimate your pot share, including ties. The arithmetic alone does not show that calling is best."],
         "retry": {
+          "review": "catching-a-bluff",
           "prompt": "The opponent bets 18 into the same pot of 36. What share of the final pot would you need to break even on a call?",
           "answer": "The pot is now 36 + 18 = 54. Calling adds 18, so the final pot is 72. You need 18 ÷ 72 = 25%. The price changed. Your actual chance of winning is still unknown.",
           "choices": [
@@ -284,7 +297,10 @@
         },
         "repair": "/poker/turn-and-river-decisions/#catching-a-bluff"
       },
-      "recall": "Explain the difference between a call's break-even share and evidence that your hand meets it."
+      "recall": {
+        "river-reset": "What remains after the missed draw?",
+        "catching-a-bluff": "Why can’t the break-even price decide the call?"
+      }
     },
     {
       "slug": "ranges-for-beginners",
@@ -318,6 +334,7 @@
         "prompt": "Which candidate is impossible? Can a legal candidate beat your queens? Does a candidate being legal, or appearing once at showdown, establish how often it checks?",
         "answer": ["A is impossible because you hold the king of spades. B and C reuse none of the known cards. B makes a pair of kings and beats your queens; C does not. A check is compatible with either legal holding.","Neither physical possibility nor one reveal establishes a frequency. Different models can allow the same observed hand. Say which cards and actions are known, then label any frequency as an assumption needing evidence."],
         "retry": {
+          "review": "remove-known-cards",
           "prompt": "Switch your king of spades to the king of clubs. Which candidate becomes possible, and which becomes impossible?",
           "answer": "A becomes possible because the king of spades is available. B becomes impossible because you now hold its king of clubs. Neither change tells you how often the opponent checks.",
           "choices": [
@@ -341,7 +358,10 @@
         },
         "repair": "/poker/ranges-for-beginners/#known-and-possible"
       },
-      "recall": "Name one observed fact, one physically possible hand and one frequency you do not know."
+      "recall": {
+        "remove-known-cards": "Can I spot a hand that reuses an exact card?",
+        "one-reveal": "Can I explain what one showdown leaves unknown about how often someone plays that hand?"
+      }
     },
     {
       "slug": "betting-with-a-purpose",
@@ -433,6 +453,7 @@
         "prompt": "Which candidate could pay a value bet, and which beats you? What changed from the worked example? What is still missing before saying betting is better than checking?",
         "answer": ["Your best five are 9-9-J-8-7. The eights are worse and, under the supplied response, call the bet. They are a candidate source of value. The jacks are better and also call, so they cost you when present. Unlike the worked example, at least one worse hand now calls.","That is useful evidence within the example, not a complete verdict. You still need the frequencies of opposing hands, other possible holdings and their responses, including raises. Compare the resulting expectation with checking. Winning one pot would not fill those gaps or prove the bet was best."],
         "retry": {
+          "review": "value",
           "prompt": "On the river, you have a pair of nines. The eights now fold to your bet of 4. Does betting gain anything against them over checking?",
           "answer": "Nothing. Your nines beat eights at showdown. You win the same pot either way.",
           "choices": [
@@ -452,7 +473,10 @@
         },
         "repair": "/poker/betting-with-a-purpose/#value"
       },
-      "recall": "Name a worse caller or a better folder, then say what checking would achieve."
+      "recall": {
+        "value": "Which worse hand would call?",
+        "purpose": "What would betting gain over checking?"
+      }
     }
   ]
 }

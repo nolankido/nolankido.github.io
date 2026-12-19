@@ -309,6 +309,19 @@ def check_guided_questions(page, index):
     enter(page, rows.first.locator(':scope > summary'))
 
 
+def check_self_review(page, index):
+    panel = page.locator('#lesson-self-check')
+    expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+    for anchor, question in SHORT[index]['recall'].items():
+        link = panel.get_by_role('link', name=question, exact=True)
+        enter(page, link)
+        expect(page.locator('#' + anchor)).to_be_in_viewport()
+        enter(page, page.locator('.review-return:visible'))
+        expect(panel).to_be_in_viewport()
+        expect(page.locator('#course-lesson-answer > div')).to_be_hidden()
+        reflow(page)
+
+
 def check_hints(page, index):
     check_guided_questions(page, index)
     hint = page.locator('.course-hint')
@@ -612,6 +625,7 @@ def main():
                         check_range_practice(page)
                     if index == 5:
                         check_bet_practice(page)
+                    check_self_review(page, index)
                     check_hints(page, index)
                     enter(page, first.locator('#course-lesson-answer > summary'))
                     expect(first.locator('#course-lesson-answer > div')).to_be_visible()
@@ -733,6 +747,7 @@ def main():
                         check_range_practice(native)
                     if index == 5:
                         check_bet_practice(native)
+                    check_self_review(native, index)
                     check_hints(native, index)
                     enter(native, native.locator('#course-lesson-answer > summary'))
                     expect(native.locator('#course-lesson-answer > div')).to_be_visible()

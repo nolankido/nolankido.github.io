@@ -426,6 +426,19 @@ class ShortLessonTests(unittest.TestCase):
             for part in lesson['attempt']['guide']:
                 self.assertNotIn(part['answer'], text)
 
+    def test_visible_self_checks_and_retry_help(self):
+        for lesson in self.lessons:
+            source = self.outputs[Path('poker') / lesson['slug'] / 'index.html']
+            doc = html5lib.parse(source, namespaceHTMLElements=False)
+            panel = doc.find('.//section[@class="course-lesson-attempt"]/div[@id="lesson-self-check"]')
+            self.assertEqual([(a.get('href'), a.text) for a in panel.iter('a')],
+                             [('#' + key, text) for key, text in lesson['recall'].items()])
+            self.assertEqual(len(doc.findall('.//a[@class="review-return"][@href="#lesson-self-check"]')), 2)
+            self.assertLess(source.index('id="lesson-self-check"'), source.index('id="course-lesson-retry"'))
+            links = doc.findall('.//details[@class="retry-miss"]/div/a')
+            self.assertEqual([a.get('href') for a in links], ['#' + lesson['attempt']['retry']['review']] * 2)
+            self.assertFalse(doc.findall('.//details[@class="retry-match"]//a'))
+
     def test_guided_questions(self):
         for lesson, count in zip(self.lessons, (3, 3, 4, 6, 3, 3), strict=True):
             attempt = lesson['attempt']
@@ -450,6 +463,13 @@ class ShortLessonTests(unittest.TestCase):
     def test_malformed_lessons_fail_instead_of_publishing_broken_exercises(self):
         original = json.loads((ROOT / poker_lessons.DATA).read_text())
         variants = []
+        for invalid in (None, {}, {'chips-owed': 'Why?', 'missing': 'How?'}, {'chips-owed': 'Why?', 'legal-actions': ''}):
+            bad = deepcopy(original)
+            bad['lessons'][0]['recall'] = invalid
+            variants.append(bad)
+        bad = deepcopy(original)
+        bad['lessons'][0]['attempt']['retry']['review'] = 'missing'
+        variants.append(bad)
         guide = original['lessons'][0]['attempt']['guide']
         for invalid in (None, [], [guide[0]] * 2, [guide[0], {**guide[1], 'answer': ''}]):
             bad = deepcopy(original)
