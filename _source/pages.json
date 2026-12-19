@@ -109,12 +109,12 @@
   {
     "id": "contact",
     "path": "/contact/",
-    "title": "Get in touch.",
-    "seo_title": "Contact | Nolan Kido",
-    "description": "Write to Nolan Kido with a shared interest, a different perspective, a collaboration idea, or a simple hello. No pitch required.",
+    "title": "Contact Nolan Kido.",
+    "seo_title": "Contact Nolan Kido | Poker and Practical AI Interviews",
+    "description": "Contact Nolan Kido about tournament poker, AI in real life, interviews, or collaborations. Explore three examples for podcasts and articles or send a correction.",
     "kicker": "Contact",
     "source": "contact.html",
-    "updated": "2026-10-05"
+    "updated": "2026-12-19"
   },
   {
     "id": "bio",
@@ -810,13 +810,13 @@
     "id": "poker-resources",
     "path": "/poker/resources/",
     "title": "The wider poker web.",
-    "seo_title": "Poker Resource Directory | Nolan Kido",
-    "description": "Find external poker rules, strategy articles, study tools, tournament schedules, results, podcasts, communities, and research with clear access and review notes.",
+    "seo_title": "Free Poker Resources, Rules and Study Tools | Nolan Kido",
+    "description": "Find free poker lessons, tournament rules and study tools. Browse external resources by access level or download a hand review worksheet.",
     "kicker": "Poker / External resources",
     "source": "poker/resources.html",
     "section": "poker",
-    "updated": "2026-11-18",
-    "revision": "Added a direct route to an independently reproducible ten-blind solver-fit check alongside the existing poker advice directory."
+    "updated": "2026-12-19",
+    "revision": "Added free resource counts and direct study, tool comparison and hand review routes."
   },
   {
     "id": "poker-first-live-tournament",
@@ -889,29 +889,29 @@
     "id": "poker-choosing-study-tools",
     "path": "/poker/choosing-study-tools/",
     "title": "Choose a study tool by the question it answers.",
-    "seo_title": "Choose a study tool by the question it answers | Nolan Kido Poker",
-    "description": "Match a study question to free lessons, equity tools or solver documentation. Compare fit, first steps, limits and access without unsupported product rankings.",
+    "seo_title": "Poker Study Tools: Pot Odds, Equity or Solver? | Nolan Kido",
+    "description": "Compare poker study tools using one river call. Calculate pot odds, test bluff frequencies and see when a solver, trainer or ICM calculator helps.",
     "kicker": "Poker / Study resources",
     "source": "poker/choosing-study-tools.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-10-08",
+    "updated": "2026-12-19",
     "poker_guide": true,
-    "revision": "Added task-based resource shortlists and reconciled the guide with the shared study-topic navigation."
+    "revision": "Added a worked river call with three range assumptions and a break-even check."
   },
   {
     "id": "poker-evaluating-poker-advice",
     "path": "/poker/evaluating-poker-advice/",
     "title": "Read poker advice without borrowing its certainty.",
-    "seo_title": "How to Evaluate Poker Solver Advice & Charts | Nolan Kido",
-    "description": "Evaluate poker solver charts, videos and tournament advice. Check a 10 BB bubble example where chip pot odds and modeled ICM prize equity differ, and audit an AI answer about the call.",
+    "seo_title": "How to Check AI Poker Advice and Solver Charts | Nolan Kido",
+    "description": "Compare two NolanPoker A-K hands to see when a solver chart fits. Check AI poker advice, test a 10 BB bubble call and download a free study worksheet.",
     "kicker": "Poker / Study resources",
     "source": "poker/evaluating-poker-advice.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-11-19",
+    "updated": "2026-12-19",
     "poker_guide": true,
-    "revision": "Linked the independently reproducible four-player bubble example to a new AI-answer claim audit while preserving chip-price, classic-ICM and unknown-hand boundaries."
+    "revision": "Added a comparison of two A-K decisions and a worksheet for checking AI advice against the actions available in a hand."
   },
   {
     "id": "poker-live-tournament-guide",
@@ -1704,9 +1704,9 @@
     "kicker": "Technology / Recorded website case",
     "source": "technology/ai-website-visibility.html",
     "date": "2026-11-03",
-    "updated": "2026-12-15",
+    "updated": "2026-12-19",
     "evidence_article": true,
-    "revision": "Restored citation audit discovery in search summaries. Retained the original November 19, 25-turn results and added a dated follow-up showing the live 230-URL sitemap and three reachable public learning paths, without implying search or AI citation growth."
+    "revision": "Compared 231 sitemap URLs through December 19 and added a worked example separating search clicks, AI citations and referral visits. Retained the original November 19, 25-turn results and added a dated follow-up showing the live 230-URL sitemap and three reachable public learning paths, without implying search or AI citation growth."
   },
   {
     "id": "ai-poker-video-evidence",

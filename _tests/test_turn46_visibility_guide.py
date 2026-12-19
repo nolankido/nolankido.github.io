@@ -71,7 +71,7 @@ class VisibilityGuideTests(unittest.TestCase):
     def test_article_metadata_preserves_case_origin(self):
         self.assertIn('rel="canonical" href="https://nolankido.com/technology/ai-website-visibility/"', self.rendered)
         self.assertIn('"datePublished": "2026-11-03"', self.rendered)
-        self.assertIn('"dateModified": "2026-12-15"', self.rendered)
+        self.assertIn('"dateModified": "2026-12-19"', self.rendered)
         self.assertEqual(self.rendered.count('id="site-visibility-evidence"'), 1)
         self.assertEqual(self.rendered.count('id="site-visibility-limits"'), 1)
         self.assertNotIn("\u2014", section(self.source))

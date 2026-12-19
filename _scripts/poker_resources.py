@@ -307,7 +307,8 @@ def supplement(entries: list[dict], selection_details: dict[str, str] | None = N
                 '<div class="resource-quick"><p class="reader-help"><strong>Not sure where to begin?</strong> A choice replaces filters and opens results below.</p>'
                 '<div class="reader-filters" role="group" aria-label="Starting choices">' + goals + '</div></div>'
                 '<p class="reader-help" id="resource-active">All topics. Any format. Any experience. Free, mixed and paid.</p></div>')
-    return {'poker_resource_count': str(len(entries)), 'poker_resource_topic_count': str(sum(bool(n) for n in counts.values())),
+    return {'poker_resource_count': str(len(entries)),
+            'free_resource_count': str(sum(e['access'] == 'Free' for e in entries)), 'poker_resource_topic_count': str(sum(bool(n) for n in counts.values())),
             'poker_resource_controls': controls, 'poker_resource_paths': starting_paths(entries),
             'poker_resource_jumps': '<nav class="poker-jump" aria-label="Resource categories">' + ''.join(jumps) + '</nav>',
             'poker_resource_groups': '\n'.join(groups)}
