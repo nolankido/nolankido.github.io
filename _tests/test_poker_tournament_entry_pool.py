@@ -139,6 +139,25 @@ class TournamentEntryPoolTests(unittest.TestCase):
         self.assertIn('source or uncertainty', worksheet.lower())
         self.assertIn('/downloads/poker-tournament-prize-pool-ledger.md', self.source)
 
+    # Check the per-entry figures separately from the fictional field sizes.
+    def test_turning_stone_fee_comparison(self):
+        for page in (self.source, self.article):
+            section = page.split('id="ledger-fee-comparison"', 1)[1].split('</ul>', 1)[0]
+            rows = section.split('<li>')[1:]
+            self.assertEqual(len(rows), 3)
+            for row, (event, total, prizes, bounty, fee) in zip(rows, [
+                    (2, 400, 330, 0, 70), (4, 600, 415, 100, 85),
+                    (7, 1100, 975, 0, 125)]):
+                self.assertIn(f'.pdf#page={event}">Event #{event},', row)
+                self.assertEqual(total, prizes + bounty + fee)
+                rate = Decimal(fee * 100) / total
+                split = f'${prizes} in finishing prizes'
+                if bounty:
+                    split += f' + ${bounty} in bounties'
+                self.assertIn(f'${total:,} paid</strong> = {split} + ${fee} in fees ({rate:.2f}%)', row)
+            self.assertIn('.pdf#page=5">Event #5', page)
+            self.assertIn('left that event out of the comparison', page)
+
     def test_contextual_inbound_guides_and_graph_reachability(self):
         graph = poker_link_graph.scan(ROOT)
         record = next(row for row in graph['records'] if row['slug'] == self.slug)
