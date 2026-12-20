@@ -20,12 +20,17 @@ class ResourcePathTests(unittest.TestCase):
         links = Page(route).tags('a')
         ids = ['tda-rules', 'mit-theory', 'hu-push-fold']
         self.assertEqual([a['href'] for a in links], ['#resource-' + key for key in ids])
+        start = self.output.split('id="free-start"', 1)[1].split('</nav>', 1)[0]
+        self.assertEqual([a['href'] for a in Page(start).tags('a')], [a['href'] for a in links])
+        self.assertIn('<h1 class="page-title">Free poker resources and study tools</h1>', self.output)
+        free = sum(entry['access'] == 'Free' for entry in self.entries)
+        self.assertIn(f'Show all {free} free resources', start)
         for key, link in zip(ids, links):
             self.assertIn('data-resource-jump', link)
             self.assertEqual(self.by_id[key]['access'], 'Free')
             self.assertEqual(self.output.count('id="resource-' + key + '"'), 1)
         self.assertIn('without payment or an account', route)
-        self.assertIn('<time datetime="2026-12-19">December 19, 2026</time>', route)
+        self.assertIn('<time datetime="2026-12-20">December 20, 2026</time>', route)
 
     def test_six_paths_resolve_to_existing_ids_with_access_labels(self):
         rendered = resources.starting_paths(self.entries)
