@@ -468,6 +468,23 @@ class PokerCourseTests(unittest.TestCase):
             '/poker/study/#progress-title-first-decisions',
         ])
 
+    def test_one_hand_routes_go_straight_to_the_matching_short_lesson(self):
+        page = document(self.outputs[build.output_path(course.ROUTE)])
+        welcome = page.find('.//div[@class="course-welcome"]')
+        direct = welcome.find('.//p[@class="course-promise"]/a')
+        chooser = welcome.find('.//nav[@class="course-placement"]')
+        self.assertIn('Q♥ J♠', ''.join(chooser.find('p').itertext()))
+        self.assertIn('Q♣ 8♦ 3♠', ''.join(chooser.find('p').itertext()))
+        links = chooser.findall('a')
+        self.assertEqual(direct.get('href'), links[0].get('href'))
+        for n, (link, (slug, _)) in enumerate(zip(links, course.LESSONS[:3], strict=True), 1):
+            route = f'/poker/{slug}/'
+            self.assertEqual(link.get('href'), route + '#course-first-pass-title')
+            self.assertIn('?', ''.join(link.itertext()))
+            lesson = document(self.outputs[build.output_path(route)])
+            self.assertEqual(len(lesson.findall('.//*[@id="course-first-pass-title"]')), 1)
+            self.assertIn(f'Stage {n} of 6', ''.join(lesson.itertext()))
+
     def test_course_entrance_links_to_the_study_desk_resume_control(self):
         page = document(self.outputs[build.output_path(course.ROUTE)])
         entrance = page.find('.//div[@class="link-row course-entry-actions"]')
