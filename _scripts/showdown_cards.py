@@ -4,9 +4,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = 'https://nolankido.com/poker/hand-rankings/#answer-'
+HAND_TWO_RIVER = ('2♠', 'A♥ A♦ K♣ K♦ 7♥', 'A♥ A♦ K♣ K♦ 5♠')
 KEY = [
     ('A wins', 'Q Q A 9 7', 'Q Q J 9 7', 'Both have queens. The ace beats the jack at the first kicker.'),
-    ('Split pot', 'A A K K Q', 'A A K K Q', 'Both play the board. A seven cannot beat a five here because neither card plays.'),
+    ('Split pot', 'A A K K Q', 'A A K K Q', 'Both play the board. Q beats 7 and 5.'),
     ('A wins', 'A A A K K', 'K K K A A', 'Compare the three of a kind first. Three aces outrank three kings.'),
     ('B wins', '5 4 3 2 A', '7 6 5 4 3', 'The ace plays low. A seven-high straight beats a five-high straight.'),
     ('A wins', 'J 10 9 8 7', '10 9 8 7 6', 'A replaces the six with a jack. B’s ace cannot extend the straight.'),
@@ -90,6 +91,11 @@ def export():
                     label(x+24, y+dy, '   '.join(ranks.split()), 13, 'bold')
                 for i, line in enumerate(simpleSplit(reason, 'body', 10.5, 242)):
                     label(x, y+81-i*15, line, 10.5)
+                if number == 2:
+                    river, hand_a, hand_b = HAND_TWO_RIVER
+                    label(x, y+64, f'Change only Q♠ to {river}. A wins.', 10.5, 'bold', green)
+                    label(x, y+48, 'A    ' + hand_a.replace(' ', '  '), 11, 'bold')
+                    label(x, y+33, 'B    ' + hand_b.replace(' ', '  '), 11, 'bold')
             else:
                 label(x, y+162, 'BOARD', 9, 'bold')
                 cards(x, y+119, board)

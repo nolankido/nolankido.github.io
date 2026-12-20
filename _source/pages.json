@@ -436,9 +436,9 @@
     "source": "poker/hand-rankings.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-12-19",
+    "updated": "2026-12-20",
     "poker_guide": true,
-    "revision": "Added six printable showdown cards with links to the best-five explanations."
+    "revision": "Compared a split pot and a winning kicker by changing the river in Hand 2 and its printable key."
   },
   {
     "id": "poker-betting-and-pots",
