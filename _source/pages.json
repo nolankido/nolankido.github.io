@@ -409,8 +409,8 @@
     "section": "poker",
     "kicker": "Poker / Between sessions",
     "source": "poker/study.html",
-    "updated": "2026-12-17",
-    "revision": "Added an AI hand review exercise comparing two possible raise sizes against the original hand record."
+    "updated": "2026-12-20",
+    "revision": "Added a river call exercise that separates recorded bets from assumed bluffs."
   },
   {
     "id": "poker-holdem-basics",
@@ -890,14 +890,14 @@
     "path": "/poker/choosing-study-tools/",
     "title": "Choose a study tool by the question it answers.",
     "seo_title": "Poker Study Tools: Pot Odds, Equity or Solver? | Nolan Kido",
-    "description": "Compare poker study tools using one river call. Calculate pot odds, test bluff frequencies and see when a solver, trainer or ICM calculator helps.",
+    "description": "Should you pay for poker study software? Compare a free river call review with Flopzilla, check the pot odds and see when to skip the purchase.",
     "kicker": "Poker / Study resources",
     "source": "poker/choosing-study-tools.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-12-19",
+    "updated": "2026-12-20",
     "poker_guide": true,
-    "revision": "Linked the tool comparison to the study list and software directory and documented two historical Wilson Software releases."
+    "revision": "Compared a free river review with a paid range tool and checked the publisher’s license price."
   },
   {
     "id": "poker-evaluating-poker-advice",

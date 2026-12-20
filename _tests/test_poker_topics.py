@@ -96,6 +96,27 @@ class TopicTests(unittest.TestCase):
         self.assertNotIn('archive.org/download/', history)
         self.assertIn('/poker/free-poker-learning-path/#first-decisions-start', history)
 
+    def test_river_practice_and_software_purchase_are_distinct(self):
+        guide = self.outputs[Path('poker/choosing-study-tools/index.html')]
+        desk = self.outputs[Path('poker/study/index.html')]
+        case = guide.split('id="before-paying"', 1)[1].split('<h2', 1)[0]
+        practice = desk.split('id="river-practice"', 1)[1].split('</section>', 1)[0]
+        for page in (case, practice):
+            self.assertIn('K♦ Q♦ on K♣ 9♦ 6♠ 3♥ 2♣', page)
+            self.assertIn('Q♠ J♠', page)
+            self.assertIn('Q♥ J♥', page)
+            self.assertIn(f'{1 / 7:.1%}', page)
+            self.assertIn(f'{20 / 80:.0%}', page)
+        self.assertIn(f'−{(6 * 20 - 60) / 7:.2f} chips', case)
+        self.assertIn('Skip the purchase', case)
+        self.assertIn('href="https://www.flopzilla.com/purchase/"', case)
+        self.assertIn('&#36;25 on <time datetime="2026-12-20">', case)
+        self.assertNotIn('Flopzilla', practice)
+        self.assertIn('href="/poker/choosing-study-tools/#before-paying"', practice)
+        self.assertIn('href="/poker/study/#river-practice"', case)
+        for page in (guide, practice):
+            self.assertIn('href="/poker/resources/#tools"', page)
+
     def test_topic_index_and_all_filter_links_exist(self):
         text = self.outputs[Path('poker/topics/index.html')]
         home = self.outputs[Path('poker/index.html')]
