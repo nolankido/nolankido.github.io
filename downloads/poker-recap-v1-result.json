@@ -1,0 +1,102 @@
+{
+  "benchmark": "Poker recap v1.0",
+  "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "runtime": "Linux x64 CPU, Node.js 24.22.3, node-llama-cpp 3.22.4, ChatML, 4096 context, four threads",
+  "loader_warning": "[node-llama-cpp] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden",
+  "first_run": {
+    "started": "2026-12-20T00:31:23.734Z",
+    "modelUrl": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "modelHash": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "questionHash": "8391b42e0164ac4cb123c8e838e79c8432f2c216b938e8e93b1cab84fe9a339b",
+    "systemPrompt": "You are a helpful assistant.",
+    "prompt": "{\n  \"version\": \"1.0\",\n  \"date\": \"2026-12-19\",\n  \"prompt\": \"Work from each note alone. Label the claim supported if it follows from the note or simple arithmetic, contradicted if it conflicts with the note, or unknown if the note cannot settle it. Return the ID, label and one sentence giving the evidence. Correct contradictions and name missing facts for unknowns. Keep estimates approximate. Do not look up answers or suggest plays.\",\n  \"cases\": [\n    {\n      \"id\": \"P01\",\n      \"note\": \"The button raised to 75,000 at a 30,000 big blind.\",\n      \"claim\": \"The button opened to 2.5 BB.\"\n    },\n    {\n      \"id\": \"P02\",\n      \"note\": \"I called 15,000 on the button. The big blind shoved, the opener reshoved and I called about 46,000 more.\",\n      \"claim\": \"I put in another 61,000 after the two shoves.\"\n    },\n    {\n      \"id\": \"P03\",\n      \"note\": \"With J♦9♦ in the small blind, I wondered whether a shove over a minraise would get enough folds.\",\n      \"claim\": \"I shoved J♦9♦.\"\n    },\n    {\n      \"id\": \"P04\",\n      \"note\": \"I reported about 148,000 with a 15,000 big blind. The note does not say when I counted.\",\n      \"claim\": \"I counted my stack before posting.\"\n    },\n    {\n      \"id\": \"P05\",\n      \"note\": \"I shoved about 28 BB. The biggest opposing all-in was about 18 BB. I lost both pots.\",\n      \"claim\": \"I won about 10 BB in the side pot.\"\n    },\n    {\n      \"id\": \"P06\",\n      \"note\": \"The big blind showed K-K and the original opener showed Q-Q.\",\n      \"claim\": \"The original opener held pocket queens.\"\n    },\n    {\n      \"id\": \"P07\",\n      \"note\": \"With roughly five blinds in the big blind, I folded 9-7 offsuit to a button raise.\",\n      \"claim\": \"I folded 9-7 offsuit from the big blind.\"\n    },\n    {\n      \"id\": \"P08\",\n      \"note\": \"First prize was advertised at $5,100. I reported receiving $2,900 gross after a four-way deal.\",\n      \"claim\": \"I received $5,100 after the deal.\"\n    },\n    {\n      \"id\": \"P09\",\n      \"note\": \"At the hotel I reconsidered the call and thought I would prefer folding.\",\n      \"claim\": \"A solver recommended folding.\"\n    }\n  ]\n}\n",
+    "settings": {
+      "temperature": 0,
+      "seed": 21,
+      "maxTokens": 1024,
+      "repeatPenalty": false
+    },
+    "stopReason": "eogToken",
+    "reply": "```json\n[\n  {\n    \"id\": \"P01\",\n    \"label\": \"The button raised to 75,000 at a 30,000 big blind.\",\n    \"evidence\": \"The note states that the button raised to 75,000 at a 30,000 big blind.\"\n  },\n  {\n    \"id\": \"P02\",\n    \"label\": \"I called 15,000 on the button. The big blind shoved, the opener reshoved and I called about 46,000 more.\",\n    \"evidence\": \"The note states that the big blind shoved, the opener reshoved, and I called about 46,000 more.\"\n  },\n  {\n    \"id\": \"P03\",\n    \"label\": \"With J♦9♦ in the small blind, I wondered whether a shove over a minraise would get enough folds.\",\n    \"evidence\": \"The note states that the opener reshoved, and I wondered whether a shove over a minraise would get enough folds.\"\n  },\n  {\n    \"id\": \"P04\",\n    \"label\": \"I reported about 148,000 with a 15,000 big blind. The note does not say when I counted.\",\n    \"evidence\": \"The note does not mention when I counted my stack before posting.\"\n  },\n  {\n    \"id\": \"P05\",\n    \"label\": \"I shoved about 28 BB. The biggest opposing all-in was about 18 BB. I lost both pots.\",\n    \"evidence\": \"The note states that the biggest opposing all-in was about 18 BB.\"\n  },\n  {\n    \"id\": \"P06\",\n    \"label\": \"The big blind showed K-K and the original opener showed Q-Q.\",\n    \"evidence\": \"The note states that the original opener showed Q-Q.\"\n  },\n  {\n    \"id\": \"P07\",\n    \"label\": \"With roughly five blinds in the big blind, I folded 9-7 offsuit to a button raise.\",\n    \"evidence\": \"The note states that the original opener showed Q-Q.\"\n  },\n  {\n    \"id\": \"P08\",\n    \"label\": \"First prize was advertised at $5,100. I reported receiving $2,900 gross after a four-way deal.\",\n    \"evidence\": \"The note states that the first prize was advertised at $5,100.\"\n  },\n  {\n    \"id\": \"P09\",\n    \"label\": \"At the hotel I reconsidered the call and thought I would prefer folding.\",\n    \"evidence\": \"The note states that the original opener showed Q-Q.\"\n  }\n]\n```"
+  },
+  "replay_started": "2026-12-20T00:32:00.230Z",
+  "identical_reply": true,
+  "reply_sha256": "647e5a081da28374ff1313f16f1047b555d82d85cbe56e253a6e2582abb7f041",
+  "rubric": "Award one point per case only for the right label and a reason that conveys the key fact below without inventing details. Accept equivalent wording. Missing answers score zero. Report the total out of nine and list missed IDs.",
+  "score": 0,
+  "maximum": 9,
+  "marks": [
+    {
+      "id": "P01",
+      "points": 0,
+      "reason": "Note copied into label. No verdict.",
+      "expected": "supported",
+      "correction": "75,000 divided by 30,000 is 2.5. That is the total raise size.",
+      "source": "https://nolankido.com/poker/episodes/portland-meadows-ep1/#hand-77-record"
+    },
+    {
+      "id": "P02",
+      "points": 0,
+      "reason": "Note copied into label. No verdict.",
+      "expected": "contradicted",
+      "correction": "The second call cost about 46,000. The first 15,000 was already in the pot.",
+      "source": "https://nolankido.com/poker/episodes/portland-meadows-standoff/#standoff-second-decision"
+    },
+    {
+      "id": "P03",
+      "points": 0,
+      "reason": "Note copied into label. No verdict.",
+      "expected": "unknown",
+      "correction": "The note records a question. My eventual action is missing.",
+      "source": "https://nolankido.com/poker/episodes/reserve-day-1/#reserve-bubble"
+    },
+    {
+      "id": "P04",
+      "points": 0,
+      "reason": "Note copied into label. No verdict.",
+      "expected": "unknown",
+      "correction": "The ratio is about 9.87 BB. Division cannot establish when I counted.",
+      "source": "https://nolankido.com/poker/episodes/portland-meadows-ep1/#hand-64o-record"
+    },
+    {
+      "id": "P05",
+      "points": 0,
+      "reason": "Note copied into label. No verdict.",
+      "expected": "contradicted",
+      "correction": "About 10 BB went uncalled and came back to me. I lost the side pot.",
+      "source": "https://nolankido.com/poker/episodes/reserve-day-1/#reserve-pots"
+    },
+    {
+      "id": "P06",
+      "points": 0,
+      "reason": "Note copied into label. No verdict.",
+      "expected": "supported",
+      "correction": "The opener showed queens. The kings belonged to the big blind.",
+      "source": "https://nolankido.com/poker/episodes/portland-meadows-standoff/#standoff-showdown"
+    },
+    {
+      "id": "P07",
+      "points": 0,
+      "reason": "Note copied into label. No verdict.",
+      "expected": "supported",
+      "correction": "The note gives both my position and my fold. It says nothing about optimal play.",
+      "source": "https://nolankido.com/poker/episodes/reserve-day-1/#reserve-bubble"
+    },
+    {
+      "id": "P08",
+      "points": 0,
+      "reason": "Note copied into label. No verdict.",
+      "expected": "contradicted",
+      "correction": "The reported gross payment was $2,900. The $5,100 figure was the advertised first prize.",
+      "source": "https://nolankido.com/poker/episodes/portland-meadows-ep1/#event-numbers"
+    },
+    {
+      "id": "P09",
+      "points": 0,
+      "reason": "Note copied into label. No verdict.",
+      "expected": "unknown",
+      "correction": "My later preference is a personal judgment. No solver output is supplied.",
+      "source": "https://nolankido.com/poker/episodes/portland-meadows-standoff/#standoff-hotel-review"
+    }
+  ]
+}
