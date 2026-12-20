@@ -35,6 +35,7 @@ Intended action: ___________________________________________
 Exact claim: _______________________________________________
 Source title, URL or file, date/version: ___________________
 Page, section or timestamp: ________________________________
+For PDFs, printed page: ______  PDF page: ______  Heading: __________
 Exact quote with conditions: _______________________________
 Independent check or calculation: __________________________
 Contradiction, if any: _____________________________________

@@ -93,6 +93,10 @@ try:
                     page.keyboard.press('Enter')
                     expect(detail).to_have_attribute('open', '')
                     report['examples'] += 1
+                page.locator("details:has(#research-example) summary").click()
+                page.locator('a[href="#research-example"]').click()
+                expect(page.locator("#research-example")).to_be_in_viewport()
+                expect(page.locator('a[href$="600-1.pdf#page=10"]')).to_be_visible()
                 page.locator('.review-sheet summary').focus()
                 page.keyboard.press('Enter')
                 assert page.locator('.review-sheet pre').text_content() == (ROOT / 'downloads/ai-answer-review.txt').read_text()

@@ -131,16 +131,17 @@
   <div class="section-meta"><p class="section-label">01 / Facts &amp; citations</p></div>
   <div class="section-content prose review-method">
     <h2 id="review-research">Open the source. Then check the claim.</h2>
-    <p>A real link and an impressive document title do not establish that the sentence beside them is true. Review each important claim against the relevant passage.</p>
+    <p>To check an AI citation in a long PDF, search for a distinctive phrase from the claim. Read the paragraph around it and check any table notes. Record the section heading, printed page and PDF page so someone else can find the same evidence. <a href="#research-example">Try it with a NIST report</a>.</p>
     <ol class="review-steps">
       <li><strong>Existence:</strong> find the document on its publisher's site. Match its title, author or organization, and date. If you cannot locate it, record it as unverified.</li>
       <li><strong>Support:</strong> locate the passage, table, or result that supports the exact claim. Read the nearby qualifications. Separate what the source says from what the answer infers.</li>
       <li><strong>Fit:</strong> check the population, setting, assumptions, and limits. A result for one task does not automatically apply to yours.</li>
       <li><strong>Currency:</strong> for a changing fact, check the current official source and record the date you checked. An authentic historical document can be the wrong source for today's rule.</li>
     </ol>
-    <details class="review-example" id="research-example"><summary>Try the citation check: a real source, an unsupported number</summary>
-      <p><strong>Fictional answer:</strong> “NIST's 2024 Generative Artificial Intelligence Profile says an answer is 99% reliable if a second chatbot agrees.”</p>
-      <p><strong>Material to inspect:</strong> <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf#page=9">NIST AI 600-1, section 2.2, Confabulation</a> (printed page 6; PDF page 9). The cited report exists. This passage discusses confident errors and misleading generated reasoning or citations; it does not provide the claimed percentage or agreement rule.</p>
+    <details class="review-example" id="citation-check"><summary>Try the citation check: a real source, an unsupported number</summary>
+      <p id="research-example"><strong>Fictional answer:</strong> “NIST's 2024 Generative Artificial Intelligence Profile says an answer is 99% reliable if a second chatbot agrees.”</p>
+      <p><strong>Material to inspect:</strong> <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf#page=10">NIST AI 600-1, section 2.2, Confabulation</a> (printed page 6, PDF page 10). If the link opens at the cover, search for <q>confabulated logic or citations</q> under the heading <em>Confabulation</em>.</p>
+      <p><strong>What the report says:</strong> <q>GAI outputs may also include confabulated logic or citations that purport to justify or explain the system’s answer</q>. This passage describes a risk. It does not provide the claimed percentage or agreement rule.</p>
       <p><strong>Review result:</strong> the source is authentic, but this passage does not support the claim. Remove the unsupported number and rule. A supported statement is narrower: NIST describes how generated explanations and citations can accompany an incorrect answer and encourage misplaced trust.</p>
       <p>That is a finding about this claim and passage, not proof that every statement in the answer is wrong. Search the actual document for the alleged result before deciding whether another passage supports it.</p>
     </details>
@@ -148,7 +149,7 @@
       <h3 id="review-search-advice-title">When can I repeat an AI claim about search visibility?</h3>
       <p><strong>Short answer:</strong> repeat only the part the original source supports for your stated use. Check the source's current wording and conditions, not the plausibility of the AI answer or the presence of a link. A claim can be supported, contradicted, or unresolved independently of the other claims beside it.</p>
       <p><strong>Claim to audit, invented for this example:</strong> <q>Google requires special GEO schema to appear in AI Overviews, and adding it guarantees your site will be cited.</q> This is a deliberately flawed teaching statement, <strong>not</strong> an observed chatbot answer, a vendor quotation, or a test of current search results.</p>
-      <p><strong>Independent sources checked <time datetime="2026-11-18">November 18, 2026</time>:</strong> Google's <a href="https://developers.google.com/search/docs/appearance/ai-features">AI features and your website</a> requirements and its <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">generative AI search optimization guide</a>. These are primary Google Search documents about <em>Google's</em> features, not proof of how other search engines or chatbots select citations.</p>
+      <p><strong>First checked <time datetime="2026-11-18">November 18, 2026</time>. Sources rechecked <time datetime="2026-12-20">December 20, 2026</time>.</strong> Google’s <a href="https://developers.google.com/search/docs/essentials/technical">Search technical requirements</a> explain eligibility for indexing. Its <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">generative AI search optimization guide</a> explains eligibility for supporting links and addresses special markup. These are primary Google Search documents about <em>Google's</em> features, not proof of how other search engines or chatbots select citations.</p>
       <dl class="review-verdicts">
         <dt>Contradicted: “Special GEO schema is required.”</dt>
         <dd>Google says ordinary Search eligibility rules apply to AI Overviews and AI Mode, without extra technical requirements or a special schema.org type. Structured data that matches visible content can still help conventional Search features, but a new GEO-only markup requirement is not supported.</dd>

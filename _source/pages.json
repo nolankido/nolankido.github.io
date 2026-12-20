@@ -1447,8 +1447,8 @@
     "section": "technology",
     "worked_guide": true,
     "date": "2026-10-12",
-    "updated": "2026-12-19",
-    "revision": "Added a claim-to-source worksheet and a completed ticket example before the four-case AI reliability and stop-rule matrix."
+    "updated": "2026-12-20",
+    "revision": "Corrected the NIST link from PDF page 9 to page 10 (printed page 6), added a searchable quotation and separated Google’s indexing and AI guidance."
   },
   {
     "id": "poker-first-decisions",

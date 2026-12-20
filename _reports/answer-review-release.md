@@ -81,7 +81,7 @@ descriptive content, and crawlable contextual links:
 https://developers.google.com/search/docs/fundamentals/creating-helpful-content
 https://developers.google.com/search/docs/crawling-indexing/links-crawlable
 
-NIST AI 600-1, July 2024, section 2.2 (printed page 6, PDF page 9):
+NIST AI 600-1, July 2024, section 2.2 (printed page 6, PDF page 10):
 https://doi.org/10.6028/NIST.AI.600-1
 
 Publication alone does not establish search gains or outside recognition.

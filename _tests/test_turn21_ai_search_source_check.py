@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ROUTE = '/technology/check-ai-answers/'
 URL = 'https://nolankido.com' + ROUTE
 ID = 'review-search-advice'
-GOOGLE_FEATURES = 'https://developers.google.com/search/docs/appearance/ai-features'
+GOOGLE_TECHNICAL = 'https://developers.google.com/search/docs/essentials/technical'
 GOOGLE_GUIDE = 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide'
 
 
@@ -43,7 +43,7 @@ def receipt_errors(html):
         return ['missing bounded source-to-claim receipt']
     problems = []
     links = Nodes(body).links
-    for href in (GOOGLE_FEATURES, GOOGLE_GUIDE,
+    for href in (GOOGLE_TECHNICAL, GOOGLE_GUIDE,
                  '/technology/ai-website-visibility/#ai-answer-sprint-panel',
                  '/technology/ai-website-visibility/#site-visibility-recent-release-outcomes'):
         if links.count(href) != 1:
@@ -54,6 +54,7 @@ def receipt_errors(html):
         'invented for this example',
         '<strong>not</strong> an observed chatbot answer',
         'datetime="2026-11-18"',
+        'datetime="2026-12-20"',
         'Contradicted: “Special GEO schema is required.”',
         'Supported, with conditions:',
         'the page is indexed and eligible to appear in Google Search with a snippet',
@@ -108,8 +109,8 @@ class AiSearchClaimCheckTests(unittest.TestCase):
         page = next(x for x in manifest if x['path'] == ROUTE)
         self.assertEqual(page['date'], '2026-10-12')
         self.assertGreaterEqual(page['updated'], '2026-11-19')
-        self.assertIn('Check AI answers, citations, math and code', page['description'])
-        self.assertIn('sourced Google AI Overviews example', page['description'])
+        self.assertIn('Fact-check AI answers with a free claim-to-source worksheet', page['description'])
+        self.assertIn('AI Overviews', receipt(self.public))
         self.assertIn('not a completed visibility result', receipt(self.public))
         self.assertIn('<link rel="canonical" href="' + URL + '">', self.public)
         schemas = [json.loads(raw) for raw in re.findall(
@@ -135,7 +136,7 @@ class AiSearchClaimCheckTests(unittest.TestCase):
             source.replace('not a completed visibility result', 'a measured visibility win', 1),
             source.replace('not proof of how other search engines or chatbots select citations',
                            'proof for all AI assistants', 1),
-            source.replace('href="' + GOOGLE_FEATURES + '"', 'href="https://invalid.example"', 1),
+            source.replace('href="' + GOOGLE_TECHNICAL + '"', 'href="https://invalid.example"', 1),
             source.replace('href="' + GOOGLE_GUIDE + '"', 'href="/technology/"', 1),
         )
         for edited in modifications:
