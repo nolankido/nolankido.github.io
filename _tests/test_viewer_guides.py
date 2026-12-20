@@ -137,6 +137,34 @@ class ViewerGuidesTests(unittest.TestCase):
             self.assertEqual(page.count(f'id="answer-{n}"'), 1)
             self.assertEqual(pdf.count((showdown_cards.URL+str(n)).encode()), 2)
 
+    def test_second_showdown_changes_only_the_river(self):
+        import showdown_cards
+        page = self.outputs[Path('poker/hand-rankings/index.html')]
+        case = page.split('id="river-kicker"', 1)[1].split('</aside>', 1)[0]
+        board, a, b = showdown_cards.deals()[1]
+        suits = str.maketrans('shdc', '♠♥♦♣')
+        self.assertIn('A holds ' + a.translate(suits), case)
+        self.assertIn('B holds ' + b.translate(suits), case)
+        river, first, second = showdown_cards.HAND_TWO_RIVER
+        self.assertEqual((board.split()[-1], river), ('Qs', '2♠'))
+        for card, outcome, hands in [('Q♠', 'Split pot', (board.translate(suits),)*2),
+                                     (river, 'Player A wins', (first, second))]:
+            shared = board.translate(suits).split()[:4] + [card]
+            self.assertEqual(len(set(shared + (a+' '+b).translate(suits).split())), 9)
+            section = case.split(card + ' river · ' + outcome, 1)[1].split('</p>', 1)[0]
+            text = re.sub('<[^>]+>', '', section)
+            self.assertIn('Board: ' + ' '.join(shared), text)
+            scores = []
+            for player, hole, hand in zip('AB', (a,b), hands):
+                self.assertIn(f'Player {player}: {hand}', text)
+                available = shared + hole.translate(suits).split()
+                self.assertEqual(len(hand.split()), 5)
+                self.assertEqual(len(set(hand.split())), 5)
+                self.assertTrue(set(hand.split()) <= set(available))
+                self.assertEqual(five(hand.split()), best(available))
+                scores.append(best(available))
+            self.assertEqual(scores, [(2,14,13,12)]*2 if card == 'Q♠' else [(2,14,13,7),(2,14,13,5)])
+
     def test_four_showdown_answers_are_independently_correct(self):
         text=self.outputs[Path('poker/hand-rankings/index.html')]
         cases=[a for _,a in Tags(text).items if 'data-winner' in a]
