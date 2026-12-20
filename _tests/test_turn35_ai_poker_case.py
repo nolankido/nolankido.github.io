@@ -22,6 +22,33 @@ OUTPUT = ROOT / "technology/ai-poker-video-evidence/index.html"
 
 
 class CrossInterestArticleTests(unittest.TestCase):
+    def test_scored_run_preserves_input_reply_and_grade(self):
+        from hashlib import sha256
+        root = ROOT / "downloads"
+        record = json.loads((root / "poker-recap-v1-result.json").read_text())
+        run = record["first_run"]
+        prompt = (root / "poker-recap-v1-questions.json").read_bytes()
+        key = json.loads((root / "poker-recap-v1-answers.json").read_bytes())
+        self.assertEqual(run["prompt"].encode(), prompt)
+        self.assertEqual(sha256(prompt).hexdigest(), run["questionHash"])
+        self.assertEqual(sha256(run["reply"].encode()).hexdigest(), record["reply_sha256"])
+        self.assertEqual(record["rubric"], key["rubric"])
+        self.assertEqual(record["score"], 0)
+        self.assertIn("0/9 on December 20, 2026", self.output)
+        replies = json.loads(run["reply"].removeprefix("```json").strip().removesuffix("```"))
+        for q, r, a, mark in zip(json.loads(prompt)["cases"], replies, key["answers"], record["marks"], strict=True):
+            self.assertEqual({q["id"], r["id"], mark["id"]}, {a["id"]})
+            self.assertEqual(r["label"], q["note"])
+            self.assertNotIn(r["label"], ("supported", "contradicted", "unknown"))
+            self.assertEqual(mark["points"], 0)
+            self.assertEqual((mark["expected"], mark["correction"]), (a["label"], a["reason"]))
+        self.assertEqual(replies[5]["evidence"], replies[6]["evidence"])
+        self.assertIn(replies[6]["evidence"], self.output)
+        script = (root / "poker-recap-v1-run.mjs.txt").read_text()
+        for field in ("modelHash", "questionHash", "modelUrl", "systemPrompt"):
+            self.assertIn(run[field], script)
+        self.assertNotIn("answers.json", script)
+
     def test_recap_benchmark_questions_and_key(self):
         def read(part):
             path = f"downloads/poker-recap-v1-{part}.json"

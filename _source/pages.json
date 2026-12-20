@@ -1719,9 +1719,9 @@
     "kicker": "Technology / AI and poker video editing",
     "source": "technology/ai-poker-video-evidence.html",
     "date": "2026-11-04",
-    "updated": "2026-12-19",
+    "updated": "2026-12-20",
     "worked_guide": true,
-    "revision": "Added a Reserve Day 1 example showing how to check a player, stack size and tournament stage against the hand record."
+    "revision": "Added a scored nine-claim Qwen poker recap test with the original reply, corrections and a replay script."
   },
   {
     "id": "organize-public-notes",

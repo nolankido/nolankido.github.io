@@ -1,0 +1,37 @@
+// Node.js 24.22.3, Linux x64. Run in a new directory with the v1 question file.
+// npm install --ignore-scripts --no-audit node-llama-cpp@3.22.4 @node-llama-cpp/linux-x64@3.22.4
+// Download the GGUF from the URL below as model.gguf, then run
+// node poker-recap-v1-run.mjs > reply.json
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { resolve } from "node:path";
+import { getLlama, LlamaChatSession, ChatMLChatWrapper } from "node-llama-cpp";
+
+const modelUrl = "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf";
+const modelHash = "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db";
+const questionHash = "8391b42e0164ac4cb123c8e838e79c8432f2c216b938e8e93b1cab84fe9a339b";
+function checked(file, hash) {
+  const data = readFileSync(file);
+  if (createHash("sha256").update(data).digest("hex") !== hash)
+    throw new Error("Unexpected file contents for " + file);
+  return data;
+}
+const modelPath = resolve("model.gguf");
+checked(modelPath, modelHash);
+const prompt = checked("poker-recap-v1-questions.json", questionHash).toString("utf8");
+const systemPrompt = "You are a helpful assistant.";
+const settings = { temperature: 0, seed: 21, maxTokens: 1024, repeatPenalty: false };
+const llama = await getLlama({ gpu: false, build: "never" });
+try {
+  const model = await llama.loadModel({ modelPath });
+  const context = await model.createContext({ contextSize: 4096, threads: 4 });
+  const session = new LlamaChatSession({
+    contextSequence: context.getSequence(), chatWrapper: new ChatMLChatWrapper(), systemPrompt
+  });
+  const started = new Date().toISOString();
+  const result = await session.promptWithMeta(prompt, settings);
+  console.log(JSON.stringify({ started, modelUrl, modelHash, questionHash, systemPrompt, prompt,
+    settings, stopReason: result.stopReason, reply: result.responseText }, null, 2));
+} finally {
+  await llama.dispose();
+}
