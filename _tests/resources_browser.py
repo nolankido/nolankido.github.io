@@ -23,7 +23,22 @@ def free_route(browser, base, width, enhanced, motion='reduce'):
     page = context.new_page()
     url = base + '/poker/resources/'
     page.goto(url)
-    links = page.locator('#free-poker-route a')
+    links = page.locator('#free-start a' if width == 390 else '#free-poker-route a')
+    if width == 390:
+        page.evaluate('document.fonts.ready')
+        expect(links.last).to_be_in_viewport(ratio=1)
+        shortcut = page.locator('#free-start button')
+        if enhanced:
+            expect(shortcut).to_be_in_viewport(ratio=1)
+            total = page.locator('[data-resource-card][data-access="Free"]').count()
+            expect(shortcut).to_have_text(f'Show all {total} free resources')
+            shortcut.press('Enter')
+            expect(page.locator('#resource-free')).to_have_attribute('aria-pressed', 'true')
+            expect(page.locator('[data-resource-card]:visible')).to_have_count(total)
+            expect(page.locator('[data-resource-card]:visible:not([data-access="Free"])')).to_have_count(0)
+            expect(page.locator('[data-resource-section]:visible h2').first).to_be_focused()
+        else:
+            expect(shortcut).to_be_hidden()
     expect(links).to_have_count(3)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     for i, key in enumerate(('tda-rules', 'mit-theory', 'hu-push-fold')):
@@ -59,6 +74,7 @@ def main():
             for enhanced in (True, False):
                 for motion in ('reduce', 'no-preference'):
                     free_route(browser, base, 320, enhanced, motion)
+                    free_route(browser, base, 390, enhanced, motion)
             # A late font swap on this long directory can move the heading
             # out of view after native fragment navigation has finished.
             tablet = browser.new_context(viewport={'width': 768, 'height': 844},

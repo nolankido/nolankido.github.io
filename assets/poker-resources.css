@@ -56,3 +56,20 @@
     --mono: "Courier New", monospace;
   }
 }
+
+/* Put task links within reach before the longer study example. */
+.page-poker-resources .page-hero { padding-block:24px; }
+#directory-top { padding-top:20px; }
+#free-start { margin-bottom:20px; }
+#free-start h2 { font:600 1.35rem/1.2 var(--serif); margin:0 0 12px; }
+#free-start a { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:2px 16px; min-height:48px; padding:9px 0; border-top:1px solid var(--line); color:var(--green); font:600 1rem/1.4 var(--sans); text-decoration:underline; text-underline-offset:3px; }
+#free-start span { display:inline-flex; color:var(--ink-soft); font:400 .9rem/1.5 var(--sans); }
+#free-start button { margin-top:10px; min-height:48px; background:var(--green); color:var(--paper-light); border:0; padding:10px 18px; font:600 1rem/1.4 var(--sans); cursor:pointer; }
+#free-start a:hover { color:var(--red); }
+#free-start button:hover { background:var(--basalt); }
+@media (max-width:640px) {
+  .page-poker-resources .page-hero { padding-block:14px; }
+  .page-poker-resources .page-title { font-size:2rem; }
+  #directory-top .section-meta, .page-poker-resources .page-kicker { display:none; }
+  #free-start span, #free-start button { width:100%; }
+}

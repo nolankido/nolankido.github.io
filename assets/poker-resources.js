@@ -93,6 +93,7 @@
   });
   print.addEventListener('click', () => window.print());
   const goals = {
+    free: {category: 'all', free: true},
     beginner: {category: 'basics', level: 'Beginner', free: true},
     tournament: {category: 'tournament-study'}, watch: {category: 'watch-listen'},
     tools: {category: 'tools'}, events: {category: 'events'}, variants: {category: 'variants'}
@@ -126,6 +127,7 @@
   window.addEventListener('afterprint', update);
   update();
   controls.hidden = false;
+  root.querySelector('[data-resource-goal="free"]').hidden = false;
   print.hidden = false;
   if (targetForHash(window.location.hash)) requestAnimationFrame(() => reveal(window.location.hash, true));
 })();

@@ -809,14 +809,14 @@
   {
     "id": "poker-resources",
     "path": "/poker/resources/",
-    "title": "The wider poker web.",
+    "title": "Free poker resources and study tools",
     "seo_title": "Free Poker Resources, Rules and Study Tools | Nolan Kido",
     "description": "Find free poker lessons, tournament rules and study tools. Browse external resources by access level or download a hand review worksheet.",
     "kicker": "Poker / External resources",
     "source": "poker/resources.html",
     "section": "poker",
-    "updated": "2026-12-19",
-    "revision": "Added a three-source preflop study route with dated free access checks and links to the reviewed listings."
+    "updated": "2026-12-20",
+    "revision": "Added task shortcuts and a free-only view, and rechecked access to the three starter resources."
   },
   {
     "id": "poker-first-live-tournament",
