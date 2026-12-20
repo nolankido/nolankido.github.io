@@ -76,7 +76,7 @@ class SearchEntryTests(unittest.TestCase):
             if p['id'] in self.entries:
                 self.assertFalse(p.get('date'))
                 self.assertFalse(p.get('noindex'))
-                expected_date = {'poker-library': '2026-10-15', 'poker-study': '2026-12-17', 'start-here': '2026-10-19', 'resources': '2026-10-19'}.get(p['id'], '2026-10-12')
+                expected_date = {'poker-library': '2026-10-15', 'poker-study': '2026-12-20', 'start-here': '2026-10-19', 'resources': '2026-10-19'}.get(p['id'], '2026-10-12')
                 self.assertEqual(previous[p['id']]['updated'], expected_date)
                 self.assertEqual(before_discovery[p['id']]['updated'], '2026-10-27' if p['id'] == 'creative' else expected_date)
                 self.assertEqual(raw.count('class="entry-summary"'), 1)

@@ -140,7 +140,7 @@ class Turn84PokerDiscovery(unittest.TestCase):
         pages = json.loads((ROOT / '_source/pages.json').read_text(encoding='utf-8'))
         by_path = {p['path']: p for p in pages}
         self.assertEqual(by_path['/poker/library/']['updated'], '2026-10-08')
-        self.assertEqual(by_path['/poker/study/']['updated'], '2026-12-17')
+        self.assertEqual(by_path['/poker/study/']['updated'], '2026-12-20')
         for html, route in ((self.library_public, '/poker/library/'),
                             (self.study_public, '/poker/study/')):
             self.assertEqual(
