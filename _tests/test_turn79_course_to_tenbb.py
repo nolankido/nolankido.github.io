@@ -84,7 +84,7 @@ class Turn79CompletionToTenBB(unittest.TestCase):
     def test_original_publication_current_revision_and_full_page_estimate(self):
         pages = json.loads((ROOT / '_source/pages.json').read_text(encoding='utf-8'))
         course = next(p for p in pages if p['path'] == '/poker/free-poker-learning-path/')
-        self.assertEqual((course['date'], course['updated']), ('2026-10-08', '2026-12-19'))
+        self.assertEqual((course['date'], course['updated']), ('2026-10-08', '2026-12-20'))
         self.assertIn('<link rel="canonical" href="https://nolankido.com/poker/free-poker-learning-path/">',
                       self.public)
         self.assertIn('"datePublished": "2026-10-08"', self.public)
