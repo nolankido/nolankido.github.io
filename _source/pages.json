@@ -476,8 +476,8 @@
     "source": "poker/poker-math.html",
     "section": "poker",
     "date": "2026-10-05",
-    "updated": "2026-12-19",
-    "revision": "Added a pot odds formula and two replay examples showing how the timing of a bet changes the break-even percentage.",
+    "updated": "2026-12-20",
+    "revision": "Explained why a $10 call uses a $40 final pot with two displays of one bet.",
     "poker_guide": true
   },
   {
@@ -597,8 +597,8 @@
     "source": "poker/pot-odds-workshop.html",
     "section": "poker",
     "date": "2026-10-06",
-    "updated": "2026-12-19",
-    "revision": "Added a two-display pot odds drill linked to the formula and call calculator.",
+    "updated": "2026-12-20",
+    "revision": "Added a $10 call exercise and a four-call break-even check.",
     "poker_guide": true
   },
   {
@@ -1277,8 +1277,8 @@
     "source": "poker/study-calculators.html",
     "section": "poker",
     "date": "2026-10-08",
-    "updated": "2026-12-19",
-    "revision": "Connected the default call calculation to the same river hand shown before and after a bet."
+    "updated": "2026-12-20",
+    "revision": "Added a $10 call preset alongside the 90-chip river exercise."
   },
   {
     "id": "poker-resource-quality",

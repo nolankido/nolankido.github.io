@@ -50,6 +50,14 @@
       }
     }
     run.addEventListener('click', update);
+    const example = panel.querySelector('[data-call-example]');
+    if (example) example.addEventListener('click', () => {
+      fields[0].value = example.dataset.pot;
+      fields[1].value = example.dataset.call;
+      update();
+      output.tabIndex = -1;
+      output.focus();
+    });
     fields.forEach(field => field.addEventListener('keydown', event => {
       if (event.key === 'Enter') { event.preventDefault(); update(); }
     }));
