@@ -1,6 +1,6 @@
 <div class="article-body shell prose viewer-guide">
   <nav class="viewer-breadcrumb" aria-label="Guide location"><a href="/poker/">Poker</a><span aria-hidden="true"> / </span><a href="/poker/start-here/#viewer-library">Viewer library</a></nav>
-  <p class="article-lead">To calculate poker pot odds, compare the chips you can win with the extra chips you must call. If 30 chips are in the pot and it costs 10 to call, you’re getting 3 to 1 and need 25% equity to break even.</p>
+  <p class="article-lead">To calculate poker pot odds, compare the chips you can win with the extra chips you must call. If the pot is &#36;30 including your opponent’s bet and you must call &#36;10, you’re getting 3 to 1. You need 25% equity because your &#36;10 call makes the final pot &#36;40.</p>
   <p class="viewer-scope">For viewers of standard 52-card no-limit Texas hold'em. All hands, stacks, payouts, and graphics on this page are fictional teaching examples, not footage or results from Nolan's vlog.</p>
 <nav class="poker-jump" aria-label="On this page"><a href="#odds">Pot odds formula</a><a href="#pot-display">Does the pot include the bet?</a><a href="#outs">Draws and outs</a><a href="#range">Ranges and equity</a><a href="#variance">A result is not a verdict</a></nav>
 <h2 id="odds">How do you calculate pot odds and break-even equity?</h2>
@@ -9,8 +9,18 @@
   <li><strong>Pot odds as a ratio</strong> = current pot ÷ call amount, expressed as chips you can win for each chip you risk.</li>
   <li><strong>Break-even equity</strong> = call amount ÷ (current pot + call amount). Multiply by 100 to express it as a percentage.</li>
 </ul>
-<p>These examples assume a heads-up river decision with one pot, no fees and no further betting. Compare your estimated share of the final pot with the break-even percentage. Above it, calling gains chips on average compared with folding. Below it, calling loses chips on average.</p>
-<aside class="viewer-example"><h3>Fictional decision: 20 in the pot, opponent bets 10</h3><p>The pot facing you is 30. Calling costs 10 and makes the final pot 40. Break-even equity is <strong>10 ÷ 40 = 25%</strong>. The pot-to-call ratio is <strong>30:10 = 3:1</strong>. It is not 10 ÷ 30, and it is not 50% just because the bet was half the original pot.</p></aside>
+<p>Assume a heads-up river decision with one pot, no rake or other fees and no further betting. Calling takes you straight to showdown, so you realize your full equity. Compare your estimated share of the final pot with the break-even percentage. Above it, calling gains chips on average compared with folding. Below it, calling loses chips on average.</p>
+<aside class="viewer-example" aria-labelledby="call-denominator">
+<h3 id="call-denominator">Why divide a &#36;10 call by &#36;40 instead of &#36;30?</h3>
+<p>These two descriptions of a fictional river bet give the same price.</p>
+<ul>
+<li><strong>Before the bet</strong> the pot is &#36;20. Your opponent bets &#36;10. Add it once to get &#36;30.</li>
+<li><strong>After the bet</strong> the display shows &#36;30. It already includes that &#36;10.</li>
+</ul>
+<p>You risk &#36;10 to win the &#36;30 already there. That gives you <strong>30:10 = 3:1</strong> pot odds. Your call adds the fourth &#36;10 to the pot. You need one of those four equal shares to break even.</p>
+<p><strong>&#36;10 ÷ (&#36;30 + &#36;10) = &#36;10 ÷ &#36;40 = 25%</strong></p>
+<p><a href="/poker/study-calculators/#ten-dollar-call">Check the &#36;10 call in the calculator</a> or <a href="/poker/pot-odds-workshop/#ten-dollar-drill">spot the counting mistake</a>.</p>
+</aside>
 <p>Why? In a simplified no-tie model with a 30% win chance, a win earns the existing 30 and a loss costs the new 10. The expected change from calling is <strong>0.30 × 30 − 0.70 × 10 = +2</strong>, compared with folding at this decision. Earlier contributions are already in the pot. That average does not promise a win this time.</p>
 <p>The arithmetic is only one part. Later betting, uncertain opponent hands, multiple eligible pots, or tournament payouts can change the decision. Do not conclude “the call is correct” from one displayed percentage without its assumptions. <a href="/poker/betting-and-pots/">Check the pot bookkeeping first</a>.</p>
 <h2 id="pot-display">Does the displayed pot already include the bet?</h2>

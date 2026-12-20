@@ -6,7 +6,18 @@
     <h2 id="price-the-decision">The price is exact. The range usually is not.</h2>
     <p>A useful hand review has two different jobs: reconstruct the money and decide what the opponent could have. Do them in that order. You can be certain that a call costs five big blinds while remaining uncertain whether the hand has enough equity to call. Keeping those two levels of confidence separate is more useful than an impressive-looking percentage with missing assumptions.</p>
     <p>This workshop builds on <a href="/poker/poker-math/">the viewer's poker-math guide</a>. Work in chips or big blinds, but use the same unit throughout one calculation. Put earlier contributions inside the pot. Do not charge yourself for them a second time.</p>
-    <nav class="poker-jump" aria-label="Workshop sections"><a href="#pot-odds-drill">Try the pot odds drill</a><a href="#call-price">Price a call</a><a href="#facing-a-raise">Facing a raise</a><a href="#ai-pot-odds">Check AI pot odds</a><a href="#draws">Draws and future bets</a><a href="#bluffs">Bluffing</a><a href="#review-output">Your review output</a></nav>
+    <nav class="poker-jump" aria-label="Workshop sections"><a href="#ten-dollar-drill">Check a &#36;10 call</a><a href="#pot-odds-drill">Try the pot odds drill</a><a href="#call-price">Price a call</a><a href="#facing-a-raise">Facing a raise</a><a href="#ai-pot-odds">Check AI pot odds</a><a href="#draws">Draws and future bets</a><a href="#bluffs">Bluffing</a><a href="#review-output">Your review output</a></nav>
+    <h2 id="ten-dollar-drill">Why did I get 33% for a &#36;10 call?</h2>
+    <p>A heads-up river replay shows &#36;20 before your opponent bets &#36;10. The updated display reads &#36;30. A friend divides &#36;10 by &#36;30. Which chips did they leave out?</p>
+    <p>Assume one pot, no rake and no further betting. You realize your full equity at showdown.</p>
+    <details class="poker-details" id="ten-dollar-answer">
+      <summary>Check the missing &#36;10 and test the answer</summary>
+      <div>
+        <p>Your friend left out your call. Starting before the bet gives &#36;20 + &#36;10 + &#36;10 = &#36;40. Starting after it gives &#36;30 + &#36;10 = &#36;40. Either way, <strong>&#36;10 ÷ &#36;40 = 25%</strong>.</p>
+        <p>Check four calls with no ties. Win once for a net gain of &#36;30 and lose three times at &#36;10 each. You finish even. If you got 20%, you added the opponent’s bet twice.</p>
+        <p><a href="/poker/study-calculators/#ten-dollar-call">Run the &#36;10 example</a> or <a href="/poker/poker-math/#call-denominator">review the four equal shares</a>.</p>
+      </div>
+    </details>
     <h2 id="pot-odds-drill">Pot odds drill: does the pot include the bet?</h2>
     <p>You face a 90-chip river bet heads-up. Calling ends the betting. There is one pot and no rake. Two replays show the same hand.</p>
     <ul>

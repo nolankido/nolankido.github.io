@@ -128,6 +128,27 @@ class WorkshopTests(unittest.TestCase):
             self.assertNotIn(chr(0x2014), source)
         self.assertIn('before revealing the answers', (ROOT / 'downloads/poker-study-cycle.md').read_text())
 
+    def test_ten_dollar_call_counts_the_bet_and_call_once(self):
+        from html import unescape
+        guide, tool, drill = [unescape(self.outputs[Path('poker') / slug / 'index.html'])
+                              for slug in ('poker-math', 'study-calculators', 'pot-odds-workshop')]
+        preset, = [b for b in Page(tool).tags('button') if 'data-call-example' in b]
+        pot, call = int(preset['data-pot']), int(preset['data-call'])
+        self.assertEqual((pot, call), (20 + 10, 10))
+        final = pot + call
+        self.assertEqual(Fraction(call, final), Fraction(1, 4))
+        self.assertEqual(pot - 3 * call, 0)
+        for page in (guide, tool, drill):
+            self.assertIn(f'${call} ÷ ${final} = {100 * call // final}%', page)
+            self.assertIn('full equity', page)
+            self.assertIn('no rake', page)
+            self.assertIn('no further betting', page)
+        for page in (guide, drill):
+            self.assertIn('href="/poker/study-calculators/#ten-dollar-call"', page)
+        for page in (guide, tool):
+            self.assertIn('href="/poker/pot-odds-workshop/#ten-dollar-drill"', page)
+        self.assertIn('href="/poker/poker-math/#call-denominator"', drill)
+
     def test_two_pot_displays_share_one_call_price_and_calculator(self):
         guide = self.outputs[Path('poker/poker-math/index.html')]
         calculator = self.outputs[Path('poker/study-calculators/index.html')]

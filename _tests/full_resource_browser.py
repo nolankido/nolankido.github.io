@@ -92,6 +92,15 @@ def main():
         for mode,needle in [('call','30.00%'),('bluff','42.86%'),('potlimit','390')]:
             panel=page.locator('[data-study-tool="'+mode+'"]');panel.locator('[data-tool-run]').click()
             expect(panel.locator('[data-tool-output]')).to_contain_text(needle)
+        call = page.locator('[data-study-tool="call"]')
+        call.locator('[data-call-example]').press('Enter')
+        expect(call.locator('#call-0')).to_have_value('30')
+        expect(call.locator('#call-1')).to_have_value('10')
+        expect(call.locator('[data-tool-output]')).to_contain_text('Final pot after calling: 40.')
+        expect(call.locator('[data-tool-output]')).to_contain_text('25.00%')
+        call.locator('[data-tool-clear]').click()
+        expect(call.locator('#call-0')).to_have_value('210')
+        expect(call.locator('#call-1')).to_have_value('90')
         panel=page.locator('[data-study-tool="potlimit"]')
         for committed,total in [('0','100'),('10','110')]:
             for field,value in zip(panel.locator('input').all(),['100','0',committed]):field.fill(value)
