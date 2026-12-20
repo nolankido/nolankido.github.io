@@ -102,7 +102,7 @@ class CrossCaseStopRulesTests(unittest.TestCase):
         self.assertLessEqual(max(map(len, sheet.splitlines())), 74)
         blank, example = sheet.split('Fictional example')
         for field in ('Exact claim', 'Source title', 'Page, section or timestamp',
-                      'Exact quote', 'Contradiction', 'Verdict', 'Corrected wording'):
+                      'printed page:', 'PDF page:', 'Heading:', 'Exact quote', 'Contradiction', 'Verdict', 'Corrected wording'):
             self.assertIn(field, blank)
         ticket = self.public.split('id="review-ticket-check"', 1)[1].split('</details>', 1)[0]
         for text in ('Two tickets cost $44 including fees.',
@@ -204,14 +204,15 @@ class CrossCaseStopRulesTests(unittest.TestCase):
         items = [x for x in pages if x["path"] == "/technology/check-ai-answers/"]
         self.assertEqual(len(items), 1)
         page = items[0]
-        self.assertEqual((page["date"], page["updated"]), ("2026-10-12", "2026-12-19"))
-        self.assertIn("four-case AI reliability and stop-rule matrix", page["revision"])
+        self.assertEqual((page["date"], page["updated"]), ("2026-10-12", "2026-12-20"))
+        self.assertIn("Corrected the NIST link", page["revision"])
+        self.assertIn("Four source-backed AI stop-rule examples", self.public)
         self.assertIn('"datePublished": "2026-10-12"', self.public)
-        self.assertIn('"dateModified": "2026-12-19"', self.public)
-        self.assertIn('article:modified_time" content="2026-12-19"', self.public)
-        self.assertIn('Revision, <time datetime="2026-12-19">December 19, 2026</time>',
+        self.assertIn('"dateModified": "2026-12-20"', self.public)
+        self.assertIn('article:modified_time" content="2026-12-20"', self.public)
+        self.assertIn('Revision, <time datetime="2026-12-20">December 20, 2026</time>',
                       self.public)
-        self.assertIn("About 24 min read", self.public)
+        self.assertIn("About 25 min read", self.public)
         self.assertEqual(self.public.count(
             '<link rel="canonical" href="https://nolankido.com/technology/check-ai-answers/">'), 1)
         root = ElementTree.fromstring((ROOT / "sitemap.xml").read_text(encoding="utf-8"))

@@ -148,7 +148,7 @@ class AiPokerClaimBridgeTests(unittest.TestCase):
             with self.subTest(path=path):
                 record = records[path]
                 expected_update = {
-                    ROUTE: '2026-12-18',
+                    ROUTE: '2026-12-20',
                     '/poker/evaluating-poker-advice/': '2026-12-19',
                     '/poker/poker-research-guide/': '2026-11-19',
                     '/technology/': '2026-12-19',

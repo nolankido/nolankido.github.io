@@ -86,10 +86,14 @@ class AnswerReviewTests(unittest.TestCase):
 
     def test_source_and_example_limits_are_explicit(self):
         for phrase in ['not captured model output', 'unsupported number', 'does not provide the claimed percentage or agreement rule',
-                       'section 2.2', 'printed page 6; PDF page 9', 'does not validate this site', 'AI assistance',
+                       'section 2.2', 'printed page 6, PDF page 10', 'does not validate this site', 'AI assistance',
                        'A faithful summary', 'permission to act']:
             self.assertIn(phrase, unescape(self.html) + (ROOT / 'downloads/ai-answer-review.txt').read_text())
-        self.assertIn('https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf#page=9', self.html)
+        example = self.html.split('id="research-example"', 1)[1].split('</details>', 1)[0]
+        self.assertIn('https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf#page=10"', example)
+        self.assertIn('printed page 6, PDF page 10', example)
+        self.assertIn('confabulated logic or citations', example)
+        self.assertNotIn('NIST.AI.600-1.pdf#page=9', self.html)
         self.assertEqual(len(re.findall(r'class="review-example" id="', self.html)), 6)
 
     def test_native_discovery_metadata_and_sharing_match_the_published_guide(self):
