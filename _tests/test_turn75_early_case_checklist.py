@@ -85,7 +85,7 @@ class Turn75EarlyReleaseRunbook(unittest.TestCase):
                       self.page)
         self.assertIn('"datePublished": "2026-10-11"', self.page)
         self.assertIn('"dateModified": "2026-12-20"', self.page)
-        self.assertIn('About 8 min read', self.page)
+        self.assertIn('About 9 min read', self.page)
 
     def test_deterministic_public_builder_remains_in_sync(self):
         import build

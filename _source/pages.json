@@ -1407,7 +1407,7 @@
     "date": "2026-10-11",
     "evidence_article": true,
     "updated": "2026-12-20",
-    "revision": "Added two valid HTML pages and an offline check for a link to the wrong source revision."
+    "revision": "Added the wrong-source check and traced its request, code changes, test results and release decision."
   },
   {
     "id": "ai-summary-review",

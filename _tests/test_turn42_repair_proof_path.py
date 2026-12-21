@@ -148,7 +148,7 @@ class WebsiteRepairProofTests(unittest.TestCase):
         self.assertEqual(self.output.count('<link rel="canonical" href="https://nolankido.com/technology/checking-ai-website-changes/">'), 1)
         self.assertIn('"datePublished": "2026-10-11"', self.output)
         self.assertIn('"dateModified": "2026-12-20"', self.output)
-        self.assertIn("About 8 min read", self.output)
+        self.assertIn("About 9 min read", self.output)
         for marker in ("case-summary", "case-evidence", "case-reproduce",
                        "case-method", "case-limits", "case-source-diff"):
             self.assertEqual(self.source.count('id="' + marker + '"'), 1)

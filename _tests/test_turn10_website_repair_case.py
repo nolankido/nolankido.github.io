@@ -52,6 +52,25 @@ class TestWebsiteRepairTurn10(unittest.TestCase):
                 with redirect_stdout(io.StringIO()):
                     self.assertEqual(module.main(['--file', str(copy), '--check-source']), code)
 
+    def test_annotated_change_record_separates_intent_and_release(self):
+        source = SOURCE.read_text()
+        block = source.split('id="change-record"', 1)[1].split('</section>', 1)[0]
+        self.assertIn(block, BUILT.read_text())
+        self.assertIn('href="#change-record"', source)
+        self.assertEqual(block.count('<h3>'), 4)
+        for fact in ('original request, paraphrased', 'pull/573',
+                     'commit/60821f75ff677b773f04f6649bd591c180133609',
+                     'exit 1', 'exit 0', 'I approved early publication',
+                     'commit/db92ce6681fde60bfb94a7488143bb283206d305',
+                     'Missing rationale', 'mark it unknown'):
+            self.assertIn(fact, block)
+        lines = block.split('<pre>', 1)[1].split('</pre>', 1)[0].splitlines()
+        self.assertEqual(len(lines), 2)
+        code = [line.strip() for line in SCRIPT.read_text().splitlines()]
+        for line in lines:
+            self.assertTrue(line.startswith('+ '))
+            self.assertIn(line[2:], code)
+
     def test_negative_control_identifies_exact_html5_failure(self):
         module = checker()
         bad, good = module.errors(module.BAD), module.errors(module.GOOD)

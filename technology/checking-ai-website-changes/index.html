@@ -55,10 +55,10 @@
   
   <main id="main" class="ledger" tabindex="-1">
 <nav class="search-breadcrumb shell" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/technology/">Technology</a></li><li><span aria-current="page">Checking an AI-assisted website change.</span></li></ol></nav>
-    <section class="page-hero shell"><p class="page-kicker">Technology / Recorded case study</p><h1 class="page-title">Checking an AI-assisted website change.</h1><p class="note-meta">Published <time datetime="2026-10-11">October 11, 2026</time> · Recorded case study · About 8 min read</p><details class="reader-outline"><summary>On this page <span class="reader-outline-count">7 sections</span></summary><nav aria-label="On this page"><ol><li><a href="#case-summary">How do you check an AI-assisted website change?</a></li><li><a href="#case-evidence">What each check caught on the task brief page</a></li><li><a href="#case-reproduce">How can I test an AI website change for an extra HTML tag?</a></li><li><a href="#wrong-source">Can valid HTML link to the wrong source?</a></li><li><a href="#case-method">Check the claim, the structure, the behavior, and the release.</a></li><li><a href="#case-limits">Confidence should be no broader than the checks.</a></li><li><a href="#case-source-diff-title">The repair removed exactly one closing container.</a></li></ol></nav></details><p class="search-author">By <a href="/about/" rel="author">Nolan Kido</a> · <a href="/start-here/#reading-this-site">About this writing</a></p></section>
+    <section class="page-hero shell"><p class="page-kicker">Technology / Recorded case study</p><h1 class="page-title">Checking an AI-assisted website change.</h1><p class="note-meta">Published <time datetime="2026-10-11">October 11, 2026</time> · Recorded case study · About 9 min read</p><details class="reader-outline"><summary>On this page <span class="reader-outline-count">8 sections</span></summary><nav aria-label="On this page"><ol><li><a href="#case-summary">How do you check an AI-assisted website change?</a></li><li><a href="#case-evidence">What each check caught on the task brief page</a></li><li><a href="#case-reproduce">How can I test an AI website change for an extra HTML tag?</a></li><li><a href="#wrong-source">Can valid HTML link to the wrong source?</a></li><li><a href="#change-record">How do you tell what AI changed and why?</a></li><li><a href="#case-method">Check the claim, the structure, the behavior, and the release.</a></li><li><a href="#case-limits">Confidence should be no broader than the checks.</a></li><li><a href="#case-source-diff-title">The repair removed exactly one closing container.</a></li></ol></nav></details><p class="search-author">By <a href="/about/" rel="author">Nolan Kido</a> · <a href="/start-here/#reading-this-site">About this writing</a></p></section>
 <section class="section folio-row" aria-labelledby="case-summary"><div class="section-meta"><p class="section-label">Recorded release / Reproducible lesson</p></div><div class="section-content prose"><h2 id="case-summary">How do you check an AI-assisted website change?</h2>
 <p>Read the source diff, validate the generated HTML, then try the changed feature in a browser. After publishing, compare the live page with the version you tested.</p>
-<p><a href="#wrong-source">Try a page that passes the HTML check but cites the wrong source.</a></p>
+<p><a href="#wrong-source">Try a page that passes the HTML check but cites the wrong source.</a> Or <a href="#change-record">trace the request through to publication</a>.</p>
 <div class="worksheet" id="release-decision">
   <h3>Would you publish after 347 passing tests?</h3>
   <p>On October 11, 2026, I updated this site’s search presentation and the <a href="/technology/task-brief/#how-it-works">AI Task Brief Builder explanation</a>. The build, search audit and 347 unit and content tests passed. The page looked readable. What would you check next?</p>
@@ -107,6 +107,34 @@ python website-check-reproduction.py --file source-right.txt --check-source</pre
 HTML PASS | source PASS</pre>
     <p>The first check exits with code 1 because the link points to the earlier revision, <code>2bf89083</code>. The second exits with code 0. Remove <code>--check-source</code> and the parser accepts both pages.</p>
     <p><strong>Try a change of your own.</strong> Copy just the corrected URL into the first file, save it and rerun the first check. Both checks should now pass. This test expects exactly one link to this specific revision. It never opens GitHub or decides whether the source supports your claim. Read the linked file before publishing.</p>
+  </div>
+</section>
+<section class="section folio-row" aria-labelledby="change-record">
+  <div class="section-meta"><p class="section-label">Change record / December 20, 2026</p></div>
+  <div class="section-content prose">
+    <h2 id="change-record">How do you tell what AI changed and why?</h2>
+    <p>Read the request for the goal, the diff for the edits, the test output for what worked and the approval for the decision. A diff alone cannot tell you who suggested a line or why someone accepted it.</p>
+    <p>This record follows the addition of the <a href="#wrong-source">wrong-source exercise</a> to this page. The October repair involved an extra closing tag. December’s change added a way to catch a different mistake.</p>
+    <h3>1. What was requested?</h3>
+    <p>The original request, paraphrased, was to extend the extra-tag test with valid HTML that cites the wrong source. A reader needed to be able to reproduce the failure and the correction. The <a href="https://github.com/nolankido/nolankido.github.io/pull/573">public change summary</a> describes the resulting exercise.</p>
+    <h3>2. What changed in the code?</h3>
+    <p>The checker already parsed HTML. These two lines from the <a href="https://github.com/nolankido/nolankido.github.io/commit/60821f75ff677b773f04f6649bd591c180133609">code diff</a> added a second question when a reader selects <code>--check-source</code>.</p>
+    <pre>+ links = [a.get('href') for a in tree.iter('a')]
++ matches = links == [REPAIRED_URL]</pre>
+    <p>The first line collects the link destinations. The second requires exactly one link to the reviewed revision. Even two correct links would fail this particular test. Use it on the one-link examples.</p>
+    <h3>3. What did the test establish?</h3>
+    <p>Both files passed HTML parsing. The source check rejected the old revision (exit 1) and accepted the repaired revision (exit 0). Changing only the URL in the failing file made it pass. That isolates the effect of the destination. The checker never read the linked file.</p>
+    <h3>4. Who decided to publish?</h3>
+    <p>I approved early publication with a one-time exception for historical test failures that also occurred on the unchanged site. The <a href="https://github.com/nolankido/nolankido.github.io/commit/db92ce6681fde60bfb94a7488143bb283206d305">merge record</a> shows which version landed. The approval is my account of the decision.</p>
+    <p><strong>Missing rationale.</strong> The approval did not say why publishing early was preferable to waiting. A passing test cannot supply that reason.</p>
+    <details class="worked-example"><summary>Use this format for your next AI-assisted change</summary>
+      <div class="prose"><ol>
+        <li>What did you ask for, and what would count as success?</li>
+        <li>Which lines changed? Link to the exact revision.</li>
+        <li>What failed before and passed after? Save the input and output.</li>
+        <li>Who approved, held or reverted the change? Record their reason or mark it unknown.</li>
+      </ol></div>
+    </details>
   </div>
 </section>
 <section class="section folio-row" aria-labelledby="case-method"><div class="section-meta"><p class="section-label">A sequence you can reuse</p></div><div class="section-content prose"><h2 id="case-method">Check the claim, the structure, the behavior, and the release.</h2><h3>1. Define what must change and what must stay fixed.</h3><p>Write a <a href="/technology/task-brief/">task brief</a> before asking AI to edit. List what must stay intact, including URLs, authorship, dates, contact forms and privacy settings.</p><h3>2. Review the change itself.</h3><p>Compare both versions. Verify new claims against their sources. Look for unexpected tracking, exposed credentials or automatic submissions.</p><h3>3. Use checks that target different failures.</h3><p>A build checks reproducibility. A parser checks markup structure. Link checks inspect destinations. Functional browser tests exercise controls and recovery. Keyboard, narrow-screen, and no-script tests examine access paths. One cannot stand in for all the others, and shared assumptions can still let multiple checks agree on the wrong thing.</p><h3>4. Make the checker fail on something intentionally wrong.</h3><p>The reduced fixture provides a small negative control: the parser must reject the extra tag and accept the corrected structure. A checker that reports success on both cannot support this claim. Keep intentionally broken fixtures separate from the files you deploy.</p><h3>5. Check what visitors actually receive.</h3><p>Compare the public response with the files you tested. A match confirms delivery at that moment. It tells you nothing about rankings, inbox arrival or future availability.</p></div></section>
