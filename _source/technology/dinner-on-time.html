@@ -3,9 +3,10 @@
   <div class="section-content prose">
     <h2 id="dinner-task">When the oven is occupied, the whole dinner plan changes.</h2>
     <p>Dinner on Time is a cooking-schedule web simulation I developed with ChatGPT/Codex assistance. It coordinates dependent steps around one serving target and explores what happens when the plan is interrupted. In the recorded example, rice preparation has started when the oven becomes unavailable for fifty minutes.</p>
-    <p>The useful task is to reconsider the remaining work while preserving progress already recorded. The person needs to see the consequences, choose a workable target, and retain a clear account of what is still unfinished.</p>
+    <p>When I check a dinner schedule, I look for two times. When will the oven be free at the right temperature? When will the dish be ready to go in? The later time sets the earliest start.</p>
     <p class="evidence-note"><strong>Evidence: recorded app demonstration with a simulated meal.</strong> AI assisted development. The app runs deterministic logic, with no cloud AI model call or live Alexa integration. The recording does not measure physical cooking or time savings.</p>
     <p>Want to try the timing yourself? <a href="/ai-in-real-life/#dinner-plan-check">Check a sample AI dinner plan</a>. That exercise uses a different recipe and schedule from this simulation.</p>
+    <p><a href="#late-dinner">See why a late start moves dinner to 7:50</a> even when the oven is free at 7:10.</p>
     <nav class="entry-jumps project-case-jumps" aria-label="Project shortcuts"><span class="project-case-jumps-title">Explore this case</span><a href="#dinner-demo">Watch the demonstration</a><a href="#dinner-decisions">Follow the decisions</a><a href="#dinner-method">Reuse the design questions</a></nav>
   </div>
 </section>
@@ -20,6 +21,21 @@
     <p><a class="work-action" href="https://vimeo.com/1237048902">Watch the 2 minute 20 second demonstration on Vimeo</a>. The video includes English captions and computer-generated narration.</p>
     <p>The recorded sequence starts rice preparation, reports the oven disruption, compares eleven moved future steps, and selects a checked 7:30 serving target. It then adds preparation time, explicitly confirms readiness, and reopens a saved recap after a real reload.</p>
     <p>The footage was edited to shorten waits. The recap comes from a second segment after reloading. A demo clock drives the walkthrough, and only one of the twelve meal steps is confirmed. Those details matter when reading a screen that looks like an ordinary cooking plan.</p>
+  </div>
+</section>
+<section class="section folio-row" aria-labelledby="late-dinner">
+  <div class="section-meta"><p class="section-label">Kitchen exercise / One shared oven</p></div>
+  <div class="section-content prose">
+    <h2 id="late-dinner">How do I replan dinner when I start cooking late?</h2>
+    <p><strong>Start the bake when both the dish and the oven are ready. Then add the full bake and rest.</strong> Here’s how I’d check an AI schedule for the fictional salad and main course in the <a href="/ai-in-real-life/#dinner-plan-check">dinner exercise</a>. These times are my arithmetic, separate from the recorded rice simulation.</p>
+    <p>Guests arrive at 7:30 p.m. The salad is already chilled. The main needs 25 minutes to bake and 10 minutes to rest. To serve it at 7:30, it would have to go in by 6:55.</p>
+    <ol>
+      <li><strong>Original plan.</strong> The dish is ready when the shared oven frees up at 7:00. Bake until 7:25 and rest until 7:35.</li>
+      <li><strong>Late start.</strong> At 7:00 you still have 15 minutes of prep. The other cook needs the oven until 7:10. Use those 10 minutes for prep, then finish the last five. The dish goes in at 7:15.</li>
+      <li><strong>Revised plan.</strong> Serve the salad at 7:30. Check the main at 7:40. If it’s done, rest it until 7:50. If it needs another five minutes, start the rest at 7:45 and serve at 7:55.</li>
+    </ol>
+    <p><strong>What if AI says 8:00?</strong> Adding the 10-minute oven delay to the 15 minutes of prep counts the same 10 minutes twice. You can prep while the oven is busy. You can’t rest the dish while it’s baking.</p>
+    <p><a class="text-link" href="/downloads/dinner-schedule.pdf" download>Print the one-page dinner fallback (PDF)</a> or <a href="/ai-in-real-life/#late-dinner-prompt">try the late-start prompt</a>.</p>
   </div>
 </section>
 <section class="section folio-row" aria-labelledby="dinner-decisions">

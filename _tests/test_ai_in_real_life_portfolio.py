@@ -435,6 +435,25 @@ class AIRealLifeTests(unittest.TestCase):
         self.assertIn("eleven moved future steps", read("_source/technology/dinner-on-time.html"))
         self.assertIn('href="/technology/ai-poker-video-evidence/#poker-ai-case-intro"', page)
 
+    def test_late_start_overlaps_prep_but_preserves_rest(self):
+        page = read("ai-in-real-life/index.html").split('id="late-dinner-prompt"', 1)[1].split('</section>', 1)[0]
+        case = read("technology/dinner-on-time/index.html").split('id="late-dinner"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('href="/technology/dinner-on-time/#late-dinner"', page)
+        self.assertIn('href="/ai-in-real-life/#late-dinner-prompt"', case)
+        self.assertIn('href="/downloads/dinner-schedule.pdf" download', case)
+        self.assertIn('separate from the recorded rice simulation', case)
+        start = max(15, 10)
+        done = start + 25
+        serve = done + 10
+        for text in (page, case):
+            for minutes in (10, start, done, serve):
+                self.assertIn(f"7:{minutes:02d}", text)
+        self.assertIn(f"rest at 7:{done+5} and serve at 7:{serve+5}", case)
+        if shutil.which("pdftotext"):
+            pdf = subprocess.check_output(["pdftotext", "-layout", str(ROOT / "downloads/dinner-schedule.pdf"), "-"], text=True)
+            for phrase in ("7:10", f"7:{serve+5}", "Start at the later time"):
+                self.assertIn(phrase, pdf)
+
     def test_busy_oven_schedule_and_printable_fallback(self):
         import check_live
         page = read("ai-in-real-life/index.html")
