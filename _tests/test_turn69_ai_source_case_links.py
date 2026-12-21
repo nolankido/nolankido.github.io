@@ -30,7 +30,7 @@ ROUTES = {
         "published_date": "2026-10-27",
     },
 }
-UPDATED = {"summary": "2026-12-19", "notes": "2026-12-19"}
+UPDATED = {"summary": "2026-12-21", "notes": "2026-12-19"}
 URL = "https://nolankido.com"
 
 
@@ -150,6 +150,24 @@ class Turn69SourceCaseLinks(unittest.TestCase):
                            "Storage unit, 12 Oak Lane", "only to Saturday"):
                 self.assertIn(phrase, before)
             self.assertIn("Sunday, May 9, 2027 at 11 a.m. at the storage unit, 12 Oak Lane", after)
+
+    def test_reschedule_requires_a_zone_and_acceptance(self):
+        from datetime import date
+        import re
+        self.assertEqual(date(2027, 5, 11).weekday(), 1)
+        for page in self.texts["summary"].values():
+            self.assertIn('href="#reschedule-time-zone"', page)
+            case = page.split('id="reschedule-time-zone"', 1)[1].split('id="email-summary-prompt"', 1)[0]
+            for n in range(1, 4):
+                self.assertEqual(page.count(f'id="call-line-{n}"'), 1)
+            fields = re.findall(r'<li>(.*?)</li>', case)
+            self.assertEqual([re.findall(r'href="#call-line-(\d)"', row) for row in fields],
+                             [["1", "3"], ["2", "3"], ["1", "2"], ["3"], ["3"]])
+            for phrase in ("I can’t make 10 a.m.", "Could we do 3 p.m. instead?",
+                           "3 p.m. Seattle time or Honolulu time?", "leave the meeting unscheduled"):
+                self.assertIn(phrase, case)
+            self.assertIn("Do not create or change an event.", page)
+            self.assertNotIn(".ics", case)
 
     def test_notes_routes_distinguish_prompt_paper_and_tools(self):
         ai = '/technology/organize-public-notes/'

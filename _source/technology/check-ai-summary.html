@@ -3,7 +3,7 @@
 <p class="intro">Check the important claims against the exact source, then check what the summary leaves out. A fluent paragraph is not the same thing as a faithful one.</p>
 <p>This exercise shows how to review a short summary of planning notes. Read the source and deliberately flawed draft, try to identify the problems, then open the six explanations. Finish with a repaired version and a checklist for your own work.</p>
 <p class="summary-boundary"><strong>Fictional teaching example.</strong> The people, event, notes, and drafts below are invented. The flawed draft was written to demonstrate errors; it is not a captured response from a particular AI model, a benchmark, or a report of Nolan's personal results.</p>
-<nav class="entry-jumps" aria-label="Summary review steps"><a href="#email-summary">Try an email thread</a><a href="#summary-source">Read the source</a><a href="#summary-draft">Check the draft</a><a href="#summary-findings">Reveal the problems</a><a href="#summary-repair">Compare the repair</a><a href="#summary-worksheet">Keep the checklist</a></nav>
+<nav class="entry-jumps" aria-label="Summary review steps"><a href="#email-summary">Try an email thread</a><a href="#reschedule-time-zone">Check a rescheduled call</a><a href="#summary-source">Read the source</a><a href="#summary-draft">Check the draft</a><a href="#summary-findings">Reveal the problems</a><a href="#summary-repair">Compare the repair</a><a href="#summary-worksheet">Keep the checklist</a></nav>
 </div></section>
 <section class="section folio-row" aria-labelledby="email-summary">
 <div class="section-meta"><p class="section-label">Everyday AI / Email</p></div>
@@ -35,9 +35,28 @@
 </ul>
 <p><strong>One more email changes the answer.</strong> At 10:00 a.m. the buyer writes, “Yes, 11 a.m. Sunday works for me.” Now add “Desk pickup” for Sunday, May 9, 2027 at 11 a.m. at the storage unit, 12 Oak Lane. Remove the reminder. The email timestamp tells you when the buyer replied, not when to arrive.</p>
 </details>
+<h3 id="reschedule-time-zone">Can I trust an AI meeting summary if the time zone is missing?</h3>
+<p><strong>Wait to book the call.</strong> An earlier time zone can be a clue, but it doesn’t tell you what someone means by “3 p.m.” after a change. Check whether both people agreed to the same time in the same zone.</p>
+<p>In this fictional thread, Maya is in Honolulu and Sam is in Seattle. Which parts of the draft can you verify?</p>
+<blockquote>
+<p id="call-line-1"><strong>1. Maya</strong> “We’re confirmed for a 30-minute video call on Tuesday, May 11, 2027 at 10 a.m. Honolulu time. Same video link as last week.”</p>
+<p id="call-line-2"><strong>2. Sam</strong> “I can’t make 10 a.m. anymore. Could we do 3 p.m. instead?”</p>
+<p id="call-line-3"><strong>3. Maya</strong> “Tuesday still works. Let’s keep the same link and the half hour. I’ll check my afternoon.”</p>
+</blockquote>
+<p><strong>Illustrative AI draft</strong> “Video call moved to Tuesday, May 11, 3–3:30 p.m. Honolulu time. Both participants confirmed.”</p>
+<p>The draft silently carries the old time zone forward and turns “I’ll check” into a yes. Here’s what I’d keep before replying.</p>
+<ul>
+<li><strong>Date.</strong> Tuesday, May 11, 2027 still works according to <a href="#call-line-1">line 1</a> and <a href="#call-line-3">line 3</a>.</li>
+<li><strong>Start.</strong> The 10 a.m. slot fell through. In <a href="#call-line-2">line 2</a>, Sam proposes 3 p.m. Maya hasn’t accepted it in <a href="#call-line-3">line 3</a>.</li>
+<li><strong>Time zone.</strong> Leave it blank. “Honolulu time” in <a href="#call-line-1">line 1</a> applies to 10 a.m. The new proposal in <a href="#call-line-2">line 2</a> gives no zone.</li>
+<li><strong>Duration and end.</strong> Keep the half hour from <a href="#call-line-3">line 3</a>. Leave the end time open until the start is agreed.</li>
+<li><strong>Location.</strong> Keep the previous video link per <a href="#call-line-3">line 3</a>. Retrieve the actual URL from last week’s invitation.</li>
+</ul>
+<p><strong>Reply from Maya</strong> “Sam, for Tuesday, May 11, do you mean 3 p.m. Seattle time or Honolulu time? I’ll check my schedule once I know.”</p>
+<p>Even after Sam names the zone, Maya still needs to accept the slot. Until then, leave the meeting unscheduled.</p>
 <h3 id="email-summary-prompt">A prompt for summarizing email threads</h3>
 <p>Use only messages you have permission to share with the tool. Remove names, addresses and private details first. Keep the message order and use role labels so you can tell who agreed to what.</p>
-<blockquote><p>Summarize this thread for my calendar. Check the date, time and location separately. For each decision, quote the message that confirms it. Don’t carry an old time to a new date. List any earlier details that changed, then list open questions. Leave unconfirmed fields blank and draft one follow-up question.</p></blockquote>
+<blockquote><p>Summarize this thread for my calendar. Check the date, start time, time zone, duration and location separately. Label withdrawn times and proposals. Never infer the new zone from an earlier message. For each decision, quote the message that confirms it. Don’t carry an old time to a new date. List any earlier details that changed, then list open questions. Leave unconfirmed fields blank and draft one follow-up question. Do not create or change an event.</p></blockquote>
 <p>Compare each quote with the original before adding the event. For a longer thread, use the <a href="#summary-worksheet">source review checklist</a>.</p>
 </div></section>
 <section class="section folio-row" aria-labelledby="summary-source"><div class="section-meta"><p class="section-label">01 / The reference</p></div><div class="section-content prose"><h2 id="summary-source">Keep the original within reach.</h2>
