@@ -21,6 +21,38 @@ BLANK = ROOT / 'downloads/ai-workflow-pilot-blank.csv'
 
 
 class AIWorkflowPilotTests(unittest.TestCase):
+    def test_private_timer_audit(self):
+        import tempfile
+        script = ROOT / 'downloads/everyday-task-audit.py'
+        page = (ROOT / 'technology/ai-time-savings/index.html').read_text()
+        self.assertIn('0 matched human pairs cleared for publication', page)
+        self.assertIn('href="/downloads/everyday-task-audit.py"', page)
+        header = 'order,task,method,prep_s,draft_s,review_s,repair_s,total_s,quality'
+        self.assertIn(header, (ROOT / 'downloads/everyday-task-pilot.html').read_text())
+        data = '\n'.join([header, '1,A,Manual,1,6,2,1,10,accepted',
+                          '2,B,AI,1,2,1,0,4,accepted',
+                          '3,A,AI,1,2,1,1,5,accepted',
+                          '4,B,Manual,1,4,2,1,8,accepted'])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'timer.csv'
+            def run(text, code, setup='8'):
+                path.write_text(text)
+                result = subprocess.run([sys.executable, str(script), str(path),
+                                         '--setup', setup, '--upkeep', '2'],
+                                        text=True, capture_output=True)
+                self.assertEqual(result.returncode, code, result.stderr)
+                if code:
+                    self.assertNotIn('manual minus AI', result.stdout)
+                return result.stdout
+            self.assertIn('manual minus AI -1.000 s', run(data, 0))
+            self.assertIn('rejected | recorded stages 10.000 s',
+                          run(data.replace('accepted', 'rejected', 1), 1))
+            self.assertIn('PENDING', run(data.replace('2,1,10,accepted', '2,,,incomplete'), 1))
+            run(data.replace('B,AI', 'B,Manual'), 2)
+            run(data.replace('10,accepted', '11,accepted'), 2)
+            run(data, 2, '-1')
+            run(data, 2, 'NaN')
+
     def test_public_page_metadata_and_discovery(self):
         pages = json.loads((ROOT / '_source/pages.json').read_text(encoding='utf-8'))
         matches = [p for p in pages if p['path'] == ROUTE or p['id'] == 'ai-workflow-pilot']
