@@ -6,7 +6,7 @@
     <p>Start with the <a href="#notes-prompt">AI prompt for meeting notes</a> or <a href="#notes-practice">test it on three lines</a>. If you’re sorting personal reminders, <a href="/living-well/scattered-notes-to-next-step/#part-2">try three headings on paper</a>. To decide where to keep the result, <a href="/living-well/tasks/organize-notes/">compare note-taking tools</a>.</p>
     <p>During preparation of this website's public project articles, an assistant organized eight working notes into a publication checklist. The notes mixed available project material, editorial requirements, and personal reports for which no publishable record had been supplied. The useful result was a list that kept those differences visible.</p>
     <p>This page preserves the actual instruction, selected unchanged output rows, and a subsequent source check. It documents this notes-organization task. It does not reconstruct a response from another model service or claim a measured productivity benefit.</p>
-    <div class="entry-jumps"><a href="#notes-practice">Try three meeting notes</a><a href="#notes-input">Read the task</a><a href="#notes-output">Inspect the output</a><a href="#notes-check">Check the source mapping</a><a href="#notes-repro-audit">Reproduce a bounded audit</a><a href="#notes-reuse">Use the method</a></div>
+    <div class="entry-jumps"><a href="#notes-practice">Try three meeting notes</a><a href="#changed-decision">Update last week’s action list</a><a href="#notes-input">Read the task</a><a href="#notes-output">Inspect the output</a><a href="#notes-check">Check the source mapping</a><a href="#notes-repro-audit">Reproduce a bounded audit</a><a href="#notes-reuse">Use the method</a></div>
     <p><a href="/downloads/public-notes-action-record.txt" download>Download the complete input, instruction, and verbatim output (.txt)</a></p>
   </div>
 </section>
@@ -34,6 +34,47 @@
     <h3 id="notes-prompt">How do I prompt AI to extract action items from meeting notes?</h3>
     <blockquote><p>Sort my numbered notes into agreed actions, open questions and items on hold. For each entry, quote the words that support it and cite the note number. Keep conditions attached. Include an owner or deadline only when the note assigns it to that action. Mark missing details as unknown. Leave out your own suggestions.</p></blockquote>
     <p>Remove private details before sharing notes with a tool. Keep the original so you can check each quotation and look for commitments the draft missed.</p>
+  </div>
+</section>
+
+<section class="section folio-row" aria-labelledby="changed-decision">
+  <div class="section-meta"><p class="section-label">Practice / One week later</p></div>
+  <div class="section-content prose">
+    <h2 id="changed-decision">How do I update AI meeting notes when a decision changes?</h2>
+    <p><strong>Keep the old action in the record and remove it from the active list.</strong> Quote the correction that withdrew it. A suggestion in the same conversation needs its own evidence before anyone takes it on.</p>
+    <p>Imagine the <a href="#notes-practice">three fictional demo notes</a> came from Friday’s meeting. On Monday, before Lee’s Tuesday deadline, the team adds two lines.</p>
+    <blockquote>
+      <p id="demo-correction"><strong>4. Correction.</strong> “We’re moving the demo online. Lee, please skip the room check. We still haven’t picked a date.”</p>
+      <p id="demo-suggestion"><strong>5. Suggestion.</strong> “Could we record the demo for people who miss it?”</p>
+    </blockquote>
+    <p>An AI draft says, “Lee will record the demo by Tuesday.” It carried both the name and deadline from the canceled task into a question nobody answered. Here’s the update I’d keep.</p>
+    <p class="project-table-hint" id="demo-table-hint">Swipe across the table on a phone or focus it and use the arrow keys. A version for copying follows.</p>
+    <div class="project-table-scroll" role="region" aria-label="Changes to the fictional demo notes" aria-describedby="demo-table-hint" tabindex="0">
+      <table>
+        <caption>Demo action list before and after Monday’s correction</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">Friday</th><th scope="col">Monday</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Room check</th><td>Lee by Tuesday</td><td>Withdrawn. Remove from active list.</td><td>2 and <a href="#demo-correction">4</a></td></tr>
+          <tr><th scope="row">Demo date</th><td>Friday proposed</td><td>Still open</td><td>1 and <a href="#demo-correction">4</a></td></tr>
+          <tr><th scope="row">Invitations</th><td>Wait for a date</td><td>Still on hold</td><td>3 and <a href="#demo-correction">4</a></td></tr>
+          <tr><th scope="row">Recording</th><td>Not discussed</td><td>Suggestion only. No owner or deadline.</td><td><a href="#demo-suggestion">5</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details id="copy-demo-changes">
+      <summary>Copy the before-and-after table into a spreadsheet</summary>
+      <div class="field">
+        <label for="demo-rows">Select all the text below, copy it and paste into the first cell. Tabs separate the columns.</label>
+        <textarea id="demo-rows" rows="7" readonly spellcheck="false">Item	Friday	Monday	Notes
+Room check	Lee by Tuesday	Withdrawn. Remove from active list.	2 and 4
+Demo date	Friday proposed	Still open	1 and 4
+Invitations	Wait for a date	Still on hold	3 and 4
+Recording	Not discussed	Suggestion only. No owner or deadline.	5</textarea>
+      </div>
+    </details>
+    <p><strong>Prompt for the next meeting</strong></p>
+    <blockquote><p>Compare the new numbered notes with last week’s list. Show each item before and after the change. Cite the lines that support each change. Keep withdrawn items out of the active list. Leave proposals unassigned and carry forward any conditions that still apply.</p></blockquote>
+    <p>There’s nothing to schedule from these five notes yet. At your <a href="/technology/ai-weekly-reset/#weekly-plan-practice">weekly reset</a>, check that each remaining commitment fits the time available.</p>
   </div>
 </section>
 

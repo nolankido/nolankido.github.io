@@ -30,7 +30,7 @@ ROUTES = {
         "published_date": "2026-10-27",
     },
 }
-UPDATED = {"summary": "2026-12-21", "notes": "2026-12-19"}
+UPDATED = {"summary": "2026-12-21", "notes": "2026-12-21"}
 URL = "https://nolankido.com"
 
 
@@ -168,6 +168,22 @@ class Turn69SourceCaseLinks(unittest.TestCase):
                 self.assertIn(phrase, case)
             self.assertIn("Do not create or change an event.", page)
             self.assertNotIn(".ics", case)
+
+    def test_changed_decision_table_matches_spreadsheet_copy(self):
+        import re
+        for page in self.texts["notes"].values():
+            case = page.split('id="changed-decision"', 1)[1].split('</section>', 1)[0]
+            self.assertIn('Lee, please skip the room check', case)
+            self.assertIn('href="/technology/ai-weekly-reset/#weekly-plan-practice"', case)
+            rows = [[re.sub('<[^>]+>', '', cell) for cell in re.findall(
+                r'<t[hd][^>]*>(.*?)</t[hd]>', row)] for row in re.findall(r'<tr>(.*?)</tr>', case)]
+            copied = case.split('<textarea id="demo-rows"', 1)[1].split('>', 1)[1].split('</textarea>', 1)[0]
+            self.assertEqual(rows, [line.split('\t') for line in copied.splitlines()])
+            self.assertEqual(len(rows), 5)
+            self.assertEqual(rows[1][2:], ['Withdrawn. Remove from active list.', '2 and 4'])
+            self.assertEqual(rows[-1][2:], ['Suggestion only. No owner or deadline.', '5'])
+            self.assertIn('href="#demo-correction"', case)
+            self.assertIn('href="#demo-suggestion"', case)
 
     def test_notes_routes_distinguish_prompt_paper_and_tools(self):
         ai = '/technology/organize-public-notes/'
