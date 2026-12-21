@@ -27,6 +27,7 @@ TABLES = {
         ("site-visibility-checks-table-hint", "Recorded Turn 41 website release checks"),
     ),
     "organize-public-notes": (
+        ("demo-table-hint", "Changes to the fictional demo notes"),
         ("notes-output-table-hint", "Selected unchanged rows from the recorded notes checklist"),
         ("notes-checker-table-hint", "Constructed checklist mistakes and targeted checker responses"),
     ),
@@ -50,6 +51,7 @@ REGION = re.compile(r'(?m)^(?P<indent>[ \t]*)<div class="project-table-scroll"(?
 
 
 OTHER_INSTRUCTIONS = {
+    "demo-table-hint": "Swipe across the table on a phone or focus it and use the arrow keys. A version for copying follows.",
     "site-visibility-sprint-outcome-hint": "<strong>Reading this table:</strong> On narrow screens, swipe sideways within the table. Keyboard readers can focus it and use the left or right arrow key.",
     "ai-visibility-signals-hint": INSTRUCTION.replace(" to see all columns", ""),
     "review-stop-rules-table-hint": "<strong>Reading this comparison:</strong> On a narrow screen, swipe within the table. On a keyboard, focus it and use the arrow keys.",
@@ -90,8 +92,8 @@ class RemainingTechnologyTableHintsTests(unittest.TestCase):
         cls.css = CSS_FILE.read_text(encoding="utf-8")
         cls.version = sha256(cls.css.encode("utf-8")).hexdigest()[:12]
 
-    def test_all_sixteen_comparisons_have_visible_accessible_help(self):
-        self.assertEqual(sum(len(tables) for tables in TABLES.values()), 16)
+    def test_all_seventeen_comparisons_have_visible_accessible_help(self):
+        self.assertEqual(sum(len(tables) for tables in TABLES.values()), 17)
         for slug, expected in TABLES.items():
             source = (ROOT / f"_source/technology/{slug}.html").read_text(encoding="utf-8")
             with self.subTest(slug=slug):
