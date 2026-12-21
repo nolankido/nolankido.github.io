@@ -99,12 +99,12 @@
     "path": "/ai-in-real-life/",
     "title": "AI in real life for everyday tasks",
     "seo_title": "AI in Real Life: Everyday Examples and Prompts | Nolan Kido",
-    "description": "Try Nolan Kido’s everyday AI prompts for dinner, repairs and weekly planning. Print a dinner schedule and see what changes when the oven is busy.",
+    "description": "Try three everyday AI examples with Nolan Kido. Check a dinner schedule, verify an email summary and catch invented tasks in meeting notes.",
     "kicker": "Nolan Kido / Everyday AI",
     "section": "technology",
     "source": "ai-in-real-life.html",
-    "updated": "2026-12-19",
-    "revision": "Added a private manual vs. AI task timer with matched prompts, quality checks and raw timing exports."
+    "updated": "2026-12-21",
+    "revision": "Put dinner, email and notes side by side and showed how to catch a missing five minutes in a dinner plan."
   },
   {
     "id": "contact",
