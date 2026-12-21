@@ -38,7 +38,7 @@ def export():
     label(40, 601, 'The oven is occupied until 7:00. Serve the salad first if that works.', 12)
     for i, (time, task) in enumerate([
         ('6:10', 'Keep the finished salad chilled. Set a 50-minute timer.'),
-        ('7:00', 'If the oven is ready at recipe temperature, bake for 25 min.'),
+        ('7:00', 'If dish and oven are ready, bake for 25 min at recipe temp.'),
         ('7:25', 'Check doneness. When done, start a 10-minute rest.'),
         ('7:30', 'Serve the salad. Leave the main to rest.'),
         ('7:35', 'Serve the main after its full rest.')]):
@@ -50,12 +50,13 @@ def export():
         label(133, y, task)
     rule(370)
     label(40, 335, 'Still waiting at 7:00?', 20, 'bold')
-    label(40, 309, 'Start from the actual oven-ready time. Keep the full bake and rest.')
+    label(40, 309, 'Prep from 7:00 to 7:15 while the oven is busy until 7:10. Start at 7:15.')
     label(40, 283, '7:15 ready   +   25 min bake   =   7:40 done   +   10 min rest   =   7:50 serve', 12, 'bold', green)
-    label(40, 257, 'Tell guests the new time. If the dish needs longer, move dinner later.')
+    label(40, 257, 'If done at 7:45 instead, rest until 7:55. Tell guests the new time.')
     label(40, 212, 'YOUR TURN', 11, 'bold', green)
-    label(40, 185, 'Oven ready __________    + bake ______ min    + rest ______ min')
-    label(40, 151, 'Actual finish __________    Earliest serving __________    First course __________')
+    label(40, 190, 'Dish ready ________     Oven ready ________     Start at the later time ________')
+    label(40, 165, 'Bake ______ min     Check doneness at ________     Rest ______ min')
+    label(40, 140, 'Actual finish __________    Earliest serving __________    First course __________')
     rule(120)
     label(40, 95, 'Follow your recipe and check doneness separately. Times are estimates.', 11)
     label(40, 64, URL, 11, 'bold', green)

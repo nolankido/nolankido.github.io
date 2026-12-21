@@ -104,7 +104,7 @@
     "section": "technology",
     "source": "ai-in-real-life.html",
     "updated": "2026-12-21",
-    "revision": "Put dinner, email and notes side by side and showed how to catch a missing five minutes in a dinner plan."
+    "revision": "Added a late-start prompt and a printable one-oven schedule to the dinner, email and notes exercises."
   },
   {
     "id": "contact",
@@ -1675,9 +1675,11 @@
     "path": "/technology/dinner-on-time/",
     "title": "Dinner on Time: building a cooking planner with AI.",
     "seo_title": "Dinner on Time: AI-Assisted Cooking Planner | Nolan Kido",
-    "description": "See how an AI-assisted cooking planner handles an oven delay, preserves progress, and keeps choices explicit. Recorded app demo with a simulated meal.",
+    "description": "Replan dinner with one oven and a late start. Check which tasks overlap, print a backup schedule and watch Nolan Kido’s AI-assisted cooking planner demo.",
     "kicker": "Technology / Everyday planning case",
     "source": "technology/dinner-on-time.html",
+    "updated": "2026-12-21",
+    "revision": "Added a worked late-start example and printable fallback alongside the recorded simulation.",
     "date": "2026-10-27",
     "evidence_article": true
   },
