@@ -61,8 +61,8 @@ class PublishedContentWorkflowTests(unittest.TestCase):
             self.assertEqual(self.source.count('id="' + name + '"'), 1)
         self.assertEqual(len(re.findall(r'<h2\b', self.source)), 6)
         self.assertEqual(self.source.count('data-poker-ai-caption="'), 3)
-        self.assertEqual(self.source.count("<details"), 3)
-        self.assertEqual(self.source.count("</details>"), 3)
+        self.assertEqual(self.source.count("<details"), 4)
+        self.assertEqual(self.source.count("</details>"), 4)
         self.assertIn("not</strong> been independently reviewed", self.source)
 
     def test_original_publication_dates_canonicals_and_estimate_survive(self):
@@ -76,7 +76,7 @@ class PublishedContentWorkflowTests(unittest.TestCase):
             '<link rel="canonical" href="https://nolankido.com' + ROUTE + '">'), 1)
         self.assertIn('"datePublished": "2026-11-04"', self.public)
         self.assertIn('"dateModified": "2026-12-20"', self.public)
-        self.assertIn("About 17 min read", self.public)
+        self.assertIn("About 19 min read", self.public)
         self.assertIn('datetime="2026-11-02"', self.companion)
 
     def test_receipt_is_a_real_stage_by_stage_publishing_account(self):
