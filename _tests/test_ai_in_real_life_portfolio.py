@@ -26,6 +26,10 @@ class AIRealLifeTests(unittest.TestCase):
             "/technology/check-ai-summary/#email-summary",
             "/technology/organize-public-notes/#notes-practice",
         ])
+        self.assertEqual(re.findall(r'>([^<]+)</a>', opening), ["Dinner", "Email", "Notes"])
+        preview = page.split(opening, 1)[1].split('id="real-life-intro-title"', 1)[0]
+        self.assertIn("Bake at 7:00 and serve at 7:30", preview)
+        self.assertIn("25-minute bake leaves just 5 minutes for a 10-minute rest", preview)
         for link in links:
             route, anchor = link.split("#")
             target = read(route.lstrip("/") + "index.html") if route else page
@@ -38,7 +42,7 @@ class AIRealLifeTests(unittest.TestCase):
         record = matches[0]
         self.assertEqual(record["source"], "ai-in-real-life.html")
         self.assertEqual(record["section"], "technology")
-        self.assertEqual(record["updated"], "2026-12-19")
+        self.assertEqual(record["updated"], "2026-12-21")
         self.assertNotIn("date", record)
         self.assertFalse(record.get("noindex"))
         self.assertFalse(record.get("evidence_article"))
