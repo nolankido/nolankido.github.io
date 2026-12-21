@@ -1366,8 +1366,8 @@
     "description": "Calculate when AI saves time after setup, review and repairs. Try six paired email examples and see when AI never breaks even.",
     "kicker": "Technology / A practical calculator",
     "source": "technology/ai-time-savings.html",
-    "updated": "2026-12-19",
-    "revision": "Added a break-even comparison for five and six summaries and a case where review absorbs all the time saved."
+    "updated": "2026-12-20",
+    "revision": "Added the pending human study status and an offline check for paired timing logs."
   },
   {
     "id": "ai-workflow-pilot",

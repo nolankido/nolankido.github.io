@@ -200,18 +200,18 @@ class ReplyTimeBreakEvenTests(unittest.TestCase):
     def test_existing_canonical_and_dated_search_copy(self):
         records = json.loads((ROOT / "_source/pages.json").read_text())
         case = next(p for p in records if p["path"] == ROUTE)
-        self.assertEqual(case["updated"], "2026-12-19")
+        self.assertEqual(case["updated"], "2026-12-20")
         self.assertIn("six paired email examples", case["description"])
         self.assertIn('<link rel="canonical" href="' + URL + '">', self.public)
         schemas = [json.loads(text) for text in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.public, re.S)]
         webpages = [s for s in schemas if s.get("@type") == "WebPage"]
         self.assertEqual(len(webpages), 1)
-        self.assertEqual(webpages[0]["dateModified"], "2026-12-19")
+        self.assertEqual(webpages[0]["dateModified"], "2026-12-20")
         self.assertEqual(webpages[0]["url"], URL)
         sitemap = ET.fromstring((ROOT / "sitemap.xml").read_text())
         matching = [node for node in sitemap if node.findtext("{*}loc") == URL]
         self.assertEqual(len(matching), 1)
-        self.assertEqual(matching[0].findtext("{*}lastmod"), "2026-12-19")
+        self.assertEqual(matching[0].findtext("{*}lastmod"), "2026-12-20")
 
     def test_source_drifts_and_inflated_outcomes_fail_closed(self):
         mutations = (
