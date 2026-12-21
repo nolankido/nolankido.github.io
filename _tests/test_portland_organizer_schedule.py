@@ -63,8 +63,8 @@ class OrganizerScheduleTests(unittest.TestCase):
         ):
             self.assertIn(link,source)
         self.assertIn('datetime="2026-11-02">November 2, 2026',source)
-        self.assertIn('datetime="2026-11-20">November 20, 2026',source)
-        self.assertEqual(poker_episode.MODIFIED,"2026-11-20")
+        self.assertIn('datetime="2026-12-20">December 20, 2026',source)
+        self.assertEqual(poker_episode.MODIFIED,"2026-12-20")
         self.assertNotIn(chr(0x2014),source)
         self.assertNotIn("<iframe",source.lower())
         for old in ("The exact tournament calendar date is not established",
