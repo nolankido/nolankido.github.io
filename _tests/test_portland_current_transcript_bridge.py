@@ -21,10 +21,10 @@ class PublicTranscriptBridgeTests(unittest.TestCase):
         self.assertEqual(page,build_poker_episode.render())
         self.assertEqual(page.count(source),1)
         self.assertIn('datetime="2026-11-02">November 2, 2026',source)
-        self.assertIn('datetime="2026-11-20">November 20, 2026',source)
-        self.assertEqual(poker_episode.MODIFIED,"2026-11-20")
+        self.assertIn('datetime="2026-12-20">December 20, 2026',source)
+        self.assertEqual(poker_episode.MODIFIED,"2026-12-20")
         self.assertIn('"datePublished": "2026-11-02"',page)
-        self.assertIn('"dateModified": "2026-11-20"',page)
+        self.assertIn('"dateModified": "2026-12-20"',page)
         self.assertEqual(source.count('id="episode-current-transcript"'),1)
         self.assertEqual(source.count('id="episode-result-source-status"'),1)
         self.assertEqual(source.count('id="episode-organizer-schedule"'),1)
@@ -56,7 +56,7 @@ class PublicTranscriptBridgeTests(unittest.TestCase):
 
     def test_discovery_modified_and_publication_preserved(self):
         sitemap=read("sitemap.xml")
-        self.assertIn('<loc>https://nolankido.com/poker/episodes/portland-meadows-ep1/</loc>\n    <lastmod>2026-11-20</lastmod>',sitemap)
+        self.assertIn('<loc>https://nolankido.com/poker/episodes/portland-meadows-ep1/</loc>\n    <lastmod>2026-12-20</lastmod>',sitemap)
         self.assertEqual(build.build_outputs()[Path("sitemap.xml")],sitemap)
         find=read("find/index.html")
         self.assertIn('"episode-current-transcript-title"',find)

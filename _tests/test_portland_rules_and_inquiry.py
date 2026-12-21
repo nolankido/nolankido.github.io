@@ -44,11 +44,11 @@ class PortlandRulesAndInquiryTests(unittest.TestCase):
         self.assertEqual(body.count('id="episode-organizer-schedule"'), 1)
         self.assertEqual(body.count('id="episode-result-source-status"'), 1)
         self.assertIn('datetime="2026-11-02">November 2, 2026', body)
-        self.assertIn('datetime="2026-11-20">November 20, 2026', body)
+        self.assertIn('datetime="2026-12-20">December 20, 2026', body)
         self.assertNotIn(chr(0x2014), body)
         self.assertNotIn("<iframe", body.lower())
         self.assertNotIn("<form", body.lower())
-        self.assertEqual(poker_episode.MODIFIED, "2026-11-20")
+        self.assertEqual(poker_episode.MODIFIED, "2026-12-20")
 
     def test_request_not_sent_and_not_cited_as_payment_verification(self):
         doc = read("downloads/portland-meadows-aug20-event-results-confirmation-request.md")

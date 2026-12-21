@@ -32,6 +32,20 @@ class RealHandRecordsTests(unittest.TestCase):
         cls.published = HTML.read_text(encoding="utf-8")
         cls.dom = Elements(cls.published)
 
+    def test_short_stack_comparison_keeps_the_outcome_closed(self):
+        exercise = self.source.split('id="short-stack-pressure"', 1)[1].split('</section>', 1)[0]
+        prompt, answer = exercise.split('<details', 1)
+        self.assertNotIn(' open', answer.split('>', 1)[0])
+        for fact in ('archived version 7 narration', '26 players left and 10 paid',
+                     'Hypothetical comparison', 'pay 25 places', '16 eliminations',
+                     'Before opening the answer'):
+            self.assertIn(fact, prompt)
+        for fact in ('uncalled shoves', '148,000', '15 more to go', 'exact stacks',
+                     'full payout ladder', 'cannot establish an optimal shove or fold'):
+            self.assertNotIn(fact, prompt)
+            self.assertIn(fact, answer.split('</details>', 1)[0])
+        self.assertIn(exercise, self.published)
+
     def test_comeback_uses_the_blind_at_each_stage(self):
         anchor = "episode-stack-depth"
         self.assertEqual(self.dom.ids.get(anchor), 1)

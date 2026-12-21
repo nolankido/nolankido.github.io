@@ -111,7 +111,7 @@ class CompanionStudyRoutesTests(unittest.TestCase):
                                  "https://nolankido.com/about/#nolan-kido")
         self.assertIn('datetime="2026-11-02">November 2, 2026', self.ep1)
         self.assertIn('datetime="2026-11-04">November 4, 2026', self.standoff)
-        self.assertIn('datetime="2026-11-20">November 20, 2026', self.ep1)
+        self.assertIn('datetime="2026-12-20">December 20, 2026', self.ep1)
         revision = date.fromisoformat(poker_standoff_episode.MODIFIED)
         self.assertIn(
             f'datetime="{revision}">{revision:%B} {revision.day}, {revision.year}',
