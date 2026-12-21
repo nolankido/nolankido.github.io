@@ -1415,12 +1415,12 @@
     "path": "/technology/check-ai-summary/",
     "title": "Check an AI summary against its source.",
     "seo_title": "How to Check AI Summaries of Emails and Notes | Nolan Kido",
-    "description": "Check an AI email summary before adding a calendar event. Try a changed pickup date, spot an unconfirmed time and use the prompt to verify each detail.",
+    "description": "Check an AI email summary before rescheduling a meeting. Trace a proposed time to the original email, spot a missing time zone and draft a follow-up reply.",
     "kicker": "Technology / Worked guide",
     "source": "technology/check-ai-summary.html",
     "date": "2026-10-12",
-    "updated": "2026-12-19",
-    "revision": "Added a rescheduled pickup exercise showing when to set a reminder and when to book the event.",
+    "updated": "2026-12-21",
+    "revision": "Added a rescheduled video call with a missing time zone, line-by-line checks and a sample reply.",
     "worked_guide": true
   },
   {
