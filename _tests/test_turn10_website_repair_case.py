@@ -25,6 +25,33 @@ def checker():
 
 
 class TestWebsiteRepairTurn10(unittest.TestCase):
+    def test_source_check_replays_published_inputs_and_correction(self):
+        module = checker()
+        record = json.loads(RECORD.read_text())['source_closure']
+        article = BUILT.read_text()
+        documents = []
+        for name, ref, code, verdict in [('wrong', 'pre_repair_ref', 1, 'FAIL'),
+                                         ('right', 'repaired_ref', 0, 'PASS')]:
+            path = SCRIPT.with_name(f'source-{name}.txt')
+            doc = path.read_text()
+            documents.append(doc)
+            self.assertFalse(module.errors(doc))
+            self.assertIn(f'/{record[ref]}/{record["path"]}', doc)
+            self.assertIn(f'href="/downloads/{path.name}"', article)
+            with redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(module.main(['--file', str(path), '--check-source']), code)
+            self.assertEqual(output.getvalue().strip(), f'HTML PASS | source {verdict}')
+            self.assertIn(output.getvalue().strip(), article)
+        fixed = documents[0].replace(record['pre_repair_ref'], record['repaired_ref'])
+        self.assertEqual(fixed, documents[1])
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / 'copy.txt'
+            for doc, code in [(fixed, 0), (fixed.replace('</body>', '<a>Other</a></body>'), 1),
+                              (module.BAD, 1), (module.GOOD, 1)]:
+                copy.write_text(doc)
+                with redirect_stdout(io.StringIO()):
+                    self.assertEqual(module.main(['--file', str(copy), '--check-source']), code)
+
     def test_negative_control_identifies_exact_html5_failure(self):
         module = checker()
         bad, good = module.errors(module.BAD), module.errors(module.GOOD)

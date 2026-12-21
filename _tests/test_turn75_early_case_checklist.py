@@ -80,12 +80,12 @@ class Turn75EarlyReleaseRunbook(unittest.TestCase):
         record = next(p for p in manifest if p['path'] ==
                       '/technology/checking-ai-website-changes/')
         self.assertEqual(record['date'], '2026-10-11')
-        self.assertEqual(record['updated'], '2026-11-18')
+        self.assertEqual(record['updated'], '2026-12-20')
         self.assertIn('<link rel="canonical" href="https://nolankido.com/technology/checking-ai-website-changes/">',
                       self.page)
         self.assertIn('"datePublished": "2026-10-11"', self.page)
-        self.assertIn('"dateModified": "2026-11-18"', self.page)
-        self.assertIn('About 6 min read', self.page)
+        self.assertIn('"dateModified": "2026-12-20"', self.page)
+        self.assertIn('About 8 min read', self.page)
 
     def test_deterministic_public_builder_remains_in_sync(self):
         import build

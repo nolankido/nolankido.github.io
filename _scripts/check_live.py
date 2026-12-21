@@ -146,7 +146,8 @@ def targets(root: Path = ROOT) -> dict[str, tuple[int, bytes]]:
                'downloads/public-notes-action-record.txt']
     assets += ['fad988cb80ec4bc36cf2965cf1c64577.txt']
     assets += ['assets/practical-ai-navigation.css', 'downloads/poker-beginner-study-card.txt', 'downloads/poker-lesson-sheets.html', 'downloads/poker-lesson-answers.html', 'downloads/poker-hand-a.html', 'assets/poker-beginner-path.css']
-    assets += ['downloads/website-broken.txt', 'downloads/website-fixed.txt']
+    assets += ['downloads/website-broken.txt', 'downloads/website-fixed.txt',
+               'downloads/source-wrong.txt', 'downloads/source-right.txt']
     assets += ['downloads/everyday-task-pilot.html']
     assets += ['downloads/nolanpoker-episode-audit-2026-12-19.json']
     assets += ['downloads/poker-recap-v1-questions.json', 'downloads/poker-recap-v1-answers.json']

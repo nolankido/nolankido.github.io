@@ -144,11 +144,11 @@ class WebsiteRepairProofTests(unittest.TestCase):
     def test_original_article_publication_and_headings_preserved(self):
         pages = json.loads((ROOT / "_source/pages.json").read_text(encoding="utf-8"))
         page = next(p for p in pages if p["id"] == "ai-website-verification")
-        self.assertEqual((page["date"], page["updated"]), ("2026-10-11", "2026-11-18"))
+        self.assertEqual((page["date"], page["updated"]), ("2026-10-11", "2026-12-20"))
         self.assertEqual(self.output.count('<link rel="canonical" href="https://nolankido.com/technology/checking-ai-website-changes/">'), 1)
         self.assertIn('"datePublished": "2026-10-11"', self.output)
-        self.assertIn('"dateModified": "2026-11-18"', self.output)
-        self.assertIn("About 6 min read", self.output)
+        self.assertIn('"dateModified": "2026-12-20"', self.output)
+        self.assertIn("About 8 min read", self.output)
         for marker in ("case-summary", "case-evidence", "case-reproduce",
                        "case-method", "case-limits", "case-source-diff"):
             self.assertEqual(self.source.count('id="' + marker + '"'), 1)
