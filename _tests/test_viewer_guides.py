@@ -68,6 +68,29 @@ def best(cards):
     return max(map(five, combinations(cards,5)))
 
 class ViewerGuidesTests(unittest.TestCase):
+    def test_chart_combinations_match_a_deck(self):
+        page = (ROOT / 'poker/reading-preflop-charts/index.html').read_text()
+        example = page.split('<h3 id="chart-combos">')[1].split('</aside>')[0]
+        suits = ('spades', 'hearts', 'diamonds', 'clubs')
+        deck = [(rank, suit) for rank in 'AKQJT98765432' for suit in suits]
+        hands = list(combinations(deck, 2))
+        self.assertEqual(len(hands), 1326)
+        blocks = re.findall(r'<ul>(.*?)</ul>', example, re.S)
+        self.assertEqual(len(blocks), 3)
+        for block, label, size in zip(blocks, ('AA', 'AKs', 'AKo'), (6, 4, 12)):
+            listed = []
+            for first, rank, others in re.findall(r'Ace of (\w+) with the (ace|king) of ([^.]+)\.', block):
+                for suit in re.split(r', | or ', others):
+                    listed.append((('A', first), (rank[0].upper(), suit)))
+            expected = [(a, b) for a, b in hands if a[0] == 'A' and
+                        ('AA' if b[0] == 'A' else 'AKs' if a[1] == b[1] else 'AKo') == label
+                        and b[0] in 'AK']
+            self.assertEqual(len(expected), size)
+            self.assertCountEqual(listed, expected)
+        self.assertIn('13 × 6 + 78 × 4 + 78 × 12 = 1,326', page)
+        self.assertIn('href="#chart-combos"', page)
+        self.assertIn('6 + 4 = 10', example)
+
     @classmethod
     def setUpClass(cls): cls.outputs=build.build_outputs()
 

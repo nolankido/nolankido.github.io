@@ -1,6 +1,7 @@
 <div class="article-body shell prose viewer-guide"><nav class="viewer-breadcrumb" aria-label="Guide location"><a href="/poker/">Poker</a><span aria-hidden="true"> / </span><a href="/poker/resource-collections/">Resource collections</a></nav>
 
 <p class="article-lead">A colored square is the last step in reading a preflop chart, not the first. The important information is the game, seats, stacks and actions that produced it.</p>
+<p>Already know the spot? <a href="#chart-combos">Count the hands behind AA, AKs and AKo</a>.</p>
 <h2 id="read-the-header">Read the header before the hand.</h2>
 <p>Identify the format, number of players, positions, starting stacks, blinds and antes. In cash games, check the rake model. In tournaments, distinguish a chip-EV reference from one modeling payouts or bounties. “20 BB” does not tell you whether the table is heads-up or nine-handed, or whether the hand begins before or after forced bets.</p>
 <p>A chart can change its payout objective while still allowing only shove or fold. <a href="/poker/short-stack-decisions/#models">Separate the action tree from the objective</a> before comparing its recommendation with a model that allows small raises.</p>
@@ -13,7 +14,37 @@
 <h2 id="matrix">A 169-cell matrix is not 169 equally likely deals.</h2>
 <p>In standard hold'em, the 13 by 13 matrix groups the <strong>1,326</strong> unordered two-card combinations into <strong>169</strong> hand classes. Before any known-card removal, a pocket pair has 6 suit combinations, a suited nonpair has 4, and an offsuit nonpair has 12.</p>
 <table class="viewer-table"><caption>Unblocked hold'em hand classes and physical combinations</caption><thead><tr><th scope="col">Class type</th><th scope="col">Classes</th><th scope="col">Combos each</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Pocket pairs</th><td>13</td><td>6</td><td>78</td></tr><tr><th scope="row">Suited nonpairs</th><td>78</td><td>4</td><td>312</td></tr><tr><th scope="row">Offsuit nonpairs</th><td>78</td><td>12</td><td>936</td></tr></tbody></table>
-<p>Thirteen plus 78 plus 78 gives 169 classes, while 78 plus 312 plus 936 gives 1,326 combinations. Selecting one offsuit class can therefore represent three times as many combinations as selecting one suited class. Read the matrix's actual labels and legend rather than assuming every product places suits or colors identically. <a href="https://www.splitsuit.com/poker-ranges-reading">SplitSuit's range-reading guide</a> connects matrices, written ranges and percentages.</p>
+<p>Each of the 13 ranks pairs with 12 other ranks. Counting ace-king and king-ace just once gives 13 × 12 ÷ 2 = 78 distinct nonpair rank combinations. Each has a suited square and an offsuit square.</p>
+<p><strong>13 × 6 + 78 × 4 + 78 × 12 = 1,326</strong> possible hands. Count directly from the deck to check it. There are 52 choices for the first card and 51 for the second. Divide by two because reversing the deal gives the same hand.</p>
+<aside class="viewer-example" aria-labelledby="chart-combos">
+<h3 id="chart-combos">How many combos are in AA, AKs and AKo?</h3>
+<p>These three fully colored squares cover <strong>22 combinations</strong> if all cards are available. Start with the ace of spades. It can pair with three other aces, match one king in spades or go with three kings in other suits.</p>
+<p><strong>AA (6 pocket pairs).</strong> Both cards are aces. List each pair of suits once.</p>
+<ul>
+<li>Ace of spades with the ace of hearts, diamonds or clubs.</li>
+<li>Ace of hearts with the ace of diamonds or clubs.</li>
+<li>Ace of diamonds with the ace of clubs.</li>
+</ul>
+<p><strong>AKs (4 suited hands).</strong> The “s” means suited. Each ace has just one matching king.</p>
+<ul>
+<li>Ace of spades with the king of spades.</li>
+<li>Ace of hearts with the king of hearts.</li>
+<li>Ace of diamonds with the king of diamonds.</li>
+<li>Ace of clubs with the king of clubs.</li>
+</ul>
+<p><strong>AKo (12 offsuit hands).</strong> The “o” means offsuit. Each ace has three possible kings.</p>
+<ul>
+<li>Ace of spades with the king of hearts, diamonds or clubs.</li>
+<li>Ace of hearts with the king of spades, diamonds or clubs.</li>
+<li>Ace of diamonds with the king of spades, hearts or clubs.</li>
+<li>Ace of clubs with the king of spades, hearts or diamonds.</li>
+</ul>
+<details class="poker-details viewer-question" id="chart-combo-check"><summary>Which covers more deals, AKo alone or AA and AKs together?</summary><div>
+<p><strong>AKo covers two more combinations.</strong> One offsuit square covers 12 deals. The pair and suited squares together cover 6 + 4 = 10. Counting colored squares would give the opposite answer.</p>
+<p>Try a second check. Any of four aces can go with any of four kings, so there must be 16 ace-king hands. The 4 suited and 12 offsuit hands account for all 16.</p>
+</div></details>
+</aside>
+<p>Read the matrix's actual labels and legend rather than assuming every product places suits or colors identically. <a href="https://www.splitsuit.com/poker-ranges-reading">SplitSuit's range-reading guide</a> connects matrices, written ranges and percentages.</p>
 <h2 id="mixing">A mixed color describes a conditional frequency.</h2>
 <aside class="viewer-example"><h3>A fictional frequency, not a solved recommendation</h3><p>Suppose a teaching chart assigns AKs a 50% raise and 50% call frequency, uniformly across its four unblocked suit combinations. That contributes <strong>2 weighted combinations</strong> to each action. It does not mean that a player must raise exactly twice in the next four times they receive AKs, or that half of every holding in their entire range should raise.</p></aside>
 <p>When a range is conditioned on earlier actions or known cards, both weights and available combinations can change. Do not average cell percentages without considering their weights. Use <a href="/poker/range-combinations/">the combinations workshop</a> for blocker and weighted-range examples.</p>
