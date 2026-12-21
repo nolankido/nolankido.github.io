@@ -142,8 +142,9 @@ class NolanPokerHandStudyBridgeTests(unittest.TestCase):
             self.assertIn(question, page)
             self.assertIn(question, search)
             self.assertIn(f'href="{other}"', page)
-            self.assertIn('"dateModified": "2026-12-19"', page)
-            self.assertIn('datetime="2026-12-19"', page)
+            revised = '2026-12-20' if route == reserve else '2026-12-19'
+            self.assertIn(f'"dateModified": "{revised}"', page)
+            self.assertIn(f'datetime="{revised}"', page)
 
     def test_source_records_support_each_number_and_anchor(self):
         deepstack = (ROOT / "_source/poker/portland-meadows-ep1.html").read_text(encoding="utf-8")

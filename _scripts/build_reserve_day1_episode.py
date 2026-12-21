@@ -27,7 +27,7 @@ DESCRIPTION = (
 HEADLINE = "Seven Big Blinds and a Three-Way A-K Pot at the Reserve"
 LABEL = "WSOP Circuit Reserve Day 1"
 PUBLISHED = "2026-11-18"
-MODIFIED = "2026-12-19"
+MODIFIED = "2026-12-20"
 VIDEO = "https://www.youtube.com/watch?v=edNSD5BjIV8"
 MARKER = (
     "<!-- Reserve Day 1 companion: edit _source/poker/reserve-day-1.html; "
