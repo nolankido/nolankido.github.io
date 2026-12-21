@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Repair evidence</title></head>
+<body><a href="https://github.com/nolankido/nolankido.github.io/blob/2bf8908339e06f604cea00f0254494e17171ecf4/_source/technology/task-brief.html">Repaired source</a></body>
+</html>
