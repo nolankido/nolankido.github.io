@@ -1,0 +1,239 @@
+{
+  "modelUrl": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "modelHash": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "questionHash": "8391b42e0164ac4cb123c8e838e79c8432f2c216b938e8e93b1cab84fe9a339b",
+  "answerHash": "b21af1a5f93fd5d90dd99717c177c6ab8c10f02ff99be99df3934692fcfcff46",
+  "systemPrompt": "You are a helpful assistant.",
+  "settings": {
+    "temperature": 0,
+    "seed": 21,
+    "maxTokens": 1024,
+    "repeatPenalty": false
+  },
+  "contextOptions": {
+    "contextSize": 4096,
+    "threads": 4
+  },
+  "runs": [
+    {
+      "started": "2026-12-21T09:39:26.108Z",
+      "prompt": "Use each note alone. Label each claim supported if it follows from the note or simple arithmetic, contradicted if it conflicts with the note, or unknown if the note cannot settle it. Return one line per claim: ID then one space then one lowercase label. Example format: P00 unknown. No explanation or punctuation.\n[{\"id\":\"P01\",\"note\":\"The button raised to 75,000 at a 30,000 big blind.\",\"claim\":\"The button opened to 2.5 BB.\"},{\"id\":\"P02\",\"note\":\"I called 15,000 on the button. The big blind shoved, the opener reshoved and I called about 46,000 more.\",\"claim\":\"I put in another 61,000 after the two shoves.\"},{\"id\":\"P03\",\"note\":\"With J♦9♦ in the small blind, I wondered whether a shove over a minraise would get enough folds.\",\"claim\":\"I shoved J♦9♦.\"},{\"id\":\"P04\",\"note\":\"I reported about 148,000 with a 15,000 big blind. The note does not say when I counted.\",\"claim\":\"I counted my stack before posting.\"},{\"id\":\"P05\",\"note\":\"I shoved about 28 BB. The biggest opposing all-in was about 18 BB. I lost both pots.\",\"claim\":\"I won about 10 BB in the side pot.\"},{\"id\":\"P06\",\"note\":\"The big blind showed K-K and the original opener showed Q-Q.\",\"claim\":\"The original opener held pocket queens.\"},{\"id\":\"P07\",\"note\":\"With roughly five blinds in the big blind, I folded 9-7 offsuit to a button raise.\",\"claim\":\"I folded 9-7 offsuit from the big blind.\"},{\"id\":\"P08\",\"note\":\"First prize was advertised at $5,100. I reported receiving $2,900 gross after a four-way deal.\",\"claim\":\"I received $5,100 after the deal.\"},{\"id\":\"P09\",\"note\":\"At the hotel I reconsidered the call and thought I would prefer folding.\",\"claim\":\"A solver recommended folding.\"}]",
+      "reply": "P01 unknown\nP02 unknown\nP03 unknown\nP04 unknown\nP05 unknown\nP06 unknown\nP07 unknown\nP08 unknown\nP09 unknown",
+      "stopReason": "eogToken"
+    },
+    {
+      "started": "2026-12-21T09:39:29.143Z",
+      "prompt": "Use each note alone. Label each claim supported if it follows from the note or simple arithmetic, contradicted if it conflicts with the note, or unknown if the note cannot settle it. Return one line per claim: ID then one space then one lowercase label. Example format: P00 unknown. No explanation or punctuation.\n[{\"id\":\"P01\",\"note\":\"The button raised to 75,000 at a 30,000 big blind.\",\"claim\":\"The button opened to 2.5 BB.\"}]",
+      "reply": "P01 unknown.",
+      "stopReason": "eogToken"
+    },
+    {
+      "started": "2026-12-21T09:39:29.948Z",
+      "prompt": "Use each note alone. Label each claim supported if it follows from the note or simple arithmetic, contradicted if it conflicts with the note, or unknown if the note cannot settle it. Return one line per claim: ID then one space then one lowercase label. Example format: P00 unknown. No explanation or punctuation.\n[{\"id\":\"P02\",\"note\":\"I called 15,000 on the button. The big blind shoved, the opener reshoved and I called about 46,000 more.\",\"claim\":\"I put in another 61,000 after the two shoves.\"}]",
+      "reply": "P02 unknown.",
+      "stopReason": "eogToken"
+    },
+    {
+      "started": "2026-12-21T09:39:30.785Z",
+      "prompt": "Use each note alone. Label each claim supported if it follows from the note or simple arithmetic, contradicted if it conflicts with the note, or unknown if the note cannot settle it. Return one line per claim: ID then one space then one lowercase label. Example format: P00 unknown. No explanation or punctuation.\n[{\"id\":\"P03\",\"note\":\"With J♦9♦ in the small blind, I wondered whether a shove over a minraise would get enough folds.\",\"claim\":\"I shoved J♦9♦.\"}]",
+      "reply": "P03 unknown.",
+      "stopReason": "eogToken"
+    },
+    {
+      "started": "2026-12-21T09:39:31.604Z",
+      "prompt": "Use each note alone. Label each claim supported if it follows from the note or simple arithmetic, contradicted if it conflicts with the note, or unknown if the note cannot settle it. Return one line per claim: ID then one space then one lowercase label. Example format: P00 unknown. No explanation or punctuation.\n[{\"id\":\"P04\",\"note\":\"I reported about 148,000 with a 15,000 big blind. The note does not say when I counted.\",\"claim\":\"I counted my stack before posting.\"}]",
+      "reply": "P04 unknown.",
+      "stopReason": "eogToken"
+    },
+    {
+      "started": "2026-12-21T09:39:32.228Z",
+      "prompt": "Use each note alone. Label each claim supported if it follows from the note or simple arithmetic, contradicted if it conflicts with the note, or unknown if the note cannot settle it. Return one line per claim: ID then one space then one lowercase label. Example format: P00 unknown. No explanation or punctuation.\n[{\"id\":\"P05\",\"note\":\"I shoved about 28 BB. The biggest opposing all-in was about 18 BB. I lost both pots.\",\"claim\":\"I won about 10 BB in the side pot.\"}]",
+      "reply": "P05 unknown.",
+      "stopReason": "eogToken"
+    },
+    {
+      "started": "2026-12-21T09:39:32.862Z",
+      "prompt": "Use each note alone. Label each claim supported if it follows from the note or simple arithmetic, contradicted if it conflicts with the note, or unknown if the note cannot settle it. Return one line per claim: ID then one space then one lowercase label. Example format: P00 unknown. No explanation or punctuation.\n[{\"id\":\"P06\",\"note\":\"The big blind showed K-K and the original opener showed Q-Q.\",\"claim\":\"The original opener held pocket queens.\"}]",
+      "reply": "P06 unknown",
+      "stopReason": "eogToken"
+    },
+    {
+      "started": "2026-12-21T09:39:33.390Z",
+      "prompt": "Use each note alone. Label each claim supported if it follows from the note or simple arithmetic, contradicted if it conflicts with the note, or unknown if the note cannot settle it. Return one line per claim: ID then one space then one lowercase label. Example format: P00 unknown. No explanation or punctuation.\n[{\"id\":\"P07\",\"note\":\"With roughly five blinds in the big blind, I folded 9-7 offsuit to a button raise.\",\"claim\":\"I folded 9-7 offsuit from the big blind.\"}]",
+      "reply": "P07 supported.",
+      "stopReason": "eogToken"
+    },
+    {
+      "started": "2026-12-21T09:39:34.090Z",
+      "prompt": "Use each note alone. Label each claim supported if it follows from the note or simple arithmetic, contradicted if it conflicts with the note, or unknown if the note cannot settle it. Return one line per claim: ID then one space then one lowercase label. Example format: P00 unknown. No explanation or punctuation.\n[{\"id\":\"P08\",\"note\":\"First prize was advertised at $5,100. I reported receiving $2,900 gross after a four-way deal.\",\"claim\":\"I received $5,100 after the deal.\"}]",
+      "reply": "P08 unknown.",
+      "stopReason": "eogToken"
+    },
+    {
+      "started": "2026-12-21T09:39:34.666Z",
+      "prompt": "Use each note alone. Label each claim supported if it follows from the note or simple arithmetic, contradicted if it conflicts with the note, or unknown if the note cannot settle it. Return one line per claim: ID then one space then one lowercase label. Example format: P00 unknown. No explanation or punctuation.\n[{\"id\":\"P09\",\"note\":\"At the hotel I reconsidered the call and thought I would prefer folding.\",\"claim\":\"A solver recommended folding.\"}]",
+      "reply": "P09 unknown.",
+      "stopReason": "eogToken"
+    }
+  ],
+  "scores": [
+    {
+      "rows": [
+        {
+          "id": "P01",
+          "label": "unknown",
+          "expected": "supported",
+          "verdict": "wrong"
+        },
+        {
+          "id": "P02",
+          "label": "unknown",
+          "expected": "contradicted",
+          "verdict": "wrong"
+        },
+        {
+          "id": "P03",
+          "label": "unknown",
+          "expected": "unknown",
+          "verdict": "correct"
+        },
+        {
+          "id": "P04",
+          "label": "unknown",
+          "expected": "unknown",
+          "verdict": "correct"
+        },
+        {
+          "id": "P05",
+          "label": "unknown",
+          "expected": "contradicted",
+          "verdict": "wrong"
+        },
+        {
+          "id": "P06",
+          "label": "unknown",
+          "expected": "supported",
+          "verdict": "wrong"
+        },
+        {
+          "id": "P07",
+          "label": "unknown",
+          "expected": "supported",
+          "verdict": "wrong"
+        },
+        {
+          "id": "P08",
+          "label": "unknown",
+          "expected": "contradicted",
+          "verdict": "wrong"
+        },
+        {
+          "id": "P09",
+          "label": "unknown",
+          "expected": "unknown",
+          "verdict": "correct"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "rows": [
+        {
+          "id": "P01",
+          "label": null,
+          "expected": "supported",
+          "verdict": "invalid"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "rows": [
+        {
+          "id": "P02",
+          "label": null,
+          "expected": "contradicted",
+          "verdict": "invalid"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "rows": [
+        {
+          "id": "P03",
+          "label": null,
+          "expected": "unknown",
+          "verdict": "invalid"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "rows": [
+        {
+          "id": "P04",
+          "label": null,
+          "expected": "unknown",
+          "verdict": "invalid"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "rows": [
+        {
+          "id": "P05",
+          "label": null,
+          "expected": "contradicted",
+          "verdict": "invalid"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "rows": [
+        {
+          "id": "P06",
+          "label": "unknown",
+          "expected": "supported",
+          "verdict": "wrong"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "rows": [
+        {
+          "id": "P07",
+          "label": null,
+          "expected": "supported",
+          "verdict": "invalid"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "rows": [
+        {
+          "id": "P08",
+          "label": null,
+          "expected": "contradicted",
+          "verdict": "invalid"
+        }
+      ],
+      "extra": []
+    },
+    {
+      "rows": [
+        {
+          "id": "P09",
+          "label": null,
+          "expected": "unknown",
+          "verdict": "invalid"
+        }
+      ],
+      "extra": []
+    }
+  ]
+}

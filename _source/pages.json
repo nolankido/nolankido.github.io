@@ -1722,7 +1722,7 @@
     "date": "2026-11-04",
     "updated": "2026-12-20",
     "worked_guide": true,
-    "revision": "Added a scored nine-claim Qwen poker recap test with the original reply, corrections and a replay script."
+    "revision": "Compared batch and individual poker claims with separate counts for invalid replies and factual errors."
   },
   {
     "id": "organize-public-notes",
