@@ -22,6 +22,36 @@ OUTPUT = ROOT / "technology/ai-poker-video-evidence/index.html"
 
 
 class CrossInterestArticleTests(unittest.TestCase):
+    def test_single_and_batch_replies_against_frozen_key(self):
+        from collections import Counter
+        folder = ROOT / "downloads"
+        data = json.loads((folder / "recap-order.json").read_text())
+        cases = json.loads((folder / "poker-recap-v1-questions.json").read_text())["cases"]
+        key = {x["id"]: x["label"] for x in json.loads(
+            (folder / "poker-recap-v1-answers.json").read_text())["answers"]}
+        groups = [cases] + [[c] for c in cases]
+        strict, relaxed = [Counter(), Counter()], [Counter(), Counter()]
+        for i, (group, run, result) in enumerate(zip(groups, data['runs'], data['scores'], strict=True)):
+            instruction, payload = run['prompt'].split('\n', 1)
+            self.assertEqual(instruction, data['runs'][0]['prompt'].split('\n')[0])
+            self.assertEqual(json.loads(payload), group)
+            self.assertEqual(run['stopReason'], 'eogToken')
+            self.assertFalse(result['extra'])
+            for case, line, row in zip(group, run['reply'].splitlines(), result['rows'], strict=True):
+                ident = case['id']
+                self.assertEqual(row['id'], ident)
+                for counts, text in [(strict, line), (relaxed, line.removesuffix('.'))]:
+                    match = re.fullmatch(ident + ' (supported|contradicted|unknown)', text)
+                    verdict = 'invalid' if not match else 'correct' if match[1] == key[ident] else 'wrong'
+                    counts[int(i > 0)][verdict] += 1
+                    if counts is strict:
+                        self.assertEqual(row['verdict'], verdict)
+        self.assertEqual(strict, [dict(correct=3, wrong=6), dict(invalid=8, wrong=1)])
+        self.assertEqual(relaxed, [dict(correct=3, wrong=6), dict(correct=4, wrong=5)])
+        for phrase in ('3 correct, 6 wrong, 0 invalid', '0 correct, 1 wrong, 8 invalid',
+                       '4 correct (P03, P04, P07 and P09)', 'href="#recap-batch"'):
+            self.assertIn(phrase, self.output)
+
     def test_scored_run_preserves_input_reply_and_grade(self):
         from hashlib import sha256
         root = ROOT / "downloads"
@@ -148,8 +178,8 @@ class CrossInterestArticleTests(unittest.TestCase):
         self.assertNotIn("\u2014", self.source)
         self.assertNotIn("data:text/html", self.source)
         self.assertNotIn("<script", self.source)
-        self.assertEqual(self.source.count("<details"), 3)
-        self.assertEqual(self.source.count("</details>"), 3)
+        self.assertEqual(self.source.count("<details"), 4)
+        self.assertEqual(self.source.count("</details>"), 4)
 
     def test_source_record_is_explicitly_unapproved(self):
         record = json.loads((ROOT / "downloads/portland-meadows-ep1-scene-claims.json").read_text())

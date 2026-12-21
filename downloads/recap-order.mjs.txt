@@ -1,0 +1,83 @@
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { resolve } from "node:path";
+
+const modelUrl = "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf";
+const modelHash = "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db";
+const questionHash = "8391b42e0164ac4cb123c8e838e79c8432f2c216b938e8e93b1cab84fe9a339b";
+function checked(file, hash) {
+  const data = readFileSync(file);
+  if (createHash("sha256").update(data).digest("hex") !== hash)
+    throw new Error("Unexpected file contents for " + file);
+  return data;
+}
+const answerHash = "b21af1a5f93fd5d90dd99717c177c6ab8c10f02ff99be99df3934692fcfcff46";
+const cases = JSON.parse(checked("poker-recap-v1-questions.json", questionHash)).cases;
+const systemPrompt = "You are a helpful assistant.";
+const instruction = "Use each note alone. Label each claim supported if it follows from the note or simple arithmetic, contradicted if it conflicts with the note, or unknown if the note cannot settle it. Return one line per claim: ID then one space then one lowercase label. Example format: P00 unknown. No explanation or punctuation.";
+const groups = [cases, ...cases.map(c => [c])];
+const prompts = groups.map(group => instruction + "\n" + JSON.stringify(group));
+const settings = { temperature: 0, seed: 21, maxTokens: 1024, repeatPenalty: false };
+const contextOptions = { contextSize: 4096, threads: 4 };
+const meta = { modelUrl, modelHash, questionHash, answerHash, systemPrompt, settings, contextOptions };
+const labels = ['supported', 'contradicted', 'unknown'];
+
+// One exact line per ID. Blank lines and surrounding whitespace are ignored.
+// Missing, repeated or malformed answers are invalid, never factual errors.
+function score(ids, reply, key) {
+  const lines = reply.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const owner = line => line.match(/^(P\d+)\b/)?.[1];
+  const extra = lines.filter(line => !ids.includes(owner(line)));
+  const rows = ids.map(id => {
+    const hits = lines.filter(line => owner(line) === id);
+    const label = labels.find(x => hits.length === 1 && hits[0] === id + ' ' + x);
+    return { id, label: label ?? null, expected: key[id],
+      verdict: !label ? 'invalid' : label === key[id] ? 'correct' : 'wrong' };
+  });
+  return { rows, extra };
+}
+
+function audit(record) {
+  const key = Object.fromEntries(JSON.parse(checked("poker-recap-v1-answers.json", answerHash)).answers.map(x => [x.id,x.label]));
+  if (record.runs.length !== prompts.length) throw Error("Expected ten replies");
+  return record.runs.map(({prompt,reply},i) => {
+    if (prompt !== prompts[i]) throw Error("Unexpected prompt");
+    return score(groups[i].map(x => x.id), reply, key);
+  });
+}
+
+if (process.argv[2] === 'test') {
+  const {default: assert} = await import('node:assert/strict');
+  const ids = ['P01','P02','P03'];
+  const key = {P01:'unknown', P02:'supported', P03:'contradicted'};
+  const test = (s, expected) => assert.deepEqual(score(ids,s,key).rows.map(r=>r.verdict),expected);
+  test('P03 contradicted\r\nP01 unknown\nP02 supported', ['correct','correct','correct']);
+  test('P01 supported\nP02 unknown\nP03 supported', ['wrong','wrong','wrong']);
+  test('P01 unknown\nP01 unknown\nP02 maybe', ['invalid','invalid','invalid']);
+  test('P01: unknown\nP02 SUPPORTED\nP03 contradicted because', ['invalid','invalid','invalid']);
+  assert.deepEqual(score(ids,'P09 unknown\nNote',key).extra,['P09 unknown','Note']);
+  console.log('Parser tests passed');
+} else if (process.argv[2] === 'score') {
+  const record = JSON.parse(readFileSync(process.argv[3]));
+  console.log(JSON.stringify(audit(record),null,2));
+} else if (process.argv[2] === 'run') {
+  const { getLlama, LlamaChatSession, ChatMLChatWrapper } = await import('node-llama-cpp');
+  const modelPath = resolve("model.gguf");
+  checked(modelPath,modelHash);
+  const llama = await getLlama({ gpu:false, build:'never' });
+  try {
+    const model = await llama.loadModel({modelPath});
+    const runs = [];
+    for (const prompt of prompts) {
+      const context = await model.createContext(contextOptions);
+      try {
+        const session = new LlamaChatSession({contextSequence:context.getSequence(),chatWrapper:new ChatMLChatWrapper(),systemPrompt});
+        const started = new Date().toISOString();
+        const result = await session.promptWithMeta(prompt, settings);
+        runs.push({started,prompt,reply:result.responseText,stopReason:result.stopReason});
+      } finally { await context.dispose(); }
+    }
+    const record = {...meta, runs};
+    console.log(JSON.stringify({...record, scores:audit(record)},null,2));
+  } finally { await llama.dispose(); }
+} else throw Error('Use test, run, or score recap-order.json');
