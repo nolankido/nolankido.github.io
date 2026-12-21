@@ -123,6 +123,19 @@ class LabsExpansionTests(unittest.TestCase):
                 out, _, _ = settle(amounts, strengths)
                 self.assertEqual(sum(out), sum(amounts))
 
+    def test_reserve_practice_is_separate_and_balances(self):
+        awards, pots, refunds = settle([28, 18, 7], [1, 2, 3])
+        self.assertEqual(pots, [(21, [0, 1, 2]), (22, [0, 1])])
+        self.assertEqual(refunds, [(0, 10)])
+        self.assertEqual(awards, [10, 22, 21])
+        practice = self.content('side-pot-lab').split('id="reserve-practice"', 1)[1].split('</section>', 1)[0]
+        for phrase in ['no dead chips', '21 + 22 + 10 = 53 BB', 'Only 43 BB',
+                       'only to this exercise', 'href="/poker/episodes/reserve-day-1/#reserve-pots"']:
+            self.assertIn(phrase, practice)
+        recap = (ROOT / 'poker/episodes/reserve-day-1/index.html').read_text()
+        self.assertIn('href="/poker/side-pot-lab/#reserve-practice"', recap)
+        self.assertIn('schematic decomposition of rounded stacks', recap)
+
     def test_answers_start_closed_and_have_no_runtime_instrumentation(self):
         for slug, expected in [('flush-and-redraw', 5), ('side-pot-lab', 4)]:
             content = self.content(slug)

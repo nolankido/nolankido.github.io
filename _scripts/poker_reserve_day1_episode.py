@@ -18,7 +18,7 @@ LEDGER = Path("downloads/reserve-day1-public-source-ledger.json")
 VIDEO = "https://www.youtube.com/watch?v=edNSD5BjIV8"
 TITLE = "Seven Big Blinds and a Three-Way A-K Pot at the Reserve"
 PUBLISHED = "2026-11-18"
-MODIFIED = "2026-12-19"
+MODIFIED = "2026-12-20"
 PERSON_ID = "https://nolankido.com/about/#nolan-kido"
 
 

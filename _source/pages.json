@@ -791,7 +791,8 @@
     "kicker": "Poker / Decision Labs",
     "source": "poker/side-pot-lab.html",
     "section": "poker",
-    "updated": "2026-10-06",
+    "updated": "2026-12-20",
+    "revision": "Added a separate 28, 18 and 7 BB exercise on pot eligibility and uncalled chips.",
     "date": "2026-10-06",
     "poker_guide": true
   },
