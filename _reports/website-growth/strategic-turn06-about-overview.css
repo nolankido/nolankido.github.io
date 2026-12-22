@@ -1,0 +1,15 @@
+/* Strategic Turn 06: scoped author evidence summary. */
+.sg-about-overview{background:#eef2e9;border:1px solid #c6d2c3;border-radius:14px;padding:clamp(16px,3vw,30px);margin:24px 0;color:#19382c;min-width:0}
+.sg-about-overview .sg-about-eyebrow,.sg-about-card .sg-about-type{font:700 .76rem/1.45 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.055em;color:#47684f;margin:0 0 9px;overflow-wrap:anywhere}
+.sg-about-overview h2{font:400 clamp(1.65rem,3vw,2.45rem)/1.16 Georgia,serif;letter-spacing:-.03em;color:#19382c;margin:0 0 12px}
+.sg-about-overview .sg-about-context{font:400 1rem/1.6 system-ui,sans-serif;color:#394d40;max-width:70ch;margin:0 0 18px}
+.sg-about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sg-about-card{background:#fffefa;border:1px solid #c8d4c8;border-radius:10px;padding:clamp(14px,2vw,22px);min-width:0}
+.sg-about-card h3{font:650 1.2rem/1.25 system-ui,sans-serif;color:#19382c;margin:0 0 8px;overflow-wrap:anywhere}
+.sg-about-card p:not(.sg-about-type){font:400 .95rem/1.55 system-ui,sans-serif;color:#354c3d;margin:0 0 8px}
+.sg-about-card a,.sg-about-follow a{display:inline-flex;align-items:center;min-height:44px;font:650 .94rem/1.4 system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;color:#174f38;overflow-wrap:anywhere}
+.sg-about-card a{display:flex;width:fit-content;max-width:100%}
+.sg-about-card .sg-about-limit{border-top:1px solid #d6dfd5;padding-top:10px;margin:8px 0 0;font-size:.83rem;color:#46554b}
+.sg-about-overview .sg-about-follow{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;margin:14px 0 0}
+.sg-about-overview a:focus-visible{outline:3px solid #995220;outline-offset:3px}
+@media(max-width:640px){.sg-about-grid{grid-template-columns:minmax(0,1fr)}}

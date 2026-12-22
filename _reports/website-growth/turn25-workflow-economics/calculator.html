@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>AI Workflow Economics Calculator | Nolan Kido</title>
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#17271e;font:1rem/1.55 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}h1{line-height:1.15;font-size:clamp(1.7rem,4vw,2.6rem)}h2{font-size:1.25rem}a{color:#17553d}section,fieldset{background:white;border:1px solid #bdc8be;border-radius:12px;padding:18px;margin:16px 0;min-width:0}legend{font-weight:bold}label{display:block;font-weight:600}input,select,button{font:inherit;min-height:44px;max-width:100%}input,select{width:100%;padding:8px;border:1px solid #65776a;border-radius:6px;color:#17271e;background:white}button{padding:8px 16px;background:#174d36;color:white;border:0;border-radius:6px;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a05c00;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}.metric{border-bottom:1px solid #ccd5cd;padding:8px 0;overflow-wrap:anywhere}.metric strong{display:block;font-size:1.4rem}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 4px;border-bottom:1px solid #ccd5cd;overflow-wrap:anywhere}#gate{font-weight:700}small{display:block}.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:white;padding:10px} [hidden]{display:none!important}@media print{body{background:white}main{padding:0}button{display:none}section,fieldset{break-inside:avoid}}.workflow-controls{border:0;padding:0;margin:0;background:transparent;min-width:0}.workflow-legend{padding:0;margin:0 0 4px}.workflow-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #65776a;border-radius:6px;overflow-wrap:anywhere;max-width:100%}.workflow-nav p{margin:6px 0 12px}button:disabled{opacity:.6;cursor:not-allowed}#workflow-status{font-weight:600}#error:focus,h2[tabindex="-1"]:focus{outline:3px solid #a05c00;outline-offset:3px}@media print{.workflow-nav,#workflow-status{display:none}section,fieldset{break-inside:auto}.scroll{overflow:visible}tr{break-inside:avoid}input,select{min-width:0}}
+</style></head>
+<body><a class="skip" href="#main">Skip to calculator</a><main id="main" tabindex="-1"><p>Nolan Kido · AI Works, Human Decides</p><h1>AI Workflow Economics Calculator</h1><p>Compare the full economic cost of two methods for the same accepted task. This standalone draft is a planning illustration, not measured savings or an adoption recommendation.</p><noscript><p>JavaScript is required for calculations. The fictional default assumes $20 conventional cost, $14 assisted cost, $600 setup, $60 monthly overhead and 40 tasks: $180 monthly economic benefit and 3.33 months simple payback if equal quality is assumed. The default quality is not established, so payback is withheld.</p></noscript>
+<nav class="workflow-nav" aria-label="Decision Center"><a href="../turn28-decision-center/index.html#cost">Back to Decision Center</a><p>Record your inputs and results before leaving. These tools do not save or transfer them.</p></nav><form id="form" novalidate><fieldset class="workflow-controls" id="workflow-controls" disabled><legend class="workflow-legend">Calculator inputs and actions</legend><fieldset><legend>Scenario assumptions</legend><p>Use whole active labor minutes and whole completed tasks. Dollar inputs allow up to two decimals. Include failed attempts in average effort per accepted task; do not count unattended machine time as labor. Avoid double-counting fees and overhead. Use a common hourly labor value or a justified blended rate.</p><div class="grid">
+<div><label for="manual">Conventional active labor (minutes)</label><input id="manual" type="text" inputmode="numeric" value="30" maxlength="12" required></div>
+<div><label for="prep">AI preparation (minutes)</label><input id="prep" type="text" inputmode="numeric" value="4" maxlength="12" required></div>
+<div><label for="generate">Attended generation (minutes)</label><input id="generate" type="text" inputmode="numeric" value="2" maxlength="12" required></div>
+<div><label for="verify">Verification (minutes)</label><input id="verify" type="text" inputmode="numeric" value="8" maxlength="12" required></div>
+<div><label for="correct">Correction and retry effort (minutes)</label><input id="correct" type="text" inputmode="numeric" value="4" maxlength="12" required></div>
+<div><label for="approve">Final approval (minutes)</label><input id="approve" type="text" inputmode="numeric" value="3" maxlength="12" required></div>
+<div><label for="rate">Hourly labor value ($)</label><input id="rate" type="text" inputmode="decimal" value="40" maxlength="12" required></div>
+<div><label for="manualFee">Conventional nonlabor cost per task ($)</label><input id="manualFee" type="text" inputmode="decimal" value="0" maxlength="12" required></div>
+<div><label for="aiFee">AI nonlabor cost per task ($)</label><input id="aiFee" type="text" inputmode="decimal" value="0" maxlength="12" required></div>
+<div><label for="setup">Incremental setup cost ($)</label><input id="setup" type="text" inputmode="decimal" value="600" maxlength="12" required></div>
+<div><label for="maintenance">Incremental monthly overhead ($)</label><input id="maintenance" type="text" inputmode="decimal" value="60" maxlength="12" required></div>
+<div><label for="volume">Completed tasks per month</label><input id="volume" type="text" inputmode="numeric" value="40" maxlength="12" required></div>
+</div><p><label for="quality">Comparable accepted quality</label><select id="quality"><option value="unknown">Not established</option><option value="equal">Assume equivalent accepted quality (fictional example)</option><option value="failed">Quality requirements failed</option></select></p><button type="submit">Calculate scenario</button> <button type="reset">Reset fictional example</button></fieldset></fieldset><p id="workflow-status" role="status">Calculations are unavailable until JavaScript initializes.</p></form>
+<p id="error" role="alert" tabindex="-1" hidden></p><section id="results" aria-labelledby="results-title" hidden><h2 id="results-title" tabindex="-1">Scenario results</h2><p id="gate" role="status"></p><div class="grid" id="metrics"></div><h2>Volume sensitivity</h2><table><thead><tr><th scope="col">Monthly tasks</th><th scope="col">Monthly net economic benefit</th></tr></thead><tbody id="rows"></tbody></table><p>Simple undiscounted model; assumes constant volume, costs and equivalent quality. Economic benefit is not necessarily cash savings. No tax, financing, discounting, ramp-up or risk adjustment. If quality is failed or unknown, payback is withheld and the scenario must not justify adoption.</p><nav class="workflow-nav" aria-label="Continue workflow"><a href="../turn26-investment-analysis/scenarios.html">Continue to scenario comparison</a></nav></section>
+<section><h2>Method and related resources</h2><p>Per-task cost = active labor minutes × hourly value ÷ 60 + nonlabor cost. Monthly net benefit = volume × difference in per-task cost − monthly overhead. First-year benefit subtracts initial setup from 12 months of net benefit. Positive operating volume is the minimum whole number of tasks generating a strictly positive monthly benefit. Twelve-month recovery volume is the minimum whole number covering overhead and setup within 12 months, including zero when both are zero. Simple payback is not applicable if setup is zero; inspect monthly benefit instead. To compare with the scenario model, use the same horizon, zero discount and immediate full volume. This calculator values economic capacity, not cash realization.</p><p><a href="https://nolankido.com/technology/ai-workflow-pilot/">Run a comparable-quality pilot</a> · <a href="https://nolankido.com/books/one-workflow-at-a-time/">One Workflow at a Time</a></p><p>Inputs stay in the page. No account, storage, network request or analytics is used by this calculator. External links navigate only when selected.</p></section></main>
+<script>
+"use strict";
+function calculate(x){
+  const names=["manual","prep","generate","verify","correct","approve","rate","manualFee","aiFee","setup","maintenance","volume"];
+  for(const k of names)if(!Number.isSafeInteger(x[k])||x[k]<0||x[k]>1000000)throw Error("Invalid "+k);
+  if(!["equal","unknown","failed"].includes(x.quality))throw Error("Invalid quality");
+  const minutes=x.prep+x.generate+x.verify+x.correct+x.approve;
+  const manual=x.manual*x.rate+60*x.manualFee;
+  const ai=minutes*x.rate+60*x.aiFee;
+  const delta=manual-ai, overhead=60*x.maintenance, initial=60*x.setup;
+  const monthly=delta*x.volume-overhead;
+  if(![manual,ai,monthly,12*monthly-initial].every(Number.isSafeInteger))throw Error("Scenario too large");
+  return {minutes,manual,ai,delta,monthly,year:12*monthly-initial,
+    payback:x.quality==="equal"&&initial>0&&monthly>0?initial/monthly:null,zeroOutlay:initial===0,
+    operatingVolume:delta>0?Math.floor(overhead/delta)+1:null,
+    yearVolume:initial===0&&overhead===0?0:delta>0?Math.ceil((12*overhead+initial)/(12*delta)):null,
+    quality:x.quality,
+    sensitivity:[0,0.5,1,1.5,2].map(m=>{const n=Math.floor(x.volume*m);return [n,delta*n-overhead];})};
+}
+
+const fields=[["manual",false],["prep",false],["generate",false],["verify",false],["correct",false],["approve",false],["rate",true],["manualFee",true],["aiFee",true],["setup",true],["maintenance",true],["volume",false]];
+const form=document.getElementById("form"), results=document.getElementById("results"), error=document.getElementById("error");
+function read(id,money){
+ const raw=document.getElementById(id).value.trim();
+ if(!(money?/^\d+(\.\d{1,2})?$/:/^\d+$/).test(raw))throw Error("Enter a nonnegative "+(money?"dollar amount with at most two decimals":"whole number")+" for "+document.querySelector('label[for="'+id+'"]').textContent+".");
+ const parts=raw.split(".");
+ const n=money?Number(parts[0])*100+Number((parts[1]||"").padEnd(2,"0")):Number(raw);
+ if(!Number.isSafeInteger(n)||n>1000000)throw Error("Value exceeds the allowed limit for "+id+".");
+ return n;
+}
+const dollars=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n/6000);
+function render(){
+ try{
+ const x=Object.fromEntries(fields.map(([id,m])=>[id,read(id,m)]));x.quality=document.getElementById("quality").value;
+ const r=calculate(x);error.hidden=true;
+ const equal=r.quality==="equal";
+ document.getElementById("gate").textContent=equal?"Scenario assumes equal accepted quality; verify in a real pilot.":"QUALITY HOLD: do not use these illustrative totals to justify adoption.";
+ const list=[["Assisted active minutes",r.minutes],["Conventional cost/task",dollars(r.manual)],["Assisted cost/task",dollars(r.ai)],["Economic benefit/task",dollars(r.delta)],["Monthly net benefit",dollars(r.monthly)],["First-year benefit after setup",dollars(r.year)],["Simple payback",!equal?"Withheld":r.zeroOutlay?"No initial outlay":r.payback===null?"No positive payback":r.payback.toFixed(2)+" months"],["Positive operating volume",!equal?"Withheld":r.operatingVolume===null?"Not attainable":r.operatingVolume+" tasks/month"],["12-month recovery volume",!equal?"Withheld":r.yearVolume===null?"Not attainable":r.yearVolume+" tasks/month"]];
+ const metrics=document.getElementById("metrics");metrics.replaceChildren();
+ for(const [label,value] of list){const d=document.createElement("div");d.className="metric";d.append(document.createTextNode(label));const b=document.createElement("strong");b.textContent=value;d.append(b);metrics.append(d)}
+ const rows=document.getElementById("rows");rows.replaceChildren();for(const [n,v] of r.sensitivity){const tr=document.createElement("tr");for(const value of [n,dollars(v)]){const td=document.createElement("td");td.textContent=value;tr.append(td)}rows.append(tr)}
+ results.hidden=false;
+ }catch(e){results.hidden=true;error.textContent=e.message;error.hidden=false}
+}
+// Turn 30: keep stale results hidden and announce actual calculation state.
+const workflowStatus=document.getElementById("workflow-status"),workflowControls=document.getElementById("workflow-controls");
+function markDirty(){results.hidden=true;error.hidden=true;workflowStatus.textContent="Inputs changed. Run the calculation to see updated results."}
+function calculateAndAnnounce(focus=false){
+ render();
+ const ok=error.hidden&&!results.hidden;
+ workflowStatus.textContent=ok?"Results updated. Review the assumptions and quality status.":"Calculation unavailable. Correct the reported input error.";
+ if(focus)(ok?document.getElementById("results-title"):error).focus();
+}
+form.addEventListener("submit",e=>{e.preventDefault();calculateAndAnnounce(true)});
+form.addEventListener("input",markDirty);
+form.addEventListener("change",markDirty);
+form.addEventListener("reset",()=>{markDirty();setTimeout(()=>calculateAndAnnounce(),0)});
+calculateAndAnnounce();
+workflowControls.disabled=false;
+</script></body></html>

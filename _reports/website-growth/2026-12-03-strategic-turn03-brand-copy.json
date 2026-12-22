@@ -1,0 +1,162 @@
+{
+  "version": "1.0-proposed",
+  "date": "2026-12-03",
+  "status": "review-ready; not deployed",
+  "base": {
+    "main": "b7a354a752da816b11ebf5771b25cd3417ca0f76",
+    "pr483": "e319934e4def688120695ad5f659898822078490",
+    "pr484": "195c2a44f444bed90461bf6256fb552455e2d62c",
+    "shared_site_json_blob": "9a0347cdaeb4525c963a2bc5a277f0acb999d680"
+  },
+  "brand": {
+    "name": "Nolan Kido",
+    "tagline": "AI Works, Human Decides",
+    "descriptor": "Practical AI, financial analysis and human judgment.",
+    "person_id": "https://nolankido.com/about/#nolan-kido"
+  },
+  "proposed_shared_copy": {
+    "intro": "I build and test practical AI tools, write about human judgment, and bring an accounting research perspective to financial analysis. Explore the evidence, try a free tool, or find a book that helps you make better-informed decisions.",
+    "bio_short": "Nolan Kido writes about practical AI and human judgment, builds and evaluates software tools, and coauthored published accounting research. AI Works, Human Decides: people verify results and retain responsibility.",
+    "bio_long": "Nolan Kido builds and evaluates practical AI tools and writes about human judgment, business workflows and decision-making. He coauthored a 2012 Journal of Accounting Research article on governmental accounting choices. His guiding principle is AI Works, Human Decides: delegate bounded work, check the evidence and retain human responsibility. He writes books on practical AI and poker and shares tournament study and first-person videos through NolanPoker. His published work distinguishes documented results, illustrative exercises and proposed research."
+  },
+  "homepage": {
+    "h1": "Nolan Kido",
+    "headline": "AI Works, Human Decides",
+    "meta_title": "Nolan Kido: Practical AI | AI Works, Human Decides",
+    "meta_description": "Practical AI, financial analysis, accounting research and books by Nolan Kido. Explore documented projects, free tools and poker education.",
+    "primary_main": {
+      "label": "Explore my AI projects",
+      "path": "/ai-in-real-life/"
+    },
+    "primary_after_pr484": {
+      "label": "Explore my AI research",
+      "path": "/technology/ai-research/",
+      "required_candidate": 484
+    },
+    "secondary": {
+      "label": "Browse my books",
+      "path": "/books/"
+    },
+    "tertiary": {
+      "label": "Start learning poker",
+      "path": "/poker/free-poker-learning-path/"
+    }
+  },
+  "pillars": [
+    {
+      "id": "finance",
+      "label": "AI and finance",
+      "text": "Accounting research and the careful evaluation of AI-assisted financial analysis.",
+      "main_path": "/about/accounting-research/",
+      "main_label": "Read my accounting research",
+      "candidate_path": "/technology/ai-research/afri/",
+      "candidate_label": "Explore financial AI studies",
+      "candidate_condition": "PR 484 qualified, merged and serving; working reports labeled as first-party, provisional and not peer reviewed."
+    },
+    {
+      "id": "practical-ai",
+      "label": "Practical AI",
+      "text": "Inspect software, experiments and tools for real tasks, with the checks and limitations visible.",
+      "main_path": "/technology/",
+      "main_label": "Explore practical AI"
+    },
+    {
+      "id": "writing",
+      "label": "Books and education",
+      "text": "Find books on AI and poker, with free companion methods and educational resources.",
+      "main_path": "/books/",
+      "main_label": "Browse the books"
+    },
+    {
+      "id": "decision-making",
+      "label": "Decisions under uncertainty",
+      "text": "Study tournament poker, work through examples and distinguish decision quality from results.",
+      "main_path": "/poker/free-poker-learning-path/",
+      "main_label": "Start the free course"
+    }
+  ],
+  "pages": [
+    {
+      "path": "/about/",
+      "lead": "I'm Nolan Kido. I build and examine practical AI tools, write about human judgment, and bring a background in business operations and published accounting research to the questions I study.",
+      "cta": "See my public work",
+      "cta_path": "/ai-in-real-life/"
+    },
+    {
+      "path": "/technology/",
+      "lead": "Start with a real task. See how AI can help, how the result was checked and when a person must make the decision.",
+      "cta": "Explore documented cases",
+      "cta_path": "/ai-in-real-life/"
+    },
+    {
+      "path": "/books/",
+      "lead": "Choose a book for the decision you want to make, the workflow you want to test or the poker concept you want to learn. Start with a free companion exercise.",
+      "cta": "Explore free poker lessons",
+      "cta_path": "/poker/free-poker-learning-path/"
+    },
+    {
+      "path": "/poker/",
+      "lead": "Learn poker one decision at a time, from your first hand to tournament decisions under uncertainty. Start free, practice away from play and review the reasoning rather than only the outcome.",
+      "cta": "Start Poker Foundations",
+      "cta_path": "/poker/free-poker-learning-path/"
+    },
+    {
+      "path": "/bio/",
+      "lead": "Use the same source-backed biography across introductions, publications and profiles.",
+      "cta": "Verify the public identity",
+      "cta_path": "/about/"
+    },
+    {
+      "path": "/follow/",
+      "lead": "Choose which writing you want to follow and how you want to receive it. Follow the existing feeds without signing up on this website.",
+      "cta": "Read the writing",
+      "cta_path": "/notes/"
+    },
+    {
+      "path": "/technology/ai-research/",
+      "candidate_only": 484,
+      "lead": "Explore first-party AI evaluations, working reports and proposed studies. Each record identifies what was tested, what can be reproduced and what remains uncertain.",
+      "cta": "Explore the financial AI study series",
+      "cta_path": "/technology/ai-research/afri/"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Coauthor of a 2012 Journal of Accounting Research article",
+      "path": "/about/accounting-research/",
+      "primary_reference": "https://doi.org/10.1111/j.1475-679X.2012.00447.x",
+      "limit": "Accounting scholarship, not a peer-reviewed AI study or current faculty affiliation."
+    },
+    {
+      "claim": "Builds and documents practical AI tools and checks",
+      "path": "/ai-in-real-life/",
+      "limit": "Different cases are real releases, simulations, prototypes or editorial exercises; no client adoption or measured productivity claim."
+    },
+    {
+      "claim": "Books on practical AI and poker",
+      "path": "/books/",
+      "limit": "Author-supplied edition information; no bestseller or independent review claim. Additional titles require edition confirmation."
+    },
+    {
+      "claim": "Tournament poker and first-person videos through NolanPoker",
+      "path": "/poker/nolan-kido/",
+      "limit": "Selected published results and first-person content are not proof of net profit, professional status or official creator credentials."
+    },
+    {
+      "claim": "Financial AI working research",
+      "path": "/technology/ai-research/afri-001-costco/",
+      "candidate_only": 484,
+      "limit": "Provisional first-party working report; reference arithmetic reproducible, original AI responses not published or independently rescored, not peer reviewed."
+    }
+  ],
+  "release_rules": [
+    "Preserve exact tagline, person identifier, canonical paths, existing publication dates and proof boundaries.",
+    "These are proposed replacement copy fields, not deployed site settings; apply after reconciling PR 483 and PR 484 and reviewing their changed source and generated outputs.",
+    "Use main-safe research routes until candidate routes are qualified, merged and verified live. Never publish a link to a draft-only route in advance.",
+    "Modify only intro, bio_short and bio_long in existing _source/site.json when integrating; retain every other key and rebuild all affected public outputs. Check the separate full Person graph description for consistency without overwriting independently supported facts.",
+    "Keep page metadata and visible copy aligned. The proposed home meta description is an editorial alternative, not a ranking prediction; reconcile with PR 483's existing description.",
+    "The current home source appends an independent software/poker sentence after intro; review it at integration to avoid repetition.",
+    "Do not add credentials, current role, location, unsupported research results, endorsements, edition counts, or unverifiable profitability claims.",
+    "No tracking changes, new services, paid APIs, GitHub Actions, or production mutation in this turn."
+  ]
+}
